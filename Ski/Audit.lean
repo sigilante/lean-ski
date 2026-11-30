@@ -365,6 +365,7 @@ import Ski.NoImp
 import Ski.PureSBasics
 import Ski.SmallestDivergent
 import Ski.FireSkip
+import Ski.Routing
 
 /-!
 # The audit manifest — build-enforced
@@ -2342,3 +2343,85 @@ open Ski.Audit
 -- N2/R3 item 1 (notes/UNIV-N2-SKIP.md): the F-skip continuation [tw8, tw8, S, V] ++ R is silent and eternal (S10 Loop, binary counter); Fire_F not step-closed
 #audit_clean
   FireSkip.D FireSkip.P FireSkip.A FireSkip.G FireSkip.P_succ FireSkip.b2 FireSkip.b3 FireSkip.b4 FireSkip.b5 FireSkip.b6 FireSkip.b7 FireSkip.b8 FireSkip.Gs FireSkip.ws FireSkip.tw_ne_F_2 FireSkip.tw_ne_F_3 FireSkip.tw_ne_F_4 FireSkip.tw_ne_F_5 FireSkip.tw_ne_F_6 FireSkip.tw_ne_F_7 FireSkip.tw_ne_F_8 FireSkip.S_ne_F FireSkip.P_ne_F FireSkip.A_ne_F FireSkip.b7_ne_F FireSkip.qapp FireSkip.qseq FireSkip.qcast FireSkip.quiet1 FireSkip.args_app FireSkip.rev7 FireSkip.rev FireSkip.chain FireSkip.St FireSkip.St.term FireSkip.gsSt FireSkip.gsSt_term FireSkip.next FireSkip.gap FireSkip.tl FireSkip.b2_P FireSkip.b4_A FireSkip.trans FireSkip.tl_ne_nil FireSkip.gap_pos FireSkip.seq FireSkip.cfg FireSkip.cfg_step FireSkip.skip_silent_eternal FireSkip.skip_deposit FireSkip.t0 FireSkip.t1 FireSkip.witness_step FireSkip.witness_fires FireSkip.args_t1 FireSkip.witness_silent FireSkip.witness_not_fires FireSkip.Fire FireSkip.pure_t0 FireSkip.fire_not_step_closed FireSkip.not_step_invariant FireSkip.no_fold_recognizer
+-- Universality item 2: Theorem ORD, SHAPE (CP), Theorem W, NOB over pure S with variables (notes/UNIV-P-JUNK.md, notes/UNIV-P-JUNKB-W.md)
+#audit_clean
+  Routing.vc Routing.isV Routing.iocc Routing.Item Routing.Sub Routing.Nodes Routing.Nodes.app Routing.Nodes.mk Routing.Sub.trans Routing.nodes_sub Routing.node_of_sub Routing.sub_vapps Routing.vc_app Routing.vc_app_false_r Routing.occ_var_self Routing.pos_add Routing.vc_occ Routing.iocc_le Routing.iocc_var Routing.item_occ Routing.item_vc Routing.vstep_pos Routing.vstep_vc Routing.vstep_isV Routing.Dom Routing.dom_root Routing.dom_step Routing.dom_steps Routing.dom_closed Routing.dom_vapps Routing.ord Routing.no_order_break Routing.no_C Routing.no_junk_C Routing.no_T Routing.no_T_var Routing.Hungry Routing.Hungry.two Routing.Hungry.inv_app Routing.Hungry.isV Routing.not_hungry_of_isV Routing.not_hungry_app Routing.Good Routing.mono Routing.Desc Routing.Desc.refl Routing.Desc.of_step Routing.Rel Routing.Rel.refl Routing.Rel.app Routing.Good.transfer Routing.mkl Routing.nodes_mkl_base Routing.nodes_mkl_rel Routing.iocc_Sab Routing.vc_root Routing.occ_root Routing.iocc_root Routing.root0 Routing.root1 Routing.root2 Routing.rel_deep Routing.root Routing.good_step_ctx Routing.good_steps Routing.good_closed Routing.Spine0 Routing.good_snoc Routing.good_vapps Routing.good_reach Routing.shape Routing.shape_item Routing.theorem_W Routing.nob Routing.no_B 
+
+/-- info: 'Routing.ord' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.ord
+
+/-- info: 'Routing.no_order_break' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.no_order_break
+
+/-- info: 'Routing.no_C' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.no_C
+
+/-- info: 'Routing.no_junk_C' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.no_junk_C
+
+/-- info: 'Routing.no_T_var' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.no_T_var
+
+/-- info: 'Routing.shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.shape
+
+/-- info: 'Routing.theorem_W' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.theorem_W
+
+/-- info: 'Routing.nob' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.nob
+
+/-- info: 'Routing.no_B' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routing.no_B
+
+-- Universality item 2: statements pinned
+
+/-- info: @Routing.ord : ∀ {t u : PureSBasics.Open.VTerm} {xs : List Nat},
+  List.Pairwise (fun x1 x2 => x1 ≤ x2) xs →
+    Routing.vc t = true →
+      PureSBasics.Open.VSteps (PureSBasics.Open.vapps t xs) u →
+        ∀ {f a : PureSBasics.Open.VTerm},
+          Routing.Sub (f.app a) u →
+            ∀ (n : Nat), 0 < PureSBasics.Open.occ n f → ∃ m, 0 < PureSBasics.Open.occ m a ∧ n ≤ m -/
+#guard_msgs in #check @Routing.ord
+
+/-- info: @Routing.no_C : ∀ {t u P : PureSBasics.Open.VTerm} {xs : List Nat},
+  List.Pairwise (fun x1 x2 => x1 ≤ x2) xs →
+    Routing.vc t = true →
+      PureSBasics.Open.VSteps (PureSBasics.Open.vapps t xs) u →
+        ∀ {y z : Nat},
+          y < z → ¬Routing.Sub ((P.app (PureSBasics.Open.VTerm.var z)).app (PureSBasics.Open.VTerm.var y)) u -/
+#guard_msgs in #check @Routing.no_C
+
+/-- info: @Routing.shape : ∀ {t u : PureSBasics.Open.VTerm} {ys : List Nat},
+  Routing.vc t = true →
+    PureSBasics.Open.VSteps (PureSBasics.Open.vapps t ys) u →
+      ∀ {f a : PureSBasics.Open.VTerm}, Routing.Sub (f.app a) u → Routing.vc a = true → Routing.vc f = true -/
+#guard_msgs in #check @Routing.shape
+
+/-- info: @Routing.theorem_W : ∀ {t u : PureSBasics.Open.VTerm} {ys : List Nat},
+  Routing.vc t = true →
+    PureSBasics.Open.VSteps (PureSBasics.Open.vapps t ys) u →
+      ∀ {f a p : PureSBasics.Open.VTerm},
+        Routing.Sub (f.app a) u →
+          Routing.isV a = false →
+            Routing.Item p f → ∀ {n : Nat}, 0 < PureSBasics.Open.occ n p → 0 < PureSBasics.Open.occ n a -/
+#guard_msgs in #check @Routing.theorem_W
+
+/-- info: @Routing.nob : ∀ {t u a : PureSBasics.Open.VTerm} {ys : List Nat},
+  Routing.vc t = true →
+    PureSBasics.Open.VSteps (PureSBasics.Open.vapps t ys) u →
+      ∀ {v : Nat},
+        Routing.Sub ((PureSBasics.Open.VTerm.var v).app a) u → Routing.isV a = false → 0 < PureSBasics.Open.occ v a -/
+#guard_msgs in #check @Routing.nob
+
+/-- info: @Routing.no_B : ∀ {t u : PureSBasics.Open.VTerm} {ys : List Nat},
+  Routing.vc t = true →
+    PureSBasics.Open.VSteps (PureSBasics.Open.vapps t ys) u →
+      ∀ {x y z : Nat},
+        x ≠ y →
+          x ≠ z →
+            ¬Routing.Sub
+                ((PureSBasics.Open.VTerm.var x).app ((PureSBasics.Open.VTerm.var y).app (PureSBasics.Open.VTerm.var z)))
+                u -/
+#guard_msgs in #check @Routing.no_B
