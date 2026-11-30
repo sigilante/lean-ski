@@ -363,6 +363,7 @@ import Ski.Congruence
 import Ski.FFBlock
 import Ski.NoImp
 import Ski.PureSBasics
+import Ski.SmallestDivergent
 
 /-!
 # The audit manifest — build-enforced
@@ -2248,3 +2249,91 @@ open Ski.Audit
 
 /-- info: 'PureSBasics.Open.no_rel_perm' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PureSBasics.Open.no_rel_perm
+
+-- S18 / Theorem WB (notes/DICHOTOMY-XT-LINK.md with W1–W9): W ↠ S A B; head-run lemmas L-x, L-0, L-c; phase recursion; B has no hnf by the run and by the fold
+#audit_clean
+  SmallestDivergent.u SmallestDivergent.c SmallestDivergent.A SmallestDivergent.B SmallestDivergent.W SmallestDivergent.a SmallestDivergent.x 
+  SmallestDivergent.e SmallestDivergent.x_succ SmallestDivergent.V SmallestDivergent.U SmallestDivergent.Wj SmallestDivergent.iter_add 
+  SmallestDivergent.iter_trans SmallestDivergent.iter_left SmallestDivergent.iter_apps SmallestDivergent.iter_whnf SmallestDivergent.steps_iter 
+  SmallestDivergent.W_run SmallestDivergent.W_steps SmallestDivergent.A_normal SmallestDivergent.a_normal SmallestDivergent.x_normal 
+  SmallestDivergent.e_normal SmallestDivergent.Lx SmallestDivergent.L0 SmallestDivergent.Lc SmallestDivergent.eRun SmallestDivergent.eRun_length 
+  SmallestDivergent.Lx_run SmallestDivergent.items SmallestDivergent.items_length SmallestDivergent.state SmallestDivergent.phase 
+  SmallestDivergent.peel SmallestDivergent.prel SmallestDivergent.prel_length SmallestDivergent.apps_snoc SmallestDivergent.apps_peel 
+  SmallestDivergent.teq SmallestDivergent.teq_eq SmallestDivergent.prelude_check SmallestDivergent.prelude SmallestDivergent.args SmallestDivergent.run 
+  SmallestDivergent.no_iter_past SmallestDivergent.B_diverges SmallestDivergent.isHnf_whnf SmallestDivergent.B_no_hnf_run SmallestDivergent.fold_app 
+  SmallestDivergent.fold_S SmallestDivergent.pure_A SmallestDivergent.pure_c SmallestDivergent.pure_a SmallestDivergent.pure_B SmallestDivergent.pure_x 
+  SmallestDivergent.pure_e SmallestDivergent.fold_a SmallestDivergent.fold_c SmallestDivergent.fold_x SmallestDivergent.fold_e SmallestDivergent.fold_B 
+  SmallestDivergent.B_no_hnf_fold SmallestDivergent.fold_V SmallestDivergent.fold_U SmallestDivergent.fold_Wj SmallestDivergent.no_hnf_facts 
+
+/-- info: 'SmallestDivergent.W_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.W_run
+
+/-- info: 'SmallestDivergent.Lx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.Lx
+
+/-- info: 'SmallestDivergent.L0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.L0
+
+/-- info: 'SmallestDivergent.Lc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.Lc
+
+/-- info: 'SmallestDivergent.Lx_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.Lx_run
+
+/-- info: 'SmallestDivergent.phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.phase
+
+/-- info: 'SmallestDivergent.prelude' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.prelude
+
+/-- info: 'SmallestDivergent.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.run
+
+/-- info: 'SmallestDivergent.B_diverges' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.B_diverges
+
+/-- info: 'SmallestDivergent.B_no_hnf_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.B_no_hnf_run
+
+/-- info: 'SmallestDivergent.fold_x' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.fold_x
+
+/-- info: 'SmallestDivergent.fold_e' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.fold_e
+
+/-- info: 'SmallestDivergent.B_no_hnf_fold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.B_no_hnf_fold
+
+/-- info: 'SmallestDivergent.no_hnf_facts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.no_hnf_facts
+
+/-- info: 'SmallestDivergent.x_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms SmallestDivergent.x_normal
+
+-- S18 Wizard follow-up: block facts of Theorem WB(c), the seven ⊥ teeth of Table 1, no normal form for B, S A B, W
+#audit_clean
+  SmallestDivergent.beta_0_0 SmallestDivergent.beta_0_1 SmallestDivergent.beta_2_0 SmallestDivergent.beta_0_7 SmallestDivergent.beta_11_0 SmallestDivergent.beta_2_25 SmallestDivergent.beta_0_27 SmallestDivergent.beta_0_30 SmallestDivergent.beta_0_31 SmallestDivergent.beta_27_27 SmallestDivergent.beta_27_31 SmallestDivergent.beta_27_bot SmallestDivergent.row31_bot SmallestDivergent.rowBot_bot SmallestDivergent.fold_A SmallestDivergent.fold_x_app SmallestDivergent.fold_e_app SmallestDivergent.fold_bot_app SmallestDivergent.pure_V SmallestDivergent.pure_U SmallestDivergent.pure_Wj SmallestDivergent.no_hnf_teeth SmallestDivergent.wsteps_S2_args SmallestDivergent.normal_whnf SmallestDivergent.B_no_nf SmallestDivergent.SAB_no_nf SmallestDivergent.W_no_nf
+
+/-- info: 'SmallestDivergent.no_hnf_teeth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.no_hnf_teeth
+
+/-- info: 'SmallestDivergent.fold_x_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.fold_x_app
+
+/-- info: 'SmallestDivergent.fold_e_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.fold_e_app
+
+/-- info: 'SmallestDivergent.row31_bot' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.row31_bot
+
+/-- info: 'SmallestDivergent.beta_27_bot' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SmallestDivergent.beta_27_bot
+
+/-- info: 'SmallestDivergent.B_no_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.B_no_nf
+
+/-- info: 'SmallestDivergent.SAB_no_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.SAB_no_nf
+
+/-- info: 'SmallestDivergent.W_no_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SmallestDivergent.W_no_nf
