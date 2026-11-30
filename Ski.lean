@@ -171,6 +171,7 @@ import Ski.Congruence
 import Ski.FFBlock
 import Ski.NoImp
 import Ski.PureSBasics
+import Ski.SmallestDivergent
 import Ski.Graph
 import Ski.RWMem
 import Ski.GraphMem
