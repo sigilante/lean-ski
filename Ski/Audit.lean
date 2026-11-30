@@ -2508,3 +2508,24 @@ open Ski.Audit
         ColourOrd.LSteps (ColourOrd.block t Ds) u →
           ∀ {f a : ColourOrd.LTerm}, ColourOrd.Sub (f.app a) u → ColourOrd.mu f ≤ ColourOrd.mu a -/
 #guard_msgs in #check @ColourOrd.block_ord
+
+/-- info: @ColourOrd.colour_ord_erase : ∀ {t u : PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    PureSBasics.Open.VSteps t u →
+      ∃ u', ColourOrd.erase u' = u ∧ ColourOrd.LSteps (ColourOrd.ix 0 t) u' ∧ ColourOrd.Nodes ColourOrd.Ord u' -/
+#guard_msgs in #check @ColourOrd.colour_ord_erase
+
+/-- info: @ColourOrd.block_no_passing : ∀ {t : PureSBasics.Open.VTerm} {Ds : List PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    (∀ (D : PureSBasics.Open.VTerm), D ∈ Ds → Routing.vc D = true) →
+      ∀ {u : ColourOrd.LTerm},
+        ColourOrd.LSteps (ColourOrd.block t Ds) u →
+          ∀ {f a : ColourOrd.LTerm}, ColourOrd.Sub (f.app a) u → ∀ {j : Nat}, j ≤ ColourOrd.mu f → j ≤ ColourOrd.mu a -/
+#guard_msgs in #check @ColourOrd.block_no_passing
+
+/-- info: @ColourOrd.block_ord_erase : ∀ {t u : PureSBasics.Open.VTerm} {Ds : List PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    (∀ (D : PureSBasics.Open.VTerm), D ∈ Ds → Routing.vc D = true) →
+      PureSBasics.Open.VSteps (ColourOrd.apps t Ds) u →
+        ∃ u', ColourOrd.erase u' = u ∧ ColourOrd.LSteps (ColourOrd.block t Ds) u' ∧ ColourOrd.Nodes ColourOrd.Ord u' -/
+#guard_msgs in #check @ColourOrd.block_ord_erase
