@@ -366,6 +366,7 @@ import Ski.PureSBasics
 import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.Routing
+import Ski.ColourOrd
 
 /-!
 # The audit manifest — build-enforced
@@ -2472,3 +2473,38 @@ open Ski.Audit
       ∀ {f a p : PureSBasics.Open.VTerm},
         Routing.Sub (f.app a) u → Routing.Item p f → Routing.vc p = false → Routing.vc a = false -/
 #guard_msgs in #check @Routing.shape_item
+
+/-- info: @Routing.good_reach : ∀ {t u : PureSBasics.Open.VTerm} {ys : List Nat},
+  Routing.vc t = true → PureSBasics.Open.VSteps (PureSBasics.Open.vapps t ys) u → Routing.Nodes Routing.Good u -/
+#guard_msgs in #check @Routing.good_reach
+
+-- Coloured ORD (CORD): Theorem ORD for labelled leaves (notes/UNIV-R4-TEST.md §1 with its Wizard section; S19 rem:colour)
+#audit_clean
+  ColourOrd.LTerm ColourOrd.LStep ColourOrd.LSteps ColourOrd.mu ColourOrd.last ColourOrd.rlab ColourOrd.Nodes ColourOrd.Sub ColourOrd.Ord ColourOrd.Nodes.app ColourOrd.Nodes.mk ColourOrd.nodes_sub ColourOrd.node_of_sub ColourOrd.mu_app ColourOrd.mu_app_of_ord ColourOrd.mu_last_le ColourOrd.mu_last ColourOrd.mu_eq_rlab ColourOrd.mu_root ColourOrd.nodes_root ColourOrd.cord_step ColourOrd.cord_steps ColourOrd.cord_node ColourOrd.ix ColourOrd.ix_lo ColourOrd.ix_hi ColourOrd.ix_nodes ColourOrd.colour_ord ColourOrd.erase ColourOrd.erase_ix ColourOrd.erase_step ColourOrd.erase_steps ColourOrd.erase_eq_app ColourOrd.erase_eq_S ColourOrd.lift_step ColourOrd.lift_steps ColourOrd.colour_ord_erase ColourOrd.paint ColourOrd.blockAux ColourOrd.block ColourOrd.apps ColourOrd.mu_paint ColourOrd.paint_nodes ColourOrd.erase_paint ColourOrd.blockAux_nodes ColourOrd.erase_blockAux ColourOrd.erase_block ColourOrd.block_nodes ColourOrd.block_ord ColourOrd.block_no_passing ColourOrd.block_ord_erase 
+
+/-- info: 'ColourOrd.colour_ord' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ColourOrd.colour_ord
+
+-- Coloured ORD: statements pinned
+
+/-- info: @ColourOrd.colour_ord : ∀ {t : PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    ∀ {u : ColourOrd.LTerm},
+      ColourOrd.LSteps (ColourOrd.ix 0 t) u →
+        ∀ {f a : ColourOrd.LTerm},
+          ColourOrd.Sub (f.app a) u →
+            ColourOrd.mu (ColourOrd.last f) ≤ ColourOrd.mu a ∧ ColourOrd.mu (f.app a) = ColourOrd.mu a -/
+#guard_msgs in #check @ColourOrd.colour_ord
+
+/-- info: @ColourOrd.cord_steps : ∀ {u u' : ColourOrd.LTerm},
+  ColourOrd.LSteps u u' →
+    ColourOrd.Nodes ColourOrd.Ord u → ColourOrd.Nodes ColourOrd.Ord u' ∧ ColourOrd.mu u' = ColourOrd.mu u -/
+#guard_msgs in #check @ColourOrd.cord_steps
+
+/-- info: @ColourOrd.block_ord : ∀ {t : PureSBasics.Open.VTerm} {Ds : List PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    (∀ (D : PureSBasics.Open.VTerm), D ∈ Ds → Routing.vc D = true) →
+      ∀ {u : ColourOrd.LTerm},
+        ColourOrd.LSteps (ColourOrd.block t Ds) u →
+          ∀ {f a : ColourOrd.LTerm}, ColourOrd.Sub (f.app a) u → ColourOrd.mu f ≤ ColourOrd.mu a -/
+#guard_msgs in #check @ColourOrd.block_ord
