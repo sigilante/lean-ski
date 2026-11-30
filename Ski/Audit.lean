@@ -364,6 +364,7 @@ import Ski.FFBlock
 import Ski.NoImp
 import Ski.PureSBasics
 import Ski.SmallestDivergent
+import Ski.FireSkip
 
 /-!
 # The audit manifest — build-enforced
@@ -2337,3 +2338,7 @@ open Ski.Audit
 
 /-- info: 'SmallestDivergent.W_no_nf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SmallestDivergent.W_no_nf
+
+-- N2/R3 item 1 (notes/UNIV-N2-SKIP.md): the F-skip continuation [tw8, tw8, S, V] ++ R is silent and eternal (S10 Loop, binary counter); Fire_F not step-closed
+#audit_clean
+  FireSkip.D FireSkip.P FireSkip.A FireSkip.G FireSkip.P_succ FireSkip.b2 FireSkip.b3 FireSkip.b4 FireSkip.b5 FireSkip.b6 FireSkip.b7 FireSkip.b8 FireSkip.Gs FireSkip.ws FireSkip.tw_ne_F_2 FireSkip.tw_ne_F_3 FireSkip.tw_ne_F_4 FireSkip.tw_ne_F_5 FireSkip.tw_ne_F_6 FireSkip.tw_ne_F_7 FireSkip.tw_ne_F_8 FireSkip.S_ne_F FireSkip.P_ne_F FireSkip.A_ne_F FireSkip.b7_ne_F FireSkip.qapp FireSkip.qseq FireSkip.qcast FireSkip.quiet1 FireSkip.args_app FireSkip.rev7 FireSkip.rev FireSkip.chain FireSkip.St FireSkip.St.term FireSkip.gsSt FireSkip.gsSt_term FireSkip.next FireSkip.gap FireSkip.tl FireSkip.b2_P FireSkip.b4_A FireSkip.trans FireSkip.tl_ne_nil FireSkip.gap_pos FireSkip.seq FireSkip.cfg FireSkip.cfg_step FireSkip.skip_silent_eternal FireSkip.skip_deposit FireSkip.t0 FireSkip.t1 FireSkip.witness_step FireSkip.witness_fires FireSkip.args_t1 FireSkip.witness_silent FireSkip.witness_not_fires FireSkip.Fire FireSkip.pure_t0 FireSkip.fire_not_step_closed FireSkip.not_step_invariant
