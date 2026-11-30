@@ -176,7 +176,7 @@ theorem red_S {σ : Nat → Term} (hr : Red σ) {N : Nat} (hS : σ N = S) : ∀ 
     · rw [← Nat.add_assoc, ← e, ih]
     · rw [ih] at hs; cases hs
 
-/-- **Every infinite reduction from a finite closed S-term converges** (S2, Thm. 6): steps at
+/-- **Every infinite reduction from a finite closed S-term converges** (S3, Thm. 6): steps at
 depth `≤ D` do not occur arbitrarily late. -/
 theorem not_weakInf : ∀ (D : Nat) {σ : Nat → Term}, Red σ → PureS (σ 0) → ¬ WeakInf D σ := by
   intro D

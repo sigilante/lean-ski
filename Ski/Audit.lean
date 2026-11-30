@@ -2425,3 +2425,50 @@ open Ski.Audit
                 ((PureSBasics.Open.VTerm.var x).app ((PureSBasics.Open.VTerm.var y).app (PureSBasics.Open.VTerm.var z)))
                 u -/
 #guard_msgs in #check @Routing.no_B
+
+/-- info: @Routing.no_order_break : ∀ {t u : PureSBasics.Open.VTerm} {xs : List Nat},
+  List.Pairwise (fun x1 x2 => x1 ≤ x2) xs →
+    Routing.vc t = true →
+      PureSBasics.Open.VSteps (PureSBasics.Open.vapps t xs) u →
+        ∀ {f p q : PureSBasics.Open.VTerm},
+          Routing.Sub (f.app q) u →
+            Routing.Item p f →
+              ∀ {n : Nat}, 0 < PureSBasics.Open.occ n p → (∀ (m : Nat), 0 < PureSBasics.Open.occ m q → m < n) → False -/
+#guard_msgs in #check @Routing.no_order_break
+
+/-- info: @Routing.no_junk_C : ∀ {t u : PureSBasics.Open.VTerm} {xs : List Nat},
+  List.Pairwise (fun x1 x2 => x1 ≤ x2) xs →
+    Routing.vc t = true →
+      PureSBasics.Open.VSteps (PureSBasics.Open.vapps t xs) u →
+        ∀ {x y z : Nat},
+          y < z →
+            ∀ (ws : List Nat),
+              ¬Routing.Sub
+                  (PureSBasics.Open.vapps
+                    (((PureSBasics.Open.VTerm.var x).app (PureSBasics.Open.VTerm.var z)).app
+                      (PureSBasics.Open.VTerm.var y))
+                    ws)
+                  u -/
+#guard_msgs in #check @Routing.no_junk_C
+
+/-- info: @Routing.no_T : ∀ {t u q : PureSBasics.Open.VTerm} {xs : List Nat},
+  List.Pairwise (fun x1 x2 => x1 ≤ x2) xs →
+    Routing.vc t = true →
+      PureSBasics.Open.VSteps (PureSBasics.Open.vapps t xs) u →
+        ∀ {y : Nat},
+          (∀ (m : Nat), 0 < PureSBasics.Open.occ m q → m < y) → ¬Routing.Sub ((PureSBasics.Open.VTerm.var y).app q) u -/
+#guard_msgs in #check @Routing.no_T
+
+/-- info: @Routing.no_T_var : ∀ {t u : PureSBasics.Open.VTerm} {xs : List Nat},
+  List.Pairwise (fun x1 x2 => x1 ≤ x2) xs →
+    Routing.vc t = true →
+      PureSBasics.Open.VSteps (PureSBasics.Open.vapps t xs) u →
+        ∀ {x y : Nat}, x < y → ¬Routing.Sub ((PureSBasics.Open.VTerm.var y).app (PureSBasics.Open.VTerm.var x)) u -/
+#guard_msgs in #check @Routing.no_T_var
+
+/-- info: @Routing.shape_item : ∀ {t u : PureSBasics.Open.VTerm} {ys : List Nat},
+  Routing.vc t = true →
+    PureSBasics.Open.VSteps (PureSBasics.Open.vapps t ys) u →
+      ∀ {f a p : PureSBasics.Open.VTerm},
+        Routing.Sub (f.app a) u → Routing.Item p f → Routing.vc p = false → Routing.vc a = false -/
+#guard_msgs in #check @Routing.shape_item

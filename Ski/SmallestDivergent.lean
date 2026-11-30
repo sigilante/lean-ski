@@ -5,12 +5,12 @@ open Term
 /-!
 # The smallest divergent S-term: the head run behind Theorem WB
 
-For the S18 paper (`notes/DICHOTOMY-XT-LINK.md`, with the Wizard repairs W1–W9 at its end).
-The paper "Toward the Dichotomy, I" calls `W = S S S (S S) S S` its smallest divergent term.
+For the S18 paper ("The Head Run of a Smallest Non-Normalizing S-Term").
+`W = S S S (S S) S S` is one of the two non-normalizing S-terms of size 7 (Duboué, Baron).
 `W` has a head normal form, `S A B`, and its divergence sits in `B = c A`.  This module
 mechanizes the head-run facts behind Theorem WB, the closed form of `B`'s head run.
 
-Families (§3 of the note): `a = S (S A)`, `x₀ = S a (S a)`, `e_j = S a (S x_j)`,
+Families (as in S18): `a = S (S A)`, `x₀ = S a (S a)`, `e_j = S a (S x_j)`,
 `x_{j+1} = S x_j e_j`; and `V_j = x_{j+1} (S x_{j+1}) (S x_{j+1})`, `U_j = V_j (S a V_j)`,
 `W_j = U_j (S U_j) (S U_j)` (`Wj` here, to keep `W` for the term itself; it is the paper's `Q_j`).
 
@@ -169,7 +169,7 @@ theorem Lx_run : ∀ (i : Nat) (z : Term) (rs : List Term),
 /-! ## One phase -/
 
 /-- The `2j + 10` arguments pushed by phase `j`, in application order (the new state's first
-argument first; reversed, this is the note's tooth list, moves 11 down to 1). -/
+argument first; reversed, this is S18's tooth list, moves 11 down to 1). -/
 def items (j : Nat) : List Term :=
   [S ⬝ x (j + 1), S ⬝ a ⬝ V j, Wj j, S ⬝ U j ⬝ Wj j, S ⬝ a ⬝ V j ⬝ U j,
     U j ⬝ (c ⬝ U j) ⬝ (S ⬝ a ⬝ V j ⬝ U j)] ++ eRun (j + 1) (V j) ++
@@ -368,7 +368,7 @@ theorem fold_U (j : Nat) : fold (U j) = 36 := by
 theorem fold_Wj (j : Nat) : fold (Wj j) = 36 := by
   simp only [Wj, fold_app, fold_U]; decide +kernel
 
-/-- **The states' facts: the no-hnf facts of Theorem WB's segmentation**, for all `i` and `j` (the note needs
+/-- **The states' facts: the no-hnf facts of Theorem WB's segmentation**, for all `i` and `j` (S18 needs
 `i ≤ j`, resp. `i ≤ j + 1`): `x_i (S x_j)`, `c x′ (e x′)`, `c x′`, `x′ V`, `V`, `x_i V`,
 `c U (S a V U)`, `c U`, `U W`, `U` have fold ⊥, hence no head normal form
 (`x′ = x_{j+1}`, `e = e_j`). -/

@@ -234,8 +234,8 @@ theorem ord {t u : VTerm} {xs : List Nat} (hxs : xs.Pairwise (· ≤ ·)) (ht : 
     (fun n hn => by rw [vc_occ ht n] at hn; exact absurd hn (Nat.lt_irrefl 0)))) hs
 
 /-- **No order break** (ORD along a spine).  No reduct of `t x⃗` (closed `t`, sorted `x⃗`) has a
-    subterm whose spine has an item `p` before an item `q` with `μ p > μ q`, i.e. with some
-    variable `n` of `p` above every variable of `q` (`q` closed included).  The prefix of the
+    subterm whose spine has an item `p` before an item `q` such that some variable `n` of `p`
+    lies above every variable of `q` (`q` closed included; this is `μ p > μ q`).  The prefix of the
     spine that ends at `q` is a subterm `f q` with `Item p f`. -/
 theorem no_order_break {t u : VTerm} {xs : List Nat} (hxs : xs.Pairwise (· ≤ ·))
     (ht : vc t = true) (h : VSteps (vapps t xs) u) {f p q : VTerm} (hs : Sub (f ∙ q) u)
