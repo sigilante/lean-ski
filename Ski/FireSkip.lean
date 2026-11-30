@@ -29,8 +29,10 @@ and it pops only the window and `c`; everything below `c` is a tail of a `Quiet`
 * `skip_silent_eternal`: `[tw8, tw8, S, V] ++ R` is silent and eternal (Loop).
 * `witness_fires`, `witness_step`, `witness_silent`: `S F S S S` fires at step 0, its head step
   gives `F S (S S) S`, and that frame is silent.
-* `not_step_invariant`: no predicate invariant under head steps agrees with `Fire_F` on pure
+* `not_step_invariant`: no predicate invariant under pure-S head steps agrees with `Fire_F` on pure
   S-terms.
+* `no_fold_recognizer`: no set of blocks recognizes `Fire_F` through `HnfS.fold` (the S1
+  38-block route is closed).
 -/
 
 namespace FireSkip
@@ -292,7 +294,8 @@ theorem witness_silent : Silent (args t1) := by
 theorem witness_not_fires (n : Nat) : ¬ FiresAt (args t1) n :=
   fun h => h.not_silent witness_silent
 
-/-- `Fire_F` on terms: some step of the frame run seats `F`. -/
+/-- `Fire_F` on terms (UNIV-N2-FIRE §1): the frame run of `args t` has a first firing.  Meaningful on
+pure S-terms; there it implies term-level firing (`S10.TFiresAt.of_firesAt`). -/
 def Fire (t : Term) : Prop := ∃ n, FiresAt (args t) n
 
 theorem pure_t0 : PureS t0 := by
@@ -302,14 +305,26 @@ theorem pure_t0 : PureS t0 := by
 theorem fire_not_step_closed : Fire t0 ∧ ¬ Fire t1 ∧ Step t0 t1 :=
   ⟨⟨0, witness_fires⟩, fun ⟨n, h⟩ => witness_not_fires n h, step?_sound witness_step⟩
 
-/-- **No head-step-invariant predicate recognizes `Fire_F`** on pure S-terms.  Membership of
-the value of `t` in a set, in any model of the S-law, is such a predicate. -/
-theorem not_step_invariant (Pr : Term → Prop) (hinv : ∀ t u, Step t u → (Pr t ↔ Pr u)) :
+/-- **No predicate invariant under pure-S head steps recognizes `Fire_F` on pure S-terms.**
+Membership of the value of `t` in a set, in any applicative structure satisfying the S-law, is
+such a predicate. -/
+theorem not_step_invariant (Pr : Term → Prop)
+    (hinv : ∀ t u, PureS t → Step t u → (Pr t ↔ Pr u)) :
     ¬ ∀ t, PureS t → (Pr t ↔ Fire t) := by
   intro h
   have e0 := (h t0 pure_t0).mpr fire_not_step_closed.1
-  have e1 := (hinv t0 t1 fire_not_step_closed.2.2).mp e0
+  have e1 := (hinv t0 t1 pure_t0 fire_not_step_closed.2.2).mp e0
   have p1 : PureS t1 := by unfold t1 F; repeat constructor
   exact fire_not_step_closed.2.1 ((h t1 p1).mp e1)
+
+/-- **The 38-block route is closed**: no set `U` of blocks has, for every pure S-term `t`,
+`Fire t ↔ HnfS.fold t ∈ U`.  The block fold is invariant under weak steps of pure S-terms
+(`HnfS.fold_wsteps`), hence under head steps. -/
+theorem no_fold_recognizer (U : Nat → Prop) :
+    ¬ ∀ t, PureS t → (Fire t ↔ U (HnfS.fold t)) := by
+  intro h
+  refine not_step_invariant (fun t => U (HnfS.fold t)) ?_ (fun t ht => (h t ht).symm)
+  intro t u ht hs
+  rw [(HnfS.fold_wsteps (WSteps.single (Step.weak hs)) ht).2]
 
 end FireSkip
