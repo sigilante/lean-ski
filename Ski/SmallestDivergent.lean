@@ -12,7 +12,7 @@ mechanizes the head-run facts behind Theorem WB, the closed form of `B`'s head r
 
 Families (§3 of the note): `a = S (S A)`, `x₀ = S a (S a)`, `e_j = S a (S x_j)`,
 `x_{j+1} = S x_j e_j`; and `V_j = x_{j+1} (S x_{j+1}) (S x_{j+1})`, `U_j = V_j (S a V_j)`,
-`W_j = U_j (S U_j) (S U_j)` (`Wj` here, to keep `W` for the term itself).
+`W_j = U_j (S U_j) (S U_j)` (`Wj` here, to keep `W` for the term itself; it is the paper's `Q_j`).
 
 Exact head-step counts are stated with `iter k t = some u` (`Ski/Fuel.lean`): exactly `k`
 head steps take `t` to `u`.  `iter_sound` turns each into `Steps`.
@@ -25,7 +25,13 @@ head steps take `t` to `u`.  `iter_sound` turns each into `Steps`.
 * `run`: after `j² + 22j + 80` head steps `B` is in state `x_j (S x_j)` (phase `j` start).
 * `B_diverges`, `B_no_hnf_run`: hence `B` has no head normal form, from the run alone (W2, W3).
 * `fold_x`, `fold_e`: `fold (x j) = fold (e j) = 31` for all `j`; `B_no_hnf_fold`: the fold
-  route (`HnfS.no_hnf_of_bot`); `no_hnf_facts`: the fold-36 facts of the proof of Theorem WB.
+  route (`HnfS.no_hnf_of_bot`).
+* The block facts of Theorem WB(c): the cited table entries (`beta_0_0` … `beta_27_bot`,
+  `row31_bot`, `rowBot_bot`), `fold_c = 25`, `fold_A = 30`, `fold_a = 27`; every `x_i y` and
+  `e_i y` with `y` pure S has block ⊥ (`fold_x_app`, `fold_e_app`).
+* `no_hnf_teeth`: the seven ⊥ teeth of the paper's Table 1 have no head normal form;
+  `no_hnf_facts`: the states' facts (the unstable-stem states of the phase have no hnf).
+* `B_no_nf`, `SAB_no_nf`, `W_no_nf`: `B`, `S A B` and `W` have no normal form.
 -/
 
 namespace SmallestDivergent
@@ -215,7 +221,7 @@ def peel : Nat → Term → Term × List Term
   | k + 1, .app f y => ((peel k f).1, (peel k f).2 ++ [y])
   | _ + 1, t => (t, [])
 
-/-- The 30 prelude teeth: the arguments of `B`'s 80th head reduct (computed). -/
+/-- The 30 prelude arguments: the arguments of `B`'s 80th head reduct (computed). -/
 def prel : List Term := (peel 30 ((iter 80 B).getD S)).2
 
 theorem prel_length : prel.length = 30 := by decide +kernel
@@ -362,7 +368,7 @@ theorem fold_U (j : Nat) : fold (U j) = 36 := by
 theorem fold_Wj (j : Nat) : fold (Wj j) = 36 := by
   simp only [Wj, fold_app, fold_U]; decide +kernel
 
-/-- **The no-hnf facts of Theorem WB's segmentation**, for all `i` and `j` (the note needs
+/-- **The states' facts: the no-hnf facts of Theorem WB's segmentation**, for all `i` and `j` (the note needs
 `i ≤ j`, resp. `i ≤ j + 1`): `x_i (S x_j)`, `c x′ (e x′)`, `c x′`, `x′ V`, `V`, `x_i V`,
 `c U (S a V U)`, `c U`, `U W`, `U` have fold ⊥, hence no head normal form
 (`x′ = x_{j+1}`, `e = e_j`). -/
@@ -393,5 +399,124 @@ theorem no_hnf_facts (i j : Nat) :
     no_hnf_of_bot pU (fold_U j)⟩ <;>
   simp only [fold_app, fold_S, fold_x, fold_e, fold_c, fold_a, fold_V, fold_U, fold_Wj] <;>
   decide +kernel
+
+/-! ## The block facts of Theorem WB(c) -/
+
+theorem beta_0_0 : β 0 0 = 1 := by decide +kernel
+theorem beta_0_1 : β 0 1 = 2 := by decide +kernel
+theorem beta_2_0 : β 2 0 = 7 := by decide +kernel
+theorem beta_0_7 : β 0 7 = 11 := by decide +kernel
+theorem beta_11_0 : β 11 0 = 25 := by decide +kernel
+theorem beta_2_25 : β 2 25 = 30 := by decide +kernel
+theorem beta_0_27 : β 0 27 = 27 := by decide +kernel
+theorem beta_0_30 : β 0 30 = 27 := by decide +kernel
+theorem beta_0_31 : β 0 31 = 27 := by decide +kernel
+theorem beta_27_27 : β 27 27 = 31 := by decide +kernel
+theorem beta_27_31 : β 27 31 = 31 := by decide +kernel
+/-- The row-7 entry of Theorem WB(c): `β(27, ⊥) = 31`. -/
+theorem beta_27_bot : β 27 36 = 31 := by decide +kernel
+
+/-- Row 31 of the block table is constant ⊥. -/
+theorem row31_bot : ∀ b, b < 38 → β 31 b = 36 := by decide +kernel
+
+/-- Row ⊥ of the block table is constant ⊥ (⊥ absorbs on the left). -/
+theorem rowBot_bot : ∀ b, b < 38 → β 36 b = 36 := by decide +kernel
+
+theorem fold_A : fold A = 30 := by decide +kernel
+
+/-- Every `x_i y` with `y` pure S has block ⊥. -/
+theorem fold_x_app (i : Nat) {y : Term} (hy : PureS y) : fold (x i ⬝ y) = 36 := by
+  rw [fold_app, fold_x]; exact row31_bot _ (fold_lt hy)
+
+/-- Every `e_i y` with `y` pure S has block ⊥. -/
+theorem fold_e_app (i : Nat) {y : Term} (hy : PureS y) : fold (e i ⬝ y) = 36 := by
+  rw [fold_app, fold_e]; exact row31_bot _ (fold_lt hy)
+
+/-- An application whose function has block ⊥ has block ⊥. -/
+theorem fold_bot_app {f y : Term} (hf : fold f = 36) (hy : PureS y) : fold (f ⬝ y) = 36 := by
+  rw [fold_app, hf]; exact rowBot_bot _ (fold_lt hy)
+
+theorem pure_V (j : Nat) : PureS (V j) :=
+  .app (.app (pure_x _) (.app .S (pure_x _))) (.app .S (pure_x _))
+theorem pure_U (j : Nat) : PureS (U j) := .app (pure_V j) (.app (.app .S pure_a) (pure_V j))
+theorem pure_Wj (j : Nat) : PureS (Wj j) :=
+  .app (.app (pure_U j) (.app .S (pure_U j))) (.app .S (pure_U j))
+
+/-- **The seven ⊥ teeth of Table 1** (rows 1, 2, 3, 5, 6, 7, 9): `e_i (S x_j)`,
+`x′ (c x′) (e x′)`, `e x′`, `e_i V`, `U (c U) (S a V U)`, `S a V U` and `Q = Wj j`, with
+`x′ = x (j+1)` and `e = e j`, have no head normal form, for all `i` and `j`. -/
+theorem no_hnf_teeth (i j : Nat) :
+    ¬ HasHnf (e i ⬝ (S ⬝ x j)) ∧
+    ¬ HasHnf (x (j + 1) ⬝ (c ⬝ x (j + 1)) ⬝ (e j ⬝ x (j + 1))) ∧
+    ¬ HasHnf (e j ⬝ x (j + 1)) ∧
+    ¬ HasHnf (e i ⬝ V j) ∧
+    ¬ HasHnf (U j ⬝ (c ⬝ U j) ⬝ (S ⬝ a ⬝ V j ⬝ U j)) ∧
+    ¬ HasHnf (S ⬝ a ⬝ V j ⬝ U j) ∧
+    ¬ HasHnf (Wj j) := by
+  have pSx : PureS (S ⬝ x j) := .app .S (pure_x j)
+  have pcx : PureS (c ⬝ x (j + 1)) := .app pure_c (pure_x _)
+  have pex : PureS (e j ⬝ x (j + 1)) := .app (pure_e j) (pure_x _)
+  have pcU : PureS (c ⬝ U j) := .app pure_c (pure_U j)
+  have pSaV : PureS (S ⬝ a ⬝ V j) := .app (.app .S pure_a) (pure_V j)
+  have pSaVU : PureS (S ⬝ a ⬝ V j ⬝ U j) := .app pSaV (pure_U j)
+  -- row 7: β(β(β(0,27),⊥),⊥) = β(β(27,⊥),⊥) = β(31,⊥) = ⊥
+  have h7 : fold (S ⬝ a ⬝ V j ⬝ U j) = 36 := by
+    rw [fold_app, fold_app, fold_app, fold_S, fold_a, beta_0_27, fold_V, beta_27_bot, fold_U]
+    exact row31_bot 36 (by decide)
+  refine ⟨no_hnf_of_bot (.app (pure_e i) pSx) (fold_e_app i pSx),
+    no_hnf_of_bot (.app (.app (pure_x _) pcx) pex)
+      (fold_bot_app (fold_x_app _ pcx) pex),
+    no_hnf_of_bot pex (fold_e_app j (pure_x _)),
+    no_hnf_of_bot (.app (pure_e i) (pure_V j)) (fold_e_app i (pure_V j)),
+    no_hnf_of_bot (.app (.app (pure_U j) pcU) pSaVU)
+      (fold_bot_app (fold_bot_app (fold_U j) pcU) pSaVU),
+    no_hnf_of_bot pSaVU h7,
+    no_hnf_of_bot (pure_Wj j) (fold_Wj j)⟩
+
+/-! ## No normal form -/
+
+/-- Every weak reduct of `S a b` is `S a' b'` with `a ↠ a'` and `b ↠ b'`. -/
+theorem wsteps_S2_args {a b w : Term} (h : WSteps (S ⬝ a ⬝ b) w) :
+    ∃ a' b', w = S ⬝ a' ⬝ b' ∧ WSteps a a' ∧ WSteps b b' := by
+  generalize he : S ⬝ a ⬝ b = s at h
+  induction h generalizing a b with
+  | refl => exact ⟨a, b, he.symm, .refl a, .refl b⟩
+  | step s _ ih =>
+    subst he
+    cases s with
+    | left _ h =>
+      cases h with
+      | left _ h => cases h
+      | right _ h =>
+        obtain ⟨a', b', hw, ha, hb⟩ := ih rfl
+        exact ⟨a', b', hw, .step h ha, hb⟩
+    | right _ h =>
+      obtain ⟨a', b', hw, ha, hb⟩ := ih rfl
+      exact ⟨a', b', hw, ha, .step h hb⟩
+
+theorem normal_whnf {n : Term} (hn : InfNF.Normal n) : Whnf n := by
+  rcases progress n with hw | ⟨u, hs⟩
+  · exact hw
+  · exact absurd hs.weak (hn u)
+
+/-- **`B` has no normal form.** -/
+theorem B_no_nf : ¬ ∃ n, WSteps B n ∧ InfNF.Normal n := by
+  rintro ⟨n, hs, hn⟩
+  obtain ⟨v, he, _⟩ := eval_back hs ⟨Steps.refl n, normal_whnf hn⟩
+  exact B_diverges v he
+
+/-- **`S A B` has no normal form.** -/
+theorem SAB_no_nf : ¬ ∃ n, WSteps (S ⬝ A ⬝ B) n ∧ InfNF.Normal n := by
+  rintro ⟨n, hs, hn⟩
+  obtain ⟨a', b', rfl, _, hb⟩ := wsteps_S2_args hs
+  exact B_no_nf ⟨b', hb, fun u h => hn _ (.right _ h)⟩
+
+/-- **`W` has no normal form** (Church–Rosser). -/
+theorem W_no_nf : ¬ ∃ n, WSteps W n ∧ InfNF.Normal n := by
+  rintro ⟨n, hs, hn⟩
+  obtain ⟨w, h1, h2⟩ := church_rosser hs W_steps.weak
+  have e : w = n := NoImp.normal_wsteps hn h1
+  subst e
+  exact SAB_no_nf ⟨w, h2, hn⟩
 
 end SmallestDivergent
