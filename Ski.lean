@@ -175,6 +175,7 @@ import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.Routing
 import Ski.ColourOrd
+import Ski.PrefixThm
 import Ski.Graph
 import Ski.RWMem
 import Ski.GraphMem

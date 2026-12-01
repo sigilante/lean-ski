@@ -367,6 +367,7 @@ import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.Routing
 import Ski.ColourOrd
+import Ski.PrefixThm
 
 /-!
 # The audit manifest — build-enforced
@@ -2529,3 +2530,55 @@ open Ski.Audit
       PureSBasics.Open.VSteps (ColourOrd.apps t Ds) u →
         ∃ u', ColourOrd.erase u' = u ∧ ColourOrd.LSteps (ColourOrd.block t Ds) u' ∧ ColourOrd.Nodes ColourOrd.Ord u' -/
 #guard_msgs in #check @ColourOrd.block_ord_erase
+
+-- Prefix theorem: unfired data act as variables (notes/UNIV-FIRED-LAW.md §2.4, Wizard item 4)
+#audit_clean
+  ColourOrd.LStepLe ColourOrd.LStepsLe ColourOrd.LStepLe.toLStep ColourOrd.LStepsLe.toLSteps ColourOrd.lowS ColourOrd.lowS_of_step ColourOrd.paint_not_lowS ColourOrd.Proj ColourOrd.vsubst ColourOrd.proj_erase ColourOrd.proj_app_inv ColourOrd.proj_S_inv ColourOrd.proj_step ColourOrd.proj_steps ColourOrd.proj_paint ColourOrd.blockAux_append ColourOrd.proj_fired ColourOrd.proj_unfired ColourOrd.boxData ColourOrd.proj_start ColourOrd.prefix_proj ColourOrd.apps_vc ColourOrd.range'_sorted ColourOrd.prefix_good ColourOrd.prefix_w_nob
+
+/-- info: @ColourOrd.prefix_proj : ∀ {t : PureSBasics.Open.VTerm} {As Bs : List PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    (∀ (D : PureSBasics.Open.VTerm), D ∈ As → Routing.vc D = true) →
+      ∀ {u : ColourOrd.LTerm},
+        ColourOrd.LStepsLe As.length (ColourOrd.block t (As ++ Bs)) u →
+          ∃ V,
+            PureSBasics.Open.VSteps
+                (PureSBasics.Open.vapps (ColourOrd.apps t As) (List.range' (As.length + 1) Bs.length)) V ∧
+              ColourOrd.Proj As.length (ColourOrd.boxData (As.length + 1) Bs) V u -/
+#guard_msgs in #check @ColourOrd.prefix_proj
+
+/-- info: @ColourOrd.prefix_good : ∀ {t : PureSBasics.Open.VTerm} {As Bs : List PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    (∀ (D : PureSBasics.Open.VTerm), D ∈ As → Routing.vc D = true) →
+      ∀ {u : ColourOrd.LTerm},
+        ColourOrd.LStepsLe As.length (ColourOrd.block t (As ++ Bs)) u →
+          ∃ V,
+            ColourOrd.Proj As.length (ColourOrd.boxData (As.length + 1) Bs) V u ∧
+              ColourOrd.erase u = ColourOrd.vsubst (ColourOrd.boxData (As.length + 1) Bs) V ∧
+                PureSBasics.Open.VSteps
+                    (PureSBasics.Open.vapps (ColourOrd.apps t As) (List.range' (As.length + 1) Bs.length)) V ∧
+                  Routing.Nodes Routing.Good V ∧ Routing.Nodes Routing.Dom V -/
+#guard_msgs in #check @ColourOrd.prefix_good
+
+/-- info: @ColourOrd.prefix_w_nob : ∀ {t : PureSBasics.Open.VTerm} {As Bs : List PureSBasics.Open.VTerm},
+  Routing.vc t = true →
+    (∀ (D : PureSBasics.Open.VTerm), D ∈ As → Routing.vc D = true) →
+      ∀ {u : ColourOrd.LTerm},
+        ColourOrd.LStepsLe As.length (ColourOrd.block t (As ++ Bs)) u →
+          ∃ V,
+            ColourOrd.Proj As.length (ColourOrd.boxData (As.length + 1) Bs) V u ∧
+              ∀ {f a : PureSBasics.Open.VTerm},
+                Routing.Sub (f.app a) V →
+                  Routing.isV a = false →
+                    (∀ {p : PureSBasics.Open.VTerm},
+                        Routing.Item p f → ∀ (n : Nat), 0 < PureSBasics.Open.occ n p → 0 < PureSBasics.Open.occ n a) ∧
+                      ∀ (v : Nat), f = PureSBasics.Open.VTerm.var v → 0 < PureSBasics.Open.occ v a -/
+#guard_msgs in #check @ColourOrd.prefix_w_nob
+
+/-- info: @ColourOrd.proj_step : ∀ {m : Nat} {σ : Nat → PureSBasics.Open.VTerm} {u u' : ColourOrd.LTerm},
+  ColourOrd.LStepLe m u u' →
+    ∀ {V : PureSBasics.Open.VTerm},
+      ColourOrd.Proj m σ V u → ∃ V', PureSBasics.Open.VStep V V' ∧ ColourOrd.Proj m σ V' u' -/
+#guard_msgs in #check @ColourOrd.proj_step
+
+/-- info: 'ColourOrd.prefix_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ColourOrd.prefix_good
