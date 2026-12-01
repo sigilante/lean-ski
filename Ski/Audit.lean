@@ -2580,5 +2580,11 @@ open Ski.Audit
       ColourOrd.Proj m σ V u → ∃ V', PureSBasics.Open.VStep V V' ∧ ColourOrd.Proj m σ V' u' -/
 #guard_msgs in #check @ColourOrd.proj_step
 
+/-- info: @ColourOrd.proj_steps : ∀ {m : Nat} {σ : Nat → PureSBasics.Open.VTerm} {u u' : ColourOrd.LTerm},
+  ColourOrd.LStepsLe m u u' →
+    ∀ {V : PureSBasics.Open.VTerm},
+      ColourOrd.Proj m σ V u → ∃ V', PureSBasics.Open.VSteps V V' ∧ ColourOrd.Proj m σ V' u' -/
+#guard_msgs in #check @ColourOrd.proj_steps
+
 /-- info: 'ColourOrd.prefix_good' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ColourOrd.prefix_good
