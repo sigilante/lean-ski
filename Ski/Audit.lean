@@ -368,6 +368,7 @@ import Ski.FireSkip
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
+import Ski.Opaque
 
 /-!
 # The audit manifest — build-enforced
@@ -2588,3 +2589,44 @@ open Ski.Audit
 
 /-- info: 'ColourOrd.prefix_good' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ColourOrd.prefix_good
+
+-- Opaque Lemma: contexts see an hnf-less term only through one bit (notes/UNIV-R3-R4P.md §3, Wizard item 1)
+#audit_clean
+  Opaque.Ctx Opaque.Ctx.fill Opaque.Ctx.toTerm Opaque.Ctx.hd Opaque.Ctx.spine Opaque.cstep Opaque.crun Opaque.cseat Opaque.FireM Opaque.Fire Opaque.E Opaque.H Opaque.EC Opaque.HC Opaque.args_fill_S Opaque.args_fill_hd Opaque.cstep_fill Opaque.crun_fill Opaque.toTerm_fill Opaque.Sub Opaque.sub_fill Opaque.Normal Opaque.Normal.sub Opaque.PureS.sub Opaque.isHnf_of_normal Opaque.sub_hasHnf Opaque.fill_ne Opaque.pure_foldl Opaque.len_of_no_hnf Opaque.eternal_of_no_hnf Opaque.fireM_append Opaque.E.cons Opaque.H.cons Opaque.fire_frame_fwd Opaque.fire_frame Opaque.opaque_lemma Opaque.nerode Opaque.least_aux Opaque.fire_F_iff
+
+/-- info: @Opaque.opaque_lemma : ∀ {M t : _root_.Term},
+  Opaque.Normal M →
+    HnfS.PureS M →
+      HnfS.PureS t →
+        ¬HnfS.HasHnf t →
+          ∀ (C : Opaque.Ctx), Opaque.Fire M (Opaque.Ctx.fill t C) ↔ Opaque.EC M C ∨ Opaque.HC C ∧ Opaque.Fire M t -/
+#guard_msgs in #check @Opaque.opaque_lemma
+
+/-- info: @Opaque.fire_frame : ∀ {M t : _root_.Term},
+  Opaque.Normal M →
+    HnfS.PureS M →
+      HnfS.PureS t →
+        ¬HnfS.HasHnf t →
+          ∀ (l : List Opaque.Ctx),
+            Opaque.FireM M (List.map (Opaque.Ctx.fill t) l) ↔ Opaque.E M l ∨ Opaque.H l ∧ Opaque.FireM M (S10.args t) -/
+#guard_msgs in #check @Opaque.fire_frame
+
+/-- info: @Opaque.nerode : ∀ {M t₁ t₂ : _root_.Term},
+  Opaque.Normal M →
+    HnfS.PureS M →
+      HnfS.PureS t₁ →
+        ¬HnfS.HasHnf t₁ →
+          HnfS.PureS t₂ →
+            ¬HnfS.HasHnf t₂ →
+              ((∀ (C : Opaque.Ctx), Opaque.Fire M (Opaque.Ctx.fill t₁ C) ↔ Opaque.Fire M (Opaque.Ctx.fill t₂ C)) ↔
+                (Opaque.Fire M t₁ ↔ Opaque.Fire M t₂)) -/
+#guard_msgs in #check @Opaque.nerode
+
+/-- info: @Opaque.eternal_of_no_hnf : ∀ {t : _root_.Term}, HnfS.PureS t → ¬HnfS.HasHnf t → S10.Eternal (S10.args t) -/
+#guard_msgs in #check @Opaque.eternal_of_no_hnf
+
+/-- info: Opaque.fire_F_iff : ∀ (t : _root_.Term), FireSkip.Fire t ↔ Opaque.Fire S10.F t -/
+#guard_msgs in #check @Opaque.fire_F_iff
+
+/-- info: 'Opaque.opaque_lemma' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Opaque.opaque_lemma

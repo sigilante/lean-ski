@@ -176,6 +176,7 @@ import Ski.FireSkip
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
+import Ski.Opaque
 import Ski.Graph
 import Ski.RWMem
 import Ski.GraphMem
