@@ -2592,7 +2592,7 @@ open Ski.Audit
 
 -- Opaque Lemma: contexts see an hnf-less term only through one bit (notes/UNIV-R3-R4P.md §3, Wizard item 1)
 #audit_clean
-  Opaque.Ctx Opaque.Ctx.fill Opaque.Ctx.toTerm Opaque.Ctx.hd Opaque.Ctx.spine Opaque.cstep Opaque.crun Opaque.cseat Opaque.FireM Opaque.Fire Opaque.E Opaque.H Opaque.EC Opaque.HC Opaque.args_fill_S Opaque.args_fill_hd Opaque.cstep_fill Opaque.crun_fill Opaque.toTerm_fill Opaque.Sub Opaque.sub_fill Opaque.Normal Opaque.Normal.sub Opaque.PureS.sub Opaque.isHnf_of_normal Opaque.sub_hasHnf Opaque.fill_ne Opaque.pure_foldl Opaque.len_of_no_hnf Opaque.eternal_of_no_hnf Opaque.fireM_append Opaque.E.cons Opaque.H.cons Opaque.fire_frame_fwd Opaque.fire_frame Opaque.opaque_lemma Opaque.nerode Opaque.least_aux Opaque.fire_F_iff
+  Opaque.Ctx Opaque.Ctx.fill Opaque.Ctx.toTerm Opaque.Ctx.hd Opaque.Ctx.spine Opaque.cstep Opaque.crun Opaque.cseat Opaque.FireM Opaque.Fire Opaque.E Opaque.H Opaque.EC Opaque.HC Opaque.args_fill_S Opaque.args_fill_hd Opaque.cstep_fill Opaque.crun_fill Opaque.toTerm_fill Opaque.Sub Opaque.sub_fill Opaque.Normal Opaque.Normal.sub Opaque.PureS.sub Opaque.isHnf_of_normal Opaque.sub_hasHnf Opaque.fill_ne Opaque.pure_foldl Opaque.len_of_no_hnf Opaque.eternal_of_no_hnf Opaque.fireM_append Opaque.E.cons Opaque.H.cons Opaque.fire_frame_fwd Opaque.fire_frame Opaque.opaque_lemma Opaque.nerode Opaque.least_aux Opaque.fire_F_iff Opaque.exists_pure_no_hnf
 
 /-- info: @Opaque.opaque_lemma : ∀ {M t : _root_.Term},
   Opaque.Normal M →
@@ -2627,6 +2627,9 @@ open Ski.Audit
 
 /-- info: Opaque.fire_F_iff : ∀ (t : _root_.Term), FireSkip.Fire t ↔ Opaque.Fire S10.F t -/
 #guard_msgs in #check @Opaque.fire_F_iff
+
+/-- info: Opaque.exists_pure_no_hnf : ∃ t, HnfS.PureS t ∧ ¬HnfS.HasHnf t -/
+#guard_msgs in #check @Opaque.exists_pure_no_hnf
 
 /-- info: 'Opaque.opaque_lemma' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Opaque.opaque_lemma

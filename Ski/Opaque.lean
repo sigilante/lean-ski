@@ -1,4 +1,5 @@
 import Ski.FireSkip
+import Ski.Lock1Tables
 open Term HnfS S10
 
 /-!
@@ -410,5 +411,11 @@ theorem fire_F_iff (t : Term) : FireSkip.Fire t ↔ Fire F t := by
       · intro j hj l'' hl hs'
         exact hq j hj ((e j l'' hl).1 hs')
     · exact absurd hk (hq k (Nat.le_refl k))
+
+/-- **Non-vacuity.** The hypotheses of `opaque_lemma` can be met: `U_0 U_0`
+    (`Lock1Tables.Ufam`) is a closed pure-S term with no head normal form. -/
+theorem exists_pure_no_hnf : ∃ t : Term, PureS t ∧ ¬ HasHnf t :=
+  ⟨Lock1Tables.Ufam 0 ⬝ Lock1Tables.Ufam 0,
+    PureS.app (Lock1Tables.pure_Ufam 0) (Lock1Tables.pure_Ufam 0), Lock1Tables.F1 0 0⟩
 
 end Opaque
