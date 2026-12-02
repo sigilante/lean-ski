@@ -369,6 +369,7 @@ import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
 import Ski.Opaque
+import Ski.FinBT
 
 /-!
 # The audit manifest — build-enforced
@@ -2633,3 +2634,8 @@ open Ski.Audit
 
 /-- info: 'Opaque.opaque_lemma' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Opaque.opaque_lemma
+
+-- Half (A) of the FIN_BT structure theorem: if the 226-state S-algebra M_d rejects a closed pure-S term, its Böhm tree is not finite (MD.half_a); M_d is an S-model on all 226^3 triples (MD.md_slaw) with S1's blocks as a quotient (MD.md_block); table conditions kernel-checked in FinBTK/* (MD.checks); premise S1 (HnfSound.sound)
+#audit_clean MD.checks MD.md_slaw MD.md_wsteps MD.md_block MD.half_a
+#audit_clean MD.allB_spec MD.force_eq MD.chunk_get MD.colsIn_spec MD.rows_len MD.acc1B_eq MD.botB_eq MD.phi0 MD.slawChunk_all MD.closedRow_all MD.acc2Row_all MD.homRow_all MD.colsRow_all
+#audit_clean MD.τ_lt MD.col_eq MD.slaw MD.hom MD.acc_s MD.acc_one MD.acc_two MD.acc_bot MD.foldM_lt MD.wstep_foldM MD.wsteps_pure MD.wsteps_foldM MD.fold_eq MD.rejected_hasHnf MD.half_a_of
