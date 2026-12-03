@@ -24,19 +24,13 @@ rewritten body.  **Every step of `P` is matched by a run of `P'`**
 (`sim_group`), and composed with `simulation_steps` for `P'`, by weak
 reduction of the compiled term (`simulation_groups`).
 
-The hypothesis `Desugars P P' Gs` says how the two programs correspond.  It
-is stated, not derived from `groupEqns`: tying it to the front end's output
-for a given source file is a check by evaluation, as `fixedCheck` is for
-`Fixed`, and is not done here.  Three things are therefore open:
-
-- `Desugars` and `Fixed P'` are not established for any source file;
-- `P` holds each member in the normal form of `FEqn.member`, with a
-  self-recursive member's own name a global.  That this agrees with the
-  equation as `dEqn` lowers it (its self-reference a variable, stepped by
-  `SStep.fix`) is not proved;
-- `R` is the identity on first-order data, so a run of `P` to a datum gives
-  a reduction of the compiled term to that datum's Scott term; the lemma
-  is not stated.
+The hypothesis `Desugars P P' Gs` says how the two programs correspond.
+`Ski/SimFront.lean` decides it, and `Fixed P'`, for a source file, and
+gives the consequence for data (`datum_run`).  One thing is open: `P` holds
+each member of a group in the normal form of `FEqn.member`, a renaming of
+variables (`shift1`) or, for a self-recursive member, its own name written
+as a global (`unself`).  That this agrees with the equation as `dEqn`
+lowers it is not proved.
 -/
 
 namespace SimGroup

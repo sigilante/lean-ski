@@ -202,6 +202,8 @@ import Ski.CostAdd
 import Ski.BridgeA
 import Ski.SourceEval
 import Ski.SimGroup
+import Ski.SimFront
+import Ski.Front0Text
 import Ski.SourceJoy
 import Ski.SourceRun
 import Ski.Adequacy
