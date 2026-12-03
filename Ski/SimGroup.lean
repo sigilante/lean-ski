@@ -27,7 +27,16 @@ reduction of the compiled term (`simulation_groups`).
 The hypothesis `Desugars P P' Gs` says how the two programs correspond.  It
 is stated, not derived from `groupEqns`: tying it to the front end's output
 for a given source file is a check by evaluation, as `fixedCheck` is for
-`Fixed`, and is not done here.
+`Fixed`, and is not done here.  Three things are therefore open:
+
+- `Desugars` and `Fixed P'` are not established for any source file;
+- `P` holds each member in the normal form of `FEqn.member`, with a
+  self-recursive member's own name a global.  That this agrees with the
+  equation as `dEqn` lowers it (its self-reference a variable, stepped by
+  `SStep.fix`) is not proved;
+- `R` is the identity on first-order data, so a run of `P` to a datum gives
+  a reduction of the compiled term to that datum's Scott term; the lemma
+  is not stated.
 -/
 
 namespace SimGroup
@@ -69,10 +78,11 @@ structure GrpOK (P P' : Nm → Option GDef) (G : Grp) : Prop where
     P' (G.code j) = some (.eqn ⟨0 :: ps, none, b.gsub G.sels⟩)
 
 /-- **`P'` is `P` with each group of `Gs` replaced by its equations**: every
-    name is defined alike in both, or is a member of a group. -/
+    name `P` defines is defined alike in `P'`, or is a member of a group.
+    `P` need not define the groups' own equations. -/
 structure Desugars (P P' : Nm → Option GDef) (Gs : Grp → Prop) : Prop where
   ok : ∀ G, Gs G → GrpOK P P' G
-  cls : ∀ n, P' n = P n ∨ ∃ G s, Gs G ∧ G.sels.lookup n = some s
+  cls : ∀ n d, P n = some d → P' n = some d ∨ ∃ G s, Gs G ∧ G.sels.lookup n = some s
 
 /-- **The relation**: a term of `P` and a term of `P'` that stands for it. -/
 inductive R (Gs : Grp → Prop) : Cl → Cl → Prop
@@ -418,9 +428,9 @@ theorem sim_group (hD : Desugars P P' Gs) {c c1 : Cl} (hs : SStep P c c1) :
     cases h.2.1 with
     | gref _ =>
       rw [h.1]
-      cases hD.cls n with
+      cases hD.cls n _ hP with
       | inl e =>
-        exact ⟨_, .single (.delta (e.trans hP) hl'), inst_R (R.override R.junk h.2.2) _ _ _⟩
+        exact ⟨_, .single (.delta e hl'), inst_R (R.override R.junk h.2.2) _ _ _⟩
       | inr hm =>
         cases hm with | intro G hm => cases hm with | intro s hm =>
         cases (hD.ok G hm.1).mem n s hm.2 with | intro j hmem =>
@@ -446,9 +456,9 @@ theorem sim_group (hD : Desugars P P' Gs) {c c1 : Cl} (hs : SStep P c c1) :
     cases h.2.1 with
     | gref _ =>
       rw [h.1]
-      cases hD.cls n with
+      cases hD.cls n _ hP with
       | inl e =>
-        exact ⟨_, .single (.fix (e.trans hP) hl'),
+        exact ⟨_, .single (.fix e hl'),
           inst_R (R.override R.junk (.cons (.gref n) h.2.2)) _ _ _⟩
       | inr hm =>
         cases hm with | intro G hm => cases hm with | intro s' hm =>
@@ -467,9 +477,9 @@ theorem sim_group (hD : Desugars P P' Gs) {c c1 : Cl} (hs : SStep P c c1) :
     cases h.2.1 with
     | gref _ =>
       rw [h.1, h'.1]
-      cases hD.cls n with
+      cases hD.cls n _ hP with
       | inl e =>
-        exact ⟨_, .single (.ctor (e.trans hP) hj (h'.2.1.length.symm.trans hf)
+        exact ⟨_, .single (.ctor e hj (h'.2.1.length.symm.trans hf)
             (h'.2.2.length.symm.trans hk)),
           R.apps (All2.getD (.const K) h'.2.2 j) h'.2.1⟩
       | inr hm =>
