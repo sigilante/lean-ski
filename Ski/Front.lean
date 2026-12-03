@@ -46,7 +46,7 @@ inlined as its level-0 term and quoted; `?^/a/b` is the `Scry` leaf
 applied to the path `Cons A (Cons B Nil)`.  Refused, as `skijack`
 refuses them: a qualified name where it is compiled, a bare number, an
 applied capturing macro (`:=!`), a path payload, and a program with an
-unresolved name, mutual recursion, a name, type or core defined twice, a
+unresolved name, a name, type or core defined twice, a
 macro applied to too few arguments or without a fixpoint, an expression
 nested deeper than 256, or a level-1 declaration without the types it
 needs.
@@ -335,6 +335,8 @@ structure Eqn where
   body : Expr
   core : Option Nm
   sibs : List Nm
+  /-- Written `name := e`, a definition: it may not be recursive. -/
+  isDef : Bool
 
 inductive Decl
   | ty (d : TypeDecl)
@@ -676,13 +678,13 @@ def pDecl (ar : Nm → Option Nat) (f : Nat) (ts : List Tok) : Option (Decl × L
       if endDecl rest then
         match e with
         | .quote .. | .run .. | .nslit _ => some (.qdef n e, rest)
-        | _ => some (.eqn ⟨n, n, [], e, none, []⟩, rest)
+        | _ => some (.eqn ⟨n, n, [], e, none, [], true⟩, rest)
       else none
     | none => none
   | some (n :: ps, .eq :: r) =>
     match pExpr ar false f r with
     | some (e, rest) =>
-      if endDecl rest then some (.eqn ⟨n, n, ps, e, none, []⟩, rest) else none
+      if endDecl rest then some (.eqn ⟨n, n, ps, e, none, [], false⟩, rest) else none
     | none => none
   | _ => none
 
@@ -1136,7 +1138,7 @@ def generate (ds : List Decl) : Option (List Decl) :=
           if isInterp o eqs then (fillCore o lt ps eqs).map (Decl.core c ps ·) else some d
         | _ => some d
       (ds.mapM fill).map fun l =>
-        l ++ extra.map fun (n, ps, b) => Decl.eqn ⟨n, n, ps, b, none, []⟩
+        l ++ extra.map fun (n, ps, b) => Decl.eqn ⟨n, n, ps, b, none, [], false⟩
 
 /-- **Reading a file**: parsing, then generation. -/
 def readWith (u : Bool) (src : List Nat) : Option (List Decl) := (parseWith u src).bind generate
@@ -1314,7 +1316,7 @@ def types : List Decl → List TypeDecl
   | _ :: ds => types ds
 
 def coreEqns (c : Nm) (ps : List Nm) (eqs : List (Nm × List Nm × Expr)) : List Eqn :=
-  eqs.map fun (n, qs, b) => ⟨c ++ [46] ++ n, n, ps ++ qs, b, some c, eqs.map (·.1)⟩
+  eqs.map fun (n, qs, b) => ⟨c ++ [46] ++ n, n, ps ++ qs, b, some c, eqs.map (·.1), false⟩
 
 def eqns : List Decl → List Eqn
   | [] => []
@@ -1409,6 +1411,148 @@ def passes : Nat → List (Nm × Term) → List (Nm × FEqn) → List (Nm × FEq
     let r := pass done es
     passes k r.2 r.1
 
+-- ---------------------------------------------------------------------------
+-- Mutual recursion (`expand.py`, pass 4; `docs/SKIJACK-0.md` §4)
+-- ---------------------------------------------------------------------------
+
+/-- A group member's body, its globals resolved: the variable `0` is the
+    group, a member's name is its projection from the group (`sel 0`), a
+    self-recursive member's own self-reference (its variable `0`) likewise,
+    and every other variable moves up by `sh` (`1` for a member lowered
+    without a self-parameter, so that `0` is free for the group). -/
+def CSrc.resolveG (env : Nm → Term) (sels : List (Nm × Term)) (self : Option Term) (sh : Nat) :
+    CSrc → Src
+  | .glob n =>
+    match sels.lookup n with
+    | some st => .app (.glob st) (.var 0)
+    | none => .glob (env n)
+  | .var x =>
+    match self, x with
+    | some st, 0 => .app (.glob st) (.var 0)
+    | _, _ => .var (x + sh)
+  | .app f a => .app (f.resolveG env sels self sh) (a.resolveG env sels self sh)
+  | .lam x b => .lam (x + sh) (b.resolveG env sels self sh)
+
+/-- `pick_j x0 … x(n-1) = x_j`. -/
+def pickT (n j : Nat) : Term := toTerm (absNF (List.range n) (.var j))
+
+/-- `sel_j t = t pick_j`. -/
+def selT (n j : Nat) : Term := toTerm (absNF [0] (.var 0 ⬝ₒ (pickT n j).toO))
+
+/-- `tuple x0 … x(n-1) c = c x0 … x(n-1)`. -/
+def tupleT (n : Nat) : Term :=
+  toTerm (absNF (List.range (n + 1)) (appL (.var n) ((List.range n).map .var)))
+
+/-- Member `j`'s code: its body abstracted over the group, then its
+    parameters. -/
+def codeT (env : Nm → Term) (sels : List (Nm × Term)) (j : Nat) (e : FEqn) : Term :=
+  match e.self with
+  | some _ =>
+    toTerm (compDefF (0 :: e.params)
+      (e.body.resolveG env sels (some (selT sels.length j)) 0))
+  | none =>
+    toTerm (compDefF (0 :: e.params.map (· + 1)) (e.body.resolveG env sels none 1))
+
+/-- **A group of mutually recursive equations**, compiled: one fixpoint for
+    all of them.  `gen t = tuple (code_0 t) … (code_(n-1) t)`, the group is
+    `Y gen`, and member `j` is `sel_j` of the group. -/
+def compileGroup (env : Nm → Term) (ms : List (Nm × FEqn)) : List (Nm × Term) :=
+  let n := ms.length
+  let sels := List.zipWith (fun j p => (p.1, selT n j)) (List.range n) ms
+  let codes := List.zipWith (fun j p => codeT env sels j p.2) (List.range n) ms
+  let gen := toTerm (absNF [0] (appL (tupleT n).toO (codes.map fun c => c.toO ⬝ₒ .var 0)))
+  let grp := Ycomb ⬝ gen
+  sels.map fun p => (p.1, p.2 ⬝ grp)
+
+/-- Everything reachable from `todo` in the graph `g`, marked in `seen`. -/
+def reachIx (g : Array (List Nat)) : Nat → List Nat → Array Bool → Array Bool
+  | 0, _, seen => seen
+  | _, [], seen => seen
+  | k + 1, v :: todo, seen =>
+    if seen.getD v true then reachIx g k todo seen
+    else reachIx g k (g.getD v [] ++ todo) (seen.setIfInBounds v true)
+
+/-- Follow each node's first edge `k` times; `none` at a node with none. -/
+def walkIx (g : Array (List Nat)) : Nat → Nat → Option Nat
+  | 0, v => some v
+  | k + 1, v =>
+    match g.getD v [] with
+    | [] => none
+    | w :: _ => walkIx g k w
+
+/-- The pending equations' graph: for each, the pending equations its body
+    names, by position. -/
+def pendGraph (pend : List (Nm × FEqn)) : Array (List Nat) :=
+  let names := pend.map (·.1)
+  (pend.map fun p => (p.2.body.globs.filterMap fun g =>
+    let i := names.idxOf g
+    if i < names.length then some i else none).eraseDups).toArray
+
+/-- The graph with its edges reversed. -/
+def revGraph (g : Array (List Nat)) : Array (List Nat) :=
+  (List.range g.size).foldl
+    (fun r v => (g.getD v []).foldl (fun r w => r.setIfInBounds w (v :: r.getD w [])) r)
+    (Array.replicate g.size [])
+
+/-- The first group of mutually recursive pending equations whose other
+    globals all resolve: its positions, in order.  From each pending
+    equation in turn, follow first edges into a cycle, take that cycle's
+    strongly connected component, and keep it if nothing else it names is
+    pending.  Every such group is found from its own members, since all
+    their pending edges stay inside it.  A group that holds a definition
+    (`name := e`, in `defs`) is no group: only an equation may recur. -/
+def findGroup (defs : List Nm) (done : List (Nm × Term)) (pend : List (Nm × FEqn)) :
+    Option (List Nat) :=
+  let g := pendGraph pend
+  let r := revGraph g
+  let n := g.size
+  let edges := (List.range n).foldl (fun k v => k + (g.getD v []).length) 0
+  let fuel := edges + n + 1
+  let names := pend.map (·.1)
+  let rec go : List Nat → List Nat → Option (List Nat)
+    | [], _ => none
+    | s :: rest, tried =>
+      match walkIx g n s with
+      | none => go rest tried
+      | some c =>
+        if tried.contains c then go rest tried
+        else
+          let fw := reachIx g fuel (g.getD c []) (Array.replicate n false)
+          let bw := reachIx r fuel (r.getD c []) (Array.replicate n false)
+          let scc := (List.range n).filter fun v => fw.getD v false && bw.getD v false
+          let ms := scc.filterMap fun v => pend[v]?
+          let inside := scc.filterMap fun v => names[v]?
+          if scc.length ≥ 2 && inside.all (fun x => !defs.contains x) &&
+              ms.all (fun p => p.2.body.globs.all fun x =>
+              inside.contains x || (resolveIn done x).isSome) then some scc
+          else go rest (scc ++ tried)
+  go (List.range n) []
+
+/-- The names that may not recur: each definition `name := e`, and each
+    core's name, which stands for its `loop`.  `skijack` refuses a cycle
+    through either. -/
+def defNames (ds : List Decl) : List Nm :=
+  ((eqns ds).filterMap fun e => if e.isDef then some e.name else none) ++
+    ds.filterMap fun d => match d with | .core c _ _ => some c | _ => none
+
+/-- `passes`, then each group of mutually recursive equations that has
+    become compilable, then `passes` again, until none is left. -/
+def passesG (defs : List Nm) :
+    Nat → List (Nm × Term) → List (Nm × FEqn) → List (Nm × FEqn) × List (Nm × Term)
+  | 0, done, es => (es, done)
+  | k + 1, done, es =>
+    let r := passes (es.length + 1) done es
+    if r.1.isEmpty then r
+    else
+      match findGroup defs r.2 r.1 with
+      | none => r
+      | some scc =>
+        let ms := scc.filterMap fun v => r.1[v]?
+        let env := fun g => (resolveIn r.2 g).getD K
+        let rest := (List.zip (List.range r.1.length) r.1).filterMap fun p =>
+          if scc.contains p.1 then none else some p.2
+        passesG defs k (r.2 ++ compileGroup env ms) rest
+
 /-- A file's globals to compile: its equations, macros expanded, lowered; the prelude it does
     not redefine, and each interpreter core's name for its `loop`. -/
 def fileFEqns (ds : List Decl) : Option (List (Nm × FEqn)) :=
@@ -1419,7 +1563,8 @@ def fileFEqns (ds : List Decl) : Option (List (Nm × FEqn)) :=
     ds.filterMap (fun d => match d with | .qdef n _ => some n | _ => none)
   let cores := ds.filterMap fun d => match d with | .core c _ eqs => some (c, eqs.map (·.1)) | _ => none
   let ms := macrosOf ds
-  match es.mapM (fun e => (e.expand ms).bind fun e' => (dEqn tys e').map fun fe => (e.name, fe)) with
+  match es.mapM (fun e => (e.expand ms).bind fun e' => ((dEqn tys e').bind fun fe =>
+      if e.isDef && fe.self.isSome then none else some fe).map fun fe => (e.name, fe)) with
   | none => none
   | some fes =>
     let loops := (ds.filterMap fun d =>
@@ -1615,12 +1760,12 @@ structure Run where
 /-- One level-1 declaration in pass 6a: a namespace literal or a datum is
     compiled and joins the environment, and the pending equations are
     retried; a run's datum is compiled and kept. -/
-def step1 (q : QCtx) (hitNt : Option (Term × Term))
+def step1 (defs : List Nm) (q : QCtx) (hitNt : Option (Term × Term))
     (st : List (Nm × FEqn) × List (Nm × Term) × List Run) (d : Nm × Expr) :
     Option (List (Nm × FEqn) × List (Nm × Term) × List Run) :=
   let (pend, done, runs) := st
   let join := fun (t : Term) =>
-    let r := passes (pend.length + 1) (done ++ [(d.1, t)]) pend
+    let r := passesG defs (pend.length + 1) (done ++ [(d.1, t)]) pend
     (r.1, r.2, runs)
   match d.2 with
   | .nslit facts =>
@@ -1665,8 +1810,8 @@ def level1 (ds : List Decl) (tys : List TypeDecl) (pend : List (Nm × FEqn))
           match (allCtorTerms tys).lookup h, (allCtorTerms tys).lookup n with
           | some ht, some nt => some (ht, nt)
           | _, _ => none
-        (qs.foldlM (step1 q hitNt) (pend, done, [])).map fun st =>
-          let r := passes (st.1.length + 1) st.2.1 st.1
+        (qs.foldlM (step1 (defNames ds) q hitNt) (pend, done, [])).map fun st =>
+          let r := passesG (defNames ds) (st.1.length + 1) st.2.1 st.1
           (r.1, r.2, st.2.2)
       | _, _ => none
   | _ => none
@@ -1746,7 +1891,8 @@ def compileDecls (ds : List Decl) : Option (List (Nm × Term) × List (Nm × Ter
   | none => none
   | some fes =>
     let tys := types ds
-    let r := passes (fes.length + 1) (allCtorTerms tys) fes
+    let defs := defNames ds
+    let r := passesG defs (fes.length + 1) (allCtorTerms tys) fes
     let qs := ds.filterMap fun d => match d with | .qdef n e => some (n, e) | _ => none
     let l1 := if qs.isEmpty then some (r.1, r.2, []) else level1 ds tys r.1 r.2 qs
     match l1 with
