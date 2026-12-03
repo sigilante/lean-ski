@@ -1528,6 +1528,13 @@ def findGroup (defs : List Nm) (done : List (Nm × Term)) (pend : List (Nm × FE
           else go rest (scc ++ tried)
   go (List.range n) []
 
+/-- The names that may not recur: each definition `name := e`, and each
+    core's name, which stands for its `loop`.  `skijack` refuses a cycle
+    through either. -/
+def defNames (ds : List Decl) : List Nm :=
+  ((eqns ds).filterMap fun e => if e.isDef then some e.name else none) ++
+    ds.filterMap fun d => match d with | .core c _ _ => some c | _ => none
+
 /-- `passes`, then each group of mutually recursive equations that has
     become compilable, then `passes` again, until none is left. -/
 def passesG (defs : List Nm) :
@@ -1753,12 +1760,12 @@ structure Run where
 /-- One level-1 declaration in pass 6a: a namespace literal or a datum is
     compiled and joins the environment, and the pending equations are
     retried; a run's datum is compiled and kept. -/
-def step1 (q : QCtx) (hitNt : Option (Term × Term))
+def step1 (defs : List Nm) (q : QCtx) (hitNt : Option (Term × Term))
     (st : List (Nm × FEqn) × List (Nm × Term) × List Run) (d : Nm × Expr) :
     Option (List (Nm × FEqn) × List (Nm × Term) × List Run) :=
   let (pend, done, runs) := st
   let join := fun (t : Term) =>
-    let r := passes (pend.length + 1) (done ++ [(d.1, t)]) pend
+    let r := passesG defs (pend.length + 1) (done ++ [(d.1, t)]) pend
     (r.1, r.2, runs)
   match d.2 with
   | .nslit facts =>
@@ -1803,8 +1810,8 @@ def level1 (ds : List Decl) (tys : List TypeDecl) (pend : List (Nm × FEqn))
           match (allCtorTerms tys).lookup h, (allCtorTerms tys).lookup n with
           | some ht, some nt => some (ht, nt)
           | _, _ => none
-        (qs.foldlM (step1 q hitNt) (pend, done, [])).map fun st =>
-          let r := passes (st.1.length + 1) st.2.1 st.1
+        (qs.foldlM (step1 (defNames ds) q hitNt) (pend, done, [])).map fun st =>
+          let r := passesG (defNames ds) (st.1.length + 1) st.2.1 st.1
           (r.1, r.2, st.2.2)
       | _, _ => none
   | _ => none
@@ -1884,7 +1891,7 @@ def compileDecls (ds : List Decl) : Option (List (Nm × Term) × List (Nm × Ter
   | none => none
   | some fes =>
     let tys := types ds
-    let defs := (eqns ds).filterMap fun e => if e.isDef then some e.name else none
+    let defs := defNames ds
     let r := passesG defs (fes.length + 1) (allCtorTerms tys) fes
     let qs := ds.filterMap fun d => match d with | .qdef n e => some (n, e) | _ => none
     let l1 := if qs.isEmpty then some (r.1, r.2, []) else level1 ds tys r.1 r.2 qs
