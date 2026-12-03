@@ -371,6 +371,7 @@ import Ski.PrefixThm
 import Ski.Opaque
 import Ski.FinBT
 import Ski.SimGroup
+import Ski.SimFront
 
 /-!
 # The audit manifest — build-enforced
@@ -2650,3 +2651,10 @@ open Ski.Audit
   SimGroup.overrideCl_append SimGroup.overrideCl_range SimGroup.map_range_congr
   SimGroup.member_run SimGroup.member_body SimGroup.sim_group SimGroup.sim_group_steps
   SimGroup.simulation_groups
+
+-- The hypotheses of the group simulation, decided: what `desugarsCheck` accepts satisfies
+-- `Desugars`; `R` is the identity on data, so a run to a datum reduces to that datum compiled;
+-- and both hypotheses for a file with a group, by kernel evaluation
+#audit_clean SimGroup.lookup_mem SimGroup.mem_of_check SimGroup.grp_of_check
+  SimGroup.desugars_of_check SimGroup.R_datum SimGroup.datum_run SimGroup.file_hypotheses
+  SimGroup.evenOdd_groups SimGroup.evenOdd_desugars SimGroup.evenOdd_fixed

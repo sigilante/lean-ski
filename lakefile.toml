@@ -60,3 +60,7 @@ root = "bench.P2Run"
 [[lean_exe]]
 name = "front"
 root = "bench.Front"
+
+[[lean_exe]]
+name = "simfront"
+root = "bench.SimFront"
