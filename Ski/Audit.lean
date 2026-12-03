@@ -370,6 +370,7 @@ import Ski.ColourOrd
 import Ski.PrefixThm
 import Ski.Opaque
 import Ski.FinBT
+import Ski.SimGroup
 
 /-!
 # The audit manifest — build-enforced
@@ -2639,3 +2640,13 @@ open Ski.Audit
 #audit_clean MD.checks MD.md_slaw MD.md_wsteps MD.md_block MD.half_a
 #audit_clean MD.allB_spec MD.force_eq MD.chunk_get MD.colsIn_spec MD.rows_len MD.acc1B_eq MD.botB_eq MD.phi0 MD.slawChunk_all MD.closedRow_all MD.acc2Row_all MD.homRow_all MD.colsRow_all
 #audit_clean MD.τ_lt MD.col_eq MD.slaw MD.hom MD.acc_s MD.acc_one MD.acc_two MD.acc_bot MD.foldM_lt MD.wstep_foldM MD.wsteps_pure MD.wsteps_foldM MD.fold_eq MD.rejected_hasHnf MD.half_a_of
+
+-- Mutual recursion: a program with groups of mutually recursive equations is simulated by
+-- the program with each group replaced by its equations (`groupEqns`), and so, through
+-- `simulation_steps`, by weak reduction of its compiled terms
+#audit_clean SimGroup.R.refl SimGroup.R.apps SimGroup.R.apps_inv SimGroup.R.junk
+  SimGroup.R.override SimGroup.override_zero SimGroup.R.override' SimGroup.peel_gsub
+  SimGroup.no0_peel SimGroup.inst_R SimGroup.inst_gR SimGroup.inst_foldl_app
+  SimGroup.overrideCl_append SimGroup.overrideCl_range SimGroup.map_range_congr
+  SimGroup.member_run SimGroup.member_body SimGroup.sim_group SimGroup.sim_group_steps
+  SimGroup.simulation_groups

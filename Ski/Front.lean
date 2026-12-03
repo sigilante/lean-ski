@@ -1415,54 +1415,84 @@ def passes : Nat → List (Nm × Term) → List (Nm × FEqn) → List (Nm × FEq
 -- Mutual recursion (`expand.py`, pass 4; `docs/SKIJACK-0.md` §4)
 -- ---------------------------------------------------------------------------
 
-/-- A group member's body, its globals resolved: the variable `0` is the
-    group, a member's name is its projection from the group (`sel 0`), a
-    self-recursive member's own self-reference (its variable `0`) likewise,
-    and every other variable moves up by `sh` (`1` for a member lowered
-    without a self-parameter, so that `0` is free for the group). -/
-def CSrc.resolveG (env : Nm → Term) (sels : List (Nm × Term)) (self : Option Term) (sh : Nat) :
-    CSrc → Src
-  | .glob n =>
-    match sels.lookup n with
-    | some st => .app (.glob st) (.var 0)
-    | none => .glob (env n)
-  | .var x =>
-    match self, x with
-    | some st, 0 => .app (.glob st) (.var 0)
-    | _, _ => .var (x + sh)
-  | .app f a => .app (f.resolveG env sels self sh) (a.resolveG env sels self sh)
-  | .lam x b => .lam (x + sh) (b.resolveG env sels self sh)
+/-- A self-recursive member's body with its self-reference, the variable
+    `0`, written as the global it is. -/
+def CSrc.unself (n : Nm) : CSrc → CSrc
+  | .glob m => .glob m
+  | .var x => if x = 0 then .glob n else .var x
+  | .app f a => .app (f.unself n) (a.unself n)
+  | .lam x b => .lam x (b.unself n)
 
-/-- `pick_j x0 … x(n-1) = x_j`. -/
-def pickT (n j : Nat) : Term := toTerm (absNF (List.range n) (.var j))
+/-- Every variable, bound or free, moved up by one. -/
+def CSrc.shift1 : CSrc → CSrc
+  | .glob m => .glob m
+  | .var x => .var (x + 1)
+  | .app f a => .app f.shift1 a.shift1
+  | .lam x b => .lam (x + 1) b.shift1
 
-/-- `sel_j t = t pick_j`. -/
-def selT (n j : Nat) : Term := toTerm (absNF [0] (.var 0 ⬝ₒ (pickT n j).toO))
+/-- A member's name as its projection from the group, the variable `0`:
+    `sels` gives each member its selector's name. -/
+def CSrc.gsub (sels : List (Nm × Nm)) : CSrc → CSrc
+  | .glob m =>
+    match sels.lookup m with
+    | some s => .app (.glob s) (.var 0)
+    | none => .glob m
+  | .var x => .var x
+  | .app f a => .app (f.gsub sels) (a.gsub sels)
+  | .lam x b => .lam x (b.gsub sels)
 
-/-- `tuple x0 … x(n-1) c = c x0 … x(n-1)`. -/
-def tupleT (n : Nat) : Term :=
-  toTerm (absNF (List.range (n + 1)) (appL (.var n) ((List.range n).map .var)))
-
-/-- Member `j`'s code: its body abstracted over the group, then its
-    parameters. -/
-def codeT (env : Nm → Term) (sels : List (Nm × Term)) (j : Nat) (e : FEqn) : Term :=
+/-- A member in normal form: its parameters and body with the variable `0`
+    unused and every member, itself included, a global.  A self-recursive
+    equation is lowered with `0` for itself and its parameters from `1`; one
+    that is not moves up by one. -/
+def FEqn.member (n : Nm) (e : FEqn) : List Nat × CSrc :=
   match e.self with
-  | some _ =>
-    toTerm (compDefF (0 :: e.params)
-      (e.body.resolveG env sels (some (selT sels.length j)) 0))
-  | none =>
-    toTerm (compDefF (0 :: e.params.map (· + 1)) (e.body.resolveG env sels none 1))
+  | some _ => (e.params, e.body.unself n)
+  | none => (e.params.map (· + 1), e.body.shift1)
 
-/-- **A group of mutually recursive equations**, compiled: one fixpoint for
-    all of them.  `gen t = tuple (code_0 t) … (code_(n-1) t)`, the group is
-    `Y gen`, and member `j` is `sel_j` of the group. -/
-def compileGroup (env : Nm → Term) (ms : List (Nm × FEqn)) : List (Nm × Term) :=
+/-- An internal name: it starts with the code point `0`, which no source
+    name does. -/
+def gName (tag : Nm) (j : Nat) (key : Nm) : Nm := 0 :: tag ++ decimal j ++ [58] ++ key
+
+/-- `c x0 … x(n-1)`, with `c` the head `h`. -/
+def appVars (h : CSrc) (n : Nat) : CSrc := (List.range n).foldl (fun acc i => .app acc (.var i)) h
+
+/-- **A group of mutually recursive equations, as equations that are not**
+    (`skijack`'s `expand.py`, pass 4): with `key` the first member's name,
+
+    - `pick_j x0 … x(n-1) = x_j` and `sel_j t = t pick_j`;
+    - `tuple x0 … x(n-1) c = c x0 … x(n-1)`;
+    - `code_j g ps = body`, the member's body with each member `m` written
+      `sel_m g`;
+    - `gen t = tuple (code_0 t) … (code_(n-1) t)`;
+    - `grp = gen grp`, the one recursion, which compiles to `Y gen`;
+    - member `j` is `sel_j grp`.
+
+    The ordinary passes compile these, so a group's terms are the terms of a
+    program without mutual recursion. -/
+def groupEqns (ms : List (Nm × FEqn)) : List (Nm × FEqn) :=
   let n := ms.length
-  let sels := List.zipWith (fun j p => (p.1, selT n j)) (List.range n) ms
-  let codes := List.zipWith (fun j p => codeT env sels j p.2) (List.range n) ms
-  let gen := toTerm (absNF [0] (appL (tupleT n).toO (codes.map fun c => c.toO ⬝ₒ .var 0)))
-  let grp := Ycomb ⬝ gen
-  sels.map fun p => (p.1, p.2 ⬝ grp)
+  let key := (ms.head?.map (·.1)).getD []
+  let ix := List.range n
+  let pick := fun j => gName (nm! "pick") j key
+  let sel := fun j => gName (nm! "sel") j key
+  let code := fun j => gName (nm! "code") j key
+  let tuple := gName (nm! "tuple") 0 key
+  let gen := gName (nm! "gen") 0 key
+  let grp := gName (nm! "grp") 0 key
+  let sels := List.zipWith (fun j p => (p.1, sel j)) ix ms
+  ix.map (fun j => (pick j, (⟨ix, none, .var j⟩ : FEqn))) ++
+  ix.map (fun j => (sel j, (⟨[0], none, .app (.var 0) (.glob (pick j))⟩ : FEqn))) ++
+  [(tuple, (⟨List.range (n + 1), none, appVars (.var n) n⟩ : FEqn))] ++
+  List.zipWith (fun j p =>
+    let m := p.2.member p.1
+    (code j, (⟨0 :: m.1, none, m.2.gsub sels⟩ : FEqn))) ix ms ++
+  [(gen, (⟨[0], none, ix.foldl (fun acc j => .app acc (.app (.glob (code j)) (.var 0))) (.glob tuple)⟩ : FEqn)),
+   (grp, (⟨[], some 0, .app (.glob gen) (.var 0)⟩ : FEqn))] ++
+  List.zipWith (fun j p => (p.1, (⟨[], none, .app (.glob (sel j)) (.glob grp)⟩ : FEqn))) ix ms
+
+/-- An internal name (`gName`). -/
+def isInternal (n : Nm) : Bool := n.head? == some 0
 
 /-- Everything reachable from `todo` in the graph `g`, marked in `seen`. -/
 def reachIx (g : Array (List Nat)) : Nat → List Nat → Array Bool → Array Bool
@@ -1536,7 +1566,8 @@ def defNames (ds : List Decl) : List Nm :=
     ds.filterMap fun d => match d with | .core c _ _ => some c | _ => none
 
 /-- `passes`, then each group of mutually recursive equations that has
-    become compilable, then `passes` again, until none is left. -/
+    become compilable, replaced by its `groupEqns`, then `passes` again,
+    until none is left. -/
 def passesG (defs : List Nm) :
     Nat → List (Nm × Term) → List (Nm × FEqn) → List (Nm × FEqn) × List (Nm × Term)
   | 0, done, es => (es, done)
@@ -1548,10 +1579,9 @@ def passesG (defs : List Nm) :
       | none => r
       | some scc =>
         let ms := scc.filterMap fun v => r.1[v]?
-        let env := fun g => (resolveIn r.2 g).getD K
         let rest := (List.zip (List.range r.1.length) r.1).filterMap fun p =>
           if scc.contains p.1 then none else some p.2
-        passesG defs k (r.2 ++ compileGroup env ms) rest
+        passesG defs k r.2 (groupEqns ms ++ rest)
 
 /-- A file's globals to compile: its equations, macros expanded, lowered; the prelude it does
     not redefine, and each interpreter core's name for its `loop`. -/
@@ -1898,7 +1928,8 @@ def compileDecls (ds : List Decl) : Option (List (Nm × Term) × List (Nm × Ter
     match l1 with
     | none => none
     | some (pend, done, runs) =>
-      if pend.isEmpty then (packageRuns ds tys done (assemble ds done) runs).map (·, done)
+      if pend.isEmpty then
+        (packageRuns ds tys done ((assemble ds done).filter fun p => !isInternal p.1) runs).map (·, done)
       else none
 
 /-- **Compile a file**, in the ASCII (`u = false`) or Unicode lexicon:
