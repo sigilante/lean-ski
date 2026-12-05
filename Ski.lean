@@ -174,6 +174,7 @@ import Ski.PureSBasics
 import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.ParityReader
+import Ski.WriteOnlyMono
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
