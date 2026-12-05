@@ -19,12 +19,15 @@ holds `cell i`, so every word, finite prefix or infinite, is covered.  The moves
 * `Read.read`: at head `x_j` with `j > k` (a *read event*), the word is extended to length `j`:
   `k := j`.  The head `x_j` is then known and `Aux.known` substitutes `cell j`.
 `Path cell n m σ τ` is a run from `σ` to `τ` with exactly `n` S-steps and `m` read moves.
-`Init` is the start: a closed reader `R` gives `⟨R, [], 0, 0⟩`; `R = none` gives the read state
-`⟨x₁, [], 1, 0⟩` (as in `modp_lib.BareM`).  `Reach cell σ`: `σ` is reached from a start.
-A *segment* is a run with no read move; along a run `k` only grows and each read raises it, so a
-run lies inside one segment exactly when its end points have the same `k` (`path_mono`).
-`move_det`: the machine is deterministic.  `sstep_agree`, `srun_agree`, `headStep_agree`: without
-pulls, the machine's S-steps are `WriteOnlyMono.sstep`/`srun`/`HeadStep` on the stack.
+`Init` is the start: a closed reader `R` gives `⟨R, [], 0, 0⟩`; `R = none` gives
+`⟨x₁, [], 1, 0⟩`, the read event of `x₁` at the empty word (`modp_lib.BareM` starts the same way:
+its node for the empty word is that read event, with `L = 1`).  `Reach cell σ`: `σ` is reached
+from a start.  A *segment* is a run with no read move.  Along a run `k` only grows and each read
+raises it by at least one (`path_mono`), so a run whose end points have the same `k` contains no
+read move.  `move_det`: the machine is deterministic.  `sstep_agree`, `srun_agree`,
+`headStep_agree` are one-directional: each `WriteOnlyMono.sstep`/`srun`/`HeadStep` gives a run of
+the machine with no pull (and with `move_det`, the machine's run from that state is that one).
+The converse is not stated as a theorem.
 
 ## Counts
 `occ q t`: `t` contains a variable `v` with `q v`.  `above k t`: `t` contains a position `> k`
@@ -258,10 +261,11 @@ theorem unfold_path (t : VTerm) (s : List VTerm) (L k : Nat) :
     rw [e]
     exact h
 
-/-- **Agreement (one step).** If `WriteOnlyMono.sstep l = some l'`, the machine goes from the
-    S-state `⟨S, l⟩` to the S-state `⟨S, l'⟩` by one S-step and unfoldings, with no pull, no
-    known substitution and no read (`L` and `k` unchanged).  By `move_det` this is the machine's
-    only run from `⟨S, l⟩`. -/
+/-- **Agreement (one step), one direction.** If `WriteOnlyMono.sstep l = some l'`, this gives a
+    run of the machine from the S-state `⟨S, l⟩` to the S-state `⟨S, l'⟩` with one S-step, made
+    of that step and unfoldings: no pull, no known substitution and no read (`L` and `k`
+    unchanged).  The converse is not stated; `move_det` says each state has at most one
+    successor, but the uniqueness of this run is not proved as a separate theorem. -/
 theorem sstep_agree {l l' : List VTerm} (L k : Nat) (h : sstep l = some l') :
     Path cell 1 0 ⟨.S, l, L, k⟩ ⟨.S, l', L, k⟩ := by
   rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, r⟩⟩⟩ <;> simp only [sstep, reduceCtorEq] at h
@@ -274,8 +278,9 @@ theorem sstep_agree {l l' : List VTerm} (L k : Nat) (h : sstep l = some l') :
     rw [hS] at p
     exact p
 
-/-- **Agreement (head step).** `WriteOnlyMono.HeadStep l v F` is the machine's run from `⟨S, l⟩`
-    to the state with head `x_v` and stack `F`: one S-step and unfoldings, no pull. -/
+/-- **Agreement (head step), one direction.** `WriteOnlyMono.HeadStep l v F` gives a run of the
+    machine from `⟨S, l⟩` to the state with head `x_v` and stack `F`: one S-step and unfoldings,
+    no pull. -/
 theorem headStep_agree {l F : List VTerm} {v : Nat} (L k : Nat) (h : HeadStep l v F) :
     Path cell 1 0 ⟨.S, l, L, k⟩ ⟨.var v, F, L, k⟩ := by
   obtain ⟨a, b, c, r, rfl, hv, rfl⟩ := h
@@ -284,8 +289,8 @@ theorem headStep_agree {l F : List VTerm} {v : Nat} (L k : Nat) (h : HeadStep l 
   rw [hv] at p
   exact p
 
-/-- **Agreement (runs).** `WriteOnlyMono.srun n l = some l'` is a machine run of exactly `n`
-    S-steps from `⟨S, l⟩` to `⟨S, l'⟩` with no pull and no read. -/
+/-- **Agreement (runs), one direction.** `WriteOnlyMono.srun n l = some l'` gives a machine run
+    of exactly `n` S-steps from `⟨S, l⟩` to `⟨S, l'⟩` with no pull and no read. -/
 theorem srun_agree {n : Nat} {l l' : List VTerm} (L k : Nat) (h : srun n l = some l') :
     Path cell n 0 ⟨.S, l, L, k⟩ ⟨.S, l', L, k⟩ := by
   induction n generalizing l with
@@ -755,8 +760,8 @@ theorem omega0_ne_one (hc : Cells cell) {σ : BState} {j : Nat} (h : Reach cell 
 /-- **Theorem LOOKAHEAD.** At every reachable read event of the lazy bare machine (head `x_j`
     with `j > k`; any closed reader or `R = none`, any closed cells, i.e. any word, live or
     not): `j ≤ L`; `V = L − j ≤ 2`; the window `W = L − |w| ≤ 3`; and the offset
-    `ρ = j − |w| ≤ 3`, where `|w| = k` is the number of known positions (the length of the word
-    whose node is this read event).  (The skip offsets `j − |w'|` of the words `w'` with
+    `ρ = j − |w| ≤ 3`, where `|w| = k` is the number of known positions (the length of the
+    shortest word whose node is this read event).  (The skip offsets `j − |w'|` of the words `w'` with
     `k < |w'| < j` are below `ρ`; that remark is not a separate conclusion here.) -/
 theorem lookahead (hc : Cells cell) {σ : BState} {j : Nat} (h : Reach cell σ)
     (hh : σ.h = .var j) (hk : σ.k < j) :
@@ -777,8 +782,10 @@ theorem window (hc : Cells cell) {σ : BState} (h : Reach cell σ) : σ.L - σ.k
     `s + 1`, so `τ.L = L_{s+1}` and a position `l ≤ τ.L` was pulled in segment `s` or earlier),
     and let a run from `τ` with `m` read moves reach `σ'` at which `l` is still unknown
     (`σ'.k < l`).  Then `m ≤ 2`.  If `σ'` is read event `r = s + 1 + m`, this says `r − s ≤ 3`:
-    every position unknown at read `r` was pulled in segment `r − 3`, `r − 2` or `r − 1` (it is
-    `≤ L_r`, so pulled before segment `r`), with segment `−1` the reader's initial run. -/
+    a position that is unknown at read `r` and was pulled in segment `s` (segment `−1` being the
+    reader's initial run) has `s ≥ r − 3`.  Only this lower bound is proved.  The upper bound
+    `s ≤ r − 1` is the hypothesis that the position was already pulled at read `r` (`l ≤ L_r`);
+    it is not derived here. -/
 theorem fresh (hc : Cells cell) {n m l : Nat} {τ σ' : BState} (h : Reach cell τ)
     (p : Path cell n m τ σ') (hl : σ'.k < l) (hlL : l ≤ τ.L) : m ≤ 2 := by
   have := window hc h
@@ -789,7 +796,8 @@ theorem fresh (hc : Cells cell) {n m l : Nat} {τ σ' : BState} (h : Reach cell 
     `j' > k`) with no pull in between (`σ'.L = σ.L`) contains at most 2 read moves.  From read
     event `r`: if segments `r, …, r + q − 1` make no pull and the run reaches read event `r + q`,
     then `q ≤ 2`; so one of segments `r, r + 1, r + 2` pulls if the run reaches read event
-    `r + 3` (`pull_soon'`). -/
+    `r + 3` (`pull_soon'`).  The bound uses `W ≤ 3`; the notes' sharper `q ≤ V_r = L_r − j_r` is
+    not formalized. -/
 theorem pull_soon (hc : Cells cell) {n m j' : Nat} {σ σ' : BState} (h : Reach cell σ)
     (p : Path cell n m σ σ') (hh' : σ'.h = .var j') (hk' : σ'.k < j') (hL : σ'.L = σ.L) :
     m ≤ 2 := by
