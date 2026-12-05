@@ -367,6 +367,7 @@ import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.ParityReader
 import Ski.WriteOnlyMono
+import Ski.BareLookahead
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
@@ -2377,6 +2378,34 @@ open Ski.Audit
 
 /-- info: 'WriteOnlyMono.mono' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms WriteOnlyMono.mono
+
+-- UNIV-P4-BARE-PROOF §10.2–10.3 (with the Wizard's corrections): the lazy bare machine for pure S on bare argument lists (pull rule, read events, segments), agreement with WriteOnlyMono.sstep without pulls, DRAIN, Ω-BARE (corrected), PULL-BUDGET, COPY, FIRST-TOUCH (strong form), SPLIT, ω₀ ≠ 1, LOOKAHEAD (V ≤ 2, W ≤ 3, ρ ≤ 3 at every read event), PULL-SOON, FRESH (corrected)
+#audit_clean
+  BareLookahead.occ BareLookahead.above BareLookahead.hasVar BareLookahead.cnt BareLookahead.cnt_append BareLookahead.cnt_le_length BareLookahead.cnt_mono BareLookahead.cnt_eq_zero BareLookahead.occ_closed BareLookahead.occ_below BareLookahead.occ_imp BareLookahead.toNat_or_le BareLookahead.hasVar_above BareLookahead.BState BareLookahead.Cells BareLookahead.Aux BareLookahead.Pull BareLookahead.SStep BareLookahead.Read BareLookahead.Move BareLookahead.Path BareLookahead.Init BareLookahead.Reach BareLookahead.Path.trans BareLookahead.Reach.path BareLookahead.Aux.fields BareLookahead.Pull.fields BareLookahead.SStep.fields BareLookahead.Read.fields BareLookahead.path_mono BareLookahead.move_det BareLookahead.unfold_path BareLookahead.sstep_agree BareLookahead.headStep_agree BareLookahead.srun_agree BareLookahead.wt BareLookahead.wt_of_S BareLookahead.wt_aux BareLookahead.wt_pull BareLookahead.wt_sstep BareLookahead.wt_read BareLookahead.wt_path BareLookahead.dep BareLookahead.dep_path BareLookahead.drain BareLookahead.omega_path BareLookahead.omega_bare BareLookahead.omega_pull BareLookahead.pull_budget BareLookahead.copy BareLookahead.FT BareLookahead.Inv BareLookahead.inv_init BareLookahead.ft_step BareLookahead.Inv.dest BareLookahead.Inv.mk' BareLookahead.inv_aux BareLookahead.inv_pull BareLookahead.inv_step BareLookahead.ar_window BareLookahead.ar_budget BareLookahead.ar_zero BareLookahead.inv_read BareLookahead.inv_path BareLookahead.inv_reach BareLookahead.first_touch BareLookahead.first_touch_step BareLookahead.touched BareLookahead.split BareLookahead.omega0_ne_one BareLookahead.lookahead BareLookahead.window BareLookahead.fresh BareLookahead.pull_soon BareLookahead.pull_soon' 
+
+/-- info: 'BareLookahead.lookahead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.lookahead
+
+/-- info: 'BareLookahead.split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.split
+
+/-- info: 'BareLookahead.omega0_ne_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.omega0_ne_one
+
+/-- info: 'BareLookahead.first_touch_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.first_touch_step
+
+/-- info: 'BareLookahead.pull_budget' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.pull_budget
+
+/-- info: 'BareLookahead.drain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.drain
+
+/-- info: 'BareLookahead.fresh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.fresh
+
+/-- info: 'BareLookahead.pull_soon' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareLookahead.pull_soon
 
 /-- info: 'WriteOnlyMono.n_ind' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms WriteOnlyMono.n_ind
