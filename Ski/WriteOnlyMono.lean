@@ -1,4 +1,5 @@
 import Ski.PureSBasics
+import Ski.Fuel
 
 /-!
 # Write-only monotonicity for pure S (UNIV-P4-MONO §2–§4, corrected statements)
@@ -11,9 +12,11 @@ Everything is over `PureSBasics.Open.VTerm` (pure S with variables `var n`): the
   (`sfold l`).  `sstep` is the S-step: it pops `a₁ a₂ a₃` and, when `a₁` is S-headed, pushes
   `vargs a₁ ++ [a₃, a₂ a₃]`.  `HeadStep l v F` is the head step: `a₁` is `xᵥ`-headed, and head
   reduction ends at the head normal form `xᵥ F₁ ⋯ F_L`.  `srun k` is `k` S-steps.
-* **Bridge.** `hstep` is head reduction on `VTerm` (the same definition as `Fuel.step?`, restricted
-  to the S-rule) and `viter k` is `k` head steps.  `run_terms`: every head-reduction sequence from
-  an S-state is an S-run, possibly followed by one head step, after which reduction stops.
+* **Bridge.** `hstep` is head reduction on `VTerm` (the S-rule at the head redex, shaped like
+  `step?`; on pure-S terms it agrees with `step?` through `emb`, `hstep_emb`) and `viter k` is `k`
+  head steps.  `run_terms`: every head-reduction sequence from a `Good` S-state (the initial state
+  of `c x₀ ⋯ x_N`, or one satisfying the invariant) is an S-run, possibly followed by one head
+  step, after which reduction stops.
 * **Merged invariant** (`InvAt`, the Wizard's form): stack `= W ++ tail j N`, where
   `tail j N = [x_j, …, x_N]` is untouched; worked items have variables `< j`; `opens W ≥ j`;
   `j ≤ 2`; `j = 0 → opens W = 0 ∧ |W| ≥ 2`; `j = 1 → opens W ≥ 2`; `j = 2 ∧ opens W = 2 →`
@@ -22,6 +25,9 @@ Everything is over `PureSBasics.Open.VTerm` (pure S with variables `var n`): the
   `inv_step`/`init_step`: every S-step preserves it (Lemma Ω + FRONTIER + REGIME at once).
 * **Results.** `first_head` (Cor. FIRST-HEAD), `mono_frame`/`mono` (Theorem MONO 1–2),
   `n_ind` (Lemma N-IND), `mono_mf` (every head pair lies in `M_f`, `f(i) = max(i, 2)`).
+  After the Wizard review: `mono_struct` and `mono_x2` (MONO in structural form on head reduction,
+  including the position of an unconsumed `x₂`), `hnf_head` (an hnf of `c x₀ ⋯ x_N` reached by head
+  reduction is `x₀`- or `x₁`-headed, never S-headed), `hstep_emb` (agreement with `step?`).
 -/
 
 namespace WriteOnlyMono
@@ -821,8 +827,12 @@ theorem headStep_append_iff {l F R : List VTerm} {v : Nat} (hl : 3 ≤ l.length)
 
 /-- **Lemma N-IND.**  For closed pure-S `c` and `N ≥ 2`, the S-run of `c x₀ ⋯ x_N` is the S-run of
     `c x₀ x₁ x₂` with `x₃ ⋯ x_N` carried untouched below it, and its head step (if any) is the head
-    step of the `N = 2` run with the same tail appended.  So whether the run is write-only, the
-    head variable, `φ_c` and `δ_c = L − N` do not depend on `N ≥ 2`. -/
+    step of the `N = 2` run with the same tail appended.
+
+    Consequently (not stated here as a theorem): whether the run is write-only and its head
+    variable do not depend on `N ≥ 2`; if the `N = 2` run ends at `x₀ F₂` with `L₂ = |F₂|`, the
+    `N` run ends at `x₀ (F₂ ++ [x₃, …, x_N])`, so `δ = L − N = L₂ − 2` for every `N`, and the head
+    relations satisfy `φ^(N) = φ^(2) ∪ {(i, i + δ) : 3 ≤ i ≤ N}` (1-based positions). -/
 theorem n_ind {c : VTerm} {N : Nat} (hc : isOpen c = false) (hN : 2 ≤ N) (k : Nat) :
     srun k (vargs c ++ tail 0 N) = (srun k (vargs c ++ tail 0 2)).map (· ++ tail 3 N) ∧
     ∀ l, srun k (vargs c ++ tail 0 2) = some l → ∀ v F,
@@ -836,7 +846,7 @@ theorem n_ind {c : VTerm} {N : Nat} (hc : isOpen c = false) (hN : 2 ≤ N) (k : 
 /-! ## 6. Head reduction on terms, and the bridge -/
 
 /-- One head-reduction step on pure-S terms with variables: the S-rule at the head redex
-    (the definition of `Fuel.step?`, restricted to S).  `none` on a head normal form. -/
+    (shaped like `step?`; see `hstep_emb`).  `none` on a head normal form. -/
 def hstep : VTerm → Option VTerm
   | .app f x =>
     match hstep f with
@@ -1018,6 +1028,95 @@ theorem mono_mf {c u : VTerm} {N k : Nat} (hc : isOpen c = false) (hN : 2 ≤ N)
   rcases (mono hc hN h hv).2.2 p w i hw hwi hi with h1 | ⟨rfl, rfl, -⟩
   · exact Nat.max_le.mpr ⟨Nat.le_trans h1 (Nat.le_max_left _ _), Nat.le_max_right _ _⟩
   · decide
+
+/-! ## 8. Corollaries added after the Wizard review (F1, F2, F5) -/
+
+/-- **MONO, structural form, on head reduction** (F1).  Let `c` be closed pure S, `N ≥ 2`, and let
+    head reduction of `c x₀ ⋯ x_N` reach `u = x₀ F₁ ⋯ F_L` (`F = vargs u`).  Then
+    `F = G ++ [x_{j'}, …, x_N]` with `j' ≤ 3` the number of consumed variables, the variables of
+    `G` below `j'`, `j' ≤ |G| + 1`, and, if `x₂` is consumed (`j' = 3`),
+    `G = D ++ [x₂, Q x₂]` with the variables of `D` and `Q` among `x₀, x₁` and `D = []` only for
+    `c = S`. -/
+theorem mono_struct {c u : VTerm} {N k : Nat} (hc : isOpen c = false) (hN : 2 ≤ N)
+    (h : viter k (frameTerm c N) = some u) (hv : vhd u = .var 0) :
+    ∃ G j', vargs u = G ++ tail j' N ∧ j' ≤ 3 ∧ (∀ g ∈ G, Below j' g) ∧ j' ≤ G.length + 1 ∧
+      (j' = 3 → ∃ D Q, G = D ++ [.var 2, Q ∙ .var 2] ∧ (∀ d ∈ D, Below 2 d) ∧ Below 2 Q ∧
+        (D = [] → c = .S)) := by
+  obtain ⟨k', l, hl, hh⟩ := hnf_of_viter hc hN h hv
+  exact mono_frame hc hN (good_init hc hN hl) hh
+
+/-- **The position of `x₂`** (F1).  In a write-only run of closed pure-S `c` on `x₀ ⋯ x_N`
+    (`N ≥ 2`), ending at `u = x₀ F₁ ⋯ F_L`, either `x₂` is not consumed and the bare `x₂` sits at
+    0-based position `p` with `p + 1 = 2 + (L − N)` (the same shift `δ` as every `xᵢ`, `i ≥ 3`), or
+    `x₂` is consumed and `F = D ++ [x₂, Q x₂] ++ [x₃, …, x_N]` with the variables of `D` and `Q`
+    among `x₀, x₁` and `D = []` only for `c = S`. -/
+theorem mono_x2 {c u : VTerm} {N k : Nat} (hc : isOpen c = false) (hN : 2 ≤ N)
+    (h : viter k (frameTerm c N) = some u) (hv : vhd u = .var 0) :
+    (∃ p, (vargs u)[p]? = some (.var 2) ∧ p + 1 = 2 + ((vargs u).length - N)) ∨
+    (∃ D Q, vargs u = D ++ .var 2 :: (Q ∙ .var 2) :: tail 3 N ∧ (∀ d ∈ D, Below 2 d) ∧
+      Below 2 Q ∧ (D = [] → c = .S)) := by
+  obtain ⟨G, j', hF, hj3, -, hjG, hx2⟩ := mono_struct hc hN h hv
+  by_cases hj : j' = 3
+  · obtain ⟨D, Q, rfl, hD, hQ, hDS⟩ := hx2 hj
+    subst hj
+    exact .inr ⟨D, Q, by rw [hF]; simp, hD, hQ, hDS⟩
+  · refine .inl ⟨G.length + (2 - j'), ?_, ?_⟩
+    · rw [hF, List.getElem?_append_right (by omega)]
+      have e : G.length + (2 - j') - G.length = 2 - j' := by omega
+      rw [e]
+      exact getElem?_tail_of_le (by omega) hN
+    · rw [hF, List.length_append, tail_length]
+      omega
+
+/-- **FIRST-HEAD, unconditional form** (F2).  Let `c` be closed pure S and `N ≥ 2`.  If head
+    reduction of `c x₀ ⋯ x_N` reaches a head normal form `u` (`hstep u = none`), then the head of
+    `u` is a variable `xᵥ` with `v ≤ 1`: never `S`, and never `x₂, …, x_N`. -/
+theorem hnf_head {c u : VTerm} {N k : Nat} (hc : isOpen c = false) (hN : 2 ≤ N)
+    (h : viter k (frameTerm c N) = some u) (hn : hstep u = none) :
+    ∃ v, v ≤ 1 ∧ vhd u = .var v := by
+  have h' := h
+  rw [frameTerm_eq hc] at h'
+  rcases run_terms hc hN k (.inl rfl) h' with ⟨l', h1, rfl⟩ | ⟨k', l', v, F, -, -, -, rfl⟩
+  · exfalso
+    have hlen0 := good_len hN (good_init hc hN h1)
+    have hlen : 3 ≤ l'.length := by omega
+    clear h1 h h' hlen0
+    match l', hlen, hn with
+    | x :: y :: z :: r, _, hn =>
+      rcases vhd_atom x with hS | ⟨v, hv⟩
+      · have hs : sstep (x :: y :: z :: r) = some (vargs x ++ z :: (y ∙ z) :: r) := by
+          simp [sstep, hS]
+        rw [bridge_sstep hs] at hn
+        cases hn
+      · rw [bridge_head ⟨x, y, z, r, rfl, hv, rfl⟩] at hn
+        cases hn
+  · have hv : vhd (F.foldl (· ∙ ·) (.var v)) = .var v := by rw [vhd_foldl]; rfl
+    exact ⟨v, first_head hc hN h hv, hv⟩
+
+/-- **`hstep` is `step?` on pure-S terms** (F5): for pure-S `t`,
+    `hstep (emb t) = (step? t).map emb`, where `step?` is the fuel interpreter's contraction
+    (`Ski/Fuel.lean`) and `emb` is the embedding `Term → VTerm` of `PureSBasics.Open`. -/
+theorem hstep_emb : ∀ {t : Term}, HnfS.PureS t → hstep (emb t) = (step? t).map emb
+  | .S, _ => rfl
+  | .K, h => absurd h HnfS.PureS.not_K
+  | .I, h => absurd h HnfS.PureS.not_I
+  | .app f x, h => by
+    have ih := hstep_emb h.app_inv.1
+    have hf := h.app_inv.1
+    simp only [emb, hstep, step?, ih]
+    cases hs : step? f with
+    | some f' => rfl
+    | none =>
+      simp only [Option.map_none]
+      match f, hf with
+      | .S, _ => rfl
+      | .app .S y, _ => rfl
+      | .app (.app .S y) z, _ => rfl
+      | .app (.app (.app a b) y) z, _ => rfl
+      | .app (.app .K y) z, hf => exact absurd hf.app_inv.1.app_inv.1 HnfS.PureS.not_K
+      | .app (.app .I y) z, hf => exact absurd hf.app_inv.1.app_inv.1 HnfS.PureS.not_I
+      | .app .K y, hf => exact absurd hf.app_inv.1 HnfS.PureS.not_K
+      | .app .I y, hf => exact absurd hf.app_inv.1 HnfS.PureS.not_I
 
 /-! ## Sanity checks (kernel evaluation) -/
 
