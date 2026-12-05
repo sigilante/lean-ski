@@ -370,6 +370,7 @@ import Ski.ParityReader
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
+import Ski.BareSubst
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
@@ -2429,6 +2430,31 @@ open Ski.Audit
 
 /-- info: 'BareShift.live_iff_none' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms BareShift.live_iff_none
+
+-- SHIFT (ROUTE-SEARCH §3.1) and X4 (symbolic run, opaque labels): head runs and the bare machine under substitution
+#audit_clean
+  BareSubst.vsubst_congr BareSubst.vsubst_comp BareSubst.vsubst_vspine BareSubst.vspine_congr BareSubst.vspine_add BareSubst.vspine_closed BareSubst.Fixed BareSubst.redex BareSubst.hstep_app_none BareSubst.redex_vsubst BareSubst.hstep_vsubst BareSubst.fixed_of_hstep BareSubst.hstep_vsubst_some BareSubst.viter_vsubst_some BareSubst.viter_vsubst BareSubst.hnf_vsubst BareSubst.vhd_vsubst BareSubst.fixed_single BareSubst.shift_start BareSubst.shift_route BareSubst.shift_route_run BareSubst.shift_route_head BareSubst.items BareSubst.items_start BareSubst.x4_term BareSubst.timg BareSubst.timg_init BareSubst.timg_pull BareSubst.timg_aux BareSubst.timg_read BareSubst.timg_step BareSubst.shift_tail BareSubst.timg_succ BareSubst.shift_machine BareSubst.bsub BareSubst.Guard BareSubst.aux_subst BareSubst.pull_subst BareSubst.step_subst BareSubst.read_subst BareSubst.path_subst BareSubst.path_subst_closed BareSubst.label BareSubst.path_label 
+
+/-- info: 'BareSubst.viter_vsubst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareSubst.viter_vsubst
+
+/-- info: 'BareSubst.shift_route' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareSubst.shift_route
+
+/-- info: 'BareSubst.shift_route_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareSubst.shift_route_run
+
+/-- info: 'BareSubst.x4_term' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareSubst.x4_term
+
+/-- info: 'BareSubst.shift_machine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareSubst.shift_machine
+
+/-- info: 'BareSubst.path_subst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BareSubst.path_subst
+
+/-- info: 'BareSubst.path_label' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareSubst.path_label
 
 /-- info: 'BareLookahead.drain' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms BareLookahead.drain
