@@ -366,6 +366,7 @@ import Ski.PureSBasics
 import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.ParityReader
+import Ski.WriteOnlyMono
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
@@ -2359,6 +2360,28 @@ open Ski.Audit
 
 /-- info: 'ParityReader.parity_reader_hr' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ParityReader.parity_reader_hr
+
+-- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
+#audit_clean
+  WriteOnlyMono.vhd WriteOnlyMono.vargs WriteOnlyMono.isOpen WriteOnlyMono.Below WriteOnlyMono.isApp WriteOnlyMono.opens WriteOnlyMono.vhd_app WriteOnlyMono.vhd_atom WriteOnlyMono.isOpen_of_vhd_var WriteOnlyMono.vhd_of_closed WriteOnlyMono.below_mono WriteOnlyMono.below_of_closed WriteOnlyMono.closed_of_below_zero WriteOnlyMono.below_vhd WriteOnlyMono.below_vargs WriteOnlyMono.closed_vargs WriteOnlyMono.vargs_ne_nil WriteOnlyMono.fold_vargs WriteOnlyMono.vhd_foldl WriteOnlyMono.vargs_foldl WriteOnlyMono.eq_S_of_vargs_nil WriteOnlyMono.opens_append WriteOnlyMono.opens_le_length WriteOnlyMono.opens_eq_zero WriteOnlyMono.opens_of_closed WriteOnlyMono.opens_vargs WriteOnlyMono.tail WriteOnlyMono.tail_cons WriteOnlyMono.tail_length WriteOnlyMono.tail_nil WriteOnlyMono.getElem?_tail WriteOnlyMono.getElem?_tail_of_le WriteOnlyMono.tail_split WriteOnlyMono.toNat_or_left WriteOnlyMono.open_of_opens_two WriteOnlyMono.sstep WriteOnlyMono.srun WriteOnlyMono.HeadStep WriteOnlyMono.IsP WriteOnlyMono.IsQ WriteOnlyMono.Regime WriteOnlyMono.InvAt WriteOnlyMono.Inv WriteOnlyMono.Good WriteOnlyMono.IsP.isOpen WriteOnlyMono.IsQ.isOpen WriteOnlyMono.invAt_len WriteOnlyMono.inv_step WriteOnlyMono.init_step WriteOnlyMono.good_step WriteOnlyMono.good_srun WriteOnlyMono.good_init WriteOnlyMono.good_len WriteOnlyMono.isPb WriteOnlyMono.isQb WriteOnlyMono.opens_eq_countP WriteOnlyMono.countP_split WriteOnlyMono.regime_exact WriteOnlyMono.reach_inv WriteOnlyMono.first_head_frame WriteOnlyMono.run_S WriteOnlyMono.mono_frame WriteOnlyMono.getElem?_tail_split WriteOnlyMono.positions WriteOnlyMono.sstep_append WriteOnlyMono.srun_append WriteOnlyMono.headStep_append_iff WriteOnlyMono.n_ind WriteOnlyMono.hstep WriteOnlyMono.viter WriteOnlyMono.hstep_sound WriteOnlyMono.viter_sound WriteOnlyMono.hstep_var WriteOnlyMono.hstep_foldl WriteOnlyMono.sfold WriteOnlyMono.bridge_sstep WriteOnlyMono.bridge_head WriteOnlyMono.run_terms WriteOnlyMono.frameTerm WriteOnlyMono.frameTerm_eq WriteOnlyMono.hnf_of_viter WriteOnlyMono.first_head WriteOnlyMono.mono WriteOnlyMono.mono_mf 
+
+/-- info: 'WriteOnlyMono.first_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteOnlyMono.first_head
+
+/-- info: 'WriteOnlyMono.mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteOnlyMono.mono
+
+/-- info: 'WriteOnlyMono.n_ind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteOnlyMono.n_ind
+
+/-- info: 'WriteOnlyMono.inv_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteOnlyMono.inv_step
+
+/-- info: 'WriteOnlyMono.init_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteOnlyMono.init_step
+
+/-- info: 'WriteOnlyMono.mono_frame' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteOnlyMono.mono_frame
 
 -- Universality item 2: Theorem ORD, SHAPE (CP), Theorem W, NOB over pure S with variables (notes/UNIV-P-JUNK.md, notes/UNIV-P-JUNKB-W.md)
 #audit_clean
