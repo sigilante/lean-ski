@@ -37,16 +37,18 @@ substitution lemmas that relate different images.
   `timg m N σ`.  `timg_succ`: `[x_{m+1} := cell (m+1)]` maps `timg m N σ` to
   `timg (m+1) N σ`, for every state.  `shift_machine` combines them: one machine run gives
   both the word-length-`m` and the word-length-`(m+1)` head runs, related by the substitution
-  state by state.  `timg_init`: from the reader start, `timg m N` is `R c₁ ⋯ c_m x_{m+1} ⋯ x_N`.
+  state by state.  `timg_init`: for `m ≤ N`, from the reader start `timg m N` is `R c₁ ⋯ c_m x_{m+1} ⋯ x_N`.
 * **X4, machine form** (`path_subst`): `bsub θ` substitutes in the head and the stack of a
   state.  A run of the machine on *any* cells (open ones allowed, `Cells` is not assumed),
   whose every move is taken from a state whose head variable `θ` fixes and, for a pull, whose
   pulled position `θ` fixes (`Guard`), maps to a run of the machine on the cells `θ ∘ cell`
-  with the same numbers of S-steps and read moves, state by state.  `path_subst_closed`:
+  with the same numbers of S-steps and read moves.  The statement relates the end states; apply
+  it to each prefix for intermediate states.  `path_subst_closed`:
   with closed cells, the image run is on the same cells.  `path_label`: the case of one opaque
   label held in `x₀` (position `0` is never pulled or read, so the only guard is that no move
   starts at a state headed by the label): this is the symbolic run `Σ` of E-COLUMN up to its
-  first seat.  Only this direction is proved: with `move_det` each image state has no other
+  first seat, **for one fixed `N`** (fixed frontier coordinates); the `N`-independence of `Σ`
+  needs a renaming that fixes `x₀` and shifts positions `≥ 1`, which is not here.  Only this direction is proved: with `move_det` each image state has no other
   successor, but no theorem here says that every run from the image state is an image.
 
 ## Not covered
@@ -55,6 +57,13 @@ substitution lemmas that relate different images.
 * The seat rule of `Σ` (the conveyor return of a live label, CJ-SYN), and the claim that the
   pulls during a seat "depend only on how many `Fᵢ` are present": only the run *up to* the
   first seat is the image of the symbolic run here.
+* The datum beyond the counts `n` and `q`: fire provenance ("no `S` inside a label fires"),
+  the seat code and `ρ`.  A state-by-state version of `path_subst` would give provenance;
+  none is stated.
+* The iteration of SHIFT over prefix lengths (the Corollary's second item, "every longer
+  prefix"): a short induction from `shift_route_run`, not stated.
+* The machine form of fact (i) and of the seat pulls for open items (derivable through
+  `path_subst` with items at fresh high indices; not stated).
 * ROUTE-SEARCH's tail-length bookkeeping for the `S`-hnf case and its loop-identity
   heuristics (seat abstraction, time shift ≤ 300); and the uses of SHIFT for Q2's verdict.
 -/
@@ -496,11 +505,13 @@ theorem path_subst_closed (hc : Cells cell) {θ : Nat → VTerm} {n q : Nat} {σ
     (pulls and reads are of positions `≥ 1`). -/
 def label (F : VTerm) (i : Nat) : VTerm := if i = 0 then F else .var i
 
-/-- **The symbolic run with one opaque label (E-COLUMN's `Σ`), up to its first seat.** Let a run
+/-- **The symbolic run with one opaque label (E-COLUMN's `Σ`), up to its first seat, for one fixed `N`.** Let a run
     of the machine on closed cells go from a symbolic state `σ` (which may contain the label
     `x₀`) to `τ`, and let no move of it start at a state headed by the label (a *seat*).  Then
     replacing the label by any value `F` gives a run of the machine on the same cells, with the
-    same numbers of S-steps and read moves, state by state. -/
+    same numbers of S-steps and read moves (end states; apply to each prefix for intermediate
+    states).  This is for one fixed `N`: `bsub` keeps `L` and `k`, so the `N`-independence of
+    `Σ` is not covered. -/
 theorem path_label (hc : Cells cell) (F : VTerm) {n q : Nat} {σ τ : BState}
     (p : Path cell n q σ τ)
     (hs : ∀ {n₁ q₁ n₂ q₂ : Nat} {τ₁ τ₂ : BState}, Path cell n₁ q₁ σ τ₁ → Move cell τ₁ τ₂ →
