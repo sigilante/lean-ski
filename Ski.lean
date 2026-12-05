@@ -178,6 +178,7 @@ import Ski.ParityReader
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
+import Ski.BareSubst
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
