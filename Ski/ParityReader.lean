@@ -16,7 +16,8 @@ Notes: `notes/UNIV-P4.md` §7–8, `notes/UNIV-P4-BALLAST.md` §4.3–4.4 with t
 * A frame is the argument list of an `S`-headed term; one head step pops `x y z` and pushes
   `args x ++ [z, y z]` (`S10.fstep`).
 * The unread rest of the tape (the *frontier*) is the marker `K`.  Pure-S cells never contain `K`,
-  so a `K` leaf is always the frontier.  A cell is *read* when the frontier comes to the head:
+  so, for a pure-S tail `V`, a `K` leaf is always the frontier.  (The marker runs are stated for
+  any tail; the reading of `K` as the frontier is literal only for pure-S `V`.)  A cell is *read* when the frontier comes to the head:
   the seat `x` of a step has head `K`.  `ReadIn t l l'`: from frame `l`, the first `t - 1` seats
   have head `S` and the `t`-th seat has head `K`; `l'` is the frame after those `t` steps, which
   is the argument list of the term `K l'` (the frontier at the head).  `t` is the cell's *gap*.
@@ -26,9 +27,12 @@ Notes: `notes/UNIV-P4.md` §7–8, `notes/UNIV-P4-BALLAST.md` §4.3–4.4 with t
   with gaps `ts`.  `Run V w t₀ ts st`: the reader on the tape `w`, tail `V`; the first read
   comes after `t₀` steps, then the cells of `w` take `ts`.
 * All of these are deterministic (`ReadIn.det`, `ReadsW.det`, `Run.det`).
-* **Bridge** (`Run.frames`, `Run.iter`).  Substituting the actual rest of the tape `u` for the
-  marker gives the concrete run: for every pure-S `u` and pure-S `V`, the head reduction of
-  `Rdr (tape w u) V₁ ⋯` reaches, after exactly `t₀ + Σ ts` steps, the term `u st[u]`.
+* **Bridge** (`Run.frames`, `Run.iter`, `Run.terms`, `Run.firstK`).  Substituting the actual rest
+  of the tape `u` for the marker gives the concrete run: for a pure-S word `w` (hypothesis `hw`),
+  a pure-S tail `V` and every `u`, head reduction (`Ski.Fuel.step?`) of `Rdr (tape w u) V₁ ⋯`
+  reaches, after exactly `t₀ + Σ ts` steps, the term `u st[u]`, and every earlier term has head
+  `S`.  With `u = K` (the combinator itself as the end of the tape): `K` first reaches the head
+  at step `t₀ + Σ ts` (`FirstK`).
 
 **Pattern closure** (the Wizard-corrected terms; `β = S A`, `A = S (S S) S`;
 `P₂ = d (e K)` is the tape two cells behind the frontier):
@@ -40,9 +44,12 @@ the kernel evaluates the run with them free, so no variable is ever at the head 
 (this is Lemma SHIFT, for all instances at once).  `base_even`, `base_odd`: the states after
 `(de)²` and `(de)³` are instances.  `even_state`, `odd_state`: induction to all `n ≥ 2`.
 
-**Main theorem** `parity_reader`: for every `n ≥ 2` and every tail of at least six entries, the
-gap of a cell `e` read after `(de)ⁿ` is `12` if `n` is even and `11` if `n` is odd, and the
+**Main theorem** `parity_reader`: for every `n ≥ 2` and every tail `[V₁, …, V₆] ++ R` (the form
+proved; six entries are not shown to be necessary), the gap of a cell `e` read after `(de)ⁿ` is `12` if `n` is even and `11` if `n` is odd, and the
 reader goes on reading after it (`e e`: `g, g`; `e d`: `g, 1`; `d e`: `1, 49` or `1, 18`).
+**Headline on head reduction** `parity_reader_hr`: for pure-S `V`, the same gaps are differences of
+the first steps at which the combinator `K`, put at the end of the tape, reaches the head under
+`Ski.Fuel.step?`.
 -/
 
 namespace ParityReader
@@ -491,7 +498,8 @@ def eGap (n : Nat) : Nat := if n % 2 = 0 then 12 else 11
 def deGap (n : Nat) : Nat := if n % 2 = 0 then 49 else 18
 
 /-- **The parity reader.**  Nested tape, reader `Rdr = S (S S) S S S S`, cells `d = S`,
-`e = S (S (S (S S)) (S (S (S S) S)))`, any tail `V = [V₁, …, V₆] ++ R` (any terms), and any
+`e = S (S (S (S S)) (S (S (S S) S)))`, any tail `V = [V₁, …, V₆] ++ R` (any terms; this form is what is proved, six
+entries are not shown to be necessary), and any
 `n ≥ 2`:
 * the reader reads every cell of `(de)ⁿ` (the run `Run V (dew n)` exists, and it is unique by
   `Run.det`);
@@ -501,8 +509,10 @@ def deGap (n : Nat) : Nat := if n % 2 = 0 then 49 else 18
   pointer to the head, inclusive;
 * the reader keeps reading after it: `e e` has gaps `eGap n, eGap n`, `e d` has `eGap n, 1`,
   and `d e` has `1, deGap n` (`49` / `18`).
-Here the rest of the tape is the abstract frontier `K`; by `Run.frames` and `Run.iter` the
-same step counts hold for every concrete pure-S continuation of the tape. -/
+Here the rest of the tape is the abstract frontier `K` (read literally as the frontier when `V` is
+pure S).  This theorem is about the marker machine.  For pure-S `V`, `parity_reader_hr` restates
+the gaps about real head reduction (`Ski.Fuel.step?`): as differences of the first steps at which
+the combinator `K`, placed at the end of the tape, reaches the head. -/
 theorem parity_reader (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) (n : Nat) (hn : 2 ≤ n) :
     (∃ t₀ ts st, Run (V6 V1 V2 V3 V4 V5 V6' ++ R) (dew n) t₀ ts st) ∧
     ∀ t₀ ts st, Run (V6 V1 V2 V3 V4 V5 V6' ++ R) (dew n) t₀ ts st →
@@ -531,8 +541,9 @@ theorem parity_reader (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) (n : Nat) (hn 
     obtain ⟨-, -, rfl⟩ := Run.det h' h
     exact probes_odd y0 y1 y2 y3 y4 y5 J
 
-/-- **The parity is read out and survives**: for `n, n' ≥ 2` of different parity, the `e`
-after `(de)ⁿ` and the `e` after `(de)ⁿ'` have different gaps (12 versus 11). -/
+/-- **The parity is read out**: for `n, n' ≥ 2` of different parity, the `e`
+after `(de)ⁿ` and the `e` after `(de)ⁿ'` have different gaps (12 versus 11).  That the reader keeps reading after this `e` is
+`parity_reader` (probes `e e`, `e d`). -/
 theorem parity_separates {n n' : Nat} (h : n % 2 ≠ n' % 2) : eGap n ≠ eGap n' := by
   unfold eGap
   cases Nat.mod_two_eq_zero_or_one n <;> cases Nat.mod_two_eq_zero_or_one n' <;>
@@ -659,5 +670,232 @@ theorem Run.iter {V w st : List Term} {t₀ : Nat} {ts : List Nat} (h : Run V w 
   rw [ht, iter_eq_frun hp, args_foldl, h.frames hV hw u]
   have hu' : (args u).foldl Term.app S = u := (HnfSound.pure_eq_foldl hu).symm
   simp only [Option.map_some, List.foldl_append, hu']
+
+/-! ## The bridge on terms, with first arrival of the frontier
+
+Every seat before a hit has head `S`, so the frame step is the `S`-contraction of
+`Ski.Fuel.step?` on the folded term, whatever the seat contains (no purity needed).  At the hit the
+seat has head `K`, so the term after the step has the frontier at its head.  With `u = K` this
+is a statement about head reduction of a closed SKI term: `K` first reaches the head exactly at
+the read event. -/
+
+theorem iter_add : ∀ (a b : Nat) (t : Term),
+    _root_.iter (a + b) t = (_root_.iter a t).bind (_root_.iter b)
+  | 0, b, t => by simp [_root_.iter]
+  | a + 1, b, t => by
+    rw [Nat.succ_add]
+    simp only [_root_.iter]
+    cases step? t with
+    | none => rfl
+    | some t' => exact iter_add a b t'
+
+theorem hdS_foldl : ∀ (l : List Term) {f : Term}, hdS f = true → hdS (l.foldl Term.app f) = true
+  | [], _, h => h
+  | _ :: l, _, h => hdS_foldl l (f := _ ⬝ _) h
+
+theorem hdK_foldl : ∀ (l : List Term) {f : Term}, hdK f = true → hdK (l.foldl Term.app f) = true
+  | [], _, h => h
+  | _ :: l, _, h => hdK_foldl l (f := _ ⬝ _) h
+
+theorem sub_hdS (u : Term) : ∀ {x : Term}, hdS x = true →
+    sub u x = ((args x).map (sub u)).foldl Term.app S
+  | S, _ => rfl
+  | app f a, h => by
+    rw [sub, sub_hdS u (x := f) h, args_sub_S.args_app]
+    simp [List.foldl_append]
+  | K, h => by simp [hdS] at h
+  | I, h => by simp [hdS] at h
+
+theorem sub_hdK (u : Term) : ∀ {x : Term}, hdK x = true →
+    sub u x = ((args x).map (sub u)).foldl Term.app u
+  | K, _ => rfl
+  | app f a, h => by
+    rw [sub, sub_hdK u (x := f) h, args_sub_S.args_app]
+    simp [List.foldl_append]
+  | S, h => by simp [hdK] at h
+  | I, h => by simp [hdK] at h
+
+/-- The head step of a folded frame is the frame step, for any seat. -/
+theorem step?_frame' (x y z : Term) (r : List Term) :
+    step? ((x :: y :: z :: r).foldl Term.app S) = some (r.foldl Term.app (x ⬝ z ⬝ (y ⬝ z))) := by
+  have h0 : step? (S ⬝ x ⬝ y ⬝ z) = some (x ⬝ z ⬝ (y ⬝ z)) := rfl
+  exact step?_foldl h0 r
+
+theorem fold_step {u x f : Term} (y z : Term) (r : List Term)
+    (hx : sub u x = ((args x).map (sub u)).foldl Term.app f) :
+    (r.map (sub u)).foldl Term.app (sub u x ⬝ sub u z ⬝ (sub u y ⬝ sub u z)) =
+      ((args x ++ z :: (y ⬝ z) :: r).map (sub u)).foldl Term.app f := by
+  rw [hx]
+  simp [List.foldl_append, sub]
+
+/-- **One read on terms.**  For every `u`, head reduction of the folded frame `l[u]` reaches
+`u l'[u]` in exactly `t` steps, and every earlier term has head `S`. -/
+theorem ReadIn.terms {t : Nat} {l l' : List Term} (h : ReadIn t l l') (u : Term) :
+    _root_.iter t ((l.map (sub u)).foldl Term.app S) = some ((l'.map (sub u)).foldl Term.app u) ∧
+    ∀ k, k < t → ∃ v, _root_.iter k ((l.map (sub u)).foldl Term.app S) = some v ∧ hdS v = true := by
+  induction h with
+  | @hit x y z r hk =>
+    refine ⟨?_, ?_⟩
+    · show (step? _).bind (_root_.iter 0) = _
+      simp only [List.map_cons]
+      rw [step?_frame']
+      simp only [Option.bind_some, _root_.iter]
+      rw [fold_step y z r (sub_hdK u hk)]
+    · intro k hk'
+      have : k = 0 := by omega
+      subst this
+      exact ⟨_, rfl, hdS_foldl _ rfl⟩
+  | @step x y z r l' t hs _ ih =>
+    have hstep : step? (((x :: y :: z :: r).map (sub u)).foldl Term.app S) =
+        some (((args x ++ z :: (y ⬝ z) :: r).map (sub u)).foldl Term.app S) := by
+      simp only [List.map_cons]
+      rw [step?_frame', fold_step y z r (sub_hdS u hs)]
+    refine ⟨?_, ?_⟩
+    · simp only [_root_.iter, hstep, Option.bind_some]
+      exact ih.1
+    · intro k hk'
+      cases k with
+      | zero => exact ⟨_, rfl, hdS_foldl _ rfl⟩
+      | succ j =>
+        simp only [_root_.iter, hstep, Option.bind_some]
+        exact ih.2 j (by omega)
+
+theorem enter_term {c : Term} (hc : PureS c) (T : Term) (st : List Term) :
+    ((enter c st).map (sub T)).foldl Term.app S = (st.map (sub (c ⬝ T))).foldl Term.app (c ⬝ T) := by
+  rw [enter_frames hc, List.foldl_append]
+  have : (args (c ⬝ T)).foldl Term.app S = c ⬝ T := by
+    rw [args_sub_S.args_app, List.foldl_append]
+    have hc' : (args c).foldl Term.app S = c := (HnfSound.pure_eq_foldl hc).symm
+    simp [hc']
+  rw [this]
+
+/-- **A word on terms.**  From the term `(tape w u) st[tape w u]` (a read event), head reduction
+reaches `u st'[u]` in exactly `Σ ts` steps, and every earlier term has head `S`. -/
+theorem ReadsW.terms {st w st' : List Term} {ts : List Nat} (h : ReadsW st w ts st')
+    (hw : ∀ c ∈ w, PureS c) (u : Term) :
+    _root_.iter ts.sum ((st.map (sub (tape w u))).foldl Term.app (tape w u)) =
+      some ((st'.map (sub u)).foldl Term.app u) ∧
+    ∀ k, k < ts.sum → ∃ v, _root_.iter k ((st.map (sub (tape w u))).foldl Term.app (tape w u)) =
+      some v ∧ hdS v = true := by
+  induction h with
+  | nil => exact ⟨rfl, fun k hk => absurd hk (by simp)⟩
+  | @cons st s₁ s₂ c w t ts hr _ ih =>
+    have hc : PureS c := hw c (by simp)
+    have ih' := ih (fun c' hc' => hw c' (by simp [hc']))
+    have hr' := hr.terms (tape w u)
+    rw [enter_term hc] at hr'
+    simp only [tape, List.sum_cons]
+    refine ⟨?_, ?_⟩
+    · rw [iter_add, hr'.1, Option.bind_some]
+      exact ih'.1
+    · intro k hk
+      cases Nat.lt_or_ge k t with
+      | inl hlt => exact hr'.2 k hlt
+      | inr hge =>
+        obtain ⟨j, rfl⟩ : ∃ j, k = t + j := ⟨k - t, by omega⟩
+        rw [iter_add, hr'.1, Option.bind_some]
+        exact ih'.2 j (by omega)
+
+/-- **The bridge on terms.**  For a pure-S tail `V`, a pure-S word `w` and every rest of the tape
+`u`, head reduction (`Ski.Fuel.step?`) of `Rdr (tape w u) V₁ ⋯` reaches `u st[u]` in exactly
+`t₀ + Σ ts` steps, and every earlier term has head `S`. -/
+theorem Run.terms {V w st : List Term} {t₀ : Nat} {ts : List Nat} (h : Run V w t₀ ts st)
+    (hV : ∀ v ∈ V, PureS v) (hw : ∀ c ∈ w, PureS c) (u : Term) :
+    _root_.iter (t₀ + ts.sum) ((tape w u :: V).foldl Term.app Rdr) =
+      some ((st.map (sub u)).foldl Term.app u) ∧
+    ∀ k, k < t₀ + ts.sum → ∃ v, _root_.iter k ((tape w u :: V).foldl Term.app Rdr) = some v ∧
+      hdS v = true := by
+  obtain ⟨s₀, r, hr⟩ := h
+  have e0 : (tape w u :: V).foldl Term.app Rdr =
+      ((start V).map (sub (tape w u))).foldl Term.app S := by
+    have hV' : V.map (sub (tape w u)) = V := by
+      calc V.map (sub (tape w u)) = V.map id :=
+            List.map_congr_left (fun v hv => sub_pure _ (hV v hv))
+        _ = V := List.map_id _
+    have hR : (args Rdr).map (sub (tape w u)) = args Rdr := rfl
+    simp only [start, List.map_append, List.map_cons, hR, hV', sub, List.foldl_append]
+    rfl
+  have h1 := r.terms (tape w u)
+  have h2 := hr.terms hw u
+  rw [e0]
+  refine ⟨?_, ?_⟩
+  · rw [iter_add, h1.1, Option.bind_some]
+    exact h2.1
+  · intro k hk
+    cases Nat.lt_or_ge k t₀ with
+    | inl hlt => exact h1.2 k hlt
+    | inr hge =>
+      obtain ⟨j, rfl⟩ : ∃ j, k = t₀ + j := ⟨k - t₀, by omega⟩
+      rw [iter_add, h1.1, Option.bind_some]
+      exact h2.2 j (by omega)
+
+/-- `FirstK t N`: under head reduction, the combinator `K` is at the head of the `N`-th reduct of
+`t` and at the head of no earlier reduct (all of which exist). -/
+def FirstK (t : Term) (N : Nat) : Prop :=
+  (∃ v, _root_.iter N t = some v ∧ hdK v = true) ∧
+  ∀ k, k < N → ∃ v, _root_.iter k t = some v ∧ hdK v = false
+
+theorem FirstK.cast {t : Term} {a b : Nat} (h : FirstK t a) (e : a = b) : FirstK t b := e ▸ h
+
+theorem sub_K : ∀ t : Term, sub K t = t
+  | K => rfl
+  | app f x => by simp only [sub, sub_K f, sub_K x]
+  | S => rfl
+  | I => rfl
+
+/-- **First arrival.**  Put the combinator `K` itself at the end of the tape.  For a pure-S tail
+and word, `K` first reaches the head of `Rdr (tape w K) V₁ ⋯` under head reduction exactly at step
+`t₀ + Σ ts`: the read event of the marker run is the first arrival of the end of the tape. -/
+theorem Run.firstK {V w st : List Term} {t₀ : Nat} {ts : List Nat} (h : Run V w t₀ ts st)
+    (hV : ∀ v ∈ V, PureS v) (hw : ∀ c ∈ w, PureS c) :
+    FirstK ((tape w K :: V).foldl Term.app Rdr) (t₀ + ts.sum) := by
+  have ⟨h1, h2⟩ := h.terms hV hw K
+  refine ⟨⟨_, h1, hdK_foldl _ rfl⟩, fun k hk => ?_⟩
+  obtain ⟨v, hv, hs⟩ := h2 k hk
+  exact ⟨v, hv, hdK_of_hdS hs⟩
+
+theorem pure_dew : ∀ n, ∀ c ∈ dew n, PureS c
+  | 0, _, h => by simp [dew] at h
+  | n + 1, c, h => by
+    simp only [dew, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with h | rfl | rfl
+    · exact pure_dew n c h
+    · exact pure_d
+    · exact pure_e
+
+theorem pure_dew_app (n : Nat) {l : List Term} (hl : ∀ c ∈ l, PureS c) :
+    ∀ c ∈ dew n ++ l, PureS c := by
+  intro c hc
+  rcases List.mem_append.mp hc with h | h
+  · exact pure_dew n c h
+  · exact hl c h
+
+/-- The reader on the tape `w` ended by the combinator `K`, with tail `V`. -/
+def hr (V w : List Term) : Term := (tape w K :: V).foldl Term.app Rdr
+
+/-- **The parity reader, on head reduction.**  For pure-S `V₁ … V₆` and `R`, and `n ≥ 2`, let `N`
+be the step at which `K`, put at the end of the tape `(de)ⁿ`, first reaches the head of
+`Rdr (tape (de)ⁿ K) V₁ ⋯` under head reduction (`Ski.Fuel.step?`).  Then on the tapes
+`(de)ⁿ e`, `(de)ⁿ e e`, `(de)ⁿ e d` and `(de)ⁿ d e`, each ended by `K`, `K` first reaches the head
+at `N + g`, `N + g + g`, `N + g + 1` and `N + 1 + g'`, where `g = eGap n` (12 for even `n`, 11 for
+odd) and `g' = deGap n` (49 / 18).  Composed from `parity_reader`, `Run.extend` and `Run.firstK`. -/
+theorem parity_reader_hr (V1 V2 V3 V4 V5 V6' : Term) (R : List Term)
+    (hV : ∀ v ∈ V6 V1 V2 V3 V4 V5 V6' ++ R, PureS v) (n : Nat) (hn : 2 ≤ n) :
+    ∃ N, FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (dew n)) N ∧
+      FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (dew n ++ [e])) (N + eGap n) ∧
+      FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (dew n ++ [e, e])) (N + eGap n + eGap n) ∧
+      FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (dew n ++ [e, d])) (N + eGap n + 1) ∧
+      FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (dew n ++ [d, e])) (N + 1 + deGap n) := by
+  obtain ⟨⟨t₀, ts, st, h⟩, hall⟩ := parity_reader V1 V2 V3 V4 V5 V6' R n hn
+  obtain ⟨⟨s1, p1⟩, ⟨s2, p2⟩, ⟨s3, p3⟩, ⟨s4, p4⟩⟩ := hall t₀ ts st h
+  have pe : ∀ c ∈ [e], PureS c := by simp [pure_e]
+  have pee : ∀ c ∈ [e, e], PureS c := by simp [pure_e]
+  have ped : ∀ c ∈ [e, d], PureS c := by simp [pure_e, pure_d]
+  have pde : ∀ c ∈ [d, e], PureS c := by simp [pure_e, pure_d]
+  refine ⟨t₀ + ts.sum, h.firstK hV (pure_dew n), ?_, ?_, ?_, ?_⟩
+  · exact ((h.extend p1).firstK hV (pure_dew_app n pe)).cast (by simp [List.sum_append]; omega)
+  · exact ((h.extend p2).firstK hV (pure_dew_app n pee)).cast (by simp [List.sum_append]; omega)
+  · exact ((h.extend p3).firstK hV (pure_dew_app n ped)).cast (by simp [List.sum_append]; omega)
+  · exact ((h.extend p4).firstK hV (pure_dew_app n pde)).cast (by simp [List.sum_append]; omega)
 
 end ParityReader
