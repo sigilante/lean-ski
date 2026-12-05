@@ -3,12 +3,13 @@ import Ski.HnfDeath
 open Term
 
 /-!
-# SHIFT, CLOSED-DEATH and PULL-WHNF: from the fold death lemmas to the bare machine
+# Machine ↔ closed image, CLOSED-DEATH, PULL-WHNF: the fold death lemmas on the bare machine
 
 Notes: `notes/UNIV-P4-BARE-PROOF.md` §1–§2 (node, read event, Theorem CV),
 `notes/UNIV-P4-DEATH.md` §3.1 (CLOSED-DEATH), `notes/UNIV-P4-LIVECONV.md` §2.1 (PULL-WHNF),
-`notes/UNIV-ROUTE-SEARCH.md` §3.1 (SHIFT).  The machine is `BareLookahead`'s lazy bare
-machine; the death certificates are `HnfDeath`'s, about closed pure-S `Term`s.
+`notes/UNIV-ROUTE-SEARCH.md` §3.1 (SHIFT; only partly covered, see `shift` below).  The
+machine is `BareLookahead`'s lazy bare machine; the death certificates are `HnfDeath`'s, about
+closed pure-S `Term`s.
 
 ## The bridge
 * Closed pure-S `Term`s enter the machine through `PureSBasics.Open.emb`; a reader `r` and
@@ -24,14 +25,18 @@ machine; the death certificates are `HnfDeath`'s, about closed pure-S `Term`s.
   that are not yet pulled.  Positions `> m` stay variables.
 
 ## Results
-* `shift` (**SHIFT**, simultaneous form, and Theorem CV): along any run from `σ₀` with
-  `σ₀.L ≤ m` that ends with at most `m` known positions, the image after `n` S-steps is
-  exactly the `n`-th head reduct (`viter n`, the deterministic head reduction
-  `WriteOnlyMono.hstep`) of `img σ₀ x_{m+1} ⋯ x_L`, `L` the end state's pull count.  Each
-  S-step of the machine is one head step of the image; unfoldings, known substitutions, read
-  moves at positions `≤ m` and pulls of positions `≤ m` leave the image unchanged; a pull of
-  a position `> m` appends that variable.  From the reader start, `img σ₀ = emb t_w`
-  (`img_init`).
+* `shift` (the **machine ↔ closed-image** form: PULL-WHNF item 1 together with Theorem CV):
+  along any run from `σ₀` with `σ₀.L ≤ m` that ends with at most `m` known positions, the
+  image after `n` S-steps is exactly the `n`-th head reduct (`viter n`, the deterministic head
+  reduction `WriteOnlyMono.hstep`) of `img σ₀ x_{m+1} ⋯ x_L`, `L` the end state's pull count.
+  Each S-step of the machine is one head step of the image; unfoldings, known substitutions,
+  read moves at positions `≤ m` and pulls of positions `≤ m` leave the image unchanged; a pull
+  of a position `> m` appends that variable.  From the reader start, `img σ₀ = emb t_w`
+  (`img_init`).  This relates one run to head reduction of the closed image at one fixed
+  word length `m`.  It is **not** ROUTE-SEARCH §3.1's SHIFT (the run for `w u` is the image of
+  the run for `w` under `[W := u]`, step for step): no lemma here relates the images at `m`
+  and `m + 1`.  The symbolic form X4 (runs whose opaque labels contain variables) is not
+  covered either: `Cells` requires every cell to be closed.
 * `reduct_shape` (CLOSED-DEATH, item 1): if `T` has no head normal form, every reduct (any
   `VStep`s) of `T x_a ⋯ x_{a+n-1}` is `T' x_a ⋯ x_{a+n-1}` with `T →* T'`.
 * `closed_death` (**CLOSED-DEATH**): if `t_w` has no head normal form, no state of the bare run
@@ -44,15 +49,26 @@ machine; the death certificates are `HnfDeath`'s, about closed pure-S `Term`s.
   run iff `r c₁ ⋯ c_K` has a head normal form; so the run is live (the known prefix grows
   without bound, `Live`) iff every prefix has one.  The machine pulls lazily, so the finite
   list / `S^ω` issue of the LIVECONV Wizard review (F1) does not arise.
-* Capstones: `depth2_no_read` (from `HnfDeath.depth2`): for `J₀ ∈ 𝓛`, `n ≥ 4`, `e ≠ S` and
-  `c, c' ∈ {S, e}`, the bare run with reader `J₀` on any word that begins `Sⁿ e c c'` never
-  reads past position `n + 3`; `depth2_any_no_read` likewise for `Sⁿ c₁ c₂ c₃ c₄`, `c₁ ≠ S`;
+* Capstones: `depth2_no_read` (from `HnfDeath.depth2`): for `J₀ ∈ 𝓛` **used as the
+  machine's reader** (the prefix `x` is empty), `n ≥ 4`, `e ≠ S` and `c, c' ∈ {S, e}`, the
+  bare run with reader `J₀` on any word that begins `Sⁿ e c c'` never reads past position
+  `n + 3`; `depth2_any_no_read` likewise for `Sⁿ c₁ c₂ c₃ c₄`, `c₁ ≠ S`.  The general form,
+  reader `r` and prefix `x` of length `a` with `t_x = tspine r c 1 a ∈ 𝓛`, is
+  `depth2_no_read_prefix` / `depth2_any_no_read_prefix` (bounds `a + n + 3`, `a + n + 4`),
+  through the glue `tspine_glue : tspine r c 1 (a + b) = tspine (tspine r c 1 a) c (a + 1) b`.
   `chain_not_live` (from `HnfDeath.liveS_fold`): a cyclic chain with a cell other than `S` is
-  not live.
+  not live; this is the LIVE-S half of LIVE-SYN only.
+* `live_iff_reads`: from a reachable state, `Live` (the known prefix `k` is unbounded) iff the
+  number of read moves is unbounded (`path_mono` one way; `k_le_reads`, each read raises `k`
+  by at most 3, the other).
+* `R = none` (`Init.none`, start `⟨x₁, [], 1, 0⟩`): `none_path` / `none_of_reader` reindex its
+  run as the read of `x₁`, the substitution of `c₁`, then the run with reader `c₁` on the
+  shifted cells `i ↦ c_{i+1}`, with every position shifted up by one (`bren`), step for step.
+  Hence `closed_death_none` (if `c₁ ⋯ c_{m+1}` has no head normal form, the run never reads or
+  has a variable head past `m + 1`) and `live_iff_none` (live iff every `c₁ ⋯ c_{K+1}` has a
+  head normal form).
 
-Scope: `Live` is "the known prefix `k` is unbounded"; by `path_mono` and `window` this is
-"unboundedly many read moves" up to the notes' wording, but that equivalence is not stated
-here.  The number of S-steps before the pull equals the number of head steps to the whnf
+Scope: the number of S-steps before the pull equals the number of head steps to the whnf
 (`shift`), but `pull_of_hnf` states only existence.
 -/
 
@@ -310,13 +326,17 @@ theorem img_step {m : Nat} {τ σ : BState} (x : SStep τ σ) :
     simp only [st, List.foldl_cons, vsubst_foldl, vsubst]
     exact hstep_foldl _ rfl
 
-/-! ## 5. SHIFT (simultaneous form) and Theorem CV -/
+/-! ## 5. The machine ↔ closed-image correspondence (PULL-WHNF item 1, Theorem CV) -/
 
-/-- **SHIFT (simultaneous form; Theorem CV).**  Let a run of the bare machine go from `σ₀`
-    (with `σ₀.L ≤ m`) to `σ`, with `n` S-steps, ending with at most `m` known positions.  Then
-    the image of `σ` at word length `m` is exactly the `n`-th head reduct of the image of `σ₀`
-    applied to the fresh variables `x_{m+1}, …, x_{σ.L}` (none if `σ.L ≤ m`): the machine run
-    agrees step for step with head reduction of the closed program. -/
+/-- **Machine ↔ closed image (PULL-WHNF item 1; Theorem CV).**  Let a run of the bare machine
+    go from `σ₀` (with `σ₀.L ≤ m`) to `σ`, with `n` S-steps, ending with at most `m` known
+    positions.  Then the image of `σ` at word length `m` is exactly the `n`-th head reduct of
+    the image of `σ₀` applied to the fresh variables `x_{m+1}, …, x_{σ.L}` (none if
+    `σ.L ≤ m`): the machine run agrees step for step with head reduction of the closed
+    program.  This is for one fixed word length `m` and closed cells (`Cells`).  It is not
+    ROUTE-SEARCH §3.1's SHIFT (the run for `w u` is the image of the run for `w` under
+    `[W := u]`), which would need a lemma relating the images at `m` and `m + 1`; nor does it
+    cover the symbolic runs of X4, whose opaque labels contain variables. -/
 theorem shift (hc : Cells cell) {m n r : Nat} {σ₀ σ : BState} (p : Path cell n r σ₀ σ)
     (h0 : σ₀.L ≤ m) (hk : σ.k ≤ m) :
     viter n (vspine (img cell m σ₀) .var (m + 1) (σ.L - m)) = some (img cell m σ) := by
@@ -647,10 +667,11 @@ theorem tspine_S {J : Term} {g : Nat → Term} {n : Nat} (hS : ∀ i, 1 ≤ i �
   | j + 1, hj => by
     simp only [tspine, HnfDeath.appS, tspine_S hS j (by omega), hS (1 + j) (by omega) (by omega)]
 
-/-- **DEPTH-2 in the machine.** For `J₀ ∈ 𝓛`, `n ≥ 4`, a cell `e ≠ S` and `c, c' ∈ {S, e}`, the
-    bare run with reader `J₀` on any tape whose first `n + 3` cells are `Sⁿ e c c'` never reads
-    a position beyond `n + 3` and never has a variable head beyond it: `node(Sⁿ e c c')` does
-    not exist. -/
+/-- **DEPTH-2 in the machine, reader `J₀`.** For `J₀ ∈ 𝓛` used as the machine's reader (empty
+    prefix `x = ε`), `n ≥ 4`, a cell `e ≠ S` and `c, c' ∈ {S, e}`, the bare run with reader `J₀`
+    on any tape whose first `n + 3` cells are `Sⁿ e c c'` never reads a position beyond `n + 3`
+    and never has a variable head beyond it: `node(Sⁿ e c c')` does not exist.  For a reader `r`
+    and a nonempty prefix `x` with `t_x ∈ 𝓛`, see `depth2_no_read_prefix`. -/
 theorem depth2_no_read {J e c c' : Term} (hJ : PureS J) (hL : HnfDeath.InL J) {n : Nat}
     (hn : 4 ≤ n) (he : PureS e) (hne : e ≠ S) (hc : c = S ∨ c = e) (hc' : c' = S ∨ c' = e)
     {g : Nat → Term} (hg : ∀ i, PureS (g i)) (hS : ∀ i, 1 ≤ i → i ≤ n → g i = S)
@@ -664,8 +685,10 @@ theorem depth2_no_read {J e c c' : Term} (hJ : PureS J) (hL : HnfDeath.InL J) {n
   rw [e]
   exact HnfDeath.depth2 hJ hL hn he hne hc hc'
 
-/-- **DEPTH-2 (a) in the machine.** For `J₀ ∈ 𝓛` and `n ≥ 4`, on any tape that begins
-    `Sⁿ c₁ c₂ c₃ c₄` with `c₁ ≠ S`, the bare run never reads beyond position `n + 4`. -/
+/-- **DEPTH-2 (a) in the machine, reader `J₀`.** For `J₀ ∈ 𝓛` used as the machine's reader
+    (empty prefix) and `n ≥ 4`, on any tape that begins `Sⁿ c₁ c₂ c₃ c₄` with `c₁ ≠ S`, the bare
+    run with reader `J₀` never reads beyond position `n + 4`.  For a reader `r` and a prefix `x`
+    with `t_x ∈ 𝓛`, see `depth2_any_no_read_prefix`. -/
 theorem depth2_any_no_read {J : Term} (hJ : PureS J) (hL : HnfDeath.InL J) {n : Nat} (hn : 4 ≤ n)
     {g : Nat → Term} (hg : ∀ i, PureS (g i)) (hS : ∀ i, 1 ≤ i → i ≤ n → g i = S)
     (hne : g (n + 1) ≠ S) {N q : Nat} {σ : BState}
@@ -680,6 +703,67 @@ theorem depth2_any_no_read {J : Term} (hJ : PureS J) (hL : HnfDeath.InL J) {n : 
   rw [e]
   exact HnfDeath.depth2_any hJ hL hn (hg _) (hg _) (hg _) (hg _) hne
 
+/-- Spines compose: `t f_a ⋯ f_{a+n+b-1} = (t f_a ⋯ f_{a+n-1}) f_{a+n} ⋯ f_{a+n+b-1}`. -/
+theorem tspine_add (t : Term) (f : Nat → Term) (a n : Nat) :
+    ∀ b, tspine t f a (n + b) = tspine (tspine t f a n) f (a + n) b
+  | 0 => rfl
+  | b + 1 => by
+    show tspine t f a (n + b) ⬝ f (a + (n + b)) = tspine (tspine t f a n) f (a + n) b ⬝ f (a + n + b)
+    rw [tspine_add t f a n b, Nat.add_assoc]
+
+/-- **Glue.** `t_{xy} = t_x y₁ ⋯ y_b` with `t_x = tspine r c 1 a`: the closed program of a word
+    with prefix `x` of length `a` is `t_x` applied to the cells after the prefix. -/
+theorem tspine_glue (r : Term) (c : Nat → Term) (a b : Nat) :
+    tspine r c 1 (a + b) = tspine (tspine r c 1 a) c (a + 1) b := by
+  rw [tspine_add, Nat.add_comm 1 a]
+
+theorem tspine_S_from {J : Term} {g : Nat → Term} {a n : Nat}
+    (hS : ∀ i, 1 ≤ i → i ≤ n → g (a + i) = S) :
+    ∀ j, j ≤ n → tspine J g (a + 1) j = HnfDeath.appS J j
+  | 0, _ => rfl
+  | j + 1, hj => by
+    simp only [tspine, HnfDeath.appS, tspine_S_from hS j (Nat.le_of_succ_le hj), Nat.add_assoc,
+      hS (1 + j) (Nat.le_add_right 1 j) (by rw [Nat.add_comm]; exact hj)]
+
+/-- **DEPTH-2 in the machine, reader `R` and prefix `x`.** For a reader `r`, a prefix of
+    length `a` with `t_x = r c₁ ⋯ c_a ∈ 𝓛`, `n ≥ 4`, a cell `e ≠ S` and `c, c' ∈ {S, e}`: the
+    bare run with reader `r` on any tape that continues the prefix with `Sⁿ e c c'` never reads
+    a position beyond `a + n + 3` and never has a variable head beyond it. -/
+theorem depth2_no_read_prefix {r e c c' : Term} (hr : PureS r) {g : Nat → Term}
+    (hg : ∀ i, PureS (g i)) {a : Nat} (hL : HnfDeath.InL (tspine r g 1 a)) {n : Nat}
+    (hn : 4 ≤ n) (he : PureS e) (hne : e ≠ S) (hc : c = S ∨ c = e) (hc' : c' = S ∨ c' = e)
+    (hS : ∀ i, 1 ≤ i → i ≤ n → g (a + i) = S) (h1 : g (a + n + 1) = e)
+    (h2 : g (a + n + 2) = c) (h3 : g (a + n + 3) = c') {N q : Nat} {σ : BState}
+    (p : Path (fun i => emb (g i)) N q ⟨emb r, [], 0, 0⟩ σ) :
+    σ.k ≤ a + (n + 3) ∧ ∀ j, σ.h = .var j → j ≤ a + (n + 3) := by
+  apply closed_death hr hg _ p
+  have e : tspine r g 1 (a + (n + 3)) =
+      HnfDeath.appS (tspine r g 1 a) n ⬝ e ⬝ c ⬝ c' := by
+    rw [tspine_glue]
+    simp only [tspine, tspine_S_from hS n (Nat.le_refl n), show a + 1 + n = a + n + 1 by omega,
+      show a + 1 + (n + 1) = a + n + 2 by omega, show a + 1 + (n + 2) = a + n + 3 by omega,
+      h1, h2, h3]
+  rw [e]
+  exact HnfDeath.depth2 (tspine_pure hr hg 1 a) hL hn he hne hc hc'
+
+/-- **DEPTH-2 (a) in the machine, reader `R` and prefix `x`.** For a reader `r`, a prefix of
+    length `a` with `t_x ∈ 𝓛` and `n ≥ 4`, on any tape that continues the prefix with
+    `Sⁿ c₁ c₂ c₃ c₄`, `c₁ ≠ S`, the bare run never reads beyond position `a + n + 4`. -/
+theorem depth2_any_no_read_prefix {r : Term} (hr : PureS r) {g : Nat → Term}
+    (hg : ∀ i, PureS (g i)) {a : Nat} (hL : HnfDeath.InL (tspine r g 1 a)) {n : Nat}
+    (hn : 4 ≤ n) (hS : ∀ i, 1 ≤ i → i ≤ n → g (a + i) = S) (hne : g (a + n + 1) ≠ S)
+    {N q : Nat} {σ : BState} (p : Path (fun i => emb (g i)) N q ⟨emb r, [], 0, 0⟩ σ) :
+    σ.k ≤ a + (n + 4) ∧ ∀ j, σ.h = .var j → j ≤ a + (n + 4) := by
+  apply closed_death hr hg _ p
+  have e : tspine r g 1 (a + (n + 4)) = HnfDeath.appS (tspine r g 1 a) n ⬝ g (a + n + 1) ⬝
+      g (a + n + 2) ⬝ g (a + n + 3) ⬝ g (a + n + 4) := by
+    rw [tspine_glue]
+    simp only [tspine, tspine_S_from hS n (Nat.le_refl n), show a + 1 + n = a + n + 1 by omega,
+      show a + 1 + (n + 1) = a + n + 2 by omega, show a + 1 + (n + 2) = a + n + 3 by omega,
+      show a + 1 + (n + 3) = a + n + 4 by omega]
+  rw [e]
+  exact HnfDeath.depth2_any (tspine_pure hr hg 1 a) hL hn (hg _) (hg _) (hg _) (hg _) hne
+
 /-- The cell function of the cyclic chain `β`: position `i ≥ 1` holds `β_i`. -/
 def chainCell (bs : List Term) (i : Nat) : Term := bs.getD ((i - 1) % bs.length) S
 
@@ -691,7 +775,8 @@ theorem tspine_chain (J : Term) (bs : List Term) :
       show 1 + j - 1 = j by omega]
 
 /-- **LIVE-S in the machine.** A cyclic chain `(J₀, β)` with a cell other than `S` is not
-    live: its bare run's known prefix is bounded. -/
+    live: its bare run's known prefix is bounded.  This is the LIVE-S half of LIVE-SYN only;
+    the rest of LIVE-SYN is not stated in this file. -/
 theorem chain_not_live {J : Term} {bs : List Term} (hJ : PureS J) (hbs : ∀ b ∈ bs, PureS b)
     (hne : ∃ b ∈ bs, b ≠ S) :
     ¬ Live (fun i => emb (chainCell bs i)) ⟨emb J, [], 0, 0⟩ := by
@@ -701,5 +786,248 @@ theorem chain_not_live {J : Term} {bs : List Term} (hJ : PureS J) (hbs : ∀ b �
   have := (live_iff hJ hc).1 hl K
   rw [tspine_chain] at this
   exact hK this
+
+/-! ## 9. `Live` counts read moves -/
+
+/-- A read move raises `k` by at most 3 (it jumps to `j ≤ L` and `L - k ≤ 3`). -/
+theorem k_le_reads (hc : Cells cell) {n q : Nat} {σ₀ σ : BState} (h0 : Reach cell σ₀)
+    (p : Path cell n q σ₀ σ) : σ.k ≤ σ₀.k + 3 * q := by
+  induction p with
+  | refl => exact Nat.le_add_right _ _
+  | aux _ x ih => rw [x.fields.2]; exact ih h0
+  | pull _ x ih => rw [x.fields.2.1]; exact ih h0
+  | step _ x ih => rw [x.fields.2.1]; exact ih h0
+  | @read n q σ₁ τ υ p x ih =>
+    have hτ := inv_reach hc (h0.path p)
+    have hw := window hc (h0.path p)
+    have ih := ih h0
+    cases x with
+    | read j s L k hkj =>
+      have hj : j < L + 1 := hτ.1
+      simp only at hw ih ⊢
+      rw [Nat.mul_succ]
+      omega
+
+/-- **`Live` = unboundedly many read moves.** From a reachable state, the known prefix grows
+    without bound iff the number of read moves does. -/
+theorem live_iff_reads (hc : Cells cell) {σ₀ : BState} (h0 : Reach cell σ₀) :
+    Live cell σ₀ ↔ ∀ N, ∃ n q σ, Path cell n q σ₀ σ ∧ N ≤ q := by
+  constructor
+  · intro hl N
+    obtain ⟨n, q, σ, p, hk⟩ := hl (σ₀.k + 3 * N)
+    refine ⟨n, q, σ, p, ?_⟩
+    have h := Nat.le_trans hk (k_le_reads hc h0 p)
+    exact Nat.le_of_mul_le_mul_left (Nat.le_of_add_le_add_left h) (by decide : 0 < 3)
+  · intro hr N
+    obtain ⟨n, q, σ, p, hq⟩ := hr N
+    exact ⟨n, q, σ, p, Nat.le_trans hq (Nat.le_trans (Nat.le_add_left _ _) (path_mono p).2)⟩
+
+/-! ## 10. Reindexing: the `R = none` start -/
+
+/-- Rename position `i` to `i + 1`. -/
+def up (i : Nat) : VTerm := .var (i + 1)
+
+/-- Shift a state up by one position: `x_i ↦ x_{i+1}`, `L ↦ L + 1`, `k ↦ k + 1`. -/
+def bren (σ : BState) : BState := ⟨vsubst up σ.h, σ.s.map (vsubst up), σ.L + 1, σ.k + 1⟩
+
+theorem up_eq_S : ∀ {t : VTerm}, vsubst up t = .S → t = .S
+  | .S, _ => rfl
+  | .var _, h => by cases h
+  | .app _ _, h => by cases h
+
+theorem up_eq_var : ∀ {t : VTerm} {j : Nat}, vsubst up t = .var j → ∃ i, t = .var i ∧ j = i + 1
+  | .S, _, h => by cases h
+  | .var i, _, h => by cases h; exact ⟨i, rfl, rfl⟩
+  | .app _ _, _, h => by cases h
+
+theorem up_eq_app : ∀ {t f x : VTerm}, vsubst up t = f ∙ x →
+    ∃ f' x', t = f' ∙ x' ∧ vsubst up f' = f ∧ vsubst up x' = x
+  | .S, _, _, h => by cases h
+  | .var _, _, _, h => by cases h
+  | .app f' x', _, _, h => by cases h; exact ⟨f', x', rfl, rfl, rfl⟩
+
+/-- The reader run on the shifted cells maps, move for move, to a run on the cells. -/
+theorem ren_path (hc : Cells cell) {n q : Nat} {σ τ : BState}
+    (p : Path (fun i => cell (i + 1)) n q σ τ) : Path cell n q (bren σ) (bren τ) := by
+  induction p with
+  | refl => exact .refl _
+  | aux _ x ih =>
+    cases x with
+    | unfold f a s L k => exact .aux ih (Aux.unfold _ _ _ _ _)
+    | known i s L k hi =>
+      have e : bren ⟨cell (i + 1), s, L, k⟩ = ⟨cell (i + 1), s.map (vsubst up), L + 1, k + 1⟩ := by
+        simp only [bren, vsubst_closed _ (hc _)]
+      rw [e]
+      exact .aux ih (Aux.known _ _ _ _ (Nat.succ_le_succ hi))
+  | pull _ x ih =>
+    cases x with
+    | pull s L k h =>
+      have e : bren ⟨.S, s ++ [.var (L + 1)], L + 1, k⟩ =
+          ⟨.S, s.map (vsubst up) ++ [.var (L + 1 + 1)], L + 1 + 1, k + 1⟩ := by
+        simp only [bren, List.map_append, List.map_cons, List.map_nil, vsubst, up]
+      rw [e]
+      exact .pull ih (Pull.pull _ _ _ (by rw [List.length_map]; exact h))
+  | step _ x ih =>
+    cases x with
+    | step a b c r L k => exact .step ih (SStep.step _ _ _ _ _ _)
+  | read _ x ih =>
+    cases x with
+    | read j s L k h => exact .read ih (Read.read (j + 1) _ _ _ (Nat.succ_lt_succ h))
+
+theorem aux_back (hc : Cells cell) {τ υ : BState} (x : Aux cell (bren τ) υ) :
+    ∃ υ', Aux (fun i => cell (i + 1)) τ υ' ∧ υ = bren υ' := by
+  obtain ⟨h, s, L, k⟩ := τ
+  generalize hb : bren ⟨h, s, L, k⟩ = β at x
+  cases x with
+  | unfold f a s' L' k' =>
+    simp only [bren, BState.mk.injEq] at hb
+    obtain ⟨h1, rfl, rfl, rfl⟩ := hb
+    obtain ⟨f', a', rfl, rfl, rfl⟩ := up_eq_app h1
+    exact ⟨⟨f', a' :: s, L, k⟩, Aux.unfold _ _ _ _ _, rfl⟩
+  | known i s' L' k' hi =>
+    simp only [bren, BState.mk.injEq] at hb
+    obtain ⟨h1, rfl, rfl, rfl⟩ := hb
+    obtain ⟨i', rfl, rfl⟩ := up_eq_var h1
+    refine ⟨⟨cell (i' + 1), s, L, k⟩, Aux.known i' s L k (Nat.le_of_succ_le_succ hi), ?_⟩
+    simp only [bren, vsubst_closed _ (hc _)]
+
+theorem pull_back {τ υ : BState} (x : Pull (bren τ) υ) : ∃ υ', Pull τ υ' ∧ υ = bren υ' := by
+  obtain ⟨h, s, L, k⟩ := τ
+  generalize hb : bren ⟨h, s, L, k⟩ = β at x
+  cases x with
+  | pull s' L' k' hlen =>
+    simp only [bren, BState.mk.injEq] at hb
+    obtain ⟨h1, rfl, rfl, rfl⟩ := hb
+    cases up_eq_S h1
+    refine ⟨_, Pull.pull s L k (by simpa using hlen), ?_⟩
+    simp only [bren, List.map_append, List.map_cons, List.map_nil, vsubst, up]
+
+theorem step_back {τ υ : BState} (x : SStep (bren τ) υ) : ∃ υ', SStep τ υ' ∧ υ = bren υ' := by
+  obtain ⟨h, s, L, k⟩ := τ
+  generalize hb : bren ⟨h, s, L, k⟩ = β at x
+  cases x with
+  | step a b c r L' k' =>
+    simp only [bren, BState.mk.injEq] at hb
+    obtain ⟨h1, h2, rfl, rfl⟩ := hb
+    cases up_eq_S h1
+    rcases s with _ | ⟨a', _ | ⟨b', _ | ⟨c', r'⟩⟩⟩
+    · cases h2
+    · cases h2
+    · cases h2
+    · simp only [List.map_cons, List.cons.injEq] at h2
+      obtain ⟨rfl, rfl, rfl, rfl⟩ := h2
+      exact ⟨⟨a', c' :: (b' ∙ c') :: r', L, k⟩, SStep.step _ _ _ _ _ _, rfl⟩
+
+theorem read_back {τ υ : BState} (x : Read (bren τ) υ) : ∃ υ', Read τ υ' ∧ υ = bren υ' := by
+  obtain ⟨h, s, L, k⟩ := τ
+  generalize hb : bren ⟨h, s, L, k⟩ = β at x
+  cases x with
+  | read j s' L' k' hj =>
+    simp only [bren, BState.mk.injEq] at hb
+    obtain ⟨h1, rfl, rfl, rfl⟩ := hb
+    obtain ⟨i, rfl, rfl⟩ := up_eq_var h1
+    exact ⟨⟨.var i, s, L, i⟩, Read.read i s L k (Nat.lt_of_succ_lt_succ hj), rfl⟩
+
+/-- **Reindexing the `R = none` run.** A run from the `R = none` start `⟨x₁, [], 1, 0⟩` is the
+    start itself, its read move (to `⟨x₁, [], 1, 1⟩`), or, after the substitution of `cell 1`,
+    the image under `bren` (positions shifted up by one) of a run with the same number of
+    S-steps and one read move fewer from the reader start `⟨cell 1, [], 0, 0⟩` on the shifted
+    cells `i ↦ cell (i + 1)`. -/
+theorem none_path (hc : Cells cell) {n q : Nat} {σ : BState}
+    (p : Path cell n q ⟨.var 1, [], 1, 0⟩ σ) :
+    (σ = ⟨.var 1, [], 1, 0⟩ ∧ n = 0 ∧ q = 0) ∨ (σ = ⟨.var 1, [], 1, 1⟩ ∧ n = 0 ∧ q = 1) ∨
+    ∃ τ q', Path (fun i => cell (i + 1)) n q' ⟨cell 1, [], 0, 0⟩ τ ∧ σ = bren τ ∧ q = q' + 1 := by
+  generalize hσ₀ : (⟨.var 1, [], 1, 0⟩ : BState) = σ₀ at p
+  induction p with
+  | refl => subst hσ₀; exact Or.inl ⟨rfl, rfl, rfl⟩
+  | aux _ x ih =>
+    subst hσ₀
+    rcases ih rfl with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨τ', q', p', rfl, rfl⟩
+    · cases x with
+      | known _ _ _ _ hi => exact absurd hi (Nat.not_succ_le_zero 0)
+    · cases x with
+      | known _ _ _ _ hi =>
+        refine Or.inr (Or.inr ⟨⟨cell 1, [], 0, 0⟩, 0, .refl _, ?_, rfl⟩)
+        simp only [bren, List.map_nil, vsubst_closed _ (hc _)]
+    · obtain ⟨υ', x', rfl⟩ := aux_back hc x
+      exact Or.inr (Or.inr ⟨υ', q', .aux p' x', rfl, rfl⟩)
+  | pull _ x ih =>
+    subst hσ₀
+    rcases ih rfl with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨τ', q', p', rfl, rfl⟩
+    · cases x
+    · cases x
+    · obtain ⟨υ', x', rfl⟩ := pull_back x
+      exact Or.inr (Or.inr ⟨υ', q', .pull p' x', rfl, rfl⟩)
+  | step _ x ih =>
+    subst hσ₀
+    rcases ih rfl with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨τ', q', p', rfl, rfl⟩
+    · cases x
+    · cases x
+    · obtain ⟨υ', x', rfl⟩ := step_back x
+      exact Or.inr (Or.inr ⟨υ', q', .step p' x', rfl, rfl⟩)
+  | read _ x ih =>
+    subst hσ₀
+    rcases ih rfl with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨τ', q', p', rfl, rfl⟩
+    · cases x with
+      | read j _ _ _ hj => exact Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)
+    · cases x with
+      | read j _ _ _ hj => exact absurd hj (Nat.lt_irrefl 1)
+    · obtain ⟨υ', x', rfl⟩ := read_back x
+      exact Or.inr (Or.inr ⟨υ', q' + 1, .read p' x', rfl, rfl⟩)
+
+/-- The converse: the read of `x₁` and the substitution of `cell 1`, followed by the image of a
+    reader run on the shifted cells, is a run from the `R = none` start. -/
+theorem none_of_reader (hc : Cells cell) {n q : Nat} {τ : BState}
+    (p : Path (fun i => cell (i + 1)) n q ⟨cell 1, [], 0, 0⟩ τ) :
+    Path cell n (1 + q) ⟨.var 1, [], 1, 0⟩ (bren τ) := by
+  have e : bren ⟨cell 1, [], 0, 0⟩ = ⟨cell 1, [], 1, 1⟩ := by
+    simp only [bren, List.map_nil, vsubst_closed _ (hc _)]
+  have p0 : Path cell 0 1 ⟨.var 1, [], 1, 0⟩ (bren ⟨cell 1, [], 0, 0⟩) := by
+    rw [e]
+    exact .aux (.read (.refl _) (Read.read 1 [] 1 0 Nat.zero_lt_one))
+      (Aux.known 1 [] 1 1 (Nat.le_refl 1))
+  have := p0.trans (ren_path hc p)
+  rwa [Nat.zero_add] at this
+
+theorem tspine_shift (t : Term) (f : Nat → Term) (a : Nat) :
+    ∀ n, tspine t (fun i => f (i + 1)) a n = tspine t f (a + 1) n
+  | 0 => rfl
+  | n + 1 => by simp only [tspine, tspine_shift t f a n, Nat.add_right_comm a 1 n]
+
+/-- **CLOSED-DEATH for `R = none`.** If `c₁ c₂ ⋯ c_{m+1}` has no head normal form, no state of
+    the `R = none` run has a variable head beyond `m + 1`, and the known prefix never passes
+    `m + 1`. -/
+theorem closed_death_none {c : Nat → Term} (hc : ∀ i, PureS (c i)) {m : Nat}
+    (h : ¬ HasHnf (tspine (c 1) c 2 m)) {n q : Nat} {σ : BState}
+    (p : Path (fun i => emb (c i)) n q ⟨.var 1, [], 1, 0⟩ σ) :
+    σ.k ≤ m + 1 ∧ ∀ j, σ.h = .var j → j ≤ m + 1 := by
+  rcases none_path (cells_emb hc) p with ⟨rfl, -, -⟩ | ⟨rfl, -, -⟩ | ⟨τ, q', p', rfl, -⟩
+  · exact ⟨Nat.zero_le _, fun j hj => by cases hj; exact Nat.le_add_left 1 m⟩
+  · exact ⟨Nat.le_add_left 1 m, fun j hj => by cases hj; exact Nat.le_add_left 1 m⟩
+  · have h' : ¬ HasHnf (tspine (c 1) (fun i => c (i + 1)) 1 m) := by
+      rw [tspine_shift]; exact h
+    obtain ⟨hk, hh⟩ := closed_death (hc 1) (fun i => hc (i + 1)) h' p'
+    refine ⟨Nat.succ_le_succ hk, fun j hj => ?_⟩
+    obtain ⟨i, hi, rfl⟩ := up_eq_var (t := τ.h) hj
+    exact Nat.succ_le_succ (hh i hi)
+
+/-- **PULL-WHNF for `R = none`.** The `R = none` run on cells `c` is live iff every
+    `c₁ c₂ ⋯ c_{K+1}` has a head normal form. -/
+theorem live_iff_none {c : Nat → Term} (hc : ∀ i, PureS (c i)) :
+    Live (fun i => emb (c i)) ⟨.var 1, [], 1, 0⟩ ↔ ∀ K, HasHnf (tspine (c 1) c 2 K) := by
+  have hl := live_iff (hc 1) (fun i => hc (i + 1))
+  constructor
+  · intro hlive K
+    have := hl.1 (fun N => by
+      obtain ⟨n, q, σ, p, hN⟩ := hlive (N + 2)
+      rcases none_path (cells_emb hc) p with ⟨rfl, -, -⟩ | ⟨rfl, -, -⟩ | ⟨τ, q', p', rfl, -⟩
+      · exact absurd hN (Nat.not_succ_le_zero _)
+      · exact absurd (Nat.le_of_succ_le_succ hN) (Nat.not_succ_le_zero _)
+      · exact ⟨n, q', τ, p', Nat.le_of_succ_le (Nat.le_of_succ_le_succ hN)⟩) K
+    rwa [tspine_shift] at this
+  · intro h N
+    obtain ⟨n, q, τ, p, hN⟩ := hl.2 (fun K => by rw [tspine_shift]; exact h K) N
+    exact ⟨_, _, _, none_of_reader (cell := fun i => emb (c i)) (cells_emb hc) p,
+      Nat.le_succ_of_le hN⟩
 
 end BareShift
