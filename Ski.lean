@@ -107,6 +107,7 @@ import Ski.Fan
 import Ski.FanReverse
 import Ski.HnfS
 import Ski.HnfSound
+import Ski.HnfDeath
 import Ski.HnfProd
 import Ski.HnfB0
 import Ski.HnfQ5

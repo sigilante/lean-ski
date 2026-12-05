@@ -265,6 +265,7 @@ import Ski.Fan
 import Ski.FanReverse
 import Ski.HnfS
 import Ski.HnfSound
+import Ski.HnfDeath
 import Ski.HnfProd
 import Ski.HnfB0
 import Ski.HnfQ5
@@ -1110,6 +1111,11 @@ open Ski.Audit
 -- Soundness of the fold, so Dance of the Starlings Q10 outright (HnfSound.q10): a weight summed along the frame's walk, checked on windows
 #audit_clean HnfSound.windowB_eq HnfSound.potB_eq HnfSound.zeroB_eq HnfSound.towerB_eq HnfSound.absorbB_eq HnfSound.window HnfSound.pot HnfSound.beta_ne_zero HnfSound.tower_entry HnfSound.absorb HnfSound.spine_foldl HnfSound.pure_eq_foldl HnfSound.spine_pure HnfSound.walk_append HnfSound.walk_spine
 #audit_clean HnfSound.AllH.head HnfSound.walk_bot HnfSound.allH_of_walk HnfSound.allH_spine HnfSound.walk_lt HnfSound.wt_append HnfSound.wt_le_pot HnfSound.nS_append HnfSound.fold_eq_zero HnfSound.wstep_foldl HnfSound.root_step HnfSound.lex3 HnfSound.measure_dec HnfSound.isHnf_of_short HnfSound.sound HnfSound.sound_head HnfSound.headChain_uniq HnfSound.q10
+
+-- Fold death certificates (UNIV-P4-DEATH): Claim D (K ≤ 5), LIVE-S in fold form (K ≤ 8·|β|, rank certificate), fold(𝓛 Sⁿ) = 12, DEPTH-2 (a)–(c), Theorem EX; depth2_iff and depth2_one use HnfSound.sound
+#audit_clean HnfDeath.dB_eq HnfDeath.potB_eq HnfDeath.topB_eq HnfDeath.langB_eq HnfDeath.deadB_eq HnfDeath.depthAnyB_eq HnfDeath.depthB_eq HnfDeath.eAliveB_eq HnfDeath.sedB_eq HnfDeath.seeB_eq HnfDeath.exB_eq
+#audit_clean HnfDeath.fold_ne_zero HnfDeath.appS_pure HnfDeath.pure_of_appS HnfDeath.fold_appS HnfDeath.it0_add HnfDeath.getD_pure HnfDeath.chainT_pure HnfDeath.it0_lt HnfDeath.D_fold HnfDeath.pot_step HnfDeath.bot_of_pot HnfDeath.chain_mono HnfDeath.chain_strict HnfDeath.liveS_fold
+#audit_clean HnfDeath.lang_facts HnfDeath.it0_A0 HnfDeath.it0_twelve HnfDeath.fold_InL HnfDeath.fold_InL_four HnfDeath.depth2_any HnfDeath.depth2 HnfDeath.depth2_iff HnfDeath.depth2_one HnfDeath.survivors HnfDeath.ex_drain
 
 -- Productive S-terms (Dance of the Starlings Q5), the easy half: every term of a non-rejected class of the 39-class S-model is productive (HnfProd.easy)
 #audit_clean HnfProd.closedB_eq HnfProd.slawB_eq HnfProd.absorbB_eq HnfProd.startB_eq HnfProd.reachBitsB_eq HnfProd.pairsClosedB_eq HnfProd.b1B_eq HnfProd.γ_lt HnfProd.slaw HnfProd.absorbL HnfProd.absorbR HnfProd.cls_lt HnfProd.wstep_cls HnfProd.wsteps_cls HnfProd.reach_of_bits HnfProd.pair_mem HnfProd.b1 HnfProd.spine_absorb HnfProd.headChain_wsteps HnfProd.easy
