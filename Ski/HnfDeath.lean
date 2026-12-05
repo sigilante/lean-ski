@@ -21,12 +21,18 @@ certain families of closed pure-S terms have no head normal form
   `J₀ ∈ 𝓛` and `n ≥ 4`, every word of four cells starting with a cell other than `S`, and
   every word `e c c'` with `c, c' ∈ {S, e}`, gives a term with no head normal form; and
   `J₀ Sⁿ e c` has no head normal form exactly when `β (β 12 (fold e)) (fold c) = 36`.
-  The sets of blocks of `e` where `e S` or `e e` survives are `sedB`, `seeB`.
+  The sets of blocks of `e` where `e S` or `e e` survives are `sedB`, `seeB`; `survivors`
+  pins them as block lists (a statement about block numbers; combine it with `depth2_iff`
+  for the term-level reading).
+* `depth2_one`: `J₀ Sⁿ e` always has a head normal form.
 * `ex_drain` (Theorem EX): `Sⁿ (S S) c₂ c₃` has no head normal form for all `n ≥ 5`.
 
 Every finite fact is a `decide +kernel` check on the block table; no `native_decide`.
-`depth2_iff` uses the soundness of the fold (`HnfSound.sound`, in the axiom gate) for the
-"if" direction; nothing else here uses soundness.
+Two theorems use the soundness of the fold (`HnfSound.sound`, in the axiom gate):
+`depth2_iff`, for its "only if" direction (no head normal form ⇒ block ⊥), and
+`depth2_one`.  Nothing else here uses soundness.  Only words of exactly three cells
+after `J₀ Sⁿ` are covered by `depth2`; the note's claim for all longer words in `{S, e}*`
+would also need row `36` to be absorbing, which is not stated here.
 
 **Not mechanized here** (hand proofs that stay outside Lean): PULL-WHNF (a live chain
 pulls a whnf), Theorem CV's substitution step, and CLOSED-DEATH (no head normal form of
