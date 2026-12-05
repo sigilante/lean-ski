@@ -369,6 +369,7 @@ import Ski.FireSkip
 import Ski.ParityReader
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
+import Ski.BareShift
 import Ski.Routing
 import Ski.ColourOrd
 import Ski.PrefixThm
@@ -2403,6 +2404,31 @@ open Ski.Audit
 
 /-- info: 'BareLookahead.pull_budget' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms BareLookahead.pull_budget
+
+-- SHIFT (simultaneous), Theorem CV and its substitution step, CLOSED-DEATH, PULL-WHNF on the lazy bare machine; capstones from HnfDeath (DEPTH-2, LIVE-S) in the machine's terms
+#audit_clean
+  BareShift.vspine BareShift.tspine BareShift.vspine_cons BareShift.vhd_vspine BareShift.emb_tspine BareShift.tspine_pure BareShift.toTerm BareShift.toTerm_emb BareShift.vstep_toTerm BareShift.vsteps_toTerm BareShift.vsteps_snoc BareShift.emb_closed BareShift.vstep_closed BareShift.vsteps_closed BareShift.isHnf_foldl_S BareShift.hstep_app BareShift.hstep_vspine BareShift.viter_succ' BareShift.viter_app BareShift.vsubst BareShift.vsubst_closed BareShift.vsubst_foldl BareShift.vstep_subst BareShift.vsteps_subst BareShift.vsubst_vspine_var BareShift.single BareShift.cv_subst BareShift.st BareShift.cl BareShift.img BareShift.img_aux BareShift.img_read BareShift.st_pull BareShift.img_pull_lt BareShift.img_pull_ge BareShift.img_step BareShift.shift BareShift.img_init BareShift.hnf_of_spine BareShift.step_shape BareShift.reduct_shape BareShift.vhd_img_var BareShift.cells_emb BareShift.img_start BareShift.head_le BareShift.closed_death BareShift.find_pull BareShift.hnf_of_pull BareShift.hnf_viter BareShift.settle BareShift.drive BareShift.pull_of_hnf BareShift.Live BareShift.live_iff BareShift.tspine_S BareShift.depth2_no_read BareShift.depth2_any_no_read BareShift.chainCell BareShift.tspine_chain BareShift.chain_not_live BareShift.tspine_add BareShift.tspine_glue BareShift.tspine_S_from BareShift.depth2_no_read_prefix BareShift.depth2_any_no_read_prefix BareShift.k_le_reads BareShift.live_iff_reads BareShift.up BareShift.bren BareShift.up_eq_S BareShift.up_eq_var BareShift.up_eq_app BareShift.ren_path BareShift.aux_back BareShift.pull_back BareShift.step_back BareShift.read_back BareShift.none_path BareShift.none_of_reader BareShift.tspine_shift BareShift.closed_death_none BareShift.live_iff_none 
+
+/-- info: 'BareShift.closed_death' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareShift.closed_death
+
+/-- info: 'BareShift.live_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareShift.live_iff
+
+/-- info: 'BareShift.depth2_no_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareShift.depth2_no_read
+
+/-- info: 'BareShift.depth2_no_read_prefix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareShift.depth2_no_read_prefix
+
+/-- info: 'BareShift.live_iff_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareShift.live_iff_reads
+
+/-- info: 'BareShift.closed_death_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareShift.closed_death_none
+
+/-- info: 'BareShift.live_iff_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareShift.live_iff_none
 
 /-- info: 'BareLookahead.drain' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms BareLookahead.drain
