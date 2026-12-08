@@ -25,8 +25,14 @@ has `m` letters `S (hᵢ ·)`, where each handler `hᵢ` is an address of the fo
 * `size_nb`: numbers of different size are different terms, if the size is read off with the function `size`.
 If the head of `E` (of `Q`) is not `S`, the arrival is the first one; otherwise it need not be.
 
-**What this is not.**  The number of blocks is written on the tape: a fixed tape adds a fixed `n`.  There is no loop back to a
-block, no test, and no round that repeats; nothing here says anything about universality.
+**A number as a jump.**  `jump`: a number run with a number as second argument goes to the address in its own newest letter, or
+to `Z` if its size is `0`, with the second number on top; so it branches on zero.  `again`: in this way the zero of `count` leads
+back to the first block.  These are laws about terms; no tape in this file sets up such a call.
+
+**What this is not.**  The number of blocks is written on the tape: a fixed tape adds a fixed `n`.  The zero contains the rest
+of the tape in its exit, so it depends on the tape.  In the runs of `count` the head does return to the cells after `W` of earlier
+blocks, but no tape here tests a number, takes one off, holds two numbers, or jumps to a chosen state, and the further arguments
+left behind are not controlled.  Nothing here says anything about universality.
 -/
 
 namespace Successor
@@ -147,6 +153,43 @@ theorem count_K (x : Term) (n : Nat) : FirstK (cnt K n ⬝ x) (15 + n * (9 * n +
     ∃ r, _root_.iter (15 + n * (9 * n + 26)) (cnt K n ⬝ x) = some (List.foldl Term.app (K ⬝ made K n) r) := by
   obtain ⟨r, h⟩ := count K x n []
   exact ⟨UnitNum.firstK_of_hd h (hdK_foldl r rfl), r, h.iter.1⟩
+
+/-! ## A number as a jump -/
+
+/-- The address in the newest letter; the address after the exit if there is no letter. -/
+def adr (Z : Term) : List Term → Term
+  | [] => Z
+  | E :: _ => E
+
+/-- **A number run on two arguments** runs the second, with the address `adr Z l` beside it. -/
+theorem through (Z : Term) : ∀ (l : List Term) (x y : Term) (r : List Term),
+    ∃ X r', Hd (9 * l.length + 6) (List.foldl Term.app (nb Z l ⬝ x ⬝ y) r)
+      (List.foldl Term.app (y ⬝ X ⬝ (adr Z l ⬝ y ⬝ X)) r')
+  | [], x, y, r => by
+    have h : ∃ X u, Hd 6 (nb Z [] ⬝ x ⬝ y) (y ⬝ X ⬝ (Z ⬝ y ⬝ X) ⬝ u) := ⟨_, _, .of_runH rfl⟩
+    obtain ⟨X, u, h⟩ := h
+    exact ⟨X, u :: r, h.apps r⟩
+  | E :: l, x, y, r => by
+    have h : Hd 1 (nb Z (E :: l) ⬝ x ⬝ y) (hdl (rd E) ⬝ nb Z l ⬝ y ⬝ (x ⬝ y)) := .of_runH rfl
+    obtain ⟨X, r', h2⟩ := pass Z l E y ((x ⬝ y) :: r)
+    exact ⟨X, r', ((h.apps r).trans h2).cast (by rw [List.length_cons]; omega)⟩
+
+/-- **A number is a jump**: run with a number as second argument, it goes to `adr Z l` with that number on top. -/
+theorem jump (Z Z' : Term) (l l' : List Term) (x : Term) (r : List Term) :
+    ∃ r', Hd (9 * l.length + 9 * l'.length + 12) (List.foldl Term.app (nb Z l ⬝ x ⬝ nb Z' l') r)
+      (List.foldl Term.app (adr Z l ⬝ nb Z' l') r') := by
+  obtain ⟨X, r₁, h1⟩ := through Z l x (nb Z' l') r
+  obtain ⟨Y, r₂, h2⟩ := through Z' l' X (adr Z l ⬝ nb Z' l' ⬝ X) r₁
+  have h := (h1.trans h2).cast (m := 9 * l.length + 9 * l'.length + 12) (by omega)
+  exact ⟨X :: Y :: _ :: r₂, h⟩
+
+/-- The zero that `count` makes, run with a number as second argument, goes back to the first block, and the `n` blocks add
+`n` to that number. -/
+theorem again (Q Z' : Term) (n : Nat) (l' : List Term) (x : Term) (r : List Term) :
+    ∃ r' N, Hd N (List.foldl Term.app (nb (blks Q n) [] ⬝ x ⬝ nb Z' l') r) (List.foldl Term.app (Q ⬝ nb Z' (adds Q n l')) r') := by
+  obtain ⟨r₁, h1⟩ := jump (blks Q n) Z' [] l' x r
+  obtain ⟨r₂, h2⟩ := chain Z' Q n l' r₁
+  exact ⟨r₂, _, h1.trans h2⟩
 
 /-! ## Purity -/
 

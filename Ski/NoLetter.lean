@@ -1,20 +1,24 @@
 import Ski.PureSBasics
 
 /-!
-# No fixed letter before the rest is run (UNIV-P4-FEEDBACK §76)
+# A handler puts nothing of its own on the result before it runs the rest (UNIV-P4-FEEDBACK §76)
 
 Pure S with variables (`PureSBasics.Open.VTerm`), reduction at any position (`VSteps`).  One variable `d` stands for the
-unknown rest of a number; the other variables stand for results and further stack entries.
+unknown rest of a number; the variables `ys` stand for the result and further stack entries.
 
-* `Bare d x`: every leaf of `x` is a variable other than `d`; so `x` has no `S` in it.
-* `ok_steps`: let `t` be a term without `d`, applied to `d` and then to variables other than `d`.  In every reduct, each
-  application `f x` with `d` in `f` has `d` in `x` or `Bare d x`.
-* `no_letter`: so if `d a₁ ⋯ aₙ` is a reduct, each `aᵢ` contains `d` or has no `S`.
+* `Word ys x`: every leaf of `x` is one of the variables `ys`.
+* `ok_steps`: let `t` be a term without `d`, applied to `d` and then to the variables `ys`.  In every reduct, each application
+  `f x` with `d` in `f` has `d` in `x` or `Word ys x`.
+* `no_letter`: so if `d a₁ ⋯ aₙ` is a reduct, each `aᵢ` contains `d` or is a word in `ys`: nothing of `t` is in it.
 * `no_fixed_letter`: in particular no `aᵢ` is `g y` with an `S` in `g` and no `d` in `g` or `y`; for example not `S (h y)`.
 
-**What this says about handlers.**  A handler (with all its addresses in `t`) that treats the rest `d` of a number as unknown
-cannot put a fixed letter on the result and then run the rest on it.  **What it does not say.**  Nothing about handlers that
-use what the rest is, about letters `S (h x)` with `d` inside `x`, or about work over several passes.
+**What this says about handlers.**  A handler with all its code in `t`, that is before the rest, and that uses neither what the
+rest is nor what the result is, cannot run the rest on a result with a new letter that does not contain the rest.
+
+**What it does not say.**  Letters that stand after the rest in the data, or that lie on the stack, are not excluded:
+`S d g y → d y (g y)`, and `UnitNum.law` writes whole words in one pass in this way.  Nothing is said about handlers that use
+what the rest or the result is, about the rest after it has begun to run as a known term, about letters `S (h x)` with `d`
+inside `x`, or about terms that only behave like `S (h y)`.
 -/
 
 namespace NoLetter
@@ -28,18 +32,18 @@ def Has (d : Nat) : VTerm → Prop
   | .var n => n = d
   | .app f x => Has d f ∨ Has d x
 
-/-- Every leaf is a variable other than `d`. -/
-def Bare (d : Nat) : VTerm → Prop
+/-- Every leaf is one of the variables `ys`. -/
+def Word (ys : List Nat) : VTerm → Prop
   | .S => False
-  | .var n => n ≠ d
-  | .app f x => Bare d f ∧ Bare d x
+  | .var n => n ∈ ys
+  | .app f x => Word ys f ∧ Word ys x
 
 /-- The invariant. -/
-def Ok (d : Nat) : VTerm → Prop
-  | .app f x => Ok d f ∧ Ok d x ∧ (Has d f → Has d x ∨ Bare d x)
+def Ok (d : Nat) (ys : List Nat) : VTerm → Prop
+  | .app f x => Ok d ys f ∧ Ok d ys x ∧ (Has d f → Has d x ∨ Word ys x)
   | _ => True
 
-theorem bare_no_step {d : Nat} {t u : VTerm} (h : VStep t u) : ¬ Bare d t := by
+theorem word_no_step {ys : List Nat} {t u : VTerm} (h : VStep t u) : ¬ Word ys t := by
   induction h with
   | S f g x => exact fun hb => hb.1.1.1
   | left x _ ih => exact fun hb => ih hb.1
@@ -64,7 +68,7 @@ theorem has_step {d : Nat} {t u : VTerm} (h : VStep t u) : Has d t ↔ Has d u :
   | left x _ ih => exact ⟨fun h => h.imp ih.1 id, fun h => h.imp ih.2 id⟩
   | right f _ ih => exact ⟨fun h => h.imp id ih.1, fun h => h.imp id ih.2⟩
 
-theorem ok_step {d : Nat} {t u : VTerm} (h : VStep t u) (ht : Ok d t) : Ok d u := by
+theorem ok_step {d : Nat} {ys : List Nat} {t u : VTerm} (h : VStep t u) (ht : Ok d ys t) : Ok d ys u := by
   induction h with
   | S f g x =>
     obtain ⟨⟨⟨_, hf, _⟩, hg, hfg⟩, hx, hgx⟩ := ht
@@ -81,9 +85,9 @@ theorem ok_step {d : Nat} {t u : VTerm} (h : VStep t u) (ht : Ok d t) : Ok d u :
     refine ⟨ht.1, ih ht.2.1, fun hd => ?_⟩
     rcases ht.2.2 hd with h1 | h1
     · exact .inl ((has_step h).1 h1)
-    · exact absurd h1 (bare_no_step h)
+    · exact absurd h1 (word_no_step h)
 
-theorem ok_of_not_has {d : Nat} : ∀ {t : VTerm}, ¬ Has d t → Ok d t
+theorem ok_of_not_has {d : Nat} {ys : List Nat} : ∀ {t : VTerm}, ¬ Has d t → Ok d ys t
   | .S, _ => trivial
   | .var _, _ => trivial
   | .app _ _, h => ⟨ok_of_not_has fun hf => h (.inl hf), ok_of_not_has fun hx => h (.inr hx), fun hf => absurd (.inl hf) h⟩
@@ -91,25 +95,26 @@ theorem ok_of_not_has {d : Nat} : ∀ {t : VTerm}, ¬ Has d t → Ok d t
 /-- `t` applied to the variables of a list. -/
 def onVars (t : VTerm) (ys : List Nat) : VTerm := ys.foldl (fun u n => u ∙ .var n) t
 
-theorem ok_onVars {d : Nat} : ∀ (ys : List Nat) {t : VTerm}, Ok d t → (∀ n ∈ ys, n ≠ d) → Ok d (onVars t ys)
+theorem ok_onVars {d : Nat} {ys : List Nat} : ∀ (zs : List Nat) {t : VTerm}, Ok d ys t → (∀ n ∈ zs, n ∈ ys) →
+    Ok d ys (onVars t zs)
   | [], _, h, _ => h
-  | n :: ys, _, h, hy => ok_onVars ys ⟨h, trivial, fun _ => .inr (hy n (List.mem_cons_self ..))⟩
-      fun k hk => hy k (List.mem_cons_of_mem _ hk)
+  | n :: zs, _, h, hz => ok_onVars zs ⟨h, trivial, fun _ => .inr (hz n (List.mem_cons_self ..))⟩
+      fun k hk => hz k (List.mem_cons_of_mem _ hk)
 
 /-- **The invariant holds in every reduct.** -/
-theorem ok_steps {d : Nat} {t u : VTerm} (ht : ¬ Has d t) {ys : List Nat} (hy : ∀ n ∈ ys, n ≠ d)
-    (h : VSteps (onVars (t ∙ .var d) ys) u) : Ok d u := by
-  have h0 : Ok d (onVars (t ∙ .var d) ys) := ok_onVars ys ⟨ok_of_not_has ht, trivial, fun h => absurd h ht⟩ hy
+theorem ok_steps {d : Nat} {t u : VTerm} (ht : ¬ Has d t) {ys : List Nat}
+    (h : VSteps (onVars (t ∙ .var d) ys) u) : Ok d ys u := by
+  have h0 : Ok d ys (onVars (t ∙ .var d) ys) := ok_onVars ys ⟨ok_of_not_has ht, trivial, fun h => absurd h ht⟩ fun _ h => h
   generalize onVars (t ∙ .var d) ys = s at h h0
   induction h with
   | refl _ => exact h0
   | step h1 _ ih => exact ih (ok_step h1 h0)
 
-theorem args_ok {d : Nat} : ∀ (as : List VTerm) {f : VTerm}, Has d f → Ok d (as.foldl VTerm.app f) →
-    ∀ a ∈ as, Has d a ∨ Bare d a
+theorem args_ok {d : Nat} {ys : List Nat} : ∀ (as : List VTerm) {f : VTerm}, Has d f → Ok d ys (as.foldl VTerm.app f) →
+    ∀ a ∈ as, Has d a ∨ Word ys a
   | [], _, _, _, _, h => absurd h List.not_mem_nil
   | b :: as, f, hf, h, a, ha => by
-    have hb : ∀ (l : List VTerm) {g : VTerm}, Ok d (l.foldl VTerm.app g) → Ok d g := by
+    have hb : ∀ (l : List VTerm) {g : VTerm}, Ok d ys (l.foldl VTerm.app g) → Ok d ys g := by
       intro l
       induction l with
       | nil => exact fun h => h
@@ -118,10 +123,10 @@ theorem args_ok {d : Nat} : ∀ (as : List VTerm) {f : VTerm}, Has d f → Ok d 
     · exact (hb as h).2.2 hf
     · exact args_ok as (f := f ∙ b) (.inl hf) h a ha
 
-/-- **Every argument the rest gets contains the rest or has no `S`.** -/
-theorem no_letter {d : Nat} {t : VTerm} (ht : ¬ Has d t) {ys : List Nat} (hy : ∀ n ∈ ys, n ≠ d) {as : List VTerm}
-    (h : VSteps (onVars (t ∙ .var d) ys) (as.foldl VTerm.app (.var d))) : ∀ a ∈ as, Has d a ∨ Bare d a :=
-  args_ok as (f := .var d) (show d = d from rfl) (ok_steps ht hy h)
+/-- **Every argument the rest gets contains the rest or is a word in the stack variables.** -/
+theorem no_letter {d : Nat} {t : VTerm} (ht : ¬ Has d t) {ys : List Nat} {as : List VTerm}
+    (h : VSteps (onVars (t ∙ .var d) ys) (as.foldl VTerm.app (.var d))) : ∀ a ∈ as, Has d a ∨ Word ys a :=
+  args_ok as (f := .var d) (show d = d from rfl) (ok_steps ht h)
 
 /-- The number of leaves `S`. -/
 def occS : VTerm → Nat
@@ -129,20 +134,20 @@ def occS : VTerm → Nat
   | .var _ => 0
   | .app f x => occS f + occS x
 
-theorem occS_bare {d : Nat} : ∀ {g : VTerm}, Bare d g → occS g = 0
+theorem occS_word {ys : List Nat} : ∀ {g : VTerm}, Word ys g → occS g = 0
   | .S, h => h.elim
   | .var _, _ => rfl
-  | .app f x, h => by show occS f + occS x = 0; rw [occS_bare h.1, occS_bare h.2]
+  | .app f x, h => by show occS f + occS x = 0; rw [occS_word h.1, occS_word h.2]
 
 /-- **No fixed letter**: the rest is never run on `g y` with an `S` in `g` and no `d` in `g` or `y`; for example not on `S (h y)`. -/
-theorem no_fixed_letter {d : Nat} {t : VTerm} (ht : ¬ Has d t) {ys : List Nat} (hy : ∀ n ∈ ys, n ≠ d) {as : List VTerm}
+theorem no_fixed_letter {d : Nat} {t : VTerm} (ht : ¬ Has d t) {ys : List Nat} {as : List VTerm}
     (h : VSteps (onVars (t ∙ .var d) ys) (as.foldl VTerm.app (.var d))) {g y : VTerm} (hg : ¬ Has d g)
     (hS : occS g ≠ 0) (hy' : ¬ Has d y) : g ∙ y ∉ as := by
   intro hm
-  rcases no_letter ht hy h _ hm with (h1 | h1) | h1
+  rcases no_letter ht h _ hm with (h1 | h1) | h1
   · exact hg h1
   · exact hy' h1
-  · exact hS (occS_bare h1.1)
+  · exact hS (occS_word h1.1)
 
 /-- The lemma is not empty: the handler `S S p` runs the rest `d` on `y` and `p d y`. -/
 theorem handler (p : VTerm) (d y : Nat) :

@@ -266,7 +266,7 @@ theorem no_early (P Q : Term) : ∀ (m : Nat) (a : Term) (r : List Term) (k : Na
       rw [show k + 3 = (2 + 1) + k by omega, iter_add, h3, Option.bind_some]
       exact hv
 
-/-- **The loop on the tape leaves once**: its arrival at the exit is the first one, with any top. -/
+/-- **The arrival at the exit of the tape at step `3 (m + 1)` is the first one**, with any top. -/
 theorem first_exit (Q : Term) (m : Nat) (a : Term) (r : List Term) (k : Nat) (hk : k < 3 * (m + 1)) (x : Term) (r' : List Term) :
     _root_.iter k (List.foldl Term.app (tp Q ⬝ num Q m ⬝ a) r) ≠ some (List.foldl Term.app (ex Q ⬝ x) r') := by
   intro h

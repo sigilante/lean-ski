@@ -3012,9 +3012,9 @@ open Ski.Audit
 -- UNIV-P4-FEEDBACK §75: entry at the data, first arrival at the exit; §76: no fixed letter before the rest is run
 #audit_clean TransferLoop.res' TransferLoop.direct TransferLoop.extra_call TransferLoop.arg1 TransferLoop.arg1_foldl TransferLoop.no_early TransferLoop.first_exit
   NoLetter.Has
-  NoLetter.Bare
+  NoLetter.Word
   NoLetter.Ok
-  NoLetter.bare_no_step
+  NoLetter.word_no_step
   NoLetter.has_step
   NoLetter.ok_step
   NoLetter.ok_of_not_has
@@ -3024,7 +3024,7 @@ open Ski.Audit
   NoLetter.args_ok
   NoLetter.no_letter
   NoLetter.occS
-  NoLetter.occS_bare
+  NoLetter.occS_word
   NoLetter.no_fixed_letter
   NoLetter.handler
 
@@ -3046,7 +3046,7 @@ open Ski.Audit
 /-- info: 'NoLetter.no_fixed_letter' depends on axioms: [propext] -/
 #guard_msgs in #print axioms NoLetter.no_fixed_letter
 
--- UNIV-P4-FEEDBACK §78: a successor block on the tape; numbers of one kind, made from nothing by the tape
+-- UNIV-P4-FEEDBACK §78: a successor block on the tape; numbers of one kind, made by the tape, no number given
 #audit_clean
   Successor.W
   Successor.hd_W
@@ -3069,6 +3069,10 @@ open Ski.Audit
   Successor.size_made
   Successor.count
   Successor.count_K
+  Successor.adr
+  Successor.through
+  Successor.jump
+  Successor.again
   Successor.pure_W
   Successor.pure_blks
   Successor.pure_cnt
@@ -3093,3 +3097,9 @@ open Ski.Audit
 
 /-- info: 'Successor.size_made' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Successor.size_made
+
+/-- info: 'Successor.jump' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.jump
+
+/-- info: 'Successor.again' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.again
