@@ -6512,6 +6512,8 @@ open Ski.Audit
   Handover.codes_rep
   Handover.not_last
   Handover.one_run
+  Handover.drives_end
+  Handover.one_exit
   Handover.serves
   Handover.to_base
   Handover.seat
@@ -6568,6 +6570,9 @@ open Ski.Audit
 /-- info: 'Handover.one_run' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Handover.one_run
 
+/-- info: 'Handover.one_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_exit
+
 /-- info: 'Handover.serves' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Handover.serves
 
@@ -6601,7 +6606,7 @@ open Ski.Audit
 /-- info: 'Handover.calls_base' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Handover.calls_base
 
-/-! ## PushPop: push, read and pop a symbol -/
+/-! ## PushPop: push and read a symbol, cover it by a dummy; a program that reads the innermost symbol -/
 
 #audit_clean
   PushPop.ly
@@ -6624,6 +6629,7 @@ open Ski.Audit
   PushPop.Nu.rest
   PushPop.syms
   PushPop.nu_syms
+  PushPop.reach'
   PushPop.reach
   PushPop.push
   PushPop.push_rule
@@ -6636,6 +6642,7 @@ open Ski.Audit
   PushPop.read_zero
   PushPop.pop
   PushPop.pop_rule
+  PushPop.pop_run'
   PushPop.pop_run
   PushPop.Cr
   PushPop.Cs
@@ -6676,9 +6683,23 @@ open Ski.Audit
   PushPop.popB_er
   PushPop.popF_er
   PushPop.nn_nt
+  PushPop.only_top
   PushPop.hidden
   PushPop.hidden_packet
   PushPop.shown
+  PushPop.shown_n
+  PushPop.hold_rule
+  PushPop.hold_rest
+  PushPop.hold_hidden
+  PushPop.reread
+  PushPop.C0
+  PushPop.C0_ok
+  PushPop.in_start
+  PushPop.in_read
+  PushPop.inner
+  PushPop.syms_last
+  PushPop.reads_inner
+  PushPop.reads_after_pop
   PushPop.kp
   PushPop.repair_write
   PushPop.repair_read
@@ -6766,6 +6787,27 @@ open Ski.Audit
 
 /-- info: 'PushPop.shown' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PushPop.shown
+
+/-- info: 'PushPop.only_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.only_top
+
+/-- info: 'PushPop.shown_n' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.shown_n
+
+/-- info: 'PushPop.hold_hidden' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.hold_hidden
+
+/-- info: 'PushPop.reread' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PushPop.reread
+
+/-- info: 'PushPop.inner' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.inner
+
+/-- info: 'PushPop.reads_inner' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.reads_inner
+
+/-- info: 'PushPop.reads_after_pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.reads_after_pop
 
 /-- info: 'PushPop.repair_write' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PushPop.repair_write

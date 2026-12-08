@@ -10,18 +10,19 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §134, §136; `notes/checks/univ/fb164_coded.
 
 * **Handover** (`hand`, `first_call`).  `hb c = U (S tau) c` is a base: on any term `W` it goes to `c (bw W) ⋯` in `2` steps.  So a number on the base `hb c` writes its word and then `c` is on the base made from this word.
 * **One run** (`one_run`).  The number `cw (hb Cp) (Cp, …, Cp)` with `n` letters, run once on `S (J ν M)`, writes the word, hands it over, and the loop runs on it: `Cp` is on a number `i` at step `20 n + 2 + 17 i² + 71 i`, for every `i < n`.  Nothing is joined by hand, unlike in `CodedLetter.written_drives`.
+  After the last call the run leaves the loop by itself, for `M` (`one_exit`).
   The bound `i < n` is one better than there, because the visitor `S (J ν M)` is a letter of the word too.  `drives_mid` is `drives` with a condition only on the letters that are called.
 * **The copies** (`serves`).  The first call is that of the copy in the base.  If the letter of the number with `i + 1` letters inside it has the code `c`, and the `i` letters between it and the innermost one have the code `Cp`, then `c` is on the number `i + 1` at step `20 n + 2 + 17 (i + 1)² + 71 (i + 1)`,
-  for any `c`, and whatever the innermost letter and the letters outside are.  So each later call is served by another written copy, one for each letter except the innermost.
+  for any `c`, and whatever the innermost letter and the letters outside are.  So each letter except the innermost serves one later call.  This gives the call of each copy; that no copy is called twice follows by counting the calls and is not stated as a theorem.
 * **The seat of `tau`** (`seat`, `one_tau`).  With any `X` in the place of `tau`, a round comes to `X B (W B) ⋯` in `41 + 26 m` steps, `B` the word just written, with `m + 2` letters on `bot (wl O)`, `W` the word in the base.  With a label in this place (`Log`): the one written `tau` is called once in each round,
   at step `17 i² + 97 i + 41`.  It only starts the race; each round still uses another letter of the list.
-* **A limit for a program in the seat** (`no_bare`).  While its two arguments are inert (the marks `K`, `I`), a program without marks applies whatever holds a mark only to terms that hold a mark.  It cannot hand out bare code of its own.
+* **A limit for a program in the seat** (`no_bare`).  While its two arguments are inert (the marks `K`, `I`), a program without marks applies whatever holds a mark only to terms that hold a mark.  So it cannot apply anything that holds one of its arguments to bare code.
 * **The base comes back through the word** (`supply`, `cycles`, `closed`, `one_be`).  `Wr D` is the word that `Cp` writes on the base `D`; its outermost code is `D`.  `ff (Wr D)`, `ff` the opener `S (S (S S)) S`, acts as `D` on written words, `12` steps for each such layer.  So for every `β` at the bottom,
   `Cp` on the `k`-th base comes to `β (Wr ⋯)` with the new word, literally, in `40 + 12 k` steps.  With `be = U ff Cp` the closed pure S term `Cp be` has `83` leaves and runs for ever: cycle `k` takes `42 + 12 k` steps, and the word just written is inside the next base.
   `one_be`: with a label in the place of `be`, this one written copy is called exactly once in each cycle.
 * **A list written by a plain number** (`calls_base`).  If the code selected is a rest of a plain number, `j` letters `wl` on `β`, then `β` comes to the head on the next number under `j` written letters.
 
-**What this is not.**  In `one_run` the number is given, with a written copy of the program in each of its letters, so the start pays for the rounds in advance; after the last letter nothing is stated.  In the loop `Cp be` the word is carried along and not used as a list: nothing is selected, there is no race and no decision, and as an endless
+**What this is not.**  In `one_run` the number is given, with a written copy of the program in each of its letters, so the start pays for the rounds in advance, and after the last letter the run leaves for the bottom `M` (`one_exit`).  In the loop `Cp be` the word is carried along and not used as a list: nothing is selected, there is no race and no decision, and as an endless
 closed counter it is not new (`SelfCount`, `ReturnBase`).  No program here reads a symbol and writes another one.  `no_bare` ends when one of the two arguments comes to the head, so it does not exclude an interpreter.  Nothing is said about universality.
 -/
 
@@ -111,6 +112,32 @@ theorem one_run (ν M : Term) {n i : Nat} (hi : i + 1 ≤ n) (r : List Term) : �
     (by rw [List.length_append, codes_length, List.length_replicate]; simp only [List.length_cons, List.length_nil]; omega)
   rw [← e] at hO h2
   exact ⟨O, r', hO, (h1.trans h2).cast (by rw [List.length_replicate])⟩
+
+/-- With `k + 2` letters, after the `k`-th return, the bottom `t` of the word in the base comes to the head. -/
+theorem drives_end (t : Term) (cs : List Term) {k : Nat} (hk : cs.length = k + 2) {O : Term} (hO : Num (bw (wd t cs)) k O) (r : List Term) : ∃ r', Hd (78 + 34 * k) (on (Cp ⬝ O) r) (on t r') := by
+  match cs, hk, hO with
+  | x :: cs, hk, hO =>
+    obtain ⟨p, d, q, e0, hp⟩ := split_at cs k (by simp only [List.length_cons] at hk; omega)
+    have hq : q = [] := by
+      have := congrArg List.length e0
+      simp only [List.length_cons, List.length_append] at this hk
+      exact List.length_eq_zero_iff.mp (by omega)
+    subst hq hp
+    rw [e0] at hO
+    obtain ⟨r₂, f1⟩ := start O r
+    obtain ⟨s₃, r₃, f2⟩ := write1' O (S ⬝ (J (wl O) ⬝ bot (wl O))) r₂
+    obtain ⟨A, r₄, hA, f3⟩ := hO O (S ⬝ (J (wl O) ⬝ bot (wl O))) s₃ r₃
+    obtain ⟨G, r₅, f4⟩ := baseW t (bot (wl O)) x d [] p (Rac.up hA) r₄
+    have f5 : ∃ a b c d' e f g' h i j, Hd 20 (J d ⬝ t ⬝ (bot (wl O) ⬝ (S ⬝ (J d ⬝ t) ⬝ G))) (t ⬝ a ⬝ b ⬝ c ⬝ d' ⬝ e ⬝ f ⬝ g' ⬝ h ⬝ i ⬝ j) := ⟨_, _, _, _, _, _, _, _, _, _, .of_runH rfl⟩
+    obtain ⟨a, b, c, d', e, f, g', h, i, j, f5⟩ := f5
+    exact ⟨a :: b :: c :: d' :: e :: f :: g' :: h :: i :: j :: r₅, ((((f1.trans f2).trans f3).trans f4).trans (f5.apps r₅)).cast (by omega)⟩
+/-- **The exit**: `78 + 34 i` steps after the last call, `i = n - 1`, the run leaves the loop by itself, for `M`. -/
+theorem one_exit (ν M : Term) (i : Nat) (r : List Term) : ∃ r',
+    Hd (20 * (i + 1) + 2 + (17 * (i * i) + 71 * i) + (78 + 34 * i)) (on (cw (hb Cp) (List.replicate (i + 1) Cp) ⬝ (S ⬝ (J ν ⬝ M))) r) (on M r') := by
+  obtain ⟨O, r₁, hO, h1⟩ := one_run ν M (Nat.le_refl (i + 1)) r
+  rw [show wd (S ⬝ (J ν ⬝ M)) (codes (hb Cp) (List.replicate (i + 1) Cp)) = wd M (codes (hb Cp) (List.replicate (i + 1) Cp) ++ [ν]) from (wd_append M [ν] _).symm] at hO
+  obtain ⟨r', h2⟩ := drives_end M _ (by rw [List.length_append, codes_length, List.length_replicate]; rfl) hO r₁
+  exact ⟨r', h1.trans h2⟩
 
 /-- **Which copy serves**: `c` is the code of one letter, with `i` letters of the loop and one more letter `z` inside it.  The letters `cs` outside it and `z` are arbitrary. -/
 theorem serves (c z ν M : Term) (cs : List Term) (i : Nat) (r : List Term) : ∃ O r',

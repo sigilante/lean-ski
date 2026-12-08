@@ -3,7 +3,7 @@ import Ski.Travel
 open Term HnfS
 
 /-!
-# Push a symbol, read it, take it off: three joints of a stack, used again in every round (UNIV-P4-FEEDBACK §137)
+# Push a symbol, read it, put a dummy in its place; a program that reads the innermost symbol out of its packet (UNIV-P4-FEEDBACK §137)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §137; `notes/checks/univ/fb168_stack.py`.
 
@@ -15,19 +15,24 @@ All letters are arbitrary terms unless said otherwise; in particular the program
   `syms`: a list of symbols on `b`, with `22` and `6` steps for each.
 * **PUSH** (`push_rule`).  `push c M (S a)` goes to `M (xc c a) ⋯` in `15` steps, literally, for every `M`.  A packet has the form `S a`.
 * **READ** (`read`, `read_syms`, `read_zero`).  Let `N` be an `Ln` on `ba e C`.  Then `rd (xc c N)` comes to **`c n (hold N n) ⋯`** in `63 + w + f` steps, `n = S S u`.  `hold N n = J (S (S N)) n` holds the rest `N`.  For `m` symbols below the top this is `63 + 28 m`.
-  The symbols below are arbitrary and none of them comes to the head before (take them to be `K`).  On the bare base, `rd` comes to the program `C` at step `29` instead.
-* **POP** (`dummy_rule`, `pop_rule`, `pop_run`).  `wl (hold N n)` acts as `N` with one more layer, a dummy.  `pop e n (hold N n)` comes to the program `C` in the base of `N`, with the packet of this number, in `121 + w + f` steps.
-* **The loop** (`half`, `round`, `loop`, `closed`).  `Cs e = push (pop e) rd` puts a symbol on the number in its packet and reads it; the symbol takes itself off and calls the program in the base.  The start `st` is pure S with `219` leaves and endless.  The `k`-th call of the program, from `0`, is at step
+  The symbols below are arbitrary and none of them comes to the head before (take them to be `K`).  On the bare base, `rd` comes to the program `C` at step `29` instead.  This is a branch of the run, but only for a number that is literally the bare base: after a POP there is a dummy on it, and `C` then gets `S S u`, which is no packet `S a`, so `push_rule` does not apply.
+* **POP** (`dummy_rule`, `pop_rule`, `pop_run`, `reread`).  `pop e n (hold N n)` comes to the program `C` in the base of `N`, with the packet of the number `wl (hold N n)`, in `121 + w + f` steps.  This number is `N` with a dummy on it: the symbol is covered, not removed.
+  A dummy costs the same `22` and `6` steps as a symbol, so **the number never gets shorter**, and the dummy is not blank: if `n` is the visitor of the READ, the reader on `wl (hold N n)` calls the same symbol again, with a holder of the same rest (`reread`, for the bare base below it).  `Nu` records steps and falling, not codes, so it does not see this.
+* **The loop** (`half`, `round`, `loop`, `closed`).  `Cs e = push (pop e) rd` puts a symbol on the number in its packet and reads it; the symbol puts a dummy in its own place and calls the program in the base.  The start `st` is pure S with `219` leaves and endless.  The `k`-th call of the program, from `0`, is at step
   `42 + 225 k + 41 k (k - 1)`, and the symbol is called `91 + 41 k` steps later.
 * **Which copies serve** (`prog_at`, `prog_times`, `prog_once`, `pop_at`, `pop_times`, `pop_once`).  The start has two written copies of the program, each with its own copy of `pop`.  With the label `K` in one of these four places at a time, the front copy of the program and its `pop` are called exactly once, and the two copies in the base
   inside the bottom are called exactly once in every later round.
-* **What a visitor must be like to read** (`arrive`, `hidden`, `hidden_packet`, `shown`).  On a visitor `A`, a number with the top symbol `c` comes to `A n V ⋯`, and the code of the top symbol stands in `V`.  If `A = q x` and neither `q` nor `x` is a tower, then whether `K` comes to the head does not depend on `V`, nor on anything below.
-  This covers the visitors `S S v x` that the rest in a packet makes, if `x` is no tower.  For `x = S` the top symbol **is** called, `49 + w + f` steps after the start.
+* **What a visitor must be like to read through the entry at the bottom** (`arrive`, `only_top`, `hidden`, `hidden_packet`, `shown`, `shown_n`).  On a visitor `A`, a number with the top symbol `c` comes to `A n V ⋯`, and the code of the top symbol stands in `V`.  If `A` is no tower, nothing below `V` matters for whether `K` comes to the head.
+  If `A = q x` and neither `q` nor `x` is a tower, `V` does not matter either.  This covers the visitors `S S v x` that the rest in a packet makes, if `x` is no tower.  But `n = S S u` holds all that was written, and so the code of the top symbol too: the verdict may still depend on `c`.
+  For the visitors `S S v S` and `S S v` the top symbol **is** called, `49 + w + f` and `48 + w + f` steps after the start.
+* **The holder** (`hold_rule`, `hold_rest`, `hold_hidden`).  `hold N n x` goes to `x (n x) Z`, and `Z` starts `N` on `x (n x)`.  So the next symbol is behind its entry as in `hidden`, unless `x` is a tower.
+* **An older symbol is read** (`C0`, `inner`, `reads_inner`, `reads_after_pop`).  `C0` has `11` leaves.  It stands in the base `ba e C0`.  Called on the packet of any number on `xc d (ba e C0)`, with one entry below, it comes to `d x (hold (ba e C0) x) ⋯` in `122 + w + f` steps: the **innermost** symbol `d` is called.  From the start of a round with `m` symbols outside `d` this is at step `164 + 28 m`.
+  It works through `n`: the visitor of the base goes through the written word once more.  In one run the top symbol `pop e'` is read and covered and then `d` is read, at step `390 + 84 m`.
 * **A packet with `S y`** (`repair_write`, `repair_read`).  If the packet holds `S y` in the place of `y`, then `kp P = J P (S S (J P))` hands a written visitor on to `y` as a layer, in `25` steps, and a visitor `S S u'` as a term that holds it, in `22` steps.  No program that starts a round with such a packet is given.
 
-**What this is not.**  There is one symbol in the loop and no choice: the run always pushes, reads and takes off the same symbol, and each round leaves a dummy on the number.  A program gets its number in a packet, and none is given here that reads an older symbol of that number.  `hidden` speaks of one entry, the one that holds the code of the top symbol at the bottom;
-the codes also stand in other places, and it is not shown that no program can read them.  So this is no stack machine: the theorems `push_rule`, `read` and `pop_run` are its joints, without a table and without a run of two different symbols.  That the zero call and the call of a symbol differ is a branch, but the loop never reaches the bare base again.
-Nothing is said about universality.
+**What this is not.**  There is one symbol in the closed loop and no choice: the run always pushes, reads and covers the same symbol, and each round leaves a dummy and a wrapper on the number.  Nothing is taken out of a number, so `pop` is no POP of a stack, and there is no test for a number whose symbols are all used up.
+`C0` reads only the symbol next to the base; `d` gets a holder of the bare base, and a visitor `S (S S v)`, so `pop_run` does not apply to this call; the symbols outside `d` are not shown to be usable after it, and the run is not shown to come back to the program.  So this is neither a stack nor a queue.
+No program with a table and no run with a choice between two symbols is given.  `repair_read` only shows that `y` is started.  Nothing is said about universality.
 -/
 
 namespace PushPop
@@ -98,14 +103,18 @@ theorem nu_syms (b : Term) : ∀ cs, Nu b (22 * cs.length) (6 * cs.length) (syms
   | [] => .zero b
   | c :: cs => (nu_syms b cs).ln.sym c
 
-/-- **The call of the program in the base**, as `SameCopy.reach`, for these numbers. -/
-theorem reach {e e' C y z A : Term} {w f p : Nat} (h : Nu (ba e C) w f y) (hA : Falls p A (bt e' z)) (r : List Term) :
-    ∃ u r', Hd (w + f + p + 42) (on (y ⬝ A) r) (on (C ⬝ pk e' z u) r') := by
+/-- **The call of the program in the base**, as `SameCopy.reach`, for these numbers; there is at least one entry `s` below the packet. -/
+theorem reach' {e e' C y z A : Term} {w f p : Nat} (h : Nu (ba e C) w f y) (hA : Falls p A (bt e' z)) (r : List Term) :
+    ∃ u s r', Hd (w + f + p + 42) (on (y ⬝ A) r) (on (C ⬝ pk e' z u ⬝ s) r') := by
   obtain ⟨B, r₁, hG, h1⟩ := h A r
   obtain ⟨r₂, h2⟩ := base_rule e C B r₁
   obtain ⟨v, r₃, h3⟩ := (hG.trans hA) (J C ⬝ B) _ r₂
   obtain ⟨r', h4⟩ := bot_rule e' z C B v r₃
-  exact ⟨_, _ :: r', (((h1.trans h2).trans h3).trans h4).cast (by omega)⟩
+  exact ⟨_, _, r', (((h1.trans h2).trans h3).trans h4).cast (by omega)⟩
+theorem reach {e e' C y z A : Term} {w f p : Nat} (h : Nu (ba e C) w f y) (hA : Falls p A (bt e' z)) (r : List Term) :
+    ∃ u r', Hd (w + f + p + 42) (on (y ⬝ A) r) (on (C ⬝ pk e' z u) r') :=
+  let ⟨u, s, r', h⟩ := reach' h hA r
+  ⟨u, s :: r', h⟩
 
 /-! ## PUSH -/
 
@@ -158,18 +167,22 @@ theorem read_zero (e C : Term) (r : List Term) : ∃ u r', Hd 29 (on (rd ⬝ ba 
 
 /-! ## POP -/
 
-/-- The program of a symbol that takes itself off. -/
+/-- The program of a symbol that puts a dummy in its own place and calls the program in the base. -/
 def pop (e : Term) : Term := S ⬝ U (S ⬝ S) (U S (U (S ⬝ (S ⬝ g)) (U (J e) (U S (U S (U (S ⬝ (S ⬝ g)) rd))))))
 /-- It starts the next round with the dummy on its second argument, for any arguments. -/
 theorem pop_rule (e n E : Term) (r : List Term) : ∃ r', Hd 45 (on (pop e ⬝ n ⬝ E) r) (on (wl E ⬝ vs e (wl E)) r') := by
   have h : ∃ l, Hd 45 (pop e ⬝ n ⬝ E) (on (wl E ⬝ vs e (wl E)) l) := ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
-/-- **POP**: the program in the base of `N` is called with the packet of a number that acts as `N`. -/
+/-- **POP**: the program in the base of `N` is called with the packet of `wl (hold N n)`: a dummy on `N`, in the place of the symbol.  This number is not shorter than the one that was read, and by `reread` the dummy can still call the symbol. -/
+theorem pop_run' {e' C N : Term} {w f : Nat} (h : Ln (ba e' C) w f N) (e u : Term) (r : List Term) : ∃ u' s r',
+    Hd (121 + w + f) (on (pop e ⬝ nn u ⬝ hold N (nn u)) r) (on (C ⬝ pk e (wl (hold N (nn u))) u' ⬝ s) r') :=
+  let ⟨r₁, h1⟩ := pop_rule e (nn u) (hold N (nn u)) r
+  let ⟨u', s, r', h2⟩ := reach' (h.dummy u) (fall_vs e _) r₁
+  ⟨u', s, r', (h1.trans h2).cast (by omega)⟩
 theorem pop_run {e' C N : Term} {w f : Nat} (h : Ln (ba e' C) w f N) (e u : Term) (r : List Term) : ∃ u' r',
     Nu (ba e' C) (w + 22) (f + 6) (wl (hold N (nn u))) ∧ Hd (121 + w + f) (on (pop e ⬝ nn u ⬝ hold N (nn u)) r) (on (C ⬝ pk e (wl (hold N (nn u))) u') r') :=
-  let ⟨r₁, h1⟩ := pop_rule e (nn u) (hold N (nn u)) r
-  let ⟨u', r', h2⟩ := reach (h.dummy u) (fall_vs e _) r₁
-  ⟨u', r', h.dummy u, (h1.trans h2).cast (by omega)⟩
+  let ⟨u', s, r', h1⟩ := pop_run' h e u r
+  ⟨u', s :: r', h.dummy u, h1⟩
 
 /-! ## The loop -/
 
@@ -183,7 +196,7 @@ theorem half {e C z : Term} {w f : Nat} (h : Nu (ba e C) w f z) (c u : Term) (r 
   let ⟨r₁, h1⟩ := push_rule c rd (rs e z u) r
   let ⟨u', r', h2⟩ := read (h.rest e u) c r₁
   ⟨u', r', (h1.trans h2).cast (by omega)⟩
-/-- **The second half**: it takes itself off and calls the program in the base. -/
+/-- **The second half**: it puts a dummy in its place and calls the program in the base. -/
 theorem half' {e C z : Term} {w f : Nat} (h : Nu (ba e C) w f z) (u v : Term) (r : List Term) : ∃ z' u' r',
     Nu (ba e C) (w + 33) (f + 8) z' ∧ Hd (134 + w + f) (on (pop e ⬝ nn v ⬝ hold (rs e z u) (nn v)) r) (on (C ⬝ pk e z' u') r') :=
   let ⟨u', r', hz, h2⟩ := pop_run (h.rest e u) e v r
@@ -332,14 +345,22 @@ open HeadTypes (Hits)
 open SlotToll (Tower)
 
 theorem nn_nt (u : Term) : ¬ Tower (nn u) := fun h => nomatch h
-/-- **Hidden.**  On a visitor `q x`, with `q` and `x` no towers, the entry with the code of the top symbol never matters, nor what lies below. -/
+/-- **On a visitor that is no tower** nothing below the entry `V` of the top symbol ever matters. -/
+theorem only_top {e C N A : Term} {w f : Nat} (h : Ln (ba e C) w f N) (hA : ¬ Tower A) (c : Term) (r : List Term) :
+    ∃ u r₁, Hd (38 + w + f) (on (xc c N ⬝ A) r) (on (A ⬝ nn u ⬝ (th c (S ⬝ (S ⬝ N)) ⬝ nn u ⬝ (A ⬝ nn u))) r₁) ∧
+      ∀ r', Hits (on (xc c N ⬝ A) r) ↔ Hits (on (A ⬝ nn u ⬝ (th c (S ⬝ (S ⬝ N)) ⬝ nn u ⬝ (A ⬝ nn u))) r') :=
+  let ⟨u, r₁, h1⟩ := arrive h c A r
+  ⟨u, r₁, h1, fun r' => (Forget.hits_hd h1).trans (Travel.two_hits hA (nn_nt u) (fun h => by cases h) r₁ r')⟩
+/-- **Hidden.**  On a visitor `q x`, with `q` and `x` no towers, the entry `V` itself does not matter either.  The first half of the conclusion says which `u` is meant: the one of the run.  This `u` holds what was written, and so the code of the top symbol too: the theorem does not say that the verdict is the same for all `c`. -/
 theorem hidden {e C N q x : Term} {w f : Nat} (h : Ln (ba e C) w f N) (hq : ¬ Tower q) (hx : ¬ Tower x) (c : Term) (r : List Term) :
-    ∃ u, ∀ r', Hits (on (xc c N ⬝ (q ⬝ x)) r) ↔ Hits (on (q ⬝ x ⬝ nn u) r') :=
+    ∃ u r₁, Hd (38 + w + f) (on (xc c N ⬝ (q ⬝ x)) r) (on (q ⬝ x ⬝ nn u ⬝ (th c (S ⬝ (S ⬝ N)) ⬝ nn u ⬝ (q ⬝ x ⬝ nn u))) r₁) ∧
+      ∀ r', Hits (on (xc c N ⬝ (q ⬝ x)) r) ↔ Hits (on (q ⬝ x ⬝ nn u) r') :=
   let ⟨u, r₁, h1⟩ := arrive h c (q ⬝ x) r
-  ⟨u, fun r' => (Forget.hits_hd h1).trans (Travel.two_hits hq hx (nn_nt u) (_ :: r₁) r')⟩
+  ⟨u, r₁, h1, fun r' => (Forget.hits_hd h1).trans (Travel.two_hits hq hx (nn_nt u) (_ :: r₁) r')⟩
 /-- In particular on the visitors that the rest in a packet makes. -/
 theorem hidden_packet {e C N x : Term} {w f : Nat} (h : Ln (ba e C) w f N) (v : Term) (hx : ¬ Tower x) (c : Term) (r : List Term) :
-    ∃ u, ∀ r', Hits (on (xc c N ⬝ (nn v ⬝ x)) r) ↔ Hits (on (nn v ⬝ x ⬝ nn u) r') := hidden h (nn_nt v) hx c r
+    ∃ u r₁, Hd (38 + w + f) (on (xc c N ⬝ (nn v ⬝ x)) r) (on (nn v ⬝ x ⬝ nn u ⬝ (th c (S ⬝ (S ⬝ N)) ⬝ nn u ⬝ (nn v ⬝ x ⬝ nn u))) r₁) ∧
+      ∀ r', Hits (on (xc c N ⬝ (nn v ⬝ x)) r) ↔ Hits (on (nn v ⬝ x ⬝ nn u) r') := hidden h (nn_nt v) hx c r
 /-- **Shown.**  For `x = S` the top symbol is called. -/
 theorem shown {e C N : Term} {w f : Nat} (h : Ln (ba e C) w f N) (v c : Term) (r : List Term) : ∃ u r',
     Hd (49 + w + f) (on (xc c N ⬝ (nn v ⬝ S)) r) (on (c ⬝ nn u ⬝ hold N (nn u)) r') := by
@@ -348,6 +369,80 @@ theorem shown {e C N : Term} {w f : Nat} (h : Ln (ba e C) w f N) (v c : Term) (r
   obtain ⟨a, b, h2⟩ := h2 (th c (S ⬝ (S ⬝ N)) ⬝ nn u ⬝ (nn v ⬝ S ⬝ nn u))
   obtain ⟨r', h3⟩ := call c (S ⬝ (S ⬝ N)) u ((nn v ⬝ S ⬝ nn u) :: a :: b :: r₁)
   exact ⟨u, r', ((h1.trans (h2.apps r₁)).trans h3).cast (by omega)⟩
+
+/-- The visitor `S S v` itself reads. -/
+theorem shown_n {e C N : Term} {w f : Nat} (h : Ln (ba e C) w f N) (v c : Term) (r : List Term) : ∃ u r',
+    Hd (48 + w + f) (on (xc c N ⬝ nn v) r) (on (c ⬝ nn u ⬝ hold N (nn u)) r') := by
+  obtain ⟨u, r₁, h1⟩ := arrive h c (nn v) r
+  have h2 : ∀ V, ∃ a b, Hd 4 (nn v ⬝ nn u ⬝ V) (V ⬝ a ⬝ b) := fun V => ⟨_, _, .of_runH rfl⟩
+  obtain ⟨a, b, h2⟩ := h2 (th c (S ⬝ (S ⬝ N)) ⬝ nn u ⬝ (nn v ⬝ nn u))
+  obtain ⟨r', h3⟩ := call c (S ⬝ (S ⬝ N)) u ((nn v ⬝ nn u) :: a :: b :: r₁)
+  exact ⟨u, r', ((h1.trans (h2.apps r₁)).trans h3).cast (by omega)⟩
+
+/-- **The holder**: on any `x`, the rest stands in an entry that will visit it with `x (n x)`. -/
+theorem hold_rule (N n x : Term) : Hd 3 (hold N n ⬝ x) (x ⬝ (n ⬝ x) ⬝ (S ⬝ (S ⬝ N) ⬝ x ⬝ (n ⬝ x))) := .of_runH rfl
+theorem hold_rest (N x y : Term) : Hd 2 (S ⬝ (S ⬝ N) ⬝ x ⬝ y) (N ⬝ (x ⬝ y) ⬝ (y ⬝ (x ⬝ y))) := .of_runH rfl
+/-- So the next symbol is behind its entry, as in `hidden`, unless `x` is a tower. -/
+theorem hold_hidden {e C N x : Term} {w f : Nat} (h : Ln (ba e C) w f N) (v : Term) (hx : ¬ Tower x) (c : Term) (r : List Term) :
+    ∃ u r₁, Hd (38 + w + f) (on (xc c N ⬝ (x ⬝ (nn v ⬝ x))) r) (on (x ⬝ (nn v ⬝ x) ⬝ nn u ⬝ (th c (S ⬝ (S ⬝ N)) ⬝ nn u ⬝ (x ⬝ (nn v ⬝ x) ⬝ nn u))) r₁) ∧
+      ∀ r', Hits (on (xc c N ⬝ (x ⬝ (nn v ⬝ x))) r) ↔ Hits (on (x ⬝ (nn v ⬝ x) ⬝ nn u) r') := hidden h hx (fun h => by cases h) c r
+
+set_option maxRecDepth 20000 in
+/-- **The dummy still answers**: `n = S S u` is the visitor of a READ of the symbol `c`.  The reader on the number that POP makes with this `n` calls `c` again, with a holder of the same rest. -/
+theorem reread (e C c : Term) : ∃ u, (∃ r, Hd 63 (rd ⬝ xc c (ba e C)) (on (c ⬝ nn u ⬝ hold (ba e C) (nn u)) r)) ∧
+    ∃ u' r, Hd 107 (rd ⬝ wl (hold (ba e C) (nn u))) (on (c ⬝ nn u' ⬝ hold (ba e C) (nn u')) r) :=
+  ⟨_, ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩,
+    ⟨_, [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩⟩
+
+/-! ## A program that reads the innermost symbol out of its packet -/
+
+/-- `11` leaves. -/
+def C0 : Term := S ⬝ (S ⬝ (S ⬝ (S ⬝ (S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S) ⬝ S))))
+theorem C0_ok : PureS C0 ∧ TransferLoop.sz C0 = 11 := ⟨by repeat constructor, rfl⟩
+/-- It starts the number in the packet on a visitor of the kind of `hidden_packet`. -/
+theorem in_start (e y u s : Term) (r : List Term) : ∃ Q r', Hd 19 (on (C0 ⬝ pk e y u ⬝ s) r) (on (y ⬝ (nn u ⬝ (S ⬝ (S ⬝ (S ⬝ S) ⬝ S) ⬝ Q))) r') := by
+  have h : ∃ l, Hd 19 (C0 ⬝ pk e y u ⬝ s) (on (y ⬝ (nn u ⬝ (S ⬝ (S ⬝ (S ⬝ S) ⬝ S) ⬝ (pk e y u ⬝ s)))) l) := ⟨[_, _, _, _, _, _, _, _], .of_runH rfl⟩
+  exact h.elim fun _ h => ⟨_, _, over h r⟩
+set_option maxRecDepth 20000 in
+/-- The visitor of the base then goes through what was written once more, from the base outwards. -/
+theorem in_read (e d A q u Q w : Term) (r : List Term) : ∃ v r',
+    Hd 65 (on (nn u ⬝ (S ⬝ (S ⬝ (S ⬝ S) ⬝ S) ⬝ Q) ⬝ nn (J C0 ⬝ ly (th d (S ⬝ (S ⬝ ba e C0))) A q) ⬝ w) r) (on (d ⬝ (S ⬝ nn v) ⬝ hold (ba e C0) (S ⬝ nn v)) r') := by
+  have h : ∃ v l, Hd 65 (nn u ⬝ (S ⬝ (S ⬝ (S ⬝ S) ⬝ S) ⬝ Q) ⬝ nn (J C0 ⬝ ly (th d (S ⬝ (S ⬝ ba e C0))) A q) ⬝ w) (on (d ⬝ (S ⬝ nn v) ⬝ hold (ba e C0) (S ⬝ nn v)) l) :=
+    ⟨_, [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
+  obtain ⟨v, _, h⟩ := h
+  exact ⟨v, _, over h r⟩
+/-- **The innermost symbol is called**, after the program has got its packet: `y` is any number on `xc d (ba e C0)`, so `d` is the symbol next to the base.  One entry `s` below the packet is needed.  The visitor that `d` gets has the form `S (S S v)`, not `S S v`, so `pop_run` does not apply to this call. -/
+theorem inner {e e' d y : Term} {w f : Nat} (h : Nu (xc d (ba e C0)) w f y) (u s : Term) (r : List Term) : ∃ v r',
+    Hd (122 + w + f) (on (C0 ⬝ pk e' y u ⬝ s) r) (on (d ⬝ (S ⬝ nn v) ⬝ hold (ba e C0) (S ⬝ nn v)) r') := by
+  obtain ⟨Q, r₁, h1⟩ := in_start e' y u s r
+  obtain ⟨A, r₂, hA, h2⟩ := h _ r₁
+  obtain ⟨r₃, h3⟩ := sym_rule d (ba e C0) A r₂
+  obtain ⟨r₄, h4⟩ := base_rule e C0 (sl d (ba e C0) A) r₃
+  obtain ⟨w', r₅, h5⟩ := ((fall_ly _ A _).trans hA) (J C0 ⬝ sl d (ba e C0) A) _ r₄
+  obtain ⟨v, r', h6⟩ := in_read e d A _ u Q w' r₅
+  exact ⟨v, r', (((((h1.trans h2).trans h3).trans h4).trans h5).trans h6).cast (by omega)⟩
+theorem syms_last (b d : Term) : ∀ cs, syms b (cs ++ [d]) = syms (xc d b) cs
+  | [] => rfl
+  | c :: cs => congrArg (xc c) (syms_last b d cs)
+/-- **From the start of a round**, for any symbols `cs` outside `d`: the program gets the packet at step `42`, and `d` is called at step `164 + 28 m`. -/
+theorem reads_inner (e e' d : Term) (cs r : List Term) : ∃ u s r₁ v r',
+    Hd 42 (on (ba e C0 ⬝ bt e' (syms (ba e C0) (cs ++ [d]))) r) (on (C0 ⬝ pk e' (syms (ba e C0) (cs ++ [d])) u ⬝ s) r₁) ∧
+    Hd (164 + 28 * cs.length) (on (ba e C0 ⬝ bt e' (syms (ba e C0) (cs ++ [d]))) r) (on (d ⬝ (S ⬝ nn v) ⬝ hold (ba e C0) (S ⬝ nn v)) r') := by
+  rw [syms_last]
+  obtain ⟨u, s, r₁, h1⟩ := reach' (Nu.zero (ba e C0)) (Falls.refl (bt e' (syms (xc d (ba e C0)) cs))) r
+  obtain ⟨v, r', h2⟩ := inner (nu_syms (xc d (ba e C0)) cs) u s r₁
+  exact ⟨u, s, r₁, v, r', h1.cast (by omega), (h1.trans h2).cast (by omega)⟩
+/-- **READ, POP, and then an older symbol is read, in one run**: the top symbol is `pop e'`, and `d`, next to the base, is called after it, at step `390 + 84 m`. -/
+theorem reads_after_pop (e e' d : Term) (cs r : List Term) : ∃ v r',
+    Hd (390 + 84 * cs.length) (on (rd ⬝ syms (ba e C0) (pop e' :: (cs ++ [d]))) r) (on (d ⬝ (S ⬝ nn v) ⬝ hold (ba e C0) (S ⬝ nn v)) r') := by
+  obtain ⟨u, r₁, h1⟩ := read_syms e C0 (pop e') (cs ++ [d]) r
+  have hN : Nu (ba e C0) (22 * cs.length + 22) (6 * cs.length + 6) (syms (ba e C0) (cs ++ [d])) := by
+    have := nu_syms (ba e C0) (cs ++ [d]); rwa [List.length_append] at this
+  obtain ⟨u', s, r₂, h2⟩ := pop_run' hN.ln e' u r₁
+  have hz := (nu_syms (xc d (ba e C0)) cs).ln.dummy u
+  rw [← syms_last] at hz
+  obtain ⟨v, r', h3⟩ := inner hz u' s r₂
+  exact ⟨v, r', ((h1.trans h2).trans h3).cast (by rw [List.length_append, List.length_cons, List.length_nil]; omega)⟩
 
 /-! ## A packet with `S y` -/
 
