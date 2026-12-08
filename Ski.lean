@@ -207,6 +207,7 @@ import Ski.TwoSides
 import Ski.OwnRacer
 import Ski.OneUnknown
 import Ski.SelfStop
+import Ski.Halve
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono

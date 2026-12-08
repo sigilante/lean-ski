@@ -399,6 +399,7 @@ import Ski.TwoSides
 import Ski.OwnRacer
 import Ski.OneUnknown
 import Ski.SelfStop
+import Ski.Halve
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono
@@ -6092,3 +6093,151 @@ open Ski.Audit
 
 /-- info: 'NoGrowth.pure_run' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoGrowth.pure_run
+
+-- Halve: halving by search, with an exit for each remainder and one for the input 1 (UNIV-P4-FEEDBACK §133)
+#audit_clean
+  Halve.lc
+  Halve.bc
+  Halve.lc_same
+  Halve.bc_same
+  Halve.laterL
+  Halve.baseL
+  Halve.ret
+  Halve.NumS
+  Halve.num_iff
+  Halve.NumS.zero
+  Halve.NumS.letter
+  Halve.NumS.word
+  Halve.wrap
+  Halve.NumS.wrap
+  Halve.Cj
+  Halve.Cj_one
+  Halve.Cj_succ
+  Halve.C2_rule
+  Halve.word_in
+  Halve.start_y'
+  Halve.start
+  Halve.to_end
+  Halve.round
+  Halve.Et
+  Halve.Et_succ
+  Halve.Et_two
+  Halve.inp
+  Halve.cost
+  Halve.cost'
+  Halve.drops
+  Halve.again
+  Halve.loop
+  Halve.out
+  Halve.divide
+  Halve.one
+  Halve.none
+  Halve.cut
+  Halve.called_letter
+  Halve.half_letter
+  Halve.Half
+  Halve.half_even
+  Halve.half_odd
+  Halve.half_one
+  Halve.half_zero
+  Halve.size_Cj
+  Halve.size_lc
+  Halve.half_size
+  Halve.sk_Cj
+  Halve.pure_lc
+  Halve.half_pure
+  Halve.split
+  Halve.exits
+  Halve.lp
+  Halve.hit
+  Halve.endless
+  Halve.verdict
+  Halve.even_stops
+  Halve.odd_stops
+  Halve.one_stops
+  Halve.unl
+  Halve.unl_on
+  Halve.Run
+  Halve.Run.snoc
+  Halve.Run.next
+  Halve.Run.le
+  Halve.Run.stuck
+  Halve.lab
+  Halve.called_at
+  Halve.all_calls
+  Halve.calls_only
+  Halve.call_times
+  Halve.half_calls
+  Halve.er
+  Halve.er_unl
+  Halve.er_hdS
+  Halve.er_step
+  Halve.er_hd
+  Halve.er_pure
+  Halve.Run.er
+  Halve.er_lc
+  Halve.er_lab
+  Halve.words
+  Halve.words_first
+  Halve.words_le
+  Halve.words_gt
+
+/-- info: 'Halve.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.round
+
+/-- info: 'Halve.divide' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.divide
+
+/-- info: 'Halve.one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.one
+
+/-- info: 'Halve.none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.none
+
+/-- info: 'Halve.half_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_even
+
+/-- info: 'Halve.half_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_odd
+
+/-- info: 'Halve.half_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_one
+
+/-- info: 'Halve.half_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_zero
+
+/-- info: 'Halve.half_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_size
+
+/-- info: 'Halve.even_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.even_stops
+
+/-- info: 'Halve.odd_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.odd_stops
+
+/-- info: 'Halve.one_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.one_stops
+
+/-- info: 'Halve.called_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.called_letter
+
+/-- info: 'Halve.half_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_letter
+
+/-- info: 'Halve.calls_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.calls_only
+
+/-- info: 'Halve.call_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.call_times
+
+/-- info: 'Halve.half_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_calls
+
+/-- info: 'Halve.Run.er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Halve.Run.er
+
+/-- info: 'Halve.words_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.words_le
+
+/-- info: 'Halve.words_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.words_gt
