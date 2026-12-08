@@ -205,6 +205,8 @@ import Ski.RightRank
 import Ski.BranchReturn
 import Ski.TwoSides
 import Ski.OwnRacer
+import Ski.OneUnknown
+import Ski.SelfStop
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono

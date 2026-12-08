@@ -397,6 +397,8 @@ import Ski.RightRank
 import Ski.BranchReturn
 import Ski.TwoSides
 import Ski.OwnRacer
+import Ski.OneUnknown
+import Ski.SelfStop
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono
@@ -5831,6 +5833,15 @@ open Ski.Audit
   OwnRacer.lam_rac
   OwnRacer.lam_le
   OwnRacer.lam_gt
+  OwnRacer.two
+  OwnRacer.two_pass
+  OwnRacer.two_race
+  OwnRacer.Ln
+  OwnRacer.Ln_start
+  OwnRacer.Ln_lt
+  OwnRacer.Ln_ge
+  OwnRacer.Old
+  OwnRacer.old_iff
 
 /-- info: 'OwnRacer.write1' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OwnRacer.write1
@@ -5888,6 +5899,169 @@ open Ski.Audit
 
 /-- info: 'OwnRacer.lam_gt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms OwnRacer.lam_gt
+
+/-- info: 'OwnRacer.two_pass' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OwnRacer.two_pass
+
+/-- info: 'OwnRacer.two_race' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OwnRacer.two_race
+
+/-- info: 'OwnRacer.Ln_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.Ln_lt
+
+/-- info: 'OwnRacer.Ln_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.Ln_ge
+
+/-- info: 'OwnRacer.old_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.old_iff
+
+-- OneUnknown: what a program can make from one unknown: the order law (UNIV-P4-FEEDBACK §131, §132)
+#audit_clean
+  OneUnknown.Ord
+  OneUnknown.mark_app
+  OneUnknown.part_app
+  OneUnknown.Ord.red
+  OneUnknown.part_red
+  OneUnknown.part_st
+  OneUnknown.part_st'
+  OneUnknown.Ord.st
+  OneUnknown.Ord.hd
+  OneUnknown.Ord.free
+  OneUnknown.Ord.part
+  OneUnknown.order
+  OneUnknown.no_twice
+  OneUnknown.no_lam
+
+/-- info: 'OneUnknown.Ord.st' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.Ord.st
+
+/-- info: 'OneUnknown.order' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.order
+
+/-- info: 'OneUnknown.no_twice' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.no_twice
+
+/-- info: 'OneUnknown.no_lam' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.no_lam
+
+-- SelfStop: one fixed program that counts up, races its number in every round, and stops by itself (UNIV-P4-FEEDBACK §132)
+#audit_clean
+  SelfStop.TT
+  SelfStop.bot
+  SelfStop.Dp
+  SelfStop.Cp
+  SelfStop.nx
+  SelfStop.start_y
+  SelfStop.start
+  SelfStop.later'
+  SelfStop.laterP
+  SelfStop.baseP
+  SelfStop.ret
+  SelfStop.leave
+  SelfStop.hd_same
+  SelfStop.hd_le
+  SelfStop.Num
+  SelfStop.Num.zero
+  SelfStop.Rac.up
+  SelfStop.write1'
+  SelfStop.acts
+  SelfStop.Num.next
+  SelfStop.num_inj
+  SelfStop.to_end
+  SelfStop.round
+  SelfStop.last
+  SelfStop.sq
+  SelfStop.loop
+  SelfStop.stops
+  SelfStop.again
+  SelfStop.to_base
+  SelfStop.stops_zero
+  SelfStop.stops_one
+  SelfStop.stops_two
+  SelfStop.pure_Cp
+  SelfStop.size
+  SelfStop.sz_ls
+  SelfStop.start_size
+  SelfStop.pure_ls
+  SelfStop.pure_start
+  SelfStop.Fam
+  SelfStop.sk_ls
+  SelfStop.fam_SK
+  SelfStop.at'
+  SelfStop.exits
+  SelfStop.fam_at
+  SelfStop.fam_stops
+  SelfStop.unl
+  SelfStop.unl_on
+  SelfStop.Run
+  SelfStop.hdK_S
+  SelfStop.Run.snoc
+  SelfStop.Run.next
+  SelfStop.Run.le
+  SelfStop.Run.stuck
+  SelfStop.lab
+  SelfStop.called_at
+  SelfStop.all_calls
+  SelfStop.calls_only
+  SelfStop.call_times
+  SelfStop.er
+  SelfStop.er_unl
+  SelfStop.er_hdS
+  SelfStop.er_step
+  SelfStop.Run.er
+  SelfStop.er_ls
+  SelfStop.er_lab
+
+/-- info: 'SelfStop.start' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfStop.start
+
+/-- info: 'SelfStop.Num.next' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.Num.next
+
+/-- info: 'SelfStop.num_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.num_inj
+
+/-- info: 'SelfStop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.round
+
+/-- info: 'SelfStop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.loop
+
+/-- info: 'SelfStop.stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.stops
+
+/-- info: 'SelfStop.again' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.again
+
+/-- info: 'SelfStop.exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.exits
+
+/-- info: 'SelfStop.start_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.start_size
+
+/-- info: 'SelfStop.pure_start' does not depend on any axioms -/
+#guard_msgs in #print axioms SelfStop.pure_start
+
+/-- info: 'SelfStop.fam_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.fam_at
+
+/-- info: 'SelfStop.fam_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.fam_stops
+
+/-- info: 'SelfStop.called_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.called_at
+
+/-- info: 'SelfStop.calls_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.calls_only
+
+/-- info: 'SelfStop.call_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.call_times
+
+/-- info: 'SelfStop.Run.er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfStop.Run.er
+
+/-- info: 'SelfStop.er_lab' does not depend on any axioms -/
+#guard_msgs in #print axioms SelfStop.er_lab
 
 -- NoGrowth: in the machine S + O the literal numbers S^k(O) stay bounded (UNIV-P4-FEEDBACK §128)
 #audit_clean

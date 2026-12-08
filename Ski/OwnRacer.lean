@@ -2,7 +2,7 @@ import Ski.TwoSides
 open Term HnfS
 
 /-!
-# A number that writes its own racer, a comparison that keeps the number, and a letter with two modes (UNIV-P4-FEEDBACK §129, §130)
+# A number that writes its own racer, a comparison that keeps the number, and a letter with two modes (UNIV-P4-FEEDBACK §129–§132)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §129, §130; `notes/checks/univ/fb158_racer.py`, `fb159_twomode.py`, `fb160_raceloop.py`.
 
@@ -16,20 +16,27 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §129, §130; `notes/checks/univ/fb158_racer.
 * **COMPARE** (`compare_lt`, `compare_ge`), for `E = word wl (bs c u a) m`, `m ≥ 1`, and every `t`: for `m < a`, `E t` comes to `t` at step `21 m + 9`; for `1 ≤ a ≤ m` it comes to `u` at step `13 m + 8 a + 6`, with what is left
   of the written word on top.  `keeps`: with `t = f E` the number `E` is whole and literal after the comparison.  `compare_zero`: for `m = 0 < a` it is `t` at step `7`; `compare_none`: for `a = 0` it is `u` at step `13 m + 2`.
 * **A bounded loop in which the number and the verdict change** (`G_rule`, `rounds`, `stops_at`, `runs_out`): `G f E` goes to `wl E (f (wl E)) ⋯` in `10` steps.  `gk f K` is `K` programs `G`, one in the other, on `f`.  On the base it
-  counts `1, 2, 3, …`, and compares each number with `a`.  If `K ≥ a`, it comes to `u` in round `a`, after `a - 1` rounds that went the other way, at step `21 a (a + 1) / 2 + 19 a - 3`.  If `K < a`, it comes to `f` on the number `K`, whole, at
+  counts `1, 2, 3, …`, and compares each number with `a`.  If `K ≥ a ≥ 1`, it comes to `u` in round `a`, after `a - 1` rounds that went the other way, at step `21 a (a + 1) / 2 + 19 a - 3`; the argument of `u` holds the
+  number `a` and the rest of the program, both whole.  If `K < a`, it comes to `f` on the number `K`, whole, at
   step `21 K (K + 1) / 2 + 19 K`.
 * **A loop with a race in every round** (`race_round`, `race_exit`): `A (x j) E` with the loop program `A` of `BranchReturn`.  For `1 ≤ m < a` round `j` takes `21 m + 14 + j (21 m + 13)` steps and `E` comes back literally; for `1 ≤ a ≤ m`
   `u` comes to the head at step `13 m + 8 a + 11` from `A A E`.
 * **The verdict** (`cmp_hits`, `cmp_stops`): the terms `Cmp m a = A A (word wl (bs S K a) m)` have exactly one `K` (`cmp_SK`, `cmp_oneK`) and `10 m + 5 a + 17` leaves.  With `K` an inert marker, the run of `Cmp m a` stops if and only if
-  `a ≤ m`, for all `m` and `a`, `0` included; otherwise it is endless.  As a set this is not new: `Race.marker_iff` has it.  New is how the run decides: there both racers are given and are used up; here the number writes its racer
-  itself, and for `m < a` it is kept and compared again in every round.
+  `a ≤ m`, for all `m` and `a`, `0` included; otherwise it is endless.  
+  This is not new, neither as a set (`Race.marker_iff`) nor in the way the run decides: the kept item of `RaceRound` is a number that writes its own racer, one race letter for each letter read, with the bound in its base; it is whole again and
+  raced again in every round, and that loop has the same verdict (`old_iff`).  New is the letter: a program can put `wl` on a number it does not know (`G_rule`), and the code of each letter written is the rest of the number, literally.
+  The letters of `RaceRound`, `U S (U (J c) N)`, have closed terms to the right of `N`.
 * **A letter with two modes**: `lam N = J (wl N) N`; the code is the writer on the rest, so `N` stands in the letter twice.
   `pass`: a visitor `J e M` is handed to the base whole, in `6` steps for each letter.  This includes a longer number of the same kind (`pass_self`).
   `lam_write`: a visitor `S (J ν M)` gets one race letter more for each letter that is read, in `20` steps, literally.
   `lam_le`, `lam_gt`: with the base `bs c u a`, what is written then races as the number `m + 1`: `u` at step `20 m + 8 a + 6` if `1 ≤ a ≤ m + 1`, `M` at step `28 m + 17` if `m + 1 < a`.
+* **A base that tells the modes apart** (`two_pass`, `two_race`): `two ρ h = J ρ h` hands a first-taker `J e M` to `h` in `6` steps, and a written word `S (J ν M)` to `ρ` in `7`.  `Ln_lt`, `Ln_ge`: with `ρ = bs c u a` and `h = G f`, the program
+  `G f` on the whole number `z` of `m` letters `lam` comes to `f (wl z)` if `m + 1 < a`, and to `u` if `1 ≤ a ≤ m + 1`.
 
 **What this is not.**  There is no endless loop here in which the number changes: in `race_round` the number, and so the verdict, is the same in every round, and in `rounds` the number of rounds is bounded by the `K` that is written out in the program.
-For this way to add a letter, with the number inert, some bound is forced by `RightRank.price` (by hand: `wl N` has a bare `S` on `S S N`).  The letters `lam` are given: no program here makes `lam N` from `N`, and no base tells the two modes apart.  Steps say when a term
+`Ski/SelfStop.lean` has a loop with one fixed program in which the number grows.  `RightRank.price` does not say that such rounds must be written out: it is about arguments `S^k(N)` with `N` inert, and here the number is run in every round.  For
+an inert number and letters `wl` a bound of the same kind holds by hand only (§132).  The letters `lam` are given: no program here makes `lam z`, or a term that acts like it in both modes, from a number `z`; `Ln_lt` ends with a letter `wl` on `z`, not `lam`.
+(`Ski/OneUnknown.lean`: the literal `lam N` cannot be made from an inert `N`.)  `Rac` says nothing about the codes of the letters.  Steps say when a term
 stands at the head, not that it does so for the first time, unless the term is an atom.  Nothing is said about universality.
 -/
 
@@ -211,14 +218,17 @@ theorem runs_out (c u f : Term) {a K : Nat} (h : K < a) (r : List Term) : ∃ r'
   rw [Nat.zero_add] at this
   exact this
 
-/-- **`1 ≤ a ≤ K`**: the exit `u` comes to the head in round `a`, whatever `K` and `f` are. -/
-theorem stops_at (c u f : Term) {a K : Nat} (h1 : 1 ≤ a) (h : a ≤ K) (r : List Term) : ∃ r', Hd (21 * (a * (a + 1) / 2) + 19 * a - 3) (on (gk f K ⬝ En c u a 0) r) (on u r') := by
+/-- **`1 ≤ a ≤ K`**, `K = k + a`: the exit `u` comes to the head in round `a`.  Its argument holds the number `a` and the program for the `k` rounds that are left, both whole. -/
+theorem stops_at (c u f : Term) {a k : Nat} (h1 : 1 ≤ a) (r : List Term) : ∃ X r',
+    Hd (21 * (a * (a + 1) / 2) + 19 * a - 3) (on (gk f (k + a) ⬝ En c u a 0) r) (on (u ⬝ (gk f k ⬝ En c u a a ⬝ X)) r') := by
   obtain ⟨i, rfl⟩ : ∃ i, a = i + 1 := ⟨a - 1, by omega⟩
-  obtain ⟨k, rfl⟩ : ∃ k, K = k + 1 + i := ⟨K - (i + 1), by omega⟩
   obtain ⟨r₁, e1⟩ := rounds c u f (i + 1) i (k + 1) (by omega) r
   obtain ⟨r₂, e2⟩ := G_rule (gk f k) (En c u (i + 1) i) r₁
-  obtain ⟨M, X, r₃, _, e3⟩ := compare_ge c u (m := i + 1) h1 (Nat.le_refl _) (gk f k ⬝ En c u (i + 1) (i + 1)) r₂
-  refine ⟨(M ⬝ X) :: r₃, ((e1.trans e2).trans e3).cast ?_⟩
+  obtain ⟨M, X, r₃, hM, e3⟩ := compare_ge c u (m := i + 1) h1 (Nat.le_refl _) (gk f k ⬝ En c u (i + 1) (i + 1)) r₂
+  rw [Nat.sub_self] at hM
+  cases hM
+  rw [show k + (i + 1) = k + 1 + i by omega]
+  refine ⟨X, r₃, ((e1.trans e2).trans e3).cast ?_⟩
   have := Register.tri_up i
   omega
 
@@ -342,5 +352,61 @@ theorem lam_gt (c u ν M : Term) {a m : Nat} (h : m + 1 < a) (r : List Term) : �
   obtain ⟨r₁, e1⟩ := lam_write (bs c u a) m ν M r
   obtain ⟨s, r', e2⟩ := base_gt c u M (by omega) h (lam_rac (bs c u a) ν M m) r₁
   exact ⟨s, r', (e1.trans e2).cast (by omega)⟩
+
+/-! ## A base that tells the modes apart -/
+
+/-- The base with the race `ρ` as its code and the program `h` as its rest. -/
+def two (ρ h : Term) : Term := J ρ ⬝ h
+/-- A first-taker, such as a whole number, comes to `h`. -/
+theorem two_pass (ρ h e M : Term) (r : List Term) : ∃ r', Hd 6 (on (two ρ h ⬝ (J e ⬝ M)) r) (on (h ⬝ (J e ⬝ M)) r') := by
+  have e : ∃ x y z, Hd 6 (two ρ h ⬝ (J e ⬝ M)) (h ⬝ (J e ⬝ M) ⬝ x ⬝ y ⬝ z) := ⟨_, _, _, .of_runH rfl⟩
+  obtain ⟨x, y, z, e⟩ := e
+  exact ⟨x :: y :: z :: r, e.apps r⟩
+/-- A written word comes to `ρ`. -/
+theorem two_race (ρ h ν M : Term) (r : List Term) : ∃ r', Hd 7 (on (two ρ h ⬝ (S ⬝ (J ν ⬝ M))) r) (on (ρ ⬝ (S ⬝ (J ν ⬝ M))) r') := by
+  have e : ∃ x y z w, Hd 7 (two ρ h ⬝ (S ⬝ (J ν ⬝ M))) (ρ ⬝ (S ⬝ (J ν ⬝ M)) ⬝ x ⬝ y ⬝ z ⬝ w) := ⟨_, _, _, _, .of_runH rfl⟩
+  obtain ⟨x, y, z, w, e⟩ := e
+  exact ⟨x :: y :: z :: w :: r, e.apps r⟩
+
+/-- The number `m` in letters `lam` on this base, with the race against `a` and the program `G f`. -/
+def Ln (c u f : Term) (a m : Nat) : Term := word lam (two (bs c u a) (G f)) m
+
+theorem Ln_start (c u f : Term) (a m : Nat) (r : List Term) : ∃ A r', Rac (f ⬝ wl (Ln c u f a m)) (m + 1) A ∧
+    Hd (20 * m + 30) (on (G f ⬝ Ln c u f a m) r) (on (bs c u a ⬝ A) r') := by
+  obtain ⟨r₁, e1⟩ := G_rule f (Ln c u f a m) r
+  obtain ⟨r₂, e2⟩ := write1 (Ln c u f a m) (f ⬝ wl (Ln c u f a m)) r₁
+  obtain ⟨r₃, e3⟩ := lam_write (two (bs c u a) (G f)) m (Ln c u f a m) (f ⬝ wl (Ln c u f a m)) r₂
+  have hA := lam_rac (two (bs c u a) (G f)) (Ln c u f a m) (f ⬝ wl (Ln c u f a m)) m
+  revert hA e3
+  generalize wrote lam (two (bs c u a) (G f)) m (S ⬝ (J (Ln c u f a m) ⬝ (f ⬝ wl (Ln c u f a m)))) = A
+  intro e3 hA
+  cases hA with
+  | succ ν hM =>
+    obtain ⟨r', e4⟩ := two_race (bs c u a) (G f) ν _ r₃
+    exact ⟨_, r', .succ ν hM, (((e1.trans e2).trans e3).trans e4).cast (by omega)⟩
+/-- **The program `G f` on a whole number**, `m + 1 < a`: `f` gets the number with a letter `wl` more, whole. -/
+theorem Ln_lt (c u f : Term) {a m : Nat} (h : m + 1 < a) (r : List Term) : ∃ r', Hd (28 * m + 47) (on (G f ⬝ Ln c u f a m) r) (on (f ⬝ wl (Ln c u f a m)) r') := by
+  obtain ⟨A, r₁, hA, e1⟩ := Ln_start c u f a m r
+  obtain ⟨s, r', e2⟩ := base_gt c u _ (by omega) h hA r₁
+  exact ⟨s :: r', (e1.trans e2).cast (by omega)⟩
+/-- **`1 ≤ a ≤ m + 1`**: the exit. -/
+theorem Ln_ge (c u f : Term) {a m : Nat} (h1 : 1 ≤ a) (h : a ≤ m + 1) (r : List Term) : ∃ r', Hd (20 * m + 8 * a + 36) (on (G f ⬝ Ln c u f a m) r) (on u r') := by
+  obtain ⟨A, r₁, hA, e1⟩ := Ln_start c u f a m r
+  obtain ⟨M, X, r', _, e2⟩ := base_le c u _ h1 h hA r₁
+  exact ⟨(M ⬝ X) :: r', (e1.trans e2).cast (by omega)⟩
+
+/-! ## The older loop with the same verdict -/
+
+/-- The loop of `RaceRound`, with `K` as the exit. -/
+def Old (n a : Nat) : Term := home S S S S K a n ⬝ home S S S S K a n
+/-- **The loop of `RaceRound` has the same verdict**: there, too, the number `n` writes its racer, is kept, and is raced in every round. -/
+theorem old_iff (n a : Nat) : Hits (Old n a) ↔ a ≤ n := by
+  constructor
+  · intro h
+    exact Nat.le_of_not_lt fun h' => TwoSides.not_hits (RaceRound.loop_endless S S S S K h' []) h
+  · intro h
+    cases a with
+    | zero => obtain ⟨r', e⟩ := exit_zero S S S S K n (home S S S S K 0 n) []; exact ⟨_, _, e, ReturnBase.hdK_eq r' (K ⬝ _)⟩
+    | succ a => obtain ⟨X, r', e⟩ := exit_le S S S S K (a := a + 1) (by omega) h (home S S S S K (a + 1) n) []; exact ⟨_, _, e, ReturnBase.hdK_eq r' (K ⬝ _)⟩
 
 end OwnRacer
