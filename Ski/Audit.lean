@@ -396,6 +396,7 @@ import Ski.ReturnBase
 import Ski.RightRank
 import Ski.BranchReturn
 import Ski.TwoSides
+import Ski.OwnRacer
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono
@@ -5771,6 +5772,122 @@ open Ski.Audit
 
 /-- info: 'TwoSides.two_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwoSides.two_closed
+
+-- OwnRacer: a number writes its own racer; a comparison that keeps the number; a letter with two modes (UNIV-P4-FEEDBACK §129, §130)
+#audit_clean
+  OwnRacer.wl
+  OwnRacer.word
+  OwnRacer.wrote
+  OwnRacer.write1
+  OwnRacer.write
+  OwnRacer.Rac
+  OwnRacer.Rac.wrote
+  OwnRacer.tau
+  OwnRacer.bs
+  OwnRacer.bs_rule
+  OwnRacer.first
+  OwnRacer.later
+  OwnRacer.later_le
+  OwnRacer.later_gt
+  OwnRacer.base_le
+  OwnRacer.base_gt
+  OwnRacer.En
+  OwnRacer.compare_lt
+  OwnRacer.compare_ge
+  OwnRacer.keeps
+  OwnRacer.compare_zero
+  OwnRacer.compare_none
+  OwnRacer.G
+  OwnRacer.G_rule
+  OwnRacer.gk
+  OwnRacer.rounds
+  OwnRacer.runs_out
+  OwnRacer.stops_at
+  OwnRacer.back
+  OwnRacer.back_zero
+  OwnRacer.race_round
+  OwnRacer.race_exit
+  OwnRacer.race_endless
+  OwnRacer.Cmp
+  OwnRacer.cmp_yes
+  OwnRacer.cmp_no
+  OwnRacer.cmp_hits
+  OwnRacer.cmp_stops
+  OwnRacer.pure_g
+  OwnRacer.sk_ls
+  OwnRacer.sk_En
+  OwnRacer.cmp_SK
+  OwnRacer.nK_ls
+  OwnRacer.nK_En
+  OwnRacer.cmp_oneK
+  OwnRacer.sz_ls
+  OwnRacer.sz_En
+  OwnRacer.cmp_size
+  OwnRacer.lam
+  OwnRacer.pass
+  OwnRacer.pass_self
+  OwnRacer.lam_write1
+  OwnRacer.lam_write
+  OwnRacer.lam_rac
+  OwnRacer.lam_le
+  OwnRacer.lam_gt
+
+/-- info: 'OwnRacer.write1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OwnRacer.write1
+
+/-- info: 'OwnRacer.write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.write
+
+/-- info: 'OwnRacer.base_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.base_le
+
+/-- info: 'OwnRacer.base_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.base_gt
+
+/-- info: 'OwnRacer.compare_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.compare_lt
+
+/-- info: 'OwnRacer.compare_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.compare_ge
+
+/-- info: 'OwnRacer.keeps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.keeps
+
+/-- info: 'OwnRacer.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.rounds
+
+/-- info: 'OwnRacer.runs_out' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.runs_out
+
+/-- info: 'OwnRacer.stops_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.stops_at
+
+/-- info: 'OwnRacer.race_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.race_round
+
+/-- info: 'OwnRacer.race_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.race_exit
+
+/-- info: 'OwnRacer.cmp_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.cmp_hits
+
+/-- info: 'OwnRacer.cmp_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.cmp_stops
+
+/-- info: 'OwnRacer.cmp_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.cmp_size
+
+/-- info: 'OwnRacer.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.pass
+
+/-- info: 'OwnRacer.lam_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.lam_write
+
+/-- info: 'OwnRacer.lam_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.lam_le
+
+/-- info: 'OwnRacer.lam_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.lam_gt
 
 -- NoGrowth: in the machine S + O the literal numbers S^k(O) stay bounded (UNIV-P4-FEEDBACK §128)
 #audit_clean
