@@ -415,6 +415,9 @@ import Ski.OneStackCollatz
 import Ski.MuPair
 import Ski.FirstReader
 import Ski.LastingPair
+import Ski.EndOfPass
+import Ski.CarriedNumber
+import Ski.ReusedLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -8308,3 +8311,177 @@ open Ski.Audit
 
 /-- info: 'StateCounter.machine_calls' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StateCounter.machine_calls
+
+-- EndOfPass: the end of a pass when the first store is empty, the exchange of the stores, cells on the second side (UNIV-P4-FEEDBACK §158, §160)
+#audit_clean
+  EndOfPass.ce
+  EndOfPass.ce_size
+  EndOfPass.at_base
+  EndOfPass.enter
+  EndOfPass.back_a
+  EndOfPass.back_b
+  EndOfPass.end_pass
+  EndOfPass.end_pair
+  EndOfPass.end_pair2
+  EndOfPass.end_read
+  EndOfPass.end_empty
+  EndOfPass.rs_last
+  EndOfPass.pass
+  EndOfPass.swap_second
+  EndOfPass.Pair.swap
+  EndOfPass.ex
+  EndOfPass.exchange
+  EndOfPass.cell
+  EndOfPass.put
+  EndOfPass.cz
+  EndOfPass.put_rule
+  EndOfPass.cell_first
+  EndOfPass.cell_second
+  EndOfPass.cell_hides
+  EndOfPass.cz_first
+  EndOfPass.cz_second
+  EndOfPass.cz_rest
+
+/-- info: 'EndOfPass.end_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_pass
+
+/-- info: 'EndOfPass.end_pair' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_pair
+
+/-- info: 'EndOfPass.end_pair2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_pair2
+
+/-- info: 'EndOfPass.end_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_empty
+
+/-- info: 'EndOfPass.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.pass
+
+/-- info: 'EndOfPass.exchange' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.exchange
+
+/-- info: 'EndOfPass.cell_hides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.cell_hides
+
+/-- info: 'EndOfPass.cz_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.cz_second
+
+/-- info: 'EndOfPass.cz_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.cz_rest
+
+-- CarriedNumber: a visitor that carries the number of counting shells (UNIV-P4-FEEDBACK §162)
+#audit_clean
+  CarriedNumber.vn
+  CarriedNumber.pn
+  CarriedNumber.rv
+  CarriedNumber.gl
+  CarriedNumber.jo
+  CarriedNumber.Q3
+  CarriedNumber.sh1
+  CarriedNumber.sh0
+  CarriedNumber.uz
+  CarriedNumber.ul
+  CarriedNumber.ul_closed
+  CarriedNumber.pn_launch
+  CarriedNumber.gl_launch
+  CarriedNumber.made
+  CarriedNumber.vn_read
+  CarriedNumber.sh1_first
+  CarriedNumber.sh0_first
+  CarriedNumber.sh1_rule
+  CarriedNumber.sh0_rule
+  CarriedNumber.hl_rv
+  CarriedNumber.up
+  CarriedNumber.ul_rule
+  CarriedNumber.Num
+  CarriedNumber.Num.is_zero
+  CarriedNumber.Num.pop
+  CarriedNumber.Shells
+  CarriedNumber.ones
+  CarriedNumber.steps
+  CarriedNumber.carry
+  CarriedNumber.carried
+  CarriedNumber.popped
+
+/-- info: 'CarriedNumber.sh1_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.sh1_rule
+
+/-- info: 'CarriedNumber.sh0_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.sh0_rule
+
+/-- info: 'CarriedNumber.Num.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.Num.pop
+
+/-- info: 'CarriedNumber.carried' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.carried
+
+/-- info: 'CarriedNumber.popped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.popped
+
+-- ReusedLoop: one written program takes the letters off the first store and keeps the second (UNIV-P4-FEEDBACK §163)
+#audit_clean
+  ReusedLoop.zv
+  ReusedLoop.qf
+  ReusedLoop.rd
+  ReusedLoop.cl
+  ReusedLoop.cl_closed
+  ReusedLoop.oo
+  ReusedLoop.nw
+  ReusedLoop.Lp
+  ReusedLoop.start
+  ReusedLoop.call
+  ReusedLoop.go_hl
+  ReusedLoop.go_nw
+  ReusedLoop.holder
+  ReusedLoop.back
+  ReusedLoop.nw_second
+  ReusedLoop.again
+  ReusedLoop.leave
+  ReusedLoop.gx
+  ReusedLoop.fx
+  ReusedLoop.Lp.go
+  ReusedLoop.Lp.first
+  ReusedLoop.Lp.second
+  ReusedLoop.Lp.down
+  ReusedLoop.round
+  ReusedLoop.finish
+  ReusedLoop.deliver
+  ReusedLoop.cy
+  ReusedLoop.tl
+  ReusedLoop.tl_later
+  ReusedLoop.tl_start
+  ReusedLoop.sd
+  ReusedLoop.in_front
+  ReusedLoop.runs
+  ReusedLoop.Start
+  ReusedLoop.loop
+  ReusedLoop.runs_lab
+  ReusedLoop.loop_calls
+  ReusedLoop.calls_all
+  ReusedLoop.mus_size
+  ReusedLoop.mus_pure
+  ReusedLoop.start_closed
+
+/-- info: 'ReusedLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.round
+
+/-- info: 'ReusedLoop.finish' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.finish
+
+/-- info: 'ReusedLoop.leave' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.leave
+
+/-- info: 'ReusedLoop.runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.runs
+
+/-- info: 'ReusedLoop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.loop
+
+/-- info: 'ReusedLoop.loop_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.loop_calls
+
+/-- info: 'ReusedLoop.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.calls_all
+
+/-- info: 'ReusedLoop.start_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.start_closed

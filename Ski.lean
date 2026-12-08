@@ -223,6 +223,9 @@ import Ski.OneStackCollatz
 import Ski.MuPair
 import Ski.FirstReader
 import Ski.LastingPair
+import Ski.EndOfPass
+import Ski.CarriedNumber
+import Ski.ReusedLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
