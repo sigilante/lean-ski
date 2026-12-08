@@ -206,6 +206,7 @@ import Ski.BranchReturn
 import Ski.TwoSides
 import Ski.OwnRacer
 import Ski.OneUnknown
+import Ski.Nesting
 import Ski.SelfStop
 import Ski.CodedLetter
 import Ski.SameCopy

@@ -12,17 +12,18 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §137, §139, §140; `notes/checks/univ/fb174
 
 * **The bottom** (`star_rule`).  `bu e y` differs from the bottom `bt e y` of `SameCopy` in one place: `Bp = U (S S) g` stands for `g`.  On the visitor `S S u`, `u = J C G`, of the base it comes to `C x (G x) ⋯` in `29` steps, with the walker `x = vr (rs e y u)`.  So the packet is itself a walker that holds `y`, and the second argument is already its
   walk through what was written.  The program `Rn = S (J S S)` just runs that argument, in `4` steps (`Rn_rule`).
-* **A layer on a walker** (`layer`).  Let `N` be a number on any base `ba e C`, with `w` and `f` steps.  The layer that the symbol `c` has written over `N` comes on a walker `x` to `c x (hold N x) ⋯`, in `31 + w + f` steps.  So a symbol never lets a walker pass.
+* **A layer on a walker** (`layer`).  Let `N` be a number on any base `ba e C`, with `w` and `f` steps.  The layer that the symbol `c` has written over `N` comes on a walker `x` to `c x (hold N x) ⋯`, in `31 + w + f` steps.  So a symbol over such a number never lets a walker pass.
 * **The oldest symbol is called** (`read`).  Let `y` be a number on `xc d (ba e Rn)`, so that `d` is the symbol next to the base; what stands outside it may hold symbols, dummies and rests (`PushPop.Ln.sym`, `Ln.dummy`, `Nu.rest`).  Then `y` on the bottom that holds `z` comes to `d x (hold (ba e Rn) x) ⋯` in `102 + w + f` steps.  For a plain list of `k` symbols:
-  step `74 + 28 k` (`read_syms`).  `read_rest`: the same, `27` steps later, if the oldest symbol stands on the rest of the base, which is where a program puts it (`PushPop.push_rule`).
-* **The return** (`back`, `read_back`).  The program `ret σ = U S (S (U (J σ) (J S (S S))))`, `15` leaves besides `σ`, as oldest symbol runs the number in its walker once more; a message then falls through the old word to the old bottom, and this calls **`σ x' ⋯` on a walker `x' = vr (rs e z u')` with the number `z` literally in it**.
-  For a list of `k` symbols that starts on its own bottom: step `157 + 62 k`, for every `σ` and all younger symbols (`back_syms`).
-* **A decision** (`old_stops`).  In `Old b ws` the oldest symbol is `b`, the younger ones are `ws`; each is `ret K` (marked) or `ret lp`, with an endless `lp`.  The start is closed, over S and `K` (`old_SK`).  It stops iff the **oldest** symbol is the marked one, whatever the younger ones are.  In `OldestFirst.line_stops` the run stops iff there is **some** mark; there the
+  step `74 + 28 k` (`read_syms`).  `read_rest`: the same, `27` steps later, if the oldest symbol stands on the rest of the base: the shape that `PushPop.push_rule` produces.  No run here makes such a word on this base: `Rn` only runs its second argument.
+* **The return** (`back`, `read_back`).  The program `ret σ = U S (S (U (J σ) (J S (S S))))`, `15` leaves besides `σ`, as oldest symbol runs the number in its walker once more; a message then falls through the old word to the old bottom, and this calls **`σ x' ⋯` on a walker `x' = vr (rs e z u')` with the number `z` literally in it**.  The word `y` that is read and the number `z` in the bottom may be different; `y` chooses `σ`, and `σ` gets `z`.
+  For a list of `k` symbols that starts on its own bottom: step `157 + 62 k`, for every `σ` and all younger symbols (`back_syms`); there `z` is `y`.  The second argument of `σ` and the term `u'` are not described.
+* **A decision** (`old_stops`).  In `Old b ws` the oldest symbol is `b`, the younger ones are `ws`; each is `ret K` (marked) or `ret lp`, with an endless `lp`.  The start is closed, over S and `K` (`old_SK`).  It stops iff the **oldest** symbol is the marked one, whatever the younger ones are.  As a stopping set this reads one given bit.  In `OldestFirst.line_stops` the run stops iff there is **some** mark; there the
   unmarked letters pass, here none passes.
-* **Why the letters are symbols `xc`** (`no_jl`).  The letters `jl c N` of `OldestFirst` cannot be put on an unknown `N` by a program: by the order law no part `jl c N` with `N` not in `c` ever occurs in the run of a program on `N`, while `N` has not come to the head.  `PushPop.push_rule` puts `xc c` on any `N`.
+* **Why the letters are symbols `xc`** (`no_jl`).  The letters `jl c N` of `OldestFirst` cannot be put on an unknown `N` by a program: by the order law no part `jl c N` with `N` not in `c` ever occurs in the run of a program on `N`, while `N` has not come to the head.  `PushPop.push_rule` puts `xc c` on any `N`.  The nesting law gives more: `Nesting.letter_U`.
 * **A walk carries no state** (`walk_j`, `walk_ly`, `behind_j`, `behind_ly`).  A layer visited by `q` gives `q (A q) (k q (A q)) ⋯`: the rest `A` is bound to the same `q`.  If `q` is no tower, nothing that stands behind `q` ever matters for whether `K` comes to the head.
 
-**What this is not.**  There is one decision for each start: `σ` gets a walker, and no program is given that puts a symbol on the number in a walker, or that starts another round from it.  Nothing is taken out of the number.  `σ` stands in the symbol, not in a table in the base.
+**What this is not.**  The oldest symbol is the one next to the base, and the program of the base gets the whole number earlier (`star_rule`); so to choose the oldest symbol does no more than to choose that program.  What is shown is that a symbol gets control, at an exact step for every list of younger symbols, and that the number comes back literally.
+There is one decision for each start: `σ` gets a walker, and no program is given that puts a symbol on the number in a walker, or that starts another round from it.  Nothing is taken out of the number.  `σ` stands in the symbol, not in a table in the base.
 The words in the decision are given.  Nothing is said about tag systems or universality.
 -/
 
@@ -60,7 +61,7 @@ theorem layer_in (c N A f : Term) (r : List Term) : ∃ r', Hd 15 (on (sl c N A 
 theorem layer_out (c N f u w : Term) (r : List Term) : ∃ r', Hd 6 (on (vr f ⬝ (S ⬝ c ⬝ J (S ⬝ (S ⬝ N)) ⬝ vr f) ⬝ nn u ⬝ w) r) (on (c ⬝ vr f ⬝ hold N (vr f)) r') := by
   have h : ∃ l, Hd 6 (vr f ⬝ (S ⬝ c ⬝ J (S ⬝ (S ⬝ N)) ⬝ vr f) ⬝ nn u) (on (c ⬝ vr f ⬝ hold N (vr f)) l) := ⟨[_, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h (w :: r)⟩
-/-- **A symbol does not let a walker pass**: its program is called, with the walker and a holder of `N`.  It runs `N` once. -/
+/-- **A symbol over a number `N` on a base `ba e C` does not let a walker pass**: its program is called, with the walker and a holder of `N`.  It runs `N` once. -/
 theorem layer {e C N : Term} {w f : Nat} (h : Nu (ba e C) w f N) (c A v : Term) (r : List Term) : ∃ r',
     Hd (31 + w + f) (on (sl c N A ⬝ vr v) r) (on (c ⬝ vr v ⬝ hold N (vr v)) r') := by
   obtain ⟨r₁, h1⟩ := layer_in c N A v r
@@ -108,7 +109,7 @@ theorem layer_rest (e C c e₀ u₀ A v : Term) (r : List Term) : ∃ r',
   obtain ⟨q, r₄, h4⟩ := fall_wrap u₀ (vr v ⬝ (S ⬝ c ⬝ J (S ⬝ (S ⬝ rs e₀ (ba e C) u₀)) ⬝ vr v)) _ _ r₃
   obtain ⟨r', h5⟩ := layer_out c (rs e₀ (ba e C) u₀) v _ q r₄
   exact ⟨r', (((((h0 _ _).apps r).trans h1).trans h2).trans h3).trans h4 |>.trans h5⟩
-/-- **The same if a program has put the oldest symbol on the rest of the base**, as `PushPop.push_rule` does. -/
+/-- **The same if the oldest symbol stands on the rest of the base**, the shape that `PushPop.push_rule` produces.  No run here makes such a word on a base with `Rn`. -/
 theorem read_rest {e e₀ e' u₀ d y : Term} {w f : Nat} (h : Nu (xc d (rs e₀ (ba e Rn) u₀)) w f y) (z : Term) (r : List Term) : ∃ G r', Falls (f + 8) G (bu e' z) ∧
     Hd (129 + w + f) (on (y ⬝ bu e' z) r) (on (d ⬝ vr (rs e' z (J Rn ⬝ G)) ⬝ hold (rs e₀ (ba e Rn) u₀) (vr (rs e' z (J Rn ⬝ G)))) r') := by
   obtain ⟨A, r₁, hA, h1⟩ := h (bu e' z) r
@@ -160,7 +161,7 @@ theorem back {e e' C C' z G : Term} {w f p : Nat} (hz : Nu (ba e C) w f z) (hG :
   obtain ⟨q'', r₆, h6⟩ := hG _ q' r₅
   obtain ⟨r', h7⟩ := star_rule e' z σ (ms (vr (rs e' z (J C' ⬝ G)))) q'' r₆
   exact ⟨_, _, r', ((((((h1.trans h2).trans h3).trans h4).trans h5).trans h6).trans h7).cast (by omega)⟩
-/-- **Read and return**: the oldest symbol `ret σ` of `y` decides that `σ` gets the number `z`. -/
+/-- **Read and return**: the oldest symbol `ret σ` of `y` decides that `σ` gets the number `z` in the bottom.  `y` and `z` are two numbers here; they are the same in `back_syms`. -/
 theorem read_back {e e₁ e' C σ y z : Term} {w f w₁ f₁ : Nat} (h : Nu (xc (ret σ) (ba e Rn)) w f y) (hz : Nu (ba e₁ C) w₁ f₁ z) (r : List Term) : ∃ u s r',
     Hd (191 + w + 2 * f + w₁ + f₁) (on (y ⬝ bu e' z) r) (on (σ ⬝ vr (rs e' z u) ⬝ s) r') := by
   obtain ⟨G, r₁, hG, h1⟩ := read (e' := e') h z r
@@ -216,7 +217,7 @@ theorem old_SK (b : Bool) (ws : List Bool) : Race.SK (Old b ws) := by
 /-! ## Letters with a free code cannot be put on -/
 
 open RightRank (Part Mark)
-/-- **No program puts a letter `jl c` on an unknown `N`**, with `c` free of `N`: `N` is an inert atom, the program `p` is free of it and has no further argument. -/
+/-- **No program puts a letter `jl c` on an unknown `N`**, with `c` free of `N`: `N` is an inert atom, the program `p` is free of it and has no further argument.  See also `Nesting.letter_U`. -/
 theorem no_jl {N p : Term} (hN : Mark N) (hp : ¬ Part N p) {n : Nat} {v c : Term} (h : Hd n (p ⬝ N) v) (hc : ¬ Part N c) : ¬ Part (jl c N) v := fun q => by
   have h1 := (OneUnknown.order hN hp h q (.right _ (.right _ .refl))).1
   rcases OneUnknown.part_app hN h1 with h1 | h1

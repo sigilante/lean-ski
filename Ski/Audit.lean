@@ -398,6 +398,7 @@ import Ski.BranchReturn
 import Ski.TwoSides
 import Ski.OwnRacer
 import Ski.OneUnknown
+import Ski.Nesting
 import Ski.SelfStop
 import Ski.CodedLetter
 import Ski.SameCopy
@@ -7027,3 +7028,69 @@ open Ski.Audit
 
 /-- info: 'ReadReturn.behind_ly' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReadReturn.behind_ly
+
+-- Nesting: of two terms that a program makes from one unknown and puts side by side, the right one contains the left one (UNIV-P4-FEEDBACK §142)
+#audit_clean
+  Nesting.Part.tr
+  Nesting.part_or
+  Nesting.Hol
+  Nesting.Hol.free
+  Nesting.Fit
+  Nesting.Fit.of_part
+  Nesting.Fit.one
+  Nesting.Good
+  Nesting.Good.sub
+  Nesting.part_cases
+  Nesting.Good.app
+  Nesting.Good.free
+  Nesting.Safe
+  Nesting.Inv
+  Nesting.decomp
+  Nesting.part_on
+  Nesting.part_mem
+  Nesting.step_on
+  Nesting.hdS_on
+  Nesting.hnf
+  Nesting.st_big
+  Nesting.open_up
+  Nesting.inv_step
+  Nesting.inv_run
+  Nesting.good_mark
+  Nesting.nest
+  Nesting.letter
+  Nesting.letter_U
+  Nesting.no_lam_again
+  Nesting.sz_part
+  Nesting.no_lamJ
+  Nesting.lamJ_pass
+  Nesting.lamJ_write
+  Nesting.device
+  Nesting.sharp
+  Nesting.beside
+
+/-- info: 'Nesting.nest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.nest
+
+/-- info: 'Nesting.letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.letter
+
+/-- info: 'Nesting.letter_U' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.letter_U
+
+/-- info: 'Nesting.no_lam_again' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.no_lam_again
+
+/-- info: 'Nesting.no_lamJ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.no_lamJ
+
+/-- info: 'Nesting.lamJ_pass' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.lamJ_pass
+
+/-- info: 'Nesting.lamJ_write' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.lamJ_write
+
+/-- info: 'Nesting.sharp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.sharp
+
+/-- info: 'Nesting.beside' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.beside
