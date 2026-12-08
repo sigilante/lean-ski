@@ -4,7 +4,7 @@ open Term HnfS
 /-!
 # A number that writes its own racer, a comparison that keeps the number, and a letter with two modes (UNIV-P4-FEEDBACK §129–§132)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §129, §130; `notes/checks/univ/fb158_racer.py`, `fb159_twomode.py`, `fb160_raceloop.py`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §129–§132; `notes/checks/univ/fb158_racer.py`, `fb159_twomode.py`, `fb160_raceloop.py`.
 
 **Setting.**  Plain head reduction; `Hd n t t'`: `n` head steps from `t` to `t'`; `on t r` is `t` applied to the list `r`.  `J e = S (S S e)`, `ls c u a` is `a` race letters `l c N = J c (S N)` on `u`
 (`RaceRound`), `g` is the opener of `OpenLetter`.  `word F b n` is `n` letters `F` on `b`.  Parts written as variables are arbitrary terms.
@@ -22,10 +22,9 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §129, §130; `notes/checks/univ/fb158_racer.
 * **A loop with a race in every round** (`race_round`, `race_exit`): `A (x j) E` with the loop program `A` of `BranchReturn`.  For `1 ≤ m < a` round `j` takes `21 m + 14 + j (21 m + 13)` steps and `E` comes back literally; for `1 ≤ a ≤ m`
   `u` comes to the head at step `13 m + 8 a + 11` from `A A E`.
 * **The verdict** (`cmp_hits`, `cmp_stops`): the terms `Cmp m a = A A (word wl (bs S K a) m)` have exactly one `K` (`cmp_SK`, `cmp_oneK`) and `10 m + 5 a + 17` leaves.  With `K` an inert marker, the run of `Cmp m a` stops if and only if
-  `a ≤ m`, for all `m` and `a`, `0` included; otherwise it is endless.  
-  This is not new, neither as a set (`Race.marker_iff`) nor in the way the run decides: the kept item of `RaceRound` is a number that writes its own racer, one race letter for each letter read, with the bound in its base; it is whole again and
+  `a ≤ m`, for all `m` and `a`, `0` included; otherwise it is endless.  This is not new, neither as a set (`Race.marker_iff`) nor in the way the run decides: the kept item of `RaceRound` is a number that writes its own racer, one race letter for each letter read, with the bound in its base; it is whole again and
   raced again in every round, and that loop has the same verdict (`old_iff`).  New is the letter: a program can put `wl` on a number it does not know (`G_rule`), and the code of each letter written is the rest of the number, literally.
-  The letters of `RaceRound`, `U S (U (J c) N)`, have closed terms to the right of `N`.
+  The letters of `RaceRound`, `U S (U (J c) N)`, have fixed terms to the right of `N`.
 * **A letter with two modes**: `lam N = J (wl N) N`; the code is the writer on the rest, so `N` stands in the letter twice.
   `pass`: a visitor `J e M` is handed to the base whole, in `6` steps for each letter.  This includes a longer number of the same kind (`pass_self`).
   `lam_write`: a visitor `S (J ν M)` gets one race letter more for each letter that is read, in `20` steps, literally.
@@ -34,8 +33,8 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §129, §130; `notes/checks/univ/fb158_racer.
   `G f` on the whole number `z` of `m` letters `lam` comes to `f (wl z)` if `m + 1 < a`, and to `u` if `1 ≤ a ≤ m + 1`.
 
 **What this is not.**  There is no endless loop here in which the number changes: in `race_round` the number, and so the verdict, is the same in every round, and in `rounds` the number of rounds is bounded by the `K` that is written out in the program.
-`Ski/SelfStop.lean` has a loop with one fixed program in which the number grows.  `RightRank.price` does not say that such rounds must be written out: it is about arguments `S^k(N)` with `N` inert, and here the number is run in every round.  For
-an inert number and letters `wl` a bound of the same kind holds by hand only (§132).  The letters `lam` are given: no program here makes `lam z`, or a term that acts like it in both modes, from a number `z`; `Ln_lt` ends with a letter `wl` on `z`, not `lam`.
+`Ski/SelfStop.lean` has rounds that are selected by the number from a list of copies in the base, which stays whole; there too each copy serves at most one round.  `RightRank.price` does not say that such rounds must be written out: it is about arguments `S^k(N)` with `N` inert, and here the number is run in every round.  For
+an inert number and letters `wl` a bound of the same kind is claimed in §132 of the notes, without a written proof.  The letters `lam` are given: no program here makes `lam z`, or a term that acts like it in both modes, from a number `z`; `Ln_lt` ends with a letter `wl` on `z`, not `lam`.
 (`Ski/OneUnknown.lean`: the literal `lam N` cannot be made from an inert `N`.)  `Rac` says nothing about the codes of the letters.  Steps say when a term
 stands at the head, not that it does so for the first time, unless the term is an atom.  Nothing is said about universality.
 -/

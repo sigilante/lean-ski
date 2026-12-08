@@ -11,10 +11,11 @@ The unknown `N` is an inert mark, the atom `K` or `I` (`RightRank.Mark`): `Hd` c
 
 * `Ord.st`, `Ord.hd`: if in a term every part that holds `N` is applied only to terms that hold `N` and are not `N` itself, then an S-step at any place keeps this.
 * `order`: **let `p` be free of `N`.  In the run of `p N`, wherever a part `f` that holds `N` is applied to `c`, `c` also holds `N` and is not `N`.**
-* `no_lam`: so no program makes the letter `lam N = J (wl N) N` of `OwnRacer` from an unknown `N`, at any place and time, while `N` has not come to the head.  `no_twice`: nor any `f N` with `N` in `f`.
+* `no_twice`: **no program makes `f N` with `N` in `f`**, at any place and time, while `N` has not come to the head.  This holds with any further arguments beside `N`, as long as they are free of `N`; it rests on a weaker invariant (`Apt`) than `order`.
+  `no_lam`: so no program makes the letter `lam N = J (wl N) N` of `OwnRacer` from an unknown `N`.
 
 **What this is not.**  Terms with the unknown in two places are not excluded: `SelfStop.start_y` makes `S (J y (bot y))` from any `y`.  The law asks only that the right one be inside an application.
-So a term that only acts like `lam N` is not excluded, nor is anything that a program makes after `N` has been run, and there may be no further argument beside `N` at the start.  Nothing is said about universality.
+So a term that only acts like `lam N` is not excluded, nor is anything that a program makes after `N` has been run.  In `order`, unlike `no_twice` and `no_lam`, there may be no further argument beside `N` at the start.  Nothing is said about universality.
 -/
 
 namespace OneUnknown
@@ -90,10 +91,47 @@ theorem Ord.part {N f c t : Term} (h : Part (f ⬝ c) t) : Ord N t → Part N f 
 /-- **The order law**: `p` free of the unknown `N`.  In the run of `p N`, wherever `f` holds `N` and is applied to `c`, `c` holds `N` and is not `N`. -/
 theorem order {N p : Term} (hN : Mark N) (hp : ¬ Part N p) {n : Nat} {v f c : Term} (h : Hd n (p ⬝ N) v) (hv : Part (f ⬝ c) v) (hf : Part N f) : Part N c ∧ c ≠ N :=
   Ord.part hv (Ord.hd hN h ⟨.free hp, by rcases hN with rfl | rfl <;> trivial, fun q => (hp q).elim⟩) hf
-/-- A program never makes `f N` with `N` in `f` from an unknown `N`. -/
-theorem no_twice {N p : Term} (hN : Mark N) (hp : ¬ Part N p) {n : Nat} {v f : Term} (h : Hd n (p ⬝ N) v) (hf : Part N f) : ¬ Part (f ⬝ N) v := fun q => (order hN hp h q hf).2 rfl
+
+/-! ## Further arguments -/
+
+/-- No part that holds `N` is applied to `N` itself. -/
+def Apt (N : Term) : Term → Prop
+  | .app f c => Apt N f ∧ Apt N c ∧ (Part N f → c ≠ N)
+  | _ => True
+/-- An `S`-step at any place keeps this, whatever else the term holds. -/
+theorem Apt.st {N t u : Term} (hN : Mark N) (h : RightRank.St t u) : Apt N t → Apt N u := by
+  induction h with
+  | red a b c =>
+    rintro ⟨⟨⟨_, oa, _⟩, ob, _⟩, oc, hc⟩
+    exact ⟨⟨oa, oc, fun p => hc (.left _ (.right _ p))⟩, ⟨ob, oc, fun p => hc (.right _ p)⟩, fun _ => mark_app hN _ _⟩
+  | left c h ih => exact fun ⟨h1, h2, h3⟩ => ⟨ih h1, h2, fun p => h3 (part_st hN h p)⟩
+  | right f h ih =>
+    refine fun ⟨h1, h2, _⟩ => ⟨h1, ih h2, fun _ => ?_⟩
+    obtain ⟨x, y, rfl⟩ := h.app
+    exact mark_app hN x y
+theorem Apt.hd {N : Term} (hN : Mark N) {n : Nat} {t v : Term} (h : Hd n t v) : Apt N t → Apt N v := by
+  induction h with
+  | refl _ => exact id
+  | step h1 h2 _ ih => exact fun c => ih (Apt.st hN (RightRank.St.of_step (step?_sound h1) h2) c)
+theorem Apt.free {N : Term} : ∀ {t : Term}, ¬ Part N t → Apt N t
+  | .S, _ => trivial
+  | .K, _ => trivial
+  | .I, _ => trivial
+  | .app f _, h => ⟨Apt.free fun p => h (.left _ p), Apt.free fun p => h (.right f p), fun p => (h (.left _ p)).elim⟩
+theorem Apt.on {N : Term} : ∀ (r : List Term) {t : Term}, Apt N t → (∀ x ∈ r, ¬ Part N x) → Apt N (on t r)
+  | [], _, h, _ => h
+  | x :: r, _, h, hr => Apt.on r ⟨h, .free (hr x (.head _)), fun _ e => hr x (.head _) (e ▸ .refl)⟩ fun y hy => hr y (.tail _ hy)
+theorem Apt.part {N f c t : Term} (h : Part (f ⬝ c) t) : Apt N t → Part N f → c ≠ N := by
+  induction h with
+  | refl => exact fun h => h.2.2
+  | left c _ ih => exact fun h => ih h.1
+  | right f _ ih => exact fun h => ih h.2.1
+/-- **A program never makes `f N` with `N` in `f` from an unknown `N`**, whatever arguments free of `N` stand beside it. -/
+theorem no_twice {N p : Term} (hN : Mark N) (hp : ¬ Part N p) (r : List Term) (hr : ∀ x ∈ r, ¬ Part N x) {n : Nat} {v f : Term} (h : Hd n (on (p ⬝ N) r) v) (hf : Part N f) :
+    ¬ Part (f ⬝ N) v := fun q =>
+  Apt.part q (Apt.hd hN h (Apt.on r ⟨.free hp, by rcases hN with rfl | rfl <;> trivial, fun q => (hp q).elim⟩ hr)) hf rfl
 /-- **No program makes `lam N` from an unknown `N`**, nor any `J W N` with `N` in `W`. -/
-theorem no_lam {N p : Term} (hN : Mark N) (hp : ¬ Part N p) {n : Nat} {v : Term} (h : Hd n (p ⬝ N) v) : ¬ Part (lam N) v := fun q =>
-  (order hN hp h q (.right _ (.right _ (.right _ (.right _ (.right _ .refl)))))).2 rfl
+theorem no_lam {N p : Term} (hN : Mark N) (hp : ¬ Part N p) (r : List Term) (hr : ∀ x ∈ r, ¬ Part N x) {n : Nat} {v : Term} (h : Hd n (on (p ⬝ N) r) v) : ¬ Part (lam N) v :=
+  no_twice hN hp r hr h (.right _ (.right _ (.right _ (.right _ (.right _ .refl)))))
 
 end OneUnknown

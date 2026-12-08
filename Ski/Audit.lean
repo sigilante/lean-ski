@@ -5929,6 +5929,12 @@ open Ski.Audit
   OneUnknown.Ord.free
   OneUnknown.Ord.part
   OneUnknown.order
+  OneUnknown.Apt
+  OneUnknown.Apt.st
+  OneUnknown.Apt.hd
+  OneUnknown.Apt.free
+  OneUnknown.Apt.on
+  OneUnknown.Apt.part
   OneUnknown.no_twice
   OneUnknown.no_lam
 
@@ -5944,7 +5950,7 @@ open Ski.Audit
 /-- info: 'OneUnknown.no_lam' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OneUnknown.no_lam
 
--- SelfStop: one fixed program that counts up, races its number in every round, and stops by itself (UNIV-P4-FEEDBACK §132)
+-- SelfStop: a growing number selects the next program from a list that stays whole; a loop that counts up and leaves by itself (UNIV-P4-FEEDBACK §132)
 #audit_clean
   SelfStop.TT
   SelfStop.bot
@@ -5968,8 +5974,14 @@ open Ski.Audit
   SelfStop.Num.next
   SelfStop.num_inj
   SelfStop.to_end
+  SelfStop.round_nx
   SelfStop.round
   SelfStop.last
+  SelfStop.decide_exit
+  SelfStop.decide_zero
+  SelfStop.leaves
+  SelfStop.decides
+  SelfStop.lit_not_num
   SelfStop.sq
   SelfStop.loop
   SelfStop.stops
@@ -5987,6 +5999,8 @@ open Ski.Audit
   SelfStop.Fam
   SelfStop.sk_ls
   SelfStop.fam_SK
+  SelfStop.oneK_ls
+  SelfStop.fam_oneK
   SelfStop.at'
   SelfStop.exits
   SelfStop.fam_at
@@ -6011,6 +6025,23 @@ open Ski.Audit
   SelfStop.Run.er
   SelfStop.er_ls
   SelfStop.er_lab
+  SelfStop.lsL
+  SelfStop.bsL
+  SelfStop.lsL_rep
+  SelfStop.bsL_rep
+  SelfStop.laterL
+  SelfStop.baseL
+  SelfStop.retL
+  SelfStop.to_endL
+  SelfStop.roundL
+  SelfStop.lastL
+  SelfStop.rowL
+  SelfStop.listed
+  SelfStop.outL
+  SelfStop.idle
+  SelfStop.one
+  SelfStop.one_call
+  SelfStop.one_only
 
 /-- info: 'SelfStop.start' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SelfStop.start
@@ -6062,6 +6093,33 @@ open Ski.Audit
 
 /-- info: 'SelfStop.er_lab' does not depend on any axioms -/
 #guard_msgs in #print axioms SelfStop.er_lab
+
+/-- info: 'SelfStop.round_nx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.round_nx
+
+/-- info: 'SelfStop.decides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.decides
+
+/-- info: 'SelfStop.lit_not_num' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.lit_not_num
+
+/-- info: 'SelfStop.fam_oneK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.fam_oneK
+
+/-- info: 'SelfStop.roundL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.roundL
+
+/-- info: 'SelfStop.listed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.listed
+
+/-- info: 'SelfStop.idle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.idle
+
+/-- info: 'SelfStop.one_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.one_call
+
+/-- info: 'SelfStop.one_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.one_only
 
 -- NoGrowth: in the machine S + O the literal numbers S^k(O) stay bounded (UNIV-P4-FEEDBACK §128)
 #audit_clean

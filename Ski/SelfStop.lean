@@ -2,31 +2,45 @@ import Ski.OneUnknown
 open Term HnfS
 
 /-!
-# One fixed program that counts up, races its number in every round, and stops by itself (UNIV-P4-FEEDBACK §132)
+# A growing number selects the next program from a list that stays whole; a loop that counts up and leaves by itself (UNIV-P4-FEEDBACK §132)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §132; `notes/checks/univ/fb162_selfstop.py`.
 
 **Setting.**  Plain head reduction; `Hd n t t'`: `n` head steps from `t` to `t'`; `on t r` is `t` applied to the list `r`.  From `OwnRacer`: the letter `wl N`, which writes a race letter; written words `Rac M n A` (`n` letters `S (J ν ·)` on `M`);
 the base `bs c u a`, which holds the racer `ls c u a` with `a` letters of code `c` on the exit `u`.  The program is `Cp`, pure S with `38` leaves.  The start is `Cp (bs Cp u a)`, with `42 a + 44` leaves besides `u` (`start_size`).
 
-* `Num b m O`: **the number `m` on the base `b`, by what it does**: on a written visitor with one entry below, `O` writes `m` letters and comes to `b`, in `26 m` steps.  `Num.zero`: `b` is the number `0`.  `Num.next`: `nx O P`, for any `P`, is one larger than `O`.
+* **The list** (`roundL`, `listed`).  Let every letter of the racer have a code of its own.  The round with the number `m` ends with a call of **the code of letter `m + 3`**, counted from outside, from `1`, on the number `m + 1`, and the whole list is in the
+  base again.  All other codes and the exit `u` are arbitrary.  With the program in the letters `3, …, i + 2` these serve the rounds `1, …, i`, and the code of letter `i + 3`, any term, is called at step `17 (i + 1)² + 69 (i + 1)`.
+* **Each copy serves one round** (`idle`, `one_call`, `one_only`).  In the loop below, with the bound `a = k + 3`, the copies called are the one in front and those in the letters `3, …, a - 1`, each exactly once, in this order.
+  The copies in the letters `1`, `2` and `a` are never called: any terms may stand there, and the exit comes at the same step.
+* `Num b m O`: **the number `m` on the base `b`, by what it does and how fast**: on a written visitor with one entry below, `O` writes `m` letters and comes to `b`, in exactly `26 m` steps.  The speed is part of the definition: the literal number
+  `wl b` of `OwnRacer`, with `13` steps for a letter, is no `Num` below the bound (`lit_not_num`).  `Num.zero`: `b` is the number `0`.  `Num.next`: `nx O P`, for any `P`, is one larger than `O`.
   `num_inj`: on the base `bs c u a` the index `m` is determined by the term as long as `m + 1 < a`.
 * `start`: `Cp O` goes to `wl O (S (J y (bot y))) ⋯` in `27` steps, `y = wl O`, for every `O`: the new number runs on a visitor that holds it twice (`start_y`).
-* **`round`**: for `m + 4 ≤ a`, from `Cp` on a number `m` the code `c` of the racer comes to the head on a number `m + 1`, on the same base, in `86 + 34 m` steps.  With `c = Cp` this is a loop (`loop`).  So the program comes back as the code of the
-  racer, which the base supplies afresh in every round; no round uses it up (compare `RightRank.price`, which is about a number that is not run).
+* **`round`**: for `m + 4 ≤ a`, from `Cp` on a number `m` the code `c` of the racer comes to the head on a number `m + 1`, on the same base, in `86 + 34 m` steps.  `round_nx`: the next number is literally `nx O P` for some `P`.  With `c = Cp` this is a loop (`loop`).  The program comes
+  back as a code of the racer.  The base, with all its copies, is whole in every round, but no copy is used a second time.
+* **`decides`**: the decision of a round, for every number `m` and every bound `a`: the code of the racer is called if and only if `m + 4 ≤ a`; otherwise `u` comes to the head (`leaves`; steps: `last`, `decide_exit`, `decide_zero`).
 * **`stops`**: for `a = k + 3`, **`u` comes to the head at step `17 k² + 103 k + 83`**, in the round with the number `k`, after `k` rounds that returned.  What `u` gets is explicit: first the program on the next number, `Cp O' (S u O')` with `O'` a
   number `k + 1`, then `O'` applied to that.  `again`: if `u` runs its first argument, `u` is at the head again `62 + 34 (k + 1)` steps later.
 * `stops_zero`, `stops_one`, `stops_two`: for `a = 0, 1, 2` the exit comes in the first round, at steps `42`, `54`, `62`.
-* `fam_stops`: with `K` as `u`, a family over S and `K` (`fam_SK`) that stops for every `a`, `K` being inert; `fam_at`: `K` at exactly step `at' a`.  `pure_start`: pure S for a pure `u`.
+* `fam_stops`: with `K` as `u`, a family over S with exactly one `K` (`fam_SK`, `fam_oneK`) that stops for every `a`, `K` being inert; `fam_at`: `K` at exactly step `at' a`.  `pure_start`: pure S for a pure `u`.
 * **The calls of the program** (`called_at`, `calls_only`, `call_times`).  Here the code in the base is the label `K` and the exit is the atom `I`.  `Run q n t T`: a run with `n` S-steps in which a label came to the head `q` times; each time it is
   replaced by `Cp`, which takes no step.  For `a = k + 3` the program is called exactly `k + 1` times, once in each round, the `i`-th time (from `0`) at step `17 i² + 69 i`, and then `I` comes to the head.
+  Here all copies have the same label, so these theorems do not tell the copies apart; `one_call` does.
   `Run.er`: with `Cp` for the label and any `u` for `I` this is the head run of the start, step for step.
 
-**What is new.**  `RaceRound.loop` sets up and runs a race in every round, and the number raced never changes, so it runs for ever or leaves in the first round.  `Divide` has rounds that return and end by themselves, but they use up a number that is given.
-`OwnRacer.rounds` counts up, with its rounds written out in the program.  Here one fixed program makes the next number in every round, compares it with a second number, and leaves when the comparison changes.
+**What is new.**  In one run the number grows, is raced against a second number in every round, and the verdict changes from "return" to "leave", with no separate supply of rounds; and a growing number selects the next program from a list that stays whole.
+* `RaceRound.loop` runs a race in every round with code that is used again, but the number raced, and so the verdict, never changes.
+* `Divide.rounds` has rounds that end by themselves, with copies of the program in the letters as here, but they use up a number that is given.  `Race.reach`: one tape comes back with `m - 1, …, 1` letters and then leaves by itself.
+* `OpenLetter.loop` is closed and endless and notices its zero in every cycle; its number is the same in every cycle.
+* `OwnRacer.rounds` counts up and races.  Its copies of the program are nested and are peeled off, and the exit needs at least as many of them as the bound.  **Here too the same `38`-leaf text serves every round, but each round runs another written copy**: the
+  number `m` selects letter `m + 3` of the racer.  Each copy is called at most once, so there are at most as many rounds as copies.  Unlike in `OwnRacer.rounds`, the copies are not used up: they are selected by the race.
 
-**What this is not.**  The bound `a` is given in the term, with the program written `a` times in the base and once in front.  The numbers are not literal words: `nx O P` only acts as `wl O`, and only on written visitors with an entry below; the terms get large.
-The exit comes at `m = a - 3`, when one race letter is left, not at `a ≤ m`.  The run stops for every `a`: what depends on `a` is when, not whether.  The exit `u` gets the number, but no `u` is given here that uses it.  There is no choice by parity, no halving.
+**What this is not.**  It is not a loop in the strong sense, in which a bounded amount of code is used again for an unbounded number of rounds while the number grows: the start pays for every round in advance, with `42` leaves for each unit of `a`.
+"A loop that stops by itself after a number of rounds set by a second number" holds in the weak sense only: the same text, not the same copy.  Whether a version with a bounded number of copies exists is open here.
+The numbers are not literal words: `nx O P` only acts as `wl O`, and only on written visitors with an entry below; the terms get large.
+The exit comes at `m = a - 3`, when one race letter is left, not at `a ≤ m`.  The run leaves for every `a`: what depends on `a` is when, not whether.  That it stops is said only with the inert marker `K` as the exit; no pure S term is shown here to stop.
+The exit `u` gets the number, but no `u` is given here that uses it.  There is no choice by parity, no halving.
 Nothing is said about universality.
 -/
 
@@ -169,13 +183,17 @@ theorem to_end (c u : Term) (i m : Nat) {O : Term} (h : Num (bs c u (i + (m + 2)
   obtain ⟨G, r', h4⟩ := baseP c u (bot (wl O)) i m (Rac.up hA) r₃
   exact ⟨G, r', (((h1.trans h2).trans h3).trans h4).cast (by omega)⟩
 
-/-- **A round**: number `m`, bound `a ≥ m + 4`; the code `c` of the racer on the number `m + 1`, the same base. -/
-theorem round (c u : Term) {a m : Nat} (ha : m + 4 ≤ a) {O : Term} (h : Num (bs c u a) m O) (r : List Term) : ∃ O' r', Num (bs c u a) (m + 1) O' ∧
-    Hd (86 + 34 * m) (on (Cp ⬝ O) r) (on (c ⬝ O') r') := by
+/-- **A round**, with the next number explicit: `nx O P`. -/
+theorem round_nx (c u : Term) {a m : Nat} (ha : m + 4 ≤ a) {O : Term} (h : Num (bs c u a) m O) (r : List Term) : ∃ P r', Hd (86 + 34 * m) (on (Cp ⬝ O) r) (on (c ⬝ nx O P) r') := by
   obtain ⟨i, rfl⟩ : ∃ i, a = (i + 2) + (m + 2) := ⟨a - (m + 4), by omega⟩
   obtain ⟨G, r₁, h1⟩ := to_end c u (i + 2) m h r
   obtain ⟨r', h2⟩ := ret c (ls c u i) (wl O) G r₁
-  exact ⟨nx O _, r', h.next _, (h1.trans h2).cast (by omega)⟩
+  exact ⟨_, r', (h1.trans h2).cast (by omega)⟩
+/-- **A round**: number `m`, bound `a ≥ m + 4`; the code `c` of the racer on the number `m + 1`, the same base. -/
+theorem round (c u : Term) {a m : Nat} (ha : m + 4 ≤ a) {O : Term} (h : Num (bs c u a) m O) (r : List Term) : ∃ O' r', Num (bs c u a) (m + 1) O' ∧
+    Hd (86 + 34 * m) (on (Cp ⬝ O) r) (on (c ⬝ O') r') :=
+  let ⟨P, r', e⟩ := round_nx c u ha h r
+  ⟨nx O P, r', h.next P, e⟩
 
 /-- **The last round**, `a = m + 3`: the exit `u`, with the program on the number `m + 1` as its first argument. -/
 theorem last (c u : Term) (m : Nat) {O : Term} (h : Num (bs c u (m + 3)) m O) (r : List Term) : ∃ O' r', Num (bs c u (m + 3)) (m + 1) O' ∧
@@ -184,6 +202,53 @@ theorem last (c u : Term) (m : Nat) {O : Term} (h : Num (bs c u (m + 3)) m O) (r
   obtain ⟨G, r₁, h1⟩ := to_end c u 1 m h r
   obtain ⟨r', h2⟩ := leave c u (wl O) G r₁
   exact ⟨nx O _, r', h.next _, (h1.trans h2).cast (by omega)⟩
+
+/-- The exit if no letter of the racer is left over, and the racer has a letter. -/
+theorem decide_exit (c u : Term) {a m : Nat} (h1 : 1 ≤ a) (ha : a ≤ m + 2) {O : Term} (h : Num (bs c u a) m O) (r : List Term) : ∃ r',
+    Hd (46 + 26 * m + 8 * a) (on (Cp ⬝ O) r) (on u r') := by
+  obtain ⟨r₁, e1⟩ := start O r
+  obtain ⟨s₂, r₂, e2⟩ := write1' O (S ⬝ (J (wl O) ⬝ bot (wl O))) r₁
+  obtain ⟨A, r₃, hA, e3⟩ := h O (S ⬝ (J (wl O) ⬝ bot (wl O))) s₂ r₂
+  obtain ⟨M, X, r', _, e4⟩ := base_le c u _ h1 ha (Rac.up hA) r₃
+  exact ⟨_ :: r', (((e1.trans e2).trans e3).trans e4).cast (by omega)⟩
+/-- The exit if the racer is empty. -/
+theorem decide_zero (c u : Term) {m : Nat} {O : Term} (h : Num (bs c u 0) m O) (r : List Term) : ∃ r', Hd (42 + 26 * m) (on (Cp ⬝ O) r) (on u r') := by
+  obtain ⟨r₁, e1⟩ := start O r
+  obtain ⟨s₂, r₂, e2⟩ := write1' O (S ⬝ (J (wl O) ⬝ bot (wl O))) r₁
+  obtain ⟨A, r₃, _, e3⟩ := h O (S ⬝ (J (wl O) ⬝ bot (wl O))) s₂ r₂
+  exact ⟨_ :: _ :: r₃, (((e1.trans e2).trans e3).trans ((bs_rule c u 0 A).apps r₃)).cast (by omega)⟩
+/-- For `a ≤ m + 3` the round leaves. -/
+theorem leaves (c u : Term) {a m : Nat} (ha : a ≤ m + 3) {O : Term} (h : Num (bs c u a) m O) (r : List Term) : ∃ n r', Hd n (on (Cp ⬝ O) r) (on u r') := by
+  rcases Nat.eq_zero_or_pos a with rfl | h1
+  · obtain ⟨r', e⟩ := decide_zero c u h r; exact ⟨_, r', e⟩
+  · rcases Nat.lt_or_ge (m + 2) a with h2 | h2
+    · obtain rfl : a = m + 3 := by omega
+      obtain ⟨_, r', _, e⟩ := last c u m h r; exact ⟨_, _ :: _ :: r', e⟩
+    · obtain ⟨r', e⟩ := decide_exit c u h1 h2 h r; exact ⟨_, r', e⟩
+/-- **The decision of a round, for every number and every bound**: the code of the racer, here the mark `K`, is called if and only if `m + 4 ≤ a`; otherwise the exit, here `I`, comes to the head. -/
+theorem decides {a m : Nat} {O : Term} (h : Num (bs K I a) m O) (r : List Term) : HeadTypes.Hits (on (Cp ⬝ O) r) ↔ m + 4 ≤ a := by
+  constructor
+  · rintro ⟨n, v, e, hv⟩
+    apply Nat.le_of_not_lt
+    intro hl
+    obtain ⟨n', r', e'⟩ := leaves K I (by omega) h r
+    have hs : hdS v = false := Bool.eq_false_iff.mpr fun hs => by rw [ParityReader.hdK_of_hdS hs] at hv; cases hv
+    obtain rfl := Nat.le_antisymm (hd_le e e' (ReturnBase.hdS_eq r' I)) (hd_le e' e hs)
+    obtain rfl := hd_same e e'
+    rw [ReturnBase.hdK_eq r' I] at hv; cases hv
+  · intro ha
+    obtain ⟨P, r', e⟩ := round_nx K I ha h r
+    exact ⟨_, _, e, ReturnBase.hdK_eq r' (K ⬝ nx O P)⟩
+
+/-- `26` steps for a letter are part of `Num`: the literal number `wl b` of `OwnRacer`, with `13` steps, is no `Num` below the bound. -/
+theorem lit_not_num (c u : Term) {a m : Nat} (h : m + 1 < a) (h2 : 2 < a) : ¬ Num (bs c u a) m (wl (bs c u a)) := fun hO => by
+  obtain ⟨A, r₁, hA, e1⟩ := hO S K S []
+  obtain ⟨s, r', e2⟩ := base_gt c u K (by omega) h hA r₁
+  obtain ⟨s1, r2, f1⟩ := write1' (bs c u a) (S ⬝ (J S ⬝ K)) [S]
+  obtain ⟨s3, r3, f2⟩ := base_gt c u K (a := a) (n := 2) (by omega) h2 (.succ (bs c u a) (.succ S .zero)) (s1 :: r2)
+  have i1 := hd_le (e1.trans e2) (f1.trans f2) (ReturnBase.hdS_eq (s3 :: r3) K)
+  have i2 := hd_le (f1.trans f2) (e1.trans e2) (ReturnBase.hdS_eq (s :: r') K)
+  omega
 
 theorem sq (k : Nat) : (k + 1) * (k + 1) = k * k + 2 * k + 1 := by rw [Nat.add_mul, Nat.mul_add]; omega
 
@@ -197,7 +262,7 @@ theorem loop (u : Term) (a : Nat) (r : List Term) : ∀ k, k + 3 ≤ a → ∃ O
     have := sq k
     omega
 
-/-- **The loop stops by itself**: one fixed program, `k` rounds that return and one that leaves for the bound `k + 3`, `u` arbitrary.  `u` gets the program on the number `k + 1`. -/
+/-- **The loop leaves by itself**: `k` rounds that return and one that leaves for the bound `k + 3`, `u` arbitrary.  The text of the program is the same in every round, the copy is not (`one_call`).  `u` gets the program on the number `k + 1`. -/
 theorem stops (u : Term) (k : Nat) (r : List Term) : ∃ O' r', Num (bs Cp u (k + 3)) (k + 1) O' ∧
     Hd (17 * (k * k) + 103 * k + 83) (on (Cp ⬝ bs Cp u (k + 3)) r) (on (u ⬝ (Cp ⬝ O' ⬝ (S ⬝ u ⬝ O')) ⬝ (O' ⬝ (Cp ⬝ O' ⬝ (S ⬝ u ⬝ O')))) r') := by
   obtain ⟨O, r₁, hO, h1⟩ := loop u (k + 3) r k (by omega)
@@ -246,6 +311,12 @@ theorem sk_ls : ∀ a, Race.SK (ls Cp K a)
   | 0 => .K
   | a + 1 => .app (.app .S (.app (.app .S .S) (.of_pure pure_Cp))) (.app .S (sk_ls a))
 theorem fam_SK (a : Nat) : Race.SK (Fam a) := .app (.of_pure pure_Cp) (.app (.app .S (.app .S (sk_ls a))) (.app (.app .S .S) (.app .S .S)))
+
+theorem oneK_ls : ∀ a, Race.nK (ls Cp K a) = 1
+  | 0 => rfl
+  | a + 1 => by have := oneK_ls a; show 0 + (0 + Race.nK (ls Cp K a)) = 1; omega
+/-- Exactly one `K`. -/
+theorem fam_oneK (a : Nat) : Race.nK (Fam a) = 1 := by show 0 + (0 + (0 + Race.nK (ls Cp K a)) + 0) = 1; rw [oneK_ls]
 
 /-- The step at which the exit comes. -/
 def at' : Nat → Nat
@@ -410,5 +481,163 @@ theorem er_ls (u : Term) : ∀ a, er u (ls K I a) = ls Cp u a
   | 0 => rfl
   | a + 1 => by show J Cp ⬝ (S ⬝ er u (ls K I a)) = _; rw [er_ls u a]; rfl
 theorem er_lab (u : Term) (a : Nat) : er u (lab a) = Cp ⬝ bs Cp u a := by show Cp ⬝ (S ⬝ (S ⬝ er u (ls K I a)) ⬝ tau) = _; rw [er_ls]; rfl
+
+/-! ## Which copy serves which round
+
+The same loop with a code of its own in every letter of the racer, outermost first. -/
+
+def lsL (u : Term) : List Term → Term
+  | [] => u
+  | c :: cs => l c (lsL u cs)
+def bsL (u : Term) (cs : List Term) : Term := S ⬝ (S ⬝ lsL u cs) ⬝ tau
+theorem lsL_rep (c u : Term) : ∀ a, lsL u (List.replicate a c) = ls c u a
+  | 0 => rfl
+  | a + 1 => congrArg (l c) (lsL_rep c u a)
+/-- With the same code everywhere this is the base of the loop. -/
+theorem bsL_rep (c u : Term) (a : Nat) : bsL u (List.replicate a c) = bs c u a := congrArg (fun x => S ⬝ (S ⬝ x) ⬝ tau) (lsL_rep c u a)
+
+theorem laterL (u t : Term) (cs : List Term) : ∀ (p : List Term) (c : Term) {M : Term}, Rac t (p.length + 1) M → ∀ (X : Term) (r : List Term), ∃ G r',
+    Hd (8 * (p.length + 1)) (on (lsL u (c :: p ++ cs) ⬝ (M ⬝ X)) r) (on (lsL u cs ⬝ (t ⬝ (S ⬝ lsL u cs ⬝ G))) r')
+  | [], c, _, .succ ν .zero, X, r => later' c (lsL u cs) ν t X r
+  | c' :: p, c, _, .succ ν hM, X, r =>
+    let ⟨_, r₁, h1⟩ := later' c (lsL u (c' :: p ++ cs)) ν _ X r
+    let ⟨G₂, r', h2⟩ := laterL u t cs p c' hM _ r₁
+    ⟨G₂, r', (h1.trans h2).cast (by simp only [List.length_cons]; omega)⟩
+theorem baseL (u t x y : Term) (p cs : List Term) {A : Term} (hA : Rac t (p.length + 2) A) (r : List Term) : ∃ G r',
+    Hd (8 * (p.length + 2) + 6) (on (bsL u (x :: y :: p ++ cs) ⬝ A) r) (on (lsL u cs ⬝ (t ⬝ (S ⬝ lsL u cs ⬝ G))) r') := by
+  cases hA with
+  | succ ν hM =>
+    obtain ⟨X₁, r₁, h2⟩ := OwnRacer.first x (lsL u (y :: p ++ cs)) ν _ ((S ⬝ (J ν ⬝ _) ⬝ (tau ⬝ (S ⬝ (J ν ⬝ _)))) :: r)
+    obtain ⟨G, r', h3⟩ := laterL u t cs p y hM X₁ r₁
+    have h0 : ∀ A, Hd 2 (bsL u (x :: y :: p ++ cs) ⬝ A) (lsL u (x :: y :: p ++ cs) ⬝ (tau ⬝ A) ⬝ (A ⬝ (tau ⬝ A))) := fun _ => .of_runH rfl
+    exact ⟨G, r', ((((h0 _).apps r).trans h2).trans h3).cast (by omega)⟩
+/-- The way back with two codes: the outer one is called. -/
+theorem retL (d e N y G : Term) (r : List Term) : ∃ r',
+    Hd 24 (on (l d (l e N) ⬝ (bot y ⬝ (S ⬝ l d (l e N) ⬝ G))) r) (on (d ⬝ (S ⬝ S ⬝ (S ⬝ (S ⬝ S ⬝ y) ⬝ (S ⬝ l d (l e N) ⬝ G)))) r') := by
+  have h : ∃ x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12, Hd 24 (l d (l e N) ⬝ (bot y ⬝ (S ⬝ l d (l e N) ⬝ G)))
+    (d ⬝ (S ⬝ S ⬝ (S ⬝ (S ⬝ S ⬝ y) ⬝ (S ⬝ l d (l e N) ⬝ G))) ⬝ x1 ⬝ x2 ⬝ x3 ⬝ x4 ⬝ x5 ⬝ x6 ⬝ x7 ⬝ x8 ⬝ x9 ⬝ x10 ⬝ x11 ⬝ x12) := ⟨_, _, _, _, _, _, _, _, _, _, _, _, .of_runH rfl⟩
+  obtain ⟨x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, h⟩ := h
+  exact ⟨x1 :: x2 :: x3 :: x4 :: x5 :: x6 :: x7 :: x8 :: x9 :: x10 :: x11 :: x12 :: r, h.apps r⟩
+theorem to_endL (u x y : Term) (p cs : List Term) {O : Term} (h : Num (bsL u (x :: y :: p ++ cs)) p.length O) (r : List Term) : ∃ G r',
+    Hd (62 + 34 * p.length) (on (Cp ⬝ O) r) (on (lsL u cs ⬝ (bot (wl O) ⬝ (S ⬝ lsL u cs ⬝ G))) r') := by
+  obtain ⟨r₁, h1⟩ := start O r
+  obtain ⟨s₂, r₂, h2⟩ := write1' O (S ⬝ (J (wl O) ⬝ bot (wl O))) r₁
+  obtain ⟨A, r₃, hA, h3⟩ := h O (S ⬝ (J (wl O) ⬝ bot (wl O))) s₂ r₂
+  obtain ⟨G, r', h4⟩ := baseL u (bot (wl O)) x y p cs (Rac.up hA) r₃
+  exact ⟨G, r', (((h1.trans h2).trans h3).trans h4).cast (by omega)⟩
+
+/-- **The number selects the next program**: the round with the number `m = p.length` calls the code `d` of letter `m + 3`, counted from outside, from `1`.  All other codes and `u` are arbitrary, and the whole list is in the base of the next number. -/
+theorem roundL (u x y d e : Term) (p cs : List Term) {O : Term} (h : Num (bsL u (x :: y :: p ++ d :: e :: cs)) p.length O) (r : List Term) :
+    ∃ O' r', Num (bsL u (x :: y :: p ++ d :: e :: cs)) (p.length + 1) O' ∧ Hd (86 + 34 * p.length) (on (Cp ⬝ O) r) (on (d ⬝ O') r') := by
+  obtain ⟨G, r₁, h1⟩ := to_endL u x y p (d :: e :: cs) h r
+  obtain ⟨r', h2⟩ := retL d e (lsL u cs) (wl O) G r₁
+  exact ⟨nx O _, r', h.next _, (h1.trans h2).cast (by omega)⟩
+/-- The last round: one letter is left; its code `e` is not called. -/
+theorem lastL (u x y e : Term) (p : List Term) {O : Term} (h : Num (bsL u (x :: y :: p ++ [e])) p.length O) (r : List Term) :
+    ∃ r', Hd (83 + 34 * p.length) (on (Cp ⬝ O) r) (on u r') := by
+  obtain ⟨G, r₁, h1⟩ := to_endL u x y p [e] h r
+  obtain ⟨r', h2⟩ := leave e u (wl O) G r₁
+  exact ⟨_ :: _ :: r', (h1.trans h2).cast (by omega)⟩
+
+/-- `n` rounds served by `n` copies of the program in a row, the letters `p.length + 3, …`. -/
+theorem rowL (u x y d e : Term) (cs : List Term) : ∀ (n : Nat) (p : List Term) {O : Term}, Num (bsL u (x :: y :: p ++ (List.replicate n Cp ++ d :: e :: cs))) p.length O → ∀ r, ∃ O' s r',
+    Num (bsL u (x :: y :: p ++ (List.replicate n Cp ++ d :: e :: cs))) (p.length + n + 1) O' ∧
+    s + (17 * (p.length * p.length) + 69 * p.length) = 17 * ((p.length + n + 1) * (p.length + n + 1)) + 69 * (p.length + n + 1) ∧ Hd s (on (Cp ⬝ O) r) (on (d ⬝ O') r')
+  | 0, p, O, h, r => by
+    obtain ⟨O', r', hO', e1⟩ := roundL u x y d e p cs h r
+    refine ⟨O', _, r', hO', ?_, e1⟩
+    have := sq p.length
+    show _ = 17 * ((p.length + 1) * (p.length + 1)) + 69 * (p.length + 1)
+    omega
+  | n + 1, p, O, h, r => by
+    obtain ⟨e', cs', hc⟩ : ∃ e' cs', List.replicate n Cp ++ d :: e :: cs = e' :: cs' := by
+      cases n with
+      | zero => exact ⟨_, _, rfl⟩
+      | succ n => exact ⟨_, _, rfl⟩
+    have el : x :: y :: p ++ (List.replicate (n + 1) Cp ++ d :: e :: cs) = x :: y :: (p ++ [Cp]) ++ (List.replicate n Cp ++ d :: e :: cs) := by
+      show x :: y :: (p ++ (Cp :: (List.replicate n Cp ++ d :: e :: cs))) = x :: y :: ((p ++ [Cp]) ++ _)
+      rw [List.append_assoc]; rfl
+    have e0 : x :: y :: p ++ (List.replicate (n + 1) Cp ++ d :: e :: cs) = x :: y :: p ++ Cp :: e' :: cs' := by rw [← hc]; rfl
+    have hl : (p ++ [Cp]).length = p.length + 1 := by rw [List.length_append]; rfl
+    obtain ⟨O₁, r₁, h1, e1⟩ := roundL u x y Cp e' p cs' (by rw [← e0]; exact h) r
+    rw [← e0, el, ← hl] at h1
+    obtain ⟨O', s, r', h2, hs, e2⟩ := rowL u x y d e cs n (p ++ [Cp]) h1 r₁
+    rw [hl] at h2 hs
+    rw [el]
+    refine ⟨O', _, r', by rwa [show p.length + (n + 1) + 1 = p.length + 1 + n + 1 by omega], ?_, e1.trans e2⟩
+    have := sq p.length
+    rw [show p.length + (n + 1) + 1 = p.length + 1 + n + 1 by omega]
+    omega
+
+/-- **The list**: the copies of the program in the letters `3, …, i + 2` serve the rounds `1, …, i`, each once, and then the code `d` of letter `i + 3` is called on the number `i + 1`.  `x`, `y`, `d`, `e`, the codes after them and `u` are arbitrary. -/
+theorem listed (u x y d e : Term) (cs : List Term) (i : Nat) (r : List Term) : ∃ O r', Num (bsL u (x :: y :: List.replicate i Cp ++ d :: e :: cs)) (i + 1) O ∧
+    Hd (17 * ((i + 1) * (i + 1)) + 69 * (i + 1)) (on (Cp ⬝ bsL u (x :: y :: List.replicate i Cp ++ d :: e :: cs)) r) (on (d ⬝ O) r') := by
+  obtain ⟨O, s, r', hO, hs, e1⟩ := rowL u x y d e cs i [] (.zero _) r
+  simp only [List.length_nil, Nat.zero_add] at hO hs
+  exact ⟨O, r', hO, e1.cast (by omega)⟩
+
+/-- The same up to the exit: `k` copies in a row and one letter more, from the number `p.length`. -/
+theorem outL (u x y e : Term) : ∀ (n : Nat) (p : List Term) {O : Term}, Num (bsL u (x :: y :: p ++ (List.replicate n Cp ++ [e]))) p.length O → ∀ r, ∃ s r',
+    s + (17 * (p.length * p.length) + 69 * p.length) = 17 * ((p.length + n) * (p.length + n)) + 103 * (p.length + n) + 83 ∧ Hd s (on (Cp ⬝ O) r) (on u r')
+  | 0, p, O, h, r => by
+    obtain ⟨r', e1⟩ := lastL u x y e p h r
+    refine ⟨_, r', ?_, e1⟩
+    show _ = 17 * (p.length * p.length) + 103 * p.length + 83
+    omega
+  | n + 1, p, O, h, r => by
+    obtain ⟨e', cs', hc⟩ : ∃ e' cs', List.replicate n Cp ++ [e] = e' :: cs' := by
+      cases n with
+      | zero => exact ⟨_, _, rfl⟩
+      | succ n => exact ⟨_, _, rfl⟩
+    have el : x :: y :: p ++ (List.replicate (n + 1) Cp ++ [e]) = x :: y :: (p ++ [Cp]) ++ (List.replicate n Cp ++ [e]) := by
+      show x :: y :: (p ++ (Cp :: (List.replicate n Cp ++ [e]))) = x :: y :: ((p ++ [Cp]) ++ _)
+      rw [List.append_assoc]; rfl
+    have e0 : x :: y :: p ++ (List.replicate (n + 1) Cp ++ [e]) = x :: y :: p ++ Cp :: e' :: cs' := by rw [← hc]; rfl
+    have hl : (p ++ [Cp]).length = p.length + 1 := by rw [List.length_append]; rfl
+    obtain ⟨O₁, r₁, h1, e1⟩ := roundL u x y Cp e' p cs' (by rw [← e0]; exact h) r
+    rw [← e0, el, ← hl] at h1
+    obtain ⟨s, r', hs, e2⟩ := outL u x y e n (p ++ [Cp]) h1 r₁
+    rw [hl] at hs
+    refine ⟨_, r', ?_, e1.trans e2⟩
+    have := sq p.length
+    rw [show p.length + (n + 1) = p.length + 1 + n by omega]
+    omega
+
+/-- **Letters `1`, `2` and `a` are never called**: the codes `x`, `y` and `e` there are arbitrary, and the exit comes at the same step (`a = k + 3`). -/
+theorem idle (u x y e : Term) (k : Nat) (r : List Term) : ∃ r', Hd (17 * (k * k) + 103 * k + 83) (on (Cp ⬝ bsL u (x :: y :: List.replicate k Cp ++ [e])) r) (on u r') := by
+  obtain ⟨s, r', hs, e1⟩ := outL u x y e k [] (.zero _) r
+  simp only [List.length_nil, Nat.zero_add] at hs
+  exact ⟨r', e1.cast (by omega)⟩
+
+/-- The start with the label `K` in letter `i + 3` only, for the bound `i + n + 4`; the other letters that serve a round hold the program itself.  `x`, `y`, `e` are the codes of letters `1`, `2` and the last. -/
+def one (x y e : Term) (i n : Nat) : Term := Cp ⬝ bsL I (x :: y :: List.replicate i Cp ++ K :: (List.replicate n Cp ++ [e]))
+/-- **Each other copy is called exactly once.**  With the label in letter `i + 3` the whole run has one call, at step `17 (i + 1)² + 69 (i + 1)`, on the number `i + 1`; then it goes on to the exit. -/
+theorem one_call (x y e : Term) (i n : Nat) : (∃ O r, Num (bsL I (x :: y :: List.replicate i Cp ++ K :: (List.replicate n Cp ++ [e]))) (i + 1) O ∧
+      Hd (17 * ((i + 1) * (i + 1)) + 69 * (i + 1)) (one x y e i n) (on (K ⬝ O) r)) ∧
+    ∃ r, Run 1 (17 * ((i + n + 1) * (i + n + 1)) + 103 * (i + n + 1) + 83) (one x y e i n) (on I r) := by
+  obtain ⟨e', cs', hc⟩ : ∃ e' cs', List.replicate n Cp ++ [e] = e' :: cs' := by
+    cases n with
+    | zero => exact ⟨_, _, rfl⟩
+    | succ n => exact ⟨_, _, rfl⟩
+  obtain ⟨O, r, hO, e1⟩ : ∃ O r, Num (bsL I (x :: y :: List.replicate i Cp ++ K :: (List.replicate n Cp ++ [e]))) (i + 1) O ∧
+      Hd (17 * ((i + 1) * (i + 1)) + 69 * (i + 1)) (one x y e i n) (on (K ⬝ O) r) := by
+    unfold one; rw [hc]; exact listed I x y K e' cs' i []
+  refine ⟨⟨O, r, hO, e1⟩, ?_⟩
+  have hl : (List.replicate i Cp ++ [K]).length = i + 1 := by rw [List.length_append, List.length_replicate]; rfl
+  have el : x :: y :: List.replicate i Cp ++ K :: (List.replicate n Cp ++ [e]) = x :: y :: (List.replicate i Cp ++ [K]) ++ (List.replicate n Cp ++ [e]) := by
+    show x :: y :: (List.replicate i Cp ++ K :: _) = x :: y :: ((List.replicate i Cp ++ [K]) ++ _)
+    rw [List.append_assoc]; rfl
+  rw [el, ← hl] at hO
+  obtain ⟨s, r', hs, e2⟩ := outL I x y e n _ hO r
+  rw [hl, show i + 1 + n = i + n + 1 by omega] at hs
+  have h1 := (Run.hd e1).next (ReturnBase.hdK_eq r (K ⬝ O))
+  rw [unl_on] at h1
+  have := h1.snoc (.hd e2)
+  rw [Nat.add_comm _ s, hs] at this
+  exact ⟨r', this⟩
+/-- So no run has more than one call of that copy. -/
+theorem one_only {x y e : Term} {i n q m : Nat} {v : Term} (h : Run q m (one x y e i n) v) : q ≤ 1 :=
+  let ⟨r, e1⟩ := (one_call x y e i n).2
+  (e1.stuck (ReturnBase.hdS_eq r I) (ReturnBase.hdK_eq r I) h).1
 
 end SelfStop
