@@ -16,7 +16,7 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §151, §152; the observation is the Poet's, 
 
 **What this is not.**  "Holds two" means: from the same term there are two separate runs, one to each side.  The kind of the visitor chooses the side: one that calls its first argument goes to `y`, and the visitors `S (S τ t)` and `vq P M`, which call their second, go to the other.  Only the visitors named above are treated.
 In the pair of `pair_run` the two are not independent, since `D = mu y` holds `y`.  In `two_stores` `N` is arbitrary.
-Nothing here exchanges the two sides, or takes a letter off the first and keeps the second: for that the first side would have to be visited by the second store in reader form, and the pair sends reader forms to the second side.  That no exchange is possible for pairs of this form has a hand proof only (§152).  So this is no machine with two stacks, and nothing is said about universality.
+Nothing in this file takes a letter off the first side and keeps the second; `FirstReader.pop_first` does, for every second side.  Nothing exchanges the two sides, and whether that is possible is open: the argument against it in §152 is by hand and covers only a visitor that is handed on as it is.  So this is no machine with two stacks, and nothing is said about universality.
 -/
 
 namespace MuPair

@@ -222,6 +222,8 @@ import Ski.StateRead
 import Ski.OneStackCollatz
 import Ski.MuPair
 import Ski.FirstReader
+import Ski.LastingPair
+import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth

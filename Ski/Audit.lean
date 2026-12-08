@@ -414,6 +414,8 @@ import Ski.StateRead
 import Ski.OneStackCollatz
 import Ski.MuPair
 import Ski.FirstReader
+import Ski.LastingPair
+import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -8181,3 +8183,128 @@ open Ski.Audit
 
 /-- info: 'FirstReader.pop_second' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FirstReader.pop_second
+
+-- LastingPair: a pair of stores that lasts over any number of pops of the first, for a nonempty second store (UNIV-P4-FEEDBACK §156)
+#audit_clean
+  LastingPair.cv
+  LastingPair.wk
+  LastingPair.ck
+  LastingPair.pre
+  LastingPair.Qr
+  LastingPair.qq
+  LastingPair.rebuild
+  LastingPair.ck_launch
+  LastingPair.ck_read
+  LastingPair.cv_picks
+  LastingPair.pre_launch
+  LastingPair.first_all
+  LastingPair.second_a
+  LastingPair.second_b
+  LastingPair.hl_second
+  LastingPair.Pair
+  LastingPair.Pair.hl
+  LastingPair.Pair.qa
+  LastingPair.Pair.qb
+  LastingPair.r1
+  LastingPair.r2
+  LastingPair.rs
+  LastingPair.r1_size
+  LastingPair.rounds_size
+  LastingPair.taken
+  LastingPair.after
+  LastingPair.round1
+  LastingPair.round2
+  LastingPair.ln_all
+  LastingPair.later
+  LastingPair.rounds
+  LastingPair.mus_add
+  LastingPair.rounds_lit
+  LastingPair.packet_loses
+  LastingPair.empty_second
+
+/-- info: 'LastingPair.rebuild' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rebuild
+
+/-- info: 'LastingPair.ck_launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.ck_launch
+
+/-- info: 'LastingPair.ck_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.ck_read
+
+/-- info: 'LastingPair.pre_launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.pre_launch
+
+/-- info: 'LastingPair.first_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.first_all
+
+/-- info: 'LastingPair.second_a' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.second_a
+
+/-- info: 'LastingPair.second_b' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.second_b
+
+/-- info: 'LastingPair.Pair.qa' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.Pair.qa
+
+/-- info: 'LastingPair.Pair.qb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.Pair.qb
+
+/-- info: 'LastingPair.round1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.round1
+
+/-- info: 'LastingPair.round2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.round2
+
+/-- info: 'LastingPair.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rounds
+
+/-- info: 'LastingPair.rounds_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rounds_lit
+
+/-- info: 'LastingPair.rounds_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rounds_size
+
+/-- info: 'LastingPair.packet_loses' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.packet_loses
+
+/-- info: 'LastingPair.empty_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.empty_second
+
+-- StateCounter: one counter with two states that also writes, one program in the base, with its calls (UNIV-P4-FEEDBACK §155)
+#audit_clean
+  StateCounter.pus
+  StateCounter.pus_run
+  StateCounter.nx
+  StateCounter.tw
+  StateCounter.tw_act
+  StateCounter.tw_zero
+  StateCounter.round_w
+  StateCounter.Goes
+  StateCounter.runs
+  StateCounter.exits
+  StateCounter.calls
+  StateCounter.pus_pure
+  StateCounter.nx_pure
+  StateCounter.er_tw
+  StateCounter.er_start
+  StateCounter.exit_calls
+  StateCounter.goes_down
+  StateCounter.machine_calls
+
+/-- info: 'StateCounter.round_w' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.round_w
+
+/-- info: 'StateCounter.runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.runs
+
+/-- info: 'StateCounter.exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.exits
+
+/-- info: 'StateCounter.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.calls
+
+/-- info: 'StateCounter.exit_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.exit_calls
+
+/-- info: 'StateCounter.machine_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.machine_calls

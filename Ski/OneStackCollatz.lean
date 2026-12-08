@@ -477,7 +477,7 @@ theorem no_one_stack' (M : Mac s A) : ¬ ∀ N, 1 ≤ N → ∃ l, Dig l ∧ vl 
 
 /-! ## Starts whose last symbol decides the first parity -/
 
-/-- **The general lemma**: words `u i` for `i ≤ s` with two continuations `w0`, `w1`, which stand for numbers `f i`, `g i` of different parity.  Nothing can be written before the continuation is seen, so only the state tells the `f i` apart, and they are too many if they differ modulo `2 ^ p`. -/
+/-- **The general lemma**: words `u i` for `i ≤ s` with two continuations `w0`, `w1`, which stand for numbers `f i`, `g i` of different parity, all greater than `1`.  Nothing can be written before the continuation is seen, so only the state tells the `f i` apart, and they are too many if they differ modulo `2 ^ p` and are at least `2 ^ p`. -/
 theorem late (M : Mac s A) (u : Nat → List A) (w0 w1 : List A) (f g : Nat → Nat) (p : Nat) (hfg : ∀ i, i ≤ s → f i % 2 ≠ g i % 2) (hf : ∀ i, i ≤ s → 1 < f i) (hg : ∀ i, i ≤ s → 1 < g i)
     (hd : ∀ i j, i < j → j ≤ s → f i % 2 ^ p ≠ f j % 2 ^ p) (hP : ∀ i, i ≤ s → 2 ^ p ≤ f i)
     (h0 : ∀ i, i ≤ s → M.Early (u i ++ w0) (f i)) (h1 : ∀ i, i ≤ s → M.Early (u i ++ w1) (g i)) : False := by

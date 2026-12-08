@@ -12,15 +12,18 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §153, §155; `notes/checks/univ/fb198_slots.
 * **Which visitors are handed on** (`Pk`, `Pk.kd`, `Pk.hold`).  If `V p q` comes to `p` in `κ` steps, then the term `hq N u` in a packet and the holder `hl N X` of a read both give `N` the visitor `V` literally, in `5 + κ`.  Readers `S S b`, layers, the bottoms `bt2` and `bt1`, the question `qu` of the table program and the new readers are of this kind.  The readers `vq` of `StateRead` go to the other side of such a holder (`MuPair.second_vq`).
 * **The read in full** (`Ms`, `pop`, `pop_empty`).  `Ms` is the class of stacks of `m` letters `mu` under packets, holders and rests.  On `m + 1` letters `LQ Q` calls `Q`, any term, on a stack of `m` letters in the class.  On the empty stack the program of the base is called.
 * **Automata with two states** (`call`, `round`, `rounds`, `machine`, `calls`, `calls_all`).  The two launchers `F2` and `FB` are the states.  With the table program of `StackTable` in the base, the launcher of the state `s` comes to the action of `s`, for any two actions.
-  With the actions `LQ (Fs (t s))` every letter changes the state by `t`, for each of the four maps `t`.  After the last letter there is one more action, on the empty stack, and then the exit `E`.  The steps are exact (`tm`), and the one written program is called exactly `m + 2` times: `m + 1` actions and the exit.
+  With the actions `LQ (Fs (t s))` every letter changes the state by `t`, for each of the four maps `t`.  After the last letter there is one more action, on the empty stack, and then the exit `E`.  The steps are exact (`tm`), and the program in the base is called exactly `m + 2` times: `m + 1` actions and the exit.
+  The count is for a labelled run with the atom `I` as exit; `StateCounter.machine_calls` carries it over to every exit.  This machine does not report its state: from both states it comes to the same `E`.
 * **A verdict** (`wr`, `jp`, `jump`, `told`, `par_stops`).  `wr k y` writes any code `k` on any `y`, so the rest that a letter gives need not be the stack under it.  The bottom letter `jp t y` is written on a base with the table `t` and gives the rest `y`, here a base with two other programs `X0`, `X1`.
-  So the last state chooses between two programs.  With `K` and an endless term, the closed start `Par m`, of `287 + 33 m` leaves, stops iff `m` is even.  As a set this is nothing new; what is new is that a state decides it.  The exit `E` of the plain base is not used for this, and nothing is shown about what `E` can find out.
-* **Each letter with a table of its own** (`wd`, `word_stops`).  A word of letters `jp t₁, jp t₂, …`, each on a base of its own with its own table, runs the automaton whose next state depends on the state **and the letter**.  The word is a given term.  Each letter holds a whole table program; a symbol is not a small code here.
+  So the state after `m + 1` changes chooses between two programs; the letter `jp` counts as one.  This takes a second written program, the one with `X0` and `X1`, besides the table in the base of `jp`, and the bottom letter is not equal to the others.  No calls are counted here.
+  With `K` and an endless term, the closed start `Par m`, of `287 + 33 m` leaves, stops iff `m` is even; it starts in the state `true`, which makes up for the change at `jp`.  `K` is an inert mark: the run stops when it comes to the head, and no term of `S` alone is shown to stop.  As a set this is nothing new; what is new is that a state decides it.  The exit `E` of the plain base is not used for this, and nothing is shown about what `E` can find out.
+* **Each letter with a table of its own** (`wd`, `word_stops`).  A word of letters `jp t₁, jp t₂, …`, each on a base of its own with its own table, runs an automaton with two states whose next state depends on the state **and the letter**.  The word is a given term.  Each letter holds a whole table program; a symbol is not a small code here.
 * **Two stores** (`pop_first`, `keptD`, `readD`, `pop_second`, `rest1`, `keptY`).  `hl Y D` holds two stores.  A program of `31` leaves besides `Q` takes a letter off the first, for every `D`; another, of `13`, takes one off the second, for every `Y`.
 
-**What "kept" means.**  `Q` gets two arguments: the popped store and a term around the *old* pair.  From that term the other store is given, literally, to the visitors named in `keptD` and `keptY`, not to every visitor.  The two arguments are separate.  No run is shown in which both are used one after the other, and no program makes one pair of them again.
+**What "kept" means.**  `Q` gets two arguments: the popped store and a term around the *old* pair.  From that term the other store is given, literally, to the visitors named in `keptD` and `keptY`, not to every visitor, and only with the right second argument: `S S` in `keptD`, `S (vk P N)` in `keptY`.  No program in this file supplies these arguments.
+The two arguments of `Q` are separate.  No run in this file uses both one after the other; `LastingPair` makes one pair of them again.
 
-**What this is not.**  There is no transfer: no program here takes a letter off one store and puts one on the other.  The automata only read: no action writes a letter, so there is no loop.  For `jp` a table that writes letters would have to contain the tables of those letters, so not its own.
+**What this is not.**  There is no transfer: no program here takes a letter off one store and puts one on the other.  The automata in this file only read; `StateCounter` has actions that write letters `mu`.  For `jp` a table that writes letters would have to contain the tables of those letters, so not its own.
 There is no pushdown machine with states, no machine with two stacks, and nothing is said about universality.
 -/
 
@@ -343,7 +346,7 @@ theorem machine (e E : Term) (t : Bool → Bool) (m : Nat) (s : Bool) (r : List 
 /-- The steps of the simulation, for the states that alternate. -/
 theorem machine_steps : (List.range 8).map (fun m => tm not 0 g0 m false 0 0) = [161, 648, 1160, 1907, 2679, 3686, 4718, 5985] := rfl
 
-/-- **The calls of the one written program**: `m + 1` before the last action, for every table.  The label `K` stands for the program in the base. -/
+/-- **The calls of the program in the base**: `m + 1` before the last action, for every table.  The label `K` stands for it, so this is a count in a labelled run. -/
 theorem calls (e E : Term) (t : Bool → Bool) : ∀ (m : Nat) (s : Bool) {w f j o : Nat} {N : Term}, Ms (ba e K) m w f j o N → ∀ r, ∃ n w' f' j' o' h' r',
     Ms (ba e K) 0 w' f' j' o' h' ∧ Run (ta t E) (m + 1) n (on (Fs s ⬝ N) r) (on (LQ (Fs (t (go t m s))) ⬝ h') r')
   | m, s, w, f, j, o, N, h, r => by
@@ -357,7 +360,7 @@ theorem calls (e E : Term) (t : Bool → Bool) : ∀ (m : Nat) (s : Bool) {w f j
       obtain ⟨N', r₃, hN, h4⟩ := h3 (Fs (t s)) r₂
       obtain ⟨n, w', f', j', o', h'', r', h5, h6⟩ := calls e E t m (t s) hN r₃
       exact ⟨_, w', f', j', o', h'', r', h5, .call h1 (ReturnBase.hdK_eq r₁ _) (by rw [unl_on]; exact pre (h2.trans h4) h6)⟩
-/-- **Exactly `m + 2` calls in all**: one for each action, `m + 1` of them, and one for the exit, here the inert `I`. -/
+/-- **Exactly `m + 2` calls in all** in the labelled run: one for each action, `m + 1` of them, and one for the exit, here the inert `I`.  `StateCounter.machine_calls` has the machine with any exit. -/
 theorem calls_all (e : Term) (t : Bool → Bool) (m : Nat) (s : Bool) : ∃ n, (∃ v r, Run (ta t I) (m + 2) n (Fs s ⬝ mus (ba e K) m) (on (I ⬝ nn v) r)) ∧
     ∀ {q n' v}, Run (ta t I) q n' (Fs s ⬝ mus (ba e K) m) v → q ≤ m + 2 ∧ n' ≤ n := by
   obtain ⟨_, _, _, _, _, h', r₁, hh, h1⟩ := calls e I t m s (ms_mus _ m) []
@@ -511,7 +514,7 @@ theorem readk (Q h y u : Term) (r : List Term) : ∃ r', Hd 75 (on (vk Q h ⬝ n
   have h : ∃ l, Hd 75 (vk Q h ⬝ nn u ⬝ (fm y ⬝ nn u ⬝ (vk Q h ⬝ nn u))) (on (Q ⬝ (T3 ⬝ h) ⬝ (S ⬝ re y (vk Q h) u)) l) :=
     ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
-/-- **The second store is still served**, to the visitor `zD`, -/
+/-- **The second store is still served**, to the visitor `zD` with `S S` after it, -/
 theorem keptD (Y D P N : Term) (r : List Term) : ∃ r', Hd 21 (on (T3 ⬝ hl Y D ⬝ zD P N ⬝ (S ⬝ S)) r) (on (D ⬝ zD P N) r') := by
   have h : ∃ l, Hd 21 (T3 ⬝ hl Y D ⬝ zD P N ⬝ (S ⬝ S)) (on (D ⬝ zD P N) l) := ⟨[_, _, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
@@ -528,7 +531,7 @@ theorem read2 (Q h y u : Term) (r : List Term) : ∃ r', Hd 23 (on (v2 Q h ⬝ n
 theorem pair2 (Y D Q h : Term) (r : List Term) : ∃ r', Hd 10 (on (hl Y D ⬝ v2 Q h) r) (on (D ⬝ v2 Q h) r') := by
   have h : ∃ l, Hd 10 (hl Y D ⬝ v2 Q h) (on (D ⬝ v2 Q h) l) := ⟨[_, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
-/-- **The first store is still served**, to a reader `vk P N`. -/
+/-- **The first store is still served**, to a reader `vk P N` with `S (vk P N)` after it. -/
 theorem keptY (Y D P N : Term) (r : List Term) : ∃ r', Hd 20 (on (S ⬝ S ⬝ hl Y D ⬝ vk P N ⬝ (S ⬝ vk P N)) r) (on (Y ⬝ vk P N) r') := by
   have h : ∃ l, Hd 20 (S ⬝ S ⬝ hl Y D ⬝ vk P N ⬝ (S ⬝ vk P N)) (on (Y ⬝ vk P N) l) := ⟨[_, _, _, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
