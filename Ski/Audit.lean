@@ -4623,6 +4623,11 @@ open Ski.Audit
   Invisible.same_on
   Invisible.blind_word
   Invisible.blind_word_ends
+  Invisible.firsts_mem
+  Invisible.firsts_length
+  Invisible.firsts_again
+  Invisible.word_short
+  Invisible.finite_words
   Invisible.nm_word
   Invisible.alike_one
   Invisible.Same.num
@@ -4718,6 +4723,9 @@ open Ski.Audit
 
 /-- info: 'Invisible.tower_sees' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Invisible.tower_sees
+
+/-- info: 'Invisible.finite_words' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.finite_words
 
 /-- info: 'Invisible.zero_seen' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Invisible.zero_seen
@@ -20225,7 +20233,7 @@ open Ski.Audit
 /-- info: 'Invisible.last_seen' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Invisible.last_seen
 
--- UNIV-P4-FEEDBACK §116: the trail that words of `P` and `J` leave on the stack cannot be read; a half layer with a letter in front loses what it holds
+-- UNIV-P4-FEEDBACK §116: the trail that words of `P` and `J` leave on the stack cannot be read by a base on a visitor `P M` or `J c M`, nor that of `P` on `mu`; a half layer with a letter in front loses what it holds
 #audit_clean
   Trail.nt_app
   Trail.nt_two
@@ -20264,6 +20272,38 @@ open Ski.Audit
   Trail.nest
   Trail.mu_step
   Trail.mu_word
+  Trail.first_seen
+  Trail.free_lb
+  Trail.exchange
+  Trail.arr
+  Trail.lay2
+  Trail.mu_nt
+  Trail.arr_hits
+  Trail.one_arr
+  Trail.lay2_hits
+  Trail.arr_lay
+  Trail.mu_arr
+  Trail.mu_blind
+  Trail.mu_no_end
+  Trail.pure_no
+  Trail.mu_one
+  Trail.bury_two
+  Trail.step_nt
+  Trail.mu_arr1
+  Trail.mu_blind_one
+  Trail.zero_mu
+  Trail.Fm
+  Trail.Fm.nt
+  Trail.Cut
+  Trail.Cut.up
+  Trail.tower_cut
+  Trail.five_cut
+  Trail.mu_blind_cut
+  Trail.mu_blind_five
+  Trail.two_no
+  Trail.four_see
+  Trail.front_any
+  Trail.one_letter
   Trail.opn
   Trail.opn_rule
   Trail.half_is_letter
@@ -20326,6 +20366,42 @@ open Ski.Audit
 
 /-- info: 'Trail.tail_needed' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Trail.tail_needed
+
+/-- info: 'Trail.exchange' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.exchange
+
+/-- info: 'Trail.mu_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.mu_blind
+
+/-- info: 'Trail.mu_blind_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.mu_blind_one
+
+/-- info: 'Trail.mu_no_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.mu_no_end
+
+/-- info: 'Trail.mu_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.mu_one
+
+/-- info: 'Trail.zero_mu' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.zero_mu
+
+/-- info: 'Trail.bury_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.bury_two
+
+/-- info: 'Trail.mu_blind_five' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.mu_blind_five
+
+/-- info: 'Trail.four_see' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.four_see
+
+/-- info: 'Trail.first_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.first_seen
+
+/-- info: 'Trail.front_any' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.front_any
+
+/-- info: 'Trail.one_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.one_letter
 
 /-- info: 'Trail.base_front' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Trail.base_front

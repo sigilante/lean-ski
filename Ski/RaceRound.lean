@@ -22,7 +22,8 @@ letters `J e` on the base `b`; `on t r` is `t` applied to the list `r`.  All par
 * `round`: with `a > n`, from `S S h y (nm e (S S h y) k)` to the same with `k + 1` in `12 n + 13 + 6 k` steps; `loop`: the count `k` at step
   `k (3 k + 12 n + 10)` from the count `0`.  `c, e, g, h, u` are arbitrary.  `loop_endless`.
 * `round_race`: the same round with the race inside it: at step `4 n + 6` the term is `ls c u a (ls c (q e z) n) ⋯`, `z` the count, and the next round begins
-  `8 n + 7 + 6 k` steps later.  `to_race`, `back`: the same for any term `z`.
+  `8 n + 7 + 6 k` steps later (for `n = 0` one side of the race has no letters).  `to_race`, `back`: for any term `z` in the place of the count, the race, and after it
+  `z (J e z) ⋯`; the way from there to the next home is for counts only.
 * `start_once`: `loop` starts from `home home`, in which the item, so `a` and `n`, is written twice; `S (S S h) (S S h) item` leads there in one step, with the item
   written once.
 * `exit_le`, `exit_zero`: with `1 ≤ a ≤ n`, `u` comes to the head at step `4 n + 8 a + 5`, and the top entry still contains the whole of `z`, in the base

@@ -14,6 +14,8 @@ labelled leaves and unknowns (`SlotToll`, `Forget`).
 **The main result**, `blind_word`: `P (word b es) a₁ ⋯ aₘ` for ANY term `P` and arguments `aⱼ` that are not towers (`m = 0` is allowed).  Whether `K` comes to the head
 depends only on the order in which the codes in `es` first occur (`firsts`) and on the last code.  `blind_word_ends`: the same for `Ends`.  No condition on `P`
 is needed, since `S x y z → x z (y z)` gives the word only arguments that hold the word.
+* `word_short`, `finite_words`: so over a list `cs` of codes every word may be replaced by one of at most `cs.length + 1` letters, with the same verdict for all `P`, `b`, `aⱼ` as above: for a
+  fixed base and finitely many codes there are finitely many verdicts, however long the word is.
 * `blind`, `blind_ends`, `blind_stops`: the case of one code: `P (nm e b i) a₁ ⋯ aₘ` has the same verdict for all `i ≥ 1`.  `blind_stops` is for `Race.Stops`, on terms
   over `S` and `K`, where a run that stops is one of `Hits` and `Ends` (`stops_or`).  `blind_base`: the case `b = P`.  `blind_turn`: a count run on its successor.
 * `blind_V`: the count `V k` of `SteeredLoop` is a word with the TWO codes `c` and `rd` (`V_word`); the same verdict for all `k ≥ 1`.  This says nothing about calls in which
@@ -31,7 +33,7 @@ steps, for every `k ≥ 1`, with `v` on top and literally the same second entry.
 * PROVED: `tower_S`: for the visitor `S` and a fixed `s`, the verdict is the same for all counts from `2` on, whatever lies below `s`.  `tower_big`: for every tower with three or
   more leaves it is the same for all counts from `2` on, whatever `s` and the entries below are.
 * NOT PROVED: the visitor `S S`; and the step from these visitors to arbitrary contexts, that is, `blind` from `2` on without the condition on the `aⱼ`.  For both there is only a
-  sketch and tests (a review run: no change after `2` in 7,543,800 decided contexts with towers; no script for it is kept in the notes).
+  sketch; random tests found no change after `2`, but no script for them is kept in the notes.
 
 **The conditions are needed.**  `blind_needs`: `P = S` with the later arguments `K` and `S` tells `1` from `2`.  `tower_sees`: so does the visitor `S`.  `zero_seen`: `0` can be told from `1`.
 `order_seen`, `last_seen`: the order of the codes and the last code can both be seen, with no tower as an argument.
@@ -1192,6 +1194,77 @@ theorem blind_word (P b : Term) {es es' : List Term} (h1 : firsts [] es = firsts
 theorem blind_word_ends (P b : Term) {es es' : List Term} (h1 : firsts [] es = firsts [] es') (h2 : es.getLast? = es'.getLast?) (as : List Term)
     (ha : ∀ a ∈ as, ¬ Tower a) : Ends (on (P ⬝ word b es) as) ↔ Ends (on (P ⬝ word b es') as) :=
   invisible_ends (same_on as (.app (.refl P) (.word b ⟨h1, h2⟩) (.inl rfl)) ha)
+
+/-! ### Finitely many verdicts -/
+
+theorem firsts_mem {α : Type} [DecidableEq α] : ∀ (es A : List α) (x : α), x ∈ firsts A es → x ∈ es ∧ x ∉ A
+  | [], _, _, h => nomatch h
+  | e :: es, A, x, h => by
+    by_cases he : e ∈ A
+    · rw [firsts_in he] at h
+      exact ⟨List.mem_cons_of_mem _ (firsts_mem es A x h).1, (firsts_mem es A x h).2⟩
+    · rw [firsts_out he] at h
+      rcases List.mem_cons.mp h with rfl | h
+      · exact ⟨List.mem_cons_self .., he⟩
+      · have := firsts_mem es _ x h
+        exact ⟨List.mem_cons_of_mem _ this.1, fun h => this.2 (List.mem_cons_of_mem _ h)⟩
+
+/-- `firsts` is no longer than any list that holds its members. -/
+theorem firsts_length {α : Type} [DecidableEq α] : ∀ (es A cs : List α), (∀ x ∈ es, x ∉ A → x ∈ cs) → (firsts A es).length ≤ cs.length
+  | [], _, _, _ => Nat.zero_le _
+  | e :: es, A, cs, h => by
+    by_cases he : e ∈ A
+    · rw [firsts_in he]; exact firsts_length es A cs fun x hx => h x (List.mem_cons_of_mem _ hx)
+    · rw [firsts_out he]
+      obtain ⟨s, t, rfl⟩ := List.append_of_mem (h e (List.mem_cons_self ..) he)
+      have h2 := firsts_length es (e :: A) (s ++ t) fun x hx hA => by
+        rcases List.mem_append.mp (h x (List.mem_cons_of_mem _ hx) fun h' => hA (List.mem_cons_of_mem _ h')) with h' | h'
+        · exact List.mem_append.mpr (.inl h')
+        · rcases List.mem_cons.mp h' with h' | h'
+          · exact absurd (List.mem_cons.mpr (.inl h')) hA
+          · exact List.mem_append.mpr (.inr h')
+      rw [List.length_append] at h2
+      rw [List.length_append, List.length_cons, List.length_cons]
+      exact Nat.succ_le_succ h2
+
+theorem firsts_again {α : Type} [DecidableEq α] (f : α) : ∀ (es A : List α), f ∈ es ∨ f ∈ A → firsts A (firsts A es ++ [f]) = firsts A es
+  | [], A, h => by rcases h with h | h; (· cases h); exact firsts_in h []
+  | e :: es, A, h => by
+    by_cases he : e ∈ A
+    · rw [firsts_in he]
+      refine firsts_again f es A ?_
+      rcases h with h | h
+      · rcases List.mem_cons.mp h with rfl | h
+        · exact .inr he
+        · exact .inl h
+      · exact .inr h
+    · rw [firsts_out he, List.cons_append, firsts_out he, firsts_again f es (e :: A)]
+      rcases h with h | h
+      · rcases List.mem_cons.mp h with rfl | h
+        · exact .inr (List.mem_cons_self ..)
+        · exact .inl h
+      · exact .inr (List.mem_cons_of_mem _ h)
+
+/-- Every word over the codes `cs` is alike to one with at most `cs.length + 1` letters over `cs`. -/
+theorem word_short (cs es : List Term) (h : ∀ e ∈ es, e ∈ cs) : ∃ es', es'.length ≤ cs.length + 1 ∧ (∀ e ∈ es', e ∈ cs) ∧ Alike es es' := by
+  cases hl : es.getLast? with
+  | none => cases List.getLast?_eq_none_iff.mp hl; exact ⟨[], Nat.zero_le _, h, rfl, rfl⟩
+  | some f =>
+    have hf := List.mem_of_getLast? hl
+    refine ⟨firsts [] es ++ [f], ?_, ?_, (firsts_again f es [] (.inl hf)).symm, ?_⟩
+    · rw [List.length_append]; exact Nat.succ_le_succ (firsts_length es [] cs fun x hx _ => h x hx)
+    · intro e he
+      rcases List.mem_append.mp he with he | he
+      · exact h e (firsts_mem es [] e he).1
+      · rw [List.mem_singleton.mp he]; exact h f hf
+    · rw [hl, List.getLast?_concat]
+
+/-- **Finitely many verdicts.**  Over the codes `cs` every word has a short one, of at most `cs.length + 1` letters, with the same verdict in every program. -/
+theorem finite_words (cs es : List Term) (h : ∀ e ∈ es, e ∈ cs) : ∃ es', es'.length ≤ cs.length + 1 ∧ (∀ e ∈ es', e ∈ cs) ∧
+    ∀ (P b : Term) (as : List Term), (∀ a ∈ as, ¬ Tower a) →
+      (Hits (on (P ⬝ word b es) as) ↔ Hits (on (P ⬝ word b es') as)) ∧ (Ends (on (P ⬝ word b es) as) ↔ Ends (on (P ⬝ word b es') as)) := by
+  obtain ⟨es', h1, h2, h3, h4⟩ := word_short cs es h
+  exact ⟨es', h1, h2, fun P b as ha => ⟨blind_word P b h3 h4 as ha, blind_word_ends P b h3 h4 as ha⟩⟩
 
 /-! ### One code -/
 
