@@ -410,6 +410,7 @@ import Ski.TruePop
 import Ski.StackStop
 import Ski.StackTable
 import Ski.TableStrength
+import Ski.StateRead
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7703,3 +7704,108 @@ open Ski.Audit
 
 /-- info: 'TableStrength.down_calls' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TableStrength.down_calls
+
+-- StateRead: a program carried through a read, with a rest that serves every visitor; stacks of one letter; one decision by a symbol and a state, which does not chain (UNIV-P4-FEEDBACK §148)
+#audit_clean
+  StateRead.vq
+  StateRead.rq
+  StateRead.rq_rule
+  StateRead.f2
+  StateRead.m2
+  StateRead.e2
+  StateRead.m2_size
+  StateRead.pm2
+  StateRead.m2_push
+  StateRead.m2_write
+  StateRead.m2_read
+  StateRead.e2_free
+  StateRead.Un
+  StateRead.Un.nu
+  StateRead.ms
+  StateRead.un_ms
+  StateRead.Un.top
+  StateRead.pop
+  StateRead.pop_ms
+  StateRead.Each
+  StateRead.chain
+  StateRead.rs
+  StateRead.reads
+  StateRead.empty_read
+  StateRead.pop_empty
+  StateRead.short
+  StateRead.Th
+  StateRead.enough
+  StateRead.fs
+  StateRead.sg
+  StateRead.es
+  StateRead.sg_write
+  StateRead.sg_read
+  StateRead.L0
+  StateRead.ds
+  StateRead.state0
+  StateRead.state1
+  StateRead.sg_top
+  StateRead.decide0
+  StateRead.decide1
+  StateRead.left_nn
+  StateRead.left_ly
+  StateRead.left_bt
+  StateRead.old_code
+  StateRead.pures
+
+/-- info: 'StateRead.rq_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.rq_rule
+
+/-- info: 'StateRead.m2_push' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.m2_push
+
+/-- info: 'StateRead.m2_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.m2_write
+
+/-- info: 'StateRead.m2_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.m2_read
+
+/-- info: 'StateRead.e2_free' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.e2_free
+
+/-- info: 'StateRead.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.pop
+
+/-- info: 'StateRead.pop_ms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.pop_ms
+
+/-- info: 'StateRead.chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.chain
+
+/-- info: 'StateRead.reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.reads
+
+/-- info: 'StateRead.pop_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.pop_empty
+
+/-- info: 'StateRead.short' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.short
+
+/-- info: 'StateRead.enough' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.enough
+
+/-- info: 'StateRead.state0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.state0
+
+/-- info: 'StateRead.state1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.state1
+
+/-- info: 'StateRead.decide0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.decide0
+
+/-- info: 'StateRead.decide1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.decide1
+
+/-- info: 'StateRead.left_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.left_nn
+
+/-- info: 'StateRead.left_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.left_bt
+
+/-- info: 'StateRead.old_code' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.old_code
