@@ -192,6 +192,8 @@ import Ski.SlotToll
 import Ski.Forget
 import Ski.SelfCount
 import Ski.DoubleLetter
+import Ski.RaceRound
+import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift

@@ -384,6 +384,8 @@ import Ski.SlotToll
 import Ski.Forget
 import Ski.SelfCount
 import Ski.DoubleLetter
+import Ski.RaceRound
+import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -4188,3 +4190,192 @@ open Ski.Audit
 
 /-- info: 'DoubleLetter.endless' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms DoubleLetter.endless
+
+-- UNIV-P4-FEEDBACK §112, §113: a count that keeps a second item; a race in every round with the whole state kept
+#audit_clean
+  RaceRound.t
+  RaceRound.state_turn
+  RaceRound.state_round
+  RaceRound.state_loop
+  RaceRound.state_loop_S
+  RaceRound.l
+  RaceRound.ls
+  RaceRound.ls_shift
+  RaceRound.U
+  RaceRound.l_rule
+  RaceRound.U_rule
+  RaceRound.SS_rule
+  RaceRound.wr
+  RaceRound.write
+  RaceRound.item
+  RaceRound.item_rule
+  RaceRound.first
+  RaceRound.two
+  RaceRound.later_le
+  RaceRound.later_gt
+  RaceRound.race_le
+  RaceRound.race_gt
+  RaceRound.to_race
+  RaceRound.home
+  RaceRound.back
+  RaceRound.round
+  RaceRound.loop
+  RaceRound.loop_endless
+  RaceRound.exit_le
+  RaceRound.exit_zero
+  RaceRound.spend_le
+  RaceRound.spend_gt
+
+/-- info: 'RaceRound.state_turn' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RaceRound.state_turn
+
+/-- info: 'RaceRound.state_loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.state_loop
+
+/-- info: 'RaceRound.state_loop_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.state_loop_S
+
+/-- info: 'RaceRound.write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.write
+
+/-- info: 'RaceRound.race_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.race_le
+
+/-- info: 'RaceRound.race_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.race_gt
+
+/-- info: 'RaceRound.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.round
+
+/-- info: 'RaceRound.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.loop
+
+/-- info: 'RaceRound.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.loop_endless
+
+/-- info: 'RaceRound.exit_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.exit_le
+
+/-- info: 'RaceRound.exit_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.exit_zero
+
+/-- info: 'RaceRound.spend_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.spend_le
+
+/-- info: 'RaceRound.spend_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.spend_gt
+
+-- UNIV-P4-FEEDBACK §113: no program sees how many first-takers a count has
+#audit_clean
+  Invisible.o
+  Invisible.Jt
+  Invisible.zn
+  Invisible.core
+  Invisible.letterJ
+  Invisible.core_dead
+  Invisible.dead_nil
+  Invisible.Rch
+  Invisible.Rch.after
+  Invisible.Rch.drop
+  Invisible.swap
+  Invisible.pt
+  Invisible.pt_st
+  Invisible.pt_ne
+  Invisible.pt_run
+  Invisible.lift_or
+  Invisible.fresh
+  Invisible.X
+  Invisible.Own
+  Invisible.OwnS
+  Invisible.own_st
+  Invisible.own_run
+  Invisible.arrives
+  Invisible.put_core
+  Invisible.layer
+  Invisible.R
+  Invisible.R.symm
+  Invisible.Jt_not_sig
+  Invisible.R.sig
+  Invisible.R.ns
+  Invisible.R.step
+  Invisible.R.core
+  Invisible.R.repl
+  Invisible.Cl
+  Invisible.visit
+  Invisible.redexes
+  Invisible.claim
+  Invisible.Nf
+  Invisible.Nf.stp
+  Invisible.nf_rest
+  Invisible.visit_no_nf
+  Invisible.claim_nf
+  Invisible.second
+  Invisible.arrival
+  Invisible.arrival_iff
+  Invisible.Tower
+  Invisible.Same
+  Invisible.lb
+  Invisible.er_lb
+  Invisible.map_lb
+  Invisible.lb_nm
+  Invisible.tower_er
+  Invisible.not_sig_lb
+  Invisible.Same.toR
+  Invisible.hdK_tm
+  Invisible.hits_tm
+  Invisible.invisible
+  Invisible.Ends
+  Invisible.nf_tm
+  Invisible.invisible_ends
+  Invisible.visitor
+  Invisible.same_on
+  Invisible.blind
+  Invisible.blind_ends
+  Invisible.blind_base
+  Invisible.nm_not_tower
+  Invisible.blind_turn
+  Invisible.no_hit
+  Invisible.tower_sees
+  Invisible.zero_seen
+
+/-- info: 'Invisible.core_dead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.core_dead
+
+/-- info: 'Invisible.visit_no_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.visit_no_nf
+
+/-- info: 'Invisible.arrival' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.arrival
+
+/-- info: 'Invisible.arrival_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.arrival_iff
+
+/-- info: 'Invisible.claim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.claim
+
+/-- info: 'Invisible.invisible' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.invisible
+
+/-- info: 'Invisible.invisible_ends' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.invisible_ends
+
+/-- info: 'Invisible.visitor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.visitor
+
+/-- info: 'Invisible.blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind
+
+/-- info: 'Invisible.blind_ends' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind_ends
+
+/-- info: 'Invisible.blind_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind_base
+
+/-- info: 'Invisible.blind_turn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind_turn
+
+/-- info: 'Invisible.tower_sees' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Invisible.tower_sees
+
+/-- info: 'Invisible.zero_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Invisible.zero_seen
