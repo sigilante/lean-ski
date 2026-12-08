@@ -388,7 +388,9 @@ import Ski.RaceRound
 import Ski.OpenLetter
 import Ski.SelfWrite
 import Ski.Travel
+import Ski.OneStack
 import Ski.Register
+import Ski.RegisterReads
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -4684,6 +4686,7 @@ open Ski.Audit
   Travel.push_whole
   Travel.push_at
   Travel.push_next
+  Travel.push_round
   Travel.pushes
   Travel.pushes_endless
   Travel.pushes_closed
@@ -4807,6 +4810,11 @@ open Ski.Audit
   Register.Wv.v
   Register.Wv.hat
   Register.drop
+  Register.O_rule
+  Register.forgotten
+  Register.O_is_K
+  Register.const
+  Register.X_use
   Register.Wv.body
   Register.Wr.body
   Register.num
@@ -4817,8 +4825,8 @@ open Ski.Audit
   Register.Calls.cast
   Register.Calls.trans
   Register.calls_round
+  Register.two_words
   Register.wd
-  Register.tri
   Register.calls_loop
   Register.start_base
   Register.wd_long
@@ -4849,6 +4857,7 @@ open Ski.Audit
   Register.Kn
   Register.Kn_cost
   Register.two_numbers
+  Register.two_closed
   Register.two_endless
   Register.for_b
 
@@ -4914,3 +4923,165 @@ open Ski.Audit
 
 /-- info: 'Register.for_b' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Register.for_b
+
+/-- info: 'Register.O_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.O_rule
+
+/-- info: 'Register.forgotten' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.forgotten
+
+/-- info: 'Register.O_is_K' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.O_is_K
+
+/-- info: 'Register.const' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.const
+
+/-- info: 'Register.X_use' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.X_use
+
+/-- info: 'Register.two_words' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.two_words
+
+/-- info: 'Register.two_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_closed
+
+-- RegisterReads: the closed counting run with labels: all its reads, not eventually periodic (UNIV-P4-FEEDBACK §123)
+#audit_clean
+  RegisterReads.L
+  RegisterReads.em
+  RegisterReads.lvh
+  RegisterReads.er
+  RegisterReads.sH
+  RegisterReads.dH
+  RegisterReads.Run
+  RegisterReads.excl
+  RegisterReads.Run.trans
+  RegisterReads.Run.cast
+  RegisterReads.Run.det
+  RegisterReads.ons
+  RegisterReads.sH_app
+  RegisterReads.Run.app
+  RegisterReads.Run.apps
+  RegisterReads.ev
+  RegisterReads.ev_run
+  RegisterReads.lst
+  RegisterReads.lA
+  RegisterReads.l0
+  RegisterReads.lN
+  RegisterReads.rd1
+  RegisterReads.ldrop
+  RegisterReads.lletter
+  RegisterReads.lbase
+  RegisterReads.lround
+  RegisterReads.lstart
+  RegisterReads.lcount
+  RegisterReads.reads_only
+  RegisterReads.reads_not_periodic
+  RegisterReads.er_vh
+  RegisterReads.er_start
+  RegisterReads.er_lN
+  RegisterReads.er_d
+  RegisterReads.er_s
+  RegisterReads.Run.er
+  RegisterReads.er_ons
+  RegisterReads.er_state
+
+/-- info: 'RegisterReads.lcount' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.lcount
+
+/-- info: 'RegisterReads.reads_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.reads_only
+
+/-- info: 'RegisterReads.reads_not_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.reads_not_periodic
+
+/-- info: 'RegisterReads.Run.er' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.Run.er
+
+/-- info: 'RegisterReads.er_start' does not depend on any axioms -/
+#guard_msgs in #print axioms RegisterReads.er_start
+
+/-- info: 'RegisterReads.er_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RegisterReads.er_state
+
+-- OneStack: nothing below a state is read; a class of operators on one stack: used up, or a loop with a fixed body (UNIV-P4-FEEDBACK §121, §122)
+#audit_clean
+  OneStack.nt_app
+  OneStack.nt_two
+  OneStack.seven
+  OneStack.state_blind
+  OneStack.rd_hits
+  OneStack.layer_blind
+  OneStack.layer_seen
+  OneStack.ho
+  OneStack.po
+  OneStack.ho_run
+  OneStack.opP
+  OneStack.opL
+  OneStack.opR
+  OneStack.opP_rd
+  OneStack.opR_rd
+  OneStack.opL_head
+  OneStack.opL_run
+  OneStack.loop_drops
+  OneStack.lay
+  OneStack.ly
+  OneStack.lay_grows
+  OneStack.Ans
+  OneStack.opL_ans
+  OneStack.Ans.down
+  OneStack.Ans.ly
+  OneStack.Ans.half
+  OneStack.Ans.full
+  OneStack.recur
+  OneStack.loop_at
+  OneStack.loop_half
+  OneStack.loop_full
+  OneStack.ly_w
+  OneStack.Op
+  OneStack.Loops
+  OneStack.Good
+  OneStack.Good.comp
+  OneStack.Good.word
+  OneStack.Good.pre
+  OneStack.Op.good
+  OneStack.one_stack
+  OneStack.Loops.endless
+  OneStack.ho_hw
+  OneStack.prog_op
+
+/-- info: 'OneStack.state_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.state_blind
+
+/-- info: 'OneStack.rd_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.rd_hits
+
+/-- info: 'OneStack.layer_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.layer_blind
+
+/-- info: 'OneStack.layer_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStack.layer_seen
+
+/-- info: 'OneStack.loop_drops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.loop_drops
+
+/-- info: 'OneStack.recur' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.recur
+
+/-- info: 'OneStack.loop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.loop_at
+
+/-- info: 'OneStack.lay_grows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.lay_grows
+
+/-- info: 'OneStack.one_stack' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.one_stack
+
+/-- info: 'OneStack.Loops.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.Loops.endless
+
+/-- info: 'OneStack.prog_op' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.prog_op
+
+/-- info: 'Travel.push_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.push_round

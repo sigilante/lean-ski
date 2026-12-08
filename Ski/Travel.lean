@@ -17,26 +17,33 @@ arbitrary terms.
 
 * **DEC** (`dec_round`): `Rd 18 (J d N v) (N v)`, for every `d` and `N`.  `dec`: the number `J d ^ (i + j) (b)` becomes `J d ^ j (b)` in `18 i` steps.  `dec_base`: the base `b` is
   at the head at step `18 m + 13`, with `v` on top.  `dec_closed`: a pure S start with `4 m + 24` leaves.
+  This is a pop: `N` is a part of `J d N`, and the round only puts it on the writer again.  `d` is never read, and the number can only shrink.
 * **A tape of programs.**  A symbol `a` on the rest `Z` is `sy a Z = a vh Z`.  The program `pr [B₁, …, B_j]` is `S (U (B₁ vh) (⋯ (U (B_j vh) v)))`.
   **`replace`: a symbol `pr Bs` on top is replaced by the word `Bs`, the last symbol on top, in `16 + 2 j` steps**, for every list `Bs` of terms and every rest.  `push_one`: `j = 1`; `erase`: `j = 0`.
 * **A whole tape** (`Runs`, `Runs.rd`): the iteration, with the sum of the steps.  `double_run`: `D = pr [E, E]`, `E = pr []`: the tape `D ^ m` on any rest is used up in `52 m` steps;
-  `double_base`: a base symbol `F` is at the head at step `52 m + 13`.
-* **Every such tape runs empty** (`runs_empty`): `Prog` is the least class with `pr Bs` for every list `Bs` of its members; every tape of symbols from `Prog` is used up, on any rest.  The reason:
-  a program contains the symbols that it writes (`smaller`), so none writes itself (`not_self`).
+  `double_base`: a base symbol `F` is at the head at step `52 m + 13`.  No doubled number is made: the two `E` are used up before the next `D` is read, so the tape never has more than `m + 1`
+  symbols (by hand).
+* **Every such tape runs empty** (`runs_empty`): `Prog` is the least class with `pr Bs` for every list `Bs` of its members; every tape of symbols from `Prog` with writer `vh` is used up, on any rest `Z`.
+  The state is then `Z`, which runs next, so this does not mean that the machine stops.  The proof is by induction on `Prog`.  Beside it: a program is larger than each symbol that it writes
+  (`smaller`), so none writes itself (`not_self`, which alone would not exclude longer cycles).
 * **Other programs**, with exact steps from `g`: `rewrite` (`S S A` becomes `A`, 18), `sy_S` (17), and `push_state` (`S (S S)`, 19): the next state is `g (l cc L)`, a race letter on the
   whole old state `L`.  `pop`: `S S` runs the rest at once.  `letter`, `skip`, `replace_letter`: letters `S a N` on `vh`.
 * **Pushes for ever** (`pushes`): from the tape `w Z 0 = S (S S) vh Z` the states `g (J cc (w Z k))` are reached at step `9 k² + 37 k`, and the push `g (l cc (J cc (w Z k)))` is `19 + 10 k` steps
-  later (`push_at`), for every `k` and `Z`.  `pushes_endless`; `pushes_closed`: a pure S start with `28` leaves.
+  later (`push_at`), for every `k` and `Z`.  `push_round`: one whole round, from `w Z k` to the larger `w Z (k + 1)`, in `46 + 18 k` steps.  `pushes_endless`; `pushes_closed`: a pure S start with `28` leaves.
 * **INSTALL** (`install`): any term `b` is planted beside a code `g X`, in 13 steps.
 * **The two-entry law** (`two_dead`, `two_hits`): if `W`, `u₁`, `u₂` are no towers, the run of `W u₁ u₂` never touches what lies below; for a tower `W` it does (`tower_takes`).
   `W` may be any term; it need not be closed.
 * **What `k X G` cannot write** (`no_letter`): `k` is a term without unknowns, `X` is an unknown, and `G` and the entries below are other unknowns.  In no state of the run does an entry hold
-  a term `J E A` with `X` in `E`, none of the lower unknowns in `E`, and one of them in `A`.  So a letter with the state in its code and the number in its rest is not made while both are unknowns.
+  a term `J E A` with `X` in `E`, none of the lower unknowns in `E`, and one of them in `A`.  So a letter with the state in its code, the number in its rest and nothing
+  of the number in its code is not made while both are unknowns.  Codes such as `X G` are not excluded: there are programs `k` that make a letter `J (X G) A` with `G` in `A`
+  (§118, `fb144_peek.py`).
 
 **What this is not.**  In DEC and on the tapes of `Prog` the number is given at the start, and the machine only uses up what was written there: a tape may get longer for a while (`D` becomes two
-symbols), but it always runs empty.  A round sees its top symbol and nothing else: there is no branch that depends on a number, no state beside the tape, and no stop signal.  `pushes` makes ever
+symbols), but it always runs empty.  With the symbols `pr Bs` a round sees its top symbol and nothing else (`sy_S` and `push_state` hand the rest or the whole state
+to a program): there is no branch that depends on a number, no state beside the tape, and no stop signal.  `pushes` makes ever
 larger states, but the run has no end and no verdict that depends on `k`.  `no_letter` is about unknowns: a run that runs `X` or `G`, as DEC does, is not limited by it, and
-it does not cover an `E` that holds an unknown from below `G`.  Nothing is said about universality.
+it does not cover an `E` that holds an unknown from `G` down.  It is about entries of the stack, with bare unknowns `X` and `G`: an `X` with a known front, or a `G` that holds `X`, as in PEEK (§118),
+is not covered.  `OneStack` shows that what lies below a state is never read, and treats a wider class of symbols, with a main loop.  Nothing is said about universality.
 -/
 
 namespace Travel
@@ -91,7 +98,7 @@ theorem Rd.of {n : Nat} {Z Z' : Term} (h : ∀ x y r, ∃ t' r', Hd n (on (Z ⬝
 
 /-! ## DEC -/
 
-/-- **One round of DEC**: the next state has the same form, with one letter less. -/
+/-- **One round of DEC**: the next state has the same form, with one letter less.  A pop: the new number is a part of the old one. -/
 theorem dec_round (d N : Term) : Rd 18 (J d ⬝ N ⬝ v) (N ⬝ v) := .of fun x y r =>
   ⟨_, _ :: x :: y :: r, ((J_rule d N v).apps (x :: y :: r)).trans ((write cc (N ⬝ v)).apps (_ :: x :: y :: r))⟩
 
@@ -196,7 +203,7 @@ theorem Runs.base {T : List Term} {n : Nat} (h : Runs T n) (F Z t : Term) (r : L
   let ⟨r', h2⟩ := runs (sy F Z) t₁ r₁
   ⟨_ :: _ :: r', h1.trans h2⟩
 
-/-- The symbol that erases itself, and the symbol that becomes two of them. -/
+/-- The symbol that erases itself, and the symbol that becomes two of them.  The two are used up before the next `D` is read: no doubled tape is made from `D ^ m`. -/
 def E : Term := pr []
 def D : Term := pr [E, E]
 theorem D_size : TransferLoop.sz E = 13 ∧ TransferLoop.sz D = 69 := ⟨rfl, rfl⟩
@@ -230,7 +237,7 @@ theorem Prog.one {A : Term} (h : Prog A) : ∀ {T : List Term} {n : Nat}, Runs T
     obtain ⟨m, hm⟩ := key Bs.reverse (fun C h' => List.mem_reverse.mp h') h
     exact ⟨_, .cons hm⟩
 
-/-- **Every tape of such symbols is used up**, on any rest, and the state is then the rest. -/
+/-- **Every tape of such symbols is used up**, on any rest `Z`, and the state is then `Z`, which runs next.  By induction on `Prog`. -/
 theorem runs_empty : ∀ {T : List Term}, (∀ A ∈ T, Prog A) → ∃ n, Runs T n ∧ ∀ Z, Rd n (tp T Z) Z
   | [], _ => ⟨0, .nil, .refl⟩
   | A :: T, h => by
@@ -247,6 +254,7 @@ theorem smaller : ∀ {Bs : List Term} {B : Term}, B ∈ Bs → TransferLoop.sz 
     · omega
     · have := smaller h; omega
 
+/-- No program is in the word that it writes. -/
 theorem not_self (Bs : List Term) : pr Bs ∉ Bs := fun h => Nat.lt_irrefl _ (smaller h)
 
 /-! ## Other programs -/
@@ -350,6 +358,9 @@ theorem push_next (Z : Term) (k : Nat) : Rd (27 + 8 * k) (S ⬝ (J cc ⬝ w Z k)
   let ⟨r₂, h2⟩ := down_half (w Z k) (S ⬝ (J cc ⬝ (S ⬝ (J cc ⬝ w Z k)))) (w Z k) (uu cc (S ⬝ (J cc ⬝ w Z k))) r₁
   let ⟨t', r', h3⟩ := push_half Z (w Z k) (uu cc (S ⬝ (J cc ⬝ w Z k))) k r₂
   ⟨t', r', ((h1.trans h2).trans h3).cast (by omega)⟩
+
+/-- One round: the run makes the next, larger tape of the family and returns. -/
+theorem push_round (Z : Term) (k : Nat) : Rd (46 + 18 * k) (w Z k) (w Z (k + 1)) := ((push_at Z k).trans (push_next Z k)).cast (by omega)
 
 /-- **Pushes for ever**: the state with the tape `w Z k` is reached at step `9 k² + 37 k`. -/
 theorem pushes (Z : Term) : ∀ k : Nat, Rd (9 * (k * k) + 37 * k) (w Z 0) (w Z k)
