@@ -418,6 +418,7 @@ import Ski.LastingPair
 import Ski.EndOfPass
 import Ski.CarriedNumber
 import Ski.ReusedLoop
+import Ski.TwoStateLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -8522,3 +8523,108 @@ open Ski.Audit
 
 /-- info: 'ReusedLoop.bare_loop' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReusedLoop.bare_loop
+
+-- TwoStateLoop: the loop with one written program and two states in turn (UNIV-P4-FEEDBACK §165)
+#audit_clean
+  TwoStateLoop.cq
+  TwoStateLoop.q0
+  TwoStateLoop.p1
+  TwoStateLoop.prog
+  TwoStateLoop.prog_closed
+  TwoStateLoop.vw
+  TwoStateLoop.vis
+  TwoStateLoop.state0
+  TwoStateLoop.state1
+  TwoStateLoop.leave
+  TwoStateLoop.Sh
+  TwoStateLoop.Sh.hl
+  TwoStateLoop.sh
+  TwoStateLoop.Thru
+  TwoStateLoop.thru_ck
+  TwoStateLoop.thru_F1
+  TwoStateLoop.Sh.sh
+  TwoStateLoop.held0
+  TwoStateLoop.pre_second
+  TwoStateLoop.taken
+  TwoStateLoop.pop0
+  TwoStateLoop.sh1
+  TwoStateLoop.pop1
+  TwoStateLoop.empty0
+  TwoStateLoop.empty1
+  TwoStateLoop.run_trans
+  TwoStateLoop.Lab
+  TwoStateLoop.Lab.call
+  TwoStateLoop.cnt
+  TwoStateLoop.round
+  TwoStateLoop.empty
+  TwoStateLoop.front
+  TwoStateLoop.nth
+  TwoStateLoop.tot
+  TwoStateLoop.rounds
+  TwoStateLoop.finish
+  TwoStateLoop.Start
+  TwoStateLoop.first_call
+  TwoStateLoop.whole
+  TwoStateLoop.nth_mod
+  TwoStateLoop.tot_zero
+  TwoStateLoop.tot_eq
+  TwoStateLoop.Lab.self
+  TwoStateLoop.Lab.lab
+  TwoStateLoop.after_rounds
+  TwoStateLoop.loop
+  TwoStateLoop.calls
+  TwoStateLoop.calls0
+  TwoStateLoop.calls1
+  TwoStateLoop.calls_all
+  TwoStateLoop.start_closed
+
+/-- info: 'TwoStateLoop.leave' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.leave
+
+/-- info: 'TwoStateLoop.thru_ck' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.thru_ck
+
+/-- info: 'TwoStateLoop.thru_F1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.thru_F1
+
+/-- info: 'TwoStateLoop.pop0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.pop0
+
+/-- info: 'TwoStateLoop.pop1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.pop1
+
+/-- info: 'TwoStateLoop.empty0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.empty0
+
+/-- info: 'TwoStateLoop.empty1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.empty1
+
+/-- info: 'TwoStateLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.round
+
+/-- info: 'TwoStateLoop.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.rounds
+
+/-- info: 'TwoStateLoop.finish' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.finish
+
+/-- info: 'TwoStateLoop.after_rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.after_rounds
+
+/-- info: 'TwoStateLoop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.loop
+
+/-- info: 'TwoStateLoop.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls
+
+/-- info: 'TwoStateLoop.calls0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls0
+
+/-- info: 'TwoStateLoop.calls1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls1
+
+/-- info: 'TwoStateLoop.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls_all
+
+/-- info: 'TwoStateLoop.start_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.start_closed
