@@ -227,6 +227,7 @@ import Ski.EndOfPass
 import Ski.CarriedNumber
 import Ski.ReusedLoop
 import Ski.TwoStateLoop
+import Ski.Subtract
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

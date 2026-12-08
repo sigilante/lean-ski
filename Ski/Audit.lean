@@ -419,6 +419,7 @@ import Ski.EndOfPass
 import Ski.CarriedNumber
 import Ski.ReusedLoop
 import Ski.TwoStateLoop
+import Ski.Subtract
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -8663,3 +8664,62 @@ open Ski.Audit
 
 /-- info: 'TwoStateLoop.start_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwoStateLoop.start_closed
+
+-- Subtract: one number is a program that runs on the other; subtraction and comparison in one run (UNIV-P4-FEEDBACK §172)
+#audit_clean
+  Subtract.rho
+  Subtract.nu
+  Subtract.nu_size
+  Subtract.nus
+  Subtract.read
+  Subtract.letter
+  Subtract.nu_pop
+  Subtract.put
+  Subtract.put_rule
+  Subtract.put_closed
+  Subtract.nus_closed
+  Subtract.put_nus
+  Subtract.nu_inj
+  Subtract.nus_unique
+  Subtract.nus_inj
+  Subtract.subs
+  Subtract.subs1
+  Subtract.st
+  Subtract.se
+  Subtract.subs0
+  Subtract.nus_add
+  Subtract.compare
+  Subtract.apart
+  Subtract.verdict
+  Subtract.st_values
+  Subtract.se_values
+
+/-- info: 'Subtract.read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.read
+
+/-- info: 'Subtract.letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.letter
+
+/-- info: 'Subtract.nu_pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.nu_pop
+
+/-- info: 'Subtract.put_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.put_rule
+
+/-- info: 'Subtract.nus_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Subtract.nus_unique
+
+/-- info: 'Subtract.nus_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Subtract.nus_inj
+
+/-- info: 'Subtract.subs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.subs
+
+/-- info: 'Subtract.subs1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.subs1
+
+/-- info: 'Subtract.compare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.compare
+
+/-- info: 'Subtract.verdict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.verdict
