@@ -381,6 +381,7 @@ import Ski.Race
 import Ski.Divide
 import Ski.HeadTypes
 import Ski.SlotToll
+import Ski.Forget
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3872,3 +3873,102 @@ open Ski.Audit
 
 /-- info: 'SlotToll.later_argument' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SlotToll.later_argument
+
+-- UNIV-P4-FEEDBACK §106: what a race forgets: after a race of L-numbers the older data in slots and below is never used; only l - a counts
+#audit_clean
+  Forget.mk
+  Forget.sig_un
+  Forget.Good
+  Forget.Good.hd
+  Forget.has_app
+  Forget.repl
+  Forget.not_sig_app
+  Forget.redex
+  Forget.Dead
+  Forget.split
+  Forget.three_above
+  Forget.args_of_dead
+  Forget.never
+  Forget.three_bury
+  Forget.Yy
+  Forget.Hh
+  Forget.top3
+  Forget.Hh_not_sig
+  Forget.exit_dead
+  Forget.Parts
+  Forget.exit_good
+  Forget.after_race
+  Forget.NT
+  Forget.NT_good
+  Forget.NT_redex
+  Forget.NT_repl
+  Forget.NT_run
+  Forget.twin
+  Forget.never_tower
+  Forget.put
+  Forget.put_free
+  Forget.put_map
+  Forget.pst
+  Forget.put_st
+  Forget.lift_put
+  Forget.put_run
+  Forget.forget
+  Forget.atom
+  Forget.atom_on
+  Forget.atom_tm
+  Forget.free_lab
+  Forget.Exit
+  Forget.exit_heads
+  Forget.hdK_atom
+  Forget.exit_hits
+  Forget.to_exit_le
+  Forget.to_exit_lt
+  Forget.nn
+  Forget.Tl
+  Forget.setup
+  Forget.rep_split
+  Forget.exit_le
+  Forget.exit_gt
+  Forget.hits_hd
+  Forget.diff_le
+  Forget.diff_gt
+  Forget.not_dvd
+
+/-- info: 'Forget.three_bury' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.three_bury
+
+/-- info: 'Forget.after_race' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.after_race
+
+/-- info: 'Forget.never_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.never_tower
+
+/-- info: 'Forget.forget' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.forget
+
+/-- info: 'Forget.exit_heads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.exit_heads
+
+/-- info: 'Forget.exit_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.exit_hits
+
+/-- info: 'Forget.to_exit_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.to_exit_le
+
+/-- info: 'Forget.to_exit_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.to_exit_lt
+
+/-- info: 'Forget.exit_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.exit_le
+
+/-- info: 'Forget.exit_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.exit_gt
+
+/-- info: 'Forget.diff_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.diff_le
+
+/-- info: 'Forget.diff_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.diff_gt
+
+/-- info: 'Forget.not_dvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.not_dvd
