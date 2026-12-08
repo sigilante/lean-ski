@@ -373,6 +373,7 @@ import Ski.ParityStack
 import Ski.Fold
 import Ski.Unit
 import Ski.TransferLoop
+import Ski.NoLetter
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3006,3 +3007,40 @@ open Ski.Audit
 
 /-- info: 'TransferLoop.tp_K' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TransferLoop.tp_K
+
+-- UNIV-P4-FEEDBACK §75: entry at the data, first arrival at the exit; §76: no fixed letter before the rest is run
+#audit_clean TransferLoop.res' TransferLoop.direct TransferLoop.extra_call TransferLoop.arg1 TransferLoop.arg1_foldl TransferLoop.no_early TransferLoop.first_exit
+  NoLetter.Has
+  NoLetter.Bare
+  NoLetter.Ok
+  NoLetter.bare_no_step
+  NoLetter.has_step
+  NoLetter.ok_step
+  NoLetter.ok_of_not_has
+  NoLetter.onVars
+  NoLetter.ok_onVars
+  NoLetter.ok_steps
+  NoLetter.args_ok
+  NoLetter.no_letter
+  NoLetter.occS
+  NoLetter.occS_bare
+  NoLetter.no_fixed_letter
+  NoLetter.handler
+
+/-- info: 'TransferLoop.direct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.direct
+
+/-- info: 'TransferLoop.first_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.first_exit
+
+/-- info: 'TransferLoop.extra_call' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TransferLoop.extra_call
+
+/-- info: 'NoLetter.ok_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.ok_steps
+
+/-- info: 'NoLetter.no_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.no_letter
+
+/-- info: 'NoLetter.no_fixed_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.no_fixed_letter

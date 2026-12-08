@@ -18,17 +18,22 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §75, `notes/checks/univ/fb85_transfer.py`.
   `e`; otherwise it need not be.
 * `res_inj`: for fixed `P`, `e`, `A` the results for different `m` are different terms.
 
-**The result is again a number.**  If the cells at `P` are `S`, `β` (`rd E = S (β E)`, any `E` after them), then running
-`res P e m A` calls `P` exactly `m + 1` times, with `M₀, …, Mₘ` on top in this order and `6` steps for each, and then `A` is at
-the head (`read_back`).
+**The result is again a number.**  If the cells at `P` are `S`, `β` (`rd E = S (β E)`, any `E` after them), then the run of
+`res P e m A` consists of `m + 1` calls of `P`, with `M₀, …, Mₘ` on top in this order and `6` steps each, and then `A` is at
+the head (`read_back`).  For `A = β E` the head is at `P` once more, inside the last call (`extra_call`).  That the loop does
+work is shown by this number of layers; `res_inj` alone would also hold for a loop that hands back its data.
 
 **One tape.**  `tp Q` has the cells `S S`, `S`, `β`, `β` and then `Q`; the exit is the address `ex Q` of its fourth cell.
-`tp_transfer`: the loop on this tape.  `tp_K`: with the marker `K` for `A`, `K` first comes to the head at step `9 m + 14`,
+`tp_transfer`: the loop on this tape.  `first_exit`: it arrives at the exit for the first time.  `tp_K`: with the marker `K` for `A`, `K` first comes to the head at step `9 m + 14`,
 after the loop and the run of its result.  The tape and the data are pure S if `Q` is (`pure_tp`, `pure_dat`).
 
 **What this is not.**  The number `m` is given.  The result is a number of another kind than the data: its layers are calls
 `P M A`, not `S (h M)`, and its layers contain the data `Mᵢ`.  So the loop is not shown to run on its own result, and no
-iteration is claimed.  The loop makes `m + 1` layers, not `m`.  Nothing here says anything about universality.
+iteration is claimed.  Entered at the handler the loop makes `m + 1` layers; entered at the data, `m` (`direct`).  The data is made
+for one tape: each unit contains the address of the handler, and the base contains the exit.  So the data, not a test on the
+tape, decides between going round and leaving.  As `hdl P M` contracts to `S M (P M)`, the data is one inner step per unit away
+from a numeral of `Unit` with the codes `P Mᵢ`; new is that a cell of the tape makes the layer and that the layer calls the
+tape.  The further arguments left behind are not described.  Nothing here says anything about universality.
 -/
 
 namespace TransferLoop
@@ -184,7 +189,7 @@ def num (Q : Term) (m : Nat) : Term := dat (rd (ex Q)) (ex Q) m
 def out (Q : Term) (m : Nat) (a : Term) : Term := res (rd (ex Q)) (ex Q) m a
 
 /-- **The loop on one tape, for every `m`**: the fourth cell is reached with the result on top; run by this cell, the result
-calls the second cell `m + 1` times, and then `a` is at the head. -/
+runs through `m + 1` calls of the second cell, and then `a` is at the head. -/
 theorem tp_transfer (Q : Term) (m : Nat) (a : Term) (r : List Term) :
     ∃ r₁ r₂ r₃, Hd (3 * (m + 1)) (List.foldl Term.app (tp Q ⬝ num Q m ⬝ a) r) (List.foldl Term.app (ex Q ⬝ out Q m a) r₁) ∧
       Hd 5 (List.foldl Term.app (ex Q ⬝ out Q m a) r₁) (List.foldl Term.app (out Q m a) r₂) ∧
@@ -201,6 +206,74 @@ theorem tp_K (Q : Term) (m : Nat) : FirstK (tp Q ⬝ num Q m ⬝ K) (9 * m + 14)
   obtain ⟨r₁, r₂, r₃, h1, h2, h3⟩ := tp_transfer Q m K []
   have h := ((h1.trans h2).trans h3.hd).cast (m := 9 * m + 14) (by rw [dats_length]; omega)
   exact UnitNum.firstK_of_hd h (hdK_foldl r₃ rfl)
+
+/-! ## Entry at the data, and the first arrival at the exit -/
+
+/-- The result with `m` layers. -/
+def res' (P e : Term) : Nat → Term → Term
+  | 0, a => a
+  | m + 1, a => res P e m a
+
+/-- **Entered at the data** instead of the handler, the loop makes exactly `m` layers, in `3 m + 1` steps. -/
+theorem direct (P e b a : Term) (r : List Term) : ∀ m : Nat,
+    ∃ r', Hd (3 * m + 1) (List.foldl Term.app (dat P e m ⬝ b ⬝ a) r) (List.foldl Term.app (e ⬝ res' P e m a) r')
+  | 0 => ⟨_ :: r, (dat_zero P e b a).apps r⟩
+  | m + 1 => by
+    obtain ⟨r', h⟩ := transfer P e m a ((b ⬝ a) :: r)
+    exact ⟨r', (((dat_succ P e b a m).apps r).trans h).cast (by omega)⟩
+
+/-- For `a = β E` the head is at `P` once more, inside the call. -/
+theorem extra_call (E M : Term) : ∃ x y, Hd 5 (rd E ⬝ M ⬝ (β ⬝ E)) (rd E ⬝ (E ⬝ (β ⬝ E)) ⬝ x ⬝ y) := ⟨_, _, .of_runH rfl⟩
+
+/-- The first argument of the head. -/
+def arg1 : Term → Option Term
+  | .app f x => match f with
+    | .app _ _ => arg1 f
+    | _ => some x
+  | _ => none
+
+theorem arg1_foldl : ∀ (r : List Term) (f x : Term), arg1 (List.foldl Term.app (f ⬝ x) r) = arg1 (f ⬝ x)
+  | [], _, _ => rfl
+  | y :: r, f, x => by
+    show arg1 (List.foldl Term.app (f ⬝ x ⬝ y) r) = _
+    rw [arg1_foldl r (f ⬝ x) y]; rfl
+
+/-- Before step `3 (m + 1)` the first argument of the head is never that of the exit `ex Q`. -/
+theorem no_early (P Q : Term) : ∀ (m : Nat) (a : Term) (r : List Term) (k : Nat), k < 3 * (m + 1) →
+    ∃ v, _root_.iter k (List.foldl Term.app (hdl P ⬝ dat P (ex Q) m ⬝ a) r) = some v ∧ arg1 v ≠ some ParityReader.A := by
+  intro m
+  induction m with
+  | zero =>
+    intro a r k hk
+    have h1 : Hd 1 (hdl P ⬝ dat P (ex Q) 0 ⬝ a) (S ⬝ dat P (ex Q) 0 ⬝ (P ⬝ dat P (ex Q) 0) ⬝ a) := .of_runH rfl
+    match k, hk with
+    | 0, _ => exact ⟨_, rfl, by rw [arg1_foldl]; intro h; cases h⟩
+    | 1, _ => exact ⟨_, (h1.apps r).iter.1, by rw [arg1_foldl]; intro h; cases h⟩
+    | 2, _ => exact ⟨_, ((call P _ a).apps r).iter.1, by rw [arg1_foldl]; intro h; cases h⟩
+    | k + 3, hk => omega
+  | succ m ih =>
+    intro a r k hk
+    have h1 : Hd 1 (hdl P ⬝ dat P (ex Q) (m+1) ⬝ a) (S ⬝ dat P (ex Q) (m+1) ⬝ (P ⬝ dat P (ex Q) (m+1)) ⬝ a) := .of_runH rfl
+    match k, hk with
+    | 0, _ => exact ⟨_, rfl, by rw [arg1_foldl]; intro h; cases h⟩
+    | 1, _ => exact ⟨_, (h1.apps r).iter.1, by rw [arg1_foldl]; intro h; cases h⟩
+    | 2, _ => exact ⟨_, ((call P _ a).apps r).iter.1, by rw [arg1_foldl]; intro h; cases h⟩
+    | k + 3, hk =>
+      have h3 := (((call P (dat P (ex Q) (m + 1)) a).trans
+        (dat_succ P (ex Q) a (P ⬝ dat P (ex Q) (m + 1) ⬝ a) m)).apps r).iter.1
+      obtain ⟨v, hv, hn⟩ := ih (P ⬝ dat P (ex Q) (m + 1) ⬝ a) ((a ⬝ (P ⬝ dat P (ex Q) (m + 1) ⬝ a)) :: r) k (by omega)
+      refine ⟨v, ?_, hn⟩
+      rw [show k + 3 = (2 + 1) + k by omega, iter_add, h3, Option.bind_some]
+      exact hv
+
+/-- **The loop on the tape leaves once**: its arrival at the exit is the first one, with any top. -/
+theorem first_exit (Q : Term) (m : Nat) (a : Term) (r : List Term) (k : Nat) (hk : k < 3 * (m + 1)) (x : Term) (r' : List Term) :
+    _root_.iter k (List.foldl Term.app (tp Q ⬝ num Q m ⬝ a) r) ≠ some (List.foldl Term.app (ex Q ⬝ x) r') := by
+  intro h
+  obtain ⟨v, hv, hn⟩ := no_early (rd (ex Q)) Q m a r k hk
+  have : some v = some (List.foldl Term.app (ex Q ⬝ x) r') := hv.symm.trans h
+  cases this
+  exact hn (by rw [arg1_foldl]; rfl)
 
 /-! ## Purity -/
 
