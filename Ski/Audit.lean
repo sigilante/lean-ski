@@ -368,6 +368,7 @@ import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.ParityReader
 import Ski.ParitySwitch
+import Ski.Horizon
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -2389,6 +2390,13 @@ open Ski.Audit
 
 /-- info: 'ParitySwitch.bit_spec' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ParitySwitch.bit_spec
+
+-- UNIV-P4-FEEDBACK §44: in the head reduction of x a b ρ, x closed pure S, a and b variables, ρ any terms, the first variable at the head is a or b
+#audit_clean
+  Horizon.HStep Horizon.HSteps Horizon.hv Horizon.apps Horizon.apps_append Horizon.hv_apps Horizon.HStep.vstep Horizon.HStep.hv_none Horizon.step_under Horizon.no_step_two Horizon.step_list Horizon.closed_list Horizon.HV Horizon.Opn Horizon.HV.app Horizon.Opn.app Horizon.Opn.closed_app Horizon.Inv Horizon.HV.apps Horizon.inv_step Horizon.inv_steps Horizon.inv_start Horizon.horizon Horizon.horizon_ne Horizon.first_occurs Horizon.second_occurs Horizon.HStep.S Horizon.HStep.left Horizon.HSteps.refl Horizon.HSteps.step Horizon.Opn.var Horizon.Opn.mix
+
+/-- info: 'Horizon.horizon' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Horizon.horizon
 
 -- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
 #audit_clean
