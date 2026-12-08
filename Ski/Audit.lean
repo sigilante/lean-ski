@@ -505,6 +505,7 @@ import Ski.Handover
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.Horizon
+import Ski.Trail
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -20223,3 +20224,108 @@ open Ski.Audit
 
 /-- info: 'Invisible.last_seen' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Invisible.last_seen
+
+-- UNIV-P4-FEEDBACK §116: the trail that words of `P` and `J` leave on the stack cannot be read; a half layer with a letter in front loses what it holds
+#audit_clean
+  Trail.nt_app
+  Trail.nt_two
+  Trail.tm_three
+  Trail.three_dead
+  Trail.bury_hits
+  Trail.no_end
+  Trail.ends_hd
+  Trail.Lr
+  Trail.Lr.op
+  Trail.Lr.cost
+  Trail.step_PP
+  Trail.step_JP
+  Trail.step_PJ
+  Trail.step_JJ
+  Trail.third
+  Trail.step_any
+  Trail.wdl
+  Trail.steps
+  Trail.seen
+  Trail.reach
+  Trail.op_nt
+  Trail.third_nt
+  Trail.seen_hits
+  Trail.word_hits
+  Trail.blind_letters
+  Trail.word_no_end
+  Trail.blind_J
+  Trail.wdl_P
+  Trail.reach_P
+  Trail.blind_P
+  Trail.one_seen
+  Trail.last_seen
+  Trail.tail_needed
+  Trail.mu
+  Trail.nest
+  Trail.mu_step
+  Trail.mu_word
+  Trail.opn
+  Trail.opn_rule
+  Trail.half_is_letter
+  Trail.half
+  Trail.open_half
+  Trail.halfL
+  Trail.half_nt
+  Trail.half_dead
+  Trail.half_good
+  Trail.lost_never
+  Trail.lost
+  Trail.cnt₀
+  Trail.countdown_loses
+  Trail.base_front
+
+/-- info: 'Trail.bury_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.bury_hits
+
+/-- info: 'Trail.no_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.no_end
+
+/-- info: 'Trail.reach' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.reach
+
+/-- info: 'Trail.blind_letters' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.blind_letters
+
+/-- info: 'Trail.word_no_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.word_no_end
+
+/-- info: 'Trail.blind_J' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.blind_J
+
+/-- info: 'Trail.reach_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.reach_P
+
+/-- info: 'Trail.blind_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.blind_P
+
+/-- info: 'Trail.mu_word' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.mu_word
+
+/-- info: 'Trail.open_half' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.open_half
+
+/-- info: 'Trail.lost_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.lost_never
+
+/-- info: 'Trail.lost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.lost
+
+/-- info: 'Trail.countdown_loses' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Trail.countdown_loses
+
+/-- info: 'Trail.one_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.one_seen
+
+/-- info: 'Trail.last_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.last_seen
+
+/-- info: 'Trail.tail_needed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.tail_needed
+
+/-- info: 'Trail.base_front' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Trail.base_front
