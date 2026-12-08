@@ -386,6 +386,7 @@ import Ski.SelfCount
 import Ski.DoubleLetter
 import Ski.RaceRound
 import Ski.OpenLetter
+import Ski.SelfWrite
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -4571,3 +4572,44 @@ open Ski.Audit
 
 /-- info: 'OpenLetter.he_new' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OpenLetter.he_new
+
+-- SelfWrite: a code that writes its own next letter and opens it, for every N and k (UNIV-P4-FEEDBACK §117)
+#audit_clean
+  SelfWrite.m
+  SelfWrite.c
+  SelfWrite.new
+  SelfWrite.written
+  SelfWrite.joint
+  SelfWrite.s
+  SelfWrite.s_nest
+  SelfWrite.round
+  SelfWrite.loop
+  SelfWrite.loop_endless
+  SelfWrite.rest_never
+  SelfWrite.sz_s
+  SelfWrite.grows
+  SelfWrite.pure_U
+  SelfWrite.pure_c
+  SelfWrite.c_size
+  SelfWrite.closed
+
+/-- info: 'SelfWrite.joint' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfWrite.joint
+
+/-- info: 'SelfWrite.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.round
+
+/-- info: 'SelfWrite.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.loop
+
+/-- info: 'SelfWrite.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.loop_endless
+
+/-- info: 'SelfWrite.rest_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.rest_never
+
+/-- info: 'SelfWrite.grows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.grows
+
+/-- info: 'SelfWrite.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.closed
