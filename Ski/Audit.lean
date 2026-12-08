@@ -405,6 +405,7 @@ import Ski.PushPop
 import Ski.OldestFirst
 import Ski.ReadReturn
 import Ski.Launch
+import Ski.TruePop
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7151,3 +7152,132 @@ open Ski.Audit
 
 /-- info: 'Launch.skips' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Launch.skips
+
+/-! ## TruePop: a stack written, read and popped by programs (§144) -/
+
+#audit_clean
+  TruePop.ph
+  TruePop.lam
+  TruePop.zl
+  TruePop.lam_size
+  TruePop.lam_rule
+  TruePop.lam_read
+  TruePop.rest_rule
+  TruePop.ln_lam
+  TruePop.nu_lam
+  TruePop.pw
+  TruePop.push_rule
+  TruePop.push_any
+  TruePop.hq
+  TruePop.pk_hq
+  TruePop.Kd
+  TruePop.hq_nn
+  TruePop.hq_ly
+  TruePop.hq_bt
+  TruePop.Stk
+  TruePop.Stk.visit
+  TruePop.Stk.ln
+  TruePop.Stk.count
+  TruePop.st
+  TruePop.stk_st
+  TruePop.Stk.top
+  TruePop.launchS
+  TruePop.Rr
+  TruePop.rr_rule
+  TruePop.rdt
+  TruePop.rdt_rule
+  TruePop.read_top
+  TruePop.Stk.bare
+  TruePop.empty_rule
+  TruePop.read_empty
+  TruePop.d0
+  TruePop.pop_run
+  TruePop.sizes
+  TruePop.round1
+  TruePop.tm
+  TruePop.lo
+  TruePop.tm_one
+  TruePop.pops
+  TruePop.first1
+  TruePop.t1
+  TruePop.m1_reaches
+  TruePop.m1_calls
+  TruePop.m1_empty
+  TruePop.gop
+  TruePop.round2
+  TruePop.tq
+  TruePop.gap2
+  TruePop.tq_closed
+  TruePop.tq_ge
+  TruePop.loop2
+  TruePop.still_there
+  TruePop.st2
+  TruePop.closed2
+  TruePop.pure_gop
+  TruePop.calls2
+  TruePop.times2
+  TruePop.er2
+  TruePop.m1_reaches.join
+
+/-- info: 'TruePop.lam_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.lam_rule
+
+/-- info: 'TruePop.lam_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.lam_read
+
+/-- info: 'TruePop.rest_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TruePop.rest_rule
+
+/-- info: 'TruePop.push_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.push_rule
+
+/-- info: 'TruePop.Stk.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.Stk.visit
+
+/-- info: 'TruePop.Stk.top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.Stk.top
+
+/-- info: 'TruePop.launchS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.launchS
+
+/-- info: 'TruePop.read_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.read_top
+
+/-- info: 'TruePop.pop_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.pop_run
+
+/-- info: 'TruePop.read_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.read_empty
+
+/-- info: 'TruePop.pops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.pops
+
+/-- info: 'TruePop.m1_reaches' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.m1_reaches
+
+/-- info: 'TruePop.m1_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.m1_calls
+
+/-- info: 'TruePop.m1_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.m1_empty
+
+/-- info: 'TruePop.round2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.round2
+
+/-- info: 'TruePop.loop2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.loop2
+
+/-- info: 'TruePop.still_there' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.still_there
+
+/-- info: 'TruePop.closed2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.closed2
+
+/-- info: 'TruePop.calls2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.calls2
+
+/-- info: 'TruePop.times2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.times2
+
+/-- info: 'TruePop.er2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TruePop.er2
