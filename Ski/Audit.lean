@@ -399,6 +399,7 @@ import Ski.TwoSides
 import Ski.OwnRacer
 import Ski.OneUnknown
 import Ski.SelfStop
+import Ski.CodedLetter
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono
@@ -6150,3 +6151,102 @@ open Ski.Audit
 
 /-- info: 'NoGrowth.pure_run' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoGrowth.pure_run
+
+-- CodedLetter: letters with a chosen code; a word that carries programs as a list for the growing number (UNIV-P4-FEEDBACK §134)
+#audit_clean
+  CodedLetter.th
+  CodedLetter.wc
+  CodedLetter.call
+  CodedLetter.skip
+  CodedLetter.write_c
+  CodedLetter.wd
+  CodedLetter.un
+  CodedLetter.wd_append
+  CodedLetter.rac_wd
+  CodedLetter.wd_lsL
+  CodedLetter.cw
+  CodedLetter.codes
+  CodedLetter.codes_length
+  CodedLetter.codes_th
+  CodedLetter.write_cs
+  CodedLetter.put
+  CodedLetter.put_rule
+  CodedLetter.Cc
+  CodedLetter.size_Cc
+  CodedLetter.pure_Cc
+  CodedLetter.start_c
+  CodedLetter.Nm
+  CodedLetter.Nm.zero
+  CodedLetter.Nm.of_num
+  CodedLetter.nc
+  CodedLetter.next_writes
+  CodedLetter.Nm.next
+  CodedLetter.round_c
+  CodedLetter.round_41
+  CodedLetter.bw
+  CodedLetter.split_at
+  CodedLetter.Rac.split
+  CodedLetter.wd_tail
+  CodedLetter.two
+  CodedLetter.laterW
+  CodedLetter.baseW
+  CodedLetter.word_le
+  CodedLetter.word_gt
+  CodedLetter.retW
+  CodedLetter.roundW
+  CodedLetter.called
+  CodedLetter.Cc_called
+  CodedLetter.drives
+  CodedLetter.drives_out
+  CodedLetter.written_drives
+
+/-- info: 'CodedLetter.call' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.call
+
+/-- info: 'CodedLetter.skip' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.skip
+
+/-- info: 'CodedLetter.write_c' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.write_c
+
+/-- info: 'CodedLetter.write_cs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.write_cs
+
+/-- info: 'CodedLetter.codes_th' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.codes_th
+
+/-- info: 'CodedLetter.put_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.put_rule
+
+/-- info: 'CodedLetter.round_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.round_c
+
+/-- info: 'CodedLetter.round_41' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.round_41
+
+/-- info: 'CodedLetter.next_writes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.next_writes
+
+/-- info: 'CodedLetter.word_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.word_le
+
+/-- info: 'CodedLetter.word_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.word_gt
+
+/-- info: 'CodedLetter.roundW' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.roundW
+
+/-- info: 'CodedLetter.called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.called
+
+/-- info: 'CodedLetter.Cc_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.Cc_called
+
+/-- info: 'CodedLetter.drives' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.drives
+
+/-- info: 'CodedLetter.drives_out' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.drives_out
+
+/-- info: 'CodedLetter.written_drives' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.written_drives
