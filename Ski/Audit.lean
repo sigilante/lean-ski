@@ -387,6 +387,7 @@ import Ski.DoubleLetter
 import Ski.RaceRound
 import Ski.OpenLetter
 import Ski.SelfWrite
+import Ski.Travel
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -4613,3 +4614,185 @@ open Ski.Audit
 
 /-- info: 'SelfWrite.closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SelfWrite.closed
+
+-- Travel: the writer in the rest, DEC, a tape of programs, pushes for ever, the two-entry law (UNIV-P4-FEEDBACK §119, §120)
+#audit_clean
+  Travel.cc
+  Travel.wv
+  Travel.v
+  Travel.vh
+  Travel.write
+  Travel.hat
+  Travel.J_rule
+  Travel.uu
+  Travel.opens_any
+  Travel.runs
+  Travel.Rd
+  Travel.Rd.refl
+  Travel.Rd.trans
+  Travel.Rd.cast
+  Travel.Rd.of
+  Travel.dec_round
+  Travel.dec
+  Travel.dec_base
+  Travel.pure_J
+  Travel.pure_v
+  Travel.pure_nm
+  Travel.sz_nm
+  Travel.dec_closed
+  Travel.sy
+  Travel.hw
+  Travel.pr
+  Travel.put
+  Travel.hw_run
+  Travel.replace
+  Travel.push_one
+  Travel.erase
+  Travel.tp
+  Travel.tp_append
+  Travel.put_tp
+  Travel.Runs
+  Travel.Runs.rd
+  Travel.Runs.cast
+  Travel.Runs.base
+  Travel.E
+  Travel.D
+  Travel.D_size
+  Travel.double_run
+  Travel.double_base
+  Travel.Prog
+  Travel.Prog.one
+  Travel.runs_empty
+  Travel.smaller
+  Travel.not_self
+  Travel.rewrite
+  Travel.pop
+  Travel.sy_S_run
+  Travel.sy_S
+  Travel.push_run
+  Travel.push_state
+  Travel.push_is_l
+  Travel.letter
+  Travel.pops
+  Travel.skip
+  Travel.replace_letter
+  Travel.w
+  Travel.down_half
+  Travel.down_state
+  Travel.push_half
+  Travel.push_whole
+  Travel.push_at
+  Travel.push_next
+  Travel.pushes
+  Travel.pushes_endless
+  Travel.pushes_closed
+  Travel.ins
+  Travel.install
+  Travel.two_dead
+  Travel.tower_inv
+  Travel.two_hits
+  Travel.tower_takes
+  Travel.sig_or
+  Travel.isX
+  Travel.low
+  Travel.Cl
+  Travel.Cl.app
+  Travel.Wd
+  Travel.Dt
+  Travel.x_low
+  Travel.Wd.has
+  Travel.Wd.not_cl
+  Travel.sig_cl
+  Travel.Wd.not_sig
+  Travel.Dt.inv
+  Travel.Dt.repl
+  Travel.Lw
+  Travel.Dt.prefix
+  Travel.lows
+  Travel.parts
+  Travel.join_low
+  Travel.join
+  Travel.Inv
+  Travel.inv_st
+  Travel.Inv.step
+  Travel.Inv.run
+  Travel.In
+  Travel.In.dt
+  Travel.In.low
+  Travel.Dt.args
+  Travel.Inv.entry
+  Travel.Jl
+  Travel.Dt.no_letter
+  Travel.no_letter
+
+/-- info: 'Travel.runs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.runs
+
+/-- info: 'Travel.dec_round' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.dec_round
+
+/-- info: 'Travel.dec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.dec
+
+/-- info: 'Travel.dec_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.dec_base
+
+/-- info: 'Travel.dec_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.dec_closed
+
+/-- info: 'Travel.replace' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.replace
+
+/-- info: 'Travel.Runs.rd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.Runs.rd
+
+/-- info: 'Travel.double_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.double_run
+
+/-- info: 'Travel.double_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.double_base
+
+/-- info: 'Travel.runs_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.runs_empty
+
+/-- info: 'Travel.not_self' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.not_self
+
+/-- info: 'Travel.rewrite' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.rewrite
+
+/-- info: 'Travel.push_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.push_state
+
+/-- info: 'Travel.skip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.skip
+
+/-- info: 'Travel.replace_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.replace_letter
+
+/-- info: 'Travel.pushes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.pushes
+
+/-- info: 'Travel.push_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.push_at
+
+/-- info: 'Travel.pushes_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.pushes_endless
+
+/-- info: 'Travel.pushes_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.pushes_closed
+
+/-- info: 'Travel.install' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.install
+
+/-- info: 'Travel.two_dead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.two_dead
+
+/-- info: 'Travel.two_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.two_hits
+
+/-- info: 'Travel.tower_takes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.tower_takes
+
+/-- info: 'Travel.no_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.no_letter
