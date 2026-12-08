@@ -19,27 +19,37 @@ and the rest of the register already holds `A` as its stale state.
 `S (S (E (code m) Z))`, `Z` any term.
 
 **The model** (`next`).  The state is a number `k`.  In state `0` a letter is looked at, and the next state is its offer
-`m`; in state `k + 1` the letter is ignored and the next state is `k`.  So: look at one letter, skip as many letters as
-it says, look at the next.  Every automaton given by these codes is of this kind (`code` is defined for all `k`, and the
-offers are arbitrary); a state other than `0` cannot depend on the letter.
+`m`; in state `k + 1` the letter is ignored and the next state is `k`.  So, from state `0`: look at one letter, skip as
+many letters as it says, look at the next.  From a first state `k` the first `k` letters are skipped.  This is all that
+letters of this form (handler `S (S (E (code m) Z))`, any offer `m`) can do: a state other than `0` does not depend on the
+letter.  Other handlers and other offers are not considered.  The states are finitely many if the offers are bounded: they
+stay at most `q` if the first state and all offers are (`run_le`).
 
 **Main theorems.**  The end of the register is `node T Y`, `T` and `Y` any terms.
 * `fold`: for every register, every first state `k` and all terms `Z₀`, `B`, head reduction of
   `E (code k) Z₀ (reg w B)` arrives in exactly `7 + costs k w` steps at `T` applied to `code k' u`, `Y (code k' u)` and
   further arguments, `k'` the state of the model after `w`.  A letter costs `11` steps in state `0` and `14` otherwise.  All
-  terms before have head `S`, so `T` is not entered earlier; `fold_K` states this as the first arrival of `K`, for
-  `T = K`.
-* `code_inj`, `At.state`: the codes are different terms, and for `T = K` the arrival determines the state.
+  terms before have head `S`; so if the head of `T` is not `S`, `T` is not entered earlier.  For `T = K`, `fold_K` states
+  this as the first arrival of `K`.  For a `T` with head `S` it can fail (`not_first`).
+* `code_inj`, `At.state`: the codes are different terms, and for every `T` the term of the arrival determines the state.
+  (What `T = K` adds is that the arrival itself can be recognised.)
 * `mod_p_zero`: if all `n` letters offer `p - 1` (`p ≥ 1`), the state after them, from state `0`, is `lab p (n % p)`, with
   `lab p i = (p - i) % p`, which is injective on `i < p` (`lab_inj`).  So the state is `n mod p`, for every modulus; `mod_p` is
-  the same from any residue.  `mod_p_cost`: the steps for the
-  letters are `14 n - 3 ⌈n / p⌉`.
-* `two_letters`: if every letter offers `0` or `1`, the last state is the parity of the number of `1`-letters after the
-  last `0`-letter (`ones`: of all letters, if there is no `0`-letter).
+  the same from any residue.  `mod_p_cost`: from state `0`, the steps for the letters, after the `7` steps of the start, are
+  `14 n - 3 ⌈n / p⌉`.
+* `fold_mod_p`: the two together on head reduction.  From state `0`, `n` letters that offer `p - 1` lead in exactly
+  `7 + 14 n - 3 ⌈n / p⌉` head steps to `T` with the code of `n mod p` on top, for every `p ≥ 1` and all `T`, `Y`, `Z₀`, `B`.
+  With `K` at the end, `n` is a function of the register (`reg_inj`).
+* `two_letters`: from state `0`, if every letter offers `0` or `1`, the last state is the parity of the number of
+  `1`-letters after the last `0`-letter (`ones`: from state `0`, of all letters, if there is no `0`-letter).
 
-**What this is not.**  The register is given: it is read once, from its first letter to its last, and nothing is
-written.  This is finite control over an input of any length, not a memory, and says nothing about universality.  The
-terms `u` (which grow) and the further arguments are not described.
+**Purity.**  The codes are pure S (`pure_code`), and the register is if `T`, `Y` and the idle terms are (`pure_reg`); with
+pure `Z₀` and `B` the whole run is in pure S.  In `fold_K` and `parity`, `K` is only an end marker.
+
+**What this is not.**  The register is given.  Up to the arrival at `T` it is read once, from its first letter to its last
+(that each letter is run only once is computed, not proved), and nothing is written.  This is finite control over an
+input of any length, not a memory, and says nothing about universality.  The terms `u` (which grow, and contain parts of
+the register), the further arguments and everything after the arrival are not described.
 -/
 
 namespace Fold
@@ -196,31 +206,40 @@ theorem pure_code : ∀ k, PureS (code k)
   | 0 => .app .S .S
   | k + 1 => .app .S (.app (.app .S (.app .S (.app .S .S))) (pure_code k))
 
-/-- The first argument of the head `K`. -/
-def argK : Term → Option Term
-  | app K x => some x
-  | app f _ => argK f
-  | _ => none
+theorem sp_at (T a b : Term) (r : List Term) :
+    sp (List.foldl Term.app (T ⬝ a ⬝ b) r) = sp T ++ a :: b :: r := by
+  rw [sp_fold]
+  simp [sp]
 
-theorem argK_foldl : ∀ (r : List Term) {f a : Term}, argK f = some a → argK (r.foldl Term.app f) = some a
-  | [], _, _, h => h
-  | x :: r, f, a, h => by
-    refine argK_foldl r (f := f ⬝ x) ?_
-    cases f with
-    | K => simp [argK] at h
-    | S => simp [argK] at h
-    | I => simp [argK] at h
-    | app g b => exact h
-
-/-- With `K` as the handler of the end, a term shows at most one state. -/
-theorem At.state {j k : Nat} {y y' v : Term} (h : At j K y v) (h' : At k K y' v) : j = k := by
+/-- **The arrival shows the state**: for a fixed handler `T`, a term is at `T` with at most one state. -/
+theorem At.state {T : Term} {j k : Nat} {y y' v : Term} (h : At j T y v) (h' : At k T y' v) : j = k := by
   obtain ⟨u, r, rfl⟩ := h
   obtain ⟨u', r', e⟩ := h'
-  have h1 : argK (List.foldl Term.app (K ⬝ (code j ⬝ u) ⬝ (y ⬝ (code j ⬝ u))) r) = some (code j ⬝ u) :=
-    argK_foldl r rfl
-  rw [e, argK_foldl r' (f := K ⬝ (code k ⬝ u') ⬝ (y' ⬝ (code k ⬝ u'))) (a := code k ⬝ u') rfl] at h1
-  simp only [Option.some.injEq, Term.app.injEq] at h1
-  exact (code_inj h1.1).symm
+  have h1 := congrArg sp e
+  rw [sp_at, sp_at] at h1
+  have h2 := List.append_cancel_left h1
+  simp only [List.cons.injEq, Term.app.injEq] at h2
+  exact code_inj h2.1.1
+
+/-- With `K` as the handler of the end, the register determines its letters, hence their number. -/
+theorem reg_inj {Y Y' : Term} : ∀ {w w' : List Letter}, reg K Y w = reg K Y' w' → w = w'
+  | [], [], _ => rfl
+  | [], _ :: _, h => by simp [reg, node, handler] at h
+  | _ :: _, [], h => by simp [reg, node, handler] at h
+  | (m, Z) :: w, (m', Z') :: w', h => by
+    simp only [reg, node, handler, E, Term.app.injEq, true_and] at h
+    obtain ⟨⟨h1, h2⟩, h3⟩ := h
+    rw [code_inj h1, h2, reg_inj h3]
+
+/-- For a `T` with head `S` the arrival of `fold` need not be the first time that `T` is at the head with a state: here
+`T` is the handler of the only letter, and it is there after `7` and after `18` steps. -/
+theorem not_first (Y Z₀ B : Term) :
+    (∃ v, Hd 7 (E (code 0) ⬝ Z₀ ⬝ (reg (handler 0 S) Y [(0, S)] ⬝ B)) v ∧
+      At 0 (handler 0 S) (node (handler 0 S) Y) v) ∧
+    ∃ v, Hd 18 (E (code 0) ⬝ Z₀ ⬝ (reg (handler 0 S) Y [(0, S)] ⬝ B)) v ∧ At 0 (handler 0 S) Y v := by
+  refine ⟨start 0 Z₀ B _ _, ?_⟩
+  obtain ⟨u, r, h⟩ := fold (handler 0 S) Y Z₀ B 0 [(0, S)]
+  exact ⟨_, h, u, r, rfl⟩
 
 /-! ## Counting modulo `p` -/
 
@@ -277,8 +296,8 @@ theorem next_lab {q i : Nat} (hi : i < q + 1) : next (lab (q + 1) i) q = lab (q 
     · have e : i + 1 + 1 = q + 1 := by omega
       rw [e, Nat.mod_self, Nat.sub_zero, Nat.mod_self]; omega
 
-/-- **Any modulus.**  If every letter offers `q`, the state after the letters of `w` is the residue of their number
-modulo `p = q + 1`. -/
+/-- **Any modulus.**  If every letter offers `q`, then from the code of the residue `i` modulo `p = q + 1` the state after
+`n` letters is the code of `(i + n) mod p`. -/
 theorem mod_p (q : Nat) : ∀ w : List Letter, (∀ l ∈ w, l.1 = q) → ∀ i, i < q + 1 →
     run (lab (q + 1) i) w = lab (q + 1) ((i + w.length) % (q + 1))
   | [], _, i, hi => by
@@ -364,14 +383,26 @@ theorem mod_p_cost (q : Nat) (w : List Letter) (h : ∀ l ∈ w, l.1 = q) :
   rw [← looks_mod_p q w h]
   exact costs_looks w 0
 
+/-- **Counting modulo `p = q + 1` on head reduction.**  For all `T`, `Y`, `Z₀`, `B` and `n` letters that offer `q`, the run
+from state `0` arrives at `T` with the code of `n mod p` on top, in exactly `7 + 14 n - 3 ⌈n / p⌉` head steps. -/
+theorem fold_mod_p (T Y Z₀ B : Term) (q : Nat) (w : List Letter) (h : ∀ l ∈ w, l.1 = q) :
+    ∃ N v, Hd N (E (code 0) ⬝ Z₀ ⬝ (reg T Y w ⬝ B)) v ∧ At (lab (q + 1) (w.length % (q + 1))) T Y v ∧
+      N + 3 * ((w.length + q) / (q + 1)) = 7 + 14 * w.length := by
+  obtain ⟨u, r, h1⟩ := fold T Y Z₀ B 0 w
+  rw [mod_p_zero q w h] at h1
+  refine ⟨_, _, h1, ⟨u, r, rfl⟩, ?_⟩
+  have h2 := mod_p_cost q w h
+  omega
+
 /-! ## Two letters -/
 
+/-- From state `0`, letters that all offer `1`: the state is the parity of their number. -/
 theorem ones (v : List Letter) (hv : ∀ l ∈ v, l.1 = 1) : run 0 v = v.length % 2 := by
   rw [mod_p_zero 1 v hv]
   unfold lab
   rcases Nat.mod_two_eq_zero_or_one v.length with h | h <;> rw [h]
 
-/-- **Offers `0` and `1` only**: the last state is the parity of the number of `1`-letters after the last `0`-letter. -/
+/-- **Offers `0` and `1` only**, from state `0`: the last state is the parity of the number of `1`-letters after the last `0`-letter. -/
 theorem two_letters (w v : List Letter) (Z : Term) (hw : ∀ l ∈ w, l.1 ≤ 1) (hv : ∀ l ∈ v, l.1 = 1) :
     run 0 (w ++ (0, Z) :: v) = v.length % 2 := by
   have h1 := run_le 1 w 0 (Nat.zero_le 1) hw
@@ -386,7 +417,8 @@ theorem two_letters (w v : List Letter) (Z : Term) (hw : ∀ l ∈ w, l.1 ≤ 1)
       omega
   rw [e, ones v hv]
 
-/-- The parity of `n` in head reduction: `n` letters `I` (offer `1`) bring `K` to the head with `code (n % 2)` on top. -/
+/-- The parity of `n` in head reduction: `n` letters `I` (offer `1`) bring `K` to the head with
+`code (n % 2) u` on top. -/
 theorem parity (Y Z₀ B : Term) (w : List Letter) (h : ∀ l ∈ w, l.1 = 1) :
     ∃ u r, Hd (7 + costs 0 w) (E (code 0) ⬝ Z₀ ⬝ (reg K Y w ⬝ B))
       (List.foldl Term.app (K ⬝ (code (w.length % 2) ⬝ u) ⬝ (Y ⬝ (code (w.length % 2) ⬝ u))) r) := by

@@ -2458,9 +2458,9 @@ open Ski.Audit
   Fold.Letter Fold.hnd Fold.reg Fold.rst Fold.reg_eq Fold.next
   Fold.cost Fold.run Fold.costs Fold.At Fold.hd_zero Fold.hd_succ
   Fold.letter Fold.word Fold.start Fold.fold Fold.fold_K Fold.code_inj
-  Fold.pure_code Fold.argK Fold.argK_foldl Fold.At.state Fold.lab Fold.lab_inj
+  Fold.pure_code Fold.sp_at Fold.At.state Fold.reg_inj Fold.not_first Fold.lab Fold.lab_inj
   Fold.run_append Fold.costs_append Fold.next_lab Fold.mod_p Fold.mod_p_zero Fold.looks
-  Fold.costs_looks Fold.run_looks Fold.run_le Fold.looks_mod_p Fold.mod_p_cost Fold.ones
+  Fold.costs_looks Fold.run_looks Fold.run_le Fold.looks_mod_p Fold.mod_p_cost Fold.fold_mod_p Fold.ones
   Fold.two_letters Fold.parity Fold.pure_reg
 
 /-- info: 'Fold.fold' depends on axioms: [propext, Quot.sound] -/
@@ -2477,6 +2477,9 @@ open Ski.Audit
 
 /-- info: 'Fold.mod_p_cost' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Fold.mod_p_cost
+
+/-- info: 'Fold.fold_mod_p' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.fold_mod_p
 
 /-- info: 'Fold.two_letters' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Fold.two_letters

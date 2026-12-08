@@ -15,8 +15,8 @@ have head `S`.
 * `push u`: the cells `S S X_u` and `S`, with `X_u = push u = S (S (S S)) u` of `ParityLoad`, `u` any term;
 * `run`: the cell `β`;
 * `wait`: the cell `S (S S)`.
-All cells are pure S if the codes `u` are (`pure_cells`).  The end of the tape `U` is any term; the theorems about the
-reader put the combinator `K` there.
+All cells are pure S if the codes `u` are (`pure_cells`).  The end of the tape `U` is any term;
+`loop_reader`, `reader_terminates` and the converse put the combinator `K` there.
 
 **The model.**  A configuration is the rest of the program and a stack of labels.  A label is the code `u` of a
 `push` and the rest of the program after it, i.e. its return address.  `push` puts its label on the stack and goes on;
@@ -42,9 +42,9 @@ tape from the configuration's place on, applied to the term of its stack, a seco
 * `loop_count`: `n` pushes, `m` waits and one `run` execute the `run` exactly `2ⁿ` times (`2ⁿ - 1` pops and one exit) and
   go on with the empty stack, in `2ⁿ (13 + 3 m) - 2` head steps.  "Exactly": the model has only one run between two
   configurations (`Exec.uniq`).  `loop_reader`: the same after the reader, as the first arrival of the end of the tape.
-* `terminates`, `reader_terminates`: **every program ends**, in the model in fewer than `2 ^ length` instructions, and so
-  the head run reaches the end of the tape.  The bound is sharp (`bound_sharp`).
-* `depth`: the stack never holds more labels than the program has pushes.
+* `terminates`, `reader_terminates`: **every program ends**: from the empty stack, in the model in fewer than
+  `2 ^ length` instructions, and so the head run reaches the end of the tape.  The bound is sharp (`bound_sharp`).
+* `depth`: from the empty stack, the stack never holds more labels than the program has pushes.
 
 **What this is not.**  It is not a pushdown automaton.  The labels are places of the program, and the program is fixed
 on the tape: no push depends on an input or on a computed bit, and the switch of `ParitySwitch` is not combined with the
