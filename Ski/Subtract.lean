@@ -15,14 +15,14 @@ Two numbers need not be two stores in one term.  Here the number `b` is a progra
 * **SUBTRACT AND COMPARE** (`compare`), for all `a`, `b` and all terms `M`, `C`, `e`, in one run from `nus M b ⬝ mus (ba e C) a`:
   if `b ≤ a`, then `M` is called on a store of the class with exactly `a - b` letters; if `a < b`, then `C` is called on a term `S S u`.  The steps are exact (`st`, `se`).
   In the second case `a + 1` letters `nu` are used up, the last one to find the stack empty, and the next argument of `C` is a reader, already applied to the same `S S u`, that holds the `b - a - 1` letters left.
-* **Neither program is called before** (`first`), in this sense: with marks for `M` and `C` the head is `S` until the right mark comes, and for all `M` and `C` the run is the marked run with `M` and `C` put for the marks.
+* **Neither program is called before** (`first`, for the base `ba S C`), in this sense: with marks for `M` and `C` the head is `S` until the right mark comes, and up to there, for all `M` and `C`, the run is the marked run with `M` and `C` put for the marks.
 * **The store can be used.**  Its count is determined by the term (`ReusedLoop.ms_unique`, and `ms_unique2` for two different bases); for `0 < b ≤ a` it is the literal stack of `a - b` letters under two wrappers (`handed`);
   and both cases hold again from any store of the class on a base (`compare_ms`).  The class promises something only for visitors that call their first argument.
 * **The first mark tells** (`verdict`).  With the marks `K` and `I` for `M` and `C`, the run comes to `K` iff `b ≤ a`, and to `I` iff `a < b`.  Runs in the sense of `Hd` go on only while the head is `S`, so they stop at the first mark.
 
 **What this is not.**
 * Subtraction by itself is not new here: the letters `LQ` of `FirstReader` give it too, by `pop` and `pop_empty`.  A number `b` of this kind is "take one" written out `b` times and used up.  New is that a program can write the letter on a term it does not know.
-* Writing and running are not joined: no theorem here writes `b` and then applies it to a stack in the same run.  `put M` leaves five new arguments behind `M (nu q)`, in front of the old ones.
+* Writing and running are not joined: no theorem here writes `b` and then applies it to a stack in the same run.  `put M` leaves five new arguments behind `M (nu q)`, in front of the old ones (seen in the proof of `put_rule`, not in its statement).
 * The two cases exclude each other for the marks only.  Programs that run can both be called in one run (`both`).
 * `K` and `I` are marks: `step?` has rules for them, and it is `Hd` that stops there.  No verdict of a term of `S` alone is given.
 * The number `b` drives the run.  No program is fetched again: each letter `nu` is used once, and there is no loop and no state.
@@ -369,10 +369,10 @@ theorem first (a b : Nat) : ∃ n T, n = (if b ≤ a then st (a - b) b else se a
     obtain ⟨_, _, _, _, N, r', _, h3⟩ := h1 h
     exact ⟨_, _, by rw [if_pos h], (key h3).1, fun _ => ⟨_, _, rfl⟩, fun h' => absurd h (Nat.not_le.2 h'), (key h3).2⟩
 /-- **The two cases do not exclude each other for programs that run**: with no letters at all and the program `nu M`, the program is called at once, and the same run then calls `C`. -/
-theorem both (e C M : Term) : ∃ r n u r', Hd 0 (nus (nu M) 0 ⬝ mus (ba e C) 0) (on (nu M ⬝ mus (ba e C) 0) r) ∧ Hd n (nus (nu M) 0 ⬝ mus (ba e C) 0) (on (C ⬝ nn u) r') := by
+theorem both (e C M : Term) : ∃ r u r', Hd 0 (nus (nu M) 0 ⬝ mus (ba e C) 0) (on (nu M ⬝ mus (ba e C) 0) r) ∧ Hd (se 0) (nus (nu M) 0 ⬝ mus (ba e C) 0) (on (C ⬝ nn u) r') := by
   obtain ⟨_, h2⟩ := compare e C M 0 1 []
   obtain ⟨_, u, _, h⟩ := h2 Nat.one_pos
-  exact ⟨[], _, u, _, .refl _, h⟩
+  exact ⟨[], u, _, .refl _, h⟩
 theorem st_values : [st 0 0, st 5 0, st 0 1, st 2 1, st 0 2, st 3 3] = [0, 0, 176, 280, 414, 1172] := rfl
 theorem se_values : [se 0, se 1, se 2, se 3] = [55, 241, 479, 769] := rfl
 end Subtract
