@@ -371,6 +371,7 @@ import Ski.ParitySwitch
 import Ski.ParityLoad
 import Ski.ParityStack
 import Ski.Fold
+import Ski.Unit
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -2483,6 +2484,28 @@ open Ski.Audit
 
 /-- info: 'Fold.two_letters' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Fold.two_letters
+
+-- UNIV-P4-FEEDBACK §67: the unit S (S N g), a numeral with a running result; it builds a tape and starts the reader on it, with the switch and the mixed programs
+#audit_clean
+  UnitNum.unit UnitNum.unit_rule UnitNum.num UnitNum.acc UnitNum.prev UnitNum.left UnitNum.left_length UnitNum.tape_snoc UnitNum.acc_eq UnitNum.prev_concat UnitNum.law UnitNum.law_replicate UnitNum.pure_num UnitNum.maker UnitNum.build UnitNum.pure_build UnitNum.start UnitNum.build_read UnitNum.switch_unit UnitNum.mixed_unit UnitNum.firstK_of_hd UnitNum.switch_unit_K UnitNum.flips_replicate UnitNum.bit_flips UnitNum.flips_unit
+
+/-- info: 'UnitNum.law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.law
+
+/-- info: 'UnitNum.start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.start
+
+/-- info: 'UnitNum.switch_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.switch_unit
+
+/-- info: 'UnitNum.mixed_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.mixed_unit
+
+/-- info: 'UnitNum.switch_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.switch_unit_K
+
+/-- info: 'UnitNum.flips_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.flips_unit
 
 -- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
 #audit_clean

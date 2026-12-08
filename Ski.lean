@@ -179,6 +179,7 @@ import Ski.ParitySwitch
 import Ski.ParityLoad
 import Ski.ParityStack
 import Ski.Fold
+import Ski.Unit
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
