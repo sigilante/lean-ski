@@ -1,4 +1,4 @@
-import Ski.Race
+import Ski.Divide
 open Term HnfS
 
 /-!
@@ -8,29 +8,42 @@ open Term HnfS
 the head of `t` in a run through heads `S`; `Race.Stops t` that the run ends, at the marker or for lack of arguments.
 
 **Types.**  The strict types are `o` ("the marker comes to the head"), `h` ("the run stops") and `σ ⇒ τ` with `σ` a finite list
-of strict types; the empty list asks nothing of the argument.  One inductive type `Ty` has both the strict types and the lists
-(`nil`, `cons`); `flat σ` is the list that `σ` stands for.  For finite lists `F`, `A` of types, `ap F A` is the list of types
-that a term `f a` gets from types `F` of `f` and `A` of `a`: the `τ` with `σ ⇒ τ` in `F` and all of `σ` in `A`, where a term of
-type `o` also has the types `h` and `nil ⇒ o`.  `Der t τ` is derivability; the rule for `S` gives it the type
-`α ⇒ β ⇒ ρ ⇒ τ` if `τ` is in `ap (ap α ρ) (ap β ρ)`, the types of `x z (y z)` from types of `x`, `y`, `z`.
+of strict types; the empty list `nil` asks nothing of the argument.  A term of type `o` also has the types `h` and `nil ⇒ o`
+(`up`).  For finite lists `F`, `A` of types, `ap F A` is the list of types that a term `f a` gets from types `F` of `f` and `A`
+of `a`: the `τ` with `σ ⇒ τ` in `F` and all of `σ` in `A`, up to `up`.  `Der t τ` is derivability:
+* `K` has the type `o`;
+* `S` has the types `h`, `nil ⇒ h` and `nil ⇒ nil ⇒ h`, as `S`, `S x` and `S x y` have no head step; and `α ⇒ β ⇒ ρ ⇒ τ` if `τ`
+  is in `ap (ap α ρ) (ap β ρ)`, the types of `x z (y z)` from types of `x`, `y`, `z`;
+* applications get types by `ap`.
 
-* `sound_hits`, `sound_stops`, `complete_hits`, `complete_stops`, `hits_iff`, `stops_iff`: for terms over `S` and `K`,
-  `Hits t` iff `Der t o`, and `Stops t` iff `Der t h`.  Soundness holds for all terms.
-* **Finite sets of types give tables.**  `tab Θ t` is the list of the types in the finite list `Θ` that are derived for `t` with
-  types in `Θ` only.  It is computed from `tab Θ f` and `tab Θ a` at an application.  `der_of_tab`: what it has is derivable;
-  `tab_of_der`: every derivable type is in `tab Θ t` for some `Θ`.  `table`: for fixed `Θ`, membership of a type is decided by a
-  finite table in the sense of `Race.no_table`, which accepts only terms that stop.  So the terms that stop are the union of
-  the sets accepted by these tables, one for each `Θ` (`stops_union`), and these sets grow with `Θ` (`tab_mono`).
-* `no_single`: no single `Θ` accepts all terms that stop (from the race, `Race.no_table_stops`).
-* **One rule, used `n` times.**  A context `Ctx` may use its hole any number of times.  `periodic`: for fixed `Θ`, outer context
-  `C`, rule `R` and start `P`, the set of `n` such that `Θ` accepts `C[Rⁿ[P]]` is eventually periodic.  `stops_periodic`: if one
-  `Θ` accepts all terms `C[Rⁿ[P]]` that stop, then the set of `n` that stop is eventually periodic.
+**Results.**
+* `hits_iff`: `Hits t` iff `Der t o`, for every term.  `stops_iff`: `Stops t` iff `Der t h`, for terms over `S` and `K`.
+  Soundness holds for all terms; completeness for stopping needs the condition, as the bare `I` stops and has no type
+  (`need_SK`).
+* **Finite sets of types give tables.**  `tab Θ t` gives each subterm only types in the finite list `Θ`, up to `up`; the side
+  condition of the rule for `S` is not restricted to `Θ`.  It is computed from `tab Θ f` and `tab Θ a` at an application.
+  `table`: for fixed `Θ` it is a finite table in the sense of `Race.no_table`.  `der_of_tab`: what it has is derivable; so, with
+  `sound_stops` and `sound_hits`, a term with `h` (with `o`) in `tab Θ t` does stop (does bring the marker to the head).
+  `tab_of_der`, `stops_union`: every term over `S` and `K` that stops is accepted in this way by some `Θ`.  The content is that
+  the tables are computed from `Θ`, sound and uniform; every set of terms is a union of regular sets.
+* **No single `Θ`.**  `no_single`: no `Θ` accepts all terms that stop.  `race_unbounded`: none accepts all `A k (B k)` of `Race`,
+  which all stop.
+* **One rule.**  Contexts `Ctx` may have the hole any number of times.  `periodic`: for a fixed `Θ`, a fixed context `C`, rule `R`
+  and start `P`, the set of `n` such that `Θ` accepts `C[Rⁿ[P]]` is eventually periodic.  `stops_periodic`: if one `Θ` accepts all
+  terms `C[Rⁿ[P]]` that stop, then the set of `n` that stop is eventually periodic.  `stops_bounded`: the same if `Θ` may depend
+  on `n` and only its length is bounded.  So a rule whose stopping set is not eventually periodic needs unboundedly many types.
 
-**What this is not.**  Not a decision procedure: `Θ` depends on the term, no bound on it is given, and the races need larger and
-larger `Θ`.  It does not say that the stopping set of one rule is always eventually periodic, only that a counterexample needs
-unboundedly many types.  Nothing here says anything about universality.
+**What this is not.**
+* Not a decision procedure: `Θ` depends on the term, and no bound on it is given.  Nothing is said about a single run.
+* The converse of `stops_periodic` fails: needing unboundedly many types is no sign of a stopping set that is not periodic.  For
+  the rule `x ↦ L O x`, the start `S (β K)` and the context `[·] S ([·] S)`, a number that races its own copy, the marker comes to
+  the head for every `n` (`self_hits`), and no single `Θ` accepts all `n` (`one_rule_unbounded`).
+* It does not say that the stopping set of one rule is always eventually periodic.  Numbers with codes that depend on the
+  position, as in `Divide`, are not of the form `Rⁿ[P]`.
+* Nothing here says anything about universality.
 
-This is the known characterisation of head normalisation by intersection types, for an inert constant.  The order law of §95
+In this form, with `S`, `S x`, `S x y` typed whatever `x` and `y` are, `h` characterises weak head normalisation; that such
+characterisations by intersection types are known is recalled, not checked against the literature.  The order law of §95
 (Theorem B) is `ColourOrd`.
 -/
 
@@ -39,7 +52,8 @@ open ParityReader (hdS hdK FirstK)
 open ParityStack (Hd)
 open Race (SK Stops pigeon no_table_stops hd_of_firstK)
 
-/-- Strict types (`o`, `h`, `arr`) and finite lists of them (`nil`, `cons`). -/
+/-- Strict types (`o`, `h`, `arr`) and finite lists of them (`nil`, `cons`), in one inductive type.  It also has terms that are
+neither, such as `arr o τ`, which acts like `nil ⇒ τ`; they do no harm, as soundness and completeness hold as stated. -/
 inductive Ty
   | o
   | h
@@ -380,9 +394,21 @@ theorem stops_iff {t : Term} (ht : SK t) : Stops t ↔ Der t .h := ⟨complete_s
 theorem hits_firstK {t : Term} (ht : SK t) : Hits t ↔ ∃ N, FirstK t N :=
   ⟨fun ⟨N, _, h1, h2⟩ => ⟨N, UnitNum.firstK_of_hd h1 h2⟩, fun ⟨N, h⟩ => let ⟨v, hv⟩ := hd_of_firstK N ht h; ⟨N, v, hv⟩⟩
 
+/-- The bare `I` has no type. -/
+theorem no_der_I {t : Term} {τ : Ty} (h : Der t τ) : t ≠ I := by
+  induction h with
+  | K => exact nofun
+  | S _ => exact nofun
+  | app => exact nofun
+  | uph _ ih => exact ih
+  | upo _ ih => exact ih
+
+/-- `stops_iff` needs its condition: `I` alone stops and does not have the type `h`. -/
+theorem need_SK : Stops I ∧ ¬ Der I .h := ⟨⟨0, _, .refl _, .inr rfl⟩, fun h => no_der_I h rfl⟩
+
 /-! ## A finite set of types is a finite table -/
 
-/-- The types in `Θ` derived for a term with types in `Θ` only. -/
+/-- The types in `Θ` of a term, where each subterm is given only types in `Θ`, up to `up`. -/
 def tab (Θ : List Ty) : Term → List Ty
   | .S => Θ.filter isS
   | .K => Θ.filter fun τ => decide (τ ∈ up [.o])
@@ -546,6 +572,16 @@ theorem no_single (Θ : List Ty) : ¬ ∀ t, SK t → Stops t → Ty.h ∈ tab �
   no_table_stops (2 ^ Θ.length) (st Θ) (stAp Θ) (fun i => Ty.h ∈ dec Θ i) (fun t _ => (table Θ).1 t) (fun a b _ _ => st_app Θ a b)
     fun t ht => ⟨fun hs => mem_dec_st.2 (h t ht hs), fun hs => sound_stops (der_of_tab (mem_dec_st.1 hs))⟩
 
+/-- **The races alone need unboundedly many types**: all `A k (B k)` stop, and no single `Θ` accepts them all. -/
+theorem race_unbounded (Θ : List Ty) : ¬ ∀ k, Ty.h ∈ tab Θ (Race.A k ⬝ Race.B k) := by
+  intro h
+  obtain ⟨i, j, hij, _, e⟩ := pigeon (2 ^ Θ.length) (fun k => st Θ (Race.A k)) fun _ _ => enc_lt _ _
+  have e' : st Θ (Race.A j ⬝ Race.B i) = st Θ (Race.A i ⬝ Race.B i) := by
+    rw [st_app, st_app, show st Θ (Race.A j) = st Θ (Race.A i) from e.symm]
+  have := h i
+  rw [(table Θ).2.2, ← e', ← (table Θ).2.2] at this
+  exact (Race.marker_no hij).not_stops (sound_stops (der_of_tab this))
+
 /-! ## One rule, used `n` times -/
 
 /-- Contexts; the hole may occur any number of times. -/
@@ -604,5 +640,99 @@ theorem hits_periodic (Θ : List Ty) (C R : Ctx) (P : Term)
   obtain ⟨p, q, hq, hp⟩ := periodic Θ .o C R P
   have e : ∀ n, Hits (C.plug (itr R P n)) ↔ Ty.o ∈ tab Θ (C.plug (itr R P n)) := fun n => ⟨h n, fun h => sound_hits (der_of_tab h)⟩
   exact ⟨p, q, hq, fun n hn => (e _).trans ((hp n hn).trans (e n).symm)⟩
+
+/-- A common multiple of `1, …, M`. -/
+theorem common : ∀ M : Nat, ∃ q, 0 < q ∧ ∀ d, 0 < d → d ≤ M → d ∣ q
+  | 0 => ⟨1, Nat.one_pos, fun d h h' => absurd h (by omega)⟩
+  | M + 1 => by
+    obtain ⟨q, hq, h⟩ := common M
+    refine ⟨q * (M + 1), Nat.mul_pos hq (Nat.succ_pos _), fun d h1 h2 => ?_⟩
+    rcases Nat.lt_or_eq_of_le h2 with h3 | rfl
+    · exact Nat.dvd_trans (h d h1 (by omega)) (Nat.dvd_mul_right _ _)
+    · exact Nat.dvd_mul_left _ _
+
+/-- One preperiod and one period for all `Θ` with at most `N` types. -/
+theorem st_uniform (N : Nat) : ∃ q, 0 < q ∧ ∀ (Θ : List Ty) (R : Ctx) (P : Term), Θ.length ≤ N →
+    ∀ n, 2 ^ N ≤ n → st Θ (itr R P (n + q)) = st Θ (itr R P n) := by
+  obtain ⟨q, hq, hd⟩ := common (2 ^ N)
+  refine ⟨q, hq, fun Θ R P hΘ n hn => ?_⟩
+  have hp : 2 ^ Θ.length ≤ 2 ^ N := Nat.pow_le_pow_right (by decide) hΘ
+  obtain ⟨i, j, hij, hj, e⟩ := pigeon (2 ^ Θ.length) (fun n => st Θ (itr R P n)) fun _ _ => enc_lt _ _
+  have step : ∀ n, i ≤ n → st Θ (itr R P (n + (j - i))) = st Θ (itr R P n) := by
+    intro n hn
+    obtain ⟨d, rfl⟩ := Nat.le.dest hn
+    induction d with
+    | zero => rw [Nat.add_zero, show i + (j - i) = j by omega]; exact e.symm
+    | succ d ih =>
+      rw [show i + (d + 1) + (j - i) = (i + d + (j - i)) + 1 by omega]
+      exact st_plug Θ (ih (by omega)) R
+  have many : ∀ m n, i ≤ n → st Θ (itr R P (n + (j - i) * m)) = st Θ (itr R P n) := by
+    intro m
+    induction m with
+    | zero => intro n _; rfl
+    | succ m ih => intro n hn; rw [Nat.mul_succ, ← Nat.add_assoc, step _ (by omega), ih n hn]
+  obtain ⟨m, rfl⟩ := hd (j - i) (by omega) (by omega)
+  exact many m n (by omega)
+
+/-- **The same if `Θ` depends on `n`, with at most `N` types**: the stopping set is eventually periodic. -/
+theorem stops_bounded (N : Nat) (C R : Ctx) (P : Term)
+    (h : ∀ n, Stops (C.plug (itr R P n)) → ∃ Θ : List Ty, Θ.length ≤ N ∧ Ty.h ∈ tab Θ (C.plug (itr R P n))) :
+    EvPer fun n => Stops (C.plug (itr R P n)) := by
+  obtain ⟨q, hq, hs⟩ := st_uniform N
+  refine ⟨2 ^ N, q, hq, fun n hn => ⟨fun H => ?_, fun H => ?_⟩⟩
+  · obtain ⟨Θ, h1, h2⟩ := h _ H
+    rw [(table Θ).2.2, st_plug Θ (hs Θ R P h1 n hn) C, ← (table Θ).2.2] at h2
+    exact sound_stops (der_of_tab h2)
+  · obtain ⟨Θ, h1, h2⟩ := h _ H
+    rw [(table Θ).2.2, ← st_plug Θ (hs Θ R P h1 n hn) C, ← (table Θ).2.2] at h2
+    exact sound_stops (der_of_tab h2)
+
+/-! ## A number against its own copy -/
+
+section
+open Race Divide SteeredLoop ParityStack ParityReader ParitySwitch
+
+/-- The rule `x ↦ L O x`, the start `S (β K)`, and the context `[·] S ([·] S)`. -/
+def selfR : Ctx := .app (.tm S) (.app (.tm (J O)) .hole)
+def selfP : Term := S ⬝ (β ⬝ K)
+def selfC : Ctx := .app (.app .hole (.tm S)) (.app .hole (.tm S))
+
+theorem self_itr : ∀ n, itr selfR selfP n = num (Ok n) selfP
+  | 0 => rfl
+  | n + 1 => by show S ⬝ (J O ⬝ itr selfR selfP n) = _; rw [self_itr n]; rfl
+
+theorem self_zero (X : Term) (r : List Term) : ∃ v, Hd 24 (on (β ⬝ K ⬝ (S ⬝ (β ⬝ K) ⬝ X)) r) v ∧ hdK v = true := by
+  have h : ∃ v, Hd 24 (β ⬝ K ⬝ (S ⬝ (β ⬝ K) ⬝ X)) v ∧ hdK v = true := ⟨_, .of_runH rfl, rfl⟩
+  obtain ⟨v, h, hv⟩ := h
+  exact ⟨_, h.apps r, hdK_foldl r hv⟩
+
+/-- **The marker comes to the head for every `n`.** -/
+theorem self_hits (n : Nat) : Hits (selfC.plug (itr selfR selfP n)) := by
+  rw [self_itr]
+  obtain ⟨X, r, h⟩ := branch_le (β ⬝ K) selfP (Ok n) (Ok n) (Nat.le_refl _) S S []
+  rw [List.drop_length] at h
+  obtain ⟨v, h2, hv⟩ := self_zero X r
+  exact ⟨_, v, h.trans h2, hv⟩
+
+/-- Two different sizes, the smaller in front: an endless run. -/
+theorem self_off {i j : Nat} (h : i < j) : Endless (num (Ok i) selfP ⬝ S ⬝ (num (Ok j) selfP ⬝ S)) := by
+  obtain ⟨X, r, h1⟩ := branch_le (β ⬝ K) selfP (Ok i) (Ok j) (by rw [len_Ok, len_Ok]; omega) S S []
+  rw [len_Ok, List.drop_replicate, show j - i = (j - i - 1) + 1 by omega] at h1
+  obtain ⟨r', h2⟩ := at_half K O (num (Ok (j - i - 1)) selfP) X r
+  exact .of_hd (h1.trans h2) (endless_O.apps r')
+
+/-- **One rule, every `n` stops, and still no single `Θ` accepts all `n`.** -/
+theorem one_rule_unbounded (Θ : List Ty) : ¬ ∀ n, Ty.h ∈ tab Θ (selfC.plug (itr selfR selfP n)) := by
+  intro h
+  obtain ⟨i, j, hij, _, e⟩ := pigeon (2 ^ Θ.length) (fun k => st Θ (itr selfR selfP k)) fun _ _ => enc_lt _ _
+  have h1 := h i
+  rw [(table Θ).2.2] at h1
+  have e' : st Θ (itr selfR selfP i ⬝ S ⬝ (itr selfR selfP j ⬝ S)) = st Θ (selfC.plug (itr selfR selfP i)) := by
+    show _ = st Θ (itr selfR selfP i ⬝ S ⬝ (itr selfR selfP i ⬝ S))
+    rw [st_app, st_app Θ (itr selfR selfP j), ← show st Θ (itr selfR selfP i) = st Θ (itr selfR selfP j) from e, ← st_app, ← st_app]
+  rw [← e', ← (table Θ).2.2, self_itr, self_itr] at h1
+  exact (self_off hij).not_stops (sound_stops (der_of_tab h1))
+
+end
 
 end HeadTypes

@@ -46,8 +46,8 @@ it is, up to `l = 0`, the set of all `l` with `l + 1` prime.
   the relation is not semilinear in `k` and `l`, nothing follows for the set of terms that stop beyond what `Race` has: it is not
   a regular tree language.  No class of tree languages with counters, equality tests or copying is excluded.
 * For a fixed `k` the set of all `l` with `k + 1 ∣ l + 1` is periodic, and nothing is said about one number made by one rule in a
-  fixed context.  With codes that depend on the position, a family in one parameter can have any infinite set that contains `0`
-  as its stopping set (by the counter law with the gaps as codes; not formal), even one that is not computable.  So a stopping
+  fixed context.  With codes that depend on the position, a family in one parameter can have any infinite set as its stopping
+  set (by the counter law, with the gaps as codes and the least element in front; not formal), even one that is not computable.  So a stopping
   set of such a family that is not periodic is no sign of computing power.
 * Stopping is decidable on all these terms; nothing here shows that it is undecidable in general, and there is no claim about
   universality.

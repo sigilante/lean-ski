@@ -3676,3 +3676,35 @@ open Ski.Audit
 
 /-- info: 'HeadTypes.hits_periodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HeadTypes.hits_periodic
+
+-- HeadTypes, after the review: bounded length of Θ, races and a number against its copy need unboundedly many types
+#audit_clean
+  HeadTypes.no_der_I
+  HeadTypes.need_SK
+  HeadTypes.race_unbounded
+  HeadTypes.common
+  HeadTypes.st_uniform
+  HeadTypes.stops_bounded
+  HeadTypes.selfR
+  HeadTypes.selfP
+  HeadTypes.selfC
+  HeadTypes.self_itr
+  HeadTypes.self_zero
+  HeadTypes.self_hits
+  HeadTypes.self_off
+  HeadTypes.one_rule_unbounded
+
+/-- info: 'HeadTypes.need_SK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.need_SK
+
+/-- info: 'HeadTypes.race_unbounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.race_unbounded
+
+/-- info: 'HeadTypes.stops_bounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.stops_bounded
+
+/-- info: 'HeadTypes.self_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.self_hits
+
+/-- info: 'HeadTypes.one_rule_unbounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.one_rule_unbounded
