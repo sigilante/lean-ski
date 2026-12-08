@@ -209,6 +209,7 @@ import Ski.OneUnknown
 import Ski.SelfStop
 import Ski.CodedLetter
 import Ski.SameCopy
+import Ski.OldestFirst
 import Ski.Halve
 import Ski.NoGrowth
 import Ski.Invisible

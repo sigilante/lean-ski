@@ -2,7 +2,7 @@ import Ski.CodedLetter
 open Term HnfS
 
 /-!
-# One written copy of a program, called in every round while the number grows (UNIV-P4-FEEDBACK §135)
+# One written occurrence of a program, called in every round while the number grows (UNIV-P4-FEEDBACK §135)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §135; `notes/checks/univ/fb166_reuse.py`.
 
@@ -14,18 +14,24 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §135; `notes/checks/univ/fb166_reuse.py`.
 * **The bottom** (`bot_rule`): `bt e y` on the visitor `n = S S u`, `u = J C G`, of the base comes to `C (pk e y u) (G (pk e y u)) ⋯` in `32` steps, whatever lies below.  `pk e y u = S (rs e y u)` holds `y`.
 * **Numbers** (`Nx`): `Nx b k y` says what `y` does on **every** visitor `A`: in `26 k` steps it comes to `b G ⋯`, and `G` falls to `A` in `8 k` steps.  `Nx.next`: if `y` is a number `k`, then `xl (rs e y u)` is a number `k + 1`, on the same base.
   `index`: on a base `ba e C` the index is determined by the term.
-* **The interface** (`reach`).  Let `y` be a number `k` on the base `ba e C` and let `A` fall to `bt e z` in `p` steps.  Then `y A ⋯` comes to **`C (pk e z u) ⋯`** in `34 k + p + 42` steps.  The program `C` and the term `z` are arbitrary.  `data`: the program may be `q D` with data `D`; the base is then a fixed prefix on `D`.
+* **The interface** (`reach`).  Let `y` be a number `k` on the base `ba e C` and let `A` fall to `bt e z` in `p` steps.  Then `y A ⋯` comes to **`C (pk e z u) ⋯`** in `34 k + p + 42` steps.  The program `C` and the term `z` are arbitrary.
+  `reach_lit` gives what `C` gets in full: `C P (B P) ⋯` with `P = pk e z (J C B)`, where `B` is the term that the number has written and falls to `A`.  `round_lit`, `first_lit`: the same for a round and for the first call.  `data`: the program may be `q D` with data `D`; the base is then a fixed prefix on `D`.
 * **A program that goes on** (`pr_rule`, `round`).  `pr e` takes `S a` to `xl a A'` in `46` steps, and `A'` falls to `bt e (xl a)` in `6`.  So on the packet of a number `k` it makes the number `k + 1` and comes to the program in the base of the number, with the packet of `k + 1`, in `128 + 34 k` steps.
   Here the base may hold **any** program `C`.
 * **The closed loop** (`loop`, `closed`).  `st = ba S (pr S) (bt S (ba S (pr S)))` is pure S with `139` leaves and endless.  The `k`-th call of the program, counted from `0`, is at step `42 + 94 k + 17 k (k + 1)`, on the packet of a number `k`.
-* **Which copy is called** (`back_at`, `back_times`, `front_once`).  The start has two written copies of the program.  With the label `K` in one of them (`SelfStop.Run`: the label is replaced by the program when it comes to the head, which takes no step), the front copy is called exactly once, at step `42`, and
+* **Which copy is called** (`back_at`, `back_times`, `front_once`).  The start has two written copies of the program.  A step of S copies, so no occurrence in a term of the run is called twice; *the copy that is called* is meant by descent: the called term is a descendant of one occurrence in the start, which is what a label shows.  With the label `K` in one of them (`SelfStop.Run`: the label is replaced by the program when it comes to the head, which takes no step), the front copy is called exactly once, at step `42`, and
   **the copy in the base inside the bottom is called in every later round**.  `back_er`, `front_er`: without the label this is the head run of `st`, step for step.
 
-**What is new.**  In `SelfStop` and `Halve` each written copy of the program is called at most once, so the rounds are paid for in advance; here one copy serves all rounds but the first while the number grows.  Closed counters whose code is used again are not new:
-`SelfCount` (17 leaves), `ReturnBase` (26 leaves), `Register` (58 leaves, with a program slot in each letter and in the base).  New against these is the interface: the program in the base may be any term, it gets the number inside its first argument, and the next letter is put on by this program itself, so that another
-program in the same place could do something else with the number.
+**What is new.**  In `SelfStop` and `Halve` each written occurrence of the program has at most one called descendant, so the rounds are paid for in advance; here one occurrence has a called descendant in every round but the first, while the number grows.  That code is used again for ever is not new:
+* the closed counters `SelfCount` (17 leaves), `ReturnBase` (26 leaves) and `Register` (58 leaves, with a program slot in each letter and in the base);
+* `SelfWrite.loop`: a code written once in the start is called in every round on the whole new state and writes the next layer itself;
+* `OpenLetter.open_nest`: an arbitrary code gets the whole state as its first argument, for every depth;
+* `RaceRound.loop`: a race in every round, with a verdict that does not change.
 
-**What this is not.**  There is no decision here and no exit: the number is carried and made larger, it is not read, and no step depends on it but the length of the round.  The numbers of the loop are not literal words of letters; they hold wrappers from earlier rounds, and are numbers by what they do (`Nx`).
+So neither "any program", nor "it gets the number in its first argument", nor "it puts on the next letter itself" is new by itself.  New are: the program stands in the base of a number and is fetched by a fall through what the number writes; the packet holds the number not yet run; the law of the
+round holds for any program `C` in the base; and it is proved which occurrence is called.
+
+**What this is not.**  That the number has one letter more in each round is due to the program `pr`, not to the place it stands in: another program there is called on the packet and may do anything.  There is no decision here and no exit: the number is carried and made larger, it is not read, and no step depends on it but the length of the round.  The numbers of the loop are not literal words of letters; they hold wrappers from earlier rounds, and are numbers by what they do (`Nx`).
 The labels tell the two written copies apart; that a term equal to the program comes to the head at no other step is not claimed.  Nothing is said about universality.
 -/
 
@@ -112,6 +118,15 @@ theorem reach {e e' C y z A : Term} {k p : Nat} (h : Nx (ba e C) k y) (hA : Fall
   obtain ⟨r', h4⟩ := bot_rule e' z C B w r₃
   exact ⟨_, _ :: r', (((h1.trans h2).trans h3).trans h4).cast (by omega)⟩
 
+/-- **What the program gets, in full**: the packet with `u = J C B`, and `B` on the packet as second entry; `B` is what the number has written, and falls to `A`. -/
+theorem reach_lit {e e' C y z A : Term} {k p : Nat} (h : Nx (ba e C) k y) (hA : Falls p A (bt e' z)) (r : List Term) :
+    ∃ B r', Falls (8 * k) B A ∧ Hd (34 * k + p + 42) (on (y ⬝ A) r) (on (C ⬝ pk e' z (J C ⬝ B) ⬝ (B ⬝ pk e' z (J C ⬝ B))) r') := by
+  obtain ⟨B, r₁, hG, h1⟩ := h A r
+  obtain ⟨r₂, h2⟩ := base_rule e C B r₁
+  obtain ⟨w, r₃, h3⟩ := (hG.trans hA) (J C ⬝ B) _ r₂
+  obtain ⟨r', h4⟩ := bot_rule e' z C B w r₃
+  exact ⟨B, r', hG, (((h1.trans h2).trans h3).trans h4).cast (by omega)⟩
+
 /-- **The index is determined by the term**, on a base of this kind. -/
 theorem index {e C y : Term} {k k' : Nat} (h : Nx (ba e C) k y) (h' : Nx (ba e C) k' y) : k = k' := by
   have at' : ∀ {k}, Nx (ba e C) k y → ∃ v, Hd (34 * k + 10) (y ⬝ K) v ∧ hdS v = false := fun {k} h => by
@@ -147,10 +162,23 @@ theorem round {e C z : Term} {k : Nat} (h : Nx (ba e C) k z) (u : Term) (r : Lis
   let ⟨u', r', h2⟩ := reach (h.next e u) (fall_vs e _) r₁
   ⟨u', r', h.next e u, (h1.trans h2).cast (by omega)⟩
 
+/-- The round with what the program gets in full. -/
+theorem round_lit {e C z : Term} {k : Nat} (h : Nx (ba e C) k z) (u : Term) (r : List Term) : ∃ B r', Falls (8 * (k + 1)) B (vs e (xl (rs e z u))) ∧
+    Hd (128 + 34 * k) (on (pr e ⬝ pk e z u) r) (on (C ⬝ pk e (xl (rs e z u)) (J C ⬝ B) ⬝ (B ⬝ pk e (xl (rs e z u)) (J C ⬝ B))) r') :=
+  let ⟨r₁, h1⟩ := pr_rule e (rs e z u) r
+  let ⟨B, r', hB, h2⟩ := reach_lit (h.next e u) (fall_vs e _) r₁
+  ⟨B, r', hB, (h1.trans h2).cast (by omega)⟩
+
 /-- **The first call**: a base with the program `C` on the bottom of any `z`. -/
 theorem first (e e' C z : Term) (r : List Term) : ∃ u r', Hd 42 (on (ba e C ⬝ bt e' z) r) (on (C ⬝ pk e' z u) r') :=
   let ⟨u, r', h⟩ := reach (Nx.zero (ba e C)) (Falls.refl (bt e' z)) r
   ⟨u, r', h.cast (by omega)⟩
+/-- The first call with what the program gets in full. -/
+theorem first_lit (e e' C z : Term) (r : List Term) : ∃ r',
+    Hd 42 (on (ba e C ⬝ bt e' z) r) (on (C ⬝ pk e' z (J C ⬝ bt e' z) ⬝ (bt e' z ⬝ pk e' z (J C ⬝ bt e' z))) r') :=
+  let ⟨_, h1⟩ := base_rule e C (bt e' z) r
+  let ⟨r', h2⟩ := bot_rule e' z C (bt e' z) _ _
+  ⟨r', h1.trans h2⟩
 /-- **A program with data**: the base is a fixed prefix on `D`, and `q` gets `D` and the packet. -/
 theorem data (e e' q D z : Term) (r : List Term) : ba e (q ⬝ D) = S ⬝ (S ⬝ (J e ⬝ (S ⬝ S))) ⬝ (S ⬝ (S ⬝ S ⬝ (q ⬝ D))) ∧
     ∃ u r', Hd 42 (on (S ⬝ (S ⬝ (J e ⬝ (S ⬝ S))) ⬝ (S ⬝ (S ⬝ S ⬝ (q ⬝ D))) ⬝ bt e' z) r) (on (q ⬝ D ⬝ pk e' z u) r') :=
