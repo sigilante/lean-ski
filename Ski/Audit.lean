@@ -8820,6 +8820,7 @@ open Ski.Audit
   CounterTransfer.te
   CounterTransfer.te_later
   CounterTransfer.Sys.transfer
+  CounterTransfer.Sys.to_call
   CounterTransfer.word
   CounterTransfer.steps
   CounterTransfer.rep_true
@@ -8831,6 +8832,7 @@ open Ski.Audit
   CounterTransfer.Tr.trans
   CounterTransfer.sys_marks
   CounterTransfer.calls
+  CounterTransfer.at_call
   CounterTransfer.at_empty
   CounterTransfer.units
   CounterTransfer.hdm
@@ -8838,6 +8840,18 @@ open Ski.Audit
   CounterTransfer.hdm_S
   CounterTransfer.on_inj
   CounterTransfer.Tr.only
+  CounterTransfer.before
+  CounterTransfer.calls_before
+  CounterTransfer.B_en
+  CounterTransfer.more
+  CounterTransfer.er_on
+  CounterTransfer.cb_pure
+  CounterTransfer.pt_pure
+  CounterTransfer.erase
+  CounterTransfer.er_A
+  CounterTransfer.er_B
+  CounterTransfer.er_start
+  CounterTransfer.same_run
   CounterTransfer.count_word
   CounterTransfer.Run.then
   CounterTransfer.one
@@ -8846,6 +8860,7 @@ open Ski.Audit
   CounterTransfer.calls_C
   CounterTransfer.calls_P
   CounterTransfer.calls_all
+  CounterTransfer.pr_unique
   CounterTransfer.units_unique
   CounterTransfer.cn
   CounterTransfer.Pn
@@ -8915,6 +8930,21 @@ open Ski.Audit
 /-- info: 'CounterTransfer.control' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CounterTransfer.control
 
+/-- info: 'CounterTransfer.at_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.at_call
+
+/-- info: 'CounterTransfer.same_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.same_run
+
+/-- info: 'CounterTransfer.calls_before' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_before
+
+/-- info: 'CounterTransfer.more' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.more
+
+/-- info: 'CounterTransfer.pr_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.pr_unique
+
 /-- info: 'CounterTransfer.closed' depends on axioms: [propext] -/
 #guard_msgs in #print axioms CounterTransfer.closed
 
@@ -8935,13 +8965,17 @@ open Ski.Audit
   TakeUnits.pop
   TakeUnits.first
   TakeUnits.take
+  TakeUnits.take_once
   TakeUnits.take_call
   TakeUnits.take_kc
   TakeUnits.Un
   TakeUnits.tps
   TakeUnits.takes
+  TakeUnits.un_more
   TakeUnits.put_kc
   TakeUnits.sizes
+  TakeUnits.tps_size
+  TakeUnits.un_unique
 
 /-- info: 'TakeUnits.pop' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TakeUnits.pop
@@ -8957,6 +8991,15 @@ open Ski.Audit
 
 /-- info: 'TakeUnits.takes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TakeUnits.takes
+
+/-- info: 'TakeUnits.take_once' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TakeUnits.take_once
+
+/-- info: 'TakeUnits.un_more' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.un_more
+
+/-- info: 'TakeUnits.un_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.un_unique
 
 /-- info: 'TakeUnits.put_kc' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TakeUnits.put_kc

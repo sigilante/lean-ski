@@ -10,19 +10,23 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §174, §175; `notes/checks/univ/fb227_exact.
 With the two texts `cb` (82 leaves) and `pt` (6 leaves) in the places of `c` and `P`, the start is a term over `S` if `q` is, with `188 + 33 a + 6 b` leaves besides `q` (`start_pure`, `start_size`).
 
 * **THE LOOP** (`loop`).  For all `a`, `b`, `q` the run from the start comes to `q` after exactly `501 + 781 a + 78 a² + 128 b` steps.
-* **THE CALLS IN THEIR ORDER, IN ONE RUN** (`calls`).  With marks in the two places: `cb`, written once, in the base of the first store, is called `a + 1` times; then `pt`, written once, in the end letter, is called exactly `a + b` times; then `q`.
-  A mark at the head is replaced by its text, and the steps are those of `loop`.  The order is determined by the start (`Tr.only`).  With the inert exit `I` there are no further calls (`calls_all`, one mark at a time).
+* **THE CALLS IN THEIR ORDER, IN ONE RUN** (`calls`).  With marks in the two places: `cb`, written once, in the base of the first store, is called `a + 1` times; then the marked copy of `pt`, the one in the place of `P` in the end letter, is called exactly `a + b` times; then `q`.
+  (The same six leaves `S g` also occur in other texts of the start; those are not counted.)  A mark at the head is replaced by its text.  This marked run, whole or in part, is the run of `loop` (`same_run`, for `q` over `S`).
+  The order is determined by the start (`Tr.only`), and there are no other calls before `q` (`calls_before`).  With the inert exit `I` there are none after it either (`calls_all`, one mark at a time).
 * **One round** (`round`): `cb` is called on a packet, takes one letter off the first store, puts one unit on the second and starts the loader `bt`, which fetches `cb` again from the base (`fetch`).
+* **At every call** (`at_call`): call `i + 1` of `cb` is on a packet with a pair whose first side has `i` letters less and whose second side is `B q b` under `i` more units.
 * **When the first store is empty** (`at_empty`), at call `a + 1` of `cb` and before any call of `pt`, the packet holds a pair whose first side is the empty store and whose second side is `B q b` under `a` more units.
-  What that means: the last visitor, started on this pair alone, calls `pt` `a + b` times and is then at `q` (`units`).  For the bottom `I` the number `a + b` is determined by the pair (`units_unique`).
+  What that means: the last visitor, started on this pair alone, calls `pt` `a + b` times and is then at `q` (`units`).  The number of units is determined by the pair, with both sides, for all terms (`pr_unique`; for the bottom `I` also the sum `a + b`, `units_unique`).
 * **The packet that keeps both sides** (`opens`, `open_all`).  The program `pgm R = S g (cv R)`, for any `R`, opens the packet of the loader: it starts `R` on a holder `op R y n` that gives EVERY visitor to the pair `y`.
-* **Units are counted, not rounds** (`control`): with rounds that put no unit on, the same start has `a + 1` calls of the program and only `b` calls of `pt`.
+* **Units are counted, not rounds**: `pt` is called once at a unit (`at_unit`) and not at a join or a reader (`passes_lu`), so the walk counts the units of the pair (`units`).  For comparison (`control`): with rounds that put no unit on, the same start has `a + 1` calls of the program and only `b` calls of `pt`.
 * **A program writes the unit** (`put_unit`) on any term, in 2 steps.
 
 **What this is not.**
+* **The counts are up to the first arrival at `q`.**  If `q` runs on, `cb` and `pt` may be called again: `Start K I (en ⬝ q) a b` is `Start K I q a (b + 1)` (`more`).  Only for an inert `q` are they all the calls (`calls_all`).
 * The second store is walked through by ONE visitor, which calls the same text at every unit.  Nothing here takes a unit off after a transfer and goes on with the rest by another visitor; `TakeUnits` does so for another unit and a given store.
 * The units of the rounds do not lie next to each other: between them are the joins that the rounds leave, and the visitor passes them.  `Pr` describes this; the second side is not the literal term `B q (a + b)`.
-* The first store has one special letter at its bottom, with the exit in it, the same for all `a` and `b`.  The last of the `a + 1` calls of `cb` finds the store empty.
+  The unit is written on the whole pair, and the old pair, with its longer first store, stays inside the new one.  `Pr` says which side a visitor reaches, not that anything is erased.
+* The first store has one special letter at its bottom, with the text of the last visitor in it (the exit `q` is at the bottom of the second store), the same for all `a` and `b`.  The last of the `a + 1` calls of `cb` finds the store empty.
 * `pt` stands inside the text `dt pt` of the last visitor.  This text is called more often, also where no unit is, and it decides that `pt` is called at a unit only; its calls are not counted here.
 * The loop has one fixed plan: no state, no choice by the program except that the store is empty, no way back from the second store to the first.
 * `K` and `I` are marks: `step?` has rules for them, and runs in the sense of `Hd` stop there.  No term of `S` alone is shown to stop.
@@ -281,6 +285,17 @@ theorem Sys.transfer (s : Sys cb c p G) (Z : Term) : ∀ (a j : Nat) {q : Term},
     obtain ⟨q', r₂, hq, h2⟩ := round (nu_A c p a).ln h n x r₁
     obtain ⟨q'', n', x', r₃, hq', h3⟩ := s.transfer Z a (j + 1) hq r₂
     exact ⟨q'', n', x', r₃, by rwa [show j + (a + 1) = j + 1 + a by omega], s.to (s.pre h1 (s.tr (s.cC _) (s.pre h2 h3))) rfl (by simp only [te]; omega)⟩
+/-- The same up to any call: after `i` rounds, with `k` letters left. -/
+theorem Sys.to_call (s : Sys cb c p G) (Z : Term) (k : Nat) : ∀ (i j : Nat) {q : Term}, Pr Z j (A c p (k + i)) q → ∀ r, ∃ m q' n x r', Pr Z (j + i) (A c p k) q' ∧
+    G (List.replicate i true) m (on (bt ⬝ q) r) (on c (pq q' n :: x :: r'))
+  | 0, j, q, h, r => by
+    obtain ⟨n, x, r₁, h1⟩ := fetch (nu_A c p k) h.side r
+    exact ⟨_, q, n, x, r₁, h, s.hd h1⟩
+  | i + 1, j, q, h, r => by
+    obtain ⟨n, x, r₁, h1⟩ := fetch (nu_A c p (k + i + 1)) h.side r
+    obtain ⟨q', r₂, hq, h2⟩ := round (nu_A c p (k + i)).ln h n x r₁
+    obtain ⟨m, q'', n', x', r₃, hq', h3⟩ := s.to_call Z k i (j + 1) hq r₂
+    exact ⟨_, q'', n', x', r₃, by rwa [show j + (i + 1) = j + 1 + i by omega], s.pre h1 (s.tr (s.cC _) (s.pre h2 h3))⟩
 /-- All calls in order: first those of the program in the base, then those of `pt`. -/
 def word (a b : Nat) : List Bool := List.replicate (a + 1) true ++ List.replicate (a + b) false
 def steps (a b : Nat) : Nat := 501 + 781 * a + 78 * (a * a) + 128 * b
@@ -319,8 +334,12 @@ theorem Tr.trans {T l n t v} (h : Tr T l n t v) : ∀ {l' m w}, Tr T l' m v w �
   | cC h1 _ ih => intro l' m w h'; rw [Nat.add_assoc]; exact .cC h1 (ih h')
   | cP h1 _ ih => intro l' m w h'; rw [Nat.add_assoc]; exact .cP h1 (ih h')
 theorem sys_marks (T : Term) : Sys T K I (Tr T) := ⟨.hd, fun h h' => h.trans h', fun _ => .cC (n := 0) (m := 0) (.refl _) (.hd (.refl _)), fun _ => .cP (n := 0) (m := 0) (.refl _) (.hd (.refl _))⟩
-/-- **THE COUNT AND THE ORDER, IN ONE RUN**: the one written program `a + 1` times, then `pt` exactly `a + b` times, then `q`; as many steps as the closed start. -/
+/-- **THE COUNT AND THE ORDER, IN ONE RUN**: up to the first arrival at `q`, the one written program is called `a + 1` times, then the marked copy of `pt` exactly `a + b` times.  It is the run of `loop` (`same_run`).  If `q` runs on, there may be more calls after that (`more`). -/
 theorem calls (q : Term) (a b : Nat) : ∃ i r', Tr cb (word a b) (steps a b) (Start K I q a b) (on (q ⬝ vw I i) r') := (sys_marks cb).run q a b []
+/-- **Every call of the program**: call `i + 1` is on a packet that holds a pair `q'`, with `k` of the `k + i` letters on the first side and the second side under `i` units; before it there are `i` calls of the program and none of `pt`. -/
+theorem at_call (q : Term) (k i b : Nat) : ∃ m q' n x r', Pr (B q b) i (A K I k) q' ∧ Tr cb (List.replicate i true) m (Start K I q (k + i) b) (on K (pq q' n :: x :: r')) := by
+  obtain ⟨m, q', n, x, r', h, h'⟩ := (sys_marks cb).to_call (B q b) k i 0 (.nil _) []
+  exact ⟨m, q', n, x, r', by rwa [Nat.zero_add] at h, h'⟩
 /-- **The moment when the first store is empty**: call `a + 1` of the program; `pt` not yet called; the packet holds a pair `q'` with the empty store and the second side under `a` units. -/
 theorem at_empty (q : Term) (a b : Nat) : ∃ q' n x r', Pr (B q b) a (A K I 0) q' ∧ Tr cb (List.replicate a true) (te a 0) (Start K I q a b) (on K (pq q' n :: x :: r')) := by
   obtain ⟨q', n, x, r', h, h'⟩ := (sys_marks cb).transfer (B q b) a 0 (.nil _) []
@@ -392,6 +411,79 @@ theorem Tr.only {T l n t v} (h : Tr T l n t v) : ∀ {l' n' v'}, Tr T l' n' t v'
     | cC e1 e2 =>
       obtain rfl := Nat.le_antisymm (hd_le h1 e1 (hdm_S ((hdm_on _ K).trans rfl))) (hd_le e1 h1 (hdm_S ((hdm_on _ I).trans rfl)))
       have := congrArg hdm (hd_same h1 e1); rw [hdm_on, hdm_on] at this; cases this
+theorem before {T l n t v} (h : Tr T l n t v) : ∀ {l' n' v'}, Tr T l' n' t v' → n' < n → l' <+: l := by
+  induction h with
+  | hd h =>
+    intro l' n' v' h' hn
+    cases h' with
+    | hd => exact List.nil_prefix
+    | cC e _ => have := hd_le h e (hdm_S ((hdm_on _ K).trans rfl)); omega
+    | cP e _ => have := hd_le h e (hdm_S ((hdm_on _ I).trans rfl)); omega
+  | cC h1 _ ih =>
+    intro l' n' v' h' hn
+    cases h' with
+    | hd => exact List.nil_prefix
+    | cC e1 e2 =>
+      obtain rfl := Nat.le_antisymm (hd_le h1 e1 (hdm_S ((hdm_on _ K).trans rfl))) (hd_le e1 h1 (hdm_S ((hdm_on _ K).trans rfl)))
+      obtain rfl := on_inj (d := K) (fun _ _ h => nomatch h) _ _ (hd_same h1 e1)
+      exact List.cons_prefix_cons.mpr ⟨rfl, ih e2 (by omega)⟩
+    | cP e1 e2 =>
+      obtain rfl := Nat.le_antisymm (hd_le h1 e1 (hdm_S ((hdm_on _ I).trans rfl))) (hd_le e1 h1 (hdm_S ((hdm_on _ K).trans rfl)))
+      have := congrArg hdm (hd_same h1 e1); rw [hdm_on, hdm_on] at this; cases this
+  | cP h1 _ ih =>
+    intro l' n' v' h' hn
+    cases h' with
+    | hd => exact List.nil_prefix
+    | cP e1 e2 =>
+      obtain rfl := Nat.le_antisymm (hd_le h1 e1 (hdm_S ((hdm_on _ I).trans rfl))) (hd_le e1 h1 (hdm_S ((hdm_on _ I).trans rfl)))
+      obtain rfl := on_inj (d := I) (fun _ _ h => nomatch h) _ _ (hd_same h1 e1)
+      exact List.cons_prefix_cons.mpr ⟨rfl, ih e2 (by omega)⟩
+    | cC e1 e2 =>
+      obtain rfl := Nat.le_antisymm (hd_le h1 e1 (hdm_S ((hdm_on _ K).trans rfl))) (hd_le e1 h1 (hdm_S ((hdm_on _ I).trans rfl)))
+      have := congrArg hdm (hd_same h1 e1); rw [hdm_on, hdm_on] at this; cases this
+/-- **No other calls before `q`**: the calls of a marked run that is shorter than the whole one are a beginning of `word a b`, for every `q`. -/
+theorem calls_before (q : Term) {a b l n v} (h : Tr cb l n (Start K I q a b) v) (hn : n < steps a b) : l <+: word a b :=
+  let ⟨_, _, h'⟩ := calls q a b; before h' h hn
+theorem B_en (q : Term) : ∀ b, B (en ⬝ q) b = B q (b + 1)
+  | 0 => rfl
+  | b + 1 => by show en ⬝ B (en ⬝ q) b = en ⬝ B q (b + 1); rw [B_en q b]
+/-- **The counts are up to the first arrival at the exit, not totals.**  The start with the exit `en q` is the start with `b + 1` units on `q`: up to `en q` there are `a + b` calls of `pt`, up to `q` one more, in the same run. -/
+theorem more (q : Term) (a b : Nat) : (∃ i r', Tr cb (word a b) (steps a b) (Start K I (en ⬝ q) a b) (on (en ⬝ q ⬝ vw I i) r')) ∧
+    ∃ i r', Tr cb (word a (b + 1)) (steps a (b + 1)) (Start K I (en ⬝ q) a b) (on (q ⬝ vw I i) r') := by
+  refine ⟨calls _ a b, ?_⟩
+  have : Start K I (en ⬝ q) a b = Start K I q a (b + 1) := by unfold Start; rw [B_en]
+  rw [this]; exact calls q a (b + 1)
+
+/-! ### The marked run is the run of the closed start -/
+theorem er_on (C u : Term) : ∀ (r : List Term) (t : Term), er C u (on t r) = on (er C u t) (r.map (er C u))
+  | [], _ => rfl
+  | x :: r, t => er_on C u r (t ⬝ x)
+theorem cb_pure : PureS cb := closed.1
+theorem pt_pure : PureS pt := by repeat constructor
+theorem erase {l n t v} (h : Tr cb l n t v) : Hd n (er cb pt t) (er cb pt v) := by
+  induction h with
+  | hd h => exact er_hd pt h
+  | cC h _ ih =>
+    have h1 := er_hd (C := cb) pt h
+    rw [er_on] at h1 ih; rw [er_pure pt cb_pure] at ih; exact h1.trans ih
+  | cP h _ ih =>
+    have h1 := er_hd (C := cb) pt h
+    rw [er_on] at h1 ih; rw [er_pure pt pt_pure] at ih; exact h1.trans ih
+theorem er_A : ∀ a, er cb pt (A K I a) = A cb pt a
+  | 0 => rfl
+  | a + 1 => by
+    show er cb pt (StackTable.mu (A K I a)) = StackTable.mu (A cb pt a)
+    rw [← er_A a]; rfl
+theorem er_B (q : Term) : ∀ b, er cb pt (B q b) = B (er cb pt q) b
+  | 0 => rfl
+  | b + 1 => by show en ⬝ er cb pt (B q b) = _; rw [er_B q b]; rfl
+theorem er_start (q : Term) (a b : Nat) : er cb pt (Start K I q a b) = Start cb pt (er cb pt q) a b := by
+  show bt ⬝ (S ⬝ (T3 ⬝ er cb pt (A K I a)) ⬝ er cb pt (B q b)) = _
+  rw [er_A, er_B]; rfl
+/-- **THE MARKED RUN IS THE RUN OF THE CLOSED START**: every marked run from the start, whole or partial, is the run of `Start cb pt q a b` with as many steps, if the texts are put for the marks everywhere; `q` is a term over `S`. -/
+theorem same_run {q : Term} (hq : PureS q) {a b l n v} (h : Tr cb l n (Start K I q a b) v) : Hd n (Start cb pt q a b) (er cb pt v) := by
+  have := erase h; rwa [er_start, er_pure pt hq] at this
+
 theorem count_word (a b : Nat) : (word a b).count true = a + 1 ∧ (word a b).count false = a + b := by
   constructor <;> simp [word, List.count_append, List.count_replicate]
 
@@ -413,6 +505,26 @@ theorem calls_all (a b : Nat) : (∀ {m n v}, Run cb m n (Start K pt I a b) v �
   obtain ⟨i', r', h'⟩ := calls_P I a b
   exact ⟨fun k => (h.stuck (ReturnBase.hdS_eq r (I ⬝ vw pt i)) (ReturnBase.hdK_eq r (I ⬝ vw pt i)) k).1, fun k => (h'.stuck (ReturnBase.hdS_eq r' (I ⬝ vw K i')) (ReturnBase.hdK_eq r' (I ⬝ vw K i')) k).1⟩
 
+/-- **The pair determines the number of units, the first side and the literal second side**, for all terms.  So the count belongs to the pair and not to a visitor. -/
+theorem pr_unique {Z y q : Term} {j : Nat} (h : Pr Z j y q) : ∀ {Z' y' j'}, Pr Z' j' y' q → j = j' ∧ y = y' ∧ Z = Z' := by
+  induction h with
+  | nil Y =>
+    intro Z' y' j' h'
+    generalize e : hl Y Z = t at h'
+    cases h' with
+    | nil Y' => simp only [hl, Term.app.injEq, true_and] at e; exact ⟨rfl, e.1, e.2⟩
+    | cons n u _ => simp [hl, en, T3] at e
+  | @cons j y q n u _ ih =>
+    intro Z' y' j' h'
+    generalize e : en ⬝ ut lu (op (rnd lu) q n) y u = t at h'
+    cases h' with
+    | nil Y' => simp [hl, en, T3] at e
+    | @cons j₁ _ q₁ n₁ u₁ h₁ =>
+      simp only [ut, op, FirstReader.re, hl, Term.app.injEq, true_and] at e
+      obtain ⟨⟨e1, _⟩, e2, _⟩ := e
+      subst e1
+      obtain ⟨a, _, c⟩ := ih h₁
+      exact ⟨by rw [a], e2, c⟩
 /-- **One count**: for the inert bottom `I` the number of units is determined by the term. -/
 theorem units_unique {q' y y' : Term} {a b a' b' : Nat} (h : Pr (B I b) a y q') (h' : Pr (B I b') a' y' q') : a + b = a' + b' := by
   have key : ∀ {a b y}, Pr (B I b) a y q' → ∃ n r, Run pt (a + b) n (on (q' ⬝ vw K S) []) (on (I ⬝ vw K S) r) := by

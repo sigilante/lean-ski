@@ -10,13 +10,13 @@ In `CounterTransfer` one visitor walks through the second store and calls the sa
 
 * **The written unit** `kc N`, 8 leaves on any `N`.  A closed program writes it on any term in 6 steps (`put_kc`).  The text `tp M` (27 leaves on `M`), brought by a visitor, takes it and sends a new visitor with `M` to `N`, in 71 steps (`take_kc`).
 * **The unit of a pop** `tk bt N y u`.  The reader `vt G h` leaves it: at a letter `mu y` it calls `G` on it (`pop`).  It is a pair: visitors that call their first argument go to `y` (`first`).  The text `tp M` takes it in 152 steps (`take`).
-* **AGAIN AND AGAIN** (`takes`): from any store of `m` units of both kinds, in any order, one run: `m` texts take one unit each, and then `q` gets a visitor with the text that is left.  So with `tps M (m + k)` against `m` units, `k` texts are left.
+* **AGAIN AND AGAIN** (`takes`): from any store of `m` units of both kinds, in any order, one run: `m` texts take one unit each, and then `q` gets a visitor with the text that is left.  So with `tps M (m + k)` against `m` units, `k` texts are left.  For the bottom `I` the number `m` is determined by the store (`un_unique`).
 
 **What this is not.**
 * The units are given, or written one by one by programs.  No loop makes them: no closed program is known that starts the reader `vt` on a pair that holds it, and `kc` in the place of the unit `en` of `CounterTransfer` is not shown to work (by hand it does not, §176).
 * The store of `takes` is given to the run.  Nothing here transfers a number and then takes from it.
 * The program `tps M m` is `m` texts, one inside the other.  It is used up, and no program is fetched again.
-* A store with more units than the program has texts is not treated.
+* With fewer texts than units the rest of the store gets the visitor with `M` (`un_more`); nothing is said about what `M` does there.
 * Nothing is said about universality.
 -/
 
@@ -29,7 +29,7 @@ open TruePop hiding rest_rule
 open StackTable (mu fm)
 open FirstReader (Pk hl re at_letter)
 open LastingPair (cv wk ck hl_second)
-open CounterTransfer (bt)
+open CounterTransfer (bt hdm_S hdm_on on_inj)
 
 /-- The reader; `G` is what it calls on the new pair. -/
 def vt (G h : Term) : Term := FirstReader.vb (S ⬝ (S ⬝ (S ⬝ G)) ⬝ (S ⬝ h))
@@ -56,7 +56,7 @@ theorem first {κ : Nat} {V : Term} (hV : Pk κ V) (G N y u : Term) (r : List Te
   have h1 : Hd 1 (tk G N y u ⬝ V) (re y (vt G N) u ⬝ V ⬝ (S ⬝ N ⬝ bb G N y u ⬝ V)) := .of_runH rfl
   obtain ⟨r₂, h2⟩ := hV.hold y (nn u ⬝ (vt G N ⬝ nn u)) (_ :: r)
   exact ⟨r₂, ((h1.apps r).trans h2).cast (by omega)⟩
-/-- **ONE UNIT TAKEN**, from a unit of a pop, with the loader `CounterTransfer.bt` in it: the text is called once (after 94 steps) and starts a NEW visitor, with the text `M` and a holder `e`, on `N`. -/
+/-- **ONE UNIT TAKEN**, from a unit of a pop, with the loader `CounterTransfer.bt` in it: the text is called once, after 94 steps (`take_once`), and starts a NEW visitor, with the text `M` and a holder `e`, on `N`. -/
 theorem take (N y u M i : Term) (r : List Term) : ∃ e r', Hd 152 (on (tk bt N y u ⬝ cv (wk (tp M) i)) r) (on (N ⬝ cv (wk M e)) r') := by
   have h : ∃ e l, Hd 152 (tk bt N y u ⬝ cv (wk (tp M) i)) (on (N ⬝ cv (wk M e)) l) := ⟨_, [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
   obtain ⟨e, l, h⟩ := h
@@ -65,6 +65,12 @@ theorem take (N y u M i : Term) (r : List Term) : ∃ e r', Hd 152 (on (tk bt N 
 theorem take_call (N y u P i : Term) (r : List Term) : ∃ r', Hd 94 (on (tk bt N y u ⬝ cv (wk P i)) r) (on P r') := by
   have h : ∃ l, Hd 94 (tk bt N y u ⬝ cv (wk P i)) (on P l) := ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
+/-- In the whole take the text is called exactly once: a run with the mark `K` in its place. -/
+theorem take_once (N y u M i : Term) : ∃ e r', Run (tp M) 1 152 (tk bt N y u ⬝ cv (wk K i)) (on (N ⬝ cv (wk M e)) r') := by
+  have h : ∃ l e l', Hd 94 (tk bt N y u ⬝ cv (wk K i)) (on K l) ∧ Hd 58 (on (tp M) l) (on (N ⬝ cv (wk M e)) l') :=
+    ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], _, [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl, .of_runH rfl⟩
+  obtain ⟨l, e, l', h1, h2⟩ := h
+  exact ⟨e, l', .call h1 (ReturnBase.hdK_eq l K) (by rw [unl_on]; exact .hd h2)⟩
 /-- The same from a written unit. -/
 theorem take_kc (N M i : Term) (r : List Term) : ∃ e r', Hd 71 (on (kc N ⬝ cv (wk (tp M) i)) r) (on (N ⬝ cv (wk M e)) r') := by
   have h : ∃ e l, Hd 71 (kc N ⬝ cv (wk (tp M) i)) (on (N ⬝ cv (wk M e)) l) := ⟨_, [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
@@ -106,6 +112,8 @@ theorem takes {q B : Term} {m : Nat} (h : Un q m B) (M : Term) : ∀ (k : Nat) (
     obtain ⟨r₁, h1⟩ := hl_second Y _ _ r
     obtain ⟨n', e', r₂, h2⟩ := ih k i r₁
     exact ⟨_, e', r₂, h1.trans h2⟩
+/-- Fewer texts than units: what is left of the store gets the visitor with `M`. -/
+theorem un_more {C B : Term} {m' : Nat} (h : Un C m' B) (M i : Term) (r : List Term) : ∃ n e r', Hd n (on (B ⬝ cv (wk (tps M m') i)) r) (on (C ⬝ cv (wk M e)) r') := takes h M 0 i r
 /-- A program writes the unit on any term. -/
 theorem put_kc (M q : Term) (r : List Term) : ∃ r', Hd 6 (on (U S (U T3 (U (S ⬝ S ⬝ S) M)) ⬝ q) r) (on (M ⬝ kc q) r') := by
   have h : ∃ l, Hd 6 (U S (U T3 (U (S ⬝ S ⬝ S) M)) ⬝ q) (on (M ⬝ kc q) l) := ⟨[_, _, _], .of_runH rfl⟩
@@ -114,4 +122,19 @@ theorem sizes (M q : Term) : TransferLoop.sz (tp M) = 27 + TransferLoop.sz M ∧
   constructor
   · simp only [tp, cv, ck, U, T3, g, TransferLoop.sz]; omega
   · simp only [kc, T3, TransferLoop.sz]; omega
+theorem tps_size (m : Nat) : TransferLoop.sz (tps S m) = 27 * m + 1 := by
+  induction m with
+  | zero => rfl
+  | succ m ih => show TransferLoop.sz (tp (tps S m)) = _; rw [(sizes _ S).1, ih]; omega
+/-- For the bottom `I` the number of units is determined by the store. -/
+theorem un_unique {B : Term} {m m' : Nat} (h : Un I m B) (h' : Un I m' B) : m = m' := by
+  obtain ⟨n, e, r, h1⟩ := takes h S m' S []
+  obtain ⟨n', e', r', h2⟩ := takes h' S m S []
+  rw [Nat.add_comm m' m] at h2
+  obtain rfl := Nat.le_antisymm (hd_le h1 h2 (hdm_S ((hdm_on r' (I ⬝ _)).trans rfl))) (hd_le h2 h1 (hdm_S ((hdm_on r (I ⬝ _)).trans rfl)))
+  have h3 := on_inj (d := I) (fun _ _ h => nomatch h) (cv (wk (tps S m') e) :: r) (cv (wk (tps S m) e') :: r') (hd_same h1 h2)
+  have h4 := (List.cons.inj h3).1
+  simp only [cv, wk, Term.app.injEq, true_and] at h4
+  have := congrArg TransferLoop.sz h4.1
+  rw [tps_size, tps_size] at this; omega
 end TakeUnits
