@@ -401,7 +401,9 @@ import Ski.OneUnknown
 import Ski.SelfStop
 import Ski.CodedLetter
 import Ski.SameCopy
+import Ski.PushPop
 import Ski.Halve
+import Ski.Handover
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono
@@ -6497,3 +6499,277 @@ open Ski.Audit
 
 /-- info: 'SameCopy.front_er' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SameCopy.front_er
+-- Handover: the written word becomes the next base in one run; what stands in the place of tau; the base that comes back through the word (UNIV-P4-FEEDBACK §134, §136)
+#audit_clean
+  Handover.hb
+  Handover.hand
+  Handover.first_call
+  Handover.drives_mid
+  Handover.mem_front
+  Handover.selects
+  Handover.cw_append
+  Handover.codes_append
+  Handover.codes_rep
+  Handover.not_last
+  Handover.one_run
+  Handover.serves
+  Handover.to_base
+  Handover.seat
+  Handover.unt
+  Handover.unt_on
+  Handover.Log
+  Handover.lb
+  Handover.lb_unt
+  Handover.lb_hdS
+  Handover.lb_step
+  Handover.lb_hd
+  Handover.Log.er
+  Handover.tail1
+  Handover.ats
+  Handover.one_tau
+  Handover.mk
+  Handover.Ok
+  Handover.mk_red
+  Handover.mk_st
+  Handover.Ok.st
+  Handover.Ok.hd
+  Handover.ok_free
+  Handover.Ok.part
+  Handover.no_bare
+  Handover.ff
+  Handover.Wr
+  Handover.Db
+  Handover.write_D
+  Handover.layer
+  Handover.reach
+  Handover.supply
+  Handover.be
+  Handover.be_rule
+  Handover.cycle
+  Handover.cycles
+  Handover.closed
+  Handover.bts
+  Handover.one_be
+  Handover.be_er
+  Handover.calls_base
+
+/-- info: 'Handover.hand' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.hand
+
+/-- info: 'Handover.first_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.first_call
+
+/-- info: 'Handover.drives_mid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.drives_mid
+
+/-- info: 'Handover.selects' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.selects
+
+/-- info: 'Handover.one_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_run
+
+/-- info: 'Handover.serves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.serves
+
+/-- info: 'Handover.seat' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.seat
+
+/-- info: 'Handover.Log.er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.Log.er
+
+/-- info: 'Handover.one_tau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_tau
+
+/-- info: 'Handover.no_bare' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.no_bare
+
+/-- info: 'Handover.supply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.supply
+
+/-- info: 'Handover.cycles' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.cycles
+
+/-- info: 'Handover.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.closed
+
+/-- info: 'Handover.one_be' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_be
+
+/-- info: 'Handover.be_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.be_er
+
+/-- info: 'Handover.calls_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.calls_base
+
+/-! ## PushPop: push, read and pop a symbol -/
+
+#audit_clean
+  PushPop.ly
+  PushPop.ly_rule
+  PushPop.fall_ly
+  PushPop.xc
+  PushPop.sl
+  PushPop.sym_rule
+  PushPop.hold
+  PushPop.dl
+  PushPop.dummy_rule
+  PushPop.Nu
+  PushPop.Ln
+  PushPop.Nu.zero
+  PushPop.Nu.ln
+  PushPop.Nu.of_nx
+  PushPop.Ln.sym
+  PushPop.Ln.dummy
+  PushPop.rest_ly
+  PushPop.Nu.rest
+  PushPop.syms
+  PushPop.nu_syms
+  PushPop.reach
+  PushPop.push
+  PushPop.push_rule
+  PushPop.arrive
+  PushPop.rd
+  PushPop.rd_rule
+  PushPop.second
+  PushPop.read
+  PushPop.read_syms
+  PushPop.read_zero
+  PushPop.pop
+  PushPop.pop_rule
+  PushPop.pop_run
+  PushPop.Cr
+  PushPop.Cs
+  PushPop.half
+  PushPop.half'
+  PushPop.round
+  PushPop.first
+  PushPop.tp
+  PushPop.ts
+  PushPop.tp_succ
+  PushPop.tp_ge
+  PushPop.ts_succ
+  PushPop.Nk
+  PushPop.loop
+  PushPop.loop_sym
+  PushPop.st
+  PushPop.closed
+  PushPop.call_K
+  PushPop.call_K2
+  PushPop.once
+  PushPop.progB
+  PushPop.progF
+  PushPop.popB
+  PushPop.popF
+  PushPop.prog_at
+  PushPop.prog_times
+  PushPop.pop_at
+  PushPop.pop_times
+  PushPop.goes_on
+  PushPop.prog_first
+  PushPop.prog_once
+  PushPop.pop_first
+  PushPop.pop_once
+  PushPop.pure_Cs
+  PushPop.pure_pop
+  PushPop.progB_er
+  PushPop.progF_er
+  PushPop.popB_er
+  PushPop.popF_er
+  PushPop.nn_nt
+  PushPop.hidden
+  PushPop.hidden_packet
+  PushPop.shown
+  PushPop.kp
+  PushPop.repair_write
+  PushPop.repair_read
+
+/-- info: 'PushPop.sym_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.sym_rule
+
+/-- info: 'PushPop.Ln.sym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.Ln.sym
+
+/-- info: 'PushPop.Ln.dummy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.Ln.dummy
+
+/-- info: 'PushPop.Nu.rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.Nu.rest
+
+/-- info: 'PushPop.reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.reach
+
+/-- info: 'PushPop.push_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.push_rule
+
+/-- info: 'PushPop.arrive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.arrive
+
+/-- info: 'PushPop.read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.read
+
+/-- info: 'PushPop.read_syms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.read_syms
+
+/-- info: 'PushPop.read_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.read_zero
+
+/-- info: 'PushPop.pop_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_rule
+
+/-- info: 'PushPop.pop_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_run
+
+/-- info: 'PushPop.half' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.half
+
+/-- info: 'PushPop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.round
+
+/-- info: 'PushPop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.loop
+
+/-- info: 'PushPop.loop_sym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.loop_sym
+
+/-- info: 'PushPop.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.closed
+
+/-- info: 'PushPop.prog_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.prog_at
+
+/-- info: 'PushPop.prog_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.prog_times
+
+/-- info: 'PushPop.prog_once' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.prog_once
+
+/-- info: 'PushPop.pop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_at
+
+/-- info: 'PushPop.pop_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_times
+
+/-- info: 'PushPop.pop_once' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_once
+
+/-- info: 'PushPop.progB_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PushPop.progB_er
+
+/-- info: 'PushPop.popB_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PushPop.popB_er
+
+/-- info: 'PushPop.hidden' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.hidden
+
+/-- info: 'PushPop.hidden_packet' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.hidden_packet
+
+/-- info: 'PushPop.shown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.shown
+
+/-- info: 'PushPop.repair_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.repair_write
+
+/-- info: 'PushPop.repair_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.repair_read
+

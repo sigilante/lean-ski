@@ -4,7 +4,7 @@ open Term HnfS
 /-!
 # Letters with a chosen code: a word that carries programs, as a list for the growing number (UNIV-P4-FEEDBACK §134)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §134; `notes/checks/univ/fb164_coded.py`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §134; `notes/checks/univ/fb164_coded.py`, `fb165_written.py`.  The written word as the next base: `Handover`.
 
 **Setting.**  As in `SelfStop`: plain head reduction, `Hd n t t'` is a run of `n` head steps, `on t r` is `t` applied to the list `r`.  `J e = S (S S e)`, `wl N` is the letter that writes, `Cp` the program with `38` leaves.
 A **word** `wd t cs` has one letter `S (J c ·)` for each code `c` in the list `cs`, outermost first, on the bottom `t`.  This is the form in which numbers write (`OwnRacer`, `Rac`), here with the codes explicit.
@@ -13,18 +13,18 @@ A **word** `wd t cs` has one letter `S (J c ·)` for each code `c` in the list `
 * **The letter** (`write_c`, `write_cs`).  `wc c N = wl (th c N)` writes one letter with the code `th c N`, in `20` steps.  `cw b cs` is a number with a list of codes on the base `b`.  On `S (J ν M)` it comes to `b` with the literal word `wd (S (J ν M)) (codes b cs)`,
   in `20` steps for each letter.  Each code in `codes b cs` is `th c N` for a `c` in `cs` and some `N` (`codes_th`).
 * **A program puts this letter on any term** (`put_rule`): `put c M n` goes to `M (wc c n) ⋯` in `13` steps, literally.  `Cc c` is `Cp` with `wc c` for `wl`, with `49` leaves besides `c` (`size_Cc`).  `Nm b m s O` is a number with a free count `s` of steps.
-  `round_c`: on a number `m` whose base has a list of codes, `Cc c` calls the code of letter `m + 3`, in `100 + s + 8 m` steps, and the next number has `m + 1` letters and the count `s + 33`.  Started on the base itself this is `100 + 41 m` (`round_41`).
+  `round_c`: on a number `m` whose base has a list of codes, `Cc c` calls the code of letter `m + 3`, in `100 + s + 8 m` steps, and the next number has `m + 1` letters and the count `s + 33`.  With the count `s = 33 m`, which is that of a number made from the base by `m` such rounds, this is `100 + 41 m` (`round_41`); only the single round is stated, not the loop.
   `next_writes`: the letter that this next number writes first has the code `th c O`.
 * **A word as a base** (`bw A = S tau A`, a closed prefix on `A`).  `word_le`, `word_gt`: run on a written word with `b ≥ 1` letters on `t`, a word `A` with `a ≥ 1` letters on `s` comes to `t` at step `8 b + 5` if `b ≤ a`, and to `s` at step `8 a + 9` if `a < b`.
   The codes do not matter, and `s`, `t` are arbitrary.
 * **The list in a word** (`roundW`).  With the base `bw A` the round of `Cp` with the number `m` calls the code of letter `m + 2` of `A` on the number `m + 1`, in `82 + 34 m` steps.  All codes and the bottom of `A` are arbitrary.  `called`: if that code is `th c N`, then `c` is on the number
   at step `88 + 34 m`.  `Cc_called` is the same for the program `Cc c`.
-* **A word of coded letters drives the loop** (`drives`, `drives_out`).  If `A` has the codes `th Cp N`, with any `N` in each letter, then `Cp` is on a number `i` at step `17 i² + 71 i`, for every `i` with `i + 2 ≤` the number of letters.  If the bottom is `S u`, then `u` comes to the head
+* **A word of coded letters drives the loop** (`drives`, `drives_out`).  If `A` has the codes `th Cp N`, with any `N` in each letter, then `Cp` is on a number `i` at step `17 i² + 71 i`, for every `i` with `i + 2 ≤` the number of letters.  The first and the last letter are never called; `Handover.drives_mid` asks nothing of them.  If the bottom is `S u`, then `u` comes to the head
   in the next round.
-* **Such a word is what a number writes** (`written_drives`): for `cs` all `Cp`, the word that `cw b cs` hands to its base is of this kind, with the visitor at its bottom, so `Cp` on the base `bw` of it makes the same calls.
+* **Such a word is what a number writes** (`written_drives`): for `cs` all `Cp`, the word that `cw b cs` hands to its base is of this kind, with the visitor at its bottom, so `Cp` on the base `bw` of it makes the same calls.  The bound `i + 2 ≤ n` is not sharp: the visitor `S (J ν M)` is a letter of the word too, so there is one call more (`Handover.one_run`).  For the same reason the exit of `drives_out` is not the end of the loop on a written word: there `J ν M` stands in the place of `u`.
 
-**What this is not.**  No run here hands the word over: that a number writes the word, and that the word can be a base, are separate runs, joined only by the statement that the term is the same.  In the first run the base `b` gets the word as an argument; no `b` is given that keeps it and starts `Cp` on it.
-No program writes itself: `c` is a part of `Cc c`, so `Cc c` does not put letters with the code `Cc c` in this way, and the word with the codes `th Cp N` is written by a number that is given.  As in `SelfStop`, each letter serves at most one round.
+**What this is not.**  In this file no run hands the word over: that a number writes the word, and that the word can be a base, are separate runs, joined only by the statement that the term is the same.  A base that hands it over takes two steps (`Handover.hand`), and then it is one run (`Handover.one_run`).
+No program writes itself: `c` is a part of `Cc c`, so `Cc c` does not put letters with the code `Cc c` in this way, and the word with the codes `th Cp N` is written by a number that is given.  The number `m` calls letter `m + 2` (`roundW`), so different rounds call different letters; which written copies serve is in `Handover.serves`.
 There is no tape machine here, no rule that depends on a symbol, and no Collatz map.  Steps say that a term stands at the head then, not that it does so for the first time.  Nothing is said about universality.
 -/
 
