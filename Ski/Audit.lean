@@ -389,6 +389,7 @@ import Ski.OpenLetter
 import Ski.SelfWrite
 import Ski.Travel
 import Ski.Register
+import Ski.EvenOdd
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -4914,3 +4915,116 @@ open Ski.Audit
 
 /-- info: 'Register.for_b' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Register.for_b
+
+-- EvenOdd: the branch on even or odd, the machine as S with one further rule (UNIV-P4-FEEDBACK §124)
+#audit_clean
+  EvenOdd.T
+  EvenOdd.y
+  EvenOdd.tower_step
+  EvenOdd.y_shift
+  EvenOdd.tower_run
+  EvenOdd.on_snoc
+  EvenOdd.y_front
+  EvenOdd.y_odd
+  EvenOdd.y_even
+  EvenOdd.y_odd_two
+  EvenOdd.y_even_two
+  EvenOdd.B
+  EvenOdd.branch_rule
+  EvenOdd.branch_state
+  EvenOdd.branch_run
+  EvenOdd.on_on
+  EvenOdd.branch_odd
+  EvenOdd.branch_even
+  EvenOdd.branch_zero
+  EvenOdd.branch_even_any
+  EvenOdd.lp
+  EvenOdd.lp_endless
+  EvenOdd.Fam
+  EvenOdd.fam_odd
+  EvenOdd.fam_even
+  EvenOdd.parity_hits
+  EvenOdd.parity_stops
+  EvenOdd.pure_T
+  EvenOdd.pure_lp
+  EvenOdd.fam_SK
+  EvenOdd.sz_T
+  EvenOdd.sz_lp
+  EvenOdd.sz_Fam
+  EvenOdd.A
+  EvenOdd.aon
+  EvenOdd.Go
+  EvenOdd.Gos
+  EvenOdd.Re
+  EvenOdd.tr
+  EvenOdd.Re.tr
+  EvenOdd.noX
+  EvenOdd.Re.uniq
+  EvenOdd.Rl
+  EvenOdd.Re.on
+  EvenOdd.Re.on_inv
+  EvenOdd.Go.sim
+  EvenOdd.Gos.sim
+  EvenOdd.simulate
+  EvenOdd.simulate_atom
+  EvenOdd.aT
+  EvenOdd.ay
+  EvenOdd.ay_shift
+  EvenOdd.abs_tower
+
+/-- info: 'EvenOdd.tower_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.tower_run
+
+/-- info: 'EvenOdd.y_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_odd
+
+/-- info: 'EvenOdd.y_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_even
+
+/-- info: 'EvenOdd.y_odd_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_odd_two
+
+/-- info: 'EvenOdd.y_even_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_even_two
+
+/-- info: 'EvenOdd.branch_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.branch_rule
+
+/-- info: 'EvenOdd.branch_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_state
+
+/-- info: 'EvenOdd.branch_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_run
+
+/-- info: 'EvenOdd.branch_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_odd
+
+/-- info: 'EvenOdd.branch_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_even
+
+/-- info: 'EvenOdd.branch_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_zero
+
+/-- info: 'EvenOdd.lp_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.lp_endless
+
+/-- info: 'EvenOdd.parity_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.parity_hits
+
+/-- info: 'EvenOdd.parity_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.parity_stops
+
+/-- info: 'EvenOdd.fam_SK' does not depend on any axioms -/
+#guard_msgs in #print axioms EvenOdd.fam_SK
+
+/-- info: 'EvenOdd.Go.sim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.Go.sim
+
+/-- info: 'EvenOdd.simulate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.simulate
+
+/-- info: 'EvenOdd.simulate_atom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.simulate_atom
+
+/-- info: 'EvenOdd.abs_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.abs_tower
