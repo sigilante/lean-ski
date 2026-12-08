@@ -16,13 +16,17 @@ with `Q = S (S (S (S S) (S S)))`.  A list of blocks is a program for one bit, wh
 (`K0 K1 C0 C1 E0`: last block and bit).  The 15 transitions and the 3 first blocks are evaluated by
 the kernel with the pattern variables and the tail free, as in `ParityReader`.
 
-**Main theorems.**  `switch`: every program is read to its end, and the gap of a cell `e` after it is
-`gap last bit` (`18`/`29` after `keep`, `55`/`12` after `flip`, `49` after `clear`).
+**Main theorems**, for every tail `V` of the reader (any terms, also none).  `switch`: every nonempty
+program is read to its end, and the gap of a cell `e` after it is `gap last bit` (`18`/`29` after `keep`, `55`/`12` after `flip`, `49` after `clear`).
 `switch_keep`: after `p ++ [keep]` the gap of `e` is `29` if the bit computed by `p` is `1`, and `18`
-if it is `0`.  `switch_keep_hr`: the same on real head reduction, for a pure-S tail.
+if it is `0`.  `switch_keep_hr`: the same on real head reduction, for a pure-S tail.  `bit_spec`: the
+bit is the parity of the `flip`s after the last `clear`.
 
-**Not covered.**  The paths of the head (only gaps are stated); starts other than the reader's own;
-any claim about memory beyond one bit.
+**Not covered.**  Programs that go on after the probe: `e` is read at the end only, and nothing is
+said about the stack after it (computed, not proved here: after `keep e keep` the next `e` has gap
+`49`, so `e` does not preserve the state).  The paths of the head, and probes other than `e` and
+`e e`.  Starts other than the reader's own.  Output that depends on the bit, memory beyond one bit,
+universality.
 -/
 
 namespace ParitySwitch
@@ -195,19 +199,12 @@ theorem E0_clear (y : Term) : rdW fuel (E0 y) (blk .clear) =
 
 /-! ## The three first blocks -/
 
-/-- The stack after the block of `o`, from the start. -/
-def res1 (o : Op) (V1 V2 V3 V4 V5 V6' : Term) : List Term :=
-  ((runW fuel (V6 V1 V2 V3 V4 V5 V6') (blk o)).map (·.2.2)).getD []
+/-- The stack after the block of `o`, from the start with no tail. -/
+def res1 (o : Op) : List Term := ((runW fuel [] (blk o)).map (·.2.2)).getD []
 
-theorem first_keep (V1 V2 V3 V4 V5 V6' : Term) : ∃ ts,
-    runW fuel (V6 V1 V2 V3 V4 V5 V6') (blk .keep) =
-      some (18, ts, unK0 (res1 .keep V1 V2 V3 V4 V5 V6')) := ⟨_, rfl⟩
-theorem first_flip (V1 V2 V3 V4 V5 V6' : Term) : ∃ ts,
-    runW fuel (V6 V1 V2 V3 V4 V5 V6') (blk .flip) =
-      some (18, ts, unC1 (res1 .flip V1 V2 V3 V4 V5 V6')) := ⟨_, rfl⟩
-theorem first_clear (V1 V2 V3 V4 V5 V6' : Term) : ∃ ts,
-    runW fuel (V6 V1 V2 V3 V4 V5 V6') (blk .clear) =
-      some (18, ts, unE0 (res1 .clear V1 V2 V3 V4 V5 V6')) := ⟨_, rfl⟩
+theorem first_keep : ∃ ts, runW fuel [] (blk .keep) = some (18, ts, unK0 (res1 .keep)) := ⟨_, rfl⟩
+theorem first_flip : ∃ ts, runW fuel [] (blk .flip) = some (18, ts, unC1 (res1 .flip)) := ⟨_, rfl⟩
+theorem first_clear : ∃ ts, runW fuel [] (blk .clear) = some (18, ts, unE0 (res1 .clear)) := ⟨_, rfl⟩
 
 /-! ## States and the induction -/
 
@@ -278,22 +275,22 @@ theorem trans_prog : ∀ (p : List Op) {o : Op} {b : Bool} {st : List Term}, St 
     exact ⟨_, _, hr.append hr', hs'⟩
 
 /-- The first instruction, from the reader's start. -/
-theorem first (o : Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) :
-    ∃ ts st, Run (V6 V1 V2 V3 V4 V5 V6' ++ R) (blk o) 18 ts st ∧ St o (act o false) st := by
+theorem first (o : Op) (V : List Term) :
+    ∃ ts st, Run V (blk o) 18 ts st ∧ St o (act o false) st := by
   cases o
-  · obtain ⟨ts, h⟩ := first_keep V1 V2 V3 V4 V5 V6'
-    exact ⟨_, _, (runW_sound h).append_tail R, St_K0 _ _⟩
-  · obtain ⟨ts, h⟩ := first_flip V1 V2 V3 V4 V5 V6'
-    exact ⟨_, _, (runW_sound h).append_tail R, St_C1 _ _⟩
-  · obtain ⟨ts, h⟩ := first_clear V1 V2 V3 V4 V5 V6'
-    exact ⟨_, _, (runW_sound h).append_tail R, St_E0 _ _⟩
+  · obtain ⟨ts, h⟩ := first_keep
+    exact ⟨_, _, (runW_sound h).append_tail V, St_K0 _ _⟩
+  · obtain ⟨ts, h⟩ := first_flip
+    exact ⟨_, _, (runW_sound h).append_tail V, St_C1 _ _⟩
+  · obtain ⟨ts, h⟩ := first_clear
+    exact ⟨_, _, (runW_sound h).append_tail V, St_E0 _ _⟩
 
 /-- **Every nonempty program, from the reader's start**: it is read to its end, and the state is
 that of its last instruction and its bit. -/
-theorem state (o : Op) (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) :
-    ∃ ts st, Run (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (o :: p)) 18 ts st ∧
+theorem state (o : Op) (p : List Op) (V : List Term) :
+    ∃ ts st, Run V (prog (o :: p)) 18 ts st ∧
       St (lastOp o p) (bit (o :: p)) st := by
-  obtain ⟨ts, s, hr, hs⟩ := first o V1 V2 V3 V4 V5 V6' R
+  obtain ⟨ts, s, hr, hs⟩ := first o V
   obtain ⟨ts', s', hr', hs'⟩ := trans_prog p hs
   exact ⟨_, _, hr.extend hr', hs'⟩
 
@@ -329,16 +326,16 @@ theorem probes {o : Op} {b : Bool} {st : List Term} (h : St o b st) :
     exact ⟨probe (st := E0 y) rfl J, probe (st := E0 y) rfl J⟩
   · exact h.elim
 
-/-- **The switch.**  For every nonempty program `o :: p` and every tail `[V₁, …, V₆] ++ R` (any
+/-- **The switch.**  For every nonempty program `o :: p` and every tail `V` (any
 terms): the reader reads the whole tape of the program, and after *the* run (unique by `Run.det`) a
 cell `e` is read with gap `gap last bit`, and a second `e` with gap `gap2 last bit`.  This is a
 statement about the marker machine; `switch_hr` and `switch_keep_hr` are about head reduction. -/
-theorem switch (o : Op) (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) :
-    (∃ t₀ ts st, Run (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (o :: p)) t₀ ts st) ∧
-    ∀ t₀ ts st, Run (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (o :: p)) t₀ ts st →
+theorem switch (o : Op) (p : List Op) (V : List Term) :
+    (∃ t₀ ts st, Run V (prog (o :: p)) t₀ ts st) ∧
+    ∀ t₀ ts st, Run V (prog (o :: p)) t₀ ts st →
       (∃ s, ReadsW st [e] [gap (lastOp o p) (bit (o :: p))] s) ∧
       (∃ s, ReadsW st [e, e] [gap (lastOp o p) (bit (o :: p)), gap2 (lastOp o p) (bit (o :: p))] s) := by
-  obtain ⟨ts, st, h, hs⟩ := state o p V1 V2 V3 V4 V5 V6' R
+  obtain ⟨ts, st, h, hs⟩ := state o p V
   refine ⟨⟨_, _, _, h⟩, ?_⟩
   intro t₀ ts' st' h'
   obtain ⟨-, -, rfl⟩ := Run.det h' h
@@ -389,6 +386,27 @@ theorem bit_noclear (p : List Op) (h : Op.clear ∉ p) : bit p = decide (flips p
   rw [bitFrom_noclear p false h]
   cases decide (flips p % 2 = 1) <;> rfl
 
+/-- **The bit of every program**: either there is no `clear` and the bit is the parity of the number
+of `flip`s, or it is the parity of the number of `flip`s after the last `clear`. -/
+theorem bit_spec : ∀ p : List Op,
+    (Op.clear ∉ p ∧ bit p = decide (flips p % 2 = 1)) ∨
+    ∃ a q, p = a ++ .clear :: q ∧ Op.clear ∉ q ∧ bit p = decide (flips q % 2 = 1) := by
+  have key : ∀ p : List Op, Op.clear ∉ p ∨ ∃ a q, p = a ++ .clear :: q ∧ Op.clear ∉ q := by
+    intro p
+    induction p with
+    | nil => exact Or.inl (by simp)
+    | cons o p ih =>
+      rcases ih with h | ⟨a, q, rfl, hq⟩
+      · cases o with
+        | keep => exact Or.inl (by simp [h])
+        | flip => exact Or.inl (by simp [h])
+        | clear => exact Or.inr ⟨[], p, rfl, h⟩
+      · exact Or.inr ⟨o :: a, q, rfl, hq⟩
+  intro p
+  rcases key p with h | ⟨a, q, rfl, hq⟩
+  · exact Or.inl ⟨h, bit_noclear p h⟩
+  · exact Or.inr ⟨a, q, rfl, hq, by rw [bit_clear, bit_noclear q hq]⟩
+
 theorem lastOp_snoc : ∀ (p : List Op) (o o' : Op), lastOp o (p ++ [o']) = o'
   | [], _, _ => rfl
   | a :: p, _, o' => lastOp_snoc p a o'
@@ -400,8 +418,8 @@ theorem bit_keep (p : List Op) : bit (p ++ [.keep]) = bit p := by
 
 /-- **The bit is read out.**  For every program `p`, after `p` and one `keep` the gap of `e` is `29`
 if the bit of `p` is `1`, and `18` if it is `0`. -/
-theorem switch_keep (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) :
-    ∃ t₀ ts st, Run (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (p ++ [.keep])) t₀ ts st ∧
+theorem switch_keep (p : List Op) (V : List Term) :
+    ∃ t₀ ts st, Run V (prog (p ++ [.keep])) t₀ ts st ∧
       ∃ s, ReadsW st [e] [if bit p then 29 else 18] s := by
   obtain ⟨o, q, hq⟩ : ∃ o q, p ++ [Op.keep] = o :: q := by
     cases p with
@@ -411,7 +429,7 @@ theorem switch_keep (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) :
     cases p with
     | nil => cases hq; rfl
     | cons a p => cases hq; exact lastOp_snoc p _ .keep
-  obtain ⟨ts, st, h, hs⟩ := state o q V1 V2 V3 V4 V5 V6' R
+  obtain ⟨ts, st, h, hs⟩ := state o q V
   rw [← hq, bit_keep, hl] at hs
   rw [← hq] at h
   refine ⟨_, _, _, h, ?_⟩
@@ -424,12 +442,12 @@ theorem switch_keep (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term) :
 at which the combinator `K`, put at the end of the tape of the program, first reaches the head of
 `Rdr (tape K) V₁ ⋯` (`Ski.Fuel.step?`).  With one more cell `e` before `K`, the first arrival is at
 `N + gap last bit`. -/
-theorem switch_hr (o : Op) (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term)
-    (hV : ∀ v ∈ V6 V1 V2 V3 V4 V5 V6' ++ R, PureS v) :
-    ∃ N, FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (o :: p))) N ∧
-      FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (o :: p) ++ [e]))
+theorem switch_hr (o : Op) (p : List Op) (V : List Term)
+    (hV : ∀ v ∈ V, PureS v) :
+    ∃ N, FirstK (hr V (prog (o :: p))) N ∧
+      FirstK (hr V (prog (o :: p) ++ [e]))
         (N + gap (lastOp o p) (bit (o :: p))) := by
-  obtain ⟨ts, st, h, hs⟩ := state o p V1 V2 V3 V4 V5 V6' R
+  obtain ⟨ts, st, h, hs⟩ := state o p V
   obtain ⟨s, hp⟩ := (probes hs).1
   have hw : ∀ c ∈ prog (o :: p) ++ [e], PureS c := by
     intro c hc
@@ -442,12 +460,12 @@ theorem switch_hr (o : Op) (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List T
 
 /-- **The bit is read out, on head reduction**: after `p` and one `keep`, the cell `e` delays the
 first arrival of `K` by `29` steps if the bit of `p` is `1`, and by `18` if it is `0`. -/
-theorem switch_keep_hr (p : List Op) (V1 V2 V3 V4 V5 V6' : Term) (R : List Term)
-    (hV : ∀ v ∈ V6 V1 V2 V3 V4 V5 V6' ++ R, PureS v) :
-    ∃ N, FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (p ++ [.keep]))) N ∧
-      FirstK (hr (V6 V1 V2 V3 V4 V5 V6' ++ R) (prog (p ++ [.keep]) ++ [e]))
+theorem switch_keep_hr (p : List Op) (V : List Term)
+    (hV : ∀ v ∈ V, PureS v) :
+    ∃ N, FirstK (hr V (prog (p ++ [.keep]))) N ∧
+      FirstK (hr V (prog (p ++ [.keep]) ++ [e]))
         (N + if bit p then 29 else 18) := by
-  obtain ⟨t₀, ts, st, h, s, hp⟩ := switch_keep p V1 V2 V3 V4 V5 V6' R
+  obtain ⟨t₀, ts, st, h, s, hp⟩ := switch_keep p V
   have hw : ∀ c ∈ prog (p ++ [.keep]) ++ [e], PureS c := by
     intro c hc
     rcases List.mem_append.mp hc with h | h
