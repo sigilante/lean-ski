@@ -377,6 +377,7 @@ import Ski.NoLetter
 import Ski.Successor
 import Ski.AddrStack
 import Ski.SteeredLoop
+import Ski.Race
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3292,3 +3293,120 @@ open Ski.Audit
 
 /-- info: 'SteeredLoop.passenger' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SteeredLoop.passenger
+
+-- UNIV-P4-FEEDBACK §88: two numbers that run each other; no finite table for a marker; add and subtract one in constant time; a round that returns
+#audit_clean
+  Race.L
+  Race.letter
+  Race.num
+  Race.two
+  Race.race_le
+  Race.race_lt
+  Race.base
+  Race.branch_le
+  Race.branch_lt
+  Race.Endless
+  Race.Endless.hd
+  Race.Endless.apps
+  Race.Endless.of_hd
+  Race.Endless.not_firstK
+  Race.hdS_pure
+  Race.hnf_of_none
+  Race.endless_of_bot
+  Race.O
+  Race.pure_O
+  Race.endless_O
+  Race.Sk
+  Race.A
+  Race.B
+  Race.marker_yes
+  Race.marker_no
+  Race.marker_iff
+  Race.SK
+  Race.SK.of_pure
+  Race.sk_num
+  Race.pigeon
+  Race.no_table
+  Race.no_table_K
+  Race.INC
+  Race.DEC
+  Race.INC_tape
+  Race.DEC_tape
+  Race.inc
+  Race.dec
+  Race.dec_half
+  Race.dec_zero
+  Race.dec_half_zero
+  Race.dd
+  Race.dd_tape
+  Race.R
+  Race.R_eq
+  Race.T
+  Race.T_succ
+  Race.T_zero
+  Race.repair
+  Race.repair_zero
+  Race.dec_T
+  Race.visit
+  Race.reach
+  Race.C
+  Race.EC
+  Race.M
+  Race.toSS
+  Race.over
+  Race.pair
+  Race.odd
+  Race.even
+  Race.pure_dd
+  Race.pure_num
+
+/-- info: 'Race.letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.letter
+
+/-- info: 'Race.race_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.race_le
+
+/-- info: 'Race.race_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.race_lt
+
+/-- info: 'Race.branch_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.branch_le
+
+/-- info: 'Race.branch_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.branch_lt
+
+/-- info: 'Race.endless_O' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.endless_O
+
+/-- info: 'Race.marker_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.marker_iff
+
+/-- info: 'Race.marker_no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.marker_no
+
+/-- info: 'Race.no_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.no_table
+
+/-- info: 'Race.no_table_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.no_table_K
+
+/-- info: 'Race.inc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.inc
+
+/-- info: 'Race.dec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.dec
+
+/-- info: 'Race.dec_half' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.dec_half
+
+/-- info: 'Race.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.visit
+
+/-- info: 'Race.reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.reach
+
+/-- info: 'Race.odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.odd
+
+/-- info: 'Race.even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.even
