@@ -188,6 +188,7 @@ import Ski.SteeredLoop
 import Ski.Race
 import Ski.Divide
 import Ski.HeadTypes
+import Ski.SlotToll
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift

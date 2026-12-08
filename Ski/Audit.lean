@@ -380,6 +380,7 @@ import Ski.SteeredLoop
 import Ski.Race
 import Ski.Divide
 import Ski.HeadTypes
+import Ski.SlotToll
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3708,3 +3709,130 @@ open Ski.Audit
 
 /-- info: 'HeadTypes.one_rule_unbounded' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HeadTypes.one_rule_unbounded
+
+-- UNIV-P4-FEEDBACK §97, §100: the count law, the toll of a slot, unknowns in slots and opaque probes
+#audit_clean
+  SlotToll.Lf
+  SlotToll.LT
+  SlotToll.hd
+  SlotToll.args
+  SlotToll.St
+  SlotToll.st
+  SlotToll.stp
+  SlotToll.Run
+  SlotToll.st_app
+  SlotToll.Run.trans
+  SlotToll.stp_S
+  SlotToll.Run.heads
+  SlotToll.Run.stuck
+  SlotToll.Run.rest
+  SlotToll.has
+  SlotToll.cnt
+  SlotToll.cnt_nil
+  SlotToll.cnt_cons
+  SlotToll.cnt_append
+  SlotToll.cnt_le_length
+  SlotToll.cnt_args
+  SlotToll.count_step
+  SlotToll.three
+  SlotToll.has_args
+  SlotToll.blocked
+  SlotToll.leaves
+  SlotToll.is
+  SlotToll.has_is
+  SlotToll.is_false
+  SlotToll.after
+  SlotToll.Lt
+  SlotToll.one
+  SlotToll.letter
+  SlotToll.toll
+  SlotToll.exit_toll
+  SlotToll.er
+  SlotToll.tm
+  SlotToll.tm_st
+  SlotToll.stp_tm
+  SlotToll.Run.toHd
+  SlotToll.lift
+  SlotToll.lab
+  SlotToll.er_lab
+  SlotToll.lab_leaves
+  SlotToll.cover
+  SlotToll.price
+  SlotToll.cut
+  SlotToll.price_letter
+  SlotToll.Sig
+  SlotToll.two_closed
+  SlotToll.sig_blocks
+  SlotToll.sig_takes
+  SlotToll.free_first
+  SlotToll.free_second
+  SlotToll.var
+  SlotToll.sub
+  SlotToll.Occ
+  SlotToll.sub_congr
+  SlotToll.args_sub
+  SlotToll.sub_run
+  SlotToll.sub_run_st
+  SlotToll.asg
+  SlotToll.asg_ne
+  SlotToll.asg_not
+  SlotToll.asg_map
+  SlotToll.at1
+  SlotToll.handed
+  SlotToll.ln
+  SlotToll.ln_in
+  SlotToll.sub_free
+  SlotToll.Free
+  SlotToll.opaque_probe
+  SlotToll.un
+  SlotToll.un_S
+  SlotToll.un_true
+  SlotToll.Sealed
+  SlotToll.sealed_free
+  SlotToll.sealed_hd
+  SlotToll.ons
+  SlotToll.st_ons
+  SlotToll.ons_args
+  SlotToll.sealed_ons
+  SlotToll.ons_sealed
+  SlotToll.sealed_run
+  SlotToll.sealed_unknown
+
+/-- info: 'SlotToll.count_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.count_step
+
+/-- info: 'SlotToll.blocked' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.blocked
+
+/-- info: 'SlotToll.toll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.toll
+
+/-- info: 'SlotToll.exit_toll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.exit_toll
+
+/-- info: 'SlotToll.lift' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.lift
+
+/-- info: 'SlotToll.price' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.price
+
+/-- info: 'SlotToll.price_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.price_letter
+
+/-- info: 'SlotToll.sig_blocks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.sig_blocks
+
+/-- info: 'SlotToll.sig_takes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.sig_takes
+
+/-- info: 'SlotToll.free_first' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.free_first
+
+/-- info: 'SlotToll.handed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.handed
+
+/-- info: 'SlotToll.opaque_probe' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.opaque_probe
+
+/-- info: 'SlotToll.sealed_unknown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.sealed_unknown
