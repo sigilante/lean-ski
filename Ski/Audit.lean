@@ -411,6 +411,8 @@ import Ski.StackStop
 import Ski.StackTable
 import Ski.TableStrength
 import Ski.StateRead
+import Ski.OneStackCollatz
+import Ski.MuPair
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7809,3 +7811,130 @@ open Ski.Audit
 
 /-- info: 'StateRead.old_code' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StateRead.old_code
+
+-- OneStackCollatz: a deterministic machine with finitely many states and one stack does not write the parities of the Collatz map from the binary digits of every number (UNIV-P4-FEEDBACK §151)
+#audit_clean
+  OneStackCollatz.T
+  OneStackCollatz.it
+  OneStackCollatz.od
+  OneStackCollatz.T_add
+  OneStackCollatz.it_add
+  OneStackCollatz.od_add
+  OneStackCollatz.affine
+  OneStackCollatz.three_odd
+  OneStackCollatz.affine_top
+  OneStackCollatz.od_low
+  OneStackCollatz.odd_mul
+  OneStackCollatz.mod_two_mul
+  OneStackCollatz.mod_of_par
+  OneStackCollatz.par_inj
+  OneStackCollatz.it_zero
+  OneStackCollatz.od_zero
+  OneStackCollatz.some_od
+  OneStackCollatz.three_inj
+  OneStackCollatz.pow_split
+  OneStackCollatz.vl
+  OneStackCollatz.bit_val
+  OneStackCollatz.low
+  OneStackCollatz.vl_low
+  OneStackCollatz.Dig
+  OneStackCollatz.dig_pos
+  OneStackCollatz.digits
+  OneStackCollatz.Mac
+  OneStackCollatz.Mac.run
+  OneStackCollatz.Mac.Tells
+  OneStackCollatz.Mac.run_add
+  OneStackCollatz.Mac.keeps
+  OneStackCollatz.Mac.split
+  OneStackCollatz.Mac.Does
+  OneStackCollatz.rr
+  OneStackCollatz.rr_dig
+  OneStackCollatz.no_bit
+  OneStackCollatz.Mac.At
+  OneStackCollatz.falls
+  OneStackCollatz.after
+  OneStackCollatz.tells_one
+  OneStackCollatz.same
+  OneStackCollatz.pigeon
+  OneStackCollatz.pick
+  OneStackCollatz.no_one_stack
+  OneStackCollatz.no_one_stack'
+  OneStackCollatz.tab
+  OneStackCollatz.tab_go
+  OneStackCollatz.no_table
+
+/-- info: 'OneStackCollatz.affine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.affine
+
+/-- info: 'OneStackCollatz.par_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.par_inj
+
+/-- info: 'OneStackCollatz.some_od' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.some_od
+
+/-- info: 'OneStackCollatz.Mac.split' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStackCollatz.Mac.split
+
+/-- info: 'OneStackCollatz.falls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.falls
+
+/-- info: 'OneStackCollatz.same' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.same
+
+/-- info: 'OneStackCollatz.pigeon' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.pigeon
+
+/-- info: 'OneStackCollatz.no_one_stack' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_one_stack
+
+/-- info: 'OneStackCollatz.no_one_stack'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_one_stack'
+
+/-- info: 'OneStackCollatz.tab_go' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStackCollatz.tab_go
+
+/-- info: 'OneStackCollatz.no_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_table
+
+/-- info: 'OneStackCollatz.digits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.digits
+
+-- MuPair: the rest of a read of mu holds the rest of the number and the number before the read, sorted by the kind of the visitor (UNIV-P4-FEEDBACK §151)
+#audit_clean
+  MuPair.pr
+  MuPair.first
+  MuPair.first_ly
+  MuPair.first_bt
+  MuPair.first_bt1
+  MuPair.second
+  MuPair.pair_read
+  MuPair.pair_top
+  MuPair.pair_run
+  MuPair.both
+
+/-- info: 'MuPair.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first
+
+/-- info: 'MuPair.first_ly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first_ly
+
+/-- info: 'MuPair.first_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first_bt
+
+/-- info: 'MuPair.first_bt1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first_bt1
+
+/-- info: 'MuPair.second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.second
+
+/-- info: 'MuPair.pair_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.pair_read
+
+/-- info: 'MuPair.pair_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.pair_top
+
+/-- info: 'MuPair.pair_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.pair_run
+
+/-- info: 'MuPair.both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.both

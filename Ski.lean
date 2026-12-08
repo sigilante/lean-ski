@@ -219,6 +219,8 @@ import Ski.StackStop
 import Ski.StackTable
 import Ski.TableStrength
 import Ski.StateRead
+import Ski.OneStackCollatz
+import Ski.MuPair
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
