@@ -374,6 +374,7 @@ import Ski.Fold
 import Ski.Unit
 import Ski.TransferLoop
 import Ski.NoLetter
+import Ski.Successor
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3044,3 +3045,51 @@ open Ski.Audit
 
 /-- info: 'NoLetter.no_fixed_letter' depends on axioms: [propext] -/
 #guard_msgs in #print axioms NoLetter.no_fixed_letter
+
+-- UNIV-P4-FEEDBACK §78: a successor block on the tape; numbers of one kind, made from nothing by the tape
+#audit_clean
+  Successor.W
+  Successor.hd_W
+  Successor.nb
+  Successor.size
+  Successor.size_nb
+  Successor.layer'
+  Successor.pass
+  Successor.blk
+  Successor.blk_tape
+  Successor.succ
+  Successor.blks
+  Successor.adds
+  Successor.adds_length
+  Successor.chain
+  Successor.MARK
+  Successor.zero
+  Successor.cnt
+  Successor.made
+  Successor.size_made
+  Successor.count
+  Successor.count_K
+  Successor.pure_W
+  Successor.pure_blks
+  Successor.pure_cnt
+
+/-- info: 'Successor.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.pass
+
+/-- info: 'Successor.succ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.succ
+
+/-- info: 'Successor.chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.chain
+
+/-- info: 'Successor.zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Successor.zero
+
+/-- info: 'Successor.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.count
+
+/-- info: 'Successor.count_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.count_K
+
+/-- info: 'Successor.size_made' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.size_made
