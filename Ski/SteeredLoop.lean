@@ -2,7 +2,7 @@ import Ski.AddrStack
 open Term HnfS
 
 /-!
-# A steered loop in pure S: a count that grows for ever on one tape, and can be counted down (UNIV-P4-FEEDBACK §83)
+# An endless loop in pure S with an unbounded count whose bottom holds the return address (UNIV-P4-FEEDBACK §83)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §83, `notes/checks/univ/fb99_steer.py`.
 
@@ -13,28 +13,46 @@ A tape is a nested term, an address is a tail of it, and a cell is called as `c 
 `W = S (S (S (S (S S)) J))`.  The addresses at the bars are `ee` (the loop), `rd` (the reader), `K1` and `Q`; `h0` and `hh` are the
 addresses after the two cells `W`.
 
-**Numbers.**  `V 0 = J (h0 x)` and `V (k + 1) = J (hh (V k))`, with `x` the entry on top at the start.  A number hands the head
-to its first argument (`take`).  `V 0` holds the address of the loop, and it steers: it is the bottom of every `V k`, unchanged
-(`V_bottom`).
+**The count.**  `V 0 = J (h0 x)` and `V (k + 1) = J (hh (V k))`, with `x` the entry on top at the start.  A count hands the head
+to its first argument (`take`).  All counts have the same bottom `V 0`, by definition (`V_bottom`), and `V 0` holds the address of
+the loop.  There is one number here, which carries its own return address.
 
 **The loop.**
 * `round`: from `ee` with `V k` on top to `ee` with `V (k + 1)` on top, in exactly `12 k + 19` head steps, for every `k`.
 * `arrive`: from the start of the tape on any entry `x`, `ee` is reached after `7 + k (6 k + 13)` steps with `V k` on top and
-  `x (V k)` second, for every `k`.  So the one tape passes `ee` again and again for ever, and the count goes up by `1` each time.
-* `V_inj`: the numbers for different `k` are different terms.
+  `x (V k)` second, for every `k`.  So the one tape passes `ee` again and again for ever, the count is `1` higher each time, and
+  its bottom is the same in every round.
+* `V_inj`: the counts for different `k` are different terms.
+* `steer`: the bottom decides where the loop cell goes: with any term `b` as bottom address, `ee` on `k` letters over `J b` goes
+  to `b` with `k + 1` letters over `J b` on top.
+* `subL`: inside the loop the count is taken down letter by letter on the way to the bottom, in every round: the handler `hh` is
+  called with the next smaller count on top.  The loop uses this only to get back to `ee`.
+* `endless`, `never_K`: for all `c`, `Q`, `x` the run never ends, and every term of it has head `S`.  So with a marker `K` for `Q`
+  or for `x`, the marker never comes to the head: **no run of `tp` from its start reaches `Q` or runs `x`**.
 
-**Counting down.**  The reader is started at `rd` with `V k` on top (the loop does not go there by itself).
-* `sub`: a nonzero number `V (j + 1)`, run on the reader's entry `K1 w`, calls the handler `hh` with `V j` on top after `7` steps,
-  and `7` steps later `V j` is run on the same entry.
-* `zero`: `V 0`, run on the same entry, goes to `h0` and to the loop address instead, and then to `Q`, the cell after the reader.
-* `down`: so `V k` is counted down through `V (k - 1), …, V 0`, `14` steps each (`Down`), and then `Q` is reached, after exactly
+**Counting down.**  The reader is started from outside, at `rd` with `V k` on top.
+* `sub`: `V (j + 1)`, run on the reader's entry `K1 w`, calls the handler `hh` with `V j` on top after `7` steps, and `7` steps
+  later `V j` is run on the same entry.
+* `zero`: `V 0`, run on the same entry, calls `h0` and not `hh` (they are different terms, `hh_ne_h0`) and goes to the loop
+  address; from there `hh` is called once more, with the reader's entry on top, and the run goes on to `Q`, the cell after the
+  reader.
+* `downG`: with any term `b` as bottom address, the countdown of `k` letters ends at `b`.
+* `down`: `V k` is counted down through `V (k - 1), …, V 0`, `14` steps each (`Down`), and then `Q` is reached, after exactly
   `14 k + 30` steps in all, with `J (hh (K1 (V k)))` on top; `V k` is still in it.
-* `down_K`: with the marker `K` for `Q` this is the first arrival of `K`; so different counts are told apart by the run.
+* `down_K`: with the marker `K` for `Q` this is the first arrival of `K`; so the time of the first arrival tells the count.
+* `at_round`: this holds on the true stack of every round, if `ee` is replaced there by `rd`; the result of that is another term,
+  not a later term of the same run.
 If the head of an address is `S`, the stated arrival need not be the first.
 
-**What this is not.**  The loop does not stop by itself, and the reader is started from outside.  The popped number is run on the
-reader's own entry, so it cannot be handed to another reader.  The steering number is the bottom of the count, not a separate
-entry of the stack.  There is one count, no second one that can be changed independently, and no claim about universality.
+**What this is not.**
+* Growing the count and reading it by the reader never happen in one run: the loop does not stop by itself, and the reader and
+  `Q` have no part in it (proved for `Q`; that `rd` and `K1` never come to the head was only observed in tests).
+* There is one number.  The entry `x` can be a number of `Successor` made by the tape (`passenger`), but it never gets the head,
+  so it does not steer and is not a second counter.
+* `sub` is a step of the countdown, not an instruction: the handler only ever runs the smaller count on the reader's own entry,
+  and no other cell gets it.  Both arms of the branch are fixed.
+* After the countdown the entry on top is not shown to be a count, and no count is raised again after it was lowered.
+* Nothing here says anything about universality.
 -/
 
 namespace SteeredLoop
@@ -61,7 +79,7 @@ def tp : Term := W c ⬝ h0 c Q
 
 theorem tp_eq : tp c Q = tape [W c, S, W c, S, S ⬝ S, J c, S, J c] Q := rfl
 
-/-- The count; its bottom `V 0` is the steering number. -/
+/-- The count; its bottom `V 0` holds the address of the loop. -/
 def V : Nat → Term
   | 0 => J c ⬝ (h0 c Q ⬝ x)
   | k + 1 => J c ⬝ (hh c Q ⬝ V k)
@@ -71,7 +89,7 @@ def letters : Nat → Term → Term
   | 0, y => y
   | k + 1, y => J c ⬝ (hh c Q ⬝ letters k y)
 
-/-- **The steering number survives**: every count is `k` letters on the same `V 0`. -/
+/-- Every count is `k` letters over the same bottom `V 0`, by definition. -/
 theorem V_bottom : ∀ k, V c Q x k = letters c Q k (V c Q x 0)
   | 0 => rfl
   | k + 1 => congrArg (fun y => J c ⬝ (hh c Q ⬝ y)) (V_bottom k)
@@ -115,7 +133,7 @@ theorem round (k : Nat) (r : List Term) : ∃ r', Hd (12 * k + 19) (on (ee c Q �
   obtain ⟨r', h4⟩ := walk c Q x (hh c Q ⬝ V c Q x k) k (_ :: z₄ :: z₃ :: z :: z' :: r)
   exact ⟨r', ((((h1.apps r).trans (h2.apps (z :: z' :: r))).trans (h3.apps (z₃ :: z :: z' :: r))).trans h4).cast (by omega)⟩
 
-/-- The start of the tape makes the steering number `V 0` and enters the loop. -/
+/-- The start of the tape makes the bottom `V 0` and enters the loop. -/
 theorem start (r : List Term) : ∃ r', Hd 7 (on (tp c Q ⬝ x) r) (on (ee c Q ⬝ V c Q x 0 ⬝ (x ⬝ V c Q x 0)) r') := by
   obtain ⟨z, z', h1⟩ := write c (h0 c Q) x
   exact ⟨z :: z' :: r, (h1.apps r).trans ((h0_rule c Q x (V c Q x 0)).apps (z :: z' :: r))⟩
@@ -155,12 +173,66 @@ theorem V_inj {j k : Nat} (h : V c Q x j = V c Q x k) : j = k := by
     rw [show k + (j - k - 1) + 1 = j by omega, h] at this
     exact absurd this (Nat.lt_irrefl _)
 
+/-! ## The loop: no end, the bottom address, the countdown inside -/
+
+/-- **The run never ends**, and every term of it has head `S`, for all `c`, `Q`, `x` and further entries. -/
+theorem endless (c Q x : Term) (r : List Term) (n : Nat) : ∃ v, _root_.iter n (on (tp c Q ⬝ x) r) = some v ∧ hdS v = true := by
+  obtain ⟨r', h⟩ := arrive c Q x r (n + 1)
+  refine h.iter.2 n ?_
+  have : n + 1 ≤ (n+1) * (6 * (n+1) + 13) := Nat.le_mul_of_pos_right _ (by omega)
+  omega
+
+/-- So `K` never comes to the head, also if it is put for `Q` or for `x`: the run does not reach `Q` and does not run `x`. -/
+theorem never_K (c Q x : Term) (r : List Term) (n : Nat) : ¬ FirstK (on (tp c Q ⬝ x) r) n := by
+  intro h
+  obtain ⟨v, hv, hk⟩ := h.1
+  obtain ⟨v', hv', hs⟩ := endless c Q x r n
+  rw [hv] at hv'; cases hv'
+  rw [hdK_of_hdS hs] at hk; cases hk
+
+/-- The walk over `k` letters to any bottom `J b`. -/
+theorem walkG (c Q b q : Term) : ∀ (k : Nat) (r : List Term),
+    ∃ r', Hd (12 * k + 6) (on (letters c Q k (J c ⬝ b) ⬝ (J c ⬝ q)) r) (on (b ⬝ (J c ⬝ q)) r')
+  | 0, r => by
+    obtain ⟨z, h1⟩ := take c b (J c ⬝ q)
+    obtain ⟨z', h2⟩ := take c q (b ⬝ (J c ⬝ q))
+    exact ⟨_ :: z' :: z :: r, (h1.apps r).trans (h2.apps (z :: r))⟩
+  | k + 1, r => by
+    obtain ⟨z₁, h1⟩ := take c (hh c Q ⬝ letters c Q k (J c ⬝ b)) (J c ⬝ q)
+    obtain ⟨z₂, h2⟩ := take c q (hh c Q ⬝ letters c Q k (J c ⬝ b) ⬝ (J c ⬝ q))
+    obtain ⟨z₃, h3⟩ := hh_rule c Q (letters c Q k (J c ⬝ b)) (J c ⬝ q)
+    obtain ⟨z₄, h4⟩ := take c q (letters c Q k (J c ⬝ b) ⬝ (J c ⬝ q))
+    obtain ⟨r', h5⟩ := walkG c Q b q k (_ :: z₄ :: z₃ :: _ :: z₂ :: z₁ :: r)
+    exact ⟨r', (((((h1.apps r).trans (h2.apps (z₁ :: r))).trans (h3.apps (_ :: z₂ :: z₁ :: r))).trans
+      (h4.apps (z₃ :: _ :: z₂ :: z₁ :: r))).trans h5).cast (by omega)⟩
+
+/-- **The bottom decides where the loop cell goes**: to `b`, any term, with one more letter on top. -/
+theorem steer (c Q b : Term) (k : Nat) (r : List Term) : ∃ r', Hd (12 * k + 18) (on (ee c Q ⬝ letters c Q k (J c ⬝ b)) r)
+    (on (b ⬝ letters c Q (k + 1) (J c ⬝ b)) r') := by
+  let V := letters c Q k (J c ⬝ b)
+  obtain ⟨z, z', h1⟩ := write c (hh c Q) V
+  obtain ⟨z₃, h2⟩ := hh_rule c Q V (J c ⬝ (hh c Q ⬝ V))
+  obtain ⟨z₄, h3⟩ := take c (hh c Q ⬝ V) (V ⬝ (J c ⬝ (hh c Q ⬝ V)))
+  obtain ⟨r', h4⟩ := walkG c Q b (hh c Q ⬝ V) k (_ :: z₄ :: z₃ :: z :: z' :: r)
+  exact ⟨r', ((((h1.apps r).trans (h2.apps (z :: z' :: r))).trans (h3.apps (z₃ :: z :: z' :: r))).trans h4).cast (by omega)⟩
+
+/-- The step of the countdown inside the loop, which carries the new count `J q`. -/
+theorem subL (c Q x q : Term) (j : Nat) (r : List Term) : ∃ r₁ r₂,
+    Hd 6 (on (V c Q x (j+1) ⬝ (J c ⬝ q)) r) (on (hh c Q ⬝ V c Q x j ⬝ (J c ⬝ q)) r₁) ∧
+    Hd 6 (on (hh c Q ⬝ V c Q x j ⬝ (J c ⬝ q)) r₁) (on (V c Q x j ⬝ (J c ⬝ q)) r₂) := by
+  obtain ⟨z₁, h1⟩ := take c (hh c Q ⬝ V c Q x j) (J c ⬝ q)
+  obtain ⟨z₂, h2⟩ := take c q (hh c Q ⬝ V c Q x j ⬝ (J c ⬝ q))
+  obtain ⟨z₃, h3⟩ := hh_rule c Q (V c Q x j) (J c ⬝ q)
+  obtain ⟨z₄, h4⟩ := take c q (V c Q x j ⬝ (J c ⬝ q))
+  exact ⟨_ :: z₂ :: z₁ :: r, _ :: z₄ :: z₃ :: _ :: z₂ :: z₁ :: r, (h1.apps r).trans (h2.apps (z₁ :: r)),
+   (h3.apps (_ :: z₂ :: z₁ :: r)).trans (h4.apps (z₃ :: _ :: z₂ :: z₁ :: r))⟩
+
 /-! ## Counting down -/
 
 /-- The reader's entry runs its first argument. -/
 theorem reader (w y : Term) : ∃ z z', Hd 4 (K1 c Q ⬝ w ⬝ y) (y ⬝ (Q ⬝ y) ⬝ z ⬝ z') := ⟨_, _, .of_runH rfl⟩
 
-/-- **Subtract one**: the handler is called with `V j` on top, and then `V j` is run on the same entry. -/
+/-- **One step of the countdown**: the handler is called with `V j` on top, and then `V j` is run on the same entry. -/
 theorem sub (w : Term) (j : Nat) (r : List Term) : ∃ r₁ r₂,
     Hd 7 (on (V c Q x (j + 1) ⬝ (K1 c Q ⬝ w)) r) (on (hh c Q ⬝ V c Q x j ⬝ (K1 c Q ⬝ w)) r₁) ∧
     Hd 7 (on (hh c Q ⬝ V c Q x j ⬝ (K1 c Q ⬝ w)) r₁) (on (V c Q x j ⬝ (K1 c Q ⬝ w)) r₂) := by
@@ -171,7 +243,8 @@ theorem sub (w : Term) (j : Nat) (r : List Term) : ∃ r₁ r₂,
   exact ⟨_ :: z₂ :: z₂' :: z₁ :: r, _ :: z₄ :: z₄' :: z₃ :: _ :: z₂ :: z₂' :: z₁ :: r, (h1.apps r).trans (h2.apps (z₁ :: r)),
     (h3.apps (_ :: z₂ :: z₂' :: z₁ :: r)).trans (h4.apps (z₃ :: _ :: z₂ :: z₂' :: z₁ :: r))⟩
 
-/-- **Branch on zero**: the bottom is called instead of the handler, and the run goes on to `Q`, the cell after the reader. -/
+/-- **Branch on zero**: the bottom calls `h0`, not the handler `hh`, and goes to the loop address.  In the second part the loop cell
+calls `hh` once more, with the reader's entry on top, and the run goes on to `Q`, the cell after the reader. -/
 theorem zero (w : Term) (r : List Term) : ∃ r₁ r₂,
     Hd 8 (on (V c Q x 0 ⬝ (K1 c Q ⬝ w)) r) (on (ee c Q ⬝ (K1 c Q ⬝ w) ⬝ (x ⬝ (K1 c Q ⬝ w))) r₁) ∧
     Hd 19 (on (ee c Q ⬝ (K1 c Q ⬝ w) ⬝ (x ⬝ (K1 c Q ⬝ w))) r₁) (on (Q ⬝ (J c ⬝ (hh c Q ⬝ (K1 c Q ⬝ w)))) r₂) := by
@@ -216,7 +289,7 @@ theorem downs (w : Term) : ∀ (k : Nat) (r : List Term),
     obtain ⟨r', h⟩ := downs w k r₂
     exact ⟨r', .sub h1 h2 h⟩
 
-/-- **Counting down from any round**: `k` subtractions, then the branch on zero, then the cell after the reader. -/
+/-- **Counting down `V k`, for every `k`**: `k` steps `sub`, then the branch on zero, then the cell after the reader. -/
 theorem down (k : Nat) (r : List Term) : ∃ r₁ r₂ r₃,
     Hd 3 (on (rd c Q ⬝ V c Q x k) r) (on (V c Q x k ⬝ (K1 c Q ⬝ V c Q x k)) r₁) ∧
     Down c Q x (V c Q x k) k (on (V c Q x k ⬝ (K1 c Q ⬝ V c Q x k)) r₁) (on (V c Q x 0 ⬝ (K1 c Q ⬝ V c Q x k)) r₂) ∧
@@ -231,10 +304,49 @@ theorem down_steps (k : Nat) (r : List Term) : ∃ r', Hd (14 * k + 30) (on (rd 
   obtain ⟨r₁, r₂, r₃, h1, h2, h3⟩ := down c Q x k r
   exact ⟨r₃, ((h1.trans h2.hd).trans h3).cast (by omega)⟩
 
-/-- With the marker `K` after the reader: its first arrival tells the count. -/
+/-- With the marker `K` after the reader: the time of its first arrival tells the count. -/
 theorem down_K (k : Nat) (r : List Term) : FirstK (on (rd c K ⬝ V c K x k) r) (14 * k + 30) := by
   obtain ⟨r', h⟩ := down_steps c K x k r
   exact UnitNum.firstK_of_hd h (hdK_foldl (_ :: r') rfl)
+
+/-! ## Any bottom, the stack of a round, a passenger -/
+
+/-- The countdown of `k` letters over any bottom `J b` ends at `b`. -/
+theorem downG (c Q b w : Term) : ∀ (k : Nat) (r : List Term),
+    ∃ r', Hd (14 * k + 7) (on (letters c Q k (J c ⬝ b) ⬝ (K1 c Q ⬝ w)) r) (on (b ⬝ (K1 c Q ⬝ w)) r')
+  | 0, r => by
+    obtain ⟨z, h1⟩ := take c b (K1 c Q ⬝ w)
+    obtain ⟨y, y', h2⟩ := reader c Q w (b ⬝ (K1 c Q ⬝ w))
+    exact ⟨_ :: y :: y' :: z :: r, (h1.apps r).trans (h2.apps (z :: r))⟩
+  | k + 1, r => by
+    obtain ⟨z₁, h1⟩ := take c (hh c Q ⬝ letters c Q k (J c ⬝ b)) (K1 c Q ⬝ w)
+    obtain ⟨y, y', h2⟩ := reader c Q w (hh c Q ⬝ letters c Q k (J c ⬝ b) ⬝ (K1 c Q ⬝ w))
+    obtain ⟨z₃, h3⟩ := hh_rule c Q (letters c Q k (J c ⬝ b)) (K1 c Q ⬝ w)
+    obtain ⟨u, u', h4⟩ := reader c Q w (letters c Q k (J c ⬝ b) ⬝ (K1 c Q ⬝ w))
+    obtain ⟨r', h5⟩ := downG c Q b w k (_ :: u :: u' :: z₃ :: _ :: y :: y' :: z₁ :: r)
+    exact ⟨r', ((((h1.apps r).trans (h2.apps (z₁ :: r))).trans (h3.apps (_ :: y :: y' :: z₁ :: r))).trans
+      ((h4.apps (z₃ :: _ :: y :: y' :: z₁ :: r)).trans h5)).cast (by omega)⟩
+
+/-- The two arms of the branch are different terms. -/
+theorem hh_ne_h0 (c Q : Term) : hh c Q ≠ h0 c Q := by intro h; simp [hh, h0, ee, W] at h
+
+/-- The reader put, from outside, on the true stack `r₁` of round `k`. -/
+theorem at_round (c Q x : Term) (r : List Term) (k : Nat) : ∃ r₁ r₂,
+    Hd (7 + k * (6 * k + 13)) (on (tp c Q ⬝ x) r) (on (ee c Q ⬝ V c Q x k) r₁) ∧
+    Hd (14 * k + 30) (on (rd c Q ⬝ V c Q x k) r₁) (on (Q ⬝ (J c ⬝ (hh c Q ⬝ (K1 c Q ⬝ V c Q x k)))) r₂) := by
+  obtain ⟨r', h⟩ := arrive c Q x r k
+  obtain ⟨r₂, h2⟩ := down_steps c Q x k (_ :: r')
+  exact ⟨_ :: r', r₂, h, h2⟩
+
+/-- **A number of `Successor` as the entry `x`**, made by the tape `MARK, β`, `n` blocks, and then `tp`: it is the same term in every
+round.  It is only a passenger: by `never_K`, which holds for `x = K`, the run from `tp` on never brings `x` to the head. -/
+theorem passenger (c Q y : Term) (n k : Nat) (r : List Term) :
+    ∃ r', Hd (15 + n * (9 * n + 26) + (7 + k * (6 * k + 13))) (on (Successor.cnt (tp c Q) n ⬝ y) r)
+      (on (ee c Q ⬝ V c Q (Successor.made (tp c Q) n) k ⬝
+        (Successor.made (tp c Q) n ⬝ V c Q (Successor.made (tp c Q) n) k)) r') := by
+  obtain ⟨r₁, h1⟩ := Successor.count (tp c Q) y n r
+  obtain ⟨r₂, h2⟩ := arrive c Q (Successor.made (tp c Q) n) r₁ k
+  exact ⟨r₂, h1.trans h2⟩
 
 /-! ## Purity -/
 

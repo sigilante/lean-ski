@@ -3193,7 +3193,7 @@ open Ski.Audit
 /-- info: 'AddrStack.dead' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms AddrStack.dead
 
--- UNIV-P4-FEEDBACK §83: a steered loop: one tape, a count that grows for ever, and its countdown
+-- UNIV-P4-FEEDBACK §83: an endless loop with an unbounded count whose bottom holds the return address, and its countdown
 #audit_clean
   SteeredLoop.J
   SteeredLoop.W
@@ -3264,3 +3264,31 @@ open Ski.Audit
 
 /-- info: 'SteeredLoop.pure_tp' does not depend on any axioms -/
 #guard_msgs in #print axioms SteeredLoop.pure_tp
+
+-- §83, after review: the run never ends, the bottom decides the address, the countdown inside the loop, a passenger
+#audit_clean SteeredLoop.endless SteeredLoop.never_K SteeredLoop.walkG SteeredLoop.steer SteeredLoop.subL SteeredLoop.downG
+  SteeredLoop.hh_ne_h0 SteeredLoop.at_round SteeredLoop.passenger
+
+/-- info: 'SteeredLoop.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.endless
+
+/-- info: 'SteeredLoop.never_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.never_K
+
+/-- info: 'SteeredLoop.steer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.steer
+
+/-- info: 'SteeredLoop.subL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.subL
+
+/-- info: 'SteeredLoop.downG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.downG
+
+/-- info: 'SteeredLoop.hh_ne_h0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.hh_ne_h0
+
+/-- info: 'SteeredLoop.at_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.at_round
+
+/-- info: 'SteeredLoop.passenger' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.passenger
