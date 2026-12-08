@@ -398,6 +398,7 @@ import Ski.BranchReturn
 import Ski.TwoSides
 import Ski.OwnRacer
 import Ski.OneUnknown
+import Ski.Nesting
 import Ski.SelfStop
 import Ski.CodedLetter
 import Ski.SameCopy
@@ -407,6 +408,7 @@ import Ski.ReadReturn
 import Ski.Launch
 import Ski.TruePop
 import Ski.StackStop
+import Ski.StackTable
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7379,3 +7381,214 @@ open Ski.Audit
 
 /-- info: 'StackStop.eps_reads' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StackStop.eps_reads
+
+-- Nesting: of two terms that a program makes from one unknown and puts side by side, the right one contains the left one (UNIV-P4-FEEDBACK §142)
+#audit_clean
+  Nesting.Part.tr
+  Nesting.part_or
+  Nesting.Hol
+  Nesting.Hol.free
+  Nesting.Fit
+  Nesting.Fit.of_part
+  Nesting.Fit.one
+  Nesting.Good
+  Nesting.Good.sub
+  Nesting.part_cases
+  Nesting.Good.app
+  Nesting.Good.free
+  Nesting.Safe
+  Nesting.Inv
+  Nesting.decomp
+  Nesting.part_on
+  Nesting.part_mem
+  Nesting.step_on
+  Nesting.hdS_on
+  Nesting.hnf
+  Nesting.st_big
+  Nesting.open_up
+  Nesting.inv_step
+  Nesting.inv_run
+  Nesting.good_mark
+  Nesting.nest
+  Nesting.letter
+  Nesting.letter_U
+  Nesting.no_lam_again
+  Nesting.sz_part
+  Nesting.no_lamJ
+  Nesting.lamJ_pass
+  Nesting.lamJ_write
+  Nesting.device
+  Nesting.sharp
+  Nesting.beside
+
+/-- info: 'Nesting.nest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.nest
+
+/-- info: 'Nesting.letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.letter
+
+/-- info: 'Nesting.letter_U' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.letter_U
+
+/-- info: 'Nesting.no_lam_again' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.no_lam_again
+
+/-- info: 'Nesting.no_lamJ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.no_lamJ
+
+/-- info: 'Nesting.lamJ_pass' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.lamJ_pass
+
+/-- info: 'Nesting.lamJ_write' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.lamJ_write
+
+/-- info: 'Nesting.sharp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.sharp
+
+/-- info: 'Nesting.beside' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.beside
+
+-- StackTable: one program in the base runs every stack table with two symbols and one state; exact: the exit is called iff the table halts (UNIV-P4-FEEDBACK §145, §147)
+#audit_clean
+  StackTable.B1
+  StackTable.FB
+  StackTable.d1
+  StackTable.bt1
+  StackTable.kz
+  StackTable.wp
+  StackTable.d1_pure
+  StackTable.start1
+  StackTable.bottom1
+  StackTable.hq_bt1
+  StackTable.act
+  StackTable.de
+  StackTable.tb
+  StackTable.tb_size
+  StackTable.on_empty
+  StackTable.on_one
+  StackTable.qu
+  StackTable.ask
+  StackTable.hq_qu
+  StackTable.reply
+  StackTable.cd
+  StackTable.pkt
+  StackTable.round_trip
+  StackTable.to_base
+  StackTable.from_base
+  StackTable.to_base_empty
+  StackTable.step_at
+  StackTable.St
+  StackTable.St.push
+  StackTable.step
+  StackTable.step_empty
+  StackTable.put
+  StackTable.put_eq
+  StackTable.Go
+  StackTable.Halts
+  StackTable.goes
+  StackTable.Go.det
+  StackTable.pr
+  StackTable.pr_run
+  StackTable.pg
+  StackTable.simulates
+  StackTable.halts
+  StackTable.Mach
+  StackTable.St.lit
+  StackTable.mach_exits
+  StackTable.mach_runs
+  StackTable.table_stops
+  StackTable.table_hits
+  StackTable.table_endless
+  StackTable.cd_pure
+  StackTable.pr_pure
+  StackTable.pg_pure
+  StackTable.st_pure
+  StackTable.mach_pure
+  StackTable.sk_of_pure
+  StackTable.mach_SK
+  StackTable.nK_pure
+  StackTable.mach_oneK
+  StackTable.wt
+  StackTable.cd_size
+  StackTable.pr_size
+  StackTable.mach_size
+  StackTable.pre
+  StackTable.calls
+  StackTable.halts_calls
+  StackTable.er_mach
+  StackTable.fm
+  StackTable.mu
+  StackTable.hm
+  StackTable.mu_size
+  StackTable.mu_read
+  StackTable.mu_write
+  StackTable.pmu
+  StackTable.mu_push
+  StackTable.nu_mu
+  StackTable.mu_top
+  StackTable.hm_nn
+  StackTable.hm_ly
+  StackTable.hm_bt
+
+/-- info: 'StackTable.bottom1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.bottom1
+
+/-- info: 'StackTable.on_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.on_one
+
+/-- info: 'StackTable.reply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.reply
+
+/-- info: 'StackTable.to_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.to_base
+
+/-- info: 'StackTable.from_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.from_base
+
+/-- info: 'StackTable.step_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.step_at
+
+/-- info: 'StackTable.step_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.step_empty
+
+/-- info: 'StackTable.simulates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.simulates
+
+/-- info: 'StackTable.halts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.halts
+
+/-- info: 'StackTable.table_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.table_stops
+
+/-- info: 'StackTable.table_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.table_hits
+
+/-- info: 'StackTable.table_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.table_endless
+
+/-- info: 'StackTable.mach_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.mach_size
+
+/-- info: 'StackTable.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.calls
+
+/-- info: 'StackTable.halts_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.halts_calls
+
+/-- info: 'StackTable.mu_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.mu_read
+
+/-- info: 'StackTable.mu_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.mu_top
+
+/-- info: 'StackTable.hm_ly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.hm_ly
+
+/-- info: 'StackTable.hm_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.hm_bt
+
+/-- info: 'StackTable.mach_SK' does not depend on any axioms -/
+#guard_msgs in #print axioms StackTable.mach_SK
+
+/-- info: 'StackTable.er_mach' does not depend on any axioms -/
+#guard_msgs in #print axioms StackTable.er_mach
