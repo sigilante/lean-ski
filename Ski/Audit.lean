@@ -388,6 +388,7 @@ import Ski.RaceRound
 import Ski.OpenLetter
 import Ski.SelfWrite
 import Ski.Travel
+import Ski.OneStack
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -4683,6 +4684,7 @@ open Ski.Audit
   Travel.push_whole
   Travel.push_at
   Travel.push_next
+  Travel.push_round
   Travel.pushes
   Travel.pushes_endless
   Travel.pushes_closed
@@ -4796,3 +4798,85 @@ open Ski.Audit
 
 /-- info: 'Travel.no_letter' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Travel.no_letter
+
+-- OneStack: nothing below a state is read; a class of operators on one stack: used up, or a loop with a fixed body (UNIV-P4-FEEDBACK §121, §122)
+#audit_clean
+  OneStack.nt_app
+  OneStack.nt_two
+  OneStack.seven
+  OneStack.state_blind
+  OneStack.rd_hits
+  OneStack.layer_blind
+  OneStack.layer_seen
+  OneStack.ho
+  OneStack.po
+  OneStack.ho_run
+  OneStack.opP
+  OneStack.opL
+  OneStack.opR
+  OneStack.opP_rd
+  OneStack.opR_rd
+  OneStack.opL_head
+  OneStack.opL_run
+  OneStack.loop_drops
+  OneStack.lay
+  OneStack.ly
+  OneStack.lay_grows
+  OneStack.Ans
+  OneStack.opL_ans
+  OneStack.Ans.down
+  OneStack.Ans.ly
+  OneStack.Ans.half
+  OneStack.Ans.full
+  OneStack.recur
+  OneStack.loop_at
+  OneStack.loop_half
+  OneStack.loop_full
+  OneStack.ly_w
+  OneStack.Op
+  OneStack.Loops
+  OneStack.Good
+  OneStack.Good.comp
+  OneStack.Good.word
+  OneStack.Good.pre
+  OneStack.Op.good
+  OneStack.one_stack
+  OneStack.Loops.endless
+  OneStack.ho_hw
+  OneStack.prog_op
+
+/-- info: 'OneStack.state_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.state_blind
+
+/-- info: 'OneStack.rd_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.rd_hits
+
+/-- info: 'OneStack.layer_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.layer_blind
+
+/-- info: 'OneStack.layer_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStack.layer_seen
+
+/-- info: 'OneStack.loop_drops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.loop_drops
+
+/-- info: 'OneStack.recur' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.recur
+
+/-- info: 'OneStack.loop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.loop_at
+
+/-- info: 'OneStack.lay_grows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.lay_grows
+
+/-- info: 'OneStack.one_stack' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.one_stack
+
+/-- info: 'OneStack.Loops.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.Loops.endless
+
+/-- info: 'OneStack.prog_op' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.prog_op
+
+/-- info: 'Travel.push_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.push_round
