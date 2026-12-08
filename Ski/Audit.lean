@@ -8491,6 +8491,7 @@ open Ski.Audit
   ReusedLoop.reads_base
   ReusedLoop.pair_unique
   ReusedLoop.ms_notSX
+  ReusedLoop.ms_unique2
   ReusedLoop.ms_unique
   ReusedLoop.then_table
   ReusedLoop.bare_runs
@@ -8531,6 +8532,9 @@ open Ski.Audit
 
 /-- info: 'ReusedLoop.pair_unique' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReusedLoop.pair_unique
+
+/-- info: 'ReusedLoop.ms_unique2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReusedLoop.ms_unique2
 
 /-- info: 'ReusedLoop.ms_unique' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ReusedLoop.ms_unique
@@ -8682,6 +8686,8 @@ open Ski.Audit
   Subtract.nu_inj
   Subtract.nus_unique
   Subtract.nus_inj
+  Subtract.puts
+  Subtract.puts_rule
   Subtract.subs
   Subtract.subs1
   Subtract.st
@@ -8689,8 +8695,20 @@ open Ski.Audit
   Subtract.subs0
   Subtract.nus_add
   Subtract.compare
+  Subtract.compare_ms
+  Subtract.lit
+  Subtract.shape
+  Subtract.handed
   Subtract.apart
   Subtract.verdict
+  Subtract.sb
+  Subtract.sb_hdS
+  Subtract.sb_step
+  Subtract.sb_hd
+  Subtract.sb_nus
+  Subtract.sb_mus
+  Subtract.first
+  Subtract.both
   Subtract.st_values
   Subtract.se_values
 
@@ -8723,3 +8741,18 @@ open Ski.Audit
 
 /-- info: 'Subtract.verdict' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Subtract.verdict
+
+/-- info: 'Subtract.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.first
+
+/-- info: 'Subtract.compare_ms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.compare_ms
+
+/-- info: 'Subtract.handed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.handed
+
+/-- info: 'Subtract.both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.both
+
+/-- info: 'Subtract.puts_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.puts_rule

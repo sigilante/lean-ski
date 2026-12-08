@@ -375,12 +375,12 @@ theorem ms_notSX {e C X : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o (S 
   | pack _ _ => simp [hq] at hN
   | hold _ _ => simp [hl] at hN
   | rest _ _ => simp at hN
-/-- **The store handed over has one count**: on a base the number of letters in `Ms` is determined by the term. -/
-theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N) : ∀ {m' w' f' j' o'}, Ms (ba e C) m' w' f' j' o' N → m = m' := by
+/-- **One count, whatever the base holds**: a term that is in the class over two bases has the same number of letters over both. -/
+theorem ms_unique2 {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N) : ∀ {e' C' m' w' f' j' o'}, Ms (ba e' C') m' w' f' j' o' N → m = m' := by
   induction h with
   | base =>
-    intro m' _ _ _ _ h'
-    have key : ∀ {N m' w' f' j' o'}, Ms (ba e C) m' w' f' j' o' N → ba e C = N → 0 = m' := by
+    intro e' C' m' _ _ _ _ h'
+    have key : ∀ {N m' w' f' j' o'}, Ms (ba e' C') m' w' f' j' o' N → ba e C = N → 0 = m' := by
       intro N m' w' f' j' o' h' hN
       cases h' with
       | base => rfl
@@ -390,7 +390,7 @@ theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N)
       | rest _ h1 => simp only [ba, U, Term.app.injEq, true_and] at hN; rw [← hN.1] at h1; exact (ms_notSX h1).elim
     exact key h' rfl
   | @push m w f j o N _ ih =>
-    intro m' _ _ _ _ h'
+    intro e' C' m' _ _ _ _ h'
     generalize hN : mu N = N' at h'
     cases h' with
     | base => simp [ba, U, mu, J, F1] at hN
@@ -399,7 +399,7 @@ theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N)
     | hold _ _ => simp [mu, hl, T3] at hN
     | rest _ h1 => simp [mu] at hN; exact (ms_notSX (hN.1 ▸ h1)).elim
   | @pack u m w f j o N _ ih =>
-    intro m' _ _ _ _ h'
+    intro e' C' m' _ _ _ _ h'
     generalize hN : hq N u = N' at h'
     cases h' with
     | base => simp [ba, U, hq] at hN
@@ -408,7 +408,7 @@ theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N)
     | hold _ _ => simp [hq, hl] at hN
     | rest _ _ => simp [hq] at hN
   | @hold X m w f j o N _ ih =>
-    intro m' _ _ _ _ h'
+    intro e' C' m' _ _ _ _ h'
     generalize hN : hl N X = N' at h'
     cases h' with
     | base => simp [ba, U, hl, T3, J] at hN
@@ -426,7 +426,7 @@ theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N)
       | hold _ _ => simp [hl, T3] at hM
       | rest _ h2 => simp at hM; exact (ms_notSX (hM.1 ▸ h2)).elim
   | @rest n m w f j o N h0 ih =>
-    intro m' _ _ _ _ h'
+    intro e' C' m' _ _ _ _ h'
     generalize hN : S ⬝ N ⬝ n = N' at h'
     cases h' with
     | base => simp [ba, U] at hN; exact (ms_notSX (hN.1 ▸ h0)).elim
@@ -443,6 +443,8 @@ theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N)
       | hold _ _ => simp [hl, T3] at hM
       | rest _ h2 => simp at hM; exact (ms_notSX (hM.1 ▸ h2)).elim
     | rest _ h1 => simp at hN; obtain ⟨rfl, _⟩ := hN; exact ih h1
+/-- **The store handed over has one count**: on a base the number of letters in `Ms` is determined by the term. -/
+theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N) : ∀ {m' w' f' j' o'}, Ms (ba e C) m' w' f' j' o' N → m = m' := fun h' => ms_unique2 h h'
 /-- **It can be used**: with a table of `FirstReader` in the place of `CD` the run comes to the exit `E`.  The proof goes through the `k` letters; the statement does not count them. -/
 theorem then_table (e e' E : Term) (t : Bool → Bool) (m k : Nat) : ∃ n a r', Hd n (Start cl e e' (ta t E) m k) (on (E ⬝ a) r') := by
   obtain ⟨N, w, f, a, o, u, r₁, hN, h1⟩ := loop e e' (ta t E) m k []
