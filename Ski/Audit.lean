@@ -5346,6 +5346,27 @@ open Ski.Audit
   ReturnBase.tower_em
   ReturnBase.tower_waits
   ReturnBase.third_waits
+  ReturnBase.layers
+  ReturnBase.layers_wrap
+  ReturnBase.layers_num
+  ReturnBase.sz_wrap
+  ReturnBase.sz_num
+  ReturnBase.num_inj
+  ReturnBase.go_back_num
+  ReturnBase.er_wrap
+  ReturnBase.er_num
+  ReturnBase.kS
+  ReturnBase.on_app
+  ReturnBase.kS_T
+  ReturnBase.kS_rb
+  ReturnBase.through_two
+  ReturnBase.came_state
+  ReturnBase.branch_blind
+  ReturnBase.literal_sees
+  ReturnBase.through_blind
+  ReturnBase.came
+  ReturnBase.came_odd
+  ReturnBase.came_even
 
 /-- info: 'ReturnBase.read_build' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnBase.read_build
@@ -5394,3 +5415,36 @@ open Ski.Audit
 
 /-- info: 'ReturnBase.third_waits' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnBase.third_waits
+
+/-- info: 'ReturnBase.num_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.num_inj
+
+/-- info: 'ReturnBase.go_back_num' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.go_back_num
+
+/-- info: 'ReturnBase.er_num' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.er_num
+
+/-- info: 'ReturnBase.kS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.kS
+
+/-- info: 'ReturnBase.kS_T' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.kS_T
+
+/-- info: 'ReturnBase.kS_rb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.kS_rb
+
+/-- info: 'ReturnBase.through_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.through_two
+
+/-- info: 'ReturnBase.branch_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.branch_blind
+
+/-- info: 'ReturnBase.through_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.through_blind
+
+/-- info: 'ReturnBase.came_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.came_odd
+
+/-- info: 'ReturnBase.came_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.came_even
