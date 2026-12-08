@@ -1,4 +1,4 @@
-import Ski.SlotToll
+import Ski.Forget
 open Term HnfS
 
 /-!
@@ -17,15 +17,16 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §100, §101; `notes/checks/univ/fb121_rebuil
 **The loop.**  `q e = S (S (S S)) (J e)`.
 * `turn`: `q e y s` leads in `4` steps to `y (J e y) s ⋯`: a number is run on its own successor.
 * `count`: from `q e (q e) S` the state `q e (nm e (q e) k) ⋯` is reached at step `k (3 k + 1)`, for every `k` and `e`.  `nm_inj`: these numbers
-  are different terms.  For pure `e` the term is pure S (`pure_start`), and it has `17` leaves for `e = S` (`seventeen`).
+  are different terms.  The new number is the old one, kept whole, with one more letter `J e` on it.  For pure `e` the term is pure S (`pure_start`), and it has `17` leaves for `e = S` (`seventeen`).
+* `only_at`: `q e` is at the head, with anything on top, at no other steps.
 * `rounds`: the bases `bs e i` (`q e` under `i` letters `U e M = S (S M) (J e)`) add `i + 1` in each round; `count` is `i = 0`.
 * `endless`: the runs never end.
 * `add`: `U eⁿ b y` leads in `2 n` steps to `b (nm e y n) ⋯`; `y` is never run.
 
-**Two letters and a visitor** (the rest toll).  `L c (L c' N)` on the slot `B` and the visitor `g`, all terms with labelled leaves as in
-`SlotToll`.  `rest_toll`: unless `g` is `S` or `S S`, no leaf of `B` comes to the head before every leaf of `N` has been there.
-`only_two`: so if `N` and `B` are unknowns, `B` never comes to the head.  `climb_S`, `climb_SS`: the visitor `S` gets `B g` to the head in `9`
-steps for all codes, and `S S` in `12` if the outer code is `S S`.
+**Two letters and a visitor.**  `L c (L c' N)` on the slot `B` and the visitor `g`, all terms with labelled leaves as in `SlotToll`.
+`climb_never`: unless `g` is `S` or `S S`, no leaf that occurs neither in the letters nor in `g` ever comes to the head; so nothing that only `B`
+or the entries below hold is ever run.  `only_two`: the case of an unknown in `B`.  `climb_S`, `climb_SS`: the visitor `S` gets `B g` to the
+head in `9` steps for all codes, and `S S` in `12` if the outer code is `S S`.
 
 **Related files.**  `q e` is the cell `ParityLoad.push (J e)` (`q_push`).  The loop is a relative of `SteeredLoop`: there a tape writes the letter
 `J (h ·)` with an address in it, and the count is carried through itself to a base that holds the loop address; here there is
@@ -36,8 +37,8 @@ Lemma F: terms of 8 to 10 leaves); there it goes on from child to child, here wi
 was found to contain this term or its count.
 
 **What this is not.**  The count steers itself through its own base: there is no exit, no second number and no decision.  These
-numbers let a visitor pass and are not shortened against each other, so they are not compared by a race (searches, notes §98).  That `q e`
-comes to the head with a number on top at no other step is tested, not proved.  Nothing is said about universality.
+numbers let a visitor that is itself such a number pass whole (`pass`), so the expectation is that a race does not compare them; that is
+not a theorem here.  Nothing is said about universality.
 -/
 
 namespace SelfCount
@@ -182,6 +183,88 @@ theorem endless (e : Term) (i : Nat) (s : Term) (r : List Term) : Race.Endless (
   refine h.iter.2 j (Nat.lt_of_lt_of_le (Nat.lt_succ_self j) ?_)
   exact Nat.le_mul_of_pos_right _ (by omega)
 
+/-! ## No other arrivals -/
+
+theorem spine_q (e y : Term) (r : List Term) : HnfSound.spine (on (q e ⬝ y) r) = S ⬝ (S ⬝ S) :: J e :: y :: r := HnfSound.spine_foldl _ r
+
+/-- The first argument of the head is not `S (S S)`, the first argument of `q e`. -/
+def Off (v : Term) : Prop := TransferLoop.arg1 v ≠ some (S ⬝ (S ⬝ S))
+
+theorem off_not_q {v e y : Term} {r : List Term} (h : Off v) : v ≠ on (q e ⬝ y) r := by
+  rintro rfl
+  exact h (by rw [on, q, TransferLoop.arg1_foldl]; rfl)
+
+theorem off_on {t x : Term} (h : Off (t ⬝ x)) (r : List Term) : Off (on (t ⬝ x) r) := by rw [Off, on, TransferLoop.arg1_foldl]; exact h
+
+/-- In the six steps of a letter on a visitor that is a letter. -/
+theorem off_letter (e M e' D : Term) (r : List Term) : ∀ j, j < 6 → ∃ v, _root_.iter j (on (J e ⬝ M ⬝ (J e' ⬝ D)) r) = some v ∧ Off v
+  | 0, _ => ⟨_, rfl, off_on (by intro h; cases h) r⟩
+  | 1, _ => ⟨_, ((Hd.of_runH rfl : Hd 1 (J e ⬝ M ⬝ (J e' ⬝ D)) _).apps r).iter.1, off_on (by intro h; cases h) r⟩
+  | 2, _ => ⟨_, ((Hd.of_runH rfl : Hd 2 (J e ⬝ M ⬝ (J e' ⬝ D)) _).apps r).iter.1, off_on (by intro h; cases h) r⟩
+  | 3, _ => ⟨_, ((Hd.of_runH rfl : Hd 3 (J e ⬝ M ⬝ (J e' ⬝ D)) _).apps r).iter.1, off_on (by intro h; cases h) r⟩
+  | 4, _ => ⟨_, ((Hd.of_runH rfl : Hd 4 (J e ⬝ M ⬝ (J e' ⬝ D)) _).apps r).iter.1, off_on (by intro h; cases h) r⟩
+  | 5, _ => ⟨_, ((Hd.of_runH rfl : Hd 5 (J e ⬝ M ⬝ (J e' ⬝ D)) _).apps r).iter.1, off_on (by intro h; cases h) r⟩
+  | _ + 6, h => absurd h (by omega)
+
+theorem off_pass (e b e' D : Term) : ∀ (k : Nat) (r : List Term) (j : Nat), j < 6 * k →
+    ∃ v, _root_.iter j (on (nm e b k ⬝ (J e' ⬝ D)) r) = some v ∧ Off v
+  | 0, _, _, h => absurd h (by omega)
+  | k + 1, r, j, hj => by
+    rcases Nat.lt_or_ge j 6 with h | h
+    · exact off_letter e (nm e b k) e' D r j h
+    · obtain ⟨i, rfl⟩ := Nat.le.dest h
+      have h6 : ∃ x z w, Hd 6 (J e ⬝ nm e b k ⬝ (J e' ⬝ D)) (nm e b k ⬝ (J e' ⬝ D) ⬝ x ⬝ z ⬝ w) := ⟨_, _, _, .of_runH rfl⟩
+      obtain ⟨x, z, w, h6⟩ := h6
+      obtain ⟨v, hv, ho⟩ := off_pass e b e' D k (x :: z :: w :: r) i (by omega)
+      refine ⟨v, ?_, ho⟩
+      rw [iter_add, show _root_.iter 6 (on (nm e b (k + 1) ⬝ (J e' ⬝ D)) r) = _ from (h6.apps r).iter.1, Option.bind_some]
+      exact hv
+
+/-- Within a round. -/
+theorem off_round (e : Term) (k : Nat) (s : Term) (r : List Term) (j : Nat) (h0 : 0 < j) (hj : j < 6 * k + 4) :
+    ∃ v, _root_.iter j (on (q e ⬝ nm e (q e) k) (s :: r)) = some v ∧ Off v := by
+  have at4 : ∀ j, 0 < j → j < 4 → ∃ t x, Hd j (q e ⬝ nm e (q e) k ⬝ s) (t ⬝ x) ∧ Off (t ⬝ x)
+    | 1, _, _ => ⟨_, _, .of_runH rfl, by intro h; cases h⟩
+    | 2, _, _ => ⟨_, _, .of_runH rfl, by intro h; cases h⟩
+    | 3, _, _ => ⟨_, _, .of_runH rfl, fun h => by cases k <;> cases h⟩
+    | 0, h, _ => absurd h (by omega)
+    | _ + 4, _, h => absurd h (by omega)
+  rcases Nat.lt_or_ge j 4 with h | h
+  · obtain ⟨t, x, h1, ho⟩ := at4 j h0 h
+    exact ⟨_, (h1.apps r).iter.1, off_on ho r⟩
+  · obtain ⟨i, rfl⟩ := Nat.le.dest h
+    obtain ⟨v, hv, ho⟩ := off_pass e (q e) e (nm e (q e) k) k (s :: _ :: r) i (by omega)
+    refine ⟨v, ?_, ho⟩
+    rw [iter_add, show _root_.iter 4 (on (q e ⬝ nm e (q e) k) (s :: r)) = _ from ((turn e _ s).apps r).iter.1, Option.bind_some]
+    exact hv
+
+theorem between : ∀ n : Nat, ∃ k j, n = k * (3 * k + 1) + j ∧ j < 6 * k + 4
+  | 0 => ⟨0, 0, rfl, by omega⟩
+  | n + 1 => by
+    obtain ⟨k, j, rfl, hj⟩ := between n
+    rcases Nat.lt_or_ge (j + 1) (6 * k + 4) with h | h
+    · exact ⟨k, j + 1, rfl, h⟩
+    · refine ⟨k + 1, 0, ?_, by omega⟩
+      have e : k * (3 * (k + 1) + 1) = k * (3 * k + 1) + 3 * k := by
+        rw [show 3 * (k + 1) + 1 = (3 * k + 1) + 3 by omega, Nat.mul_add, Nat.mul_comm k 3]
+      rw [Nat.add_mul k 1, e]; omega
+
+/-- **No other arrivals**: whenever `q e` is at the head in the run from `q e (q e) S`, the step is some `k (3 k + 1)` and the number `k` is on
+top. -/
+theorem only_at (e : Term) {n : Nat} {y : Term} {r : List Term} (h : _root_.iter n (q e ⬝ q e ⬝ S) = some (on (q e ⬝ y) r)) :
+    ∃ k, n = k * (3 * k + 1) ∧ y = nm e (q e) k := by
+  obtain ⟨k, j, rfl, hj⟩ := between n
+  obtain ⟨s, r', hc⟩ := count e k
+  rw [iter_add, hc.iter.1, Option.bind_some] at h
+  rcases Nat.eq_zero_or_pos j with rfl | h0
+  · have h1 := congrArg HnfSound.spine (Option.some.inj h)
+    rw [spine_q, spine_q] at h1
+    injection h1 with _ h1; injection h1 with _ h1; injection h1 with h1 _
+    exact ⟨k, rfl, h1.symm⟩
+  · obtain ⟨v, hv, ho⟩ := off_round e k s r' j h0 hj
+    rw [h] at hv; cases hv
+    exact absurd rfl (off_not_q ho)
+
 theorem pure_q {e : Term} (he : PureS e) : PureS (q e) := .app (.app .S (.app .S (.app .S .S))) (pure_J he)
 
 theorem pure_start {e : Term} (he : PureS e) : PureS (q e ⬝ q e ⬝ S) := .app (.app (pure_q he) (pure_q he)) .S
@@ -201,37 +284,11 @@ theorem climb_S (c c' N B : Term) : ∃ x y z w, Hd 9 (Race.L c (Race.L c' N) �
 theorem climb_SS (c' N B : Term) : ∃ x y z w u, Hd 12 (Race.L (S ⬝ S) (Race.L c' N) ⬝ B ⬝ (S ⬝ S))
     (B ⬝ (S ⬝ S) ⬝ x ⬝ y ⬝ z ⬝ w ⬝ u) := ⟨_, _, _, _, _, .of_runH rfl⟩
 
-open SlotToll
+open SlotToll Forget
 local infixl:70 " ∙ " => LT.app
-
-/-- From `s`, as long as the leaf `a` has not been at the head, the leaf `b` is not at the head. -/
-def Quiet (a b : Lf) (s : St) : Prop := ∀ hs s', SlotToll.Run hs s s' → a ∉ hs → s'.1 ≠ b
-
-theorem quiet_step {a b : Lf} {s s₁ : St} (h : stp s = some s₁) (hb : s.1 ≠ b) (hq : s.1 ≠ a → Quiet a b s₁) : Quiet a b s := by
-  intro hs s' hr hn
-  cases hr with
-  | nil _ => exact hb
-  | cons h1 h2 =>
-    rw [h] at h1; cases h1
-    exact hq (fun e => hn (e ▸ List.mem_cons_self ..)) _ _ h2 fun hm => hn (List.mem_cons_of_mem _ hm)
-
-theorem quiet_none {a b : Lf} {s : St} (h : stp s = none) (hb : s.1 ≠ b) : Quiet a b s := by
-  intro hs s' hr _
-  cases hr with
-  | nil _ => exact hb
-  | cons h1 _ => rw [h] at h1; cases h1
-
-theorem quiet_at {a b : Lf} {s : St} (h : s.1 = a) (hb : s.1 ≠ b) : Quiet a b s := by
-  intro hs s' hr hn
-  cases hr with
-  | nil _ => exact hb
-  | cons _ _ => exact absurd (h ▸ List.mem_cons_self ..) hn
 
 /-- `t` has no leaf `b`. -/
 abbrev Fr (b : Lf) (t : LT) : Prop := has (is b) t = false
-/-- `t` has the leaf `a` and not the leaf `b`. -/
-abbrev Gd (a b : Lf) (t : LT) : Prop := has (is a) t = true ∧ Fr b t
-
 theorem fr_hd {b : Lf} : ∀ {t : LT}, Fr b t → hd t ≠ b
   | .leaf x, h => fun e => by
     have h' : is b x = false := h
@@ -239,116 +296,6 @@ theorem fr_hd {b : Lf} : ∀ {t : LT}, Fr b t → hd t ≠ b
   | .app f _, h => fr_hd (t := f) (by rw [Fr, has, Bool.or_eq_false_iff] at h; exact h.1)
 
 theorem fr_app {b : Lf} {f x : LT} (hf : Fr b f) (hx : Fr b x) : Fr b (f ∙ x) := by rw [Fr, has, hf, hx]; rfl
-theorem gd_right {a b : Lf} {f x : LT} (hf : Fr b f) (hx : Gd a b x) : Gd a b (f ∙ x) := ⟨by rw [has, hx.1, Bool.or_true], fr_app hf hx.2⟩
-theorem gd_left {a b : Lf} {f x : LT} (hf : Gd a b f) (hx : Fr b x) : Gd a b (f ∙ x) := ⟨by rw [has, hf.1, Bool.true_or], fr_app hf.2 hx⟩
-
-/-- Three entries with `a`, and no `b` above `β`. -/
-theorem quiet_three {a b : Lf} {β : List LT} {hs : List Lf} {s s' : St} (h : SlotToll.Run hs s s') : ∀ W, s.2 = W ++ β → s.1 ≠ b →
-    3 ≤ cnt (is a) W → (∀ v ∈ W, Fr b v) → a ∉ hs → s'.1 ≠ b := by
-  induction h with
-  | nil _ => exact fun _ _ hb _ _ _ => hb
-  | @cons s s₁ s₂ hs h1 h2 ih =>
-    intro W hW _ hc hf hn
-    obtain ⟨l, x, y, z, r, rfl, rfl⟩ := stp_S h1
-    obtain ⟨x', y', z', V, rfl⟩ := three (Nat.le_trans hc (cnt_le_length _ W))
-    obtain ⟨rfl, rfl, rfl, rfl⟩ : x = x' ∧ y = y' ∧ z = z' ∧ r = V ++ β := by
-      simpa only [List.cons_append, List.cons.injEq] using hW
-    have hx := hf x (List.mem_cons_self ..)
-    have hy := hf y (List.mem_cons_of_mem _ (List.mem_cons_self ..))
-    have hz := hf z (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-    have hb : (st x (z :: (y ∙ z) :: (V ++ β))).1 ≠ b := fr_hd hx
-    cases h2 with
-    | nil _ => exact hb
-    | cons h3 h4 =>
-      have ha : is a (hd x) = false := is_false fun e => hn (e ▸ List.mem_cons_of_mem _ (List.mem_cons_self ..))
-      refine ih (args x ++ z :: (y ∙ z) :: V) (by simp only [st, List.append_assoc, List.cons_append]) hb
-        (Nat.le_trans hc (count_step ha y z V)) ?_ fun hm => hn (List.mem_cons_of_mem _ hm)
-      intro v hv
-      simp only [List.mem_append, List.mem_cons] at hv
-      rcases hv with hv | rfl | rfl | hv
-      · exact has_args hx v hv
-      · exact hz
-      · exact fr_app hy hz
-      · exact hf v (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hv)))
-
-theorem cnt_gd {a b : Lf} {x : LT} (h : Gd a b x) (W : List LT) : cnt (is a) (x :: W) = cnt (is a) W + 1 := by
-  rw [cnt_cons, h.1]; rfl
-
-/-- A term applied to three good entries is quiet, whatever lies below. -/
-theorem quiet_app3 {a b : Lf} {t x y z : LT} (ht : Fr b t) (hx : Gd a b x) (hy : Gd a b y) (hz : Gd a b z) (β : List LT) :
-    Quiet a b (st t (x :: y :: z :: β)) := fun _ _ h hn =>
-  quiet_three (β := β) h (args t ++ [x, y, z]) (by simp only [st, List.append_assoc, List.cons_append, List.nil_append]) (fr_hd ht)
-    (by rw [cnt_append, cnt_gd hx, cnt_gd hy, cnt_gd hz]; omega)
-    (by
-      intro v hv
-      simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hv
-      rcases hv with hv | rfl | rfl | rfl
-      · exact has_args ht v hv
-      · exact hx.2
-      · exact hy.2
-      · exact hz.2) hn
-
-/-- A good term applied to two good entries is quiet. -/
-theorem quiet_good2 {a b : Lf} {t x y : LT} (ht : Gd a b t) (hx : Gd a b x) (hy : Gd a b y) (β : List LT) :
-    Quiet a b (st t (x :: y :: β)) := by
-  rcases Bool.eq_false_or_eq_true (is a (hd t)) with e | e
-  · exact quiet_at (of_decide_eq_true e) (fr_hd ht.2)
-  · intro _ _ h hn
-    refine quiet_three (β := β) h (args t ++ [x, y]) (by simp only [st, List.append_assoc, List.cons_append, List.nil_append]) (fr_hd ht.2) ?_ ?_ hn
-    · have := cnt_args e ht.1
-      rw [cnt_append, cnt_gd hx, cnt_gd hy]; omega
-    · intro v hv
-      simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hv
-      rcases hv with hv | rfl | rfl
-      · exact has_args ht.2 v hv
-      · exact hx.2
-      · exact hy.2
-
-/-- Two entries without `a` at least, then good entries. -/
-theorem quiet_two {a b : Lf} {β : List LT} {hs : List Lf} {s s' : St} (h : SlotToll.Run hs s s') : ∀ (E : List LT) (x y : LT),
-    s.2 = E ++ x :: y :: β → s.1 ≠ b → (∀ v ∈ E, Fr b v) → 2 ≤ E.length → Gd a b x → Gd a b y → a ∉ hs → s'.1 ≠ b := by
-  induction h with
-  | nil _ => exact fun _ _ _ _ hb _ _ _ _ _ => hb
-  | @cons s s₁ s₂ hs h1 h2 ih =>
-    intro E x₀ y₀ e _ hE hl hx₀ hy₀ hn
-    obtain ⟨l, x, y, z, r, rfl, rfl⟩ := stp_S h1
-    have hn' := fun hm => hn (List.mem_cons_of_mem _ hm)
-    match E, hl, hE, e with
-    | [x', y'], _, hE, e =>
-      obtain ⟨rfl, rfl, rfl, rfl⟩ : x = x' ∧ y = y' ∧ z = x₀ ∧ r = y₀ :: β := by
-        simpa only [List.cons_append, List.nil_append, List.cons.injEq] using e
-      have hy := hE y (List.mem_cons_of_mem _ (List.mem_cons_self ..))
-      exact quiet_app3 (hE x (List.mem_cons_self ..)) hx₀ (gd_right hy hx₀) hy₀ β _ _ h2 hn'
-    | x' :: y' :: z' :: E, _, hE, e =>
-      obtain ⟨rfl, rfl, rfl, rfl⟩ : x = x' ∧ y = y' ∧ z = z' ∧ r = E ++ x₀ :: y₀ :: β := by
-        simpa only [List.cons_append, List.nil_append, List.cons.injEq] using e
-      have hx := hE x (List.mem_cons_self ..)
-      have hy := hE y (List.mem_cons_of_mem _ (List.mem_cons_self ..))
-      have hz := hE z (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-      refine ih (args x ++ z :: (y ∙ z) :: E) x₀ y₀ (by simp only [st, List.append_assoc, List.cons_append]) (fr_hd hx) ?_
-        (by simp only [List.length_append, List.length_cons]; omega) hx₀ hy₀ hn'
-      intro v hv
-      simp only [List.mem_append, List.mem_cons] at hv
-      rcases hv with hv | rfl | rfl | hv
-      · exact has_args hx v hv
-      · exact hz
-      · exact fr_app hy hz
-      · exact hE v (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hv)))
-
-/-- A handler outside `Sig` on two good entries. -/
-theorem quiet_sig {a b : Lf} {β : List LT} : ∀ (t : LT), Fr b t → ¬ Sig t → ∀ {x y : LT}, Gd a b x → Gd a b y →
-    Quiet a b (st t (x :: y :: β))
-  | .leaf (none, l), _, hS, _, _, _, _ => absurd (.S l) hS
-  | .leaf (some _, _), ht, _, _, _, _, _ => quiet_none rfl (fr_hd ht)
-  | .app (.leaf (some _, _)) _, ht, _, _, _, _, _ => quiet_none rfl (fr_hd ht)
-  | .app (.leaf (none, l)) c, ht, hS, x, y, hx, hy =>
-    have hc : Fr b c := by rw [Fr, has, Bool.or_eq_false_iff] at ht; exact ht.2
-    quiet_step (s₁ := st c (y :: (x ∙ y) :: β)) rfl (fr_hd ht) fun _ =>
-      quiet_sig c hc (fun h => hS (.app l h)) hy (gd_right hx.2 hy)
-  | .app (.app f d) c, ht, _, x, y, hx, hy => fun _ _ h hn =>
-    quiet_two (β := β) h (args (f ∙ d ∙ c)) x y (rfl) (fr_hd ht) (has_args ht)
-      (by simp only [SlotToll.args, List.length_append, List.length_singleton]; omega) hx hy hn
-
 theorem sig_or : ∀ t : LT, Sig t ∨ ¬ Sig t
   | .leaf (none, l) => .inl (.S l)
   | .leaf (some _, _) => .inr fun h => nomatch h
@@ -356,161 +303,202 @@ theorem sig_or : ∀ t : LT, Sig t ∨ ¬ Sig t
   | .app (.app _ _) _ => .inr fun h => nomatch h
   | .app (.leaf (none, l)) t => (sig_or t).imp (.app l) fun h h' => by cases h' with | app _ ht => exact h ht
 
-/-- `A` applied to one or more good entries. -/
-inductive Ap (a b : Lf) (A : LT) : LT → Prop
-  | one {w : LT} : Gd a b w → Ap a b A (A ∙ w)
-  | more {u w : LT} : Ap a b A u → Gd a b w → Ap a b A (u ∙ w)
+theorem fr_of {b : Lf} : ∀ {t : LT}, b ∉ leaves t → Fr b t
+  | .leaf _, h => is_false fun e => h (e ▸ List.mem_singleton.mpr rfl)
+  | .app _ _, h => fr_app (fr_of fun hm => h (List.mem_append.mpr (.inl hm))) (fr_of fun hm => h (List.mem_append.mpr (.inr hm)))
 
-/-- `B` applied to one or more good entries, the first of them an `Ap` of `A`. -/
-inductive Bp (a b : Lf) (A B : LT) : LT → Prop
-  | one {w : LT} : Ap a b A w → Gd a b w → Bp a b A B (B ∙ w)
-  | more {u w : LT} : Bp a b A B u → Gd a b w → Bp a b A B (u ∙ w)
+/-- From `s` on, the leaf `b` never comes to the head. -/
+def Nev (b : Lf) (s : St) : Prop := ∀ hs s', SlotToll.Run hs s s' → s'.1 ≠ b
 
-theorem Ap.good {a b : Lf} {A u : LT} (hA : Fr b A) (h : Ap a b A u) : Gd a b u := by
+theorem nev_step {b : Lf} {s s₁ : St} (h : stp s = some s₁) (hb : s.1 ≠ b) (hq : Nev b s₁) : Nev b s := by
+  intro hs s' hr
+  cases hr with
+  | nil _ => exact hb
+  | cons h1 h2 => rw [h] at h1; cases h1; exact hq _ _ h2
+
+theorem nev_none {b : Lf} {s : St} (h : stp s = none) (hb : s.1 ≠ b) : Nev b s := by
+  intro hs s' hr
+  cases hr with
+  | nil _ => exact hb
+  | cons h1 _ => rw [h] at h1; cases h1
+
+/-- No `b` above a dead part: `b` never comes to the head. -/
+theorem dead_nev {b : Lf} {β : List LT} {hs : List Lf} {s s' : St} (h : SlotToll.Run hs s s') : ∀ W, s.2 = W ++ β → Dead β s → s.1 ≠ b →
+    (∀ v ∈ W, Fr b v) → s'.1 ≠ b := by
   induction h with
-  | one hw => exact gd_right hA hw
-  | more _ hw ih => exact gd_right ih.2 hw
+  | nil _ => exact fun _ _ _ hb _ => hb
+  | @cons s s₁ s₂ hs h1 h2 ih =>
+    intro W e hd _ hf
+    obtain ⟨l, x, y, z, r, rfl, rfl⟩ := stp_S h1
+    obtain ⟨E, rfl, rfl⟩ := three_above (l := l) e hd
+    have hx := hf x (by simp)
+    have hy := hf y (by simp)
+    have hz := hf z (by simp)
+    refine ih (args x ++ z :: (y ∙ z) :: E) (by simp only [st, List.append_assoc, List.cons_append])
+      (fun gs s' h => hd _ _ ((one l x y z _).trans h)) (fr_hd hx) ?_
+    intro v hv
+    simp only [List.mem_append, List.mem_cons] at hv
+    rcases hv with hv | rfl | rfl | hv
+    · exact has_args hx v hv
+    · exact hz
+    · exact fr_app hy hz
+    · exact hf v (by simp [hv])
 
-theorem Bp.good {a b : Lf} {A B u : LT} (hB : Fr b B) (h : Bp a b A B u) : Gd a b u := by
+/-- Not a tower, and without `b`. -/
+abbrev Nd (b : Lf) (t : LT) : Prop := ¬ Sig t ∧ Fr b t
+theorem nd_r {b : Lf} {f x : LT} (hf : Fr b f) (hx : Nd b x) : Nd b (f ∙ x) := ⟨not_sig_app hx.1, fr_app hf hx.2⟩
+
+/-- A term that is not a tower, on two more of them. -/
+theorem nev_two {b : Lf} {t x y : LT} (ht : Nd b t) (hx : Nd b x) (hy : Nd b y) (β : List LT) : Nev b (st t (x :: y :: β)) := by
+  have hd : Dead β (st t (x :: y :: β)) := fun hs s h => never_run h (args t) [x, y] (by simp [st])
+    (by intro v hv; simp only [List.mem_cons, List.not_mem_nil, or_false] at hv; rcases hv with rfl | rfl <;> first | exact hx.1 | exact hy.1)
+    (.inr ⟨by simp, by have := ons_args t []; rw [List.append_nil] at this; show ¬ Sig (ons (.leaf (SlotToll.hd t)) _); rw [this]; exact ht.1⟩)
+  intro hs s h
+  refine dead_nev h (args t ++ [x, y]) (by simp [st]) hd (fr_hd ht.2) ?_
+  intro v hv
+  simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hv
+  rcases hv with hv | rfl | rfl
+  · exact has_args ht.2 v hv
+  · exact hx.2
+  · exact hy.2
+
+/-- `A` applied to one or more entries that are not towers. -/
+inductive Aq (b : Lf) (A : LT) : LT → Prop
+  | one {w : LT} : Nd b w → Aq b A (A ∙ w)
+  | more {u w : LT} : Aq b A u → Nd b w → Aq b A (u ∙ w)
+/-- `B` applied to one or more such entries, the first of them an `Aq` of `A`. -/
+inductive Bq (b : Lf) (A B : LT) : LT → Prop
+  | one {w : LT} : Aq b A w → Nd b w → Bq b A B (B ∙ w)
+  | more {u w : LT} : Bq b A B u → Nd b w → Bq b A B (u ∙ w)
+
+theorem Aq.good {b : Lf} {A u : LT} (hA : Fr b A) (h : Aq b A u) : Nd b u := by
   induction h with
-  | one _ hw => exact gd_right hB hw
-  | more _ hw ih => exact gd_right ih.2 hw
+  | one hw => exact nd_r hA hw
+  | more _ hw ih => exact nd_r ih.2 hw
+
+theorem Bq.good {b : Lf} {A B u : LT} (hB : Fr b B) (h : Bq b A B u) : Nd b u := by
+  induction h with
+  | one _ hw => exact nd_r hB hw
+  | more _ hw ih => exact nd_r ih.2 hw
 
 section
-variable {a b : Lf} {l₁ l₂ l₃ l₄ : Nat} {c c' N g : LT}
+variable {b : Lf} {l₁ l₂ l₃ l₄ : Nat} {c c' N g : LT}
 
-/-- The rest `L c' N g` with a good argument. -/
-theorem quiet_A (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) {w : LT} (hw : Gd a b w) (β : List LT) :
-    Quiet a b (st (Lt l₁ l₂ l₃ l₄ c' N ∙ g) (w :: β)) := by
+theorem ne_of {l : Nat} (h : is b (none, l) = false) : ((none, l) : Lf) ≠ b := fun e => by
+  rw [e, show is b b = true from decide_eq_true rfl] at h; cases h
+
+/-- The four steps of a letter without `b`. -/
+theorem nev_letter {B : LT} {ρ : List LT} (h : Fr b (Lt l₁ l₂ l₃ l₄ c N)) (k : Nev b (after c N B g ρ)) :
+    Nev b (st (Lt l₁ l₂ l₃ l₄ c N) (B :: g :: ρ)) := by
+  simp only [Lt, Fr, has, Bool.or_eq_false_iff] at h
+  obtain ⟨e1, ⟨e2, ⟨e3, e4⟩, _⟩, _⟩ := h
+  exact nev_step (s₁ := st (.leaf (none, l₂) ∙ (.leaf (none, l₃) ∙ .leaf (none, l₄) ∙ c) ∙ N) (g :: (B ∙ g) :: ρ)) rfl (ne_of e1)
+      (nev_step (s₁ := st (.leaf (none, l₃) ∙ .leaf (none, l₄) ∙ c) (g :: (N ∙ g) :: (B ∙ g) :: ρ)) rfl (ne_of e2)
+      (nev_step (s₁ := st (.leaf (none, l₄)) (g :: (c ∙ g) :: (N ∙ g) :: (B ∙ g) :: ρ)) rfl (ne_of e3)
+      (nev_step (s₁ := after c N B g ρ) rfl (ne_of e4) k)))
+
+/-- The rest `L c' N g` on an entry that is not a tower. -/
+theorem nev_A (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) {w : LT} (hw : Nd b w) (β : List LT) : Nev b (st (Lt l₁ l₂ l₃ l₄ c' N ∙ g) (w :: β)) := by
   have hr := hA
-  simp only [Lt, Fr, has, Bool.or_eq_false_iff] at hr
-  obtain ⟨⟨h1, ⟨h2, ⟨h3, h4⟩, hc⟩, hN'⟩, hg⟩ := hr
-  have ne : ∀ {l : Nat}, is b (none, l) = false → ((none, l) : Lf) ≠ b := fun h e => by
-    rw [e, show is b b = true from decide_eq_true rfl] at h; cases h
-  refine quiet_step (s₁ := st (.leaf (none, l₂) ∙ (.leaf (none, l₃) ∙ .leaf (none, l₄) ∙ c') ∙ N) (w :: (g ∙ w) :: β)) rfl (ne h1) fun _ => ?_
-  refine quiet_step (s₁ := st (.leaf (none, l₃) ∙ .leaf (none, l₄) ∙ c') (w :: (N ∙ w) :: (g ∙ w) :: β)) rfl (ne h2) fun _ => ?_
-  refine quiet_step (s₁ := st (.leaf (none, l₄)) (w :: (c' ∙ w) :: (N ∙ w) :: (g ∙ w) :: β)) rfl (ne h3) fun _ => ?_
-  refine quiet_step (s₁ := st w ((N ∙ w) :: (c' ∙ w ∙ (N ∙ w)) :: (g ∙ w) :: β)) rfl (ne h4) fun _ => ?_
-  have k1 : Gd a b (N ∙ w) := gd_right hN' hw
-  exact quiet_app3 hw.2 k1 (gd_right (fr_app hc hw.2) k1) (gd_right hg hw) β
+  rw [Fr, has, Bool.or_eq_false_iff] at hr
+  have hl := hr.1
+  simp only [Lt, has, Bool.or_eq_false_iff] at hl
+  rw [st_app]
+  refine nev_letter hr.1 ?_
+  have k1 : Nd b (N ∙ w) := nd_r hl.2.2 hw
+  exact nev_two hw k1 (nd_r (fr_app (f := c') hl.2.1.2.2 hw.2) k1) _
 
-theorem quiet_Ap (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) {u : LT} (h : Ap a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) u) :
-    ∀ β, Quiet a b (st u β) := by
+theorem nev_Aq (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) {u : LT} (h : Aq b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) u) : ∀ β, Nev b (st u β) := by
   induction h with
-  | one hw => intro β; rw [st_app]; exact quiet_A hA hw β
+  | one hw => intro β; rw [st_app]; exact nev_A hA hw β
   | more _ _ ih => intro β; rw [st_app]; exact ih _
 
-/-- A handler in `Sig` on two terms `Ap`. -/
-theorem quiet_AA (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) {t : LT} (ht : Sig t) : Fr b t → ∀ {u v : LT},
-    Ap a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) u → Ap a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) v → ∀ β, Quiet a b (st t (u :: v :: β)) := by
+/-- A tower on two terms `Aq`. -/
+theorem nev_AA (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) {t : LT} (ht : Sig t) : Fr b t → ∀ {u v : LT},
+    Aq b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) u → Aq b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) v → ∀ β, Nev b (st t (u :: v :: β)) := by
   induction ht with
   | S l =>
     intro hf u v hu _ β
     cases β with
-    | nil => exact quiet_none rfl (fr_hd hf)
-    | cons z β => exact quiet_step (s₁ := st u (z :: (v ∙ z) :: β)) rfl (fr_hd hf) fun _ => quiet_Ap hA hu _
+    | nil => exact nev_none rfl (fr_hd hf)
+    | cons z β => exact nev_step (s₁ := st u (z :: (v ∙ z) :: β)) rfl (fr_hd hf) (nev_Aq hA hu _)
   | @app l t _ ih =>
     intro hf u v hu hv β
     have hf' : Fr b t := by rw [Fr, has, Bool.or_eq_false_iff] at hf; exact hf.2
-    exact quiet_step (s₁ := st t (v :: (u ∙ v) :: β)) rfl (fr_hd hf) fun _ => ih hf' hv (.more hu (hv.good hA)) β
+    exact nev_step (s₁ := st t (v :: (u ∙ v) :: β)) rfl (fr_hd hf) (ih hf' hv (.more hu (hv.good hA)) β)
 
-/-- The entry `c g (L c' N g)` with one or more good arguments, the first an `Ap`. -/
-theorem quiet_Bp (hc : Fr b c) (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) (hAg : Gd a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g))
-    (hg : Sig g) {u : LT}
-    (h : Bp a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) (c ∙ g ∙ (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) u) : ∀ β, Quiet a b (st u β) := by
+/-- The entry `c g (L c' N g)` with such arguments. -/
+theorem nev_Bq (hc : Fr b c) (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) (hg : Sig g) {u : LT}
+    (h : Bq b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) (c ∙ g ∙ (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) u) : ∀ β, Nev b (st u β) := by
   have hfg : Fr b g := by rw [Fr, has, Bool.or_eq_false_iff] at hA; exact hA.2
-  have one : ∀ {w : LT}, Ap a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) w → Gd a b w → ∀ β,
-      Quiet a b (st (c ∙ g) ((Lt l₁ l₂ l₃ l₄ c' N ∙ g) :: w :: β)) := by
-    intro w hw hwg β
-    rcases Bool.eq_false_or_eq_true (has (is a) (c ∙ g)) with e | e
-    · exact quiet_good2 ⟨e, fr_app hc hfg⟩ hAg hwg β
-    · rcases sig_or (c ∙ g) with hs | hs
-      · cases hs with
-        | app l _ =>
-          exact quiet_step (s₁ := st g (w :: (Lt l₁ l₂ l₃ l₄ c' N ∙ g ∙ w) :: β)) rfl (fr_hd (t := .leaf (none, l)) hc) fun _ =>
-            quiet_AA hA hg hfg hw (.one hwg) β
-      · exact quiet_sig _ (fr_app hc hfg) hs hAg hwg
   induction h with
-  | one hw hwg => intro β; rw [st_app, st_app]; exact one hw hwg β
+  | @one w hw hwg =>
+    intro β; rw [st_app, st_app]
+    rcases sig_or (c ∙ g) with hs | hs
+    · cases hs with
+      | app l _ =>
+        exact nev_step (s₁ := st g (w :: (Lt l₁ l₂ l₃ l₄ c' N ∙ g ∙ w) :: β)) rfl (fr_hd (t := .leaf (none, l)) hc)
+          (nev_AA hA hg hfg hw (.one hwg) β)
+    · exact nev_two ⟨hs, fr_app hc hfg⟩ ⟨half_not_sig _ _ _ _ _ _ _, hA⟩ hwg β
   | more _ _ ih => intro β; rw [st_app]; exact ih _
 
-/-- A handler in `Sig` on one term `Ap` and one term `Bp`, in either order. -/
-theorem quiet_alt (hc : Fr b c) (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) (hAg : Gd a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g))
-    (hg : Sig g) {t : LT} (ht : Sig t) : Fr b t → ∀ {u v : LT}, Ap a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) u →
-    Bp a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) (c ∙ g ∙ (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) v → ∀ β,
-    Quiet a b (st t (u :: v :: β)) ∧ Quiet a b (st t (v :: u :: β)) := by
+/-- A tower on one term `Aq` and one term `Bq`, in either order. -/
+theorem nev_alt (hc : Fr b c) (hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) (hg : Sig g) {t : LT} (ht : Sig t) : Fr b t → ∀ {u v : LT},
+    Aq b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) u → Bq b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) (c ∙ g ∙ (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) v → ∀ β,
+    Nev b (st t (u :: v :: β)) ∧ Nev b (st t (v :: u :: β)) := by
   have hfg : Fr b g := by rw [Fr, has, Bool.or_eq_false_iff] at hA; exact hA.2
   have hB : Fr b (c ∙ g ∙ (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) := fr_app (fr_app hc hfg) hA
   induction ht with
   | S l =>
     intro hf u v hu hv β
     cases β with
-    | nil => exact ⟨quiet_none rfl (fr_hd hf), quiet_none rfl (fr_hd hf)⟩
+    | nil => exact ⟨nev_none rfl (fr_hd hf), nev_none rfl (fr_hd hf)⟩
     | cons z β =>
-      exact ⟨quiet_step (s₁ := st u (z :: (v ∙ z) :: β)) rfl (fr_hd hf) fun _ => quiet_Ap hA hu _,
-        quiet_step (s₁ := st v (z :: (u ∙ z) :: β)) rfl (fr_hd hf) fun _ => quiet_Bp hc hA hAg hg hv _⟩
+      exact ⟨nev_step (s₁ := st u (z :: (v ∙ z) :: β)) rfl (fr_hd hf) (nev_Aq hA hu _),
+        nev_step (s₁ := st v (z :: (u ∙ z) :: β)) rfl (fr_hd hf) (nev_Bq hc hA hg hv _)⟩
   | @app l t _ ih =>
     intro hf u v hu hv β
     have hf' : Fr b t := by rw [Fr, has, Bool.or_eq_false_iff] at hf; exact hf.2
-    exact ⟨quiet_step (s₁ := st t (v :: (u ∙ v) :: β)) rfl (fr_hd hf) fun _ => (ih hf' (.more hu (hv.good hB)) hv β).2,
-      quiet_step (s₁ := st t (u :: (v ∙ u) :: β)) rfl (fr_hd hf) fun _ => (ih hf' hu (.more hv (hu.good hA)) β).1⟩
+    exact ⟨nev_step (s₁ := st t (v :: (u ∙ v) :: β)) rfl (fr_hd hf) (ih hf' (.more hu (hv.good hB)) hv β).2,
+      nev_step (s₁ := st t (u :: (v ∙ u) :: β)) rfl (fr_hd hf) (ih hf' hu (.more hv (hu.good hA)) β).1⟩
 end
 
-theorem fr_of {b : Lf} : ∀ {t : LT}, b ∉ leaves t → Fr b t
-  | .leaf _, h => is_false fun e => h (e ▸ List.mem_singleton.mpr rfl)
-  | .app _ _, h => fr_app (fr_of fun hm => h (List.mem_append.mpr (.inl hm))) (fr_of fun hm => h (List.mem_append.mpr (.inr hm)))
-
-/-- **The rest toll.**  Two letters `L c (L c' N)` on the slot `B` and a visitor `g` that is neither `S` nor `S S`: a leaf `b` that is in
-neither the letters nor `g` (so it is in `B` or below) is not at the head before every leaf `a` of `N` has been there. -/
-theorem rest_toll (k₁ k₂ k₃ k₄ l₁ l₂ l₃ l₄ : Nat) (c c' N B g : LT) (ρ : List LT) (h1 : ∀ l, g ≠ .leaf (none, l))
-    (h2 : ∀ l l', g ≠ .leaf (none, l) ∙ .leaf (none, l')) {a b : Lf} (ha : a ∈ leaves N)
+/-- **Only `S` and `S S` climb.**  Two letters `L c (L c' N)` on the slot `B` and a visitor `g` that is neither `S` nor `S S`, all terms: a leaf
+`b` whose label and symbol occur neither in the letters nor in `g` (so it is in `B` or below) never comes to the head. -/
+theorem climb_never (k₁ k₂ k₃ k₄ l₁ l₂ l₃ l₄ : Nat) (c c' N B g : LT) (ρ : List LT) (h1 : ∀ l, g ≠ .leaf (none, l))
+    (h2 : ∀ l l', g ≠ .leaf (none, l) ∙ .leaf (none, l')) {b : Lf}
     (hb : b ∉ leaves (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' N))) (hbg : b ∉ leaves g) {hs : List Lf} {s : St}
-    (h : SlotToll.Run hs (st (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' N)) (B :: g :: ρ)) s) (hn : a ∉ hs) : s.1 ≠ b := by
+    (h : SlotToll.Run hs (st (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' N)) (B :: g :: ρ)) s) : s.1 ≠ b := by
   have hf := fr_of hb
   have hfg := fr_of hbg
   have hf' := hf
   rw [Lt] at hf'
   simp only [Fr, has, Bool.or_eq_false_iff] at hf'
-  obtain ⟨e1, ⟨e2, ⟨e3, e4⟩, hc⟩, hr⟩ := hf'
-  have ne : ∀ {l : Nat}, is b (none, l) = false → ((none, l) : Lf) ≠ b := fun h e => by
-    rw [e, show is b b = true from decide_eq_true rfl] at h; cases h
+  obtain ⟨_, ⟨_, _, hc⟩, hr⟩ := hf'
   have hA : Fr b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) := fr_app hr hfg
-  have hN := has_is ha
-  have hAg : Gd a b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) := ⟨by simp only [Lt, has, hN, Bool.or_true, Bool.true_or], hA⟩
-  have hBg : Gd a b (c ∙ g ∙ (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) := gd_right (fr_app hc hfg) hAg
-  have key : Quiet a b (after c (Lt l₁ l₂ l₃ l₄ c' N) B g ρ) := by
-    rcases Bool.eq_false_or_eq_true (has (is a) g) with e | e
-    · exact quiet_good2 ⟨e, hfg⟩ hAg hBg _
-    · rcases sig_or g with hs | hs
-      · cases hs with
-        | S l => exact absurd rfl (h1 l)
-        | @app l t ht =>
-          cases ht with
-          | S l' => exact absurd rfl (h2 l l')
-          | @app l' t ht =>
-            have f1 := hfg
-            simp only [Fr, has, Bool.or_eq_false_iff] at f1
-            refine quiet_step (s₁ := st (.leaf (none, l') ∙ t) (_ :: (_ ∙ _) :: _)) rfl (ne f1.1) fun _ => ?_
-            refine quiet_step (s₁ := st t (_ :: (_ ∙ _) :: _)) rfl (ne f1.2.1) fun _ => ?_
-            exact (quiet_alt hc hA hAg (.app l (.app l' ht)) ht f1.2.2 (.one hBg) (.one (.one hBg) (gd_right hA hBg)) _).1
-      · exact quiet_sig g hfg hs hAg hBg
-  have start : Quiet a b (st (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' N)) (B :: g :: ρ)) :=
-    quiet_step (s₁ := st (.leaf (none, k₂) ∙ (.leaf (none, k₃) ∙ .leaf (none, k₄) ∙ c) ∙ Lt l₁ l₂ l₃ l₄ c' N) (g :: (B ∙ g) :: ρ)) rfl (ne e1)
-      fun _ => quiet_step (s₁ := st (.leaf (none, k₃) ∙ .leaf (none, k₄) ∙ c) (g :: (Lt l₁ l₂ l₃ l₄ c' N ∙ g) :: (B ∙ g) :: ρ)) rfl (ne e2)
-      fun _ => quiet_step (s₁ := st (.leaf (none, k₄)) (g :: (c ∙ g) :: (Lt l₁ l₂ l₃ l₄ c' N ∙ g) :: (B ∙ g) :: ρ)) rfl (ne e3)
-      fun _ => quiet_step (s₁ := after c (Lt l₁ l₂ l₃ l₄ c' N) B g ρ) rfl (ne e4) fun _ => key
-  exact start _ _ h hn
+  have nA : Nd b (Lt l₁ l₂ l₃ l₄ c' N ∙ g) := ⟨half_not_sig _ _ _ _ _ _ _, hA⟩
+  have nC : Nd b (c ∙ g ∙ (Lt l₁ l₂ l₃ l₄ c' N ∙ g)) := nd_r (fr_app hc hfg) nA
+  refine nev_letter hf ?_ _ _ h
+  rcases sig_or g with hs | hs
+  · cases hs with
+    | S l => exact absurd rfl (h1 l)
+    | @app l t ht =>
+      cases ht with
+      | S l' => exact absurd rfl (h2 l l')
+      | @app l' t ht =>
+        have f1 := hfg
+        simp only [Fr, has, Bool.or_eq_false_iff] at f1
+        refine nev_step (s₁ := st (.leaf (none, l') ∙ t) (_ :: (_ ∙ _) :: _)) rfl (ne_of f1.1) ?_
+        refine nev_step (s₁ := st t (_ :: (_ ∙ _) :: _)) rfl (ne_of f1.2.1) ?_
+        exact (nev_alt hc hA (.app l (.app l' ht)) ht f1.2.2 (.one nC) (.one (.one nC) (nd_r hA nC)) _).1
+  · exact nev_two ⟨hs, hfg⟩ nA nC _
 
-/-- **Only `S` and `S S` climb** a number whose rest is unknown: with the unknowns `n` for the rest and `m` in the slot, and any other
-visitor without `m`, the unknown `m` does not come to the head. -/
-theorem only_two (k₁ k₂ k₃ k₄ l₁ l₂ l₃ l₄ i n m : Nat) (c c' B g : LT) (ρ : List LT) (h1 : ∀ l, g ≠ .leaf (none, l))
+/-- With an unknown `m` in the slot that occurs neither in the letters nor in the visitor. -/
+theorem only_two (k₁ k₂ k₃ k₄ l₁ l₂ l₃ l₄ m : Nat) (c c' N B g : LT) (ρ : List LT) (h1 : ∀ l, g ≠ .leaf (none, l))
     (h2 : ∀ l l', g ≠ .leaf (none, l) ∙ .leaf (none, l'))
-    (hb : ∀ l, (some m, l) ∉ leaves (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' (.leaf (some n, i))))) (hbg : ∀ l, (some m, l) ∉ leaves g) :
-    ¬ ∃ hs s, SlotToll.Run hs (st (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' (.leaf (some n, i)))) (B :: g :: ρ)) s ∧ s.1.1 = some m := by
+    (hb : ∀ l, (some m, l) ∉ leaves (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' N))) (hbg : ∀ l, (some m, l) ∉ leaves g) :
+    ¬ ∃ hs s, SlotToll.Run hs (st (Lt k₁ k₂ k₃ k₄ c (Lt l₁ l₂ l₃ l₄ c' N)) (B :: g :: ρ)) s ∧ s.1.1 = some m := by
   rintro ⟨hs, s, h, e⟩
-  refine rest_toll k₁ k₂ k₃ k₄ l₁ l₂ l₃ l₄ c c' (.leaf (some n, i)) B g ρ h1 h2 (a := (some n, i)) (b := (some m, s.1.2))
-    (List.mem_singleton.mpr rfl) (hb _) (hbg _) h (fun hm => ?_) (Prod.ext e rfl)
-  have := h.heads _ hm
-  cases this
+  exact climb_never k₁ k₂ k₃ k₄ l₁ l₂ l₃ l₄ c c' N B g ρ h1 h2 (hb s.1.2) (hbg s.1.2) h (Prod.ext e rfl)
 
 end SelfCount

@@ -3,42 +3,46 @@ import Ski.HeadTypes
 open Term HnfS
 
 /-!
-# What a race forgets (UNIV-P4-FEEDBACK §106)
+# What a race forgets (UNIV-P4-FEEDBACK §107)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §106 and the review that follows it (2026-12-08); `notes/checks/univ/fb129_closed.py`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §106 and §107 (2026-12-08); `notes/checks/univ/fb129_closed.py`.
 
-**Setting.**  Head runs on a stack, for terms with unknowns, as in `SlotToll`; only `S` is contracted.  A tower is one of `S`, `S S`,
-`S (S S)`, … (`Sig`).  `Hits t` (`HeadTypes`): `K` comes to the head of `t` in a run through heads `S`.
+**Setting.**  Head runs on a stack, for terms with unknowns, as in `SlotToll`; only `S` is contracted, `K` and `I` are inert.  A tower
+is one of `S`, `S S`, `S (S S)`, … (`Sig`).  `Hits t` (`HeadTypes`): `K` comes to the head of `t` in a run through heads `S`.
 
 **The rule.**  `three_bury`: three consecutive entries that are not towers keep everything below them for ever, whatever the head is
 and however long the run.  It is a case of `SlotToll.never_run`.
 
-**After a race** of two numbers of letters `L c` the run enters the base address `u` of the one that is used up, in the form
+**One round of a race.**  `round_hits`: whether `K` comes to the head of `L c N B (L d M X) ⋯` depends on the rests `N`, `M` and the code `d` only.
+The slots `B` and `X`, the code `c` and the further arguments are forgotten, for all terms.
+
+**Only the difference counts.**  `nn c P a` is the number `a`: `a` letters `L c` on any base `P`.
+* `race_diff`: for two numbers with equal codes that race, at least one letter each, `k` more letters on both sides change nothing.
+* `diff_any`: the same for the term `Tl c P Q a l r = S τ Q_l P_a r`, `τ = S S (S S)`, in which each number is written once, if `a ≥ 2` and
+  `l ≥ 1`.  The codes and bases may be tapes, numbers or markers, but must not depend on `a` and `l`.
+* `not_dvd`, `not_ndvd`: so for no `c`, `P`, `Q` and further arguments is it true that `K` comes to the head exactly when `a` divides `l`, nor
+  exactly when it does not.
+Not covered: `a ≤ 1` and `l = 0`.  For `l = 0` the law is false (`zero_fails`).
+
+**The exit of a race**, if the number that is used up has a base `S u`.  The run enters `u` in the form
 `Exit u c N X β = u H (Y H) (c (S u Y) H) β`, with `Y = L c N X` and `H = N (S u Y)`; `N` is what is left of the other number
-(`to_exit_le`, `to_exit_lt`; any codes, slots and further arguments, and at least one letter on each side).  All that is older than the
-last round is in the slot `X` or in `β`.
+(`to_exit_le`, `to_exit_lt`, with exact steps; any codes, slots and further arguments, and at least one letter on each side; `exit_le`,
+`exit_gt` for `Tl`).  All that is older than the last round is in the slot `X` or in `β`.
 * `after_race`: with an unknown for `X`, it never comes to the head, and nothing in `β` is ever touched.
 * `never_tower`: no term that holds the unknown, `H` among them, is ever applied to a tower.
-* `forget`, `exit_heads`: so the run from the exit has the same length and the same head atoms for all `X` and `β`.  It depends on `u`,
-  `c` and `N` only.
+* `forget`, `exit_heads`: so the run from the exit has the same length and the same head atoms for all `X` and `β`.
 
-**Two numbers, each written once.**  `Tl c u q a l r = S τ Q C r` with `τ = S S (S S)`, `Q` the number `l` on `S q`, `C` the number `a` on
-`S u`, all letters with the code `c`.
-* `exit_le` (`2 ≤ a ≤ l`) and `exit_gt` (`1 ≤ l < a`): the exits, after `8 a + 6` and `8 l + 10` steps.
-* `diff_le`, `diff_gt`: whether `K` comes to the head depends, in each of the two cases, on the difference of `a` and `l` only, for all
-  `c`, `u`, `q`, which may be tapes, numbers or markers.
-* `not_dvd`: so `K` does not come to the head exactly if `a` divides `l`, for any choice of `c`, `u`, `q`.
-The cases `a ≤ 1 ≤ l` and `l = 0` are not covered.
-
-**What this is not.**  It is about letters `L c` and their slots.  Codes and bases are free here: data in them is not forgotten, and
-`Divide` uses codes in this way.  Nothing is said about other letters, about terms in which the numbers are changed before they race,
-or about one number in a fixed context: what `K` does as a function of the difference is open.  No machine is excluded, and nothing
-here says anything about universality.
+**What this is not.**  It is about letters `L c`.  `round_hits`, `race_diff` and the exit lemmas hold whenever a run is in such a state,
+however it got there, and slots and further arguments may depend on anything; `diff_any` and `not_dvd` are about the one term `Tl`.
+Nothing is said about a race that is never reached in this form, about codes or bases that vary with the numbers (data in the bases
+and in the codes of the letters that are left is kept; `Divide` uses codes in this way), about other letters, or about one number
+in a fixed context: what `K` does as a function of the difference is open.  No machine is excluded, and nothing here says anything about
+universality.
 -/
 
 namespace Forget
 open ParityStack SlotToll
-open ParityReader (hdK hdK_of_hdS)
+open ParityReader (hdK hdK_of_hdS hdS)
 open SteeredLoop (on)
 open Race (num)
 open HeadTypes (Hits)
@@ -406,23 +410,52 @@ theorem put_run {m : Nat} {X : LT} {hs : List Lf} {s s' : St} (h : Run hs s s') 
     rw [← put_st _ (hn _ _ o)] at h2
     exact (one l (put m X x) (put m X y) (put m X z) (r.map (put m X))).trans h2
 
-/-- **The run forgets.**  After a race, the same heads come up whatever the slot of `Y` holds and whatever lies below the third entry. -/
+/-- **The run forgets**, general form: let `m` stand in `t` only as in `Good`, and let the part below `t` be dead.  Then the same heads
+come up whatever is put for `m` and whatever lies below. -/
+theorem forget_gen {m : Nat} {t : LT} (g : Good m t) (hd : ∀ β, Dead β (st t β)) (X X' : LT) {β β' : List LT}
+    (hβ : ∀ v ∈ β, has (mk m) v = false) (hβ' : ∀ v ∈ β', has (mk m) v = false) {hs : List Lf} {s : St}
+    (h : Run hs (st (put m X t) β) s) : ∃ s', Run hs (st (put m X' t) β') s' ∧ s'.1 = s.1 := by
+  have e1 : ∀ X {β : List LT}, (∀ v ∈ β, has (mk m) v = false) → st (put m X t) β = pst m X (st t β) := fun X β hβ => by
+    rw [← put_st β g.hd, put_map hβ]
+  have nv : ∀ β gs s', Run gs (st t β) s' → mk m s'.1 = false := fun β gs _ h => never gs.length _ β g (hd β) gs _ (Nat.le_refl _) h
+  obtain ⟨s₀, h1, rfl⟩ := lift_put h _ (e1 X hβ) (nv β)
+  obtain ⟨V, _, h2⟩ := twin (β' := β') h1 (args _) rfl (hd β) (hd β')
+  have h3 := put_run (X := X') h2 (nv β')
+  exact ⟨pst m X' (s₀.1, V ++ β'), by rw [e1 X' hβ']; exact h3, rfl⟩
+
+theorem put_un (m l : Nat) (X : LT) : put m X (.leaf (some m, l)) = X := if_pos (decide_eq_true rfl)
+theorem put_app (m : Nat) (X f a : LT) : put m X (f ∙ a) = put m X f ∙ put m X a := rfl
+theorem put_S (m l : Nat) (X : LT) : put m X (.leaf (none, l)) = .leaf (none, l) := if_neg fun h => nomatch of_decide_eq_true h
+
+/-- After a race, the same heads come up whatever the slot of `Y` holds and whatever lies below the third entry. -/
 theorem forget {m : Nat} {c N Q c' C₀ u : LT} (p : Parts m c N Q c' C₀ u) (X X' : LT) {β β' : List LT}
     (hβ : ∀ v ∈ β, has (mk m) v = false) (hβ' : ∀ v ∈ β', has (mk m) v = false) {hs : List Lf} {s : St}
     (h : Run hs (st (top3 c N Q c' C₀ u X) β) s) : ∃ s', Run hs (st (top3 c N Q c' C₀ u X') β') s' ∧ s'.1 = s.1 := by
-  let v : LT := .leaf (some m, 0)
-  have ev : ∀ X, put m X v = X := fun X => if_pos (decide_eq_true rfl)
-  have et : ∀ X, put m X (top3 c N Q c' C₀ u v) = top3 c N Q c' C₀ u X := fun X => by
-    simp only [top3, Hh, Yy, put, ev, put_free p.Q, put_free p.C₀, put_free p.c', put_free p.u,
+  have et : ∀ X, put m X (top3 c N Q c' C₀ u (.leaf (some m, 0))) = top3 c N Q c' C₀ u X := fun X => by
+    simp only [top3, Hh, Yy, put_app, put_un, put_free p.Q, put_free p.C₀, put_free p.c', put_free p.u,
       put_free (show has (mk m) (Lt 0 0 0 0 c N) = false by simp [Lt, has, mk, p.c, p.N])]
-  have e1 : ∀ X {β : List LT}, (∀ v ∈ β, has (mk m) v = false) →
-      st (top3 c N Q c' C₀ u X) β = pst m X (st (top3 c N Q c' C₀ u v) β) := fun X β hβ => by
-    rw [← put_st β (exit_good p 0).hd, et, put_map hβ]
-  have nv : ∀ β gs s', Run gs (st (top3 c N Q c' C₀ u v) β) s' → mk m s'.1 = false := fun β _ _ h => (after_race p 0 β h).1
-  obtain ⟨s₀, h1, rfl⟩ := lift_put h _ (e1 X hβ) (nv β)
-  obtain ⟨V, _, h2⟩ := twin (β' := β') h1 (args _) rfl (exit_dead _ _ _ _ _ _ _ _) (exit_dead c N Q c' C₀ u v β')
-  have h3 := put_run (X := X') h2 (nv β')
-  exact ⟨pst m X' (s₀.1, V ++ β'), by rw [e1 X' hβ']; exact h3, rfl⟩
+  rw [← et] at h ⊢
+  exact forget_gen (exit_good p 0) (exit_dead _ _ _ _ _ _ _) X X' hβ hβ' h
+
+/-! ## One round is enough -/
+
+/-- The state after one round, for any rests `N` and `M`: `N V (M (N V)) (d (N V) (M (N V)))` with `V = L d M X`. -/
+def rd3 (d N M X : LT) : LT := N ∙ Yy d M X ∙ (M ∙ (N ∙ Yy d M X)) ∙ (d ∙ (N ∙ Yy d M X) ∙ (M ∙ (N ∙ Yy d M X)))
+
+theorem rd3_dead (d N M X : LT) (β : List LT) : Dead β (st (rd3 d N M X) β) := by
+  have nV : ¬ Sig (Yy d M X) := half_not_sig _ _ _ _ _ _ _
+  have nM : ¬ Sig (M ∙ (N ∙ Yy d M X)) := not_sig_app (not_sig_app nV)
+  have h := three_bury nV nM (not_sig_app (y := d ∙ (N ∙ Yy d M X)) nM) N [] β
+  rw [rd3, st_app, st_app, st_app]; exact h
+
+theorem rd3_good {m : Nat} {d N M : LT} (hd : has (mk m) d = false) (hN : has (mk m) N = false) (hM : has (mk m) M = false) (l : Nat) :
+    Good m (rd3 d N M (.leaf (some m, l))) := by
+  have nV : ¬ Sig (Yy d M (.leaf (some m, l))) := half_not_sig _ _ _ _ _ _ _
+  have nN := not_sig_app (y := N) nV
+  have nM := not_sig_app (y := M) nN
+  have gN : Good m (N ∙ Yy d M (.leaf (some m, l))) := .app (.free hN) (.slot _ _ _ _ _ hd hM) (.inl nV)
+  have gM : Good m (M ∙ (N ∙ Yy d M (.leaf (some m, l)))) := .app (.free hM) gN (.inl nN)
+  exact .app (.app gN gM (.inl nM)) (.app (.app (.free hd) gN (.inl nN)) gM (.inl nM)) (.inl (not_sig_app nM))
 
 /-! ## Terms, and the exit of a race -/
 
@@ -451,42 +484,58 @@ def Exit (u c N X : Term) (β : List Term) : Term :=
   on (u ⬝ (N ⬝ (S ⬝ u ⬝ (Race.L c N ⬝ X))) ⬝ (Race.L c N ⬝ X ⬝ (N ⬝ (S ⬝ u ⬝ (Race.L c N ⬝ X)))) ⬝
     (c ⬝ (S ⬝ u ⬝ (Race.L c N ⬝ X)) ⬝ (N ⬝ (S ⬝ u ⬝ (Race.L c N ⬝ X))))) β
 
+/-- `forget_gen` for terms. -/
+theorem heads_gen {t : LT} (g : Good 2 t) (hd : ∀ β, Dead β (st t β)) (X X' : Term) (β β' : List Term) {n : Nat} {v : Term}
+    (h : Hd n (on (er (put 2 (lab 0 X) t)) β) v) : ∃ v', Hd n (on (er (put 2 (lab 0 X') t)) β') v' ∧ atom v' = atom v := by
+  have em : ∀ ρ : List Term, (ρ.map (lab 0)).map er = ρ := by
+    intro ρ
+    induction ρ with
+    | nil => rfl
+    | cons a ρ ih => rw [List.map_cons, List.map_cons, er_lab, ih]
+  have et : ∀ X β, tm (st (put 2 (lab 0 X) t) (β.map (lab 0))) = on (er (put 2 (lab 0 X) t)) β := fun X β => by rw [tm_st, em]
+  have hf : ∀ β : List Term, ∀ v ∈ β.map (lab 0), has (mk 2) v = false := fun β v hv => by
+    obtain ⟨t, _, rfl⟩ := List.mem_map.mp hv; exact free_lab t 0
+  obtain ⟨hs, s, e, h1, rfl⟩ := lift h _ (et X β)
+  obtain ⟨s', h2, e2⟩ := forget_gen g hd (lab 0 X) (lab 0 X') (hf β) (hf β') h1
+  refine ⟨tm s', ?_, by rw [atom_tm, atom_tm, e2]⟩
+  have := h2.toHd
+  rw [et, e] at this
+  exact this
+
+theorem put_lab (X : Term) (t : Term) : put 2 (lab 0 X) (lab 0 t) = lab 0 t := put_free (free_lab t 0)
+
 /-- **The run from the exit depends on `u`, `c` and `N` only**: for any `X`, `β` and `X'`, `β'` it has the same number of steps and the same
 head atom at every step. -/
 theorem exit_heads (u c N X X' : Term) (β β' : List Term) {n : Nat} {v : Term} (h : Hd n (Exit u c N X β) v) :
     ∃ v', Hd n (Exit u c N X' β') v' ∧ atom v' = atom v := by
   have p : Parts 2 (lab 0 c) (lab 0 N) (lab 0 N) (lab 0 c) (.leaf (none, 0) ∙ lab 0 u) (lab 0 u) :=
     ⟨free_lab _ _, free_lab _ _, free_lab _ _, free_lab _ _, has_app.mpr ⟨rfl, free_lab _ _⟩, free_lab _ _⟩
-  have em : ∀ ρ : List Term, (ρ.map (lab 0)).map er = ρ := by
-    intro ρ
-    induction ρ with
-    | nil => rfl
-    | cons a ρ ih => rw [List.map_cons, List.map_cons, er_lab, ih]
-  have et : ∀ X β, tm (st (top3 (lab 0 c) (lab 0 N) (lab 0 N) (lab 0 c) (.leaf (none, 0) ∙ lab 0 u) (lab 0 u) (lab 0 X)) (β.map (lab 0))) =
-      Exit u c N X β := fun X β => by
-    rw [tm_st, em]
-    simp only [top3, Hh, Yy, Lt, er, er_lab]
-    rfl
-  have hf : ∀ β : List Term, ∀ v ∈ β.map (lab 0), has (mk 2) v = false := fun β v hv => by
-    obtain ⟨t, _, rfl⟩ := List.mem_map.mp hv; exact free_lab t 0
-  obtain ⟨hs, s, e, h1, rfl⟩ := lift h _ (et X β)
-  obtain ⟨s', h2, e2⟩ := forget p (lab 0 X) (lab 0 X') (hf β) (hf β') h1
-  refine ⟨tm s', ?_, by rw [atom_tm, atom_tm, e2]⟩
-  have := h2.toHd
-  rw [et, e] at this
-  exact this
+  have et : ∀ X β, on (er (put 2 (lab 0 X) (top3 (lab 0 c) (lab 0 N) (lab 0 N) (lab 0 c) (.leaf (none, 0) ∙ lab 0 u) (lab 0 u)
+      (.leaf (some 2, 0))))) β = Exit u c N X β := fun X β => by
+    simp only [top3, Hh, Yy, Lt, put_app, put_S, put_un, put_lab, er, er_lab]; rfl
+  rw [← et] at h
+  obtain ⟨v', h1, e⟩ := heads_gen (exit_good p 0) (exit_dead _ _ _ _ _ _ _) X X' β β' h
+  rw [et] at h1
+  exact ⟨v', h1, e⟩
+
+/-- The term after one round. -/
+def After (d N M X : Term) (β : List Term) : Term :=
+  on (N ⬝ (Race.L d M ⬝ X) ⬝ (M ⬝ (N ⬝ (Race.L d M ⬝ X))) ⬝ (d ⬝ (N ⬝ (Race.L d M ⬝ X)) ⬝ (M ⬝ (N ⬝ (Race.L d M ⬝ X))))) β
+
+theorem after_heads (d N M X X' : Term) (β β' : List Term) {n : Nat} {v : Term} (h : Hd n (After d N M X β) v) :
+    ∃ v', Hd n (After d N M X' β') v' ∧ atom v' = atom v := by
+  have et : ∀ X β, on (er (put 2 (lab 0 X) (rd3 (lab 0 d) (lab 0 N) (lab 0 M) (.leaf (some 2, 0))))) β = After d N M X β := fun X β => by
+    simp only [rd3, Yy, Lt, put_app, put_S, put_un, put_lab, er, er_lab]; rfl
+  rw [← et] at h
+  obtain ⟨v', h1, e⟩ := heads_gen (rd3_good (free_lab d 0) (free_lab N 0) (free_lab M 0) 0) (rd3_dead _ _ _ _) X X' β β' h
+  rw [et] at h1
+  exact ⟨v', h1, e⟩
 
 theorem hdK_atom : ∀ t : Term, hdK t = hdK (atom t)
   | .S => rfl
   | .K => rfl
   | .I => rfl
   | .app f _ => hdK_atom f
-
-theorem exit_hits (u c N X X' : Term) (β β' : List Term) : Hits (Exit u c N X β) ↔ Hits (Exit u c N X' β') := by
-  have key : ∀ X X' β β', Hits (Exit u c N X β) → Hits (Exit u c N X' β') := fun X X' β β' ⟨n, v, h, hv⟩ =>
-    let ⟨v', h', e⟩ := exit_heads u c N X X' β β' h
-    ⟨n, v', h', by rw [hdK_atom, e, ← hdK_atom]; exact hv⟩
-  exact ⟨key _ _ _ _, key _ _ _ _⟩
 
 /-- **The exit, first case**: the number in front has `pre.length + 1` letters and is not longer.  `c` is the code of the letter of the
 other number against which it uses its last one, and `ws` are the letters left. -/
@@ -528,42 +577,7 @@ theorem to_exit_lt (u P c : Term) (ws : List Term) : ∀ (pre : List Term) (d : 
   | [_], _, _ :: _, hl, _, _, _ => by cases hl
   | _ :: _ :: _, _, [], hl, _, _, _ => by cases hl
 
-/-! ## Two numbers, each written once -/
-
-/-- `a` letters `L c` on the base `S u`. -/
-def nn (c u : Term) (a : Nat) : Term := num (List.replicate a c) (S ⬝ u)
-
-/-- `S τ Q C` with `τ = S S (S S)`, `Q` the number `l` on `S q` and `C` the number `a` on `S u`, and any further arguments. -/
-def Tl (c u q : Term) (a l : Nat) (r : List Term) : Term := on (S ⬝ (S ⬝ S ⬝ (S ⬝ S)) ⬝ nn c q l ⬝ nn c u a) r
-
-/-- The set-up: after `9` steps the two numbers race, `Q` in front, if `a ≥ 1`. -/
-theorem setup (c u q : Term) (a l : Nat) (r : List Term) : ∃ B X r', Hd 9 (Tl c u q (a + 1) l r) (on (nn c q l ⬝ B ⬝ (nn c u a ⬝ X)) r') := by
-  have h : ∀ Q C : Term, ∃ B X z₁ z₂ z₃, Hd 9 (S ⬝ (S ⬝ S ⬝ (S ⬝ S)) ⬝ Q ⬝ Race.L c C) (Q ⬝ B ⬝ (C ⬝ X) ⬝ z₁ ⬝ z₂ ⬝ z₃) :=
-    fun _ _ => ⟨_, _, _, _, _, .of_runH rfl⟩
-  obtain ⟨B, X, z₁, z₂, z₃, h⟩ := h (nn c q l) (nn c u a)
-  exact ⟨B, X, z₁ :: z₂ :: z₃ :: r, h.apps r⟩
-
-theorem rep_split (c : Term) (i j : Nat) : List.replicate (i + 1 + j) c = List.replicate i c ++ c :: List.replicate j c := by
-  rw [show c :: List.replicate j c = List.replicate (j + 1) c from rfl, List.replicate_append_replicate]
-  exact congrArg (List.replicate · c) (by omega)
-
-/-- **`2 ≤ a ≤ l`**: the exit at `u`; what is left of `a` and `l` is `l - a`. -/
-theorem exit_le (c u q : Term) (a d : Nat) (r : List Term) :
-    ∃ X β, Hd (8 * (a + 2) + 6) (Tl c u q (a + 2) (a + 2 + d) r) (Exit u c (nn c q d) X β) := by
-  obtain ⟨B, X, r', h1⟩ := setup c u q (a + 1) (a + 2 + d) r
-  obtain ⟨X', β, h2⟩ := to_exit_lt u (S ⬝ q) c (List.replicate d c) (List.replicate (a + 1) c) c (List.replicate a c)
-    (by rw [List.length_replicate, List.length_replicate]) B X r'
-  rw [← rep_split, List.length_replicate] at h2
-  exact ⟨X', β, (h1.trans h2).cast (by omega)⟩
-
-/-- **`1 ≤ l < a`**: the exit at `q`; what is left is `a - l - 1`. -/
-theorem exit_gt (c u q : Term) (l d : Nat) (r : List Term) :
-    ∃ X β, Hd (8 * (l + 1) + 10) (Tl c u q (l + 1 + d + 1) (l + 1) r) (Exit q c (nn c u d) X β) := by
-  obtain ⟨B, X, r', h1⟩ := setup c u q (l + 1 + d) (l + 1) r
-  obtain ⟨X', β, h2⟩ := to_exit_le q (S ⬝ u) c (List.replicate d c) (List.replicate l c) (List.replicate (l + 1) c)
-    (by rw [List.length_replicate, List.length_replicate]) B X r'
-  rw [← rep_split, List.length_replicate] at h2
-  exact ⟨X', β, (h1.trans h2).cast (by omega)⟩
+/-! ## Only the difference counts -/
 
 theorem hits_hd {n : Nat} {t v : Term} (h : Hd n t v) : Hits t ↔ Hits v := by
   constructor
@@ -579,24 +593,112 @@ theorem hits_hd {n : Nat} {t v : Term} (h : Hd n t v) : Hits t ↔ Hits v := by
   · rintro ⟨N, w, h1, hw⟩
     exact ⟨n + N, w, h.trans h1, hw⟩
 
-/-- **Only the difference counts**, `2 ≤ a ≤ l`: whether `K` comes to the head is the same for `a, l` and `a', l'` with the same `l - a`. -/
-theorem diff_le (c u q : Term) (a a' d : Nat) (r r' : List Term) :
-    Hits (Tl c u q (a + 2) (a + 2 + d) r) ↔ Hits (Tl c u q (a' + 2) (a' + 2 + d) r') := by
-  obtain ⟨X, β, h⟩ := exit_le c u q a d r
-  obtain ⟨X', β', h'⟩ := exit_le c u q a' d r'
-  exact (hits_hd h).trans ((exit_hits _ _ _ _ _ _ _).trans (hits_hd h').symm)
+theorem after_hits (d N M X X' : Term) (β β' : List Term) : Hits (After d N M X β) ↔ Hits (After d N M X' β') := by
+  have key : ∀ X X' β β', Hits (After d N M X β) → Hits (After d N M X' β') := fun X X' β β' ⟨n, v, h, hv⟩ =>
+    let ⟨v', h', e⟩ := after_heads d N M X X' β β' h
+    ⟨n, v', h', by rw [hdK_atom, e, ← hdK_atom]; exact hv⟩
+  exact ⟨key _ _ _ _, key _ _ _ _⟩
 
-/-- **Only the difference counts**, `1 ≤ l < a`. -/
-theorem diff_gt (c u q : Term) (l l' d : Nat) (r r' : List Term) :
-    Hits (Tl c u q (l + 1 + d + 1) (l + 1) r) ↔ Hits (Tl c u q (l' + 1 + d + 1) (l' + 1) r') := by
-  obtain ⟨X, β, h⟩ := exit_gt c u q l d r
-  obtain ⟨X', β', h'⟩ := exit_gt c u q l' d r'
-  exact (hits_hd h).trans ((exit_hits _ _ _ _ _ _ _).trans (hits_hd h').symm)
+/-- **One round forgets.**  Whether `K` comes to the head of `L c N B (L d M X) ⋯` depends on `N`, `M` and `d` only: not on the slots `B` and
+`X`, the code `c` of the letter in front, or the further arguments. -/
+theorem round_hits (c c' d N M B B' X X' : Term) (r r' : List Term) :
+    Hits (on (Race.L c N ⬝ B ⬝ (Race.L d M ⬝ X)) r) ↔ Hits (on (Race.L c' N ⬝ B' ⬝ (Race.L d M ⬝ X')) r') := by
+  have one : ∀ c B X r, ∃ β, Hd 8 (on (Race.L c N ⬝ B ⬝ (Race.L d M ⬝ X)) r) (After d N M X β) := fun c B X r =>
+    ⟨_ :: _ :: _ :: r, ((Race.letter c N B (Race.L d M ⬝ X)).apps r).trans ((Race.letter d M X (N ⬝ (Race.L d M ⬝ X))).apps (_ :: _ :: r))⟩
+  obtain ⟨β, h⟩ := one c B X r
+  obtain ⟨β', h'⟩ := one c' B' X' r'
+  exact (hits_hd h).trans ((after_hits _ _ _ _ _ _ _).trans (hits_hd h').symm)
 
-/-- **No division in this way**: for no `c`, `u`, `q` and further arguments does `K` come to the head iff `a` divides `l`. -/
-theorem not_dvd (c u q : Term) (r : List Term) : ¬ ∀ a l, 2 ≤ a → a ≤ l → (Hits (Tl c u q a l r) ↔ a ∣ l) := by
+/-- `a` letters `L c` on any base `P`. -/
+def nn (c P : Term) (a : Nat) : Term := num (List.replicate a c) P
+
+/-- **The difference law for a race**, in whatever way it has been reached: two numbers with the same codes `c` and any bases, with at
+least one letter each, and the same two with `k` more letters each; slots and further arguments are free. -/
+theorem race_diff (c P Q : Term) (a l : Nat) : ∀ (k : Nat) (B B' X X' : Term) (r r' : List Term),
+    Hits (on (nn c Q (l + 1) ⬝ B ⬝ (nn c P (a + 1) ⬝ X)) r) ↔ Hits (on (nn c Q (l + 1 + k) ⬝ B' ⬝ (nn c P (a + 1 + k) ⬝ X')) r')
+  | 0, _, _, _, _, _, _ => round_hits _ _ _ _ _ _ _ _ _ _ _
+  | k + 1, B, B', X, X', r, r' => by
+    obtain ⟨r₁, h⟩ := Race.two c c (nn c Q (l + 1 + k)) (nn c P (a + 1 + k)) B' X' r'
+    exact (race_diff c P Q a l k _ _ _ _ _ _).trans (hits_hd h).symm
+
+/-! ## Two numbers, each written once -/
+
+/-- `S τ Q C` with `τ = S S (S S)`, the number `l` on the base `Q`, the number `a` on the base `P`, and any further arguments. -/
+def Tl (c P Q : Term) (a l : Nat) (r : List Term) : Term := on (S ⬝ (S ⬝ S ⬝ (S ⬝ S)) ⬝ nn c Q l ⬝ nn c P a) r
+
+/-- The set-up: after `9` steps the two numbers race, the number `l` in front, if `a ≥ 1`. -/
+theorem setup (c P Q : Term) (a l : Nat) (r : List Term) : ∃ B X r', Hd 9 (Tl c P Q (a + 1) l r) (on (nn c Q l ⬝ B ⬝ (nn c P a ⬝ X)) r') := by
+  have h : ∀ Q C : Term, ∃ B X z₁ z₂ z₃, Hd 9 (S ⬝ (S ⬝ S ⬝ (S ⬝ S)) ⬝ Q ⬝ Race.L c C) (Q ⬝ B ⬝ (C ⬝ X) ⬝ z₁ ⬝ z₂ ⬝ z₃) :=
+    fun _ _ => ⟨_, _, _, _, _, .of_runH rfl⟩
+  obtain ⟨B, X, z₁, z₂, z₃, h⟩ := h (nn c Q l) (nn c P a)
+  exact ⟨B, X, z₁ :: z₂ :: z₃ :: r, h.apps r⟩
+
+/-- **Only the difference counts**: for `a ≥ 2`, `l ≥ 1` and any bases, whether `K` comes to the head is the same for `a`, `l` and for
+`a + k`, `l + k`. -/
+theorem diff_any (c P Q : Term) (a l k : Nat) (r r' : List Term) :
+    Hits (Tl c P Q (a + 2) (l + 1) r) ↔ Hits (Tl c P Q (a + 2 + k) (l + 1 + k) r') := by
+  obtain ⟨B, X, r₁, h1⟩ := setup c P Q (a + 1) (l + 1) r
+  obtain ⟨B', X', r₂, h2⟩ := setup c P Q (a + 1 + k) (l + 1 + k) r'
+  rw [show a + 1 + k + 1 = a + 2 + k by omega] at h2
+  exact (hits_hd h1).trans ((race_diff c P Q a l k _ _ _ _ _ _).trans (hits_hd h2).symm)
+
+/-- **No division in this way**: for no code, bases and further arguments is it true that `K` comes to the head exactly when `a` divides
+`l`. -/
+theorem not_dvd (c P Q : Term) (r : List Term) : ¬ ∀ a l, 2 ≤ a → a ≤ l → (Hits (Tl c P Q a l r) ↔ a ∣ l) := by
   intro h
   have h1 := (h 2 4 (by decide) (by decide)).2 (by decide)
-  exact absurd ((h 3 5 (by decide) (by decide)).1 ((diff_le c u q 0 1 2 r r).1 h1)) (by decide)
+  exact absurd ((h 3 5 (by decide) (by decide)).1 ((diff_any c P Q 0 3 1 r r).1 h1)) (by decide)
+
+/-- Nor exactly when `a` does not divide `l`. -/
+theorem not_ndvd (c P Q : Term) (r : List Term) : ¬ ∀ a l, 2 ≤ a → a ≤ l → (Hits (Tl c P Q a l r) ↔ ¬ a ∣ l) := by
+  intro h
+  have h1 := (h 3 5 (by decide) (by decide)).2 (by decide)
+  exact absurd ((h 2 4 (by decide) (by decide)).1 ((diff_any c P Q 0 3 1 r r).2 h1)) (by decide)
+
+theorem not_hits {n : Nat} {t v : Term} (h : Hd n t v) (hk : hdK v = false) (hs : hdS v = false) : ¬ Hits t := by
+  rw [hits_hd h]
+  rintro ⟨_, w, h1, hw⟩
+  cases h1 with
+  | refl _ => rw [hk] at hw; cases hw
+  | step _ h2 _ => rw [hs] at h2; cases h2
+
+/-- The code and the bases of the counterexample for `l = 0`. -/
+def zc : Term := S ⬝ (S ⬝ (S ⬝ S))
+def zQ : Term := S ⬝ (S ⬝ (S ⬝ (S ⬝ (S ⬝ S)) ⬝ K))
+
+/-- **For `l = 0` the law is false**: `K` comes to the head for `a = 2`, `l = 0` and not for `a = 3`, `l = 1`, where `I` comes first. -/
+theorem zero_fails : Hits (Tl zc (S ⬝ I) zQ 2 0 []) ∧ ¬ Hits (Tl zc (S ⬝ I) zQ 3 1 []) := by
+  have h1 : ∃ r, Hd 19 (Tl zc (S ⬝ I) zQ 2 0 []) (on K r) := ⟨[_, _, _, _, _, _, _, _, _], .of_runH rfl⟩
+  have h2 : ∃ r, Hd 36 (Tl zc (S ⬝ I) zQ 3 1 []) (on I r) := ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
+  obtain ⟨r, h1⟩ := h1
+  obtain ⟨r', h2⟩ := h2
+  refine ⟨⟨_, _, h1, by rw [hdK_atom, atom_on]; rfl⟩, not_hits h2 (by rw [hdK_atom, atom_on]; rfl) ?_⟩
+  have : ∀ (r : List Term) (t : Term), hdS (on t r) = hdS t := by
+    intro r; induction r with
+    | nil => exact fun _ => rfl
+    | cons a r ih => exact fun t => ih (t ⬝ a)
+  rw [this]; rfl
+
+theorem rep_split (c : Term) (i j : Nat) : List.replicate (i + 1 + j) c = List.replicate i c ++ c :: List.replicate j c := by
+  rw [show c :: List.replicate j c = List.replicate (j + 1) c from rfl, List.replicate_append_replicate]
+  exact congrArg (List.replicate · c) (by omega)
+
+/-- `2 ≤ a ≤ l`, the number `a` on a base `S u`: the exit at `u`; what is left of the other number is `l - a`. -/
+theorem exit_le (c u Q : Term) (a d : Nat) (r : List Term) :
+    ∃ X β, Hd (8 * (a + 2) + 6) (Tl c (S ⬝ u) Q (a + 2) (a + 2 + d) r) (Exit u c (nn c Q d) X β) := by
+  obtain ⟨B, X, r', h1⟩ := setup c (S ⬝ u) Q (a + 1) (a + 2 + d) r
+  obtain ⟨X', β, h2⟩ := to_exit_lt u Q c (List.replicate d c) (List.replicate (a + 1) c) c (List.replicate a c)
+    (by rw [List.length_replicate, List.length_replicate]) B X r'
+  rw [← rep_split, List.length_replicate] at h2
+  exact ⟨X', β, (h1.trans h2).cast (by omega)⟩
+
+/-- `1 ≤ l < a`, the number `l` on a base `S q`: the exit at `q`; what is left is `a - l - 1`. -/
+theorem exit_gt (c P q : Term) (l d : Nat) (r : List Term) :
+    ∃ X β, Hd (8 * (l + 1) + 10) (Tl c P (S ⬝ q) (l + 1 + d + 1) (l + 1) r) (Exit q c (nn c P d) X β) := by
+  obtain ⟨B, X, r', h1⟩ := setup c P (S ⬝ q) (l + 1 + d) (l + 1) r
+  obtain ⟨X', β, h2⟩ := to_exit_le q P c (List.replicate d c) (List.replicate l c) (List.replicate (l + 1) c)
+    (by rw [List.length_replicate, List.length_replicate]) B X r'
+  rw [← rep_split, List.length_replicate] at h2
+  exact ⟨X', β, (h1.trans h2).cast (by omega)⟩
 
 end Forget

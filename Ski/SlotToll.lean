@@ -17,7 +17,8 @@ A tower is one of `S`, `S S`, `S (S S)`, … (`Sig`).  For all `c`, `N`, `B` and
 * `slot_never`: if `g` is not a tower, the entry stays in its place for ever, however much of `g` is run.
 * `slot_when`, `slot_sig`: a tower takes it after exactly as many steps as it has leaves.
 * `Lt_not_sig`, `half_not_sig`: letters `L c N`, so numbers of them, and half numbers `L c N s` are not towers.
-* `slot_term`: the same for terms over `S`, `K`, `I`, from the letter on.  If `K` may act it fails (`K_passes`).
+* For terms over `S`, `K`, `I`, from the letter on: `slot_term` (a slot that is taken after `4 + m` steps has been taken by a tower with at
+  most `m` leaves) and `slot_term_conv` (a tower `g` has taken it after `4 + |g|` steps).  If `K` may act the law fails (`K_passes`).
 "Taken" means that the entry `B g` is no longer in its place above the rest of the stack; `B` need not be at the head then.
 `never_run` is the general form: entries that are not towers keep what lies below them.
 
@@ -45,7 +46,7 @@ branch) has an invariant like that of `never_run`; neither result implies the ot
 order of labels under any reduction.
 
 **What this is not.**  No machine is excluded by this file.  Running the data of a visitor does not help it at the slot of a letter
-`L`: no number and nothing that holds one takes such a slot.  But only the entry `B g` and what lies below it are out of reach; work
+`L`: no number of at least one letter takes such a slot (every subterm of a tower is a tower, so neither does a term that holds one).  But only the entry `B g` and what lies below it are out of reach; work
 above the slot, races among it, is untouched by the law, and other letters have slots that are free.  `sealed_unknown` and
 `opaque_probe` are about unknowns: fetching an entry with the help of known terms is open, and a visitor chosen for a given `j` can
 do it.  Nothing is said about letters that are not treated above, about a round machine, or about universality.
@@ -604,6 +605,34 @@ theorem slot_term (c N B g : Term) (ρ : List Term) {m : Nat} {v : Term} (h : Hd
   obtain ⟨h1, h2⟩ := slot_when hr ht
   rw [leaves_lab, e] at h2
   exact ⟨tower_of_sig h1, h2⟩
+
+/-- **The converse**: a tower takes the entry after exactly as many steps as it has leaves. -/
+theorem slot_term_conv (c N B : Term) {g : Term} (hg : Tower g) (ρ : List Term) :
+    ∃ v, Hd (4 + TransferLoop.sz g) (on (Race.L c N ⬝ B ⬝ g) ρ) v ∧ ∀ u, v ≠ on (u ⬝ (B ⬝ g)) ρ := by
+  have key : ∀ {g : Term}, Tower g → ∀ a₁ a₂ b : Term, ∃ x y, Hd (TransferLoop.sz g) (g ⬝ a₁ ⬝ a₂ ⬝ b) (x ⬝ b ⬝ (y ⬝ b)) := by
+    intro g hg
+    induction hg with
+    | S => exact fun a₁ a₂ b => ⟨a₁, a₂, .of_runH rfl⟩
+    | @app t _ ih =>
+      intro a₁ a₂ b
+      obtain ⟨x, y, h⟩ := ih a₂ (a₁ ⬝ a₂) b
+      have h0 : Hd 1 (S ⬝ t ⬝ a₁ ⬝ a₂) (t ⬝ a₂ ⬝ (a₁ ⬝ a₂)) := .of_runH rfl
+      exact ⟨x, y, (h0.apps [b]).trans h⟩
+  obtain ⟨x, y, h⟩ := key hg (N ⬝ g) (c ⬝ g ⬝ (N ⬝ g)) (B ⬝ g)
+  refine ⟨_, ((Race.letter c N B g).trans h).apps ρ, fun u e => ?_⟩
+  have inj : ∀ (ρ : List Term) (s t : Term), on s ρ = on t ρ → s = t := by
+    intro ρ
+    induction ρ with
+    | nil => exact fun _ _ h => h
+    | cons a ρ ih => intro s t h; have := ih _ _ h; injection this
+  have e2 := inj ρ _ _ e
+  injection e2 with _ e3
+  have : ∀ (y z : Term), y ⬝ z ≠ z := by
+    intro y z h
+    have := congrArg TransferLoop.sz h
+    simp only [TransferLoop.sz] at this
+    have := TransferLoop.sz_pos y; omega
+  exact this _ _ e3
 
 /-- If `K` may act this fails: for `g = K K D` and `N = K I` the term `B g` is at the head after four steps, for every `D`. -/
 theorem K_passes (c B D : Term) : _root_.iter 4 (K ⬝ K ⬝ D ⬝ (K ⬝ I ⬝ (K ⬝ K ⬝ D)) ⬝ (c ⬝ (K ⬝ K ⬝ D) ⬝ (K ⬝ I ⬝ (K ⬝ K ⬝ D))) ⬝

@@ -383,6 +383,7 @@ import Ski.HeadTypes
 import Ski.SlotToll
 import Ski.Forget
 import Ski.SelfCount
+import Ski.DoubleLetter
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3777,6 +3778,7 @@ open Ski.Audit
   SlotToll.tower_of_sig
   SlotToll.leaves_lab
   SlotToll.slot_term
+  SlotToll.slot_term_conv
   SlotToll.K_passes
   SlotToll.two_closed
   SlotToll.sig_blocks
@@ -3839,6 +3841,9 @@ open Ski.Audit
 /-- info: 'SlotToll.slot_term' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SlotToll.slot_term
 
+/-- info: 'SlotToll.slot_term_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_term_conv
+
 /-- info: 'SlotToll.Lt_not_sig' does not depend on any axioms -/
 #guard_msgs in #print axioms SlotToll.Lt_not_sig
 
@@ -3875,7 +3880,7 @@ open Ski.Audit
 /-- info: 'SlotToll.later_argument' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SlotToll.later_argument
 
--- UNIV-P4-FEEDBACK §106: what a race forgets: after a race of L-numbers the older data in slots and below is never used; only l - a counts
+-- UNIV-P4-FEEDBACK §107: what a race forgets: one round of L-numbers forgets the slots and everything below; only the difference counts
 #audit_clean
   Forget.mk
   Forget.sig_un
@@ -3913,30 +3918,65 @@ open Ski.Audit
   Forget.put_st
   Forget.lift_put
   Forget.put_run
+  Forget.forget_gen
+  Forget.put_un
+  Forget.put_app
+  Forget.put_S
   Forget.forget
+  Forget.rd3
+  Forget.rd3_dead
+  Forget.rd3_good
   Forget.atom
   Forget.atom_on
   Forget.atom_tm
   Forget.free_lab
   Forget.Exit
+  Forget.heads_gen
+  Forget.put_lab
   Forget.exit_heads
+  Forget.After
+  Forget.after_heads
   Forget.hdK_atom
-  Forget.exit_hits
   Forget.to_exit_le
   Forget.to_exit_lt
+  Forget.hits_hd
+  Forget.after_hits
+  Forget.round_hits
   Forget.nn
+  Forget.race_diff
   Forget.Tl
   Forget.setup
+  Forget.diff_any
+  Forget.not_dvd
+  Forget.not_ndvd
+  Forget.not_hits
+  Forget.zc
+  Forget.zQ
+  Forget.zero_fails
   Forget.rep_split
   Forget.exit_le
   Forget.exit_gt
-  Forget.hits_hd
-  Forget.diff_le
-  Forget.diff_gt
-  Forget.not_dvd
 
 /-- info: 'Forget.three_bury' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Forget.three_bury
+
+/-- info: 'Forget.round_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.round_hits
+
+/-- info: 'Forget.race_diff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.race_diff
+
+/-- info: 'Forget.diff_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.diff_any
+
+/-- info: 'Forget.not_dvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.not_dvd
+
+/-- info: 'Forget.not_ndvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.not_ndvd
+
+/-- info: 'Forget.zero_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Forget.zero_fails
 
 /-- info: 'Forget.after_race' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Forget.after_race
@@ -3950,9 +3990,6 @@ open Ski.Audit
 /-- info: 'Forget.exit_heads' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Forget.exit_heads
 
-/-- info: 'Forget.exit_hits' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Forget.exit_hits
-
 /-- info: 'Forget.to_exit_le' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Forget.to_exit_le
 
@@ -3965,15 +4002,7 @@ open Ski.Audit
 /-- info: 'Forget.exit_gt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Forget.exit_gt
 
-/-- info: 'Forget.diff_le' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Forget.diff_le
-
-/-- info: 'Forget.diff_gt' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Forget.diff_gt
-
-/-- info: 'Forget.not_dvd' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Forget.not_dvd
--- UNIV-P4-FEEDBACK §101: a number run on its own successor; the rest toll: only S and S S climb two letters
+-- UNIV-P4-FEEDBACK §101: a number run on its own successor; only S and S S climb two letters
 #audit_clean
   SelfCount.nm
   SelfCount.nm_shift
@@ -3996,40 +4025,45 @@ open Ski.Audit
   SelfCount.rounds
   SelfCount.count
   SelfCount.endless
+  SelfCount.spine_q
+  SelfCount.Off
+  SelfCount.off_not_q
+  SelfCount.off_on
+  SelfCount.off_letter
+  SelfCount.off_pass
+  SelfCount.off_round
+  SelfCount.between
+  SelfCount.only_at
   SelfCount.pure_q
   SelfCount.pure_start
   SelfCount.seventeen
   SelfCount.block
   SelfCount.climb_S
   SelfCount.climb_SS
-  SelfCount.Quiet
-  SelfCount.quiet_step
-  SelfCount.quiet_none
-  SelfCount.quiet_at
   SelfCount.Fr
-  SelfCount.Gd
   SelfCount.fr_hd
   SelfCount.fr_app
-  SelfCount.gd_right
-  SelfCount.gd_left
-  SelfCount.quiet_three
-  SelfCount.cnt_gd
-  SelfCount.quiet_app3
-  SelfCount.quiet_good2
-  SelfCount.quiet_two
-  SelfCount.quiet_sig
   SelfCount.sig_or
-  SelfCount.Ap
-  SelfCount.Bp
-  SelfCount.Ap.good
-  SelfCount.Bp.good
-  SelfCount.quiet_A
-  SelfCount.quiet_Ap
-  SelfCount.quiet_AA
-  SelfCount.quiet_Bp
-  SelfCount.quiet_alt
   SelfCount.fr_of
-  SelfCount.rest_toll
+  SelfCount.Nev
+  SelfCount.nev_step
+  SelfCount.nev_none
+  SelfCount.dead_nev
+  SelfCount.Nd
+  SelfCount.nd_r
+  SelfCount.nev_two
+  SelfCount.Aq
+  SelfCount.Bq
+  SelfCount.Aq.good
+  SelfCount.Bq.good
+  SelfCount.ne_of
+  SelfCount.nev_letter
+  SelfCount.nev_A
+  SelfCount.nev_Aq
+  SelfCount.nev_AA
+  SelfCount.nev_Bq
+  SelfCount.nev_alt
+  SelfCount.climb_never
   SelfCount.only_two
 
 /-- info: 'SelfCount.pass' depends on axioms: [propext, Quot.sound] -/
@@ -4053,11 +4087,17 @@ open Ski.Audit
 /-- info: 'SelfCount.rounds' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SelfCount.rounds
 
+/-- info: 'SelfCount.only_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.only_at
+
 /-- info: 'SelfCount.endless' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SelfCount.endless
 
 /-- info: 'SelfCount.add' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SelfCount.add
+
+/-- info: 'SelfCount.seventeen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.seventeen
 
 /-- info: 'SelfCount.block' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SelfCount.block
@@ -4068,8 +4108,76 @@ open Ski.Audit
 /-- info: 'SelfCount.climb_SS' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SelfCount.climb_SS
 
-/-- info: 'SelfCount.rest_toll' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SelfCount.rest_toll
+/-- info: 'SelfCount.climb_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.climb_never
 
 /-- info: 'SelfCount.only_two' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SelfCount.only_two
+
+-- UNIV-P4-FEEDBACK §108: the letter that runs the rest twice, and the letter that carries two unknowns
+#audit_clean
+  DoubleLetter.D
+  DoubleLetter.th
+  DoubleLetter.D_rule
+  DoubleLetter.th_rule
+  DoubleLetter.base_rule
+  DoubleLetter.dn
+  DoubleLetter.ft
+  DoubleLetter.pre
+  DoubleLetter.Use
+  DoubleLetter.Use.hd
+  DoubleLetter.Use.trans
+  DoubleLetter.Use.cast
+  DoubleLetter.walk
+  DoubleLetter.arg
+  DoubleLetter.run_of
+  DoubleLetter.back
+  DoubleLetter.visits
+  DoubleLetter.doubles
+  DoubleLetter.doubles_K
+  DoubleLetter.P
+  DoubleLetter.P_rule
+  DoubleLetter.pn
+  DoubleLetter.carry
+  DoubleLetter.mark
+  DoubleLetter.pass
+  DoubleLetter.q
+  DoubleLetter.round
+  DoubleLetter.count
+  DoubleLetter.endless
+  DoubleLetter.pure_P
+  DoubleLetter.pure_start
+  DoubleLetter.seventeen
+
+/-- info: 'DoubleLetter.D_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DoubleLetter.D_rule
+
+/-- info: 'DoubleLetter.th_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DoubleLetter.th_rule
+
+/-- info: 'DoubleLetter.walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.walk
+
+/-- info: 'DoubleLetter.visits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.visits
+
+/-- info: 'DoubleLetter.doubles' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.doubles
+
+/-- info: 'DoubleLetter.doubles_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.doubles_K
+
+/-- info: 'DoubleLetter.P_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DoubleLetter.P_rule
+
+/-- info: 'DoubleLetter.carry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.carry
+
+/-- info: 'DoubleLetter.mark' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.mark
+
+/-- info: 'DoubleLetter.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.count
+
+/-- info: 'DoubleLetter.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.endless
