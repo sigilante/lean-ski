@@ -217,6 +217,7 @@ import Ski.Launch
 import Ski.TruePop
 import Ski.StackStop
 import Ski.StackTable
+import Ski.TableStrength
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth

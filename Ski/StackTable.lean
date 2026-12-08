@@ -2,30 +2,33 @@ import Ski.StackStop
 open Term HnfS
 
 /-!
-# A program in the base that runs every stack table with two symbols (UNIV-P4-FEEDBACK §145, §147)
+# For every stack table with two symbols, a program in the base that runs it (UNIV-P4-FEEDBACK §145, §147)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §143–§145, §147; `notes/checks/univ/fb187_pda.py`, `fb188_mu.py`.
 
 **Setting.**  Stacks are those of `TruePop`: letters `lam c N` on a base `ba e C`, under the wrappers that rounds leave; `St b cs N` says that `N` is a stack with the codes `cs`, the top one first.  The visitor `Rr` starts a stack so that its top code is called.
 
 **What this is.**  A *table* is two words `t0`, `t1` over two symbols.  The abstract machine takes the top symbol `i` off and puts the word `t_i` on, the last symbol of the word on top; it halts when the stack is empty (`Go`, `Halts`).
-For every table there is one program `pg t0 t1 E` such that a stack on a base with this program follows the abstract machine, step by step, for every start stack, and calls `E` when the stack is empty.
+For every table there is a program `pg t0 t1 E`, with the table written into it, such that a stack on a base with this program follows the abstract machine, step by step, for every start stack, and calls `E` when the stack is empty.
 
 * **Two symbols, two packets** (`start1`, `bottom1`, `to_base`).  The symbol `0` is the code `d0` of `TruePop`; it calls the program on the packet `pk2 N u`.  The symbol `1` is the code `d1 = S FB`, `42` leaves; it calls the program on another packet, `wp N u`.  Both hold the rest `N` of the stack.  Neither code contains the program or the table.
 * **The program** (`tb`, `tb_size`, `on_empty`, `on_one`, `ask`, `reply`, `from_base`).  `tb A0 A1 E` has `35` leaves besides its three parts.  On `wp N u` it calls `A1`, in `69` steps; on `pk2 N u` it calls `A0`, after the stack has been run once; on the term `S S v` that the empty stack gives it calls `E`, in `5`.  **In both cases `A_i` gets a stack with the same codes as `N`**, so it can put letters on it and start it.
 * **One step** (`step_at`, `step`, `step_empty`).  `Rr` on a stack with the top symbol `i` comes to `A_i` on a stack with the other symbols.  `step_at` has the exact steps in terms of the counts of `Stk`.
 * **Every table** (`simulates`, `halts`, `table_hits`, `table_stops`, `table_endless`).  `A_i` puts `t_i` on, `10` steps a symbol, and starts the stack again (`pr`).  `Mach t0 t1 E ws` is the start on the literal stack `ws`.
-  **With `K` as exit, `K` comes to the head iff the abstract machine halts; the run stops iff it halts; otherwise it is endless.**  `mach_SK`, `mach_oneK`: over `S` with one `K`; `mach_pure`: pure S if the exit is; `mach_size`: the size.
+  **With `K` as exit, an inert mark whose rule is not used, `K` comes to the head iff the abstract machine halts; the run stops iff it halts; otherwise it is endless.**  No pure S term is shown to stop.  `mach_SK`, `mach_oneK`: over `S` with one `K`; `mach_pure`: pure S if the exit is; `mach_size`: the size.
 * **The program is written once** (`calls`, `halts_calls`, `er_mach`).  With a label in the place of the program in the base, the only place where the start has it, each step of the table calls the label exactly once, and the empty stack once more.  If the abstract machine halts after `k` steps, there are `k + 1` calls before the exit and no others.
+  The count is for a labelled run with the atom `I` as exit; `TableStrength.mach_run` and `mach_calls` carry it over to the machine with any exit, `K` included.
   As in `SameCopy` this speaks of descendants of one written occurrence.  The codes `d0`, `d1` are written in each letter of the start, and once for each symbol of the table in the program.
 
-**A letter that calls the reader's own `b`** (`mu_push`, `mu_write`, `mu_read`, `nu_mu`, `mu_top`, `hm_nn`, `hm_ly`, `hm_bt`).  `mu y` has no code.  A visitor `S S b` on it comes to `b n h`, with `h = hm y n b` a holder of `y`: visitors `S S c`, layers and the bottom `bt2` are handed on to `y`, in the same numbers of steps as by the wrapper `hq`.
+**A letter that calls the reader's own `b`** (`mu_push`, `mu_write`, `mu_read`, `nu_mu`, `mu_top`, `hm_nn`, `hm_ly`, `hm_bt`, `hm_bt1`).  `mu y` has no code.  A visitor `S S b` on it comes to `b n h`, with `h = hm y n b` a holder of `y`: visitors `S S c`, layers and the bottoms `bt2` and `bt1` are handed on to `y`, in the same numbers of steps as by the wrapper `hq`.
 So a program can read the stack and say itself what comes next.  No table here uses it, and `mu` is not a letter of `Stk`.
 
 **What is new.**  In `OneStack` each symbol is its own program and a symbol never writes itself; here the symbols are two fixed codes, and the program in the base writes them, so symbols recur.  `EvenOdd`, `ReadReturn` and `Launch` take one decision by a symbol or a number (`Launch.decides`: one branch gets no stack that can be pushed on).  `TruePop` and `StackStop` go on after a pop, but with one symbol.
+`BranchReturn` and `TwoSides` take a decision in every round, but their number never changes, so no round depends on an earlier choice; `Divide` decides again and again on data that are given and used up.  **Here a choice changes the stack, and the changed stack decides later rounds.**
 
-**What this is not.**  The machine has ONE state, TWO symbols and one stack, and no input.  For such a table it is decidable whether it halts, so nothing here is undecidable, and the families decide nothing that a program could not compute in advance.  More symbols or states would need more packets that the program can tell apart, or an encoding; neither is given.
-After the empty stack `E` gets a term `S S v` and no stack.  There is no second store.  Nothing here is about the Collatz map, and nothing is claimed about universality.  The wrappers stay on the stack, so steps get slower.
+**What this is not.**  The machine has ONE state, TWO symbols and one stack, and no input.  **Its stopping sets are nearly trivial** (`TableStrength`): a table halts on a stack iff it halts on each symbol alone, so there are four halting sets in all, halting is decidable, and no table tells even from odd on a number in unary.  The value of the machine is the round that can be used again, with a choice that lasts, not what it decides.
+More symbols or states would need more packets that the program can tell apart; none is given, and no encoding into these tables gives states, since only which symbols occur matters.
+After the empty stack `E` gets a term `S S v` and no stack; a program in the place of `A0` or `A1` is an exit that does get one (`TableStrength.two_exits`).  There is no second store.  Nothing here is about the Collatz map, and nothing is claimed about universality.  The wrappers stay on the stack, so steps get slower.
 -/
 
 namespace StackTable
@@ -390,7 +393,7 @@ theorem halts_calls (e : Term) (t0 t1 : List Bool) {k : Nat} {ws : List Bool} (g
   obtain ⟨r₃, h4⟩ := on_empty (pr t0) (pr t1) I v r₂
   have h5 := h3.snoc h4
   exact ⟨_, ⟨v, r₃, h5⟩, fun h => h5.stuck (ReturnBase.hdS_eq r₃ (I ⬝ nn v)) (ReturnBase.hdK_eq r₃ (I ⬝ nn v)) h⟩
-/-- Putting the program in the place of the label gives the closed start; `SelfStop.Run.er` then gives its run, step for step. -/
+/-- Putting the program in the place of the label gives the closed start.  `SelfStop.Run.er` then gives its run only for a pure S program; for the labelled run with the exit `I`, and any exit in the machine, see `TableStrength.mach_run`. -/
 theorem er_mach (t0 t1 ws : List Bool) (E u : Term) : er (pg t0 t1 E) u (Rr ⬝ st (ba S K) (ws.map cd)) = Mach t0 t1 E ws := by
   have h : ∀ ws : List Bool, er (pg t0 t1 E) u (st (ba S K) (ws.map cd)) = st (ba S (pg t0 t1 E)) (ws.map cd) := fun ws => by
     induction ws with
@@ -445,9 +448,13 @@ theorem hm_nn (y n b c : Term) (r : List Term) : ∃ r', Hd 7 (on (hm y n b ⬝ 
 theorem hm_ly (y n b k A q : Term) (r : List Term) : ∃ r', Hd 9 (on (hm y n b ⬝ ly k A q) r) (on (y ⬝ ly k A q) r') := by
   have h : ∃ l, Hd 9 (hm y n b ⬝ ly k A q) (on (y ⬝ ly k A q) l) := ⟨[_, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
-/-- and the bottom of a launch. -/
+/-- the bottom of a launch, -/
 theorem hm_bt (y n b z : Term) (r : List Term) : ∃ r', Hd 13 (on (hm y n b ⬝ bt2 z) r) (on (y ⬝ bt2 z) r') := by
   have h : ∃ l, Hd 13 (hm y n b ⬝ bt2 z) (on (y ⬝ bt2 z) l) := ⟨[_, _, _, _, _, _], .of_runH rfl⟩
+  exact h.elim fun _ h => ⟨_, over h r⟩
+/-- and the bottom of the symbol `1`. -/
+theorem hm_bt1 (y n b z : Term) (r : List Term) : ∃ r', Hd 46 (on (hm y n b ⬝ bt1 z) r) (on (y ⬝ bt1 z) r') := by
+  have h : ∃ l, Hd 46 (hm y n b ⬝ bt1 z) (on (y ⬝ bt1 z) l) := ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
 
 end StackTable

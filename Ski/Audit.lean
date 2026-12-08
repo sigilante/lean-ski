@@ -409,6 +409,7 @@ import Ski.Launch
 import Ski.TruePop
 import Ski.StackStop
 import Ski.StackTable
+import Ski.TableStrength
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7448,7 +7449,7 @@ open Ski.Audit
 /-- info: 'Nesting.beside' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Nesting.beside
 
--- StackTable: one program in the base runs every stack table with two symbols and one state; exact: the exit is called iff the table halts (UNIV-P4-FEEDBACK §145, §147)
+-- StackTable: for every stack table with two symbols and one state, a program in the base that runs it; exact: the exit is called iff the table halts (UNIV-P4-FEEDBACK §145, §147)
 #audit_clean
   StackTable.B1
   StackTable.FB
@@ -7529,6 +7530,7 @@ open Ski.Audit
   StackTable.hm_nn
   StackTable.hm_ly
   StackTable.hm_bt
+  StackTable.hm_bt1
 
 /-- info: 'StackTable.bottom1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StackTable.bottom1
@@ -7592,3 +7594,112 @@ open Ski.Audit
 
 /-- info: 'StackTable.er_mach' does not depend on any axioms -/
 #guard_msgs in #print axioms StackTable.er_mach
+
+/-- info: 'StackTable.hm_bt1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.hm_bt1
+
+-- TableStrength: how weak the stopping sets of these tables are; a binary number that is halved or lowered by one; a second exit; the calls in the machine itself (UNIV-P4-FEEDBACK §147, review)
+#audit_clean
+  TableStrength.put_app
+  TableStrength.go_below
+  TableStrength.go_trans
+  TableStrength.go_split
+  TableStrength.halts_app
+  TableStrength.halts_all
+  TableStrength.rule
+  TableStrength.halts_one
+  TableStrength.go_mem
+  TableStrength.less
+  TableStrength.no_self
+  TableStrength.no_two
+  TableStrength.crit
+  TableStrength.decH
+  TableStrength.four
+  TableStrength.halts_supp
+  TableStrength.pow
+  TableStrength.mem_pow
+  TableStrength.unary
+  TableStrength.three
+  TableStrength.no_parity
+  TableStrength.val
+  TableStrength.val_app
+  TableStrength.step_val
+  TableStrength.halve_table
+  TableStrength.halve_run
+  TableStrength.halve_stops
+  TableStrength.halve_round
+  TableStrength.er_on
+  TableStrength.er_unlD
+  TableStrength.run_erD
+  TableStrength.er_pg
+  TableStrength.mach_run
+  TableStrength.mach_calls
+  TableStrength.er_rx
+  TableStrength.er_down
+  TableStrength.down_run
+  TableStrength.down_calls
+  TableStrength.two_exits
+  TableStrength.none_left
+
+/-- info: 'TableStrength.go_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.go_split
+
+/-- info: 'TableStrength.halts_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halts_all
+
+/-- info: 'TableStrength.crit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.crit
+
+/-- info: 'TableStrength.decH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.decH
+
+/-- info: 'TableStrength.four' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.four
+
+/-- info: 'TableStrength.halts_supp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halts_supp
+
+/-- info: 'TableStrength.unary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.unary
+
+/-- info: 'TableStrength.three' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.three
+
+/-- info: 'TableStrength.no_parity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.no_parity
+
+/-- info: 'TableStrength.step_val' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.step_val
+
+/-- info: 'TableStrength.halve_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_table
+
+/-- info: 'TableStrength.halve_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_round
+
+/-- info: 'TableStrength.halve_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_run
+
+/-- info: 'TableStrength.halve_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_stops
+
+/-- info: 'TableStrength.two_exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.two_exits
+
+/-- info: 'TableStrength.none_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.none_left
+
+/-- info: 'TableStrength.run_erD' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TableStrength.run_erD
+
+/-- info: 'TableStrength.mach_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TableStrength.mach_run
+
+/-- info: 'TableStrength.mach_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.mach_calls
+
+/-- info: 'TableStrength.down_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TableStrength.down_run
+
+/-- info: 'TableStrength.down_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.down_calls
