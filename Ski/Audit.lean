@@ -3359,6 +3359,16 @@ open Ski.Audit
   Race.even
   Race.pure_dd
   Race.pure_num
+  Race.chain_iff
+  Race.Stops
+  Race.SK.hdS
+  Race.SK.step
+  Race.hd_of_firstK
+  Race.iter_none
+  Race.Endless.not_stops
+  Race.no_table_stops
+  Race.rule_differs
+  Race.forms
 
 /-- info: 'Race.letter' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Race.letter
@@ -3410,3 +3420,18 @@ open Ski.Audit
 
 /-- info: 'Race.even' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Race.even
+
+/-- info: 'Race.chain_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.chain_iff
+
+/-- info: 'Race.hd_of_firstK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.hd_of_firstK
+
+/-- info: 'Race.no_table_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.no_table_stops
+
+/-- info: 'Race.rule_differs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.rule_differs
+
+/-- info: 'Race.forms' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.forms

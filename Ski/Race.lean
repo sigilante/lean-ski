@@ -6,48 +6,58 @@ open Term HnfS
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §86–§88, `notes/checks/univ/fb106_race.py`.
 
-**Setting.**  Plain head reduction; `Hd n t t'` (`ParityStack`): `n` head steps from `t` to `t'`, through terms with head `S`.
-`on t r` is `t` applied to the list `r`.
+**Setting.**  Plain head reduction; `Hd n t t'` (`ParityStack`): `n` head steps from `t` to `t'`, through terms with head
+`S`. `on t r` is `t` applied to the list `r`.
 
-**Letters.**  `L c N = S (J c N)` with `J c = S (S S c)`.  `letter`: `L c N B A →⁴ A (N A) (c A (N A)) (B A)`, for all terms: the
-letter passes over `B` and hands the head to `A`, with the rest `N` already applied to `A`.  `num cs P` is the number with the
-letters `cs` on the base `P`; the codes `c` may differ from letter to letter.  A *half* number is `num cs P B`, with one argument.
+**Letters.**  `L c N = S (J c N)` with `J c = S (S S c)`.  `letter`: `L c N B A →⁴ A (N A) (c A (N A)) (B A)`, for all terms:
+the letter passes over `B` and hands the head to `A`, with the rest `N` already applied to `A`.  `num cs P` is the number
+with the letters `cs` on the base `P`; the codes `c` may differ from letter to letter.  A *half* number is `num cs P B`, with
+one argument.
 
 **The race.**  In `num us P B (num vs Q X)` the two numbers take turns, and after `8` steps each has lost one letter (`two`).
-* `race_le`: if `us` is not longer than `vs`, the base `P` is at the head after `8 k` steps, `k` the length of `us`, with the rest
-  of the other number, a half number, as second argument.
+* `race_le`: if `us` is not longer than `vs`, the base `P` is at the head after `8 k` steps, `k` the length of `us`, with the
+  rest of the other number, a half number, as second argument.
 * `race_lt`: if `us` is longer, the base `Q` is at the head after `8 l + 4` steps, `l` the length of `vs`.
-* `branch_le`, `branch_lt`: with bases `S u` and `S v`, one more step enters the address `u` or `v` with the half number of size
-  `l - k` or `k - l - 1` on top.
+* `branch_le`, `branch_lt`: with bases `S u` and `S v`, one more step enters the address `u` or `v` with the half number of
+  size `l - k` or `k - l - 1` on top.
 
-**No finite table.**  `K` is used only as a marker: it stands for a symbol without a rule, and the run is looked at only until `K`
-first comes to the head (`FirstK`); the rule of `K` is never used before that.  `Endless t`: the head run of `t` does not stop,
-and every term of it has head `S`.  `O = S S S (S S S) (S S S)` has an endless run (`endless_O`, from its block in `HnfS`).
-* `marker_iff`: `K` comes to the head of `A k (B l)` iff `k ≤ l`, for the terms `A k = Lᵏ(K) S`, `B l = Lˡ(O) S`; otherwise the
-  run is endless (`marker_no`).
-* `no_table`: let `Q` be a property of terms that holds if `K` comes to the head and fails if the run is endless.  (Both "`K`
-  comes to the head" and "the run stops" are such.)  Then no map `f` into `{0, …, m - 1}` that is compatible with application
-  decides `Q`.  Here `f` needs to be a homomorphism, bounded, and right about `Q` only on the terms built from `S` and `K`.
-  `no_table_K` is the case "`K` comes to the head".  For terms built from `S` alone a finite table decides whether there is a
-  head normal form (`HnfSound.q10`).
+**No finite table.**  `K` is used only as a marker: it stands for a symbol without a rule, and the run is looked at only
+until `K` first comes to the head (`FirstK`).  Before that every head is `S`, so the rule of `K` is never used
+(`hd_of_firstK`).  `Endless t`: the head run of `t` does not stop, and every term of it has head `S`.
+`O = S S S (S S S) (S S S)` has an endless run (`endless_O`, from its block in `HnfS`).
+* `marker_iff`: `K` comes to the head of `A k (B l)` iff `k ≤ l`, for the terms `A k = Lᵏ(K) S`, `B l = Lˡ(O) S`; otherwise
+  the run is endless (`marker_no`).
+* `chain_iff`: races chain.  With the number `m` on `K` in the base of the number `k`, the marker comes to the head iff
+  `k + m ≤ l`.
+* `no_table`: let `Q` be a property of terms that holds if `K` comes to the head and fails if the run is endless.  Then no
+  map `f` into `{0, …, m - 1}` that is compatible with application decides `Q`.  Here `f` needs to be a homomorphism,
+  bounded, and right about `Q` only on the terms built from `S` and `K`. `no_table_K` is the case "`K` comes to the head".
+  `no_table_stops` is the case "the run stops" (`Stops`): the head run, with `K` inert, comes to a term with head `K` or
+  without a head step.  `Stops` is termination of head reduction; nothing is said about reaching a head normal form by some
+  other weak reduction.  With the rule of `K`, "the run stops" is not a property of this kind (`rule_differs`).  For terms
+  built from `S` alone a finite table decides whether there is a head normal form (`HnfSound.q10`).
 
 **Cells.**
 * `inc`: the cells `W`, `S`, `S S`, then `c`, take any term `N` on top to `L c N` on top at `c`, in `13` steps.
-* `dec`, `dec_half`: the cells `J (S S)`, `S`, then `P`, take a number with a letter off to `P` with the half number of one letter
-  less on top, in `10` steps, and in `8` from a half number.  `dec_zero`, `dec_half_zero`: at the base `S u` they enter `u`.
-* `visit`, `reach`: **a round that returns.**  The tape `dd P` has the cells `J (S S)`, `S`, `W`, `S S`, then `P`.  On the number
-  `R m` with `m ≥ 1` letters `L (dd P)` on `S u` it comes back to its start with `m - 1, …, 1` letters and then enters `u`, after
-  `32 m - 13` steps.  The entry `T P u j s = S (S S P (R j s))` on top in between is not literally a number; run on two
-  arguments it does what `R j` does (`T_succ`, `T_zero`).
-* `odd`, `even`: with the one code `E C` in all letters, a run over `m ≥ 1` letters, started on an opponent `C h`, enters `u` with an entry of one form if `m` is odd,
-  and of another if `m` is even.
+* `dec`, `dec_half`: the cells `J (S S)`, `S`, then `P`, take a number with a letter off to `P` with the half number of one
+  letter less on top, in `10` steps, and in `8` from a half number.  `dec_zero`, `dec_half_zero`: at the base `S u` they
+  enter `u`.
+* `visit`, `reach`: **a round that returns.**  The tape `dd P` has the cells `J (S S)`, `S`, `W`, `S S`, then `P`.  On the
+  number `R m` with `m ≥ 1` letters `L (dd P)` on `S u` it comes back to its start with `m - 1, …, 1` letters and then enters
+  `u`, after `32 m - 13` steps.  The entry `T P u j s = S (S S P (R j s))` on top in between is not literally a number; run
+  on two arguments it does what `R j` does, up to the later arguments and the number of steps (`T_succ`, `T_zero`).
+* `odd`, `even`: let `C = S (J c (S S))` and `EC = S (S (S (S S)) C)`, for any term `c`.  With the one code `EC` in all
+  letters, a run over `m ≥ 1` letters, started on the opponent `C h` for any `h`, enters `u` with the entry `S S X` on top if
+  `m` is odd, and `EC Q (S u Q)` if `m` is even.  These are always different terms (`forms`); the difference is one of syntax
+  only.
 
-**What this is not.**  The numbers, their letters and the opponent in a race are given; no tape here makes them, and a race uses
-both up.  In `reach` each letter holds the address of the tape, and the numbers made by `inc` hold the address after the `inc`.
-`odd` and `even` give two forms of an entry, and no cell is given that branches on them.  An arrival at an address with head `S`
-need not be the first.  `no_table` excludes one finite table for all terms over `S` and `K`; it does not say that stopping is
-undecidable, nor that the stopping set of one machine in one number is ever other than eventually periodic.  Nothing here says
-anything about universality.
+**What this is not.**  The numbers, their letters and the opponent in a race are given; no tape here makes them.  A race uses
+up the shorter number and shortens the other; the theorems say nothing about the copies left in the further arguments.  In
+`reach` each letter holds the address of the tape, and the numbers made by `inc` hold the address after the `inc`. `odd` and
+`even` give two forms of an entry, and no cell is given that branches on them.  An arrival at an address with head `S` need
+not be the first.  `no_table` excludes one finite table for all terms over `S` and `K`; it does not say that stopping is
+undecidable, nor that the stopping set of one machine in one number is ever other than eventually periodic.  Nothing here
+says anything about universality.
 -/
 
 namespace Race
@@ -202,6 +212,23 @@ theorem marker_iff (k l : Nat) : (∃ N, FirstK (A k ⬝ B l) N) ↔ k ≤ l := 
     exact Nat.le_of_not_lt fun h => (marker_no h).not_firstK N hN
   · exact fun h => ⟨_, marker_yes h⟩
 
+/-- **Races chain**: the number `m` on the marker is in the base of the number `k`. -/
+theorem chain_iff (k m l : Nat) : (∃ N, FirstK (num (Sk k) (S ⬝ A m) ⬝ S ⬝ B l) N) ↔ k + m ≤ l := by
+  have ek : (Sk k).length = k := List.length_replicate
+  have el : (Sk l).length = l := List.length_replicate
+  have em : (Sk m).length = m := List.length_replicate
+  rcases Nat.lt_or_ge l k with h | h
+  · obtain ⟨X', r', h1⟩ := race_lt (S ⬝ A m) O (Sk l) (Sk k) (by rw [ek, el]; exact h) S S []
+    exact ⟨fun ⟨N, hN⟩ => absurd hN ((Endless.of_hd h1 (endless_O.apps (_ :: _ :: r'))).not_firstK N), fun h' => absurd h' (by omega)⟩
+  · obtain ⟨X', r', h1⟩ := branch_le (A m) O (Sk k) (Sk l) (by rw [ek, el]; exact h) S S []
+    have ed : ((Sk l).drop (Sk k).length).length = l - k := by rw [List.length_drop, ek, el]
+    rcases Nat.lt_or_ge (l - k) m with h' | h'
+    · obtain ⟨X₂, r₂, h2⟩ := race_lt K O ((Sk l).drop (Sk k).length) (Sk m) (by rw [ed, em]; exact h') S X' r'
+      exact ⟨fun ⟨N, hN⟩ => absurd hN ((Endless.of_hd (h1.trans h2) (endless_O.apps (_ :: _ :: r₂))).not_firstK N),
+        fun h'' => absurd h'' (by omega)⟩
+    · obtain ⟨B₂, X₂, r₂, h2⟩ := race_le K O (Sk m) ((Sk l).drop (Sk k).length) (by rw [ed, em]; exact h') S X' r'
+      exact ⟨fun _ => by omega, fun _ => ⟨_, UnitNum.firstK_of_hd (h1.trans h2) (hdK_foldl r₂ rfl)⟩⟩
+
 /-! ## No finite table -/
 
 /-- The terms built from `S` and the marker `K`. -/
@@ -273,6 +300,73 @@ theorem no_table_K (m : Nat) (f : Term → Nat) (ap : Nat → Nat → Nat) (Acc 
     (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) : ¬ ∀ t, SK t → ((∃ N, FirstK t N) ↔ Acc (f t)) :=
   no_table (fun _ N _ h => ⟨N, h⟩) (fun _ _ h ⟨N, hN⟩ => h.not_firstK N hN) m f ap Acc hm hap
 
+/-! ## The run stops, with the marker inert -/
+
+/-- The head run, with `K` inert, comes to a term with head `K` or without a head step. -/
+def Stops (t : Term) : Prop := ∃ N v, Hd N t v ∧ (hdK v = true ∨ step? v = none)
+
+theorem SK.hdS : ∀ {t : Term}, SK t → hdK t = false → hdS t = true
+  | _, .S, _ => rfl
+  | _, .K, h => nomatch h
+  | .app f _, .app hf _, h => SK.hdS (t := f) hf h
+
+theorem SK.step {t t' : Term} (h : Step t t') (ht : SK t) : SK t' := by
+  induction h with
+  | S f g x => cases ht with | app h1 hx => cases h1 with | app h2 hg => cases h2 with | app _ hf =>
+      exact .app (.app hf hx) (.app hg hx)
+  | K x y => cases ht with | app h1 _ => cases h1 with | app _ hx => exact hx
+  | I x => cases ht with | app h1 _ => cases h1
+  | left x _ ih => cases ht with | app h1 hx => exact .app (ih h1) hx
+
+/-- **The rule of `K` is not used** before `K` first comes to the head: every earlier term has head `S`. -/
+theorem hd_of_firstK : ∀ (N : Nat) {t : Term}, SK t → FirstK t N → ∃ v, Hd N t v ∧ hdK v = true
+  | 0, t, _, h => by
+    obtain ⟨v, hv, hk⟩ := h.1
+    cases hv
+    exact ⟨t, .refl _, hk⟩
+  | N + 1, t, ht, h => by
+    obtain ⟨v, hv, hk⟩ := h.1
+    obtain ⟨w, hw, h0⟩ := h.2 0 (Nat.succ_pos _)
+    cases hw
+    cases hs : step? t with
+    | none => simp [_root_.iter, hs] at hv
+    | some t₁ =>
+      simp only [_root_.iter, hs, Option.bind_some] at hv
+      obtain ⟨u, hu, hk'⟩ := hd_of_firstK N (ht.step (step?_sound hs)) ⟨⟨v, hv, hk⟩, fun k hk => by
+        obtain ⟨w, hw, h1⟩ := h.2 (k + 1) (Nat.succ_lt_succ hk)
+        simp only [_root_.iter, hs, Option.bind_some] at hw
+        exact ⟨w, hw, h1⟩⟩
+      exact ⟨u, .step hs (ht.hdS h0) hu, hk'⟩
+
+theorem iter_none {N : Nat} {t v : Term} (h : Hd N t v) (hn : step? v = none) : _root_.iter (N + 1) t = none := by
+  induction h with
+  | refl _ => simp [_root_.iter, hn]
+  | step h1 _ _ ih => rw [_root_.iter, h1, Option.bind_some]; exact ih hn
+
+theorem Endless.not_stops {t : Term} (h : Endless t) : ¬ Stops t := by
+  rintro ⟨N, v, hv, hk | hn⟩
+  · exact h.not_firstK N (UnitNum.firstK_of_hd hv hk)
+  · obtain ⟨w, hw, _⟩ := h (N + 1)
+    rw [iter_none hv hn] at hw
+    cases hw
+
+/-- **No finite table decides whether the run stops.** -/
+theorem no_table_stops (m : Nat) (f : Term → Nat) (ap : Nat → Nat → Nat) (Acc : Nat → Prop) (hm : ∀ t, SK t → f t < m)
+    (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) : ¬ ∀ t, SK t → (Stops t ↔ Acc (f t)) :=
+  no_table (fun _ N ht h => by obtain ⟨v, hv, hk⟩ := hd_of_firstK N ht h; exact ⟨N, v, hv, .inl hk⟩)
+    (fun _ _ h => h.not_stops) m f ap Acc hm hap
+
+/-- With the rule of `K` it is another matter: `K O S` has the marker at the head, and its run is endless. -/
+theorem rule_differs : SK (K ⬝ O ⬝ S) ∧ FirstK (K ⬝ O ⬝ S) 0 ∧ ∀ n, _root_.iter n (K ⬝ O ⬝ S) ≠ none := by
+  refine ⟨.app (.app .K (.of_pure pure_O)) .S, ⟨⟨_, rfl, rfl⟩, fun k hk => absurd hk (Nat.not_lt_zero _)⟩, ?_⟩
+  intro n hn
+  cases n with
+  | zero => cases hn
+  | succ n =>
+    obtain ⟨v, hv, _⟩ := endless_O n
+    rw [show _root_.iter (n + 1) (K ⬝ O ⬝ S) = _root_.iter n O from rfl, hv] at hn
+    cases hn
+
 /-! ## Add one and subtract one in constant time -/
 
 /-- The cells `W`, `S`, `S S`, then `c`. -/
@@ -329,11 +423,12 @@ theorem R_eq (P u : Term) : ∀ m, R P u m = num (List.replicate m (dd P)) (S �
 /-- The entry that stands for the number `j` after a round; `s` is an argument that is passed over. -/
 def T (P u : Term) (j : Nat) (s : Term) : Term := S ⬝ (S ⬝ S ⬝ P ⬝ (R P u j ⬝ s))
 
-/-- `T (j + 1)` run on two arguments does what the letter of `R (j + 1)` does, in `7` steps instead of `4`. -/
+/-- `T (j + 1)` run on two arguments has the same head and the same first two arguments as the letter of `R (j + 1)`, after `7`
+steps instead of `4`; the later arguments differ. -/
 theorem T_succ (P u : Term) (j : Nat) (s b a : Term) : ∃ z z' z'', Hd 7 (T P u (j + 1) s ⬝ b ⬝ a)
     (a ⬝ (R P u j ⬝ a) ⬝ (dd P ⬝ a ⬝ (R P u j ⬝ a)) ⬝ z ⬝ z' ⬝ z'') := ⟨_, _, _, .of_runH rfl⟩
 
-/-- `T 0` run on two arguments enters `u`, as `S u` does. -/
+/-- `T 0` run on two arguments enters `u` with the same first argument as `S u`, after `4` steps instead of `1`. -/
 theorem T_zero (P u s b a : Term) : ∃ z z' z'', Hd 4 (T P u 0 s ⬝ b ⬝ a) (u ⬝ a ⬝ z ⬝ z' ⬝ z'') := ⟨_, _, _, .of_runH rfl⟩
 
 /-- The second half of the round, on a half number with a letter: back to the start of the tape. -/
@@ -463,5 +558,10 @@ theorem pure_num {P : Term} (hP : PureS P) : ∀ {cs : List Term}, (∀ c ∈ cs
   | [], _ => hP
   | c :: _, h => .app .S (.app (pure_J (h c (List.mem_cons_self ..)))
       (pure_num hP fun d hd => h d (List.mem_cons_of_mem _ hd)))
+
+/-- The entries of `odd` and `even` are always different terms. -/
+theorem forms (c Q u X : Term) : S ⬝ S ⬝ X ≠ EC c ⬝ Q ⬝ (S ⬝ u ⬝ Q) := by
+  intro h
+  simp [EC] at h
 
 end Race
