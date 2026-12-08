@@ -13,6 +13,15 @@ variable at the head, so a head reduction stops at the first variable that reach
 `x a b ρ` reaches a term with a variable at the head, that variable is `a` or `b`.  So among `x a₁ a₂ a₃ ⋯` the first
 variable at the head is `a₁` or `a₂`, never a later one (`horizon_ne`).  Both occur (`first_occurs`,
 `second_occurs`).
+**Theorem** `horizon_total`.  If `ρ` is not empty, the head reduction never stops with `S` at the head: every term it reaches has
+`a` or `b` at the head or a further head step.  So it is infinite or stops with `a` or `b` at the head.
+
+**Relation to `WriteOnlyMono`** (release v1.33.0).  If all arguments are distinct variables and there are at least three, both theorems are
+`WriteOnlyMono.first_head` and `WriteOnlyMono.hnf_head`, up to the presentation of head reduction.  Arbitrary `ρ` follows from that case by
+substitution, and `ρ = []` by adding an argument.  The proof here is direct and shorter.  It does not use that file.
+
+**Not implied by the invariant of Visser and van Oostrom** (terms whose right spines end in a variable; *Dance of the Starlings*, Thm 22):
+`S (S S a) b c` reaches `c` (`third_after_open`).
 
 **Proof.**  Write the term as `S` applied to a list of arguments.  As long as no variable is at the head, the list is
 `C ++ N ++ ρ`: `C` closed, every entry of `N` open in the sense of `Opn` (a term with head `a` or `b`, or an
@@ -303,6 +312,27 @@ theorem horizon_ne {x : VTerm} (hx : vc x = true) {a b c : Nat} (ha : c ≠ a) (
     (h : HSteps (apps (x ∙ .var a ∙ .var b) ρ) t) : hv t ≠ some c := fun hc =>
   (horizon hx a b ρ h hc).elim ha hb
 
+theorem HStep.apps {t u : VTerm} (h : HStep t u) : ∀ l, HStep (apps t l) (apps u l)
+  | [] => h
+  | r :: l => HStep.apps (.left r h) l
+
+/-- `S` with three arguments or more has a head step. -/
+theorem step_of_three : ∀ {l : List VTerm}, 3 ≤ l.length → ∃ u, HStep (Horizon.apps .S l) u
+  | x :: y :: z :: r, _ => ⟨_, HStep.apps (.S x y z) r⟩
+  | [], h => by simp at h
+  | [_], h => by simp at h
+  | [_, _], h => by simp at h
+
+/-- **No early stop.**  If at least one argument follows `a` and `b`, every term that the head reduction of `x a b r ρ`
+reaches has `a` or `b` at the head, or a further head step. -/
+theorem horizon_total {x : VTerm} (hx : vc x = true) (a b : Nat) (r : VTerm) (ρ : List VTerm) {t : VTerm}
+    (h : HSteps (apps (x ∙ .var a ∙ .var b) (r :: ρ)) t) : (hv t = some a ∨ hv t = some b) ∨ ∃ u, HStep t u := by
+  rcases inv_steps h (inv_start hx a b (r :: ρ)) with h | ⟨C, N, rfl, _, _, hl⟩
+  · exact .inl h
+  · refine .inr (step_of_three ?_)
+    simp only [List.length_append, List.length_cons]
+    omega
+
 /-- The first argument occurs: `S a b c → a c (b c)`. -/
 theorem first_occurs (a b c : Nat) :
     ∃ t, HSteps (apps (.S ∙ .var a ∙ .var b) [.var c]) t ∧ hv t = some a :=
@@ -313,5 +343,10 @@ theorem second_occurs (a b : Nat) :
     ∃ t, HSteps (apps (.S ∙ (.S ∙ .S) ∙ (.S ∙ .S) ∙ .var a ∙ .var b) []) t ∧ hv t = some b :=
   ⟨_, .step (.left _ (.S _ _ _)) (.step (.left _ (.S _ _ _)) (.step (.S _ _ _) (.step (.left _ (.S _ _ _))
     (.step (.S _ _ _) (.refl _))))), rfl⟩
+
+/-- For an open term in place of `x` the third argument can come first: `S (S S a) b c →³ c ⋯`. -/
+theorem third_after_open (a b c : Nat) :
+    ∃ t, HSteps (.S ∙ (.S ∙ .S ∙ .var a) ∙ .var b ∙ .var c) t ∧ hv t = some c :=
+  ⟨_, .step (.S _ _ _) (.step (.left _ (.S _ _ _)) (.step (.S _ _ _) (.refl _))), rfl⟩
 
 end Horizon
