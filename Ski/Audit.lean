@@ -402,6 +402,8 @@ import Ski.SelfStop
 import Ski.CodedLetter
 import Ski.SameCopy
 import Ski.PushPop
+import Ski.OldestFirst
+import Ski.ReadReturn
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -6419,13 +6421,16 @@ open Ski.Audit
   SameCopy.rest_rule
   SameCopy.Nx.next
   SameCopy.reach
+  SameCopy.reach_lit
   SameCopy.index
   SameCopy.pr
   SameCopy.vs
   SameCopy.fall_vs
   SameCopy.pr_rule
   SameCopy.round
+  SameCopy.round_lit
   SameCopy.first
+  SameCopy.first_lit
   SameCopy.data
   SameCopy.tc
   SameCopy.tc_succ
@@ -6815,3 +6820,210 @@ open Ski.Audit
 /-- info: 'PushPop.repair_read' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PushPop.repair_read
 
+
+/-- info: 'SameCopy.reach_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.reach_lit
+
+/-- info: 'SameCopy.round_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.round_lit
+
+/-- info: 'SameCopy.first_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.first_lit
+
+-- OldestFirst: a program that reads the oldest letter of its number (UNIV-P4-FEEDBACK §139)
+#audit_clean
+  OldestFirst.jl
+  OldestFirst.Sy
+  OldestFirst.Sy.code
+  OldestFirst.Sy.lay
+  OldestFirst.Sy.fl
+  OldestFirst.Sy.hd
+  OldestFirst.Ly
+  OldestFirst.Ly.snoc
+  OldestFirst.fall_j
+  OldestFirst.fall_lay
+  OldestFirst.Qu
+  OldestFirst.jl_rest
+  OldestFirst.Qu.run
+  OldestFirst.Qu.down
+  OldestFirst.vr
+  OldestFirst.read_layer
+  OldestFirst.Pass
+  OldestFirst.PassL
+  OldestFirst.Ly.through
+  OldestFirst.qr
+  OldestFirst.Wk
+  OldestFirst.size
+  OldestFirst.foot
+  OldestFirst.sends
+  OldestFirst.turns
+  OldestFirst.leaves
+  OldestFirst.enter
+  OldestFirst.reads
+  OldestFirst.reads_end
+  OldestFirst.o
+  OldestFirst.pass_o
+  OldestFirst.pass_x
+  OldestFirst.Qu.start
+  OldestFirst.start_reads
+  OldestFirst.start_end
+  OldestFirst.lw
+  OldestFirst.lw_qu
+  OldestFirst.lw_word
+  OldestFirst.pass_os
+  OldestFirst.go
+  OldestFirst.line_reads
+  OldestFirst.line_end
+  OldestFirst.mk
+  OldestFirst.split
+  OldestFirst.not_hits
+  OldestFirst.verdict
+  OldestFirst.Line
+  OldestFirst.line_stops
+  OldestFirst.lw_SK
+  OldestFirst.line_SK
+  OldestFirst.second_lost
+
+/-- info: 'OldestFirst.Qu.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.Qu.run
+
+/-- info: 'OldestFirst.read_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.read_layer
+
+/-- info: 'OldestFirst.Ly.through' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.Ly.through
+
+/-- info: 'OldestFirst.enter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.enter
+
+/-- info: 'OldestFirst.reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.reads
+
+/-- info: 'OldestFirst.reads_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.reads_end
+
+/-- info: 'OldestFirst.pass_o' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OldestFirst.pass_o
+
+/-- info: 'OldestFirst.pass_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.pass_x
+
+/-- info: 'OldestFirst.Qu.start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.Qu.start
+
+/-- info: 'OldestFirst.start_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.start_reads
+
+/-- info: 'OldestFirst.start_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.start_end
+
+/-- info: 'OldestFirst.line_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_reads
+
+/-- info: 'OldestFirst.line_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_end
+
+/-- info: 'OldestFirst.verdict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.verdict
+
+/-- info: 'OldestFirst.line_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_stops
+
+/-- info: 'OldestFirst.line_SK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_SK
+
+/-- info: 'OldestFirst.second_lost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.second_lost
+
+-- ReadReturn: the oldest symbol sends its program to the whole number; a decision by the oldest symbol; letters jl cannot be put on an unknown (UNIV-P4-FEEDBACK §140)
+#audit_clean
+  ReadReturn.Bp
+  ReadReturn.Bp_rule
+  ReadReturn.bu
+  ReadReturn.star_rule
+  ReadReturn.Rn
+  ReadReturn.Rn_rule
+  ReadReturn.layer_in
+  ReadReturn.layer_out
+  ReadReturn.layer
+  ReadReturn.trans
+  ReadReturn.one
+  ReadReturn.one_rest
+  ReadReturn.read
+  ReadReturn.rest_walk
+  ReadReturn.layer_rest
+  ReadReturn.read_rest
+  ReadReturn.syms_old
+  ReadReturn.read_syms
+  ReadReturn.ret
+  ReadReturn.ret_size
+  ReadReturn.ms
+  ReadReturn.ret_rule
+  ReadReturn.turn
+  ReadReturn.back
+  ReadReturn.read_back
+  ReadReturn.read_back_rest
+  ReadReturn.back_syms
+  ReadReturn.sy
+  ReadReturn.Old
+  ReadReturn.old_stops
+  ReadReturn.sy_SK
+  ReadReturn.syms_SK
+  ReadReturn.old_SK
+  ReadReturn.no_jl
+  ReadReturn.walk_j
+  ReadReturn.walk_ly
+  ReadReturn.nt_app
+  ReadReturn.behind_j
+  ReadReturn.behind_ly
+
+/-- info: 'ReadReturn.Bp_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.Bp_rule
+
+/-- info: 'ReadReturn.star_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.star_rule
+
+/-- info: 'ReadReturn.layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.layer
+
+/-- info: 'ReadReturn.read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read
+
+/-- info: 'ReadReturn.layer_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.layer_rest
+
+/-- info: 'ReadReturn.read_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_rest
+
+/-- info: 'ReadReturn.read_syms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_syms
+
+/-- info: 'ReadReturn.back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.back
+
+/-- info: 'ReadReturn.read_back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_back
+
+/-- info: 'ReadReturn.read_back_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_back_rest
+
+/-- info: 'ReadReturn.back_syms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.back_syms
+
+/-- info: 'ReadReturn.old_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.old_stops
+
+/-- info: 'ReadReturn.old_SK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.old_SK
+
+/-- info: 'ReadReturn.no_jl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReadReturn.no_jl
+
+/-- info: 'ReadReturn.walk_j' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReadReturn.walk_j
+
+/-- info: 'ReadReturn.behind_j' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.behind_j
+
+/-- info: 'ReadReturn.behind_ly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.behind_ly
