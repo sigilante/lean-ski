@@ -193,6 +193,7 @@ import Ski.Forget
 import Ski.SelfCount
 import Ski.DoubleLetter
 import Ski.RaceRound
+import Ski.OpenLetter
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead

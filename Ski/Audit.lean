@@ -385,6 +385,7 @@ import Ski.Forget
 import Ski.SelfCount
 import Ski.DoubleLetter
 import Ski.RaceRound
+import Ski.OpenLetter
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -4379,3 +4380,144 @@ open Ski.Audit
 
 /-- info: 'Invisible.zero_seen' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Invisible.zero_seen
+
+-- OpenLetter: OPEN, COUNTDOWN, RESET, the closed loop, FLIP, SEARCH and RETURN, codes descend (UNIV-P4-FEEDBACK §114)
+#audit_clean
+  OpenLetter.g
+  OpenLetter.g_rule
+  OpenLetter.half_rule
+  OpenLetter.Lay
+  OpenLetter.Lay.run
+  OpenLetter.opens
+  OpenLetter.rest_acts
+  OpenLetter.opens_lay
+  OpenLetter.home_lay
+  OpenLetter.Reads
+  OpenLetter.Reads.hd
+  OpenLetter.Reads.cast
+  OpenLetter.Reads.trans
+  OpenLetter.Reads.one
+  OpenLetter.c₀
+  OpenLetter.last
+  OpenLetter.count_reads
+  OpenLetter.countdown
+  OpenLetter.countdown_data
+  OpenLetter.write_reads
+  OpenLetter.H
+  OpenLetter.reset_reads
+  OpenLetter.reset
+  OpenLetter.G
+  OpenLetter.G_lay
+  OpenLetter.H_ne
+  OpenLetter.cycle
+  OpenLetter.tri
+  OpenLetter.loop
+  OpenLetter.loop_endless
+  OpenLetter.sz_wr
+  OpenLetter.size
+  OpenLetter.pure_g
+  OpenLetter.pure_J
+  OpenLetter.pure_wr
+  OpenLetter.pure_start
+  OpenLetter.cf
+  OpenLetter.Y
+  OpenLetter.Y_lay
+  OpenLetter.flip_d
+  OpenLetter.flip_c
+  OpenLetter.flip_gap
+  OpenLetter.alt
+  OpenLetter.flip
+  OpenLetter.flip_endless
+  OpenLetter.wd
+  OpenLetter.blank
+  OpenLetter.mark
+  OpenLetter.blanks
+  OpenLetter.search
+  OpenLetter.pass_wd
+  OpenLetter.ret
+  OpenLetter.ret_turn
+  OpenLetter.return_wd
+  OpenLetter.search_return
+  OpenLetter.Cl
+  OpenLetter.Sub
+  OpenLetter.PSub
+  OpenLetter.Normal
+  OpenLetter.Sub.trans
+  OpenLetter.PSub.sub
+  OpenLetter.Sub.step
+  OpenLetter.Inv
+  OpenLetter.Inv.closed
+  OpenLetter.Inv.sub
+  OpenLetter.Inv.of_sub
+  OpenLetter.Inv.step
+  OpenLetter.unk
+  OpenLetter.unk_parts
+  OpenLetter.unk_step
+  OpenLetter.Inv.steps
+  OpenLetter.descend
+  OpenLetter.descend_letter
+  OpenLetter.bad
+  OpenLetter.bad_writes
+
+/-- info: 'OpenLetter.opens' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.opens
+
+/-- info: 'OpenLetter.opens_lay' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.opens_lay
+
+/-- info: 'OpenLetter.countdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.countdown
+
+/-- info: 'OpenLetter.countdown_data' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.countdown_data
+
+/-- info: 'OpenLetter.reset' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.reset
+
+/-- info: 'OpenLetter.cycle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.cycle
+
+/-- info: 'OpenLetter.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.loop
+
+/-- info: 'OpenLetter.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.loop_endless
+
+/-- info: 'OpenLetter.size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.size
+
+/-- info: 'OpenLetter.pure_start' does not depend on any axioms -/
+#guard_msgs in #print axioms OpenLetter.pure_start
+
+/-- info: 'OpenLetter.flip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip
+
+/-- info: 'OpenLetter.flip_gap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip_gap
+
+/-- info: 'OpenLetter.flip_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip_endless
+
+/-- info: 'OpenLetter.blank' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.blank
+
+/-- info: 'OpenLetter.mark' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.mark
+
+/-- info: 'OpenLetter.search' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.search
+
+/-- info: 'OpenLetter.return_wd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.return_wd
+
+/-- info: 'OpenLetter.search_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.search_return
+
+/-- info: 'OpenLetter.descend' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.descend
+
+/-- info: 'OpenLetter.descend_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.descend_letter
+
+/-- info: 'OpenLetter.bad_writes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.bad_writes
