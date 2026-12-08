@@ -35,9 +35,10 @@ of `a`: the `τ` with `σ ⇒ τ` in `F` and all of `σ` in `A`, up to `up`.  `D
 
 **What this is not.**
 * Not a decision procedure: `Θ` depends on the term, and no bound on it is given.  Nothing is said about a single run.
-* The converse of `stops_periodic` fails: needing unboundedly many types is no sign of a stopping set that is not periodic.  For
+* The converses of `stops_periodic` and `stops_bounded` fail: needing unboundedly many types is no sign of a stopping set that is not periodic.  For
   the rule `x ↦ L O x`, the start `S (β K)` and the context `[·] S ([·] S)`, a number that races its own copy, the marker comes to
-  the head for every `n` (`self_hits`), and no single `Θ` accepts all `n` (`one_rule_unbounded`).
+  the head for every `n` (`self_hits`), and for no `N` is every `n` accepted by some `Θ` of at most `N` types (`no_bound`); in
+  particular no single `Θ` accepts all `n` (`one_rule_unbounded`).
 * It does not say that the stopping set of one rule is always eventually periodic.  Numbers with codes that depend on the
   position, as in `Divide`, are not of the form `Rⁿ[P]`.
 * Nothing here says anything about universality.
@@ -570,7 +571,7 @@ theorem table (Θ : List Ty) : (∀ t, st Θ t < 2 ^ Θ.length) ∧ (∀ f a, st
 /-- **No single finite `Θ` accepts all terms that stop.** -/
 theorem no_single (Θ : List Ty) : ¬ ∀ t, SK t → Stops t → Ty.h ∈ tab Θ t := fun h =>
   no_table_stops (2 ^ Θ.length) (st Θ) (stAp Θ) (fun i => Ty.h ∈ dec Θ i) (fun t _ => (table Θ).1 t) (fun a b _ _ => st_app Θ a b)
-    fun t ht => ⟨fun hs => mem_dec_st.2 (h t ht hs), fun hs => sound_stops (der_of_tab (mem_dec_st.1 hs))⟩
+    fun t ht _ => ⟨fun hs => mem_dec_st.2 (h t ht hs), fun hs => sound_stops (der_of_tab (mem_dec_st.1 hs))⟩
 
 /-- **The races alone need unboundedly many types**: all `A k (B k)` stop, and no single `Θ` accepts them all. -/
 theorem race_unbounded (Θ : List Ty) : ¬ ∀ k, Ty.h ∈ tab Θ (Race.A k ⬝ Race.B k) := by
@@ -721,17 +722,22 @@ theorem self_off {i j : Nat} (h : i < j) : Endless (num (Ok i) selfP ⬝ S ⬝ (
   obtain ⟨r', h2⟩ := at_half K O (num (Ok (j - i - 1)) selfP) X r
   exact .of_hd (h1.trans h2) (endless_O.apps r')
 
-/-- **One rule, every `n` stops, and still no single `Θ` accepts all `n`.** -/
-theorem one_rule_unbounded (Θ : List Ty) : ¬ ∀ n, Ty.h ∈ tab Θ (selfC.plug (itr selfR selfP n)) := by
+/-- **The converse of `stops_bounded` fails**: one rule, every `n` stops, and no bound on the length of `Θ` serves all `n`. -/
+theorem no_bound (N : Nat) : ¬ ∀ n, ∃ Θ : List Ty, Θ.length ≤ N ∧ Ty.h ∈ tab Θ (selfC.plug (itr selfR selfP n)) := by
   intro h
-  obtain ⟨i, j, hij, _, e⟩ := pigeon (2 ^ Θ.length) (fun k => st Θ (itr selfR selfP k)) fun _ _ => enc_lt _ _
-  have h1 := h i
-  rw [(table Θ).2.2] at h1
-  have e' : st Θ (itr selfR selfP i ⬝ S ⬝ (itr selfR selfP j ⬝ S)) = st Θ (selfC.plug (itr selfR selfP i)) := by
-    show _ = st Θ (itr selfR selfP i ⬝ S ⬝ (itr selfR selfP i ⬝ S))
-    rw [st_app, st_app Θ (itr selfR selfP j), ← show st Θ (itr selfR selfP i) = st Θ (itr selfR selfP j) from e, ← st_app, ← st_app]
-  rw [← e', ← (table Θ).2.2, self_itr, self_itr] at h1
-  exact (self_off hij).not_stops (sound_stops (der_of_tab h1))
+  obtain ⟨q, hq, hs⟩ := st_uniform N
+  obtain ⟨Θ, h1, h2⟩ := h (2 ^ N)
+  have e := hs Θ selfR selfP h1 (2 ^ N) (Nat.le_refl _)
+  rw [(table Θ).2.2] at h2
+  have e' : st Θ (itr selfR selfP (2 ^ N) ⬝ S ⬝ (itr selfR selfP (2 ^ N + q) ⬝ S)) = st Θ (selfC.plug (itr selfR selfP (2 ^ N))) := by
+    show _ = st Θ (itr selfR selfP (2 ^ N) ⬝ S ⬝ (itr selfR selfP (2 ^ N) ⬝ S))
+    rw [st_app, st_app Θ (itr selfR selfP (2 ^ N + q)), e, ← st_app, ← st_app]
+  rw [← e', ← (table Θ).2.2, self_itr, self_itr] at h2
+  exact (self_off (by omega)).not_stops (sound_stops (der_of_tab h2))
+
+/-- In particular no single `Θ` accepts all `n`. -/
+theorem one_rule_unbounded (Θ : List Ty) : ¬ ∀ n, Ty.h ∈ tab Θ (selfC.plug (itr selfR selfP n)) :=
+  fun h => no_bound Θ.length fun n => ⟨Θ, Nat.le_refl _, h n⟩
 
 end
 

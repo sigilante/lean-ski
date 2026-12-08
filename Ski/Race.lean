@@ -24,14 +24,14 @@ one argument.
 **No finite table.**  `K` is used only as a marker: it stands for a symbol without a rule, and the run is looked at only
 until `K` first comes to the head (`FirstK`).  For terms built from `S` and `K` every head before that is `S`, so the
 rule of `K` is never used (`hd_of_firstK`).  `Endless t`: the head run of `t` does not stop, and every term of it has head `S`.
-`O = S S S (S S S) (S S S)` has an endless run (`endless_O`, from its block in `HnfS`).
+`O = S S S (S S S) (S S S)` has an endless run (`endless_O`, by an elementary argument, `Mill`).
 * `marker_iff`: `K` comes to the head of `A k (B l)` iff `k ≤ l`, for the terms `A k = Lᵏ(K) S`, `B l = Lˡ(O) S`; otherwise
   the run is endless (`marker_no`).
 * `chain_iff`: races chain.  With the number `m` on `K` in the base of the number `k`, the marker comes to the head iff
   `k + m ≤ l`; otherwise the run is endless (`chain_no`), so the run stops iff `k + m ≤ l` (`chain_stops`).
 * `no_table`: let `Q` be a property of terms that holds if `K` comes to the head and fails if the run is endless.  Then no
   map `f` into `{0, …, m - 1}` that is compatible with application decides `Q`.  Here `f` needs to be a homomorphism,
-  bounded, and right about `Q` only on the terms built from `S` and `K`. `no_table_K` is the case "`K` comes to the head".
+  and bounded only on the terms built from `S` and `K`, and right about `Q` only on those with exactly one `K`. `no_table_K` is the case "`K` comes to the head".
   `no_table_stops` is the case "the run stops" (`Stops`): the head run, with `K` inert, comes to a term with head `K` or
   without a head step.  `Stops` is termination of head reduction; nothing is said about reaching a head normal form by some
   other weak reduction.  With the rule of `K`, "the run stops" is not a property of this kind (`rule_differs`).  For terms
@@ -149,41 +149,42 @@ theorem Endless.not_firstK {t : Term} (h : Endless t) (N : Nat) : ¬ FirstK t N 
   rw [hdK_of_hdS hs] at hk
   cases hk
 
-theorem hdS_pure {t : Term} (h : PureS t) : hdS t = true := by
-  induction h with
-  | S => rfl
-  | app _ _ ih _ => exact ih
-
-theorem hnf_of_none {t : Term} (ht : PureS t) (h : step? t = none) : IsHnf t := by
-  have hw := step?_none h
-  cases hw with
-  | S => exact .inl rfl
-  | S1 x => exact .inr (.inl ⟨x, rfl⟩)
-  | S2 x y => exact .inr (.inr ⟨x, y, rfl⟩)
-  | K => nomatch ht
-  | K1 x => cases ht with | app hf _ => nomatch hf
-  | I => nomatch ht
-
-/-- A closed pure-S term in the block ⊥ has an endless head run. -/
-theorem endless_of_bot {t : Term} (ht : PureS t) (hb : fold t = 36) : Endless t := by
-  intro j
-  induction j generalizing t with
-  | zero => exact ⟨t, rfl, hdS_pure ht⟩
-  | succ j ih =>
-    cases h : step? t with
-    | none => exact absurd ⟨t, .refl t, hnf_of_none ht h⟩ (no_hnf_of_bot ht hb)
-    | some t' =>
-      obtain ⟨hp, he⟩ := wstep_pure (step?_sound h).weak ht
-      obtain ⟨v, hv, hs⟩ := ih hp (he.trans hb)
-      exact ⟨v, by simp only [_root_.iter, h, Option.bind_some]; exact hv, hs⟩
-
 /-- A closed pure-S term whose head run is endless. -/
 def O : Term := S ⬝ S ⬝ S ⬝ (S ⬝ S ⬝ S) ⬝ (S ⬝ S ⬝ S)
 
 theorem pure_O : PureS O :=
   .app (.app (.app (.app .S .S) .S) (.app (.app .S .S) .S)) (.app (.app .S .S) .S)
 
-theorem endless_O : Endless O := endless_of_bot pure_O (by decide +kernel)
+/-- The terms made from `S S S` by `x, y ↦ S x y` and `x, y ↦ x y`.  With two arguments of this kind they never stop. -/
+inductive Mill : Term → Prop
+  | a : Mill (S ⬝ S ⬝ S)
+  | s {x y : Term} : Mill x → Mill y → Mill (S ⬝ x ⬝ y)
+  | app {x y : Term} : Mill x → Mill y → Mill (x ⬝ y)
+
+theorem Mill.step {x : Term} (hx : Mill x) : ∀ p b, Mill p → Mill b → ∃ n x' a' b' r, 0 < n ∧ Mill x' ∧ Mill a' ∧ Mill b' ∧
+    Hd n (x ⬝ p ⬝ b) (on (x' ⬝ a' ⬝ b') r) := by
+  induction hx with
+  | a => exact fun p b ha hb => ⟨2, p, b, _, [], by decide, ha, hb, .s ha hb, .of_runH rfl⟩
+  | @s x y hx hy _ _ => exact fun p b ha _ => ⟨1, x, p, _, [b], by decide, hx, ha, .app hy ha, .of_runH rfl⟩
+  | @app x y _ hy ih _ =>
+    intro p b ha _
+    obtain ⟨n, x', a', b', r, h0, h1, h2, h3, h4⟩ := ih y p hy ha
+    refine ⟨n, x', a', b', r ++ [b], h0, h1, h2, h3, ?_⟩
+    rw [on, List.foldl_append]
+    exact h4.apps [b]
+
+theorem Mill.long : ∀ (j : Nat) (x p b : Term) (r : List Term), Mill x → Mill p → Mill b → ∃ n v, j ≤ n ∧ Hd n (on (x ⬝ p ⬝ b) r) v
+  | 0, _, _, _, _, _, _, _ => ⟨0, _, Nat.le_refl _, .refl _⟩
+  | j + 1, x, p, b, r, hx, ha, hb => by
+    obtain ⟨n, x', a', b', r', h0, h1, h2, h3, h4⟩ := hx.step p b ha hb
+    obtain ⟨n', v, hn, h5⟩ := Mill.long j x' a' b' (r' ++ r) h1 h2 h3
+    refine ⟨n + n', v, by omega, (h4.apps r).trans ?_⟩
+    rw [on, List.foldl_append] at h5
+    exact h5
+
+theorem endless_O : Endless O := fun j => by
+  obtain ⟨_, _, hn, h⟩ := Mill.long (j + 1) _ _ _ [] .a .a .a
+  exact h.iter.2 j hn
 
 /-! ## The marker -/
 
@@ -262,6 +263,20 @@ theorem sk_num {P : Term} (hP : SK P) : ∀ k, SK (num (Sk k) P)
   | 0 => hP
   | k + 1 => .app .S (.app (.app .S (.app (.app .S .S) .S)) (sk_num hP k))
 
+/-- The number of occurrences of `K`. -/
+def nK : Term → Nat
+  | .K => 1
+  | .app f a => nK f + nK a
+  | _ => 0
+
+theorem nK_num {P : Term} : ∀ k, nK (num (Sk k) P) = nK P
+  | 0 => rfl
+  | k + 1 => by show 0 + (0 + (0 + 0 + 0) + nK (num (Sk k) P)) = _; rw [nK_num k]; omega
+
+theorem nK_AB (k l : Nat) : nK (A k ⬝ B l) = 1 := by
+  show nK (num (Sk k) K) + 0 + (nK (num (Sk l) O) + 0) = 1
+  rw [nK_num, nK_num]; rfl
+
 /-- `m + 1` values below `m` are not all different. -/
 theorem pigeon : ∀ (m : Nat) (f : Nat → Nat), (∀ i, i ≤ m → f i < m) → ∃ i j, i < j ∧ j ≤ m ∧ f i = f j
   | 0, _, h => absurd (h 0 (Nat.le_refl 0)) (Nat.not_lt_zero _)
@@ -297,23 +312,25 @@ theorem pigeon : ∀ (m : Nat) (f : Nat → Nat), (∀ i, i ≤ m → f i < m) �
       have e' : (if f i < f (m + 1) then f i else f i - 1) = (if f j < f (m + 1) then f j else f j - 1) := e
       split at e' <;> split at e' <;> omega
 
-/-- **No finite table.**  `Q` is any property that holds if the marker comes to the head and fails if the run is endless; `f` is
+/-- **No finite table, not even one that is right only on the terms with exactly one `K`.**  `Q` is any property that holds if the marker comes to the head and fails if the run is endless; `f` is
 a map of terms to `{0, …, m - 1}`, `ap` the table, `Acc` the accepting states.  Nothing is asked of `f` outside the terms built
 from `S` and `K`. -/
 theorem no_table {Q : Term → Prop} (h1 : ∀ t N, SK t → FirstK t N → Q t) (h2 : ∀ t, SK t → Endless t → ¬ Q t)
     (m : Nat) (f : Term → Nat) (ap : Nat → Nat → Nat) (Acc : Nat → Prop) (hm : ∀ t, SK t → f t < m)
-    (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) (hA : ∀ t, SK t → (Q t ↔ Acc (f t))) : False := by
+    (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) (hA : ∀ t, SK t → nK t = 1 → (Q t ↔ Acc (f t))) : False := by
   have sA : ∀ k, SK (A k) := fun k => .app (sk_num .K k) .S
   have sB : ∀ l, SK (B l) := fun l => .app (sk_num (.of_pure pure_O) l) .S
   obtain ⟨i, j, hij, _, e⟩ := pigeon m (fun k => f (A k)) fun k _ => hm _ (sA k)
   have e' : f (A i ⬝ B i) = f (A j ⬝ B i) := by
     rw [hap _ _ (sA i) (sB i), hap _ _ (sA j) (sB i), show f (A i) = f (A j) from e]
   have s : ∀ k, SK (A k ⬝ B i) := fun k => .app (sA k) (sB i)
-  exact h2 _ (s j) (marker_no hij) ((hA _ (s j)).2 (e' ▸ (hA _ (s i)).1 (h1 _ _ (s i) (marker_yes (Nat.le_refl i)))))
+  exact h2 _ (s j) (marker_no hij) ((hA _ (s j) (nK_AB _ _)).2
+    (e' ▸ (hA _ (s i) (nK_AB _ _)).1 (h1 _ _ (s i) (marker_yes (Nat.le_refl i)))))
 
 /-- The case "the marker comes to the head". -/
 theorem no_table_K (m : Nat) (f : Term → Nat) (ap : Nat → Nat → Nat) (Acc : Nat → Prop) (hm : ∀ t, SK t → f t < m)
-    (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) : ¬ ∀ t, SK t → ((∃ N, FirstK t N) ↔ Acc (f t)) :=
+    (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) :
+    ¬ ∀ t, SK t → nK t = 1 → ((∃ N, FirstK t N) ↔ Acc (f t)) :=
   no_table (fun _ N _ h => ⟨N, h⟩) (fun _ _ h ⟨N, hN⟩ => h.not_firstK N hN) m f ap Acc hm hap
 
 /-! ## The run stops, with the marker inert -/
@@ -376,7 +393,7 @@ theorem chain_stops (k m l : Nat) : Stops (Ch k m l) ↔ k + m ≤ l := by
 
 /-- **No finite table decides whether the run stops.** -/
 theorem no_table_stops (m : Nat) (f : Term → Nat) (ap : Nat → Nat → Nat) (Acc : Nat → Prop) (hm : ∀ t, SK t → f t < m)
-    (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) : ¬ ∀ t, SK t → (Stops t ↔ Acc (f t)) :=
+    (hap : ∀ a b, SK a → SK b → f (a ⬝ b) = ap (f a) (f b)) : ¬ ∀ t, SK t → nK t = 1 → (Stops t ↔ Acc (f t)) :=
   no_table (fun _ N ht h => by obtain ⟨v, hv, hk⟩ := hd_of_firstK N ht h; exact ⟨N, v, hv, .inl hk⟩)
     (fun _ _ h => h.not_stops) m f ap Acc hm hap
 

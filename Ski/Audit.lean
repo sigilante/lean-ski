@@ -3316,12 +3316,15 @@ open Ski.Audit
   Race.Endless.apps
   Race.Endless.of_hd
   Race.Endless.not_firstK
-  Race.hdS_pure
-  Race.hnf_of_none
-  Race.endless_of_bot
   Race.O
   Race.pure_O
+  Race.Mill
+  Race.Mill.step
+  Race.Mill.long
   Race.endless_O
+  Race.nK
+  Race.nK_num
+  Race.nK_AB
   Race.Sk
   Race.A
   Race.B
@@ -3696,6 +3699,7 @@ open Ski.Audit
   HeadTypes.self_zero
   HeadTypes.self_hits
   HeadTypes.self_off
+  HeadTypes.no_bound
   HeadTypes.one_rule_unbounded
 
 /-- info: 'HeadTypes.need_SK' depends on axioms: [propext] -/
@@ -3709,6 +3713,9 @@ open Ski.Audit
 
 /-- info: 'HeadTypes.self_hits' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HeadTypes.self_hits
+
+/-- info: 'HeadTypes.no_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.no_bound
 
 /-- info: 'HeadTypes.one_rule_unbounded' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HeadTypes.one_rule_unbounded
