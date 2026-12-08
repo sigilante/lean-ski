@@ -31,9 +31,15 @@ depends on `m` except through the waits themselves.
 * `bare_load`: the store `push S` without `β`, loaded after `m` waits: the head walks back over the waits, and the
   gap is `11 + 3 m` (induction on `m`).
 
+Only `mixed_keep_hr` is about head reduction.  The other theorems are about the marker machine, where the tail and
+the history may contain `K`; `Run.firstK` transfers them when the tail and the word are pure S.
+
 **Not covered.**  Other cells between the store and the load (computed: `β` destroys a stored `true`).  The
-value `q` is chosen on the tape: nothing here stores a value that the machine computed.  Paths of the head;
-writing on a tape, unbounded memory, loops, universality.
+value `q` is chosen on the tape: nothing here stores a value that the machine computed.  As an action on the bit,
+store `q`, wait, load is the constant map to `q` (`mact`), which `clear` and `flip` already give (`ld_false`,
+`ld_true`).  The old bit is not kept, there is no second bit beside the switch, and no address: `load` sees only the
+top entry.  This is not a memory or random access.  The bookmark and lookup of §33; paths of the head; writing on
+a tape, unbounded memory, loops, universality.
 -/
 
 namespace ParityLoad
@@ -192,7 +198,7 @@ def loadGap : Bool → Nat
   | false => 11
 
 /-- The state after a load: the top is `S S K` for `true` and `S (β T)` for `false`, and there is a second
-entry. -/
+entry.  For `false` the term `T` is arbitrary: which tape it was is forgotten. -/
 def Loaded : Bool → List Term → Prop
   | true, l => ∃ y r, l = (S ⬝ S ⬝ K) :: y :: r
   | false, l => ∃ T y r, l = (S ⬝ (β ⬝ T)) :: y :: r
@@ -383,7 +389,7 @@ def mbit (b : Bool) : List Ins → Bool
 /-- The machine holds the bit `b`: a state of the switch or a loaded state. -/
 def Holds (b : Bool) (l : List Term) : Prop := (∃ o, St o b l) ∨ Loaded b l
 
-theorem St.two : ∀ {o : Op} {b : Bool} {l : List Term}, St o b l → ∃ x r, l = x :: r
+theorem St.ne : ∀ {o : Op} {b : Bool} {l : List Term}, St o b l → ∃ x r, l = x :: r
   | .keep, false, _, ⟨_, _, _, h⟩ => ⟨_, _, h⟩
   | .keep, true, _, ⟨_, _, h⟩ => ⟨_, _, h⟩
   | .flip, false, _, ⟨_, _, h⟩ => ⟨_, _, h⟩
@@ -393,7 +399,7 @@ theorem St.two : ∀ {o : Op} {b : Bool} {l : List Term}, St o b l → ∃ x r, 
 
 theorem Holds.ne {b : Bool} {l : List Term} (h : Holds b l) : ∃ x r, l = x :: r := by
   rcases h with ⟨o, h⟩ | h
-  · exact St.two h
+  · exact St.ne h
   · cases b
     · obtain ⟨T, y, r, rfl⟩ := h; exact ⟨_, _, rfl⟩
     · obtain ⟨y, r, rfl⟩ := h; exact ⟨_, _, rfl⟩
@@ -532,8 +538,9 @@ theorem walk {b : Term} (hb : hdK b = true) : ∀ (m : Nat) (c : Term) (r : List
     obtain ⟨l, h⟩ := walk hb m c ((b ⬝ (wt m (load ⬝ K) ⬝ b) ⬝ c) :: r)
     exact ⟨l, walk_one (hdS_wt m) b c h⟩
 
-/-- **The bare store.**  After `push S` and `m` waits the top is `S T`, `T` the `m` waits at the frontier; the load
-takes `11 + 3 m` steps and ends with the same code on top. -/
+/-- **The bare store.**  `push S`, `m` waits and `load`: the load takes `11 + 3 m` steps and ends with `S T` on top, `T` the
+`m` waits and `load` at the frontier.  (By `waits_read` this is the code that was on top before the load, with its pointer
+extended by `load`.) -/
 theorem bare_load (m : Nat) (x : Term) (r : List Term) :
     ∃ l, ReadsW (x :: r) (push S :: (waits m ++ [load])) (4 :: (threes m ++ [11 + 3 * m]))
       ((S ⬝ wt m (load ⬝ K)) :: l) := by
@@ -553,5 +560,23 @@ theorem bare_load (m : Nat) (x : Term) (r : List Term) :
     rw [e] at h3
     exact h3
   exact ⟨_, .cons (push_read S x r) (h2.append (.cons h4 (.nil _)))⟩
+
+/-! ## The bit is well defined -/
+
+/-- **No stack holds both bits.** -/
+theorem holds_excl {l : List Term} (h : Holds true l) (h' : Holds false l) : False := by
+  obtain ⟨t, a, r, s⟩ := holds_op h .keep
+  obtain ⟨t', a', r', s'⟩ := holds_op h' .keep
+  obtain ⟨-, rfl⟩ := ReadsW.det r r'
+  obtain ⟨x, p⟩ := (probes s).1
+  obtain ⟨x', p'⟩ := (probes s').1
+  have := (ReadsW.det p p').1
+  simp [gap, act] at this
+
+/-- On the bit, storing and loading `false` is `clear`. -/
+theorem ld_false (m : Nat) (b : Bool) : mact (.ld false m) b = act .clear b := rfl
+
+/-- On the bit, storing and loading `true` is `clear`, then `flip`. -/
+theorem ld_true (m : Nat) (b : Bool) : mact (.ld true m) b = act .flip (act .clear b) := rfl
 
 end ParityLoad
