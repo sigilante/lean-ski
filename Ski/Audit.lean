@@ -4390,6 +4390,7 @@ open Ski.Audit
   OpenLetter.Lay.run
   OpenLetter.opens
   OpenLetter.rest_acts
+  OpenLetter.layer_seen
   OpenLetter.opens_lay
   OpenLetter.home_lay
   OpenLetter.Reads
@@ -4397,6 +4398,7 @@ open Ski.Audit
   OpenLetter.Reads.cast
   OpenLetter.Reads.trans
   OpenLetter.Reads.one
+  OpenLetter.letter_goes_home
   OpenLetter.c₀
   OpenLetter.last
   OpenLetter.count_reads
@@ -4428,6 +4430,7 @@ open Ski.Audit
   OpenLetter.alt
   OpenLetter.flip
   OpenLetter.flip_endless
+  OpenLetter.flip_closed
   OpenLetter.wd
   OpenLetter.blank
   OpenLetter.mark
@@ -4438,6 +4441,17 @@ open Ski.Audit
   OpenLetter.ret_turn
   OpenLetter.return_wd
   OpenLetter.search_return
+  OpenLetter.wd_blanks
+  OpenLetter.self_search
+  OpenLetter.w₀
+  OpenLetter.writes
+  OpenLetter.writes_letter
+  OpenLetter.w₀_size
+  OpenLetter.acts_as_old
+  OpenLetter.nest
+  OpenLetter.nest_acts
+  OpenLetter.open_nest
+  OpenLetter.open_new
   OpenLetter.Cl
   OpenLetter.Sub
   OpenLetter.PSub
@@ -4458,6 +4472,15 @@ open Ski.Audit
   OpenLetter.descend_letter
   OpenLetter.bad
   OpenLetter.bad_writes
+  OpenLetter.badL
+  OpenLetter.letter_fails
+  OpenLetter.w₀_normal
+  OpenLetter.occ
+  OpenLetter.badH
+  OpenLetter.newH
+  OpenLetter.badH_size
+  OpenLetter.head_fails
+  OpenLetter.he_new
 
 /-- info: 'OpenLetter.opens' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OpenLetter.opens
@@ -4521,3 +4544,30 @@ open Ski.Audit
 
 /-- info: 'OpenLetter.bad_writes' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OpenLetter.bad_writes
+
+/-- info: 'OpenLetter.flip_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip_closed
+
+/-- info: 'OpenLetter.self_search' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.self_search
+
+/-- info: 'OpenLetter.writes_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.writes_letter
+
+/-- info: 'OpenLetter.w₀_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.w₀_normal
+
+/-- info: 'OpenLetter.open_new' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.open_new
+
+/-- info: 'OpenLetter.open_nest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.open_nest
+
+/-- info: 'OpenLetter.letter_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.letter_fails
+
+/-- info: 'OpenLetter.head_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.head_fails
+
+/-- info: 'OpenLetter.he_new' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.he_new

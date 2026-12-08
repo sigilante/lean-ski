@@ -4,15 +4,17 @@ import Ski.DoubleLetter
 open Term HnfS
 
 /-!
-# A letter that is opened: a countdown to any base, two closed loops, search and return, codes descend (UNIV-P4-FEEDBACK §114)
+# A letter that is opened: a countdown to any base, a closed loop, a switch over any store, search and return, which codes can be written (UNIV-P4-FEEDBACK §114, §115)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §114; `notes/checks/univ/fb137_open.py`, `fb138_reads.py`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §114; `notes/checks/univ/fb137_open.py`, `fb138_reads.py`, `fb139_fullcode.py`.
 
 **Setting.**  Plain head reduction; `Hd n t t'`: `n` head steps from `t` to `t'`; `on t r` is `t` applied to the list `r`.  `J e = S (S S e)`,
 `l c N = J c (S N)`, `ls c b m` is `m` letters `l c` on `b`, `U A M = S (S M) A` (`RaceRound`).  `g = S (S (S S)) S` is the opener.  A half layer on `y` is
 `S y w`; `Lay h y s` says that `y` is `s` under `h` half layers.  Parts written as variables are arbitrary terms.
 
-* **OPEN** (`opens`): `g s t`, with `s = l c N`, leads in `11` steps to `c (S s) (S N (S s)) ⋯`.  `rest_acts`: the second entry on `x` is `N x ⋯` after one step.
+* **OPEN** (`opens`): `g s t`, with `s = l c N`, leads in `11` steps to `c (S s) (S N (S s)) ⋯`.  `rest_acts`: the second entry on a visitor `x` is `N x (S s x) ⋯`
+  after one step.  So it acts as `N`, but with a further entry `S s x` under the visitor.  A base that uses its second entry sees the difference (`layer_seen`).
+  By hand: if `N` is a letter and the visitor is no tower, nothing below is ever used (`Invisible.core_dead`); in the loops here the visitors are `S y`, `y` no tower.
   `opens_lay`: if `s` is under `h` half layers, `11 + 2 h` steps, and the top entry is `S` on the layered term.
 * **COUNTDOWN** (`countdown`): `g (ls c₀ b m) t` with `c₀ = S g`, `m ≥ 1`, has `b` at the head at step `14 m + 3`, with the top entry `S (S b (S ⋯))`.
   `countdown_data`: for `b = β D` this is `β D s ⋯`.
@@ -20,14 +22,20 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §114; `notes/checks/univ/fb137_open.py`, `fb
 * **The loop** (`loop`): from `H n (S (H n))`, for `n ≥ 1` and every `k`, the state `H n (S (G n k)) ⋯` is reached at step `k (18 n + 1) + k (k - 1) / 2`, after `k n` reads.
   `G n k` is an explicit term, `H n` under `k` half layers (`G_lay`).  `cycle`: one cycle, `n` reads.  `size`: `28 n + 5` leaves; `pure_start`; `loop_endless`.
 * **FLIP** (`flip`): `g (l cf N) t` with `cf = U (J c₀) g`: the codes `cf, c₀, cf, c₀, …` are read in turn, for every `N`; `cf` at the steps `11 + k (26 + k)`, so the gaps are
-  `27 + 2 k` (`flip_gap`), and `c₀` is at the head `13` steps after `cf` (`flip_d`).
+  `27 + 2 k` (`flip_gap`), and `c₀` is at the head `13` steps after `cf` (`flip_d`).  It is a closed loop if `N` and `t` are closed; `flip_closed`: a pure S-term with `27` leaves.
 * **SEARCH** (`blank`, `mark`, `blanks`, `search`): the visitor `S z`, `z` any term that begins with a letter `J e₀`, passes a letter `J (S S)` in `9` steps and
   gets the code `d` of a letter `J d` to the head in `7`; the code has `S z` whole on top.
 * **RETURN** (`return_wd`): with the code `d = ret α b`, the base `B` of the word `z`, of any letters `J e`, is at the head after `6 |z| + 6` steps with `l b z = J b (S z)`
   on top, so the old word is literally in the new letter.  `search_return`: both together.
+  `self_search`: a word that is its own visitor.  The result `B (l b z)` has the *kind* of the mark that was found, by the `b` in its code; it does not depend on the place
+  of the mark.
 * **Codes descend** (`descend`): a closed *normal* code `c` is applied to unknowns.  After one or more steps, at any places in the term, every closed
   subterm is a proper subterm of `c`.  `descend_letter`: so a letter `J e M` with a closed `e`, on any `M`, has a proper subterm of `c` as its code `e`.
-  `bad_writes`: for a code that is not normal the first statement is false.
+  For codes that are not normal both are false: `bad_writes`, and for letters `letter_fails` (a code with `7` leaves, one step inside the code) and `head_fails`,
+  `he_new` (a term with `14` leaves, plain head steps; here `M` is closed).
+* **A code that holds the state** is not closed in the sense of `descend`, and it is not limited.  `writes_letter`: the normal term `w₀ S`, `15` leaves, on any `X`
+  is at the letter `J (g X) ⋯` after `7` steps.  `open_new`: for `X = S s`, `s = l c N`, a letter `l (g (S s)) M` that is opened calls the *old* code `c`
+  on the *new* state, at step `23`; the rest that `c` gets is the old `N`.  `open_nest`: the same for `d` codes one in the other, at step `11 + 12 d`.
 
 **Reads.**  `Reads cs n t t'` is a run put together from four laws, and `cs` lists the codes that OPEN has brought to the head.  Equal terms are not reads: in every cycle
 the writer passes through the term `S g`, which is also the code `c₀`, and this is no use of OPEN.  That every way to put a given run together from
@@ -36,8 +44,9 @@ the four laws has the same list is not claimed.
 **What this is not.**  The loops are periodic by construction: `loop` reads the same `n` letters, which it has written itself, in every cycle, and FLIP alternates
 for ever.  The number `k` is in the half layers of the base and changes only the number of steps.  No unbounded count is read, and nothing is
 decided that depends on `k`.  SEARCH needs the visitor to begin with a letter, and RETURN is one way only: no tape machine is closed here.  In `descend` the
-state is an unknown: a code that runs a part of the state is not covered.  Whether `descend_letter` fails for codes that are not normal is open here
-(`bad_writes` writes the letter `S (S S S) x`, which is not of the form `J e x` with a new `e`).  Nothing is said about universality.
+state is an unknown: a code that runs a part of the state is not covered, nor is a letter `J e M` whose code `e` holds a part of the state (`open_new`).  So `descend` does
+not show that a machine of such letters must be periodic, and `open_nest` is a law for given terms: no machine is built from it here.  Open here: a plain head run of a
+code that is not normal to a letter `J e M`, with a new closed `e` and the unknown in `M`.  Nothing is said about universality.
 -/
 
 namespace OpenLetter
@@ -75,8 +84,12 @@ theorem opens (c N t : Term) : ∃ j x y, Hd 11 (g ⬝ l c N ⬝ t)
     (c ⬝ (S ⬝ l c N) ⬝ (S ⬝ N ⬝ (S ⬝ l c N)) ⬝ (S ⬝ N ⬝ j) ⬝ (c ⬝ j ⬝ (S ⬝ N ⬝ j)) ⬝ (S ⬝ N ⬝ (S ⬝ l c N) ⬝ j) ⬝ x ⬝ y) :=
   ⟨c ⬝ (S ⬝ l c N) ⬝ (S ⬝ N ⬝ (S ⬝ l c N)), _, _, .of_runH rfl⟩
 
-/-- The second entry acts as `N`. -/
+/-- The second entry on `x` runs `N` on `x`, with the further entry `v x` below. -/
 theorem rest_acts (N v x : Term) : Hd 1 (S ⬝ N ⬝ v ⬝ x) (N ⬝ x ⬝ (v ⬝ x)) := half_rule N v x
+
+/-- The further entry can be seen: the base `S` on `S s, t, u, w` has `t` at the head at step `5`; under the half layer `S S a` it has `a` there, at step `6`. -/
+theorem layer_seen (c N a t u w : Term) : (∃ x y z, Hd 5 (S ⬝ (S ⬝ l c N) ⬝ t ⬝ u ⬝ w) (t ⬝ u ⬝ x ⬝ y ⬝ z ⬝ w)) ∧
+    ∃ x y z, Hd 6 (S ⬝ S ⬝ a ⬝ (S ⬝ l c N) ⬝ t ⬝ u ⬝ w) (a ⬝ (S ⬝ l c N) ⬝ t ⬝ x ⬝ y ⬝ z ⬝ u ⬝ w) := ⟨⟨_, _, _, .of_runH rfl⟩, _, _, _, .of_runH rfl⟩
 
 /-- **OPEN under `h` half layers.** -/
 theorem opens_lay {h : Nat} {y c N : Term} (l : Lay h y (l c N)) (t : Term) (r : List Term) : ∃ r',
@@ -99,7 +112,8 @@ theorem home_lay {h : Nat} {y b : Term} (l : Lay h y b) (t : Term) (r : List Ter
 
 /-! ## Runs with their reads -/
 
-/-- Runs put together from four laws, with the list of the codes read.  Only a use of OPEN is a read.  `home` is for a term that is no letter. -/
+/-- Runs put together from four laws, with the list of the codes read.  Only a use of OPEN is a read.  In `home` the term `b` under
+the layers is itself no letter; the whole term `y` may be one (`letter_goes_home`), and then the trace stops inside an OPEN and does not list it. -/
 inductive Reads : List Term → Nat → Term → Term → Prop
   | refl (t : Term) : Reads [] 0 t t
   | put {cs : List Term} {n : Nat} {A M x t' : Term} {r : List Term} :
@@ -137,6 +151,11 @@ theorem Reads.one {h : Nat} {y c N : Term} (l : Lay h y (l c N)) (t : Term) (r :
     Reads [c] (11 + 2 * h) (on (g ⬝ y ⬝ t) r) (on (c ⬝ (S ⬝ y) ⬝ (S ⬝ N ⬝ (S ⬝ y))) r') := by
   obtain ⟨r', h'⟩ := opens_lay l t r
   exact ⟨r', (Reads.read l h' (.refl _)).cast rfl (Nat.zero_add _)⟩
+
+/-- A letter `l c N` is also the term `S S c` under one half layer, so `home` applies to it: `5` steps into its OPEN, with nothing listed. -/
+theorem letter_goes_home (c N t : Term) : ∃ r', Reads [] 5 (g ⬝ l c N ⬝ t) (on (S ⬝ S ⬝ c ⬝ (S ⬝ l c N)) r') := by
+  obtain ⟨r', h⟩ := home_lay (h := 1) (y := l c N) (b := S ⬝ S ⬝ c) (.succ _ (.zero _)) t []
+  exact ⟨r', Reads.home (r := []) (.succ _ (.zero _)) (by intro c' N' h; simp [l, J] at h) h (.refl _)⟩
 
 /-! ## COUNTDOWN -/
 
@@ -336,6 +355,12 @@ theorem flip_endless (N t : Term) (r : List Term) : Race.Endless (on (g ⬝ l cf
   refine h.hd.iter.2 j (Nat.lt_of_lt_of_le (Nat.lt_succ_self j) (Nat.le_trans (Nat.le_mul_of_pos_right _ ?_) (Nat.le_add_left _ _)))
   omega
 
+/-- **A closed instance**: a pure S-term with `27` leaves that reads `cf, c₀, cf, c₀, …` for ever. -/
+theorem flip_closed : PureS (g ⬝ l cf S ⬝ S) ∧ TransferLoop.sz (g ⬝ l cf S ⬝ S) = 27 ∧ Race.Endless (g ⬝ l cf S ⬝ S) ∧
+    ∀ k : Nat, ∃ r', Reads (alt k) (11 + k * (26 + k)) (g ⬝ l cf S ⬝ S) (on (cf ⬝ (S ⬝ Y S k) ⬝ (S ⬝ S ⬝ (S ⬝ Y S k))) r') :=
+  ⟨.app (.app pure_g (.app (.app .S (.app (.app .S .S) (.app (.app .S (.app .S pure_g)) pure_J))) (.app .S .S))) .S, rfl,
+    flip_endless S S [], flip S S []⟩
+
 /-! ## SEARCH and RETURN -/
 
 /-- The word with the codes `es` on the base `B`: plain letters `J e`. -/
@@ -406,6 +431,69 @@ theorem search_return (α b B N e₀ : Term) (es : List Term) (i : Nat) (r : Lis
   obtain ⟨r₁, h1⟩ := search (ret α b) N e₀ (wd B es) i r
   obtain ⟨r', h2⟩ := return_wd α b B (e₀ :: es) ((N ⬝ (S ⬝ wd B (e₀ :: es))) :: r₁)
   exact ⟨r', (h1.trans h2).cast (by rw [List.length_cons]; omega)⟩
+
+theorem wd_blanks (B d : Term) (es : List Term) : ∀ i, wd B (List.replicate i (S ⬝ S) ++ d :: es) = nm (S ⬝ S) (J d ⬝ wd B es) i
+  | 0 => rfl
+  | i + 1 => congrArg (J (S ⬝ S) ⬝ ·) (wd_blanks B d es i)
+
+/-- **A word that searches itself**: `i` blanks, the mark `ret α b`, then any letters `es`.  Its base gets `l b z` with the whole word `z`. -/
+theorem self_search (α b B : Term) (es : List Term) (i : Nat) (r : List Term) : ∃ r',
+    Hd (15 * i + 6 * es.length + 19) (on (wd B (List.replicate i (S ⬝ S) ++ ret α b :: es) ⬝ (S ⬝ wd B (List.replicate i (S ⬝ S) ++ ret α b :: es))) r)
+      (on (B ⬝ l b (wd B (List.replicate i (S ⬝ S) ++ ret α b :: es))) r') := by
+  cases i with
+  | zero =>
+    obtain ⟨r', h⟩ := search_return α b B (wd B es) (ret α b) es 0 r
+    exact ⟨r', h.cast (by omega)⟩
+  | succ i =>
+    obtain ⟨r', h⟩ := search_return α b B (wd B es) (S ⬝ S) (List.replicate i (S ⬝ S) ++ ret α b :: es) (i + 1) r
+    rw [← wd_blanks] at h
+    exact ⟨r', h.cast (by simp only [List.length_append, List.length_replicate, List.length_cons]; omega)⟩
+
+/-! ## A code that holds the state -/
+
+/-- A writer of a letter whose code holds the visitor. -/
+def w₀ (B : Term) : Term := U g (U (S ⬝ S) (U S B))
+
+theorem writes (B X : Term) : ∃ x y z, Hd 6 (w₀ B ⬝ X) (B ⬝ J (g ⬝ X) ⬝ x ⬝ y ⬝ z) := ⟨_, _, _, .of_runH rfl⟩
+
+/-- `w₀ S` on any `X` gets to the letter `J (g X) M`. -/
+theorem writes_letter (X : Term) : ∃ M x y, Hd 7 (w₀ S ⬝ X) (J (g ⬝ X) ⬝ M ⬝ x ⬝ y) := ⟨_, _, _, .of_runH rfl⟩
+
+theorem w₀_size : TransferLoop.sz (w₀ S) = 15 := rfl
+
+/-- The code `g (S s)`, `s = l c N`, on the state `S s'`, `s' = l c' M`, calls `c` on `S s'`, with the rest of `s`. -/
+theorem acts_as_old (c N c' M G : Term) (r : List Term) : ∃ r',
+    Hd 12 (on (g ⬝ (S ⬝ l c N) ⬝ (S ⬝ l c' M) ⬝ G) r) (on (c ⬝ (S ⬝ l c' M) ⬝ (S ⬝ N ⬝ (S ⬝ l c' M))) r') := by
+  have h : ∃ x₁ x₂ x₃ x₄ x₅ x₆, Hd 12 (g ⬝ (S ⬝ l c N) ⬝ (S ⬝ l c' M) ⬝ G)
+      (c ⬝ (S ⬝ l c' M) ⬝ (S ⬝ N ⬝ (S ⬝ l c' M)) ⬝ x₁ ⬝ x₂ ⬝ x₃ ⬝ x₄ ⬝ x₅ ⬝ x₆) := ⟨_, _, _, _, _, _, .of_runH rfl⟩
+  obtain ⟨x₁, x₂, x₃, x₄, x₅, x₆, h⟩ := h
+  exact ⟨x₁ :: x₂ :: x₃ :: x₄ :: x₅ :: x₆ :: r, h.apps r⟩
+
+/-- `d` states, each in the code of the next: `s₀ = l c N`, `s_{d+1} = l (g (S s_d)) (M d)`. -/
+def nest (c N : Term) (M : Nat → Term) : Nat → Term
+  | 0 => l c N
+  | d + 1 => l (g ⬝ (S ⬝ nest c N M d)) (M d)
+
+theorem nest_acts (c N : Term) (M : Nat → Term) (c' M' : Term) : ∀ (d : Nat) (G : Term) (r : List Term), ∃ r',
+    Hd (12 + 12 * d) (on (g ⬝ (S ⬝ nest c N M d) ⬝ (S ⬝ l c' M') ⬝ G) r) (on (c ⬝ (S ⬝ l c' M') ⬝ (S ⬝ N ⬝ (S ⬝ l c' M'))) r')
+  | 0, G, r => acts_as_old c N c' M' G r
+  | d + 1, G, r => by
+    obtain ⟨r₁, h1⟩ := acts_as_old (g ⬝ (S ⬝ nest c N M d)) (M d) c' M' G r
+    obtain ⟨r', h2⟩ := nest_acts c N M c' M' d (S ⬝ M d ⬝ (S ⬝ l c' M')) r₁
+    exact ⟨r', (h1.trans h2).cast (by omega)⟩
+
+/-- **OPEN through `d` nested codes**: the first code `c` is called on the whole last state, with the first rest `N`. -/
+theorem open_nest (c N : Term) (M : Nat → Term) (t : Term) : ∀ (d : Nat) (r : List Term), ∃ r',
+    Hd (11 + 12 * d) (on (g ⬝ nest c N M d ⬝ t) r) (on (c ⬝ (S ⬝ nest c N M d) ⬝ (S ⬝ N ⬝ (S ⬝ nest c N M d))) r')
+  | 0, r => opens_lay (.zero (l c N)) t r
+  | d + 1, r => by
+    obtain ⟨r₁, h1⟩ := opens_lay (.zero (l (g ⬝ (S ⬝ nest c N M d)) (M d))) t r
+    obtain ⟨r', h2⟩ := nest_acts c N M (g ⬝ (S ⬝ nest c N M d)) (M d) d (S ⬝ M d ⬝ (S ⬝ nest c N M (d + 1))) r₁
+    exact ⟨r', (h1.trans h2).cast (by omega)⟩
+
+/-- **One new code**: a letter with the code `g (S s)`, `s = l c N`, calls `c` on the new state. -/
+theorem open_new (c N M t : Term) (r : List Term) : ∃ r', Hd 23 (on (g ⬝ l (g ⬝ (S ⬝ l c N)) M ⬝ t) r)
+    (on (c ⬝ (S ⬝ l (g ⬝ (S ⬝ l c N)) M) ⬝ (S ⬝ N ⬝ (S ⬝ l (g ⬝ (S ⬝ l c N)) M))) r') := open_nest c N (fun _ => M) t 1 r
 
 /-! ## Codes descend -/
 
@@ -555,5 +643,39 @@ theorem bad_writes : Cl bad ∧ ∃ t u, VStep (unk bad 1) t ∧ VSteps t u ∧ 
     ¬ Sub (.S ∙ (.S ∙ .S ∙ .S)) bad := by
   refine ⟨by simp [bad, Cl], _, _, .left _ (.S _ _ _), .step (.S _ _ _) (.refl _), .right _ (.refl _), fun h => ?_⟩
   repeat' cases ‹Sub _ _›
+
+/-- A closed code with `7` leaves that is not normal, `J (S S S S)`. -/
+def badL : VTerm := .S ∙ (.S ∙ .S ∙ (.S ∙ .S ∙ .S ∙ .S))
+
+/-- **`descend_letter` is false for it**: on an unknown `x`, one step inside the code gives the letter `J e x` with `e = S S (S S)`, no subterm of the code. -/
+theorem letter_fails : Cl badL ∧ ∃ t e, VStep (unk badL 1) t ∧ Cl e ∧ t = .S ∙ (.S ∙ .S ∙ e) ∙ .var 0 ∧ ¬ Sub e badL := by
+  refine ⟨by simp [badL, Cl], _, .S ∙ .S ∙ (.S ∙ .S), .left _ (.right _ (.right _ (.S _ _ _))), by simp [Cl], rfl, fun h => ?_⟩
+  unfold badL at h
+  repeat' cases ‹Sub _ _›
+
+/-- `w₀ S` is closed and normal, so `writes_letter` is no exception to `descend`: the new code holds the visitor. -/
+theorem w₀_normal : Cl (emb (w₀ S)) ∧ Normal (emb (w₀ S)) := by
+  refine ⟨by simp [w₀, U, g, emb, Cl], fun u h => ?_⟩
+  simp only [w₀, U, g, emb] at h
+  repeat' cases ‹VStep _ _›
+
+/-- `occ u t`: `u` is a subterm of `t`. -/
+def occ (u : Term) : Term → Bool
+  | .app f x => decide (u = .app f x) || occ u f || occ u x
+  | t => decide (u = t)
+
+/-- A term with `14` leaves that is not normal. -/
+def badH : Term := U (S ⬝ S) (U (S ⬝ S) (U S S)) ⬝ (S ⬝ S)
+
+/-- The code that it makes. -/
+def newH : Term := S ⬝ S ⬝ (S ⬝ S)
+
+theorem badH_size : TransferLoop.sz badH = 14 := rfl
+
+/-- **The same by plain head steps**: `badH` on any `x` gets to a letter with the code `newH`. -/
+theorem head_fails (x : Term) : ∃ M a b, Hd 7 (badH ⬝ x) (J newH ⬝ M ⬝ a ⬝ b ⬝ x) := ⟨_, _, _, .of_runH rfl⟩
+
+/-- `newH` is no subterm of `badH`. -/
+theorem he_new : occ newH badH = false := by decide
 
 end OpenLetter
