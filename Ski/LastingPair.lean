@@ -16,7 +16,7 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §156 with the corrections of its review; `no
 
 **What this is not.**
 * **The second store must not be empty.**  Each round reads its top letter.  If it is a bare base, the first round ends in the program of that base (`empty_second`).
-* **For each number of rounds it is another program**, of `54 + 63 j` leaves besides `P` (`rounds_size`).  No code is reused.  The term `hq q u` in a packet gives a visitor `cv w` to `u` and not to `q` (`packet_loses`), so one way through the base as in `FirstReader.call` keeps the first side and loses the second.
+* **For each number of rounds it is another program**, of `54 + 63 j` leaves besides `P` (`rounds_size`).  No code is reused.  The term `hq q u` in a packet gives a visitor `cv w` to `u` (`packet_loses`).  In a real packet `u` is `J C G`, and then the program `C` of the base is called on the visitor (`packet_real`); what happens next depends on `C`.  With `u = S S` the visitor does come to `q` (`packet_gives`).  So the way through the base as in `FirstReader.call` does not by itself keep the second side in reach; this is no statement about every program.
 * **Nothing is written.**  No letter is put on either store, and the second is read and never made shorter.  There is no transfer.
 * **Only the visitors named above.**  The readers `vq` of `StateRead` and `v2` of `FirstReader` go to the second side of `hl Y D`, but nothing is proved about them on the terms after a pop.  So `FirstReader.pop_second` does not apply there.
 * No step counts are given for the rounds.  The way to the second store gets longer with each.
@@ -186,9 +186,17 @@ theorem rounds_lit (e C e' C' P : Term) (m k j : Nat) (r : List Term) : ∃ n q 
   have h := rounds (nu_mus (ba e C) m).ln (nu_mus (ba e' C') k).ln P j r
   rwa [mus_add] at h
 
-/-- **A packet does not keep the second side**: `hq q u` gives a visitor `cv w` to `u`, for every `q`. -/
+/-- The term `hq q u` of a packet hands a visitor `cv w` to `u`, for every `q`.  What `u` does with it is another matter: see `packet_gives` and `packet_real`. -/
 theorem packet_loses (q u w : Term) (r : List Term) : ∃ r', Hd 9 (on (hq q u ⬝ cv w) r) (on (u ⬝ cv w) r') := by
   have h : ∃ l, Hd 9 (hq q u ⬝ cv w) (on (u ⬝ cv w) l) := ⟨[_, _, _, _], .of_runH rfl⟩
+  exact h.elim fun _ h => ⟨_, over h r⟩
+/-- With `u = S S` it goes on to `q`, literally. -/
+theorem packet_gives (q w : Term) (r : List Term) : ∃ r', Hd 12 (on (hq q (S ⬝ S) ⬝ cv w) r) (on (q ⬝ cv w) r') := by
+  have h : ∃ l, Hd 12 (hq q (S ⬝ S) ⬝ cv w) (on (q ⬝ cv w) l) := ⟨[_, _, _, _, _], .of_runH rfl⟩
+  exact h.elim fun _ h => ⟨_, over h r⟩
+/-- With the `u` of a real packet the program `C` of the base is called on it. -/
+theorem packet_real (q C G w : Term) (r : List Term) : ∃ r', Hd 17 (on (hq q (J C ⬝ G) ⬝ cv w) r) (on (C ⬝ cv w) r') := by
+  have h : ∃ l, Hd 17 (hq q (J C ⬝ G) ⬝ cv w) (on (C ⬝ cv w) l) := ⟨[_, _, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
 /-- **With an empty second store the first round does not come back**: the program of the base of that store is called. -/
 theorem empty_second {e C e' C' y : Term} {w f : Nat} (hy : Ln (ba e C) w f y) (P : Term) (r : List Term) :

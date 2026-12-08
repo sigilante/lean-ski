@@ -11,11 +11,13 @@ A pop from a pair leaves a shell around the old pair, and a visitor for the seco
 * **The visitor** `rv P q` holds the program `P` and a term `q`.  `gl P` starts its argument on it (`gl_launch`, 42 steps).
 * **Two kinds of shell** (`sh1`, `sh0`).  On `rv O c` the shell `sh1` sends `rv P (jo (rv O c) h)` to the term `h` inside, a visitor that holds the old one (`sh1_rule`, 107 steps).  The shell `sh0` hands `rv O c` on as it is (`sh0_rule`, 90).  Both give visitors of the first kind to the rest `y` of the first store (`sh1_first`, `sh0_first`).
 * **The number** (`Num`, `carried`).  For every word of such shells on `D`, any term, one launch comes to `D` with a visitor that holds the number of shells `sh1`, after 42 steps and 107 or 90 for each shell.
-* **It is taken apart by one closed term** (`ul`, 14 leaves; `Num.pop`).  `ul (S S q)`, `q` the number `n + 1`, comes to `P (S S q')` with `q'` the number `n`, in 78 steps.  The number `0` is the term the visitor was launched on, literally.
+* **It is taken apart by one closed term** (`ul`, 14 leaves; `Num.pop`).  `ul (S S q)`, `q` the number `n + 1`, comes to `P (S S q')` with `q'` the number `n`, in 78 steps.  The number `0` is the term the visitor was launched on, literally.  The number is determined by the term (`num_unique`).
 * **A shell `sh1` is what a pop leaves** (`popped`).  `pn (Q3 (gl P))` on the pair of `mu y` and `D` takes the letter off, and the run comes to `D` with a visitor that holds the number `1`.
 
 **What this is not.**
-* **The shells are given.**  No run here makes more than one shell `sh1`: after such a pop the visitor goes down to `D` at once and not on to the next letter.  No loop makes the words of `carried`.
+* **The shells are given.**  No run here makes more than one shell `sh1`: after such a pop the visitor goes down to `D` at once and not on to the next letter.  No loop makes the words of `carried`.  The number that arrives is the count of the shells `sh1` written in the start: it is collected, not computed.
+* **The words are not all made by the pops named here.**  In `sh0` the next program is fixed to be `lk R`, so a shell `sh0` directly under a shell `sh1` is not what these pops leave.  Runs of some plain pops and then a counting one do arrive with the number `1` (tested only), through a shell that is not in `Shells`.
+* **There is no test for zero.**  On the number `0` the term `ul` runs on into the term the visitor was launched on, and nothing here says where that ends.
 * **The number is not a stack of letters `mu`.**  It is read by the visitors of `ul`; nothing says that it can be the first store of a pair, or that it is a number in the sense of `Nu` or `Ln`.
 * `D` is any term, so nothing is said about what is done with the visitor there.  There is no transfer, and nothing is said about universality.
 -/
@@ -154,4 +156,25 @@ theorem popped {e C y : Term} {w f : Nat} (hy : Ln (ba e C) w f y) (P D : Term) 
   obtain ⟨q, r₆, hq, h6⟩ := carried (.one y u (.nil (P := P) (D := hl (mu y) D))) r₅
   obtain ⟨r₇, h7⟩ := hl_rv (mu y) D P q r₆
   exact ⟨u, q, r₇, hq, (((((h1.trans h2).trans h3).trans h4).trans h5).trans (h6.trans h7)).cast (by simp only [steps]; omega)⟩
+
+/-! ## The number is determined -/
+
+theorem num_size {P t q : Term} {n : Nat} (h : Num P t n q) : TransferLoop.sz t + n ≤ TransferLoop.sz q := by
+  induction h with
+  | zero => exact Nat.le_refl _
+  | succ h _ ih => simp only [jo, rv, TransferLoop.sz]; omega
+/-- **A term holds at most one number.** -/
+theorem num_unique {P t q : Term} {n : Nat} (h : Num P t n q) : ∀ {n'}, Num P t n' q → n = n' := by
+  induction h with
+  | zero => intro n' h'; have := num_size h'; omega
+  | @succ n q h h1 ih =>
+    intro n' h'
+    generalize hN : jo (rv P q) h = N at h'
+    cases h' with
+    | zero => have := num_size (Num.succ h h1); rw [hN] at this; omega
+    | succ h2 h3 =>
+      simp only [jo, rv, Term.app.injEq, true_and] at hN
+      obtain ⟨e1, _⟩ := hN
+      subst e1
+      rw [ih h3]
 end CarriedNumber

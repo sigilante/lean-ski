@@ -8223,6 +8223,8 @@ open Ski.Audit
   LastingPair.mus_add
   LastingPair.rounds_lit
   LastingPair.packet_loses
+  LastingPair.packet_gives
+  LastingPair.packet_real
   LastingPair.empty_second
 
 /-- info: 'LastingPair.rebuild' depends on axioms: [propext, Quot.sound] -/
@@ -8272,6 +8274,9 @@ open Ski.Audit
 
 /-- info: 'LastingPair.empty_second' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms LastingPair.empty_second
+
+/-- info: 'LastingPair.packet_real' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.packet_real
 
 -- StateCounter: one counter with two states that also writes, one program in the base, with its calls (UNIV-P4-FEEDBACK §155)
 #audit_clean
@@ -8327,6 +8332,8 @@ open Ski.Audit
   EndOfPass.end_empty
   EndOfPass.rs_last
   EndOfPass.pass
+  EndOfPass.rs_add
+  EndOfPass.pass_upto
   EndOfPass.swap_second
   EndOfPass.Pair.swap
   EndOfPass.ex
@@ -8369,6 +8376,9 @@ open Ski.Audit
 /-- info: 'EndOfPass.cz_rest' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms EndOfPass.cz_rest
 
+/-- info: 'EndOfPass.pass_upto' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.pass_upto
+
 -- CarriedNumber: a visitor that carries the number of counting shells (UNIV-P4-FEEDBACK §162)
 #audit_clean
   CarriedNumber.vn
@@ -8402,6 +8412,8 @@ open Ski.Audit
   CarriedNumber.carry
   CarriedNumber.carried
   CarriedNumber.popped
+  CarriedNumber.num_size
+  CarriedNumber.num_unique
 
 /-- info: 'CarriedNumber.sh1_rule' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CarriedNumber.sh1_rule
@@ -8417,6 +8429,9 @@ open Ski.Audit
 
 /-- info: 'CarriedNumber.popped' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CarriedNumber.popped
+
+/-- info: 'CarriedNumber.num_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.num_unique
 
 -- ReusedLoop: one written program takes the letters off the first store and keeps the second (UNIV-P4-FEEDBACK §163)
 #audit_clean
@@ -8461,6 +8476,13 @@ open Ski.Audit
   ReusedLoop.mus_size
   ReusedLoop.mus_pure
   ReusedLoop.start_closed
+  ReusedLoop.called
+  ReusedLoop.called_start
+  ReusedLoop.ms_notSX
+  ReusedLoop.ms_unique
+  ReusedLoop.then_table
+  ReusedLoop.bare_runs
+  ReusedLoop.bare_loop
 
 /-- info: 'ReusedLoop.round' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReusedLoop.round
@@ -8485,3 +8507,18 @@ open Ski.Audit
 
 /-- info: 'ReusedLoop.start_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReusedLoop.start_closed
+
+/-- info: 'ReusedLoop.called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.called
+
+/-- info: 'ReusedLoop.called_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.called_start
+
+/-- info: 'ReusedLoop.ms_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReusedLoop.ms_unique
+
+/-- info: 'ReusedLoop.then_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.then_table
+
+/-- info: 'ReusedLoop.bare_loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.bare_loop

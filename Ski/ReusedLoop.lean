@@ -2,11 +2,11 @@ import Ski.EndOfPass
 open Term HnfS
 
 /-!
-# One written program runs the loop, and both stores are kept (UNIV-P4-FEEDBACK §163)
+# One written program runs the loop, and both stores stay in reach (UNIV-P4-FEEDBACK §163)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §163; `notes/checks/univ/fb207_reuse.py`.  The machine and the rules of one round are a reviewer's; the induction, the end, the exact steps and the calls are new here.
 
-In `LastingPair` each round is a program of its own, and a trip through the base of the first store loses the second (`packet_loses`).  Here the program stands **in front of the second store**.
+In `LastingPair` each round is a program of its own, and on a trip through the base of the first store a visitor for the second side comes to the program of that base (`LastingPair.packet_real`).  Here the program stands **in front of the second store**.
 
 * **The place** of the program `cl`, 61 leaves: the second side of the pair is `S cl D`, and `S cl D V` is `cl V (D V)` after one step.  Every round visits the second side, so every round calls `cl`, on the visitor `V`.
 * **The visitor holds the whole pair.**  `F1 q` starts `q` on `zv q = S (T3 (S q))`.  From it `cl` takes `q` out (`call`) and starts the next round on it.
@@ -14,13 +14,16 @@ In `LastingPair` each round is a program of its own, and a trip through the base
 * **A round** (`round`) takes one letter off the first store and calls what is in front of the second.
 * **The end** (`finish`, `leave`).  In the base of the first store is `cy = ce (S F2)`.  When no letter is left it sends a visitor to the second side; `cl` is called once more and, as this visitor holds `S F2`, lets the visit to `D` go on.  `S F2` takes one letter off `D` and launches the rest.
 * **The machine** (`loop`).  From two literal stacks, `m` letters on the first and `k + 1` on the second, the run comes to the program `CD` in the base of the second, any term, on a packet with a stack of `k` letters, in the class `FirstReader.Ms`, after `516 + 104 k + 336 m + 65 m²` steps, for all `m` and `k`.
-* **The program is written once** (`loop_calls`, `calls_all`).  With a label in its place it is called `m + 2` times on the way, once for each letter, once more to find the first store empty, and once at the end; with the atom `I` for `CD` there are no more calls.
+* **The program is written once** (`loop_calls`, `calls_all`).  With a label in its place it is called `m + 2` times on the way, once for each letter, once more to find the first store empty, and once at the end; with the atom `I` for `CD` there are no more calls.  The calls of the other programs are not counted here.
+* **Letter by letter** (`called`, `called_start`).  After `i` calls the first side has `i` letters less, and the second side is the same term.
+* **What is handed over** has one count (`ms_unique`) and can be used as a store: a table of `FirstReader` in the place of `CD` runs through it (`then_table`).
 
 **What this is not.**
+* **The result does not depend on `m`.**  The first store is used up, and what `CD` gets is the second store less one letter, whatever `m` is; only the steps and the calls depend on `m`.  Nothing is computed from the number.
 * **The second store is never changed** during the rounds.  It is visited, not written: no letter goes from one store to the other, so there is no transfer.
 * **There is one state.**
 * **One pass.**  The program `cy` in the base of the first store, and `CD`, are other texts than `cl`.  That `CD` can start another pass is not shown here.
-* The one letter that is taken off `D` at the end is not a count; with an empty second store the end is another (`EndOfPass.end_empty`).
+* The one letter that is taken off `D` at the end is not a count: the second store starts with `k + 1` letters and is handed over with `k`.  With an empty second store `CD` is called on `S S u` and not on a packet (`bare_loop`).  The store is shown to be usable as one store, not as a side of a new pair in this loop.
 * Nothing is said about universality.
 -/
 
@@ -32,8 +35,8 @@ open Launch hiding push_rule read_top decides wd
 open TruePop hiding rest_rule
 open StackTable (mu fm)
 open MuPair (mus nu_mus)
-open FirstReader (Pk pk_vb hl re vk lk at_letter Ms ms_mus report)
-open LastingPair (cv wk ck_read hl_second first_all)
+open FirstReader (Pk pk_vb hl re vk lk at_letter Ms ms_mus report ta Fs LQ answer pop pop_empty)
+open LastingPair (cv wk ck_read cv_picks hl_second first_all)
 open EndOfPass (ce enter at_base)
 
 /-! ## The program and the pairs -/
@@ -253,4 +256,138 @@ theorem start_closed {CD : Term} (h : PureS CD) (m k : Nat) : PureS (Start cl S 
     have h3 : TransferLoop.sz (Start cl S S CD m k) = 17 + (1 + (4 + TransferLoop.sz (mus (ba S cy) m)) + (1 + 61 + TransferLoop.sz (mus (ba S CD) (k + 1)))) := rfl
     have h4 : TransferLoop.sz (ba S S) = 12 := rfl
     rw [h3, mus_size, mus_size, h1, h2, h4]; omega
+
+/-! ## The second store during the rounds, and after them -/
+
+/-- **Letter by letter**: after `i` calls of the one written program the first side has `m` of its `m + i` letters, and the second side is the same term. -/
+theorem called (e e' CD : Term) (k m : Nat) : ∀ (i j : Nat) {q : Term}, Lp (sd K e' CD k) j (mus (ba e cy) (m + i)) q → ∀ t r, ∃ n q' t' r',
+    Lp (sd K e' CD k) (j + i) (mus (ba e cy) m) q' ∧ Run cl i n (on (K ⬝ zv q ⬝ t) r) (on (K ⬝ zv q' ⬝ t') r')
+  | 0, j, q, h, t, r => ⟨0, q, t, r, h, .hd (.refl _)⟩
+  | i + 1, j, q, h, t, r => by
+    obtain ⟨q₁, r₁, hq, h1⟩ := round (nu_mus (ba e cy) (m + i)).ln h t r
+    obtain ⟨n, q', t', r', h2, h3⟩ := called e e' CD k m i (j + 1) hq _ r₁
+    exact ⟨_, q', t', r', by rw [show j + (i + 1) = j + 1 + i by omega]; exact h2,
+      .call (.refl _) (ReturnBase.hdK_eq r _) (by rw [unl_on]; exact StackTable.pre (h1.trans (in_front K e' CD _ k r₁)) h3)⟩
+/-- The same from the start, which comes to the first call. -/
+theorem called_start (e e' CD : Term) (k m i : Nat) : ∃ n q t r, Lp (sd K e' CD k) i (mus (ba e cy) m) q ∧ Run cl i n (Start K e e' CD (m + i) k) (on (K ⬝ zv q ⬝ t) r) := by
+  obtain ⟨r₁, h1⟩ := start (hl (mus (ba e cy) (m + i)) (sd K e' CD k)) []
+  obtain ⟨r₂, h2⟩ := hl_second (mus (ba e cy) (m + i)) (sd K e' CD k) (S ⬝ hl (mus (ba e cy) (m + i)) (sd K e' CD k)) r₁
+  obtain ⟨n, q, t, r, hq, h3⟩ := called e e' CD k m i 0 (.nil _) (mus (ba e' CD) (k + 1) ⬝ zv (hl (mus (ba e cy) (m + i)) (sd K e' CD k))) r₂
+  exact ⟨_, q, t, r, (Nat.zero_add i) ▸ hq, StackTable.pre ((h1.trans h2).trans (in_front K e' CD _ k r₂)) h3⟩
+
+theorem ms_notSX {e C X : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o (S ⬝ X)) : False := by
+  generalize hN : S ⬝ X = N at h
+  cases h with
+  | base => simp [ba, U] at hN
+  | push _ => simp [mu] at hN
+  | pack _ _ => simp [hq] at hN
+  | hold _ _ => simp [hl] at hN
+  | rest _ _ => simp at hN
+/-- **The store handed over has one count**: on a base the number of letters in `Ms` is determined by the term. -/
+theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N) : ∀ {m' w' f' j' o'}, Ms (ba e C) m' w' f' j' o' N → m = m' := by
+  induction h with
+  | base =>
+    intro m' _ _ _ _ h'
+    have key : ∀ {N m' w' f' j' o'}, Ms (ba e C) m' w' f' j' o' N → ba e C = N → 0 = m' := by
+      intro N m' w' f' j' o' h' hN
+      cases h' with
+      | base => rfl
+      | push _ => simp [ba, U, mu, J, F1] at hN
+      | pack _ _ => simp [ba, U, hq] at hN
+      | hold _ _ => simp [ba, U, hl, T3, J] at hN
+      | rest _ h1 => simp only [ba, U, Term.app.injEq, true_and] at hN; rw [← hN.1] at h1; exact (ms_notSX h1).elim
+    exact key h' rfl
+  | @push m w f j o N _ ih =>
+    intro m' _ _ _ _ h'
+    generalize hN : mu N = N' at h'
+    cases h' with
+    | base => simp [ba, U, mu, J, F1] at hN
+    | push h1 => simp [mu, fm, J] at hN; subst hN; rw [ih h1]
+    | pack _ _ => simp [mu, hq] at hN
+    | hold _ _ => simp [mu, hl, T3] at hN
+    | rest _ h1 => simp [mu] at hN; exact (ms_notSX (hN.1 ▸ h1)).elim
+  | @pack u m w f j o N _ ih =>
+    intro m' _ _ _ _ h'
+    generalize hN : hq N u = N' at h'
+    cases h' with
+    | base => simp [ba, U, hq] at hN
+    | push _ => simp [mu, hq] at hN
+    | pack _ h1 => simp [hq] at hN; obtain ⟨rfl, _⟩ := hN; exact ih h1
+    | hold _ _ => simp [hq, hl] at hN
+    | rest _ _ => simp [hq] at hN
+  | @hold X m w f j o N _ ih =>
+    intro m' _ _ _ _ h'
+    generalize hN : hl N X = N' at h'
+    cases h' with
+    | base => simp [ba, U, hl, T3, J] at hN
+    | push _ => simp [mu, hl, T3] at hN
+    | pack _ _ => simp [hq, hl] at hN
+    | hold _ h1 => simp [hl] at hN; obtain ⟨rfl, _⟩ := hN; exact ih h1
+    | rest _ h1 =>
+      simp [hl, T3] at hN
+      obtain ⟨rfl, _⟩ := hN
+      generalize hM : S ⬝ (S ⬝ (S ⬝ S)) ⬝ N = M at h1
+      cases h1 with
+      | base => simp [ba, U, J] at hM
+      | push _ => simp [mu, F1, U] at hM
+      | pack _ _ => simp [hq] at hM
+      | hold _ _ => simp [hl, T3] at hM
+      | rest _ h2 => simp at hM; exact (ms_notSX (hM.1 ▸ h2)).elim
+  | @rest n m w f j o N h0 ih =>
+    intro m' _ _ _ _ h'
+    generalize hN : S ⬝ N ⬝ n = N' at h'
+    cases h' with
+    | base => simp [ba, U] at hN; exact (ms_notSX (hN.1 ▸ h0)).elim
+    | push _ => simp [mu] at hN; exact (ms_notSX (hN.1 ▸ h0)).elim
+    | pack _ _ => simp [hq] at hN
+    | hold _ h1 =>
+      simp [hl, T3] at hN
+      obtain ⟨rfl, _⟩ := hN
+      generalize hM : S ⬝ (S ⬝ (S ⬝ S)) ⬝ _ = M at h0
+      cases h0 with
+      | base => simp [ba, U, J] at hM
+      | push _ => simp [mu, F1, U] at hM
+      | pack _ _ => simp [hq] at hM
+      | hold _ _ => simp [hl, T3] at hM
+      | rest _ h2 => simp at hM; exact (ms_notSX (hM.1 ▸ h2)).elim
+    | rest _ h1 => simp at hN; obtain ⟨rfl, _⟩ := hN; exact ih h1
+/-- **It can be used**: with a table of `FirstReader` in the place of `CD` the run goes on through the letters to the exit `E`. -/
+theorem then_table (e e' E : Term) (t : Bool → Bool) (m k : Nat) : ∃ n a r', Hd n (Start cl e e' (ta t E) m k) (on (E ⬝ a) r') := by
+  obtain ⟨N, w, f, a, o, u, r₁, hN, h1⟩ := loop e e' (ta t E) m k []
+  obtain ⟨h', r₂, hh, h2⟩ := answer (Nu.zero _) (LQ (Fs (t false))) (LQ (Fs (t true))) E false hN u r₁
+  simp only [Bool.false_eq_true, if_false] at h2
+  cases k with
+  | zero =>
+    obtain ⟨v, r₃, h3⟩ := pop_empty hh _ r₂
+    obtain ⟨r₄, h4⟩ := StackTable.on_empty _ _ E v (_ :: r₃)
+    exact ⟨_, _, r₄, ((h1.trans h2).trans h3).trans h4⟩
+  | succ k =>
+    obtain ⟨_, _, _, _, _, _, h3⟩ := pop (Nu.zero _) hh
+    obtain ⟨N₁, r₃, hN₁, h3⟩ := h3 (Fs (t false)) r₂
+    obtain ⟨_, _, _, _, _, N₂, r₄, _, hN₂, h4⟩ := FirstReader.rounds (Nu.zero _) k (t false) (m := 0) (by rw [Nat.zero_add]; exact hN₁) r₃
+    obtain ⟨h'', r₅, hh', h5⟩ := FirstReader.call (Nu.zero _) _ hN₂ r₄
+    rw [FirstReader.ta_act] at h5
+    obtain ⟨v, r₆, h6⟩ := pop_empty hh' _ r₅
+    obtain ⟨r₇, h7⟩ := StackTable.on_empty _ _ E v (_ :: r₆)
+    exact ⟨_, _, r₇, (((((h1.trans h2).trans h3).trans h4).trans h5).trans h6).trans h7⟩
+theorem bare_runs (e e' CD : Term) : ∀ (m j : Nat) {q : Term}, Lp (S ⬝ cl ⬝ ba e' CD) j (mus (ba e cy) m) q → ∀ t r, ∃ n u r', Hd n (on (cl ⬝ zv q ⬝ t) r) (on (CD ⬝ nn u) r')
+  | 0, j, q, h, t, r => by
+    obtain ⟨R, r₁, h1⟩ := finish h t r
+    have h0 : Hd 1 (on (S ⬝ cl ⬝ ba e' CD ⬝ cv (wk (S ⬝ F2) R)) r₁) (on (cl ⬝ cv (wk (S ⬝ F2) R) ⬝ (ba e' CD ⬝ cv (wk (S ⬝ F2) R))) r₁) := (Hd.of_runH rfl : Hd 1 (S ⬝ cl ⬝ ba e' CD ⬝ cv (wk (S ⬝ F2) R)) (cl ⬝ cv (wk (S ⬝ F2) R) ⬝ (ba e' CD ⬝ cv (wk (S ⬝ F2) R)))).apps r₁
+    obtain ⟨r₂, h2⟩ := leave R (ba e' CD ⬝ cv (wk (S ⬝ F2) R)) r₁
+    obtain ⟨r₃, h3⟩ := base_rule e' CD (cv (wk (S ⬝ F2) R)) r₂
+    obtain ⟨r₄, h4⟩ := cv_picks _ _ _ r₃
+    exact ⟨_, _, _ :: r₄, (((h1.trans h0).trans h2).trans h3).trans h4⟩
+  | m + 1, j, q, h, t, r => by
+    obtain ⟨q', r₁, hq, h1⟩ := round (nu_mus (ba e cy) m).ln h t r
+    have h0 : Hd 1 (on (S ⬝ cl ⬝ ba e' CD ⬝ zv q') r₁) (on (cl ⬝ zv q' ⬝ (ba e' CD ⬝ zv q')) r₁) := (Hd.of_runH rfl : Hd 1 (S ⬝ cl ⬝ ba e' CD ⬝ zv q') (cl ⬝ zv q' ⬝ (ba e' CD ⬝ zv q'))).apps r₁
+    obtain ⟨_, u, r₂, h2⟩ := bare_runs e e' CD m (j + 1) hq _ r₁
+    exact ⟨_, u, r₂, (h1.trans h0).trans h2⟩
+/-- **With an empty second store** the loop runs as before, but at the end `CD` is called on `S S u` and not on a packet. -/
+theorem bare_loop (e e' CD : Term) (m : Nat) : ∃ n u r', Hd n (F1 ⬝ hl (mus (ba e cy) m) (S ⬝ cl ⬝ ba e' CD)) (on (CD ⬝ nn u) r') := by
+  obtain ⟨r₁, h1⟩ := start (hl (mus (ba e cy) m) (S ⬝ cl ⬝ ba e' CD)) []
+  obtain ⟨r₂, h2⟩ := hl_second (mus (ba e cy) m) (S ⬝ cl ⬝ ba e' CD) (S ⬝ hl (mus (ba e cy) m) (S ⬝ cl ⬝ ba e' CD)) r₁
+  have h0 : ∀ V, Hd 1 (on (S ⬝ cl ⬝ ba e' CD ⬝ V) r₂) (on (cl ⬝ V ⬝ (ba e' CD ⬝ V)) r₂) := fun V => (Hd.of_runH rfl : Hd 1 (S ⬝ cl ⬝ ba e' CD ⬝ V) (cl ⬝ V ⬝ (ba e' CD ⬝ V))).apps r₂
+  obtain ⟨_, u, r₃, h3⟩ := bare_runs e e' CD m 0 (.nil _) _ r₂
+  exact ⟨_, u, r₃, ((h1.trans h2).trans (h0 _)).trans h3⟩
 end ReusedLoop

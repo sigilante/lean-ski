@@ -2,7 +2,7 @@ import Ski.LastingPair
 open Term HnfS
 
 /-!
-# The first store is empty: the end of a pass, and the stores change roles (UNIV-P4-FEEDBACK §158, §160)
+# The first store is empty: the end of a pass, and the second store becomes the first (UNIV-P4-FEEDBACK §158, §160)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §158, §160; `notes/checks/univ/fb201_cell.py`, `fb203_endpass.py`.  The constructions are two reviewers'; the statements for every pair, and so for the pairs after any number of rounds, are new here.
 
@@ -10,11 +10,11 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §158, §160; `notes/checks/univ/fb201_cell.p
 
 * **The program in the base of the first store** is `ce E = S (ck E)`, 22 leaves besides `E`.
 * **The end** (`end_pass`, `end_pair`, `end_pair2`).  On a pair whose first store is the bare base `ba e (ce E)` the next round leads to the second store `D`, any term, with a visitor `cv (wk E R)` that reads it.  For the literal pair this takes 192 steps.
-* **`E` gets the second store less one letter** (`pass`).  On two stacks with `m` and `k + 1` letters the program `r1 (rs M m)`, for any `M`, takes the `m` letters off and comes to `E` with a rest of the second stack with `k`.  So if that stack has one letter that is not counted, the count is handed over as it is.
-* **If the second store is empty, the program of its own base is called** (`end_empty`).
-* **The stores change roles** (`Pair.swap`, `exchange`).  `S (S S D') x` is a pair with the first side `x` and the second side `D'`, and it is one closed prefix on `x` if `D'` is closed.  With `E = S (U (S (S S D')) M)` the run goes on with `M` on a pair of the old second stack, less one letter, and `D'`.
+* **`E` gets the second store less one letter** (`pass`).  On two stacks with `m` and `k + 1` letters the program `r1 (rs M m)`, for any `M`, takes the `m` letters off and comes to `E` with a rest of the second stack with `k`.  So if that stack has one letter that is not counted, the count is handed over as it is.  Only the program of the rounds depends on `m`, and one with `a + m` written rounds serves `m` as well (`pass_upto`), so every number up to the number of rounds written.
+* **If the second store is empty, the program of its own base is called** (`end_empty`, for the round `r1` on an empty first store).  If the first store still has letters, the first round has already left in this way (`LastingPair.empty_second`).
+* **The second store becomes the first** (`Pair.swap`, `exchange`).  The new second store is a given term `D'`, written in the start; the old first store does not come back.  `S (S S D') x` is a pair with the first side `x` and the second side `D'`, and it is one closed prefix on `x` if `D'` is closed.  With `E = S (U (S (S S D')) M)` the run goes on with `M` on a pair of the old second stack, less one letter, and `D'`.
 
-**A bottom for the second store that is not a letter** (`cell`, `put_rule`, `cell_first`, `cell_second`).  `put M`, a closed program for closed `M`, puts it on any pair; visitors of the first kind pass, and a visitor `cv w` calls `w`.  It hides what is below from the next such visitor (`cell_hides`).
+**A bottom for the second store that is not a letter** (`cell`, `put_rule`, `cell_first`, `cell_second`).  `put M`, a closed program for closed `M`, puts it on any pair; visitors of the first kind pass, and a visitor `cv w` calls `w`.  It hides what is below from the next such visitor (`cell_hides`).  No theorem here runs a round over it, and it is not shown to be a `Pair`.
 The term `cz q` does not (`cz_first`, `cz_second`, `cz_rest`): it answers one visitor `cv w`, and its rest gives the next one to `q`.  No program is known that makes `cz q` from `q`.
 
 **What this is not.**  The programs of the rounds and of successive passes are written out, one inside the other; no code is reused (see `ReusedLoop`).  Nothing is put on the second store during a pass, so there is no transfer.  `E` is not told a state.  Nothing is said about universality.
@@ -114,7 +114,15 @@ theorem pass (e E e' C M : Term) (m k : Nat) (r : List Term) : ∃ n R v u r',
     rw [rs_last]
     exact ⟨_, R, _, u', r₃, (h1.trans h2).trans h3⟩
 
-/-! ## The stores change roles -/
+theorem rs_add (M : Term) (a : Nat) : ∀ m, LastingPair.rs (LastingPair.rs M a) m = LastingPair.rs M (a + m)
+  | 0 => rfl
+  | m + 1 => congrArg r2 (rs_add M a m)
+/-- **More rounds may be written than there are letters.** -/
+theorem pass_upto (e E e' C M : Term) (a m k : Nat) (r : List Term) : ∃ n R v u r',
+    Hd n (on (r1 (rs M (a + m)) ⬝ hl (mus (ba e (ce E)) m) (mus (ba e' C) (k + 1))) r) (on (E ⬝ (S ⬝ S ⬝ R) ⬝ re (mus (ba e' C) k) v u) r') := by
+  rw [← rs_add]; exact pass e E e' C (LastingPair.rs M a) m k r
+
+/-! ## The second store becomes the first -/
 
 theorem swap_second (y D w : Term) (r : List Term) : ∃ r', Hd 8 (on (S ⬝ (S ⬝ S ⬝ D) ⬝ y ⬝ cv w) r) (on (D ⬝ cv w) r') := by
   have h : ∃ l, Hd 8 (S ⬝ (S ⬝ S ⬝ D) ⬝ y ⬝ cv w) (on (D ⬝ cv w) l) := ⟨[_, _, _, _], .of_runH rfl⟩
@@ -126,9 +134,9 @@ theorem Pair.swap {x y : Term} (hx : ∀ {κ : Nat} {V : Term}, Pk κ V → ∀ 
     obtain ⟨r₁, h2⟩ := hV (x ⬝ V) (D ⬝ V ⬝ (x ⬝ V)) r
     obtain ⟨_, r₂, h3⟩ := hx hV r₁
     exact ⟨_, r₂, ((h1.apps r).trans h2).trans h3⟩, fun w r => ⟨_, swap_second x D w r⟩⟩
-/-- The end program that exchanges. -/
+/-- The end program that puts the new second store `D` beside what it gets. -/
 def ex (D M : Term) : Term := S ⬝ U (S ⬝ (S ⬝ S ⬝ D)) M
-/-- **THE EXCHANGE**: after the pass `M`, any term, gets a pair whose first side is the old second stack less one letter, and whose second side is `D'`, any term. -/
+/-- **THE SECOND STORE BECOMES THE FIRST**: after the pass `M`, any term, gets a pair whose first side is the old second stack less one letter, and whose second side is `D'`, any term, given in the start. -/
 theorem exchange (e e' C D' M M' : Term) (m k : Nat) (r : List Term) : ∃ n t r', Pair (mus (ba e' C) k) D' t ∧
     Hd n (on (r1 (rs M m) ⬝ hl (mus (ba e (ce (ex D' M'))) m) (mus (ba e' C) (k + 1))) r) (on (M' ⬝ t) r') := by
   obtain ⟨_, R, v, u, r₁, h1⟩ := pass e (ex D' M') e' C M m k r
