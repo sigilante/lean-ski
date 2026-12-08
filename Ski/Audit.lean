@@ -4921,7 +4921,7 @@ open Ski.Audit
 /-- info: 'OpenLetter.he_new' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OpenLetter.he_new
 
--- SelfWrite: a code that writes its own next letter and opens it, for every N and k (UNIV-P4-FEEDBACK §117)
+-- SelfWrite: a code called in full on letters written around its own state, for every N and k (UNIV-P4-FEEDBACK §117)
 #audit_clean
   SelfWrite.m
   SelfWrite.c
@@ -4934,6 +4934,18 @@ open Ski.Audit
   SelfWrite.loop
   SelfWrite.loop_endless
   SelfWrite.rest_never
+  SelfWrite.second_unused
+  SelfWrite.s0_visited
+  SelfWrite.nest_visit
+  SelfWrite.round_visit
+  SelfWrite.third
+  SelfWrite.c_normal
+  SelfWrite.endless_from
+  SelfWrite.zero_hits
+  SelfWrite.to_code
+  SelfWrite.succ_endless
+  SelfWrite.seen
+  SelfWrite.size_step
   SelfWrite.sz_s
   SelfWrite.grows
   SelfWrite.pure_U
@@ -20405,3 +20417,14 @@ open Ski.Audit
 
 /-- info: 'Trail.base_front' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Trail.base_front
+/-- info: 'SelfWrite.round_visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.round_visit
+
+/-- info: 'SelfWrite.seen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.seen
+
+/-- info: 'SelfWrite.size_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.size_step
+
+/-- info: 'SelfWrite.c_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfWrite.c_normal

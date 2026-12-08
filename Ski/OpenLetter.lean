@@ -6,7 +6,7 @@ open Term HnfS
 /-!
 # A letter that is opened: a countdown to any base, a closed loop, a switch over any store, search and return, which codes can be written (UNIV-P4-FEEDBACK §114, §115)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §114; `notes/checks/univ/fb137_open.py`, `fb138_reads.py`, `fb139_fullcode.py`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §114, §115; `notes/checks/univ/fb137_open.py`, `fb138_reads.py`, `fb139_fullcode.py`.
 
 **Setting.**  Plain head reduction; `Hd n t t'`: `n` head steps from `t` to `t'`; `on t r` is `t` applied to the list `r`.  `J e = S (S S e)`,
 `l c N = J c (S N)`, `ls c b m` is `m` letters `l c` on `b`, `U A M = S (S M) A` (`RaceRound`).  `g = S (S (S S)) S` is the opener.  A half layer on `y` is
@@ -27,13 +27,13 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §114; `notes/checks/univ/fb137_open.py`, `fb
   gets the code `d` of a letter `J d` to the head in `7`; the code has `S z` whole on top.
 * **RETURN** (`return_wd`): with the code `d = ret α b`, the base `B` of the word `z`, of any letters `J e`, is at the head after `6 |z| + 6` steps with `l b z = J b (S z)`
   on top, so the old word is literally in the new letter.  `search_return`: both together.
-  `self_search`: a word that is its own visitor.  The result `B (l b z)` has the *kind* of the mark that was found, by the `b` in its code; it does not depend on the place
-  of the mark.
+  `self_search`: a word `z` that is searched by its own `S z`.  The result `B (l b z)` has the *kind* of the mark that was found, by the `b` in its code.
+  The place of the mark is still in `z`, but is not read out.  The visitor is `S z`.
 * **Codes descend** (`descend`): a closed *normal* code `c` is applied to unknowns.  After one or more steps, at any places in the term, every closed
   subterm is a proper subterm of `c`.  `descend_letter`: so a letter `J e M` with a closed `e`, on any `M`, has a proper subterm of `c` as its code `e`.
   For codes that are not normal both are false: `bad_writes`, and for letters `letter_fails` (a code with `7` leaves, one step inside the code) and `head_fails`,
-  `he_new` (a term with `14` leaves, plain head steps; here `M` is closed).
-* **A code that holds the state** is not closed in the sense of `descend`, and it is not limited.  `writes_letter`: the normal term `w₀ S`, `15` leaves, on any `X`
+  `he_new` (a term with `14` leaves, plain head steps; here `M` does not depend on the unknown, which is not used at all).
+* **A code that holds the state** is not closed in the sense of `descend`, which puts no limit on it.  `writes_letter`: the normal term `w₀ S`, `15` leaves, on any `X`
   is at the letter `J (g X) ⋯` after `7` steps.  `open_new`: for `X = S s`, `s = l c N`, a letter `l (g (S s)) M` that is opened calls the *old* code `c`
   on the *new* state, at step `23`; the rest that `c` gets is the old `N`.  `open_nest`: the same for `d` codes one in the other, at step `11 + 12 d`.
 
@@ -45,7 +45,7 @@ the four laws has the same list is not claimed.
 for ever.  The number `k` is in the half layers of the base and changes only the number of steps.  No unbounded count is read, and nothing is
 decided that depends on `k`.  SEARCH needs the visitor to begin with a letter, and RETURN is one way only: no tape machine is closed here.  In `descend` the
 state is an unknown: a code that runs a part of the state is not covered, nor is a letter `J e M` whose code `e` holds a part of the state (`open_new`).  So `descend` does
-not show that a machine of such letters must be periodic, and `open_nest` is a law for given terms: no machine is built from it here.  Open here: a plain head run of a
+not show that a machine of such letters must be periodic, and `open_nest` is a law for given terms: no machine is built from it here (`SelfWrite` has a loop).  Open here: a plain head run of a
 code that is not normal to a letter `J e M`, with a new closed `e` and the unknown in `M`.  Nothing is said about universality.
 -/
 
@@ -469,7 +469,7 @@ theorem acts_as_old (c N c' M G : Term) (r : List Term) : ∃ r',
   obtain ⟨x₁, x₂, x₃, x₄, x₅, x₆, h⟩ := h
   exact ⟨x₁ :: x₂ :: x₃ :: x₄ :: x₅ :: x₆ :: r, h.apps r⟩
 
-/-- `d` states, each in the code of the next: `s₀ = l c N`, `s_{d+1} = l (g (S s_d)) (M d)`. -/
+/-- The states `s₀` to `s_d`, each in the code of the next: `s₀ = l c N`, `s_{d+1} = l (g (S s_d)) (M d)`. -/
 def nest (c N : Term) (M : Nat → Term) : Nat → Term
   | 0 => l c N
   | d + 1 => l (g ⬝ (S ⬝ nest c N M d)) (M d)
@@ -672,8 +672,8 @@ def newH : Term := S ⬝ S ⬝ (S ⬝ S)
 
 theorem badH_size : TransferLoop.sz badH = 14 := rfl
 
-/-- **The same by plain head steps**: `badH` on any `x` gets to a letter with the code `newH`. -/
-theorem head_fails (x : Term) : ∃ M a b, Hd 7 (badH ⬝ x) (J newH ⬝ M ⬝ a ⬝ b ⬝ x) := ⟨_, _, _, .of_runH rfl⟩
+/-- **The same by plain head steps**: `badH` on any `x` gets to a letter with the code `newH`, the same for every `x`. -/
+theorem head_fails : ∃ M a b, ∀ x, Hd 7 (badH ⬝ x) (J newH ⬝ M ⬝ a ⬝ b ⬝ x) := ⟨_, _, _, fun _ => .of_runH rfl⟩
 
 /-- `newH` is no subterm of `badH`. -/
 theorem he_new : occ newH badH = false := by decide
