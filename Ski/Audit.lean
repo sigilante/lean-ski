@@ -379,6 +379,7 @@ import Ski.AddrStack
 import Ski.SteeredLoop
 import Ski.Race
 import Ski.Divide
+import Ski.HeadTypes
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3550,3 +3551,128 @@ open Ski.Audit
 
 /-- info: 'Race.chain_stops' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Race.chain_stops
+
+-- UNIV-P4-FEEDBACK §95, Theorem A: intersection types for the marker and for stopping; finite sets of types are finite tables; one rule used n times
+#audit_clean
+  HeadTypes.Ty
+  HeadTypes.flat
+  HeadTypes.ofL
+  HeadTypes.flat_ofL
+  HeadTypes.up
+  HeadTypes.raw
+  HeadTypes.ap
+  HeadTypes.mem_up
+  HeadTypes.mem_raw
+  HeadTypes.up_mono
+  HeadTypes.raw_mono
+  HeadTypes.ap_mono
+  HeadTypes.isS
+  HeadTypes.Der
+  HeadTypes.Der.up
+  HeadTypes.Der.ap
+  HeadTypes.Hits
+  HeadTypes.Hits.stops
+  HeadTypes.Hits.app
+  HeadTypes.sem
+  HeadTypes.sem_flat
+  HeadTypes.sem_exp
+  HeadTypes.sem_up
+  HeadTypes.sem_ap
+  HeadTypes.sem_S
+  HeadTypes.sound
+  HeadTypes.sound_hits
+  HeadTypes.sound_stops
+  HeadTypes.split
+  HeadTypes.splits
+  HeadTypes.expand
+  HeadTypes.exp_app
+  HeadTypes.exp_step
+  HeadTypes.exp_hd
+  HeadTypes.der_hdK
+  HeadTypes.complete_hits
+  HeadTypes.der_none
+  HeadTypes.sk_hd
+  HeadTypes.complete_stops
+  HeadTypes.hits_iff
+  HeadTypes.stops_iff
+  HeadTypes.hits_firstK
+  HeadTypes.tab
+  HeadTypes.mem_tab_app
+  HeadTypes.mem_tab_K
+  HeadTypes.mem_tab_S
+  HeadTypes.der_of_tab
+  HeadTypes.tab_mono
+  HeadTypes.tab_up
+  HeadTypes.tab_of_der
+  HeadTypes.stops_union
+  HeadTypes.hits_union
+  HeadTypes.enc
+  HeadTypes.dec
+  HeadTypes.enc_lt
+  HeadTypes.mem_dec_enc
+  HeadTypes.enc_congr
+  HeadTypes.tab_sub
+  HeadTypes.st
+  HeadTypes.stAp
+  HeadTypes.mem_dec_st
+  HeadTypes.st_app
+  HeadTypes.table
+  HeadTypes.no_single
+  HeadTypes.Ctx
+  HeadTypes.Ctx.plug
+  HeadTypes.itr
+  HeadTypes.st_plug
+  HeadTypes.EvPer
+  HeadTypes.st_itr
+  HeadTypes.periodic
+  HeadTypes.stops_periodic
+  HeadTypes.hits_periodic
+  HeadTypes.der_none.three
+
+/-- info: 'HeadTypes.sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.sound
+
+/-- info: 'HeadTypes.complete_hits' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.complete_hits
+
+/-- info: 'HeadTypes.complete_stops' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.complete_stops
+
+/-- info: 'HeadTypes.hits_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.hits_iff
+
+/-- info: 'HeadTypes.stops_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.stops_iff
+
+/-- info: 'HeadTypes.hits_firstK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.hits_firstK
+
+/-- info: 'HeadTypes.der_of_tab' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.der_of_tab
+
+/-- info: 'HeadTypes.tab_of_der' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.tab_of_der
+
+/-- info: 'HeadTypes.tab_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.tab_mono
+
+/-- info: 'HeadTypes.stops_union' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.stops_union
+
+/-- info: 'HeadTypes.hits_union' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.hits_union
+
+/-- info: 'HeadTypes.table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.table
+
+/-- info: 'HeadTypes.no_single' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.no_single
+
+/-- info: 'HeadTypes.periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.periodic
+
+/-- info: 'HeadTypes.stops_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.stops_periodic
+
+/-- info: 'HeadTypes.hits_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.hits_periodic
