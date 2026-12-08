@@ -2,45 +2,56 @@ import Ski.ParityLoad
 open Term HnfS
 
 /-!
-# A call stack inside a pure-S head run (UNIV-P4-FEEDBACK §49)
+# A stack of return addresses inside a head run (UNIV-P4-FEEDBACK §49–50)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §49, `notes/checks/univ/fb52_callstack.py`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §49, §50, `notes/checks/univ/fb52_callstack.py`.
 
 **Setting.**  Plain head reduction (`Ski.Fuel.step?`) of concrete terms.  The marker machine of `ParityReader`
-reads every cell once; here the head comes back to cells it has run, so the tape is a fixed term, and "the head
-is at a place of the tape" means that the term is the rest of the tape from that place, applied to arguments.
-`Hd n t t'`: `n` head steps lead from `t` to `t'`, and all terms before `t'` have head `S`.
+reads every cell once; here the head comes back to cells it has run, so the tape is a fixed term and a place of the
+tape is the rest of the tape from there.  `Hd n t t'`: `n` head steps lead from `t` to `t'`, and all terms before `t'`
+have head `S`.
 
 **Programs** are lists of three instructions, written on the tape by `tp`:
 * `push u`: the cells `S S X_u` and `S`, with `X_u = push u = S (S (S S)) u` of `ParityLoad`, `u` any term;
 * `run`: the cell `β`;
 * `wait`: the cell `S (S S)`.
+All cells are pure S if the codes `u` are (`pure_cells`).  The end of the tape `U` is any term; the theorems about the
+reader put the combinator `K` there.
 
 **The model.**  A configuration is the rest of the program and a stack of labels.  A label is the code `u` of a
-`push` and the rest of the program after it, i.e. its return address.  `push` puts its label on the stack; `run`
-takes off the top label and goes on after the `push` that made it, or, if the stack is empty, goes on after itself;
-`wait` goes on.
+`push` and the rest of the program after it, i.e. its return address.  `push` puts its label on the stack and goes on;
+`run` takes off the top label and goes on after the `push` that made it, or, if the stack is empty, goes on after
+itself; `wait` goes on.  The codes `u` are carried along and have no effect in the model.
 
 **The representation.**  The stack is one term (`layers`): the empty stack is the base `S (β B)`, and a label
-`(u, q)` on `x` is the layer `X_u (S T) x`, `T` the tape from `q` on.  A configuration is the tape from its place on,
-applied to this term, a second argument and any further ones (`At`).  `run` runs the layer:
-`X_u (S T) x A →⁴ S T (u (S T)) x ⋯ → T x ⋯`.
+`(u, q)` on `x` is the layer `X_u (S T) x`, `T` the tape from `q` on.  A term is *at* a configuration (`At`) if it is the
+tape from the configuration's place on, applied to the term of its stack, a second argument and any further ones.
+`run` runs the layer: `X_u (S T) x y →⁴ S T (u (S T)) x ⋯ → T x ⋯`.
 
 **Main theorems.**
 * `sim`: every run of the model is a head run, with exactly `3` steps for `push`, `3` for `wait`, `10` for a `run` that
   pops and `11` for a `run` on the empty stack (`cost`).
+* `At.inj`, `inside`, `visits`: the converse, for `K` at the end of the tape.  A term is at no more than one
+  configuration, and during a run of the model the head run is at a configuration only when the model is there.  So for
+  `U = K` the head reduction follows the model: it is at a configuration exactly at the steps `costs fs`, `fs` an initial
+  part of the model's run, and then at the model's configuration.  For other ends `U` only `sim` is claimed: one term can
+  be at two configurations (`ambiguous`).  ("At" is `At`, with the stack as first argument.  In a weaker sense the head
+  passes places of the tape also inside an instruction: the second cell of a `push`, and the base's own `β` in an exit.)
 * `start`, `start_reader`: the base cells `X_S β` set up the empty stack in `15` steps on any first argument; so a
   program can follow every word that the parity reader reads (pure-S tail and word).
 * `loop_count`: `n` pushes, `m` waits and one `run` execute the `run` exactly `2ⁿ` times (`2ⁿ - 1` pops and one exit) and
-  go on with the empty stack, in `2ⁿ (13 + 3 m) - 2` head steps (the model is deterministic, `Step.det`, `Exec.det`); `loop_reader`: the same after the reader, as the first
-  arrival of the end of the tape.
-* `terminates`, `reader_terminates`: **every program ends**, in the model within `3 ^ length` instructions, and so the
-  head run reaches the end of the tape.
+  go on with the empty stack, in `2ⁿ (13 + 3 m) - 2` head steps.  "Exactly": the model has only one run between two
+  configurations (`Exec.uniq`).  `loop_reader`: the same after the reader, as the first arrival of the end of the tape.
+* `terminates`, `reader_terminates`: **every program ends**, in the model in fewer than `2 ^ length` instructions, and so
+  the head run reaches the end of the tape.  The bound is sharp (`bound_sharp`).
+* `depth`: the stack never holds more labels than the program has pushes.
 
-**What this is not.**  The labels are places of the program, and the program is fixed on the tape: no push depends on an
-input or on a computed bit, and the switch of `ParitySwitch` is not combined with the stack here.  There is one stack.
-`terminates` is a strict limit: these programs have no unbounded loop, let alone a universal one.  The arguments
-beyond the first are not described; in particular nothing is said about their number, which grows (computed).
+**What this is not.**  It is not a pushdown automaton.  The labels are places of the program, and the program is fixed
+on the tape: no push depends on an input or on a computed bit, and the switch of `ParitySwitch` is not combined with the
+stack here.  A `push` is not a call: the program goes on after it, and the same code is run again on the return.  The
+stack is unbounded only over all programs; for one program its depth is bounded (`depth`), and `terminates` is a strict
+limit: these programs have no unbounded loop, let alone a universal one.  There is one stack.  The arguments beyond the
+first are not described; in particular nothing is said about their number, which grows (computed).
 -/
 
 namespace ParityStack
@@ -145,6 +156,30 @@ theorem tp_eq (U : Term) : ∀ p, tp U p = tape (cells p) U
   | .push u :: p => by simp only [tp, cells, tape, tp_eq U p]
   | .run :: p => by simp only [tp, cells, tape, tp_eq U p]
   | .wait :: p => by simp only [tp, cells, tape, tp_eq U p]
+
+/-- The cells of a program are pure S if its codes are. -/
+theorem pure_cells : ∀ {p : List Ins}, (∀ u, .push u ∈ p → PureS u) → ∀ c ∈ cells p, PureS c
+  | [], _, _, h => by simp [cells] at h
+  | i :: p, hp, c, h => by
+    have ih := pure_cells (p := p) fun u hu => hp u (List.mem_cons_of_mem _ hu)
+    cases i with
+    | push u =>
+      have hu : PureS u := hp u (List.mem_cons_self ..)
+      simp only [cells, List.mem_cons] at h
+      rcases h with rfl | rfl | h
+      · exact .app (.app .S .S) (.app (.app .S (.app .S (.app .S .S))) hu)
+      · exact .S
+      · exact ih c h
+    | run =>
+      simp only [cells, List.mem_cons] at h
+      rcases h with rfl | h
+      · exact pure_β
+      · exact ih c h
+    | wait =>
+      simp only [cells, List.mem_cons] at h
+      rcases h with rfl | h
+      · exact .app .S (.app .S .S)
+      · exact ih c h
 
 /-- A label: the code of a `push` and the rest of the program after it. -/
 abbrev Label := Term × List Ins
@@ -397,46 +432,116 @@ theorem loop_reader {V w st : List Term} {t₀ : Nat} {ts : List Nat} (h : Run V
 /-- The weight of the labels on a stack. -/
 def wts : List Label → Nat
   | [] => 0
-  | l :: s => 3 ^ l.2.length + wts s
+  | l :: s => (2 ^ l.2.length - 1) + wts s
 
 /-- The weight of a configuration. -/
-def wt (c : Cfg) : Nat := 3 ^ c.pc.length + wts c.stk
+def wt (c : Cfg) : Nat := (2 ^ c.pc.length - 1) + wts c.stk
+
+theorem two_pos (n : Nat) : 0 < 2 ^ n := Nat.pow_pos (by decide)
 
 /-- Every instruction lowers the weight. -/
 theorem Step.wt_lt {c c' : Cfg} {e : Ev} (h : Step c e c') : wt c' < wt c := by
-  have pos : ∀ n, 0 < 3 ^ n := fun n => Nat.pow_pos (by decide)
   cases h with
-  | push u p s =>
-    have := pos p.length
-    simp only [wt, wts, List.length_cons, Nat.pow_succ]; omega
-  | wait p s =>
-    have := pos p.length
-    simp only [wt, List.length_cons, Nat.pow_succ]; omega
-  | pop p u q s =>
-    have := pos (Ins.run :: p).length
-    simp only [wt, wts]; omega
-  | exit p =>
-    have := pos p.length
-    simp only [wt, wts, List.length_cons, Nat.pow_succ]; omega
+  | push u p s => have := two_pos p.length; simp only [wt, wts, List.length_cons, Nat.pow_succ]; omega
+  | wait p s => have := two_pos p.length; simp only [wt, List.length_cons, Nat.pow_succ]; omega
+  | pop p u q s => have := two_pos p.length; simp only [wt, wts, List.length_cons, Nat.pow_succ]; omega
+  | exit p => have := two_pos p.length; simp only [wt, wts, List.length_cons, Nat.pow_succ]; omega
 
-theorem ends : ∀ (n : Nat) (c : Cfg), wt c ≤ n →
-    ∃ es s, Exec c es ⟨[], s⟩ ∧ es.length + 1 ≤ wt c
-  | 0, c, h => by
-    have : 0 < 3 ^ c.pc.length := Nat.pow_pos (by decide)
-    simp only [wt] at h
-    exact absurd h (by omega)
-  | n + 1, ⟨[], s⟩, _ => ⟨[], s, .nil _, by simp only [wt, List.length_nil, Nat.pow_zero]; omega⟩
+theorem Exec.wt_le {a b : Cfg} {es : List Ev} (h : Exec a es b) : wt b + es.length ≤ wt a := by
+  induction h with
+  | nil _ => exact Nat.le_refl _
+  | cons s _ ih => have := s.wt_lt; rw [List.length_cons]; omega
+
+/-- **There is only one run of the model between two configurations.** -/
+theorem Exec.uniq {a b : Cfg} {es : List Ev} (h : Exec a es b) : ∀ {fs : List Ev}, Exec a fs b → es = fs := by
+  induction h with
+  | nil c =>
+    intro fs h'
+    have := h'.wt_le
+    cases fs with
+    | nil => rfl
+    | cons _ _ => rw [List.length_cons] at this; omega
+  | cons s h ih =>
+    intro fs h'
+    cases h' with
+    | nil _ => have := h.wt_le; have := s.wt_lt; omega
+    | cons s' h'' =>
+      obtain ⟨rfl, rfl⟩ := s.det s'
+      rw [ih h'']
+
+theorem ends : ∀ (n : Nat) (c : Cfg), wt c ≤ n → ∃ es s, Exec c es ⟨[], s⟩
+  | _, ⟨[], s⟩, _ => ⟨[], s, .nil _⟩
+  | 0, ⟨i :: p, s⟩, h => by
+    obtain ⟨e, c, hs⟩ := Step.total i p s
+    exact absurd hs.wt_lt (by omega)
   | n + 1, ⟨i :: p, s⟩, h => by
     obtain ⟨e, c, hs⟩ := Step.total i p s
     have hl := hs.wt_lt
-    obtain ⟨es, s', he, hb⟩ := ends n c (by omega)
-    exact ⟨e :: es, s', .cons hs he, by rw [List.length_cons]; omega⟩
+    obtain ⟨es, s', he⟩ := ends n c (by omega)
+    exact ⟨e :: es, s', .cons hs he⟩
 
-/-- **Every program ends**: from the empty stack, the model reaches the end of the program in fewer than `3 ^ length`
+/-- **Every program ends**: from the empty stack, the model reaches the end of the program in fewer than `2 ^ length`
 instructions.  (The stack need not be empty then.) -/
-theorem terminates (p : List Ins) : ∃ es s, Exec ⟨p, []⟩ es ⟨[], s⟩ ∧ es.length < 3 ^ p.length := by
-  obtain ⟨es, s, h, hb⟩ := ends _ ⟨p, []⟩ (Nat.le_refl _)
-  exact ⟨es, s, h, hb⟩
+theorem terminates (p : List Ins) : ∃ es s, Exec ⟨p, []⟩ es ⟨[], s⟩ ∧ es.length < 2 ^ p.length := by
+  obtain ⟨es, s, h⟩ := ends _ ⟨p, []⟩ (Nat.le_refl _)
+  have := h.wt_le
+  have := two_pos p.length
+  simp only [wt, wts] at *
+  exact ⟨es, s, h, by omega⟩
+
+theorem loop_len (p : List Ins) : ∀ (us : List Term) (s : List Label),
+    ∃ es, Exec ⟨loopOf us 0 p, s⟩ es ⟨.run :: p, s⟩ ∧ es.length + 2 = 2 ^ (us.length + 1)
+  | [], s => ⟨[], .nil _, rfl⟩
+  | u :: us, s => by
+    obtain ⟨es, h, h1⟩ := loop_len p us ((u, loopOf us 0 p) :: s)
+    obtain ⟨fs, g, g1⟩ := loop_len p us s
+    refine ⟨.push :: (es ++ .pop :: fs), .cons (.push u _ s) (h.append (.cons (.pop p u _ s) g)), ?_⟩
+    rw [List.length_cons, List.length_append, List.length_cons, List.length_cons, Nat.pow_succ]
+    omega
+
+/-- **The bound is sharp**: pushes followed by one `run`, a program of length `n`, take `2ⁿ - 1` instructions. -/
+theorem bound_sharp (us : List Term) : ∃ es, Exec ⟨loopOf us 0 [], []⟩ es ⟨[], []⟩ ∧
+    es.length + 1 = 2 ^ (loopOf us 0 []).length := by
+  obtain ⟨es, h, h1⟩ := loop_len [] us []
+  refine ⟨es ++ [.exit], h.append (.cons (.exit []) (.nil _)), ?_⟩
+  have e : (loopOf us 0 []).length = us.length + 1 := by simp [loopOf, tailOf]
+  rw [e, List.length_append, ← h1]
+  rfl
+
+/-! ## The depth of the stack -/
+
+/-- The number of pushes in a program. -/
+def pushes : List Ins → Nat
+  | [] => 0
+  | .push _ :: p => pushes p + 1
+  | .run :: p => pushes p
+  | .wait :: p => pushes p
+
+/-- Below every label there is room for the pushes after its return address. -/
+def Fits (N : Nat) : List Label → Prop
+  | [] => True
+  | l :: s => s.length + pushes l.2 ≤ N ∧ Fits N s
+
+theorem Step.fits {N : Nat} {c c' : Cfg} {e : Ev} (h : Step c e c') (h1 : c.stk.length + pushes c.pc ≤ N)
+    (h2 : Fits N c.stk) : c'.stk.length + pushes c'.pc ≤ N ∧ Fits N c'.stk := by
+  cases h with
+  | push u p s =>
+    simp only [pushes] at h1
+    exact ⟨by simp only [List.length_cons]; omega, by show s.length + pushes p ≤ N; omega, h2⟩
+  | wait p s => exact ⟨h1, h2⟩
+  | pop p u q s => exact h2
+  | exit p => exact ⟨h1, h2⟩
+
+theorem Exec.fits {N : Nat} {c c' : Cfg} {es : List Ev} (h : Exec c es c') : c.stk.length + pushes c.pc ≤ N →
+    Fits N c.stk → c'.stk.length + pushes c'.pc ≤ N := by
+  induction h with
+  | nil _ => exact fun h1 _ => h1
+  | cons s _ ih => exact fun h1 h2 => ih (s.fits h1 h2).1 (s.fits h1 h2).2
+
+/-- **The depth is bounded by the program**: from the empty stack, there are never more labels than the program has pushes. -/
+theorem depth {p : List Ins} {c : Cfg} {es : List Ev} (h : Exec ⟨p, []⟩ es c) : c.stk.length ≤ pushes p := by
+  have := h.fits (N := pushes p) (by simp) trivial
+  omega
 
 /-- **On head reduction**: after every pure-S word that the reader reads, the base and any program, the head comes to the
 combinator `K` at the end of the tape. -/
@@ -450,5 +555,220 @@ theorem reader_terminates {V w st : List Term} {t₀ : Nat} {ts : List Nat} (h :
   refine ⟨_, ⟨_, hh.1, hdK_foldl _ rfl⟩, fun k hk => ?_⟩
   obtain ⟨v, hv, hs⟩ := hh.2 k hk
   exact ⟨v, hv, hdK_of_hdS hs⟩
+
+/-! ## The converse: the head is at a configuration only when the model is -/
+
+section Converse
+set_option linter.unusedSimpArgs false
+
+/-- The arguments of a term. -/
+def sp : Term → List Term
+  | app f x => sp f ++ [x]
+  | _ => []
+
+theorem sp_fold (r : List Term) : ∀ t : Term, sp (r.foldl Term.app t) = sp t ++ r := by
+  induction r with
+  | nil => intro t; simp
+  | cons a r ih => intro t; rw [List.foldl_cons, ih]; simp [sp]
+
+theorem tpK_ne (p : List Ins) : tp K p ≠ S ∧ tp K p ≠ S ⬝ S ∧ tp K p ≠ A ∧ (∀ u, tp K p ≠ ParityLoad.push u) ∧ (∀ u, tp K p ≠ S ⬝ u) := by
+  have H : ∀ p, tp K p ≠ S := by
+    intro p; rcases p with _ | ⟨_ | _ | _, p⟩ <;> simp [tp]
+  refine ⟨H p, ?_, ?_, ?_, ?_⟩ <;> rcases p with _ | ⟨_ | _ | _, p⟩ <;>
+    simp [tp, A, ParitySwitch.β, ParityLoad.push, ParityLoad.wait, H]
+
+/-- With `K` at the end, the tape determines the program. -/
+theorem tp_inj : ∀ {p q : List Ins}, tp K p = tp K q → p = q
+  | [], [], _ => rfl
+  | [], i :: q, h => by cases i <;> simp [tp] at h
+  | i :: p, [], h => by cases i <;> simp [tp] at h
+  | i :: p, j :: q, h => by
+    cases i <;> cases j <;> simp [tp, A, ParitySwitch.β, ParityLoad.push, ParityLoad.wait] at h
+    · obtain ⟨h1, h2⟩ := h; rw [h1, tp_inj h2]
+    · rw [tp_inj h]
+    · rw [tp_inj h]
+
+theorem layers_inj {B : Term} : ∀ {s s' : List Label}, layers K B s = layers K B s' → s = s'
+  | [], [], _ => rfl
+  | [], l :: s, h => by simp [layers, ParityLoad.push] at h
+  | l :: s, [], h => by simp [layers, ParityLoad.push] at h
+  | (u, q) :: s, (u', q') :: s', h => by
+    simp [layers, ParityLoad.push] at h
+    obtain ⟨⟨h1, h2⟩, h3⟩ := h
+    rw [h1, tp_inj h2, layers_inj h3]
+
+/-- What `At` says about the head and the arguments. -/
+def Sh (B : Term) (c : Cfg) (h : Bool) (l : List Term) : Prop :=
+  match c.pc with
+  | [] => h = true
+  | .push u :: p => h = false ∧ ∃ y r, l = S :: ParityLoad.push u :: (S ⬝ tp K p) :: layers K B c.stk :: y :: r
+  | .run :: p => h = false ∧ ∃ y r, l = A :: tp K p :: layers K B c.stk :: y :: r
+  | .wait :: p => h = false ∧ ∃ y r, l = (S ⬝ S) :: tp K p :: layers K B c.stk :: y :: r
+
+theorem At.sh {B : Term} {c : Cfg} {v : Term} (h : At K B c v) : Sh B c (hdK v) (sp v) := by
+  obtain ⟨y, r, rfl⟩ := h
+  rcases c with ⟨_ | ⟨_ | _ | _, p⟩, s⟩
+  · exact hdK_foldl _ rfl
+  all_goals exact ⟨hdK_of_hdS (hdS_foldl _ rfl), y, r, by rw [sp_fold]; rfl⟩
+
+/-- **With `K` at the end, a term is at no more than one configuration.** -/
+theorem At.inj {B : Term} {c c' : Cfg} {v : Term} (h : At K B c v) (h' : At K B c' v) : c = c' := by
+  have a := h.sh
+  have a' := h'.sh
+  have hsp : c.pc = [] → c'.pc = [] → c = c' := by
+    intro e e'
+    obtain ⟨y, r, rfl⟩ := h
+    obtain ⟨y', r', hh⟩ := h'
+    rcases c with ⟨p, s⟩; rcases c' with ⟨p', s'⟩
+    cases e; cases e'
+    have := congrArg sp hh
+    rw [sp_fold, sp_fold] at this
+    simp [tp, sp] at this
+    rw [layers_inj this.1]
+  rcases c with ⟨_ | ⟨_ | _ | _, p⟩, s⟩ <;> rcases c' with ⟨_ | ⟨_ | _ | _, p'⟩, s'⟩ <;>
+    simp only [Sh] at a a'
+  · exact hsp rfl rfl
+  all_goals try (rw [a] at a'; simp at a'; done)
+  all_goals try (rw [a'] at a; simp at a; done)
+  all_goals
+    obtain ⟨-, y, r, e⟩ := a
+    obtain ⟨-, y', r', e'⟩ := a'
+    rw [e] at e'
+    simp [A, ParityLoad.push] at e'
+  · obtain ⟨h1, h2, h3, -⟩ := e'; rw [h1, tp_inj h2, layers_inj h3]
+  · obtain ⟨h2, h3, -⟩ := e'; rw [tp_inj h2, layers_inj h3]
+  · obtain ⟨h2, h3, -⟩ := e'; rw [tp_inj h2, layers_inj h3]
+
+/-- A term with these arguments is at no configuration. -/
+theorem no_sh {B v : Term} (hk : hdK v = false) {a b c : Term} {l : List Term} (e : sp v = a :: b :: c :: l)
+    (h1 : a = S → (∀ u, b ≠ ParityLoad.push u) ∨ ∀ p, c ≠ S ⬝ tp K p)
+    (h2 : a = A → ∀ s, c ≠ layers K B s)
+    (h3 : a = S ⬝ S → (∀ p, b ≠ tp K p) ∨ ∀ s, c ≠ layers K B s) (c' : Cfg) : ¬ At K B c' v := by
+  intro h
+  have a' := h.sh
+  rw [hk, e] at a'
+  rcases c' with ⟨_ | ⟨_ | _ | _, p⟩, s⟩ <;> simp only [Sh] at a'
+  · cases a'
+  · obtain ⟨-, y, r, e⟩ := a'
+    simp only [List.cons.injEq] at e
+    rcases h1 e.1 with h | h
+    · exact h _ e.2.1
+    · exact h _ e.2.2.1
+  · obtain ⟨-, y, r, e⟩ := a'
+    simp only [List.cons.injEq] at e
+    exact h2 e.1 _ e.2.2.1
+  · obtain ⟨-, y, r, e⟩ := a'
+    simp only [List.cons.injEq] at e
+    rcases h3 e.1 with h | h
+    · exact h _ e.2.1
+    · exact h _ e.2.2.1
+
+theorem lay_ne (B : Term) (s : List Label) : layers K B s ≠ S ∧ layers K B s ≠ S ⬝ S ∧ layers K B s ≠ A ∧
+    (∀ u, layers K B s ≠ ParityLoad.push u) ∧ (∀ p, layers K B s ≠ tp K p) := by
+  have H : ∀ s, layers K B s ≠ S ∧ layers K B s ≠ S ⬝ S := by
+    intro s; rcases s with _ | ⟨⟨u, q⟩, s⟩ <;> simp [layers, ParitySwitch.β, ParityLoad.push]
+  refine ⟨(H s).1, (H s).2, ?_, ?_, ?_⟩
+  · rcases s with _ | ⟨⟨u, q⟩, s⟩ <;> simp [layers, A, ParitySwitch.β, ParityLoad.push]
+  · intro u; rcases s with _ | ⟨⟨u, q⟩, s⟩ <;> simp [layers, ParitySwitch.β, ParityLoad.push]
+  · intro p; rcases s with _ | ⟨⟨u, q⟩, s⟩ <;> rcases p with _ | ⟨_ | _ | _, p⟩ <;>
+      simp [layers, tp, A, ParitySwitch.β, ParityLoad.push, ParityLoad.wait]
+
+/-- **Strictly inside an instruction the head run is at no configuration.** -/
+theorem inside {B : Term} {c c' : Cfg} {e : Ev} (h : Step c e c') {t : Term} (ht : At K B c t) {k : Nat} (h0 : 0 < k)
+    (hk : k < cost e) {v : Term} (hv : _root_.iter k t = some v) (c'' : Cfg) : ¬ At K B c'' v := by
+  obtain ⟨y, r, rfl⟩ := ht
+  have key : ∀ {n : Nat} {a b : Term} {l : List Term}, runH n a = some b → _root_.iter n (l.foldl Term.app a) = some v →
+      v = l.foldl Term.app b := fun ha hv => Option.some.inj (hv.symm.trans ((Hd.of_runH ha).apps _).iter.1)
+  have t6 : ∀ p, S ≠ tp K p := fun p h => (tpK_ne p).1 h.symm
+  cases h with
+  | push u p s =>
+    obtain ⟨t1, t2, t3, t4, t5⟩ := tpK_ne p
+    have hk' : k < 3 := hk
+    rcases k with _ | _ | _ | k
+    all_goals first
+      | omega
+      | (cases key (a := (S ⬝ S ⬝ ParityLoad.push u) ⬝ (S ⬝ tp K p) ⬝ layers K B s) (l := y :: r) rfl hv
+         refine no_sh (hdK_of_hdS (hdS_foldl _ rfl)) (by rw [sp_fold]; rfl) ?_ ?_ ?_ c'' <;> intro h <;> first
+           | exact absurd h t3
+           | exact absurd (Term.app.inj h).2 (lay_ne B _).1
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3] at h; done)
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3, t4, t5]; done))
+  | wait p s =>
+    obtain ⟨t1, t2, t3, t4, t5⟩ := tpK_ne p
+    obtain ⟨l1, l2, l3, l4, l5⟩ := lay_ne B s
+    have hk' : k < 3 := hk
+    rcases k with _ | _ | _ | k
+    all_goals first
+      | omega
+      | (cases key (a := ParityLoad.wait ⬝ tp K p ⬝ layers K B s ⬝ y) (l := r) rfl hv
+         refine no_sh (hdK_of_hdS (hdS_foldl _ rfl)) (by rw [sp_fold]; rfl) ?_ ?_ ?_ c'' <;> intro h <;> first
+           | exact absurd h t3
+           | exact absurd (Term.app.inj h).2 (lay_ne B _).1
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3] at h; done)
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3, t4, t5, l1, l2, l3, l4]; done))
+  | pop p u q s =>
+    obtain ⟨t1, t2, t3, t4, t5⟩ := tpK_ne q
+    have t7 : ∀ a p, S ⬝ a ≠ tp K p := fun a p h => (tpK_ne p).2.2.2.2 a h.symm
+    have hk' : k < 10 := hk
+    rcases k with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k
+    all_goals first
+      | omega
+      | (cases key (a := ParitySwitch.β ⬝ tp K p ⬝ (ParityLoad.push u ⬝ (S ⬝ tp K q) ⬝ layers K B s)) (l := y :: r) rfl hv
+         refine no_sh (hdK_of_hdS (hdS_foldl _ rfl)) (by rw [sp_fold]; rfl) ?_ ?_ ?_ c'' <;> intro h <;> first
+           | exact absurd h t3
+           | exact absurd (Term.app.inj h).2 (lay_ne B _).1
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3] at h; done)
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3, t4, t5, t6, t7]; done))
+  | exit p =>
+    obtain ⟨t1, t2, t3, t4, t5⟩ := tpK_ne p
+    have t8 : ∀ a b s, tp K p ⬝ a ⬝ b ≠ layers K B s := by
+      intro a b s
+      rcases s with _ | ⟨⟨u, q⟩, s⟩
+      · simp [layers]
+      · intro h; simp only [layers, Term.app.injEq] at h; exact t4 _ h.1.1
+    have hk' : k < 11 := hk
+    rcases k with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k
+    all_goals first
+      | omega
+      | (cases key (a := ParitySwitch.β ⬝ tp K p ⬝ (S ⬝ (ParitySwitch.β ⬝ B))) (l := y :: r) rfl hv
+         refine no_sh (hdK_of_hdS (hdS_foldl _ rfl)) (by rw [sp_fold]; rfl) ?_ ?_ ?_ c'' <;> intro h <;> first
+           | exact absurd h t3
+           | exact absurd (Term.app.inj h).2 (lay_ne B _).1
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3] at h; done)
+           | (simp [A, ParityLoad.push, ParitySwitch.β, t1, t2, t3, t4, t5, t6, t8]; done))
+
+/-- **The converse of `sim`**, with `K` at the end: if the head run is at a configuration `d` after `k` steps, up to the end of a
+run `es` of the model, then an initial part `fs` of `es` leads to `d`, and `k = costs fs`. -/
+theorem visits {B : Term} {c c' : Cfg} {es : List Ev} (h : Exec c es c') : ∀ {t : Term}, At K B c t → ∀ {k : Nat},
+    k ≤ costs es → ∀ {v : Term}, _root_.iter k t = some v → ∀ {d : Cfg}, At K B d v →
+    ∃ fs gs, es = fs ++ gs ∧ Exec c fs d ∧ k = costs fs := by
+  induction h with
+  | nil c =>
+    intro t ht k hk v hv d hd
+    cases Nat.le_zero.1 hk
+    cases hv
+    cases ht.inj hd
+    exact ⟨[], [], rfl, .nil _, rfl⟩
+  | @cons c c₁ c₂ e es s _ ih =>
+    intro t ht k hk v hv d hd
+    rcases Nat.eq_zero_or_pos k with rfl | h0
+    · cases hv
+      cases ht.inj hd
+      exact ⟨[], e :: es, rfl, .nil _, rfl⟩
+    · rcases Nat.lt_or_ge k (cost e) with hlt | hge
+      · exact absurd hd (inside s ht h0 hlt hv d)
+      · obtain ⟨t₁, h1, a1⟩ := sim_step s ht
+        obtain ⟨j, rfl⟩ : ∃ j, k = cost e + j := ⟨k - cost e, by omega⟩
+        rw [iter_add, h1.iter.1, Option.bind_some] at hv
+        obtain ⟨fs, gs, rfl, hf, rfl⟩ := ih a1 (by simp only [costs] at hk; omega) hv hd
+        exact ⟨e :: fs, gs, rfl, .cons s hf, rfl⟩
+
+/-- For a general end `U` a term can be at two configurations. -/
+theorem ambiguous : ∃ U t, At U (tp U []) ⟨[], []⟩ t ∧ At U (tp U []) ⟨[.push S, .run], []⟩ t :=
+  let U := S ⬝ S ⬝ ParityLoad.push S
+  let L := S ⬝ (ParitySwitch.β ⬝ U)
+  ⟨U, U ⬝ L ⬝ L ⬝ S ⬝ S, ⟨L, [S, S], rfl⟩, ⟨S, [S], rfl⟩⟩
+
+end Converse
 
 end ParityStack

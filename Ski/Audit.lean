@@ -2414,9 +2414,9 @@ open Ski.Audit
 /-- info: 'ParityLoad.bare_load' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ParityLoad.bare_load
 
--- UNIV-P4-FEEDBACK §49: a stack of return addresses inside one argument of a pure-S head run; simulation with exact step counts, 2^n turns, every program ends
+-- UNIV-P4-FEEDBACK §49-50: a stack of return addresses inside one argument of a head run; simulation with exact step counts and its converse (end K), 2^n turns, every program ends (sharp bound), bounded depth
 #audit_clean
-  ParityStack.Hd ParityStack.Hd.trans ParityStack.Hd.cast ParityStack.Hd.apps ParityStack.Hd.iter ParityStack.Hd.of_iter ParityStack.runH ParityStack.Hd.of_runH ParityStack.Ins ParityStack.tp ParityStack.cells ParityStack.tp_eq ParityStack.Label ParityStack.Cfg ParityStack.Ev ParityStack.Step ParityStack.Exec ParityStack.Exec.append ParityStack.Step.det ParityStack.Exec.det ParityStack.Step.total ParityStack.layers ParityStack.At ParityStack.cost ParityStack.costs ParityStack.costs_append ParityStack.dd ParityStack.hd_push ParityStack.hd_wait ParityStack.hd_pop ParityStack.hd_exit ParityStack.sim_step ParityStack.sim ParityStack.full ParityStack.hd_base ParityStack.start ParityStack.reader_hd ParityStack.start_reader ParityStack.reader_empty ParityStack.tailOf ParityStack.loopOf ParityStack.waits_exec ParityStack.loop_exec ParityStack.loop_count ParityStack.loop_reader ParityStack.wts ParityStack.wt ParityStack.Step.wt_lt ParityStack.ends ParityStack.terminates ParityStack.reader_terminates ParityStack.Hd.refl ParityStack.Hd.step ParityStack.Ins.push ParityStack.Ins.run ParityStack.Ins.wait ParityStack.Step.push ParityStack.Step.wait ParityStack.Step.pop ParityStack.Step.exit ParityStack.Exec.nil ParityStack.Exec.cons
+  ParityStack.Hd ParityStack.Hd.trans ParityStack.Hd.cast ParityStack.Hd.apps ParityStack.Hd.iter ParityStack.Hd.of_iter ParityStack.runH ParityStack.Hd.of_runH ParityStack.Ins ParityStack.tp ParityStack.cells ParityStack.tp_eq ParityStack.pure_cells ParityStack.Label ParityStack.Cfg ParityStack.Ev ParityStack.Step ParityStack.Exec ParityStack.Exec.append ParityStack.Step.det ParityStack.Exec.det ParityStack.Step.total ParityStack.layers ParityStack.At ParityStack.cost ParityStack.costs ParityStack.costs_append ParityStack.dd ParityStack.hd_push ParityStack.hd_wait ParityStack.hd_pop ParityStack.hd_exit ParityStack.sim_step ParityStack.sim ParityStack.full ParityStack.hd_base ParityStack.start ParityStack.reader_hd ParityStack.start_reader ParityStack.reader_empty ParityStack.tailOf ParityStack.loopOf ParityStack.waits_exec ParityStack.loop_exec ParityStack.loop_count ParityStack.loop_reader ParityStack.wts ParityStack.wt ParityStack.two_pos ParityStack.Step.wt_lt ParityStack.Exec.wt_le ParityStack.Exec.uniq ParityStack.ends ParityStack.terminates ParityStack.loop_len ParityStack.bound_sharp ParityStack.pushes ParityStack.Fits ParityStack.Step.fits ParityStack.Exec.fits ParityStack.depth ParityStack.reader_terminates ParityStack.sp ParityStack.sp_fold ParityStack.tpK_ne ParityStack.tp_inj ParityStack.layers_inj ParityStack.Sh ParityStack.At.sh ParityStack.At.inj ParityStack.no_sh ParityStack.lay_ne ParityStack.inside ParityStack.visits ParityStack.ambiguous ParityStack.Hd.refl ParityStack.Hd.step ParityStack.Ins.push ParityStack.Ins.run ParityStack.Ins.wait ParityStack.Step.push ParityStack.Step.wait ParityStack.Step.pop ParityStack.Step.exit ParityStack.Exec.nil ParityStack.Exec.cons ParityStack.Ev.push ParityStack.Ev.wait ParityStack.Ev.pop ParityStack.Ev.exit ParityStack.Cfg.mk ParityStack.Cfg.pc ParityStack.Cfg.stk
 
 /-- info: 'ParityStack.sim' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ParityStack.sim
@@ -2435,6 +2435,21 @@ open Ski.Audit
 
 /-- info: 'ParityStack.reader_terminates' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ParityStack.reader_terminates
+
+/-- info: 'ParityStack.At.inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ParityStack.At.inj
+
+/-- info: 'ParityStack.visits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.visits
+
+/-- info: 'ParityStack.Exec.uniq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.Exec.uniq
+
+/-- info: 'ParityStack.bound_sharp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.bound_sharp
+
+/-- info: 'ParityStack.depth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.depth
 
 -- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
 #audit_clean
