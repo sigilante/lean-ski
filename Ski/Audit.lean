@@ -3710,7 +3710,7 @@ open Ski.Audit
 /-- info: 'HeadTypes.one_rule_unbounded' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HeadTypes.one_rule_unbounded
 
--- UNIV-P4-FEEDBACK §97, §100: the count law, the toll of a slot, unknowns in slots and opaque probes
+-- UNIV-P4-FEEDBACK §97, §100: the law of the slot, the count law, unknowns in slots and opaque probes
 #audit_clean
   SlotToll.Lf
   SlotToll.LT
@@ -3745,7 +3745,22 @@ open Ski.Audit
   SlotToll.Lt
   SlotToll.one
   SlotToll.letter
-  SlotToll.toll
+  SlotToll.ons
+  SlotToll.ons_args
+  SlotToll.Sig
+  SlotToll.Sig.arg
+  SlotToll.sig_ons2
+  SlotToll.never_run
+  SlotToll.slot_never
+  SlotToll.tower_takes
+  SlotToll.tower_waits
+  SlotToll.app_ne
+  SlotToll.Taken
+  SlotToll.slot_when
+  SlotToll.slot_sig
+  SlotToll.slot_iff
+  SlotToll.Lt_not_sig
+  SlotToll.half_not_sig
   SlotToll.exit_toll
   SlotToll.er
   SlotToll.tm
@@ -3755,12 +3770,12 @@ open Ski.Audit
   SlotToll.lift
   SlotToll.lab
   SlotToll.er_lab
-  SlotToll.lab_leaves
-  SlotToll.cover
-  SlotToll.price
   SlotToll.cut
-  SlotToll.price_letter
-  SlotToll.Sig
+  SlotToll.Tower
+  SlotToll.tower_of_sig
+  SlotToll.leaves_lab
+  SlotToll.slot_term
+  SlotToll.K_passes
   SlotToll.two_closed
   SlotToll.sig_blocks
   SlotToll.sig_takes
@@ -3790,13 +3805,13 @@ open Ski.Audit
   SlotToll.Sealed
   SlotToll.sealed_free
   SlotToll.sealed_hd
-  SlotToll.ons
   SlotToll.st_ons
-  SlotToll.ons_args
   SlotToll.sealed_ons
   SlotToll.ons_sealed
   SlotToll.sealed_run
   SlotToll.sealed_unknown
+  SlotToll.late
+  SlotToll.later_argument
 
 /-- info: 'SlotToll.count_step' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SlotToll.count_step
@@ -3804,20 +3819,38 @@ open Ski.Audit
 /-- info: 'SlotToll.blocked' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SlotToll.blocked
 
-/-- info: 'SlotToll.toll' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SlotToll.toll
+/-- info: 'SlotToll.never_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.never_run
+
+/-- info: 'SlotToll.slot_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_never
+
+/-- info: 'SlotToll.slot_when' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_when
+
+/-- info: 'SlotToll.slot_sig' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.slot_sig
+
+/-- info: 'SlotToll.slot_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_iff
+
+/-- info: 'SlotToll.slot_term' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_term
+
+/-- info: 'SlotToll.Lt_not_sig' does not depend on any axioms -/
+#guard_msgs in #print axioms SlotToll.Lt_not_sig
+
+/-- info: 'SlotToll.half_not_sig' does not depend on any axioms -/
+#guard_msgs in #print axioms SlotToll.half_not_sig
+
+/-- info: 'SlotToll.K_passes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.K_passes
 
 /-- info: 'SlotToll.exit_toll' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SlotToll.exit_toll
 
 /-- info: 'SlotToll.lift' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SlotToll.lift
-
-/-- info: 'SlotToll.price' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SlotToll.price
-
-/-- info: 'SlotToll.price_letter' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SlotToll.price_letter
 
 /-- info: 'SlotToll.sig_blocks' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SlotToll.sig_blocks
@@ -3836,3 +3869,6 @@ open Ski.Audit
 
 /-- info: 'SlotToll.sealed_unknown' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SlotToll.sealed_unknown
+
+/-- info: 'SlotToll.later_argument' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.later_argument

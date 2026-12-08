@@ -2,41 +2,53 @@ import Ski.Race
 open Term HnfS
 
 /-!
-# What a visitor pays to pass a slot (UNIV-P4-FEEDBACK §97, §100)
+# Which visitors take the slot of a letter (UNIV-P4-FEEDBACK §97, §100)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §97 and §100 (hand proofs by a reviewer, 2026-12-08).
+Notes: `notes/UNIV-P4-FEEDBACK.md` §97 and §100 (hand proofs by a reviewer, 2026-12-08; the law of the slot from a later review).
 
 **Setting.**  Head reduction on a stack, for terms whose leaves carry labels (`LT`): a leaf is `S` or an unknown `n`, with a label
 that its copies keep.  `Run hs s s'`: head steps lead from the state `s` to `s'`, and `hs` lists the head leaves of the states
 before `s'`.  An unknown at the head ends a run.  "A copy of the leaf `q` has been at the head" is `q ∈ hs`.  For terms over `S`,
-`K`, `I` these are the runs `Hd` through heads `S` (`Run.toHd`, `lift`).
+`K`, `I` these are the runs `Hd`, in which only `S` is contracted and `K` and `I` are inert (`Run.toHd`, `lift`).
+
+**The law of the slot.**  The letter `L c N` on the slot `B` and the visitor `g` leads to `g (N g) (c g (N g)) (B g) ⋯` (`letter`).
+A tower is one of `S`, `S S`, `S (S S)`, … (`Sig`).  For all `c`, `N`, `B` and whatever lies below:
+* `slot_iff`: the entry `B g` is taken in some run iff `g` is a tower.
+* `slot_never`: if `g` is not a tower, the entry stays in its place for ever, however much of `g` is run.
+* `slot_when`, `slot_sig`: a tower takes it after exactly as many steps as it has leaves.
+* `Lt_not_sig`, `half_not_sig`: letters `L c N`, so numbers of them, and half numbers `L c N s` are not towers.
+* `slot_term`: the same for terms over `S`, `K`, `I`, from the letter on.  If `K` may act it fails (`K_passes`).
+"Taken" means that the entry `B g` is no longer in its place above the rest of the stack; `B` need not be at the head then.
+`never_run` is the general form: entries that are not towers keep what lies below them.
 
 **The count law** (`count_step`, `blocked`).  Mark any leaves.  As long as no marked leaf comes to the head, the number of
-stack entries with a marked leaf does not fall; so three such entries block everything below them.
+stack entries with a marked leaf does not fall; so three such entries block everything below them.  With it (`exit_toll`): what
+lies below `B g` is untouched until every leaf of `N`, or every leaf of `B`, has been at the head.
 
-**The slot toll.**  The letter `L c N` on the slot `B` and the visitor `g` leads to `g (N g) (c g (N g)) (B g) ⋯` (`letter`).
-* `toll`: for all terms, the entry `B g` is untouched as long as some leaf of `g` has not been at the head.
-* `price`, `price_letter`: so it is not taken before as many head steps as `g` has leaves (for terms over `S`, `K`, `I`).
-* `exit_toll`: what lies below `B g` is untouched until every leaf of `N`, or every leaf of `B`, has been at the head.
-
-**Other letters.**  For a handler `t` without marks and marked `a₁`, `a₂`, the entry after `t a₁ a₂` is reached before a marked leaf
-comes to the head iff `t` is one of `S`, `S S`, `S (S S)`, … (`sig_blocks`, `sig_takes`).  So the toll depends on the letter: with
-the slot in first or second place a visitor can pass it and carry any `D` that is never run (`free_first`, `free_second`).
+**Other letters.**  For a handler `t` without marks and marked `a₁`, `a₂`, the entry after `t a₁ a₂` is taken before a marked leaf
+comes to the head iff `t` is a tower (`sig_blocks`, `sig_takes`).  The law of the slot depends on the letter: with the slot in first
+or second place a visitor can bring it to the head and hold any `D` that has not been run up to then (`free_first`, for the
+letter `S (S S N)`; `free_second`).
 
 **Descent to a base.**
 * `sealed_unknown`: if every `x` in a term lies in some `S z ·`, or in the slot of a letter `L c M ·` with `z` in `M` and no `h` in it,
   and the run brings `x` to the head, then the first argument of `x` does not contain `h`.  (The run has then met neither `z` nor
-  `h`, since an unknown at the head ends it.)
+  `h`, since an unknown at the head ends it.)  A later argument may be `h` (`later_argument`).
 * `handed`, `opaque_probe`: a rest is itself an opaque argument.  If a visitor gets through `j` letters and through `j + 1` letters
   to the base `S z`, the entry with which it arrives after `j` letters does not bring `x` to the head on unknown arguments; their
   number may be at most two more than that of the entries below it.  `handed` is the same for any `T` in place of the base that hands the head to
   its first argument.
 
-**What this is not.**  No machine is excluded by this file.  The toll asks that the data of a visitor be run in full at every
-slot it passes; a number may be run while other copies of it stay whole, and the price is a factor, no obstacle to
-computing.  `sealed_unknown` and `opaque_probe` are about unknowns: fetching an entry with the help of known terms is open, and a
-visitor chosen for a given `j` can do it.  Nothing is said about letters that are not treated above, about a round machine, or about
-universality.
+**Related files.**  `WriteOnlyMono` has the count of entries with a variable (`opens`) and its step invariant, for a closed term on
+variables; `count_step` and `blocked` are the same count for any marks.  The two-argument horizon (`Ski/Horizon.lean`, on another
+branch) has an invariant like that of `never_run`; neither result implies the other.  `ColourOrd` has labelled terms as well, for the
+order of labels under any reduction.
+
+**What this is not.**  No machine is excluded by this file.  Running the data of a visitor does not help it at the slot of a letter
+`L`: no number and nothing that holds one takes such a slot.  But only the entry `B g` and what lies below it are out of reach; work
+above the slot, races among it, is untouched by the law, and other letters have slots that are free.  `sealed_unknown` and
+`opaque_probe` are about unknowns: fetching an entry with the help of known terms is open, and a visitor chosen for a given `j` can
+do it.  Nothing is said about letters that are not treated above, about a round machine, or about universality.
 -/
 
 namespace SlotToll
@@ -221,7 +233,7 @@ theorem blocked {p : Lf → Bool} {β : List LT} {hs : List Lf} {s s' : St} (h :
       obtain ⟨W', hW', hl, hf⟩ := ih _ e (Nat.le_trans hc (count_step hx y z V)) fun q hq => hp q (List.mem_cons_of_mem _ hq)
       exact ⟨W', hW', fun _ => hl (List.cons_ne_nil _ _), fun g hg => hf g (free g hg)⟩
 
-/-! ## The slot toll -/
+/-! ## The state after a letter `L` -/
 
 /-- The leaves of a term, with their labels. -/
 def leaves : LT → List Lf
@@ -258,26 +270,196 @@ theorem letter (l₁ l₂ l₃ l₄ : Nat) (c N B g : LT) (ρ : List LT) :
     ((one l₂ (.leaf (none, l₃) ∙ .leaf (none, l₄) ∙ c) N g ((B ∙ g) :: ρ)).trans
       ((one l₃ (.leaf (none, l₄)) c g ((N ∙ g) :: (B ∙ g) :: ρ)).trans (one l₄ g (c ∙ g) (N ∙ g) ((B ∙ g) :: ρ))))
 
-/-- **The slot toll.**  As long as some leaf `q` of the visitor `g` has not been at the head, the slot `B g` is untouched. -/
-theorem toll (c N B g : LT) (ρ : List LT) {q : Lf} (hq : q ∈ leaves g) {hs : List Lf} {s : St}
-    (h : Run hs (after c N B g ρ) s) (hn : q ∉ hs) : ∃ W, s.2 = W ++ (B ∙ g) :: ρ := by
-  have e : (after c N B g ρ).2 = (args g ++ [N ∙ g, c ∙ g ∙ (N ∙ g)]) ++ (B ∙ g) :: ρ := by
-    simp only [after, st, List.append_assoc, List.cons_append, List.nil_append]
-  cases h with
-  | nil _ => exact ⟨_, e⟩
-  | @cons _ s₁ _ hs h1 h2 =>
-    have hg : is q (hd g) = false := is_false fun h => hn (h ▸ List.mem_cons_self ..)
-    have hm := has_is hq
-    have hc : 3 ≤ cnt (is q) (args g ++ [N ∙ g, c ∙ g ∙ (N ∙ g)]) := by
-      have := cnt_args hg hm
-      rw [cnt_append, cnt_cons, cnt_cons, cnt_nil]
-      simp only [has, hm, Bool.or_true, Bool.toNat_true]
-      omega
-    obtain ⟨W, hW, _, _⟩ := blocked (.cons h1 h2) _ e hc fun x hx => is_false fun h => hn (h ▸ hx)
-    exact ⟨W, hW⟩
+/-! ## The slot of a letter `L` -/
 
-/-- **The exit toll.**  What lies below the slot is untouched until every leaf of `N`, or every leaf of `B`, has been at the
-head (and every leaf of `g`, by `toll`). -/
+/-- `t` applied to the list `r`. -/
+def ons (t : LT) (r : List LT) : LT := r.foldl LT.app t
+
+theorem ons_args : ∀ (t : LT) (r : List LT), ons (.leaf (hd t)) (args t ++ r) = ons t r
+  | .leaf _, _ => rfl
+  | .app f a, r => by rw [hd, args, List.append_assoc, ons_args f]; rfl
+
+/-- The towers `S`, `S S`, `S (S S)`, …. -/
+inductive Sig : LT → Prop
+  | S (l : Nat) : Sig (.leaf (none, l))
+  | app (l : Nat) {t : LT} : Sig t → Sig (.leaf (none, l) ∙ t)
+
+theorem Sig.arg {f z : LT} (h : Sig (f ∙ z)) : Sig z := by cases h with | app l h => exact h
+
+theorem sig_ons2 {q : Lf} {a b : LT} : ∀ {E : List LT}, ¬ Sig (ons (.leaf q) (a :: b :: E)) := by
+  have key : ∀ (E : List LT) (f a b : LT), ¬ Sig (ons (f ∙ a ∙ b) E) := by
+    intro E
+    induction E with
+    | nil => intro f a b h; cases h
+    | cons c E ih => intro f a b h; exact ih (f ∙ a) b c h
+  intro E; exact key E _ _ _
+
+/-- **Entries that are not towers keep what lies below them.**  Above the part `β` of the stack let there be entries `E`, then entries
+`M` that are not towers.  If `M` has three entries, or has two and the head leaf applied to `E` is not a tower, `β` is never touched,
+whatever comes to the head.  (Invariant: a step with no, one or two entries in `E` puts two new non-towers at the top of `M`; with
+three or more in `E` the new head has two arguments and is no tower.) -/
+theorem never_run {β : List LT} {hs : List Lf} {s s' : St} (h : Run hs s s') : ∀ E M, s.2 = E ++ (M ++ β) → (∀ v ∈ M, ¬ Sig v) →
+    (3 ≤ M.length ∨ (2 ≤ M.length ∧ ¬ Sig (ons (.leaf s.1) E))) → ∃ W, s'.2 = W ++ β := by
+  induction h with
+  | nil _ => exact fun E M e _ _ => ⟨E ++ M, by rw [e, List.append_assoc]⟩
+  | @cons s s₁ s₂ hs h1 h2 ih =>
+    intro E M e hM hc
+    obtain ⟨l, x, y, z, r, rfl, rfl⟩ := stp_S h1
+    have app : ∀ {y z : LT}, ¬ Sig z → ¬ Sig (y ∙ z) := fun hz h => hz h.arg
+    have hx : ∀ R, ons (.leaf (st x R).1) (args x) = x := fun R => by
+      have := ons_args x []; rw [List.append_nil] at this; exact this
+    match E, e, hc with
+    | [], e, hc =>
+      have hl : 3 ≤ M.length := hc.elim id fun h => absurd (Sig.S l) h.2
+      obtain ⟨x', y', z', V, rfl⟩ := three hl
+      simp only [List.nil_append, List.cons_append, List.cons.injEq] at e
+      obtain ⟨rfl, rfl, rfl, rfl⟩ := e
+      refine ih (args x) (z :: (y ∙ z) :: V) (by simp [st]) ?_ (.inr ⟨by simp, by rw [hx]; exact hM x (by simp)⟩)
+      intro v hv
+      simp only [List.mem_cons] at hv
+      rcases hv with rfl | rfl | hv
+      · exact hM _ (by simp)
+      · exact app (hM _ (by simp))
+      · exact hM _ (by simp [hv])
+    | [x'], e, hc =>
+      match M, hM, hc, e with
+      | [], _, hc, _ => simp at hc
+      | [_], _, hc, _ => simp at hc
+      | y' :: z' :: V, hM, hc, e =>
+        simp only [List.cons_append, List.nil_append, List.cons.injEq] at e
+        obtain ⟨rfl, rfl, rfl, rfl⟩ := e
+        refine ih (args x) (z :: (y ∙ z) :: V) (by simp [st]) ?_ ?_
+        · intro v hv
+          simp only [List.mem_cons] at hv
+          rcases hv with rfl | rfl | hv
+          · exact hM _ (by simp)
+          · exact app (hM _ (by simp))
+          · exact hM _ (by simp [hv])
+        · rcases hc with hc | hc
+          · exact .inl (by simpa using hc)
+          · exact .inr ⟨by simp, by rw [hx]; exact fun hs => hc.2 (.app l hs)⟩
+    | [x', y'], e, hc =>
+      match M, hM, hc, e with
+      | [], _, hc, _ => simp at hc
+      | z' :: V, hM, hc, e =>
+        simp only [List.cons_append, List.nil_append, List.cons.injEq] at e
+        obtain ⟨rfl, rfl, rfl, rfl⟩ := e
+        refine ih (args x) (z :: (y ∙ z) :: V) (by simp [st]) ?_ (.inl ?_)
+        · intro v hv
+          simp only [List.mem_cons] at hv
+          rcases hv with rfl | rfl | hv
+          · exact hM _ (by simp)
+          · exact app (hM _ (by simp))
+          · exact hM _ (by simp [hv])
+        · simp only [List.length_cons] at hc ⊢; omega
+    | x' :: y' :: z' :: E, e, hc =>
+      simp only [List.cons_append, List.cons.injEq] at e
+      obtain ⟨rfl, rfl, rfl, rfl⟩ := e
+      refine ih (args x ++ z :: (y ∙ z) :: E) M (by simp [st]) hM ?_
+      refine hc.imp id fun h => ⟨h.1, ?_⟩
+      rw [show ons (.leaf (st x (z :: (y ∙ z) :: (E ++ (M ++ β)))).1) (args x ++ z :: (y ∙ z) :: E) = ons x (z :: (y ∙ z) :: E) from ons_args _ _]
+      intro hs
+      have e2 := ons_args x (z :: (y ∙ z) :: E)
+      rw [← e2] at hs
+      cases hA : args x with
+      | nil => rw [hA] at hs; exact sig_ons2 hs
+      | cons a A =>
+        rw [hA] at hs
+        cases A with
+        | nil => exact sig_ons2 hs
+        | cons b A => exact sig_ons2 hs
+
+/-- **A visitor that is not a tower never takes the slot**, however much of it is run. -/
+theorem slot_never (c N B g : LT) (ρ : List LT) (hg : ¬ Sig g) {hs : List Lf} {s : St} (h : Run hs (after c N B g ρ) s) :
+    ∃ W, s.2 = W ++ (B ∙ g) :: ρ := by
+  refine never_run h (args g) [N ∙ g, c ∙ g ∙ (N ∙ g)] (by simp [after, st]) ?_ (.inr ⟨by simp, ?_⟩)
+  · intro v hv
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
+    rcases hv with rfl | rfl
+    · exact fun h => hg h.arg
+    · exact fun h => hg h.arg.arg
+  · have := ons_args g []
+    rw [List.append_nil] at this
+    rw [show (after c N B g ρ).1 = hd g from rfl, this]; exact hg
+
+/-- A tower takes its third argument after exactly as many steps as it has leaves. -/
+theorem tower_takes {t : LT} (ht : Sig t) : ∀ (a₁ a₂ b : LT) (ρ : List LT), ∃ hs x y,
+    Run hs (st t (a₁ :: a₂ :: b :: ρ)) (st x (b :: (y ∙ b) :: ρ)) ∧ hs.length = (leaves t).length := by
+  induction ht with
+  | S l => exact fun a₁ a₂ b ρ => ⟨_, a₁, a₂, one l a₁ a₂ b ρ, rfl⟩
+  | @app l t _ ih =>
+    intro a₁ a₂ b ρ
+    obtain ⟨hs, x, y, h, e⟩ := ih a₂ (a₁ ∙ a₂) b ρ
+    exact ⟨_, x, y, (one l t a₁ a₂ (b :: ρ)).trans h, by rw [List.length_append, e]; simp only [leaves, List.length_append]⟩
+
+/-- Before that nothing below its two arguments is touched. -/
+theorem tower_waits {t : LT} (ht : Sig t) : ∀ (a₁ a₂ : LT) (β : List LT) {hs : List Lf} {s : St}, Run hs (st t (a₁ :: a₂ :: β)) s →
+    hs.length < (leaves t).length → ∃ W, s.2 = W ++ β := by
+  induction ht with
+  | S l =>
+    intro a₁ a₂ β hs s h hl
+    cases h with
+    | nil _ => exact ⟨[a₁, a₂], rfl⟩
+    | cons _ _ => exact absurd hl (Nat.not_lt.mpr (Nat.succ_le_succ (Nat.zero_le _)))
+  | @app l t _ ih =>
+    intro a₁ a₂ β hs s h hl
+    cases h with
+    | nil _ => exact ⟨[t, a₁, a₂], rfl⟩
+    | cons h1 h2 =>
+      have e : stp (st (.leaf (none, l) ∙ t) (a₁ :: a₂ :: β)) = some (st t (a₂ :: (a₁ ∙ a₂) :: β)) := rfl
+      rw [e] at h1; cases h1
+      exact ih _ _ _ h2 (by simp only [List.length_cons, leaves, List.length_append, List.length_nil] at hl; omega)
+
+theorem app_ne : ∀ (y z : LT), y ∙ z ≠ z
+  | _, .leaf _, h => by cases h
+  | _, .app f a, h => by injection h with _ h2; exact app_ne f a h2
+
+/-- The entry `B g` is no longer in its place above `ρ`. -/
+def Taken (B g : LT) (ρ : List LT) (s : St) : Prop := ¬ ∃ W, s.2 = W ++ (B ∙ g) :: ρ
+
+/-- **When the slot is taken**: only by a tower, and not before as many steps as it has leaves. -/
+theorem slot_when {c N B g : LT} {ρ : List LT} {hs : List Lf} {s : St} (h : Run hs (after c N B g ρ) s) (ht : Taken B g ρ s) :
+    Sig g ∧ (leaves g).length ≤ hs.length := by
+  have hg : Sig g := by
+    have key : ∀ t : LT, Sig t ∨ ¬ Sig t := by
+      intro t
+      induction t with
+      | leaf q => obtain ⟨a, l⟩ := q; cases a with
+        | none => exact .inl (.S l)
+        | some n => exact .inr fun h => nomatch h
+      | app f a _ iha =>
+        cases f with
+        | app _ _ => exact .inr fun h => nomatch h
+        | leaf q => obtain ⟨x, l⟩ := q; cases x with
+          | some n => exact .inr fun h => nomatch h
+          | none => exact iha.imp (.app l) fun h h' => h h'.arg
+    exact (key g).elim id fun hn => absurd (slot_never c N B g ρ hn h) ht
+  exact ⟨hg, Nat.le_of_not_lt fun hl => ht (tower_waits hg _ _ _ h hl)⟩
+
+/-- **A tower takes the slot**, after exactly as many steps as it has leaves. -/
+theorem slot_sig (c N B : LT) {g : LT} (ρ : List LT) (hg : Sig g) : ∃ hs s, Run hs (after c N B g ρ) s ∧
+    hs.length = (leaves g).length ∧ Taken B g ρ s := by
+  obtain ⟨hs, x, y, h, e⟩ := tower_takes hg (N ∙ g) (c ∙ g ∙ (N ∙ g)) (B ∙ g) ρ
+  refine ⟨hs, _, h, e, ?_⟩
+  rintro ⟨W, hW⟩
+  have h1 : args x ++ [B ∙ g] ++ (y ∙ (B ∙ g)) :: ρ = W ++ (B ∙ g) :: ρ := by
+    rw [← hW]; simp only [st, List.append_assoc, List.cons_append, List.nil_append]
+  have h2 := List.append_inj_right' h1 rfl
+  injection h2 with h3 _
+  exact app_ne _ _ h3
+
+/-- **The law of the slot.**  Some run from `L c N` on the slot `B` and the visitor `g` takes the entry `B g` iff `g` is a tower. -/
+theorem slot_iff (c N B g : LT) (ρ : List LT) : (∃ hs s, Run hs (after c N B g ρ) s ∧ Taken B g ρ s) ↔ Sig g :=
+  ⟨fun ⟨_, _, h, ht⟩ => (slot_when h ht).1, fun hg => let ⟨hs, s, h, _, ht⟩ := slot_sig c N B ρ hg; ⟨hs, s, h, ht⟩⟩
+
+/-- A letter `L c N`, and so every number of such letters, is not a tower. -/
+theorem Lt_not_sig (l₁ l₂ l₃ l₄ : Nat) (c N : LT) : ¬ Sig (Lt l₁ l₂ l₃ l₄ c N) := fun h => by cases h with | app _ h => cases h
+
+/-- Neither is a half number `L c N s`. -/
+theorem half_not_sig (l₁ l₂ l₃ l₄ : Nat) (c N s : LT) : ¬ Sig (Lt l₁ l₂ l₃ l₄ c N ∙ s) := fun h => nomatch h
+
+/-- **Below the slot.**  What lies below the slot is untouched until every leaf of `N`, or every leaf of `B`, has been at the
+head.  (It is untouched for ever if `g` is not a tower, by `slot_never`.) -/
 theorem exit_toll (c N B g : LT) (ρ : List LT) {a b : Lf} (ha : a ∈ leaves N) (hb : b ∈ leaves B) {hs : List Lf} {s : St}
     (h : Run hs (after c N B g ρ) s) (hna : a ∉ hs) (hnb : b ∉ hs) : ∃ W, s.2 = W ++ ρ := by
   let p : Lf → Bool := fun x => is a x || is b x
@@ -305,7 +487,7 @@ theorem exit_toll (c N B g : LT) (ρ : List LT) {a b : Lf} (ha : a ∈ leaves N)
   obtain ⟨W, hW, _, _⟩ := blocked h _ e hc hp
   exact ⟨W, hW⟩
 
-/-! ## The same for terms, and the price -/
+/-! ## The same for terms -/
 
 /-- Forget the labels; the unknowns `0` and `1, 2, …` become `K` and `I`, which never act in the runs considered. -/
 def er : LT → Term
@@ -373,66 +555,6 @@ theorem er_lab : ∀ (t : Term) (k : Nat), er (lab k t) = t
   | .I, _ => rfl
   | .app f a, k => by rw [lab, er, er_lab f, er_lab a]
 
-theorem lab_leaves : ∀ (t : Term) (k i : Nat), k ≤ i → i < k + TransferLoop.sz t → ∃ a, (a, i) ∈ leaves (lab k t)
-  | .S, k, i, h, h' => ⟨none, by rw [show i = k by simp only [TransferLoop.sz] at h'; omega]; exact List.mem_singleton.mpr rfl⟩
-  | .K, k, i, h, h' => ⟨some 0, by rw [show i = k by simp only [TransferLoop.sz] at h'; omega]; exact List.mem_singleton.mpr rfl⟩
-  | .I, k, i, h, h' => ⟨some 1, by rw [show i = k by simp only [TransferLoop.sz] at h'; omega]; exact List.mem_singleton.mpr rfl⟩
-  | .app f a, k, i, h, h' => by
-    simp only [TransferLoop.sz] at h'
-    rcases Nat.lt_or_ge i (k + TransferLoop.sz f) with hi | hi
-    · obtain ⟨b, hb⟩ := lab_leaves f k i h hi
-      exact ⟨b, List.mem_append.mpr (.inl hb)⟩
-    · obtain ⟨b, hb⟩ := lab_leaves a (k + TransferLoop.sz f) i hi (by omega)
-      exact ⟨b, List.mem_append.mpr (.inr hb)⟩
-
-/-- A list that contains `0, …, k - 1` has at least `k` entries. -/
-theorem cover : ∀ (k : Nat) (l : List Nat), (∀ i, i < k → i ∈ l) → k ≤ l.length
-  | 0, _, _ => Nat.zero_le _
-  | k + 1, l, h => by
-    have h1 := cover k (l.filter (· != k)) fun i hi =>
-      List.mem_filter.mpr ⟨h i (Nat.lt_succ_of_lt hi), bne_iff_ne.mpr (Nat.ne_of_lt hi)⟩
-    have h2 : ∀ l : List Nat, k ∈ l → (l.filter (· != k)).length < l.length := by
-      intro l
-      induction l with
-      | nil => exact fun h => absurd h List.not_mem_nil
-      | cons a l ih =>
-        intro hk
-        rw [List.filter_cons]
-        have h3 := List.length_filter_le (· != k) l
-        split
-        · rename_i ha
-          rcases List.mem_cons.mp hk with rfl | hk
-          · exact absurd rfl (bne_iff_ne.mp ha)
-          · exact Nat.succ_lt_succ (ih hk)
-        · exact Nat.lt_succ_of_le h3
-    exact Nat.lt_of_le_of_lt h1 (h2 l (h k (Nat.lt_succ_self k)))
-
-/-- **The price of a slot**, counted from the state to which the letter leads: the slot `B g` is not taken before as many head
-steps as `g` has leaves. -/
-theorem price (c N B g : Term) (ρ : List Term) {m : Nat} {v : Term}
-    (h : Hd m (on (g ⬝ (N ⬝ g) ⬝ (c ⬝ g ⬝ (N ⬝ g)) ⬝ (B ⬝ g)) ρ) v) (hv : ∀ u, v ≠ on (u ⬝ (B ⬝ g)) ρ) :
-    TransferLoop.sz g ≤ m := by
-  have em : ∀ ρ : List Term, (ρ.map (lab 0)).map er = ρ := by
-    intro ρ
-    induction ρ with
-    | nil => rfl
-    | cons a ρ ih => rw [List.map_cons, List.map_cons, er_lab, ih]
-  obtain ⟨hs, s, e, hr, rfl⟩ := lift h (after (lab 0 c) (lab 0 N) (lab 0 B) (lab 0 g) (ρ.map (lab 0))) (by
-    rw [after, tm_st]
-    simp only [List.map_cons, er, er_lab, em, List.foldl_cons])
-  have h1 : ∀ i, i < TransferLoop.sz g → i ∈ hs.map Prod.snd := by
-    intro i hi
-    obtain ⟨a, ha⟩ := lab_leaves g 0 i (Nat.zero_le i) (by omega)
-    by_cases hm : (a, i) ∈ hs
-    · exact List.mem_map.mpr ⟨_, hm, rfl⟩
-    · obtain ⟨W, hW⟩ := toll _ _ _ _ _ ha hr hm
-      refine absurd ?_ (hv (on (er (.leaf s.1)) (W.map er)))
-      rw [tm, hW, List.map_append, List.map_cons, em, er, er_lab, er_lab]
-      exact List.foldl_append ..
-  have := cover _ _ h1
-  rw [List.length_map, e] at this
-  exact this
-
 theorem cut {n m : Nat} {a b c : Term} (h : Hd n a b) (h' : Hd (n + m) a c) : Hd m b c := by
   induction h with
   | refl _ => exact h'.cast (Nat.zero_add m)
@@ -441,17 +563,53 @@ theorem cut {n m : Nat} {a b c : Term} (h : Hd n a b) (h' : Hd (n + m) a c) : Hd
     cases h' with
     | step h2 _ h3 => rw [h1] at h2; cases h2; exact ih h3
 
-/-- **The price of a slot, from the letter.** -/
-theorem price_letter (c N B g : Term) (ρ : List Term) {m : Nat} {v : Term} (h : Hd (4 + m) (on (Race.L c N ⬝ B ⬝ g) ρ) v)
-    (hv : ∀ u, v ≠ on (u ⬝ (B ⬝ g)) ρ) : TransferLoop.sz g ≤ m :=
-  price c N B g ρ (cut ((Race.letter c N B g).apps ρ) h) hv
+/-- The towers among the terms. -/
+inductive Tower : Term → Prop
+  | S : Tower S
+  | app {t : Term} : Tower t → Tower (S ⬝ t)
+
+theorem tower_of_sig : ∀ {t : Term} {k : Nat}, Sig (lab k t) → Tower t
+  | .S, _, _ => .S
+  | .K, _, h => nomatch h
+  | .I, _, h => nomatch h
+  | .app .S a, _, h => .app (tower_of_sig (t := a) h.arg)
+  | .app .K _, _, h => nomatch h
+  | .app .I _, _, h => nomatch h
+  | .app (.app _ _) _, _, h => nomatch h
+
+theorem leaves_lab : ∀ (t : Term) (k : Nat), (leaves (lab k t)).length = TransferLoop.sz t
+  | .S, _ => rfl
+  | .K, _ => rfl
+  | .I, _ => rfl
+  | .app f a, k => by rw [lab, leaves, List.length_append, leaves_lab f, leaves_lab a]; rfl
+
+/-- **The law for terms**, from the letter on: in a head run in which only `S` is contracted (`K` and `I` are inert), if the entry
+`B g` is not in its place after `4 + m` steps, then `g` is one of `S`, `S S`, `S (S S)`, … and has at most `m` leaves. -/
+theorem slot_term (c N B g : Term) (ρ : List Term) {m : Nat} {v : Term} (h : Hd (4 + m) (on (Race.L c N ⬝ B ⬝ g) ρ) v)
+    (hv : ∀ u, v ≠ on (u ⬝ (B ⬝ g)) ρ) : Tower g ∧ TransferLoop.sz g ≤ m := by
+  have em : ∀ ρ : List Term, (ρ.map (lab 0)).map er = ρ := by
+    intro ρ
+    induction ρ with
+    | nil => rfl
+    | cons a ρ ih => rw [List.map_cons, List.map_cons, er_lab, ih]
+  obtain ⟨hs, s, e, hr, rfl⟩ := lift (cut ((Race.letter c N B g).apps ρ) h)
+    (after (lab 0 c) (lab 0 N) (lab 0 B) (lab 0 g) (ρ.map (lab 0))) (by
+      rw [after, tm_st]
+      simp only [List.map_cons, er, er_lab, em, List.foldl_cons])
+  have ht : Taken (lab 0 B) (lab 0 g) (ρ.map (lab 0)) s := by
+    rintro ⟨W, hW⟩
+    refine hv (on (er (.leaf s.1)) (W.map er)) ?_
+    rw [tm, hW, List.map_append, List.map_cons, em, er, er_lab, er_lab]
+    exact List.foldl_append ..
+  obtain ⟨h1, h2⟩ := slot_when hr ht
+  rw [leaves_lab, e] at h2
+  exact ⟨tower_of_sig h1, h2⟩
+
+/-- If `K` may act this fails: for `g = K K D` and `N = K I` the term `B g` is at the head after four steps, for every `D`. -/
+theorem K_passes (c B D : Term) : _root_.iter 4 (K ⬝ K ⬝ D ⬝ (K ⬝ I ⬝ (K ⬝ K ⬝ D)) ⬝ (c ⬝ (K ⬝ K ⬝ D) ⬝ (K ⬝ I ⬝ (K ⬝ K ⬝ D))) ⬝
+    (B ⬝ (K ⬝ K ⬝ D))) = some (B ⬝ (K ⬝ K ⬝ D)) := rfl
 
 /-! ## Which handlers let the third entry through -/
-
-/-- `S`, `S S`, `S (S S)`, …. -/
-inductive Sig : LT → Prop
-  | S (l : Nat) : Sig (.leaf (none, l))
-  | app (l : Nat) {t : LT} : Sig t → Sig (.leaf (none, l) ∙ t)
 
 theorem two_closed {p : Lf → Bool} {β : List LT} {hs : List Lf} {s s' : St} (h : Run hs s s') : ∀ (E : List LT) (a : LT) (M : List LT),
     s.2 = E ++ a :: M ++ β → (∀ v ∈ E, has p v = false) → 2 ≤ E.length → has p a = true → 1 ≤ cnt p M →
@@ -508,7 +666,7 @@ theorem sig_blocks {p : Lf → Bool} {β : List LT} : ∀ (t : LT), has p t = fa
       (by rw [cnt_cons, h₂, cnt_nil, Bool.toNat_true]; omega) hp
 
 /-- **A handler in `Sig` takes it**: the run comes to a state in which `b` is the third argument of `S`, and only leaves of `t` have
-been at the head. -/
+been at the head.  (Taken, not yet at the head.) -/
 theorem sig_takes {t : LT} (ht : Sig t) : ∀ (a₁ a₂ b : LT) (ρ : List LT), ∃ hs l x y,
     Run hs (st t (a₁ :: a₂ :: b :: ρ)) ((none, l), x :: y :: b :: ρ) ∧ (∀ q ∈ hs, q ∈ leaves t) ∧ (none, l) ∈ leaves t := by
   induction ht with
@@ -522,11 +680,12 @@ theorem sig_takes {t : LT} (ht : Sig t) : ∀ (a₁ a₂ b : LT) (ρ : List LT),
     · exact List.mem_append.mpr (.inl (List.mem_singleton.mpr rfl))
     · exact List.mem_append.mpr (.inr (h1 q hq))
 
-/-- **The toll depends on the letter.**  The letter `S (S S N)` lets the visitor `S S D` pass its slot, `D` never at the head. -/
+/-- **The law depends on the letter.**  With the letter `S (S S N)` the visitor `S S D` brings the slot `B` to the head, and `D` has
+not been at the head up to then. -/
 theorem free_first (N B D : Term) : ∃ q, Hd 5 (S ⬝ (S ⬝ S ⬝ N) ⬝ B ⬝ (S ⬝ S ⬝ D)) (B ⬝ (S ⬝ S ⬝ D) ⬝ q ⬝ (D ⬝ (B ⬝ (S ⬝ S ⬝ D)) ⬝ q)) :=
   ⟨_, .of_runH rfl⟩
 
-/-- With the slot in second place, `S (S S D)` takes it, `D` never at the head. -/
+/-- With the slot in second place, `S (S S D)` brings it to the head, and `D` has not been at the head up to then. -/
 theorem free_second (e b D : Term) : Hd 3 (S ⬝ (S ⬝ S ⬝ D) ⬝ e ⬝ b) (b ⬝ (e ⬝ b) ⬝ (D ⬝ b ⬝ (e ⬝ b))) := .of_runH rfl
 
 /-! ## A number's rest is an opaque argument -/
@@ -722,16 +881,9 @@ theorem sealed_hd {x z h : Nat} {t : LT} (ht : Sealed x z h t) : (hd t).1 ≠ so
   | base => exact fun h => nomatch h
   | slot => exact fun h => nomatch h
 
-/-- `t` applied to the list `r`. -/
-def ons (t : LT) (r : List LT) : LT := r.foldl LT.app t
-
 theorem st_ons : ∀ (r : List LT) (t : LT), st (ons t r) [] = st t r
   | [], _ => rfl
   | a :: r, t => by rw [ons, List.foldl_cons]; exact (st_ons r (t ∙ a)).trans (st_app t a r)
-
-theorem ons_args : ∀ (t : LT) (r : List LT), ons (.leaf (hd t)) (args t ++ r) = ons t r
-  | .leaf _, _ => rfl
-  | .app f a, r => by rw [hd, args, List.append_assoc, ons_args f]; rfl
 
 theorem sealed_ons {x z h : Nat} : ∀ {r : List LT} {t : LT}, Sealed x z h t → (∀ v ∈ r, Sealed x z h v) → Sealed x z h (ons t r)
   | [], _, ht, _ => ht
@@ -901,11 +1053,20 @@ theorem sealed_run {x z h : Nat} (hxz : x ≠ z) (hxh : x ≠ h) : ∀ (n : Nat)
                 simp only [has, hhd, Bool.or_true, Bool.toNat_true]
                 omega
 
-/-- **An unknown in a slot never gets `h`.**  If all `x` in `t` are sealed and the head run of `t` brings `x` to the head (so neither
+/-- **An unknown in a slot does not get `h` as its first argument.**  If all `x` in `t` are sealed and the head run of `t` brings `x` to the head (so neither
 `z` nor `h` came before), the first argument of `x` does not contain `h`. -/
 theorem sealed_unknown {x z h : Nat} (hxz : x ≠ z) (hxh : x ≠ h) {t : LT} (ht : Sealed x z h t) {hs : List Lf} {l : Nat} {b : LT}
     {r : List LT} (hr : Run hs (st t []) ((some x, l), b :: r)) : has (un h) b = false :=
   sealed_run hxz hxh hs.length (W := args t) (β := []) (Nat.le_refl _) hr rfl
     (by have := ons_args t []; rw [List.append_nil] at this; rw [this]; exact ht) (.inl rfl) b r rfl
+
+/-- The unknowns `0, 1, 2, 9` are `x, z, h, c`: the term `L c (L c (S z)) x S h`. -/
+def late : LT := Lt 0 0 0 0 (var 9) (Lt 0 0 0 0 (var 9) (.leaf (none, 0) ∙ var 1)) ∙ var 0 ∙ .leaf (none, 0) ∙ var 2
+
+/-- **Only the first argument.**  In `late` every `x` is sealed, and after nine steps `x` is at the head with `h` as its sixth
+argument; neither `z` nor `h` has been at the head. -/
+theorem later_argument : Sealed 0 1 2 late ∧ ∃ hs a b c d e, hs.length = 9 ∧ Run hs (st late []) ((some 0, 0), [a, b, c, d, e, var 2]) :=
+  ⟨.app (.app (.slot 0 0 0 0 (sealed_free rfl) (sealed_free rfl) rfl rfl rfl rfl) (sealed_free rfl)) (sealed_free rfl),
+    _, _, _, _, _, _, rfl, .cons rfl (.cons rfl (.cons rfl (.cons rfl (.cons rfl (.cons rfl (.cons rfl (.cons rfl (.cons rfl (.nil _)))))))))⟩
 
 end SlotToll
