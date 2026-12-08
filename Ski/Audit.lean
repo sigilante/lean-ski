@@ -2485,9 +2485,9 @@ open Ski.Audit
 /-- info: 'Fold.two_letters' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Fold.two_letters
 
--- UNIV-P4-FEEDBACK §67: the unit S (S N g), a numeral with a running result; it builds a tape and starts the reader on it, with the switch and the mixed programs
+-- UNIV-P4-FEEDBACK §67: the unit S (S N g), a numeral with a running result; it builds a tape and starts the reader on it, with the switch and the mixed programs (first arrivals of K pinned); it builds a register of Fold and runs the automaton on it; a countdown
 #audit_clean
-  UnitNum.unit UnitNum.unit_rule UnitNum.num UnitNum.acc UnitNum.prev UnitNum.left UnitNum.left_length UnitNum.tape_snoc UnitNum.acc_eq UnitNum.prev_concat UnitNum.law UnitNum.law_replicate UnitNum.pure_num UnitNum.maker UnitNum.build UnitNum.pure_build UnitNum.start UnitNum.build_read UnitNum.switch_unit UnitNum.mixed_unit UnitNum.firstK_of_hd UnitNum.switch_unit_K UnitNum.flips_replicate UnitNum.bit_flips UnitNum.flips_unit
+  UnitNum.unit UnitNum.unit_rule UnitNum.num UnitNum.acc UnitNum.prev UnitNum.left UnitNum.left_length UnitNum.tape_snoc UnitNum.acc_eq UnitNum.prev_concat UnitNum.law UnitNum.law_replicate UnitNum.pure_num UnitNum.maker UnitNum.build UnitNum.pure_build UnitNum.start UnitNum.build_run UnitNum.build_read UnitNum.firstK_uniq UnitNum.firstK_of_hd UnitNum.build_K UnitNum.switch_unit_K UnitNum.switch_unit UnitNum.pure_mixed UnitNum.mixed_unit_K UnitNum.mixed_unit UnitNum.flips_replicate UnitNum.bit_flips UnitNum.flips_unit_K UnitNum.flips_unit UnitNum.hdS_form UnitNum.hd_prefix UnitNum.ambiguous_S UnitNum.unit_eq_node UnitNum.starter UnitNum.starter_rule UnitNum.makes UnitNum.makes_starts UnitNum.regCells UnitNum.regCells_length UnitNum.reg_tape UnitNum.regNum UnitNum.makes_reg UnitNum.fold_unit UnitNum.count_unit UnitNum.count_unit_K UnitNum.pure_starter UnitNum.pure_regCells UnitNum.pure_regNum UnitNum.downCells UnitNum.downCells_length UnitNum.down UnitNum.downs UnitNum.downNum UnitNum.down_unit UnitNum.down_unit_K UnitNum.pure_downCells UnitNum.pure_downNum
 
 /-- info: 'UnitNum.law' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UnitNum.law
@@ -2495,17 +2495,44 @@ open Ski.Audit
 /-- info: 'UnitNum.start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UnitNum.start
 
+/-- info: 'UnitNum.switch_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.switch_unit_K
+
 /-- info: 'UnitNum.switch_unit' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UnitNum.switch_unit
+
+/-- info: 'UnitNum.mixed_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.mixed_unit_K
 
 /-- info: 'UnitNum.mixed_unit' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UnitNum.mixed_unit
 
-/-- info: 'UnitNum.switch_unit_K' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms UnitNum.switch_unit_K
+/-- info: 'UnitNum.flips_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.flips_unit_K
 
 /-- info: 'UnitNum.flips_unit' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UnitNum.flips_unit
+
+/-- info: 'UnitNum.ambiguous_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.ambiguous_S
+
+/-- info: 'UnitNum.makes_reg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.makes_reg
+
+/-- info: 'UnitNum.fold_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.fold_unit
+
+/-- info: 'UnitNum.count_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.count_unit
+
+/-- info: 'UnitNum.count_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.count_unit_K
+
+/-- info: 'UnitNum.down_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.down_unit
+
+/-- info: 'UnitNum.down_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.down_unit_K
 
 -- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
 #audit_clean
