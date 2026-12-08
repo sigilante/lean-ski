@@ -393,6 +393,7 @@ import Ski.Register
 import Ski.EvenOdd
 import Ski.RegisterReads
 import Ski.ReturnBase
+import Ski.RightRank
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -5367,6 +5368,10 @@ open Ski.Audit
   ReturnBase.came
   ReturnBase.came_odd
   ReturnBase.came_even
+  ReturnBase.keep_rule
+  ReturnBase.keep
+  ReturnBase.keep_odd
+  ReturnBase.keep_even
 
 /-- info: 'ReturnBase.read_build' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnBase.read_build
@@ -5448,3 +5453,96 @@ open Ski.Audit
 
 /-- info: 'ReturnBase.came_even' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnBase.came_even
+
+/-- info: 'ReturnBase.keep_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.keep_odd
+
+/-- info: 'ReturnBase.keep_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.keep_even
+
+-- RightRank: the right-S rank never grows; each S put on an inert number costs the program one unit of it (UNIV-P4-FEEDBACK §128)
+#audit_clean
+  RightRank.rk
+  RightRank.rk_S
+  RightRank.rk_app
+  RightRank.rk_fun
+  RightRank.rk_arg
+  RightRank.rk_mono
+  RightRank.rk_S3
+  RightRank.St
+  RightRank.St.app
+  RightRank.St.from_app
+  RightRank.St.ne_S
+  RightRank.St.ne_S'
+  RightRank.rk_st
+  RightRank.rk_step
+  RightRank.inner_I
+  RightRank.inner_K
+  RightRank.St.of_step
+  RightRank.rk_hd
+  RightRank.Part
+  RightRank.rk_sub
+  RightRank.Part.on
+  RightRank.Part.entry
+  RightRank.rk_on
+  RightRank.tw
+  RightRank.Mark
+  RightRank.tw_ne_S
+  RightRank.rk_tw
+  RightRank.tw_app
+  RightRank.Cap
+  RightRank.Cap.red
+  RightRank.no_tw
+  RightRank.Cap.st
+  RightRank.Cap.hd
+  RightRank.Cap.part
+  RightRank.part_tw
+  RightRank.Cap.free
+  RightRank.Cap.on
+  RightRank.tw_zero
+  RightRank.cap_start
+  RightRank.price
+  RightRank.first_arg
+  RightRank.inc_pays
+  RightRank.no_inc
+  RightRank.not_part_pure
+  RightRank.up
+  RightRank.up_one
+  RightRank.tw_S
+  RightRank.up_run
+  RightRank.up_ne_S
+  RightRank.rk_up
+  RightRank.up_pure
+
+/-- info: 'RightRank.rk_st' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_st
+
+/-- info: 'RightRank.rk_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_step
+
+/-- info: 'RightRank.rk_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_hd
+
+/-- info: 'RightRank.rk_on' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_on
+
+/-- info: 'RightRank.Cap.st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.Cap.st
+
+/-- info: 'RightRank.price' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.price
+
+/-- info: 'RightRank.first_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.first_arg
+
+/-- info: 'RightRank.inc_pays' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.inc_pays
+
+/-- info: 'RightRank.no_inc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.no_inc
+
+/-- info: 'RightRank.up_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.up_run
+
+/-- info: 'RightRank.rk_up' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.rk_up

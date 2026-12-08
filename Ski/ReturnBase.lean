@@ -32,6 +32,7 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §125, §126; `notes/checks/univ/fb152_goback
 * **A branch on a number that came back.**  Let `A₀` be `T m` (`EvenOdd`) after it came through `n + 1` letters.  `B f h A₀` gives `A₀` two arguments, and the second is lost: `branch_blind`: the side `h` never matters
   (`literal_sees`, `through_blind`: on the literal `T 0` it does).  **But the parity still chooses, between `f` and the base: `came_odd`: for odd `m` it goes to `f A₀ ⋯` in `m + 2 n + 23` steps; `came_even`: for even `m`, zero
   included, to `z A₁ ⋯` in `m + 5 n + 24` steps, with `A₁` the term `f A₀` under `n` layers.**
+  `keep_odd`, `keep_even` (§128): with `S (S S) (S S) h` for `B f h` the same holds with `h (S S h) A₀` for `f A₀`, in as many steps, so `h` is not spent.  The closed loops of §127 and §128 are not here.
 
 **What is new here.**  A closed counter without `vh` whose program stands in the base of the number is not new: `SelfCount.count` has one with 17 leaves, literal numbers, and the number `k` at step `3 k² + k`.  `Register.round_next`
 reads one literal number and keeps a second in a register, with `vh` and states.  New are `read_build` and `go_back` for arbitrary `A`, `f`, `z`, so a word that is built while another is read; a round on numbers that are not literal; and
@@ -616,6 +617,42 @@ theorem came_even (z f h : Term) (n k : Nat) (r : List Term) : ∃ r',
   rw [Nat.zero_add] at e
   rw [e, on_app] at h1
   obtain ⟨s, h2⟩ := kS_rb z (EvenOdd.T (2 * k)) (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k))) n (l ++ r')
+  exact ⟨s, (h1.trans h2).cast (by omega)⟩
+
+/-! ## The same with a program that is not spent
+
+`A = S (S S) (S S)` puts `h (S S h)` in the place of the side `f`, so `h` is called on the number and is still there. -/
+
+theorem keep_rule (h E : Term) : Hd 5 (S ⬝ cc ⬝ cc ⬝ h ⬝ E) (E ⬝ (h ⬝ (cc ⬝ h) ⬝ E) ⬝ (h ⬝ E ⬝ (h ⬝ (cc ⬝ h) ⬝ E))) := .of_runH rfl
+
+theorem keep (z h : Term) (n m : Nat) (r : List Term) : ∃ r', Hd (m + 2 * n + 23) (on (S ⬝ cc ⬝ cc ⬝ h ⬝ built cc z (n + 1) (EvenOdd.T m)) r)
+    (on (EvenOdd.y (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T m))
+      (S ⬝ rb cc z n ⬝ EvenOdd.T m ⬝ (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T m))) m) r') := by
+  obtain ⟨l, _, h2⟩ := through_two z n (EvenOdd.T m) (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T m)) (_ :: r)
+  obtain ⟨t, s, h3⟩ := EvenOdd.tower_run m _ _ (l ++ _ :: r)
+  obtain ⟨r', h4⟩ := runs _ t s
+  exact ⟨_ :: _ :: r', (((((keep_rule h (built cc z (n + 1) (EvenOdd.T m))).apps r).trans h2).trans h3).trans h4).cast (by omega)⟩
+
+/-- **Odd: `h` is called with itself and the number that came back.** -/
+theorem keep_odd (z h : Term) (n k : Nat) (r : List Term) : ∃ r',
+    Hd (2 * k + 1 + 2 * n + 23) (on (S ⬝ cc ⬝ cc ⬝ h ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1))) r)
+      (on (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1))) r') := by
+  obtain ⟨r', h1⟩ := keep z h n (2 * k + 1) r
+  obtain ⟨l, e⟩ := EvenOdd.y_odd (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1)))
+    (S ⬝ rb cc z n ⬝ EvenOdd.T (2 * k + 1) ⬝ (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1)))) k
+  rw [e, on_app] at h1
+  exact ⟨_ :: (l ++ r'), h1⟩
+
+/-- **Even, zero included: the base `z` is called**, with the same call of `h` as data, under `n` layers. -/
+theorem keep_even (z h : Term) (n k : Nat) (r : List Term) : ∃ r',
+    Hd (2 * k + 5 * n + 24) (on (S ⬝ cc ⬝ cc ⬝ h ⬝ built cc z (n + 1) (EvenOdd.T (2 * k))) r)
+      (on (z ⬝ built cc z n (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T (2 * k)))) r') := by
+  obtain ⟨r', h1⟩ := keep z h n (2 * k) r
+  obtain ⟨l, e⟩ := EvenOdd.y_front (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T (2 * k)))
+    (S ⬝ rb cc z n ⬝ EvenOdd.T (2 * k) ⬝ (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T (2 * k)))) 0 k
+  rw [Nat.zero_add] at e
+  rw [e, on_app] at h1
+  obtain ⟨s, h2⟩ := kS_rb z (EvenOdd.T (2 * k)) (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (EvenOdd.T (2 * k))) n (l ++ r')
   exact ⟨s, (h1.trans h2).cast (by omega)⟩
 
 end ReturnBase
