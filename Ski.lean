@@ -208,6 +208,7 @@ import Ski.OwnRacer
 import Ski.OneUnknown
 import Ski.SelfStop
 import Ski.CodedLetter
+import Ski.Handover
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono

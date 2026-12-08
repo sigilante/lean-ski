@@ -400,6 +400,7 @@ import Ski.OwnRacer
 import Ski.OneUnknown
 import Ski.SelfStop
 import Ski.CodedLetter
+import Ski.Handover
 import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono
@@ -6250,3 +6251,105 @@ open Ski.Audit
 
 /-- info: 'CodedLetter.written_drives' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CodedLetter.written_drives
+
+-- Handover: the written word becomes the next base in one run; what stands in the place of tau; the base that comes back through the word (UNIV-P4-FEEDBACK §134, §136)
+#audit_clean
+  Handover.hb
+  Handover.hand
+  Handover.first_call
+  Handover.drives_mid
+  Handover.mem_front
+  Handover.selects
+  Handover.cw_append
+  Handover.codes_append
+  Handover.codes_rep
+  Handover.not_last
+  Handover.one_run
+  Handover.serves
+  Handover.to_base
+  Handover.seat
+  Handover.unt
+  Handover.unt_on
+  Handover.Log
+  Handover.lb
+  Handover.lb_unt
+  Handover.lb_hdS
+  Handover.lb_step
+  Handover.lb_hd
+  Handover.Log.er
+  Handover.tail1
+  Handover.ats
+  Handover.one_tau
+  Handover.mk
+  Handover.Ok
+  Handover.mk_red
+  Handover.mk_st
+  Handover.Ok.st
+  Handover.Ok.hd
+  Handover.ok_free
+  Handover.Ok.part
+  Handover.no_bare
+  Handover.ff
+  Handover.Wr
+  Handover.Db
+  Handover.write_D
+  Handover.layer
+  Handover.reach
+  Handover.supply
+  Handover.be
+  Handover.be_rule
+  Handover.cycle
+  Handover.cycles
+  Handover.closed
+  Handover.bts
+  Handover.one_be
+  Handover.be_er
+  Handover.calls_base
+
+/-- info: 'Handover.hand' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.hand
+
+/-- info: 'Handover.first_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.first_call
+
+/-- info: 'Handover.drives_mid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.drives_mid
+
+/-- info: 'Handover.selects' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.selects
+
+/-- info: 'Handover.one_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_run
+
+/-- info: 'Handover.serves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.serves
+
+/-- info: 'Handover.seat' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.seat
+
+/-- info: 'Handover.Log.er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.Log.er
+
+/-- info: 'Handover.one_tau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_tau
+
+/-- info: 'Handover.no_bare' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.no_bare
+
+/-- info: 'Handover.supply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.supply
+
+/-- info: 'Handover.cycles' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.cycles
+
+/-- info: 'Handover.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.closed
+
+/-- info: 'Handover.one_be' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_be
+
+/-- info: 'Handover.be_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.be_er
+
+/-- info: 'Handover.calls_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.calls_base
