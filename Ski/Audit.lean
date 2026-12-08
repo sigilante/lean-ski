@@ -388,6 +388,7 @@ import Ski.RaceRound
 import Ski.OpenLetter
 import Ski.SelfWrite
 import Ski.Travel
+import Ski.Register
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -4796,3 +4797,120 @@ open Ski.Audit
 
 /-- info: 'Travel.no_letter' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Travel.no_letter
+
+-- Register: a number on its own successor, two numbers (UNIV-P4-FEEDBACK §123)
+#audit_clean
+  Register.Wv
+  Register.Wr
+  Register.Wv.cast
+  Register.Wr.cast
+  Register.Wv.v
+  Register.Wv.hat
+  Register.drop
+  Register.Wv.body
+  Register.Wr.body
+  Register.num
+  Register.to_letter
+  Register.to_base
+  Register.Calls
+  Register.Calls.hd
+  Register.Calls.cast
+  Register.Calls.trans
+  Register.calls_round
+  Register.wd
+  Register.tri
+  Register.calls_loop
+  Register.start_base
+  Register.wd_long
+  Register.wd_not_periodic
+  Register.p
+  Register.N
+  Register.N_zero
+  Register.N_succ
+  Register.letter_vh
+  Register.base_vh
+  Register.round_any
+  Register.round_two
+  Register.round_next
+  Register.calls_count
+  Register.count
+  Register.pure_vh
+  Register.count_closed
+  Register.letter_body
+  Register.letter_Q
+  Register.be
+  Register.a
+  Register.two_letter
+  Register.two_base
+  Register.two_letters
+  Register.two_round
+  Register.tri_up
+  Register.two_count
+  Register.Kn
+  Register.Kn_cost
+  Register.two_numbers
+  Register.two_endless
+  Register.for_b
+
+/-- info: 'Register.drop' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.drop
+
+/-- info: 'Register.Wv.body' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.Wv.body
+
+/-- info: 'Register.letter_vh' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.letter_vh
+
+/-- info: 'Register.base_vh' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.base_vh
+
+/-- info: 'Register.round_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.round_any
+
+/-- info: 'Register.round_next' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.round_next
+
+/-- info: 'Register.calls_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.calls_round
+
+/-- info: 'Register.calls_loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.calls_loop
+
+/-- info: 'Register.calls_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.calls_count
+
+/-- info: 'Register.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.count
+
+/-- info: 'Register.count_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.count_closed
+
+/-- info: 'Register.wd_not_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.wd_not_periodic
+
+/-- info: 'Register.letter_body' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.letter_body
+
+/-- info: 'Register.letter_Q' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.letter_Q
+
+/-- info: 'Register.two_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.two_letter
+
+/-- info: 'Register.two_base' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.two_base
+
+/-- info: 'Register.two_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_round
+
+/-- info: 'Register.two_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_count
+
+/-- info: 'Register.Kn_cost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.Kn_cost
+
+/-- info: 'Register.two_numbers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_numbers
+
+/-- info: 'Register.for_b' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.for_b
