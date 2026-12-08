@@ -201,6 +201,7 @@ import Ski.Register
 import Ski.EvenOdd
 import Ski.RegisterReads
 import Ski.ReturnBase
+import Ski.BranchReturn
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead

@@ -393,6 +393,7 @@ import Ski.Register
 import Ski.EvenOdd
 import Ski.RegisterReads
 import Ski.ReturnBase
+import Ski.BranchReturn
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -5394,3 +5395,151 @@ open Ski.Audit
 
 /-- info: 'ReturnBase.third_waits' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnBase.third_waits
+
+-- BranchReturn: a loop that decides by the parity of a kept number in every round; S is the only letter that changes sides (UNIV-P4-FEEDBACK §127)
+#audit_clean
+  BranchReturn.A
+  BranchReturn.A_rule
+  BranchReturn.both_run
+  BranchReturn.both_odd
+  BranchReturn.both_even
+  BranchReturn.xs
+  BranchReturn.x
+  BranchReturn.fold
+  BranchReturn.carry_down
+  BranchReturn.carry
+  BranchReturn.L
+  BranchReturn.em
+  BranchReturn.er
+  BranchReturn.sH
+  BranchReturn.dH
+  BranchReturn.Run
+  BranchReturn.dH_app
+  BranchReturn.dH_inv
+  BranchReturn.sH_app
+  BranchReturn.sH_inv
+  BranchReturn.excl
+  BranchReturn.Run.trans
+  BranchReturn.Run.cast
+  BranchReturn.Run.det
+  BranchReturn.ons
+  BranchReturn.Run.app
+  BranchReturn.Run.apps
+  BranchReturn.er_em
+  BranchReturn.er_s
+  BranchReturn.er_d
+  BranchReturn.Run.er
+  BranchReturn.er_ons
+  BranchReturn.od
+  BranchReturn.od_iff
+  BranchReturn.lE
+  BranchReturn.lx
+  BranchReturn.lO
+  BranchReturn.lpick
+  BranchReturn.lA_rule
+  BranchReturn.lfold
+  BranchReturn.even_side
+  BranchReturn.cl
+  BranchReturn.ct
+  BranchReturn.choose
+  BranchReturn.rep
+  BranchReturn.down
+  BranchReturn.rt
+  BranchReturn.lg
+  BranchReturn.rep_one
+  BranchReturn.rep_nil
+  BranchReturn.rt_odd
+  BranchReturn.od_even
+  BranchReturn.rt_even
+  BranchReturn.lround
+  BranchReturn.er_E
+  BranchReturn.er_x
+  BranchReturn.er_c
+  BranchReturn.round
+  BranchReturn.tt
+  BranchReturn.lw
+  BranchReturn.tt_long
+  BranchReturn.loop
+  BranchReturn.loop_closed
+  BranchReturn.lloop
+  BranchReturn.er_start
+  BranchReturn.log_only
+  BranchReturn.hasA
+  BranchReturn.hasA_em
+  BranchReturn.hasA_x
+  BranchReturn.lx_ne
+  BranchReturn.lw_odd
+  BranchReturn.odd_never
+  BranchReturn.even_calls
+  BranchReturn.itr
+  BranchReturn.nK_itr
+  BranchReturn.nt_app
+  BranchReturn.nt_I
+  BranchReturn.nt_K
+  BranchReturn.no_second
+  BranchReturn.tower_Pt
+  BranchReturn.tower_tail
+  BranchReturn.sides_tail
+  BranchReturn.pass
+  BranchReturn.both_first
+  BranchReturn.only_S_tower
+  BranchReturn.only_S
+  BranchReturn.T_itr
+  BranchReturn.T_sides
+
+/-- info: 'BranchReturn.A_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BranchReturn.A_rule
+
+/-- info: 'BranchReturn.both_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.both_odd
+
+/-- info: 'BranchReturn.both_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.both_even
+
+/-- info: 'BranchReturn.fold' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BranchReturn.fold
+
+/-- info: 'BranchReturn.carry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.carry
+
+/-- info: 'BranchReturn.lround' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.lround
+
+/-- info: 'BranchReturn.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.round
+
+/-- info: 'BranchReturn.rt_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.rt_odd
+
+/-- info: 'BranchReturn.rt_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.rt_even
+
+/-- info: 'BranchReturn.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.loop
+
+/-- info: 'BranchReturn.loop_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.loop_closed
+
+/-- info: 'BranchReturn.log_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.log_only
+
+/-- info: 'BranchReturn.odd_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.odd_never
+
+/-- info: 'BranchReturn.even_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.even_calls
+
+/-- info: 'BranchReturn.Run.er' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.Run.er
+
+/-- info: 'BranchReturn.no_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.no_second
+
+/-- info: 'BranchReturn.only_S_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.only_S_tower
+
+/-- info: 'BranchReturn.only_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.only_S
+
+/-- info: 'BranchReturn.T_sides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.T_sides
