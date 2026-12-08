@@ -404,6 +404,7 @@ import Ski.SameCopy
 import Ski.PushPop
 import Ski.OldestFirst
 import Ski.ReadReturn
+import Ski.Launch
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7027,3 +7028,126 @@ open Ski.Audit
 
 /-- info: 'ReadReturn.behind_ly' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReadReturn.behind_ly
+
+-- Launch: the program starts its number on a packet from which the top symbol is read; the answer returns to the program; a decision by the top symbol; given words with a true rest (UNIV-P4-FEEDBACK §143)
+#audit_clean
+  Launch.T3
+  Launch.F1
+  Launch.F1_pure
+  Launch.Z1
+  Launch.L1_launch
+  Launch.L1_good
+  Launch.L1_free
+  Launch.bt2
+  Launch.pk2
+  Launch.F2
+  Launch.F2_pure
+  Launch.start
+  Launch.bottom
+  Launch.launch
+  Launch.visit
+  Launch.read_sym
+  Launch.hh
+  Launch.tx
+  Launch.xi
+  Launch.gx
+  Launch.xi_rule
+  Launch.xi_fall
+  Launch.xi_falls
+  Launch.nu_xi
+  Launch.px
+  Launch.push_rule
+  Launch.xi_read
+  Launch.read_top
+  Launch.c0
+  Launch.c1
+  Launch.codes_size
+  Launch.a0
+  Launch.a1
+  Launch.ret0
+  Launch.ret1
+  Launch.code
+  Launch.ans
+  Launch.answer
+  Launch.dec
+  Launch.dec1
+  Launch.dec0_in
+  Launch.dec0_out
+  Launch.decide1
+  Launch.decide0
+  Launch.wd
+  Launch.nu_wd
+  Launch.launch_wd
+  Launch.decides
+  Launch.Top
+  Launch.top_stops
+  Launch.wd_SK
+  Launch.top_SK
+  Launch.lq
+  Launch.pi
+  Launch.pi_rule
+  Launch.pi_falls
+  Launch.nu_pi
+  Launch.er
+  Launch.rest_free
+  Launch.pi_call
+  Launch.pi_read
+  Launch.skip
+  Launch.skip_size
+  Launch.skip_rule
+  Launch.nu_skips
+  Launch.skips
+
+/-- info: 'Launch.F1_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Launch.F1_pure
+
+/-- info: 'Launch.L1_launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.L1_launch
+
+/-- info: 'Launch.L1_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.L1_good
+
+/-- info: 'Launch.launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.launch
+
+/-- info: 'Launch.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.visit
+
+/-- info: 'Launch.read_sym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.read_sym
+
+/-- info: 'Launch.push_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.push_rule
+
+/-- info: 'Launch.read_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.read_top
+
+/-- info: 'Launch.answer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.answer
+
+/-- info: 'Launch.decide0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.decide0
+
+/-- info: 'Launch.decide1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.decide1
+
+/-- info: 'Launch.launch_wd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.launch_wd
+
+/-- info: 'Launch.decides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.decides
+
+/-- info: 'Launch.top_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.top_stops
+
+/-- info: 'Launch.top_SK' does not depend on any axioms -/
+#guard_msgs in #print axioms Launch.top_SK
+
+/-- info: 'Launch.rest_free' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.rest_free
+
+/-- info: 'Launch.pi_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.pi_read
+
+/-- info: 'Launch.skips' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.skips
