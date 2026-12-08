@@ -190,6 +190,7 @@ import Ski.Divide
 import Ski.HeadTypes
 import Ski.SlotToll
 import Ski.Forget
+import Ski.SelfCount
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift

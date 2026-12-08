@@ -382,6 +382,7 @@ import Ski.Divide
 import Ski.HeadTypes
 import Ski.SlotToll
 import Ski.Forget
+import Ski.SelfCount
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3972,3 +3973,103 @@ open Ski.Audit
 
 /-- info: 'Forget.not_dvd' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Forget.not_dvd
+-- UNIV-P4-FEEDBACK §101: a number run on its own successor; the rest toll: only S and S S climb two letters
+#audit_clean
+  SelfCount.nm
+  SelfCount.nm_shift
+  SelfCount.nm_add
+  SelfCount.sz_nm
+  SelfCount.nm_inj
+  SelfCount.letter
+  SelfCount.pass
+  SelfCount.pass_SS
+  SelfCount.pass_code
+  SelfCount.q
+  SelfCount.q_push
+  SelfCount.turn
+  SelfCount.U
+  SelfCount.U_rule
+  SelfCount.us
+  SelfCount.add
+  SelfCount.bs
+  SelfCount.round
+  SelfCount.rounds
+  SelfCount.count
+  SelfCount.endless
+  SelfCount.pure_q
+  SelfCount.pure_start
+  SelfCount.seventeen
+  SelfCount.block
+  SelfCount.climb_S
+  SelfCount.climb_SS
+  SelfCount.Quiet
+  SelfCount.quiet_step
+  SelfCount.quiet_none
+  SelfCount.quiet_at
+  SelfCount.Fr
+  SelfCount.Gd
+  SelfCount.fr_hd
+  SelfCount.fr_app
+  SelfCount.gd_right
+  SelfCount.gd_left
+  SelfCount.quiet_three
+  SelfCount.cnt_gd
+  SelfCount.quiet_app3
+  SelfCount.quiet_good2
+  SelfCount.quiet_two
+  SelfCount.quiet_sig
+  SelfCount.sig_or
+  SelfCount.Ap
+  SelfCount.Bp
+  SelfCount.Ap.good
+  SelfCount.Bp.good
+  SelfCount.quiet_A
+  SelfCount.quiet_Ap
+  SelfCount.quiet_AA
+  SelfCount.quiet_Bp
+  SelfCount.quiet_alt
+  SelfCount.fr_of
+  SelfCount.rest_toll
+  SelfCount.only_two
+
+/-- info: 'SelfCount.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.pass
+
+/-- info: 'SelfCount.pass_SS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.pass_SS
+
+/-- info: 'SelfCount.pass_code' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.pass_code
+
+/-- info: 'SelfCount.turn' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.turn
+
+/-- info: 'SelfCount.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.count
+
+/-- info: 'SelfCount.nm_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.nm_inj
+
+/-- info: 'SelfCount.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.rounds
+
+/-- info: 'SelfCount.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.endless
+
+/-- info: 'SelfCount.add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.add
+
+/-- info: 'SelfCount.block' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.block
+
+/-- info: 'SelfCount.climb_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.climb_S
+
+/-- info: 'SelfCount.climb_SS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.climb_SS
+
+/-- info: 'SelfCount.rest_toll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.rest_toll
+
+/-- info: 'SelfCount.only_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.only_two
