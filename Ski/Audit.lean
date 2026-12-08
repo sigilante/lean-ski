@@ -375,6 +375,7 @@ import Ski.Unit
 import Ski.TransferLoop
 import Ski.NoLetter
 import Ski.Successor
+import Ski.AddrStack
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3103,3 +3104,90 @@ open Ski.Audit
 
 /-- info: 'Successor.again' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Successor.again
+
+-- UNIV-P4-FEEDBACK §79, §80: a stack of addresses: push, look, pop; programs of these, a tape that loops, and the limits
+#audit_clean
+  AddrStack.Go
+  AddrStack.Go.trans
+  AddrStack.on
+  AddrStack.go
+  AddrStack.top
+  AddrStack.Half
+  AddrStack.Rep
+  AddrStack.Half.run
+  AddrStack.Half.of
+  AddrStack.rep_S
+  AddrStack.hd_β
+  AddrStack.land
+  AddrStack.hdl
+  AddrStack.handler
+  AddrStack.rep_push
+  AddrStack.rep_nil
+  AddrStack.INC
+  AddrStack.TEST
+  AddrStack.DEC
+  AddrStack.Go1
+  AddrStack.Go1.of
+  AddrStack.zero
+  AddrStack.inc
+  AddrStack.test
+  AddrStack.dec_start
+  AddrStack.dec
+  AddrStack.dec_nil
+  AddrStack.Op
+  AddrStack.tp
+  AddrStack.Cfg
+  AddrStack.step
+  AddrStack.steps
+  AddrStack.At
+  AddrStack.top_map
+  AddrStack.sim_step
+  AddrStack.sim
+  AddrStack.full
+  AddrStack.run
+  AddrStack.lp
+  AddrStack.lp_steps
+  AddrStack.loop
+  AddrStack.loop_endless
+  AddrStack.incs
+  AddrStack.Inv
+  AddrStack.inv_top
+  AddrStack.inv_step
+  AddrStack.steps_inv
+  AddrStack.depth_le
+  AddrStack.Live
+  AddrStack.live_step
+  AddrStack.dead
+
+/-- info: 'AddrStack.zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AddrStack.zero
+
+/-- info: 'AddrStack.inc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.inc
+
+/-- info: 'AddrStack.test' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.test
+
+/-- info: 'AddrStack.dec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.dec
+
+/-- info: 'AddrStack.dec_nil' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.dec_nil
+
+/-- info: 'AddrStack.sim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.sim
+
+/-- info: 'AddrStack.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.run
+
+/-- info: 'AddrStack.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.loop
+
+/-- info: 'AddrStack.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.loop_endless
+
+/-- info: 'AddrStack.depth_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.depth_le
+
+/-- info: 'AddrStack.dead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.dead

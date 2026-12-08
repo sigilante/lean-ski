@@ -183,6 +183,7 @@ import Ski.Unit
 import Ski.TransferLoop
 import Ski.NoLetter
 import Ski.Successor
+import Ski.AddrStack
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
