@@ -20428,3 +20428,67 @@ open Ski.Audit
 
 /-- info: 'SelfWrite.c_normal' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SelfWrite.c_normal
+-- UNIV-P4-FEEDBACK §80, §81, after review: one term one stack, the loops settle, the tape never ends; two unknown entries
+#audit_clean
+  AddrStack.hdS_on
+  AddrStack.hd_uniq
+  AddrStack.spine
+  AddrStack.spine_on
+  AddrStack.K_inj
+  AddrStack.nil_not
+  AddrStack.half_inj
+  AddrStack.rep_inj
+  AddrStack.pure_tp
+  AddrStack.pure_full
+  AddrStack.shape
+  AddrStack.reach
+  AddrStack.incs_end
+  AddrStack.never_ends
+  AddrStack.tape_never_ends
+  AddrStack.self_steered
+  AddrStack.Chain
+  AddrStack.chain
+  AddrStack.chain_length
+  AddrStack.back_zero
+  AddrStack.settles
+  NoLetter.count_holds_steering
+  NoLetter.no_clean_state
+  NoLetter.Asc
+  NoLetter.ord_step
+  NoLetter.ord_steps
+  NoLetter.ord_closed
+  NoLetter.ord_start
+  NoLetter.ord_sharp
+
+/-- info: 'AddrStack.rep_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AddrStack.rep_inj
+
+/-- info: 'AddrStack.tape_never_ends' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.tape_never_ends
+
+/-- info: 'AddrStack.self_steered' does not depend on any axioms -/
+#guard_msgs in #print axioms AddrStack.self_steered
+
+/-- info: 'AddrStack.back_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.back_zero
+
+/-- info: 'AddrStack.settles' does not depend on any axioms -/
+#guard_msgs in #print axioms AddrStack.settles
+
+/-- info: 'AddrStack.incs_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.incs_end
+
+/-- info: 'AddrStack.pure_full' does not depend on any axioms -/
+#guard_msgs in #print axioms AddrStack.pure_full
+
+/-- info: 'NoLetter.count_holds_steering' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.count_holds_steering
+
+/-- info: 'NoLetter.no_clean_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.no_clean_state
+
+/-- info: 'NoLetter.ord_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.ord_steps
+
+/-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoLetter.ord_start
