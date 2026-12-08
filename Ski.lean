@@ -186,6 +186,7 @@ import Ski.Successor
 import Ski.AddrStack
 import Ski.SteeredLoop
 import Ski.Race
+import Ski.Divide
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift

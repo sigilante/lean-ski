@@ -378,6 +378,7 @@ import Ski.Successor
 import Ski.AddrStack
 import Ski.SteeredLoop
 import Ski.Race
+import Ski.Divide
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3435,3 +3436,72 @@ open Ski.Audit
 
 /-- info: 'Race.forms' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Race.forms
+
+-- UNIV-P4-FEEDBACK §91: a race that restores the shorter number; the marker comes to the head iff k + 1 divides l + 1
+#audit_clean
+  Divide.uu
+  Divide.uu_tape
+  Divide.U
+  Divide.V
+  Divide.V_drop
+  Divide.restore
+  Divide.full
+  Divide.restore_zero
+  Divide.round
+  Divide.rounds
+  Divide.split
+  Divide.run_dvd
+  Divide.run_not
+  Divide.dvd_iff
+  Divide.at_full
+  Divide.at_half
+  Divide.at_zero
+  Divide.endless_left
+  Divide.Ok
+  Divide.T
+  Divide.yes
+  Divide.no
+  Divide.divides
+  Divide.sk_num'
+  Divide.sk_U
+  Divide.sk_T
+  Divide.divides_stops
+
+/-- info: 'Divide.restore' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Divide.restore
+
+/-- info: 'Divide.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.round
+
+/-- info: 'Divide.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.rounds
+
+/-- info: 'Divide.run_dvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.run_dvd
+
+/-- info: 'Divide.run_not' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.run_not
+
+/-- info: 'Divide.dvd_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.dvd_iff
+
+/-- info: 'Divide.at_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.at_full
+
+/-- info: 'Divide.at_half' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.at_half
+
+/-- info: 'Divide.at_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.at_zero
+
+/-- info: 'Divide.yes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.yes
+
+/-- info: 'Divide.no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.no
+
+/-- info: 'Divide.divides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.divides
+
+/-- info: 'Divide.divides_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.divides_stops
