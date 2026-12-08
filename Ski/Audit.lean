@@ -3360,7 +3360,11 @@ open Ski.Audit
   Race.even
   Race.pure_dd
   Race.pure_num
+  Race.Ch
+  Race.chain_yes
+  Race.chain_no
   Race.chain_iff
+  Race.chain_stops
   Race.Stops
   Race.SK.hdS
   Race.SK.step
@@ -3447,6 +3451,7 @@ open Ski.Audit
   Divide.restore
   Divide.full
   Divide.restore_zero
+  Divide.jump
   Divide.round
   Divide.rounds
   Divide.split
@@ -3458,17 +3463,39 @@ open Ski.Audit
   Divide.at_zero
   Divide.endless_left
   Divide.Ok
-  Divide.T
-  Divide.yes
-  Divide.no
-  Divide.divides
+  Divide.Uk
+  Divide.bK
+  Divide.Tc
+  Divide.pass
+  Divide.pass_jump
+  Divide.pass_end
+  Divide.pass_long
+  Divide.len_Ok
+  Divide.counter_run
+  Divide.counter_no
+  Divide.counter
+  Divide.counter_stops
   Divide.sk_num'
   Divide.sk_U
-  Divide.sk_T
+  Divide.sk_Tc
+  Divide.T
+  Divide.T_eq
+  Divide.pass_div
+  Divide.pass_dvd
+  Divide.divides
   Divide.divides_stops
+  Divide.yes
+  Divide.no
+  Divide.sk_T
+  Divide.sz_num
+  Divide.sz_T
+  Divide.counter_run.short
 
 /-- info: 'Divide.restore' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Divide.restore
+
+/-- info: 'Divide.jump' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.jump
 
 /-- info: 'Divide.round' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Divide.round
@@ -3494,6 +3521,18 @@ open Ski.Audit
 /-- info: 'Divide.at_zero' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Divide.at_zero
 
+/-- info: 'Divide.counter_no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.counter_no
+
+/-- info: 'Divide.counter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.counter
+
+/-- info: 'Divide.counter_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.counter_stops
+
+/-- info: 'Divide.pass_dvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.pass_dvd
+
 /-- info: 'Divide.yes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Divide.yes
 
@@ -3505,3 +3544,9 @@ open Ski.Audit
 
 /-- info: 'Divide.divides_stops' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Divide.divides_stops
+
+/-- info: 'Divide.sz_T' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.sz_T
+
+/-- info: 'Race.chain_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.chain_stops

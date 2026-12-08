@@ -22,13 +22,13 @@ one argument.
   size `l - k` or `k - l - 1` on top.
 
 **No finite table.**  `K` is used only as a marker: it stands for a symbol without a rule, and the run is looked at only
-until `K` first comes to the head (`FirstK`).  Before that every head is `S`, so the rule of `K` is never used
-(`hd_of_firstK`).  `Endless t`: the head run of `t` does not stop, and every term of it has head `S`.
+until `K` first comes to the head (`FirstK`).  For terms built from `S` and `K` every head before that is `S`, so the
+rule of `K` is never used (`hd_of_firstK`).  `Endless t`: the head run of `t` does not stop, and every term of it has head `S`.
 `O = S S S (S S S) (S S S)` has an endless run (`endless_O`, from its block in `HnfS`).
 * `marker_iff`: `K` comes to the head of `A k (B l)` iff `k ≤ l`, for the terms `A k = Lᵏ(K) S`, `B l = Lˡ(O) S`; otherwise
   the run is endless (`marker_no`).
 * `chain_iff`: races chain.  With the number `m` on `K` in the base of the number `k`, the marker comes to the head iff
-  `k + m ≤ l`.
+  `k + m ≤ l`; otherwise the run is endless (`chain_no`), so the run stops iff `k + m ≤ l` (`chain_stops`).
 * `no_table`: let `Q` be a property of terms that holds if `K` comes to the head and fails if the run is endless.  Then no
   map `f` into `{0, …, m - 1}` that is compatible with application decides `Q`.  Here `f` needs to be a homomorphism,
   bounded, and right about `Q` only on the terms built from `S` and `K`. `no_table_K` is the case "`K` comes to the head".
@@ -212,22 +212,38 @@ theorem marker_iff (k l : Nat) : (∃ N, FirstK (A k ⬝ B l) N) ↔ k ≤ l := 
     exact Nat.le_of_not_lt fun h => (marker_no h).not_firstK N hN
   · exact fun h => ⟨_, marker_yes h⟩
 
-/-- **Races chain**: the number `m` on the marker is in the base of the number `k`. -/
-theorem chain_iff (k m l : Nat) : (∃ N, FirstK (num (Sk k) (S ⬝ A m) ⬝ S ⬝ B l) N) ↔ k + m ≤ l := by
+/-- The number `k` with the number `m` on the marker in its base, against `B l`. -/
+def Ch (k m l : Nat) : Term := num (Sk k) (S ⬝ A m) ⬝ S ⬝ B l
+
+theorem chain_yes {k m l : Nat} (h : k + m ≤ l) : ∃ N v, Hd N (Ch k m l) v ∧ hdK v = true := by
   have ek : (Sk k).length = k := List.length_replicate
   have el : (Sk l).length = l := List.length_replicate
   have em : (Sk m).length = m := List.length_replicate
-  rcases Nat.lt_or_ge l k with h | h
-  · obtain ⟨X', r', h1⟩ := race_lt (S ⬝ A m) O (Sk l) (Sk k) (by rw [ek, el]; exact h) S S []
-    exact ⟨fun ⟨N, hN⟩ => absurd hN ((Endless.of_hd h1 (endless_O.apps (_ :: _ :: r'))).not_firstK N), fun h' => absurd h' (by omega)⟩
-  · obtain ⟨X', r', h1⟩ := branch_le (A m) O (Sk k) (Sk l) (by rw [ek, el]; exact h) S S []
+  obtain ⟨X', r', h1⟩ := branch_le (A m) O (Sk k) (Sk l) (by rw [ek, el]; omega) S S []
+  have ed : ((Sk l).drop (Sk k).length).length = l - k := by rw [List.length_drop, ek, el]
+  obtain ⟨B₂, X₂, r₂, h2⟩ := race_le K O (Sk m) ((Sk l).drop (Sk k).length) (by rw [ed, em]; omega) S X' r'
+  exact ⟨_, _, h1.trans h2, hdK_foldl r₂ rfl⟩
+
+theorem chain_no {k m l : Nat} (h : l < k + m) : Endless (Ch k m l) := by
+  have ek : (Sk k).length = k := List.length_replicate
+  have el : (Sk l).length = l := List.length_replicate
+  have em : (Sk m).length = m := List.length_replicate
+  rcases Nat.lt_or_ge l k with h' | h'
+  · obtain ⟨X', r', h1⟩ := race_lt (S ⬝ A m) O (Sk l) (Sk k) (by rw [ek, el]; exact h') S S []
+    exact .of_hd h1 (endless_O.apps (_ :: _ :: r'))
+  · obtain ⟨X', r', h1⟩ := branch_le (A m) O (Sk k) (Sk l) (by rw [ek, el]; exact h') S S []
     have ed : ((Sk l).drop (Sk k).length).length = l - k := by rw [List.length_drop, ek, el]
-    rcases Nat.lt_or_ge (l - k) m with h' | h'
-    · obtain ⟨X₂, r₂, h2⟩ := race_lt K O ((Sk l).drop (Sk k).length) (Sk m) (by rw [ed, em]; exact h') S X' r'
-      exact ⟨fun ⟨N, hN⟩ => absurd hN ((Endless.of_hd (h1.trans h2) (endless_O.apps (_ :: _ :: r₂))).not_firstK N),
-        fun h'' => absurd h'' (by omega)⟩
-    · obtain ⟨B₂, X₂, r₂, h2⟩ := race_le K O (Sk m) ((Sk l).drop (Sk k).length) (by rw [ed, em]; exact h') S X' r'
-      exact ⟨fun _ => by omega, fun _ => ⟨_, UnitNum.firstK_of_hd (h1.trans h2) (hdK_foldl r₂ rfl)⟩⟩
+    obtain ⟨X₂, r₂, h2⟩ := race_lt K O ((Sk l).drop (Sk k).length) (Sk m) (by rw [ed, em]; omega) S X' r'
+    exact .of_hd (h1.trans h2) (endless_O.apps (_ :: _ :: r₂))
+
+/-- **Races chain**: the marker comes to the head iff `k + m ≤ l`. -/
+theorem chain_iff (k m l : Nat) : (∃ N, FirstK (Ch k m l) N) ↔ k + m ≤ l := by
+  constructor
+  · rintro ⟨N, hN⟩
+    exact Nat.le_of_not_lt fun h => (chain_no h).not_firstK N hN
+  · intro h
+    obtain ⟨N, v, h1, hv⟩ := chain_yes h
+    exact ⟨N, UnitNum.firstK_of_hd h1 hv⟩
 
 /-! ## No finite table -/
 
@@ -349,6 +365,14 @@ theorem Endless.not_stops {t : Term} (h : Endless t) : ¬ Stops t := by
   · obtain ⟨w, hw, _⟩ := h (N + 1)
     rw [iter_none hv hn] at hw
     cases hw
+
+/-- `chain_iff` for "the head run stops, with the marker inert". -/
+theorem chain_stops (k m l : Nat) : Stops (Ch k m l) ↔ k + m ≤ l := by
+  constructor
+  · exact fun hS => Nat.le_of_not_lt fun h => (chain_no h).not_stops hS
+  · intro h
+    obtain ⟨N, v, h1, hv⟩ := chain_yes h
+    exact ⟨N, v, h1, .inl hv⟩
 
 /-- **No finite table decides whether the run stops.** -/
 theorem no_table_stops (m : Nat) (f : Term → Nat) (ap : Nat → Nat → Nat) (Acc : Nat → Prop) (hm : ∀ t, SK t → f t < m)
