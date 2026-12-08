@@ -420,6 +420,8 @@ import Ski.CarriedNumber
 import Ski.ReusedLoop
 import Ski.TwoStateLoop
 import Ski.Subtract
+import Ski.CounterTransfer
+import Ski.TakeUnits
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -8756,3 +8758,208 @@ open Ski.Audit
 
 /-- info: 'Subtract.puts_rule' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Subtract.puts_rule
+
+-- CounterTransfer: the transfer loop, with the calls in their order and the exact count (UNIV-P4-FEEDBACK §174, §175)
+#audit_clean
+  CounterTransfer.bt
+  CounterTransfer.en
+  CounterTransfer.m1
+  CounterTransfer.bv
+  CounterTransfer.b1
+  CounterTransfer.pq
+  CounterTransfer.pgm
+  CounterTransfer.op
+  CounterTransfer.qf
+  CounterTransfer.rnd
+  CounterTransfer.lu
+  CounterTransfer.cb
+  CounterTransfer.dt
+  CounterTransfer.pt
+  CounterTransfer.vw
+  CounterTransfer.ut
+  CounterTransfer.closed
+  CounterTransfer.load0
+  CounterTransfer.pk_bv
+  CounterTransfer.pk_b1
+  CounterTransfer.again1
+  CounterTransfer.report1
+  CounterTransfer.open_all
+  CounterTransfer.answer
+  CounterTransfer.led_hl
+  CounterTransfer.led_ut
+  CounterTransfer.en_rule
+  CounterTransfer.put_unit
+  CounterTransfer.Passes
+  CounterTransfer.passes_lu
+  CounterTransfer.passes_bt
+  CounterTransfer.at_unit
+  CounterTransfer.Side
+  CounterTransfer.Pr
+  CounterTransfer.ld
+  CounterTransfer.pf
+  CounterTransfer.side_hl
+  CounterTransfer.side_ut
+  CounterTransfer.Pr.side
+  CounterTransfer.there
+  CounterTransfer.fetch
+  CounterTransfer.opens
+  CounterTransfer.down
+  CounterTransfer.off
+  CounterTransfer.round
+  CounterTransfer.finish
+  CounterTransfer.Sys
+  CounterTransfer.Sys.to
+  CounterTransfer.Sys.pre
+  CounterTransfer.Sys.unit
+  CounterTransfer.Sys.walk
+  CounterTransfer.A
+  CounterTransfer.nu_A
+  CounterTransfer.B
+  CounterTransfer.Sys.walkB
+  CounterTransfer.Start
+  CounterTransfer.te
+  CounterTransfer.te_later
+  CounterTransfer.Sys.transfer
+  CounterTransfer.word
+  CounterTransfer.steps
+  CounterTransfer.rep_true
+  CounterTransfer.Sys.run
+  CounterTransfer.sys_pure
+  CounterTransfer.loop
+  CounterTransfer.Tr
+  CounterTransfer.Tr.pre
+  CounterTransfer.Tr.trans
+  CounterTransfer.sys_marks
+  CounterTransfer.calls
+  CounterTransfer.at_empty
+  CounterTransfer.units
+  CounterTransfer.hdm
+  CounterTransfer.hdm_on
+  CounterTransfer.hdm_S
+  CounterTransfer.on_inj
+  CounterTransfer.Tr.only
+  CounterTransfer.count_word
+  CounterTransfer.Run.then
+  CounterTransfer.one
+  CounterTransfer.sys_C
+  CounterTransfer.sys_P
+  CounterTransfer.calls_C
+  CounterTransfer.calls_P
+  CounterTransfer.calls_all
+  CounterTransfer.units_unique
+  CounterTransfer.cn
+  CounterTransfer.Pn
+  CounterTransfer.Pn.side
+  CounterTransfer.Pn.walk
+  CounterTransfer.no_units
+  CounterTransfer.control
+  CounterTransfer.B_pure
+  CounterTransfer.start_pure
+  CounterTransfer.B_size
+  CounterTransfer.start_size
+
+/-- info: 'CounterTransfer.open_all' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.open_all
+
+/-- info: 'CounterTransfer.opens' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.opens
+
+/-- info: 'CounterTransfer.fetch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.fetch
+
+/-- info: 'CounterTransfer.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.round
+
+/-- info: 'CounterTransfer.finish' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.finish
+
+/-- info: 'CounterTransfer.passes_lu' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.passes_lu
+
+/-- info: 'CounterTransfer.passes_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.passes_bt
+
+/-- info: 'CounterTransfer.at_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.at_unit
+
+/-- info: 'CounterTransfer.put_unit' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.put_unit
+
+/-- info: 'CounterTransfer.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.loop
+
+/-- info: 'CounterTransfer.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls
+
+/-- info: 'CounterTransfer.at_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.at_empty
+
+/-- info: 'CounterTransfer.units' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.units
+
+/-- info: 'CounterTransfer.Tr.only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.Tr.only
+
+/-- info: 'CounterTransfer.units_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.units_unique
+
+/-- info: 'CounterTransfer.calls_C' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_C
+
+/-- info: 'CounterTransfer.calls_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_P
+
+/-- info: 'CounterTransfer.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_all
+
+/-- info: 'CounterTransfer.control' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.control
+
+/-- info: 'CounterTransfer.closed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.closed
+
+/-- info: 'CounterTransfer.start_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms CounterTransfer.start_pure
+
+/-- info: 'CounterTransfer.start_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.start_size
+
+-- TakeUnits: units taken one by one from a given store, each time with a new visitor (UNIV-P4-FEEDBACK §175)
+#audit_clean
+  TakeUnits.vt
+  TakeUnits.bb
+  TakeUnits.tk
+  TakeUnits.kc
+  TakeUnits.tp
+  TakeUnits.read
+  TakeUnits.pop
+  TakeUnits.first
+  TakeUnits.take
+  TakeUnits.take_call
+  TakeUnits.take_kc
+  TakeUnits.Un
+  TakeUnits.tps
+  TakeUnits.takes
+  TakeUnits.put_kc
+  TakeUnits.sizes
+
+/-- info: 'TakeUnits.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.pop
+
+/-- info: 'TakeUnits.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.first
+
+/-- info: 'TakeUnits.take' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.take
+
+/-- info: 'TakeUnits.take_kc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.take_kc
+
+/-- info: 'TakeUnits.takes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.takes
+
+/-- info: 'TakeUnits.put_kc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.put_kc
+
+/-- info: 'TakeUnits.sizes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.sizes
