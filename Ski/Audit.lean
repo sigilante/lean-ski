@@ -400,6 +400,7 @@ import Ski.OwnRacer
 import Ski.OneUnknown
 import Ski.SelfStop
 import Ski.CodedLetter
+import Ski.SameCopy
 import Ski.Halve
 import Ski.NoGrowth
 import Ski.Invisible
@@ -6391,3 +6392,108 @@ open Ski.Audit
 
 /-- info: 'CodedLetter.written_drives' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CodedLetter.written_drives
+
+-- SameCopy: one written copy of a program, called in every round while the number grows (UNIV-P4-FEEDBACK §135)
+#audit_clean
+  SameCopy.over
+  SameCopy.xl
+  SameCopy.gw
+  SameCopy.x_rule
+  SameCopy.ba
+  SameCopy.nn
+  SameCopy.base_rule
+  SameCopy.Falls
+  SameCopy.Falls.refl
+  SameCopy.Falls.trans
+  SameCopy.fall_rule
+  SameCopy.fall
+  SameCopy.fall_wrap
+  SameCopy.bt
+  SameCopy.rs
+  SameCopy.pk
+  SameCopy.bot_rule
+  SameCopy.Nx
+  SameCopy.Nx.zero
+  SameCopy.rest_rule
+  SameCopy.Nx.next
+  SameCopy.reach
+  SameCopy.index
+  SameCopy.pr
+  SameCopy.vs
+  SameCopy.fall_vs
+  SameCopy.pr_rule
+  SameCopy.round
+  SameCopy.first
+  SameCopy.data
+  SameCopy.tc
+  SameCopy.tc_succ
+  SameCopy.tc_ge
+  SameCopy.loop
+  SameCopy.st
+  SameCopy.closed
+  SameCopy.back
+  SameCopy.front
+  SameCopy.back_at
+  SameCopy.back_times
+  SameCopy.front_at
+  SameCopy.front_once
+  SameCopy.pure_pr
+  SameCopy.back_er
+  SameCopy.front_er
+
+/-- info: 'SameCopy.x_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.x_rule
+
+/-- info: 'SameCopy.base_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.base_rule
+
+/-- info: 'SameCopy.fall' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.fall
+
+/-- info: 'SameCopy.bot_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.bot_rule
+
+/-- info: 'SameCopy.Nx.next' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.Nx.next
+
+/-- info: 'SameCopy.reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.reach
+
+/-- info: 'SameCopy.index' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.index
+
+/-- info: 'SameCopy.pr_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.pr_rule
+
+/-- info: 'SameCopy.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.round
+
+/-- info: 'SameCopy.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.first
+
+/-- info: 'SameCopy.data' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.data
+
+/-- info: 'SameCopy.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.loop
+
+/-- info: 'SameCopy.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.closed
+
+/-- info: 'SameCopy.back_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.back_at
+
+/-- info: 'SameCopy.back_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.back_times
+
+/-- info: 'SameCopy.front_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.front_at
+
+/-- info: 'SameCopy.front_once' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.front_once
+
+/-- info: 'SameCopy.back_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.back_er
+
+/-- info: 'SameCopy.front_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.front_er
