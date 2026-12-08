@@ -4938,8 +4938,17 @@ open Ski.Audit
   EvenOdd.branch_even
   EvenOdd.branch_zero
   EvenOdd.branch_even_any
+  EvenOdd.side
+  EvenOdd.back_odd
+  EvenOdd.back_even
+  EvenOdd.Pt
+  EvenOdd.plain
+  EvenOdd.plain_run
+  EvenOdd.plain_even
+  EvenOdd.plain_odd
   EvenOdd.lp
   EvenOdd.lp_endless
+  EvenOdd.hdK_on
   EvenOdd.Fam
   EvenOdd.fam_odd
   EvenOdd.fam_even
@@ -4948,15 +4957,39 @@ open Ski.Audit
   EvenOdd.pure_T
   EvenOdd.pure_lp
   EvenOdd.fam_SK
+  EvenOdd.nK_pure
+  EvenOdd.fam_oneK
+  EvenOdd.old_parity
   EvenOdd.sz_T
   EvenOdd.sz_lp
   EvenOdd.sz_Fam
   EvenOdd.A
   EvenOdd.aon
+  EvenOdd.lit
+  EvenOdd.hole
   EvenOdd.Go
   EvenOdd.Gos
-  EvenOdd.Re
+  EvenOdd.Gos.snoc
+  EvenOdd.Go.pos
+  EvenOdd.hA
+  EvenOdd.args
+  EvenOdd.hA_on
+  EvenOdd.args_on
+  EvenOdd.go_det
   EvenOdd.tr
+  EvenOdd.tr_on
+  EvenOdd.Go.lit
+  EvenOdd.Gos.lit
+  EvenOdd.run_lit
+  EvenOdd.atom_lit
+  EvenOdd.endless_lit
+  EvenOdd.Free
+  EvenOdd.Free.far
+  EvenOdd.not_both
+  EvenOdd.atom_iff
+  EvenOdd.stuck
+  EvenOdd.but_hits
+  EvenOdd.Re
   EvenOdd.Re.tr
   EvenOdd.noX
   EvenOdd.Re.uniq
@@ -5028,3 +5061,42 @@ open Ski.Audit
 
 /-- info: 'EvenOdd.abs_tower' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms EvenOdd.abs_tower
+
+/-- info: 'EvenOdd.back_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.back_odd
+
+/-- info: 'EvenOdd.back_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.back_even
+
+/-- info: 'EvenOdd.plain_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.plain_even
+
+/-- info: 'EvenOdd.plain_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.plain_odd
+
+/-- info: 'EvenOdd.fam_oneK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.fam_oneK
+
+/-- info: 'EvenOdd.old_parity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.old_parity
+
+/-- info: 'EvenOdd.go_det' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.go_det
+
+/-- info: 'EvenOdd.run_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.run_lit
+
+/-- info: 'EvenOdd.atom_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.atom_lit
+
+/-- info: 'EvenOdd.endless_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.endless_lit
+
+/-- info: 'EvenOdd.atom_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.atom_iff
+
+/-- info: 'EvenOdd.stuck' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.stuck
+
+/-- info: 'EvenOdd.but_hits' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.but_hits
