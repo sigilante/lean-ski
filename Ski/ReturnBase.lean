@@ -9,26 +9,39 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §125, §126; `notes/checks/univ/fb152_goback
 
 * **READ AND BUILD.**  A letter with the code `b` on the rest `N` is `let_ b N = S S b (S N)`; `rb b z n` is the word of `n` such letters on the base `z`.  `letter`: in 3 steps a letter on `A` goes to
   `N (b (S N) A) ⋯`: the letter is read, and `b (S N)` is put on `A`.  **`read_build`: `rb b z (n + 1) A` goes to `z A₀ (A₁ A₀) ⋯` in `3 (n + 1)` steps**, where `A₀ = built` is `A` with one new letter for each letter
-  read, outermost `b (S z)`, and `A₁ = pre` is `A₀` without its outermost letter.  Each new letter holds a leftover `S N`.
-* **The transparent code `b = S S`** (`through`): the new word on `x` goes to `A x ⋯` in `2 n` steps.  Only the first argument is stated; below it lie other entries.
+  read, outermost `b (S z)`, and `A₁ = pre` is `A₀` without its outermost letter.  The new letters `b (S N) ·` are not of the kind that is read (`let_ b ·`), and each holds a leftover `S N`.
+* **The transparent code `b = S S`** (`through`): the new word on `x` goes to `A x ⋯` in `2 n` steps.  This is about the first argument; `through_two` gives the second, which is a leftover.
 * **GO BACK** (`go_back`): with `E = rb (S S) z n`, the term `E (f E)` goes to `z A₀ ⋯` in `3 n` steps, and `A₀ x` goes to `f E x ⋯` in `2 n`.  So the base `z` comes back with data that act as `f E` on a first argument,
-  for every `z` and `f`.  The program `z` does not contain itself; it stands in the number.
+  for every `z` and `f`.  The program `z` does not contain itself; it stands in the number.  `go_back_num`: the same for every number of the class `Num` below, in `k² + 2 k` and `2 k` steps.
 * **A closed counter without `vh`**: `be = S (S Bc) S` with `Bc = B S d`, `d = S S (S S)`, 13 leaves.  `base_rule`: `be E` goes to `E (d (S E)) ⋯` in 8 steps, and `d (S E)` is the letter on `E`.
   The numbers of later rounds are not literally the words `rb`: `Num z k E` says what they are (`E = z` for `k = 0`; for `k + 1`, the letter on a number `k`, under `k` transparent layers).
-  `Num.run`: such an `E` on `A` goes to `z A' ⋯` in `k² + 2 k` steps, with `A'` the term `A` under `k` transparent layers.
+  The term determines `k` (`num_inj`), and a number `k` has at least `k` leaves more than `z` (`sz_num`).  `Num.run`: such an `E` on `A` goes to `z A' ⋯` in `k² + 2 k` steps, with `A'` the term `A` under `k` transparent layers.
   **`round`: from `be E` with `Num be k E` to `be E'` with `Num be (k + 1) E'` in `k² + 2 k + 8` steps; `count`: the start `be be` is there at step `tm n` after `n` rounds, `6 tm n = n (2 n² + 3 n + 43)`
   (`tm_closed`); `counter_closed`: 26 leaves, pure S, endless.**
 * **The reads, with labels** (`L`, `Run`): `zz` stands for the copy of `be` that is called and `ll` for the `S` in each letter; a label at the head is logged and replaced by its term, which takes no step.  `lcount`: the log
   after `n` rounds is `lw n`: in round `k` the base and then `k + 1` reads of `ll`, of which `k` belong to the letters of the number and one, the first, to the term `S E` that the base has just made.
-  `reads_only`: there are no other reads.  `Run.er`, `er_start`: without the labels this is the head run of `be be`, step for step.
+  `reads_only`: there are no other reads.  `er_num`: the labelled numbers are those of `Num`.  `Run.er`, `er_start`: without the labels this is the head run of `be be`, step for step.
 * **With `vh`** (`qq = S (S vh)`): `visit`: the state with the tape `qq M E ⋯` goes to the state with the tape `E (M E)` in 18 steps (`Register.for_b`, with further entries on the tape).  With `M = S N`
   the visitor `E` comes up with `S N E`, and `S N E a` goes to `N a (E a)`.  `literal`: `n` letters `qq` on `z`, run on `qq N'`, go to a tape `z (qq N') ⋯` in `36 n` steps, with `qq N'` literal.
-* **A constant side** (`signal`): the state with the tape `v sig E` has `sig` at the head at step 28, for every `E`.
-* **Two arguments at a time** (`third_waits`): for every term `k` without `K`, in `k I I r ⋯`, with `I` as an inert mark, `K` never comes to the head, whatever `r ⋯` are: nothing in the third place or below comes to the head before
-  one of the first two arguments does.  This holds for towers too.  For arguments that are no towers and are run, see `Travel.two_hits`.
+* **A constant side** (`signal`): the state with the tape `v sig E` has `sig` at the head at step 28, for every `E`.  `E` still lies below; that it never matters there is `Register.const` with
+  `OneStack.state_blind`.
+* **The third argument** (`third_waits`): for every pure S term `k`, in `k I I r ⋯`, with `I` as an inert mark, nothing in the third place or below comes to the head before one of the first two arguments does; towers `k` included.
+  (The theorem admits `I` in `k`; then the run is followed only to the first `I`, which may be one of `k`.)  If `k` **and both arguments** are no towers, nothing below them ever matters, also when they are run: `Travel.two_hits`.
+  **It is not true that a program can use only two arguments**: `kS`: `S (S S S) m r` goes to `r (m r) (S r (m r))` in 3 steps.  `kS_T`: `S (T n) m r` calls `r (m r)` at step `n + 17` for odd `n`.
+  `kS_rb`: `S (rb (S S) z n) m r` hands `r` to the base `z` as data, in `1 + 3 n` steps.
+* **A branch on a number that came back.**  Let `A₀` be `T m` (`EvenOdd`) after it came through `n + 1` letters.  `B f h A₀` gives `A₀` two arguments, and the second is lost: `branch_blind`: the side `h` never matters
+  (`literal_sees`, `through_blind`: on the literal `T 0` it does).  **But the parity still chooses, between `f` and the base: `came_odd`: for odd `m` it goes to `f A₀ ⋯` in `m + 2 n + 23` steps; `came_even`: for even `m`, zero
+  included, to `z A₁ ⋯` in `m + 5 n + 24` steps, with `A₁` the term `f A₀` under `n` layers.**
+  With `S (S S) (S S) h` for `B f h` the program `h` is not spent: `BranchReturn.keep_odd`, `keep_even`.  The closed loops of §127 and §128 are not here.
 
-**What this is not.**  The law of the counter is `n ↦ n + 1`, its run is endless, and no choice depends on the number.  There is no branch on a number that comes back: the letters `S` of `EvenOdd.T` branch and those here return, and no
-letter is shown to do both.  Data come back only up to what they do on one argument, and with every round they are wrapped more.  `third_waits` does not say what happens after the first or second argument is run.
+**What is new here.**  A closed counter without `vh` whose program stands in the base of the number is not new: `SelfCount.count` has one with 17 leaves, literal numbers, and the number `k` at step `3 k² + k`.  `Register.round_next`
+reads one literal number and keeps a second in a register, with `vh` and states.  New are `read_build` and `go_back` for arbitrary `A`, `f`, `z`, so a word that is built while another is read; a round on numbers that are not literal; and
+the branch above.
+
+**What this is not.**  The law of the counter is `n ↦ n + 1`, its run is endless, and no choice depends on the number.  The next number does not depend on the number that is read, except for its layers: the base has put the new letter
+on `E` before `E` is read, and reading sets only the time and the number of layers.  One copy of `E` is used up; another stays inside the new number.  The new number acts as the letter on `E` on a first argument only, and it gets more
+layers with every round.  In the branch on a number that came back, `T m` is given and not made by the run, and no loop is closed with it.  For a general `f` no loop is given either: what comes back is again a number only if `f E` is a
+letter on `E`.
 Nothing is said about universality.
 -/
 
@@ -134,6 +147,47 @@ theorem Num.run {z : Term} {k : Nat} {E : Term} (h : Num z k E) : ∀ A r, ∃ A
     obtain ⟨A', r', h2, w⟩ := ih (cc ⬝ (S ⬝ E) ⬝ A) (A ⬝ (cc ⬝ (S ⬝ E) ⬝ A) :: r₁)
     refine ⟨A', r', ((h1.trans ((letter cc E A).apps r₁)).trans h2).cast ?_, .succ _ w⟩
     rw [sq]; omega
+
+/-- The transparent layers (and letters) on the outside of a term. -/
+def layers : Term → Nat
+  | .app (.app (.app .S .S) _) A => layers A + 1
+  | _ => 0
+
+theorem layers_wrap {j : Nat} {A A' : Term} (h : Wrap j A A') : layers A' = layers A + j := by
+  induction h with
+  | zero => rfl
+  | succ P _ ih => rw [ih]; show layers _ + 1 + _ = _; omega
+
+theorem layers_num {z : Term} {k : Nat} {E : Term} (h : Num z (k + 1) E) : layers E = k + 1 := by
+  cases h with
+  | succ _ w => rw [layers_wrap w]; show 0 + 1 + _ = _; omega
+
+theorem sz_wrap {j : Nat} {A A' : Term} (h : Wrap j A A') : TransferLoop.sz A ≤ TransferLoop.sz A' := by
+  induction h with
+  | zero => exact Nat.le_refl _
+  | succ P _ ih => refine Nat.le_trans ?_ ih; show _ ≤ _ + TransferLoop.sz _; omega
+
+/-- A number `k` has at least `k` leaves more than its base. -/
+theorem sz_num {z : Term} {k : Nat} {E : Term} (h : Num z k E) : TransferLoop.sz z + k ≤ TransferLoop.sz E := by
+  induction h with
+  | zero => omega
+  | succ _ w ih =>
+    refine Nat.le_trans ?_ (sz_wrap w)
+    show _ ≤ TransferLoop.sz (S ⬝ S ⬝ cc) + (1 + TransferLoop.sz _)
+    omega
+
+/-- **The term determines the number**, for every base. -/
+theorem num_inj {z : Term} : ∀ {j k : Nat} {E : Term}, Num z j E → Num z k E → j = k
+  | 0, 0, _, _, _ => rfl
+  | 0, _ + 1, _, .zero, h => by have := sz_num h; omega
+  | _ + 1, 0, _, h, .zero => by have := sz_num h; omega
+  | _ + 1, _ + 1, _, h, h' => by rw [← layers_num h, ← layers_num h']
+
+/-- **GO BACK for every number of the class.** -/
+theorem go_back_num {z : Term} {k : Nat} {E : Term} (h : Num z k E) (f : Term) (r : List Term) : ∃ A₀ r',
+    Hd (k * k + 2 * k) (on (E ⬝ (f ⬝ E)) r) (on (z ⬝ A₀) r') ∧ ∀ x q, ∃ q', Hd (2 * k) (on (A₀ ⬝ x) q) (on (f ⬝ E ⬝ x) q') := by
+  obtain ⟨A', r', h1, w⟩ := h.run (f ⬝ E) r
+  exact ⟨A', r', h1, fun x q => w.run x q⟩
 
 /-- **One round.** -/
 theorem round {k : Nat} {E : Term} (h : Num be k E) (r : List Term) : ∃ E' r', Num be (k + 1) E' ∧ Hd (k * k + 2 * k + 8) (on (be ⬝ E) r) (on (be ⬝ E') r') := by
@@ -381,6 +435,16 @@ theorem Run.er {w n t T} (h : Run w n t T) : Hd n (er t) (er T) := by
   | st h1 _ ih => exact ((er_s h1).trans ih).cast (by omega)
   | rd h1 _ ih => rw [← er_d h1]; exact ih
 
+theorem er_wrap {j A A'} (h : LWrap j A A') : Wrap j (er A) (er A') := by
+  induction h with
+  | zero => exact .zero _
+  | succ P _ ih => exact .succ (er P) ih
+/-- The labelled numbers are the numbers of `Num`. -/
+theorem er_num {k E} (h : LNum k E) : Num be k (er E) := by
+  induction h with
+  | zero => exact .zero
+  | succ _ w ih => exact .succ ih (er_wrap w)
+
 /-! ## With `vh`: a visitor that is called, and literal data -/
 
 /-- The letter `S (S vh)`. -/
@@ -474,5 +538,85 @@ theorem third_waits {k : Term} (hk : Race.nK k = 0) (r : List Term) : ¬ Hits (o
   · exact tower_waits h rfl rfl rfl rfl r
   · have hI : ¬ SlotToll.Tower I := fun h => nomatch h
     exact fun h' => no_K (t := k ⬝ I ⬝ I) (by simp only [Race.nK]; omega) ((two_hits h hI hI r []).1 h')
+
+/-! ## Where the third argument is reached -/
+
+/-- **The program `S`, a tower, and `S S S`, which is run: the third argument comes up with two arguments.** -/
+theorem kS (m r : Term) : Hd 3 (S ⬝ (S ⬝ S ⬝ S) ⬝ m ⬝ r) (r ⬝ (m ⬝ r) ⬝ (S ⬝ r ⬝ (m ⬝ r))) := .of_runH rfl
+
+theorem on_app (t : Term) (l r : List Term) : on (on t l) r = on t (l ++ r) := List.foldl_append.symm
+
+/-- The program `S` on an odd number of `EvenOdd`: the third argument is called. -/
+theorem kS_T (m r : Term) (k : Nat) (s : List Term) : ∃ l,
+    Hd (2 * k + 1 + 17) (on (S ⬝ EvenOdd.T (2 * k + 1) ⬝ m ⬝ r) s) (on (r ⬝ (m ⬝ r)) l) := by
+  obtain ⟨t, s', h⟩ := EvenOdd.tower_run (2 * k + 1) r (m ⬝ r) s
+  obtain ⟨l, e⟩ := EvenOdd.y_odd r (m ⬝ r) k
+  rw [e] at h
+  obtain ⟨l', h2⟩ := runs (on (r ⬝ (m ⬝ r)) l) t s'
+  have h3 := ((half_rule (EvenOdd.T (2 * k + 1)) m r).apps s).trans (h.trans h2)
+  rw [show ∀ a b : Term, on (on (r ⬝ (m ⬝ r)) l ⬝ a ⬝ b) l' = on (r ⬝ (m ⬝ r)) (l ++ a :: b :: l') from fun a b => EvenOdd.on_on _ l a (b :: l')] at h3
+  exact ⟨_, h3.cast (by omega)⟩
+
+/-- The program `S` on a number of this file: the third argument becomes the data of the base. -/
+theorem kS_rb (z m r : Term) (n : Nat) (s : List Term) : ∃ s', Hd (1 + 3 * n) (on (S ⬝ rb cc z n ⬝ m ⬝ r) s) (on (z ⬝ built cc z n r) s') :=
+  let ⟨s', h⟩ := read_any cc z n r ((m ⬝ r) :: s)
+  ⟨s', ((half_rule _ m r).apps s).trans h⟩
+
+/-! ## A branch on a number that came back -/
+
+/-- **The second argument of a word that came through is a leftover**; the old second argument lies `n + 1` places further down. -/
+theorem through_two (z : Term) : ∀ (n : Nat) (A x : Term) (r : List Term), ∃ l, l.length = n ∧
+    Hd (2 * (n + 1)) (on (built cc z (n + 1) A ⬝ x) r) (on (A ⬝ x ⬝ (S ⬝ rb cc z n ⬝ A ⬝ x)) (l ++ r))
+  | 0, A, x, r => ⟨[], rfl, (layer (S ⬝ z) A x).apps r⟩
+  | n + 1, A, x, r => by
+    obtain ⟨l, e, h⟩ := through_two z n (cc ⬝ (S ⬝ rb cc z (n + 1)) ⬝ A) x r
+    exact ⟨_ :: l, by rw [List.length_cons, e], (h.trans ((layer (S ⬝ rb cc z (n + 1)) A x).apps (_ :: (l ++ r)))).cast (by omega)⟩
+
+/-- `B f h` on `T m` that came through `n + 1` letters writes `y m` with the sides `f A₀` and a leftover; `h` is not in it. -/
+theorem came_state (z f h : Term) (n m : Nat) (r : List Term) : ∃ t r', Hd (m + 2 * n + 10) (on (B f h ⬝ built cc z (n + 1) (EvenOdd.T m)) r)
+    (on (g ⬝ (J cc ⬝ EvenOdd.y (f ⬝ built cc z (n + 1) (EvenOdd.T m)) (S ⬝ rb cc z n ⬝ EvenOdd.T m ⬝ (f ⬝ built cc z (n + 1) (EvenOdd.T m))) m) ⬝ t) r') := by
+  obtain ⟨x, h1⟩ := EvenOdd.branch_rule f h (built cc z (n + 1) (EvenOdd.T m))
+  obtain ⟨l, _, h2⟩ := through_two z n (EvenOdd.T m) (f ⬝ built cc z (n + 1) (EvenOdd.T m)) (_ :: x :: r)
+  obtain ⟨t, s, h3⟩ := EvenOdd.tower_run m _ _ (l ++ _ :: x :: r)
+  exact ⟨t, s, (((h1.apps r).trans h2).trans h3).cast (by omega)⟩
+
+/-- **The side `h` is lost**: after one letter or more it never matters, for every `m`. -/
+theorem branch_blind (z f h h' : Term) (n m : Nat) (r r' : List Term) :
+    Hits (on (B f h ⬝ built cc z (n + 1) (EvenOdd.T m)) r) ↔ Hits (on (B f h' ⬝ built cc z (n + 1) (EvenOdd.T m)) r') := by
+  obtain ⟨t, s, a⟩ := came_state z f h n m r
+  obtain ⟨t', s', b⟩ := came_state z f h' n m r'
+  exact (Forget.hits_hd a).trans ((OneStack.state_blind _ _ _ _ _ _).trans (Forget.hits_hd b).symm)
+
+/-- On the literal number `h` does matter, -/
+theorem literal_sees : Hits (B S K ⬝ EvenOdd.T 0) := ⟨21, _, .of_runH rfl, rfl⟩
+/-- on the number that came through one letter it does not: to act alike on a first argument is not enough for `B`. -/
+theorem through_blind : ¬ Hits (B S K ⬝ built cc S 1 (EvenOdd.T 0)) := fun h =>
+  no_K (by decide) ((branch_blind S S K S 0 0 [] []).1 h)
+
+theorem came (z f h : Term) (n m : Nat) (r : List Term) : ∃ r', Hd (m + 2 * n + 23) (on (B f h ⬝ built cc z (n + 1) (EvenOdd.T m)) r)
+    (on (EvenOdd.y (f ⬝ built cc z (n + 1) (EvenOdd.T m)) (S ⬝ rb cc z n ⬝ EvenOdd.T m ⬝ (f ⬝ built cc z (n + 1) (EvenOdd.T m))) m) r') := by
+  obtain ⟨t, s, h1⟩ := came_state z f h n m r
+  obtain ⟨r', h2⟩ := runs (EvenOdd.y (f ⬝ built cc z (n + 1) (EvenOdd.T m)) (S ⬝ rb cc z n ⬝ EvenOdd.T m ⬝ (f ⬝ built cc z (n + 1) (EvenOdd.T m))) m) t s
+  exact ⟨_ :: _ :: r', (h1.trans h2).cast (by omega)⟩
+
+/-- **Odd: `f` is called on the number that came back.** -/
+theorem came_odd (z f h : Term) (n k : Nat) (r : List Term) : ∃ r',
+    Hd (2 * k + 1 + 2 * n + 23) (on (B f h ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1))) r) (on (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1))) r') := by
+  obtain ⟨r', h1⟩ := came z f h n (2 * k + 1) r
+  obtain ⟨l, e⟩ := EvenOdd.y_odd (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1)))
+    (S ⬝ rb cc z n ⬝ EvenOdd.T (2 * k + 1) ⬝ (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k + 1)))) k
+  rw [e, on_app] at h1
+  exact ⟨_ :: (l ++ r'), h1⟩
+
+/-- **Even, zero included: the base `z` is called**, with `f` on the number as data. -/
+theorem came_even (z f h : Term) (n k : Nat) (r : List Term) : ∃ r',
+    Hd (2 * k + 5 * n + 24) (on (B f h ⬝ built cc z (n + 1) (EvenOdd.T (2 * k))) r) (on (z ⬝ built cc z n (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k)))) r') := by
+  obtain ⟨r', h1⟩ := came z f h n (2 * k) r
+  obtain ⟨l, e⟩ := EvenOdd.y_front (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k)))
+    (S ⬝ rb cc z n ⬝ EvenOdd.T (2 * k) ⬝ (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k)))) 0 k
+  rw [Nat.zero_add] at e
+  rw [e, on_app] at h1
+  obtain ⟨s, h2⟩ := kS_rb z (EvenOdd.T (2 * k)) (f ⬝ built cc z (n + 1) (EvenOdd.T (2 * k))) n (l ++ r')
+  exact ⟨s, (h1.trans h2).cast (by omega)⟩
 
 end ReturnBase

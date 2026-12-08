@@ -9,21 +9,27 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §127; `notes/checks/univ/fb155_both.py`.  Pa
 * **The joint**: `A = S (S S) (S S)`, 5 leaves.  `A_rule`: `A x y` goes to `y (b y) (x y (b y))` in 5 steps, `b = x (S S x)`.
 * **A branch that keeps the program and the number** (`both_odd`, `both_even`): from the state with the tape `A h (T n)`, `h` itself is at the head at step `n + 34`, for every `h`:
   on `S S h` and `T n` for odd `n`, on `T n` and `h (S S h) (T n)` for even `n`, `0` included.
+* **The same on a number that came back** (`keep_odd`, `keep_even`, §128): with `A h` on `T m` under `n + 1` layers on a base `z` (`ReturnBase.go_back`), odd `m` calls `h` on `S S h` and the whole number; even `m`, `0` included,
+  calls `z` with the word `h (S S h) A₀` as data, `A₀` the whole number.
 * **A loop that decides again in every round**: with `x 0 = A`, `x (j + 1) = S S (x j)`.  **`round`: `A (x j) (T n)` goes to `A (x (j + 1)) (T n)` in `rt n j` steps, with `T n` literal, whatever lies below**:
   `rt n j = n + 21 + j (n + 20)` for odd `n` and `n + 26 + j (2 n + 43) + j² (n + 18)` for even `n` (`rt_odd`, `rt_even`).  `loop`, `loop_closed`: the closed start `A A (T n)`, `n + 23` leaves, pure S, endless.
 * **The two parities do different things in every round**, with a label on the copy of `A` that is called (`L`, `Run`): when the label comes to the head on an argument, this argument is logged and the label is replaced by `A`,
   which takes no step.  `lround`: the log of round `j` is `x j`, and for even `n` then `j + 1` times `T n`.  `log_only`: the closed run has no other calls.  So **for odd `n`, `A` is never called on the number
   (`odd_never`); for even `n` it is called on it `j + 1` times in round `j`**.  The number has no label and each `x j` has one, so the two cannot be confused (`lx_ne`).
-  `Run.er`: without the labels this is the head run, step for step.
+  `Run.er`: without the labels this is the head run, step for step.  The choice itself is `lpick` and `choose`; `round` alone does not show it.  Calls of a copy of `A` without a label are not in the log.
+* **What a choice leaves below is never read again** (`blind`): whether `K` comes to the head from `A (x j) (T n) ⋯` does not depend on what lies below.
 * **A literal `S` and an unknown travel with the program** (`carry`): `A (x j) S N` goes to `A (x (j + 1)) S N` in `5 j + 6` steps.
 * **A number of letters `S S` is a fold** (`fold`): `xs Z (j + 1) p q` goes to `p q (xs Z j p q)` in 2 steps.
 * **The only letter that changes sides is `S`** (`only_S`).  The marks: `I` for the first side, `K` for the second, so `Hits` says that the second side is called first.  Let `W` and `b` be without `K`, and `W ≠ S`.  Then for
   `W (W (⋯ b)) I K c ⋯` with at least two letters `W` the verdict is the same for every number of letters, and for all `c ⋯`.  For `W` no tower the second side is never called first (`no_second`, by `Travel.two_hits`);
   for the towers see `only_S_tower`.  `S` does change sides: `T_sides`.
+  `second_blind`: if the outermost letter `W`, the rest `V` of the word and the first side `u` are no towers, then in `W V u w ⋯` neither `w` nor anything below matters; here `V` is any word of letters and `u` may be run.
 
-**What this is not.**  The number is given at the start and does not change, so the decision is the same in every round: this is not a run whose `n`-th round goes by the parity of `n`.  The round ends in the same way for both
-parities; they differ in what is called on the way and in the time.  No number is made, halved or tested for zero, and nothing stops.  `only_S` is about two inert sides and one letter repeated; it does not
-speak of letters that hold data, of words of different letters, or of sides that are run.  Nothing is said about universality.
+**What this is not.**  This is a loop with a conditional in every round.  It is not a round whose result depends on the parity: the number is given at the start and does not change, so the decision is the same in every round, both
+parities end the round in the same way, and what they leave behind is never read (`blind`).  They differ in what is called on the way and in the time.  For even `n` the extra calls are a detour that comes back to the same
+continuation; `TwoSides` has the loop with two different programs.  `A` and the number come back literally, but the program `x j` gets one letter `S S` in each round, and the entries below grow.  No number is made, halved or
+tested for zero, and nothing stops.  `only_S` is about one fixed letter `W` without `K`, used as `W (W (⋯ b))`, and two inert sides; it does not speak of letters whose data change from one to the next, of letters with the rest of the word in another
+place (`S N c`, `S (S S) (S N)`), of words of different letters, or of sides that are run.  Nothing is said about universality.
 -/
 
 namespace BranchReturn
@@ -31,7 +37,8 @@ open S10 ParityStack SteeredLoop RaceRound OpenLetter Travel Register
 open ParityReader (hdS hdK)
 open EvenOdd (T Pt y)
 open HeadTypes (Hits)
-open ReturnBase (no_K hdK_eq hdS_eq)
+open ReturnBase (no_K hdK_eq hdS_eq built rb through_two kS_rb on_app)
+open SlotToll (Tower)
 
 /-! ## The joint -/
 
@@ -63,6 +70,40 @@ theorem both_even (h : Term) (k : Nat) (t : Term) (r : List Term) : ∃ r',
   rw [Nat.zero_add] at hl
   rw [hl, EvenOdd.on_on] at h1
   exact ⟨_, h1⟩
+
+/-! ### On a number that came back
+
+`built cc z (n + 1) (T m)` is the number `T m` as `ReturnBase.go_back` returns it, under `n + 1` layers on the base `z`. -/
+
+theorem keep (z h : Term) (n m : Nat) (r : List Term) : ∃ r', Hd (m + 2 * n + 23) (on (A ⬝ h ⬝ built cc z (n + 1) (T m)) r)
+    (on (y (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T m))
+      (S ⬝ rb cc z n ⬝ T m ⬝ (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T m))) m) r') := by
+  obtain ⟨l, _, h2⟩ := through_two z n (T m) (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T m)) (_ :: r)
+  obtain ⟨t, s, h3⟩ := EvenOdd.tower_run m _ _ (l ++ _ :: r)
+  obtain ⟨r', h4⟩ := runs _ t s
+  exact ⟨_ :: _ :: r', (((((A_rule h (built cc z (n + 1) (T m))).apps r).trans h2).trans h3).trans h4).cast (by omega)⟩
+
+/-- **Odd: `h` is called with itself and the number that came back.** -/
+theorem keep_odd (z h : Term) (n k : Nat) (r : List Term) : ∃ r',
+    Hd (2 * k + 1 + 2 * n + 23) (on (A ⬝ h ⬝ built cc z (n + 1) (T (2 * k + 1))) r)
+      (on (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T (2 * k + 1))) r') := by
+  obtain ⟨r', h1⟩ := keep z h n (2 * k + 1) r
+  obtain ⟨l, e⟩ := EvenOdd.y_odd (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T (2 * k + 1)))
+    (S ⬝ rb cc z n ⬝ T (2 * k + 1) ⬝ (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T (2 * k + 1)))) k
+  rw [e, on_app] at h1
+  exact ⟨_ :: (l ++ r'), h1⟩
+
+/-- **Even, zero included: the base `z` is called**, with the same call of `h` as data, under `n` layers. -/
+theorem keep_even (z h : Term) (n k : Nat) (r : List Term) : ∃ r',
+    Hd (2 * k + 5 * n + 24) (on (A ⬝ h ⬝ built cc z (n + 1) (T (2 * k))) r)
+      (on (z ⬝ built cc z n (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T (2 * k)))) r') := by
+  obtain ⟨r', h1⟩ := keep z h n (2 * k) r
+  obtain ⟨l, e⟩ := EvenOdd.y_front (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T (2 * k)))
+    (S ⬝ rb cc z n ⬝ T (2 * k) ⬝ (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T (2 * k)))) 0 k
+  rw [Nat.zero_add] at e
+  rw [e, on_app] at h1
+  obtain ⟨s, h2⟩ := kS_rb z (T (2 * k)) (h ⬝ (cc ⬝ h) ⬝ built cc z (n + 1) (T (2 * k))) n (l ++ r')
+  exact ⟨s, (h1.trans h2).cast (by omega)⟩
 
 /-! ## Words of letters `S S` -/
 
@@ -436,6 +477,19 @@ theorem log_only {n w m u} (h : Run w m (.aa ∙ .aa ∙ lE n) u) : ∃ j, w <+:
   · exact ⟨_, h⟩
   · exact absurd e (by have := tt_long n (m + 1); omega)
 
+/-! ## What a round leaves below is never read -/
+
+theorem nt_A : ¬ Tower A := fun h => nomatch h
+theorem nt_x : ∀ j, ¬ Tower (x j)
+  | 0 => nt_A
+  | _ + 1 => fun h => nomatch h
+theorem nt_T : ∀ n, ¬ Tower (T n)
+  | 0 => fun h => by cases h with | app h => exact nomatch h
+  | n + 1 => fun h => by cases h with | app h => exact nt_T n h
+
+/-- **The outcome of a choice is lost for every later round**: what lies below `A (x j) (T n)` does not matter for the verdict. -/
+theorem blind (n j : Nat) (r r' : List Term) : Hits (on (A ⬝ x j ⬝ T n) r) ↔ Hits (on (A ⬝ x j ⬝ T n) r') := two_hits nt_A (nt_x j) (nt_T n) r r'
+
 /-- Does the label occur? -/
 def hasA : L → Bool | .aa => true | f ∙ z => hasA f || hasA z | _ => false
 theorem hasA_em : ∀ t, hasA (em t) = false
@@ -470,8 +524,6 @@ theorem even_calls {n : Nat} (hn : n % 2 = 0) (j : Nat) : lg n j = lx j :: List.
 
 /-! ## The only letter that changes sides is `S` -/
 
-open SlotToll (Tower)
-
 /-- `n` letters `W` on `b`. -/
 def itr (W b : Term) : Nat → Term
   | 0 => b
@@ -491,6 +543,10 @@ theorem no_second {W b : Term} (hW : ¬ Tower W) (h : Race.nK W = 0) (hb : Race.
   refine no_K (t := W ⬝ itr W b (n + 1) ⬝ I) ?_ ((two_hits hW hV nt_I (K :: r) []).1 h')
   have := nK_itr h hb (n + 1)
   show Race.nK W + Race.nK (itr W b (n + 1)) + 0 = 0; omega
+
+/-- **If the outermost letter, the rest of the word and the first side are no towers, the second side does not matter.**  `V` is any word, and `u` may be run. -/
+theorem second_blind {W V u : Term} (hW : ¬ Tower W) (hV : ¬ Tower V) (hu : ¬ Tower u) (w w' : Term) (r r' : List Term) :
+    Hits (on (W ⬝ V ⬝ u ⬝ w) r) ↔ Hits (on (W ⬝ V ⬝ u ⬝ w') r') := two_hits hW hV hu (w :: r) (w' :: r')
 
 theorem tower_Pt {W : Term} (h : Tower W) : ∃ k, W = Pt k := by
   induction h with

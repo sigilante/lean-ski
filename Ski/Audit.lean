@@ -393,7 +393,10 @@ import Ski.Register
 import Ski.EvenOdd
 import Ski.RegisterReads
 import Ski.ReturnBase
+import Ski.RightRank
 import Ski.BranchReturn
+import Ski.TwoSides
+import Ski.NoGrowth
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
@@ -5347,6 +5350,27 @@ open Ski.Audit
   ReturnBase.tower_em
   ReturnBase.tower_waits
   ReturnBase.third_waits
+  ReturnBase.layers
+  ReturnBase.layers_wrap
+  ReturnBase.layers_num
+  ReturnBase.sz_wrap
+  ReturnBase.sz_num
+  ReturnBase.num_inj
+  ReturnBase.go_back_num
+  ReturnBase.er_wrap
+  ReturnBase.er_num
+  ReturnBase.kS
+  ReturnBase.on_app
+  ReturnBase.kS_T
+  ReturnBase.kS_rb
+  ReturnBase.through_two
+  ReturnBase.came_state
+  ReturnBase.branch_blind
+  ReturnBase.literal_sees
+  ReturnBase.through_blind
+  ReturnBase.came
+  ReturnBase.came_odd
+  ReturnBase.came_even
 
 /-- info: 'ReturnBase.read_build' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnBase.read_build
@@ -5396,6 +5420,133 @@ open Ski.Audit
 /-- info: 'ReturnBase.third_waits' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnBase.third_waits
 
+/-- info: 'ReturnBase.num_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.num_inj
+
+/-- info: 'ReturnBase.go_back_num' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.go_back_num
+
+/-- info: 'ReturnBase.er_num' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.er_num
+
+/-- info: 'ReturnBase.kS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.kS
+
+/-- info: 'ReturnBase.kS_T' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.kS_T
+
+/-- info: 'ReturnBase.kS_rb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.kS_rb
+
+/-- info: 'ReturnBase.through_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.through_two
+
+/-- info: 'ReturnBase.branch_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.branch_blind
+
+/-- info: 'ReturnBase.through_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.through_blind
+
+/-- info: 'ReturnBase.came_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.came_odd
+
+/-- info: 'ReturnBase.came_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.came_even
+
+-- RightRank: the right-S rank never grows; each S put on an inert number costs the program one unit of it (UNIV-P4-FEEDBACK §128)
+#audit_clean
+  RightRank.rk
+  RightRank.rk_S
+  RightRank.rk_app
+  RightRank.rk_fun
+  RightRank.rk_arg
+  RightRank.rk_mono
+  RightRank.rk_S3
+  RightRank.St
+  RightRank.St.app
+  RightRank.St.from_app
+  RightRank.St.ne_S
+  RightRank.St.ne_S'
+  RightRank.rk_st
+  RightRank.rk_step
+  RightRank.inner_I
+  RightRank.inner_K
+  RightRank.St.of_step
+  RightRank.rk_hd
+  RightRank.Part
+  RightRank.rk_sub
+  RightRank.Part.on
+  RightRank.Part.entry
+  RightRank.rk_on
+  RightRank.tw
+  RightRank.Mark
+  RightRank.tw_ne_S
+  RightRank.rk_tw
+  RightRank.tw_app
+  RightRank.Cap
+  RightRank.Cap.red
+  RightRank.no_tw
+  RightRank.Cap.st
+  RightRank.Cap.hd
+  RightRank.Cap.part
+  RightRank.part_tw
+  RightRank.Cap.free
+  RightRank.Cap.on
+  RightRank.tw_zero
+  RightRank.cap_start
+  RightRank.price
+  RightRank.first_arg
+  RightRank.inc_pays
+  RightRank.no_inc
+  RightRank.Cap.mono
+  RightRank.tw_sz
+  RightRank.Cap.ex
+  RightRank.bounded
+  RightRank.not_part_pure
+  RightRank.up
+  RightRank.up_one
+  RightRank.tw_S
+  RightRank.up_run
+  RightRank.up_ne_S
+  RightRank.rk_up
+  RightRank.up_pure
+
+/-- info: 'RightRank.rk_st' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_st
+
+/-- info: 'RightRank.rk_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_step
+
+/-- info: 'RightRank.rk_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_hd
+
+/-- info: 'RightRank.rk_on' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_on
+
+/-- info: 'RightRank.Cap.st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.Cap.st
+
+/-- info: 'RightRank.price' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.price
+
+/-- info: 'RightRank.first_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.first_arg
+
+/-- info: 'RightRank.inc_pays' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.inc_pays
+
+/-- info: 'RightRank.no_inc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.no_inc
+
+/-- info: 'RightRank.up_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.up_run
+
+/-- info: 'RightRank.rk_up' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.rk_up
+
+/-- info: 'RightRank.bounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.bounded
+
 -- BranchReturn: a loop that decides by the parity of a kept number in every round; S is the only letter that changes sides (UNIV-P4-FEEDBACK §127)
 #audit_clean
   BranchReturn.A
@@ -5403,6 +5554,14 @@ open Ski.Audit
   BranchReturn.both_run
   BranchReturn.both_odd
   BranchReturn.both_even
+  BranchReturn.keep
+  BranchReturn.keep_odd
+  BranchReturn.keep_even
+  BranchReturn.nt_A
+  BranchReturn.nt_x
+  BranchReturn.nt_T
+  BranchReturn.blind
+  BranchReturn.second_blind
   BranchReturn.xs
   BranchReturn.x
   BranchReturn.fold
@@ -5543,3 +5702,102 @@ open Ski.Audit
 
 /-- info: 'BranchReturn.T_sides' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms BranchReturn.T_sides
+
+/-- info: 'BranchReturn.keep_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.keep_odd
+
+/-- info: 'BranchReturn.keep_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.keep_even
+
+/-- info: 'BranchReturn.blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.blind
+
+/-- info: 'BranchReturn.second_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.second_blind
+
+-- TwoSides: the same loop with two different programs, one for each parity (UNIV-P4-FEEDBACK §127)
+#audit_clean
+  TwoSides.Back
+  TwoSides.Ret
+  TwoSides.half_down
+  TwoSides.round_any
+  TwoSides.rounds
+  TwoSides.endless_any
+  TwoSides.not_hits
+  TwoSides.pick
+  TwoSides.E2
+  TwoSides.open2
+  TwoSides.odd_P
+  TwoSides.even_Q
+  TwoSides.back_odd
+  TwoSides.back_even
+  TwoSides.round_odd
+  TwoSides.round_even
+  TwoSides.P_called
+  TwoSides.Q_waits
+  TwoSides.Q_called
+  TwoSides.P_waits
+  TwoSides.ret_v
+  TwoSides.ret_T
+  TwoSides.sideQ
+  TwoSides.two_closed
+
+/-- info: 'TwoSides.round_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.round_any
+
+/-- info: 'TwoSides.odd_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.odd_P
+
+/-- info: 'TwoSides.even_Q' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.even_Q
+
+/-- info: 'TwoSides.round_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.round_odd
+
+/-- info: 'TwoSides.round_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.round_even
+
+/-- info: 'TwoSides.P_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.P_called
+
+/-- info: 'TwoSides.Q_waits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.Q_waits
+
+/-- info: 'TwoSides.Q_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.Q_called
+
+/-- info: 'TwoSides.P_waits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.P_waits
+
+/-- info: 'TwoSides.two_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.two_closed
+
+-- NoGrowth: in the machine S + O the literal numbers S^k(O) stay bounded (UNIV-P4-FEEDBACK §128)
+#audit_clean
+  NoGrowth.rd
+  NoGrowth.rd_on
+  NoGrowth.rd_T
+  NoGrowth.rd_bare
+  NoGrowth.Arg
+  NoGrowth.Arg.part
+  NoGrowth.bare_stuck
+  NoGrowth.bare_em
+  NoGrowth.lit_cap
+  NoGrowth.Cap.of_on
+  NoGrowth.St.apps
+  NoGrowth.keeps
+  NoGrowth.no_growth
+  NoGrowth.no_count
+  NoGrowth.pure_run
+
+/-- info: 'NoGrowth.keeps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.keeps
+
+/-- info: 'NoGrowth.no_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.no_growth
+
+/-- info: 'NoGrowth.no_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.no_count
+
+/-- info: 'NoGrowth.pure_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.pure_run
