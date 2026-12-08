@@ -370,6 +370,7 @@ import Ski.ParityReader
 import Ski.ParitySwitch
 import Ski.ParityLoad
 import Ski.ParityStack
+import Ski.Fold
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -2450,6 +2451,35 @@ open Ski.Audit
 
 /-- info: 'ParityStack.depth' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ParityStack.depth
+
+-- UNIV-P4-FEEDBACK §59: a finite state handed along a register of nested letters S (S t y); the state after n letters is n mod p, for every p
+#audit_clean
+  Fold.E Fold.node Fold.E_rule Fold.node_rule Fold.code Fold.handler
+  Fold.Letter Fold.hnd Fold.reg Fold.rst Fold.reg_eq Fold.next
+  Fold.cost Fold.run Fold.costs Fold.At Fold.hd_zero Fold.hd_succ
+  Fold.letter Fold.word Fold.start Fold.fold Fold.fold_K Fold.code_inj
+  Fold.pure_code Fold.argK Fold.argK_foldl Fold.At.state Fold.lab Fold.lab_inj
+  Fold.run_append Fold.costs_append Fold.next_lab Fold.mod_p Fold.mod_p_zero Fold.looks
+  Fold.costs_looks Fold.run_looks Fold.run_le Fold.looks_mod_p Fold.mod_p_cost Fold.ones
+  Fold.two_letters Fold.parity Fold.pure_reg
+
+/-- info: 'Fold.fold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.fold
+
+/-- info: 'Fold.fold_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.fold_K
+
+/-- info: 'Fold.At.state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Fold.At.state
+
+/-- info: 'Fold.mod_p_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.mod_p_zero
+
+/-- info: 'Fold.mod_p_cost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.mod_p_cost
+
+/-- info: 'Fold.two_letters' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.two_letters
 
 -- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
 #audit_clean
