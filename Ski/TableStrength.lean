@@ -10,8 +10,8 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §147.  Most of these results come from the i
   On one symbol `i` it halts iff its word is empty, or the other word is empty and `i` is not in its own word.  So halting is decidable, and **for each table the stacks on which it halts are one of four sets**: the empty stack, the words without `1`, the words without `0`, all words.
   Only which symbols occur matters, in the start and in the table, not how often or in which order.
 * **On a number in unary** (`unary`, `three`, `no_parity`).  For start stacks `a bⁿ c` the machine stops for no `n`, only for `n = 0`, or for every `n`.  No table tells even from odd, which `EvenOdd` and `Divide` do by other means.  With powers `n ≥ 1` in the table and the start at once the answer still does not depend on `n`.
-* **On a number in binary, the lowest bit on top** (`val`, `step_val`, `halve_table`, `halve_round`, `halve_run`, `halve_stops`).  A step of any table looks whether the number `N` is even or odd, and makes `c_i + 2 ^ |t_i| * (N / 2)`.
-  **With the table `[]`, `[0]` a round of the machine takes `N` to `N / 2` if `N` is even and to `N - 1` if `N` is odd, and comes back to the same program with the new number** (`halve_round`).  It stops for every start, after as many rounds as there are bits and ones.
+* **On a number in binary, the lowest bit on top** (`val`, `step_val`, `halve_table`, `halve_round'`, `halve_round`, `halve_run`, `halve_stops`).  A step of any table looks whether the number `N` is even or odd, and makes `c_i + 2 ^ |t_i| * (N / 2)`.
+  **With the table `[]`, `[0]` a round of the machine on a nonempty stack takes `N` to `N / 2` if `N` is even and to `N - 1` if `N` is odd, and comes back to the same program with the new number** (`halve_round`).  The new stack is `cs` after a top `0` and `0 :: cs` after a top `1` (`halve_round'`); `val` does not see zeros at the bottom, so the number alone does not name the stack.  It stops for every start, after as many rounds as there are bits and ones.
 * **A second exit that gets a stack** (`two_exits`, `none_left`).  With any program `X` in the place of `A1`, zeros are taken off and `X` is called at the first `1` on a stack with the symbols below it; if there is no `1`, `E` is called.
 * **The calls in the machine itself** (`run_erD`, `er_pg`, `mach_run`, `mach_calls`, `er_rx`, `down_run`, `down_calls`).  `halts_calls` and `StackStop.stops` count calls in a labelled run whose exit is the atom `I`, and `SelfStop.Run.er` needs a pure S program.  Here such a run is carried over, step for step, to the machine with any exit `u`, `K` included.
 
@@ -231,15 +231,20 @@ theorem halve_run : ∀ ws : List Bool, Go [] [false] (ws.length + ws.count true
     rwa [show ws.length + ws.count true + 1 + 1 = (true :: ws).length + (true :: ws).count true by simp; omega] at this
 theorem halve_stops (ws : List Bool) : Race.Stops (Mach [] [false] K ws) := (table_stops _ _ _).2 ⟨_, halve_run ws⟩
 
-/-- **One round of the machine with this table**: from a stack with the number `N` it comes back to the same visitor on a stack with `N / 2` if `N` is even, `N - 1` if `N` is odd. -/
+/-- **One round of the machine with this table**, on a nonempty stack: a `0` on top is taken off, a `1` on top becomes a `0`, and the same visitor comes back. -/
+theorem halve_round' (e E : Term) {i : Bool} {cs : List Bool} {h : Term} (hh : St (ba e (pg [] [false] E)) ((i :: cs).map cd) h) (r : List Term) : ∃ m h' r',
+    0 < m ∧ St (ba e (pg [] [false] E)) ((if i then false :: cs else cs).map cd) h' ∧ Hd m (on (Rr ⬝ h) r) (on (Rr ⬝ h') r') := by
+  obtain ⟨m, h', r', hm, hs, h1⟩ := simulates e E [] [false] (.succ (.zero _) : Go [] [false] 1 (i :: cs) _) h r hh
+  refine ⟨m, h', r', hm, ?_, h1⟩
+  cases i <;> exact hs
+/-- The same for the number: `N` becomes `N / 2` if it is even, `N - 1` if it is odd.  The stack must not be empty. -/
 theorem halve_round (e E : Term) {cs : List Bool} {h : Term} (hne : cs ≠ []) (hh : St (ba e (pg [] [false] E)) (cs.map cd) h) (r : List Term) : ∃ ds m h' r',
     0 < m ∧ St (ba e (pg [] [false] E)) (ds.map cd) h' ∧ Hd m (on (Rr ⬝ h) r) (on (Rr ⬝ h') r') ∧ val ds = if val cs % 2 = 0 then val cs / 2 else val cs - 1 := by
   cases cs with
   | nil => exact absurd rfl hne
   | cons i cs =>
-    have g : Go [] [false] 1 (i :: cs) (put (if i then [false] else []) cs) := .succ (.zero _)
-    obtain ⟨m, h', r', hm, hs, h1⟩ := simulates e E [] [false] g h r hh
-    exact ⟨_, m, h', r', hm, hs, h1, halve_table g⟩
+    obtain ⟨m, h', r', hm, hs, h1⟩ := halve_round' e E hh r
+    exact ⟨_, m, h', r', hm, hs, h1, halve_table (by cases i <;> exact .succ (.zero _))⟩
 
 /-! ## The calls in the run of the machine itself, also for the exit `K` -/
 
@@ -262,7 +267,8 @@ theorem mach_run {t0 t1 ws : List Bool} {q n : Nat} {v : Term} (u : Term) (h : R
   have := run_erD u (er_pg t0 t1 _ u) h
   rwa [er_mach] at this
 
-/-- **The calls and the exit in one run**: if the table halts after `k` steps, the labelled run with `k + 1` calls is, step for step, the run of the machine with the exit `u` up to the call of `u`. -/
+/-- **The calls and the exit, with the same number of steps**: if the table halts after `k` steps, the labelled run makes `k + 1` calls and comes to its exit `I` in `m` steps, and the machine with the exit `u` comes to `u` in the same `m` steps.
+The statement gives the two ends only; that the runs agree step for step is `mach_run`.  If `u` is headed by `S`, this need not be the first time that `u` comes to the head; for `u = K` it is. -/
 theorem mach_calls (t0 t1 : List Bool) (u : Term) {k : Nat} {ws : List Bool} (g : Go t0 t1 k ws []) : ∃ m v r,
     Run (pg t0 t1 I) (k + 1) m (Rr ⬝ st (ba S K) (ws.map cd)) (on (I ⬝ nn v) r) ∧ ∃ v' r', Hd m (Mach t0 t1 u ws) (on (u ⬝ nn v') r') := by
   obtain ⟨m, ⟨v, r, h⟩, _⟩ := halts_calls S t0 t1 g

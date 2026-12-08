@@ -10,7 +10,7 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §148.  The constructions are a reviewer's; n
 * **The letter** `m2 y` (`m2_push`, `m2_write`, `m2_read`, `e2_free`).  It has 32 leaves besides `y`, and a program puts it on any term in 16 steps.  Its rest `e2 y x` gives `y` **any** visitor, literally, in 3 steps; the rests of `lam` and `mu` were used for three kinds of visitors.
 * **Pop with a state** (`Un`, `pop`).  On a stack of `k + 1` such letters, with any program `C` in its base, `rq Q` comes to `Q N' n`, where `N'` is a stack of `k` letters and `n = S S (J C G)` is a visitor of the base, so that it holds `C`.
   `Q` is any term.  The steps are exact: `66 + w + w' + 12 k`, with `w` the steps of the stack to its base and `w'` those of the stack under its top letter (`pop_ms`: `106 + 92 k` from the literal stack).  The letter runs the rest once more on the way.
-* **A chain of reads** (`chain`, `reads`).  For any programs `Q₁, …, Qₙ` each `Qᵢ` is called on the stack that the read before it has left, by a new reader; and the nested program `rs n X`, which is `rq (rq (⋯ X))`, takes `n` letters off and calls `X` on what is left.
+* **A chain of reads** (`chain`, `reads`).  For any programs `Q₁, …, Qₙ` each `Qᵢ` is called on the stack that the read before it has left.  This (`chain`) is not one run: each read is started anew, from outside, with the next reader.  In one run the nested program `rs n X`, which is `rq (rq (⋯ X))`, takes `n` letters off and calls `X` on what is left.
 * **The empty stack** (`pop_empty`, `short`).  There the program `C` of the base is called, on `S S (J C v)`; `Q` stands only in its third argument, applied to another term.  So `C` is not told which program was carried.
 * **A threshold** (`enough`): the closed start `Th n k`, the program `rs n K` on a given stack of `k` letters with `I` in the base, brings `K` to the head iff `n ≤ k`.  `K` and `I` are inert marks.  As a set this is not new (`Race.marker_iff`).
 * **One decision by a symbol and a state** (`sg_write`, `sg_read`, `state0`, `state1`, `decide0`, `decide1`, `left_nn`, `left_ly`, `left_bt`).  The letter `sg c y` has a code.
@@ -19,7 +19,8 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §148.  The constructions are a reviewer's; n
 **A count modulo 2 by two programs that call each other's reader is not given.**  `Q0` would have to contain a reader that carries `Q1`, and `Q1` one that carries `Q0`; a finite term cannot do that, so the states would have to come from the program in the base.  `Q` does get `n`, which holds that program.
 But no program is given here that uses it to go on in the other state, and on the empty stack `C` does not see the state.  What nested readers do for a fixed number of letters is the threshold above.
 
-**What this is not.**  The letter `m2` carries no symbol.  The decision by symbol and state does not chain (`old_code`): a reader `vq Q h` on the rest that is left calls the code of the old letter again and does not reach `y`.  So this is no pushdown machine with states.
+**What this is not.**  The letter `m2` carries no symbol.  The decision by symbol and state is not shown to chain.  On the rest that is left, a reader `vq Q h` calls the code `c` of the old letter once more, on itself and `y` applied to it (`old_code`, for every `c`); what comes then depends on `c`.
+With the code `ds X0 X1`, `Q` is called after 27 steps on a term in which `y` does not occur (simulated, not proved here).  Codes such as `S S` do hand the reader on to `y` (`passes`), but they decide nothing.  So this is no pushdown machine with states.
 There is no second store, and nothing is said about universality.
 -/
 
@@ -145,11 +146,11 @@ theorem pop_ms (e C Q : Term) (k : Nat) (r : List Term) : ∃ x G r',
   obtain ⟨s', r₉, h10⟩ := hG' (J C ⬝ G') _ r₈
   exact ⟨x, G', s' :: r₉, ((((((((h1.trans h2).trans h3).trans h4).trans h5).trans (h6.apps (s :: r₅))).trans h7).trans h8).trans h9 |>.trans h10).cast (by omega)⟩
 
-/-- The stacks that a list of programs meets: `Each b Qs N` says that the first reader takes a letter off `N` and calls its program on a stack on which the rest of the list does the same. -/
+/-- The stacks that a list of programs meets, each read in a run of its own: `Each b Qs N` says that the first reader takes a letter off `N` and calls its program on a stack on which the rest of the list does the same. -/
 def Each (b : Term) : List Term → Term → Prop
   | [], _ => True
   | Q :: Qs, N => ∀ r, ∃ m N' a r', (∃ w, Un b Qs.length w N') ∧ Each b Qs N' ∧ Hd m (on (rq Q ⬝ N) r) (on (Q ⬝ N' ⬝ a) r')
-/-- **A list of programs, as long as the stack**: each is called in its turn, on a stack of as many letters as there are programs left. -/
+/-- **A list of programs, as long as the stack**: each is called in its turn, by a reader that is started anew from outside, on a stack of as many letters as there are programs left.  For one run see `reads`. -/
 theorem chain {e C : Term} : ∀ (Qs : List Term) {w : Nat} {N : Term}, Un (ba e C) Qs.length w N → Each (ba e C) Qs N
   | [], _, _, _ => trivial
   | Q :: Qs, _, _, h => fun r =>
@@ -271,9 +272,13 @@ theorem left_ly (c y x x' k A q : Term) (r : List Term) : ∃ r', Hd 9 (on (S �
 theorem left_bt (c y x x' z : Term) (r : List Term) : ∃ r', Hd 13 (on (S ⬝ es c y x ⬝ x' ⬝ bt2 z) r) (on (y ⬝ bt2 z) r') := by
   have h : ∃ l, Hd 13 (S ⬝ es c y x ⬝ x' ⬝ bt2 z) (on (y ⬝ bt2 z) l) := ⟨[_, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
-/-- **It does not chain**: a reader that carries a program calls the old code on what is left. -/
+/-- **The old code is called again**, for every code `c`, when a reader that carries a program comes to what is left.  Whether `y` gets the reader then depends on `c`. -/
 theorem old_code (c y x x' Q h : Term) (r : List Term) : ∃ r', Hd 11 (on (S ⬝ es c y x ⬝ x' ⬝ vq Q h) r) (on (c ⬝ vq Q h ⬝ (y ⬝ vq Q h)) r') := by
   have h : ∃ l, Hd 11 (S ⬝ es c y x ⬝ x' ⬝ vq Q h) (on (c ⬝ vq Q h ⬝ (y ⬝ vq Q h)) l) := ⟨[_, _, _, _, _, _], .of_runH rfl⟩
+  exact h.elim fun _ h => ⟨_, over h r⟩
+/-- **The code `S S` hands that reader on to `y`**, literally.  It decides nothing. -/
+theorem passes (y x x' Q h : Term) (r : List Term) : ∃ r', Hd 13 (on (S ⬝ es (S ⬝ S) y x ⬝ x' ⬝ vq Q h) r) (on (y ⬝ vq Q h) r') := by
+  have h : ∃ l, Hd 13 (S ⬝ es (S ⬝ S) y x ⬝ x' ⬝ vq Q h) (on (y ⬝ vq Q h) l) := ⟨[_, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun _ h => ⟨_, over h r⟩
 theorem pures : PureS L0 ∧ TransferLoop.sz L0 = 20 ∧ TransferLoop.sz StackTable.B1 = 26 := ⟨by repeat constructor, rfl, rfl⟩
 
