@@ -196,8 +196,11 @@ import Ski.RaceRound
 import Ski.OpenLetter
 import Ski.SelfWrite
 import Ski.Travel
+import Ski.OneStack
 import Ski.Register
 import Ski.EvenOdd
+import Ski.RegisterReads
+import Ski.ReturnBase
 import Ski.Invisible
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
