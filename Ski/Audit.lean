@@ -406,6 +406,7 @@ import Ski.OldestFirst
 import Ski.ReadReturn
 import Ski.Launch
 import Ski.TruePop
+import Ski.StackStop
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7281,3 +7282,100 @@ open Ski.Audit
 
 /-- info: 'TruePop.er2' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TruePop.er2
+
+-- StackStop: a countdown on the stack of TruePop that stops; the popped letter is gone; what Stk says; other readers (UNIV-P4-FEEDBACK §144, review)
+#audit_clean
+  StackStop.rx
+  StackStop.rx_size
+  StackStop.rx_packet
+  StackStop.rx_empty
+  StackStop.roundx
+  StackStop.emptyx
+  StackStop.tx
+  StackStop.tx_closed
+  StackStop.stx
+  StackStop.stx_closed
+  StackStop.down
+  StackStop.stops
+  StackStop.plain
+  StackStop.exits
+  StackStop.Down
+  StackStop.down_stops
+  StackStop.down_at
+  StackStop.st_SK
+  StackStop.down_SK
+  StackStop.down_oneK
+  StackStop.nt_app
+  StackStop.nt_two
+  StackStop.visit_nt
+  StackStop.below
+  StackStop.rest_blind
+  StackStop.Stk_det
+  StackStop.Stk_two
+  StackStop.tl
+  StackStop.n1
+  StackStop.n2
+  StackStop.same_codes
+  StackStop.hdI
+  StackStop.hdI_not
+  StackStop.any_hd
+  StackStop.run1
+  StackStop.run2
+  StackStop.told_apart
+  StackStop.rp
+  StackStop.replace_run
+  StackStop.mo
+  StackStop.mo_in
+  StackStop.wk
+  StackStop.mo_out
+  StackStop.oldest
+  StackStop.nu_st
+  StackStop.oldest_st
+  StackStop.eps_S
+  StackStop.eps_call
+  StackStop.eps_reads
+
+/-- info: 'StackStop.rx_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.rx_empty
+
+/-- info: 'StackStop.stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.stops
+
+/-- info: 'StackStop.exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.exits
+
+/-- info: 'StackStop.down_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.down_at
+
+/-- info: 'StackStop.down_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.down_stops
+
+/-- info: 'StackStop.below' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.below
+
+/-- info: 'StackStop.rest_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.rest_blind
+
+/-- info: 'StackStop.Stk_det' does not depend on any axioms -/
+#guard_msgs in #print axioms StackStop.Stk_det
+
+/-- info: 'StackStop.Stk_two' does not depend on any axioms -/
+#guard_msgs in #print axioms StackStop.Stk_two
+
+/-- info: 'StackStop.same_codes' does not depend on any axioms -/
+#guard_msgs in #print axioms StackStop.same_codes
+
+/-- info: 'StackStop.told_apart' depends on axioms: [propext] -/
+#guard_msgs in #print axioms StackStop.told_apart
+
+/-- info: 'StackStop.replace_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.replace_run
+
+/-- info: 'StackStop.oldest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.oldest
+
+/-- info: 'StackStop.oldest_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.oldest_st
+
+/-- info: 'StackStop.eps_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.eps_reads

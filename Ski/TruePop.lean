@@ -4,29 +4,33 @@ open Term HnfS
 /-!
 # A stack written, read and popped by programs (UNIV-P4-FEEDBACK §144)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §137, §143, §144; `notes/checks/univ/fb182_write.py`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §137, §143, §144; `notes/checks/univ/fb182_write.py`.  `StackStop` has the results of the review: a countdown that stops, what a popped letter can still do, and other readers.
 
 **Setting.**  As in `SameCopy`, `PushPop` and `Launch`: `ba e C` is the base with the program `C`, `nn u = S S u` a visitor of the kind it sends, `pk2 y u` the packet of `y`, `F2` the launcher.  All letters are arbitrary terms unless said otherwise.
 
 * **The letter** (`lam_rule`, `lam_read`, `rest_rule`, `nu_lam`).  `lam c y = S (S F1) (J (ph c y))`, `ph c y = S (T3 c) (S y)`: `28` leaves besides `c` and `y`, a chain of closed prefixes on `y` if `c` is closed.
-  On any visitor `A` it comes to `y` on a layer in `37` steps; the layer falls in `6`.  A visitor `S S b` at the bottom calls `c n (S y n)` in `11` steps, `n` the visitor of the base.  **`S y n v` is `y v (n v)` after one step**, for every `v`: the code can give the rest `y` any visitor.  So this rest is a true POP.
+  On any visitor `A` it comes to `y` on a layer in `37` steps; the layer falls in `6`.  A visitor `S S b` at the bottom calls `c n (S y n)` in `11` steps, `n` the visitor of the base.  **`S y n v` is `y v (n v)` after one step**, for every `v`: the code can give the rest `y` any visitor.  So this rest is a true POP: `n` still holds the popped letter, but for the visitors in use it never matters (`StackStop.rest_blind`).
 * **PUSH** (`push_rule`, `push_any`).  `pw c M` comes to `M (lam c a)` on the packet `S a` in `8` steps, and `U S (pw c M)` to `M (lam c y)` on any `y` in `10`; the letter is literal.
 * **Stacks** (`Stk`).  `Stk b cs w f a o N`: `N` is a stack on the base `b` with the codes `cs`, the top one first.  It is built from `b` by letters and by the two wrappers that the rounds leave: `hq N u`, the term in a packet, and `S N n`, the rest that a code gets.  Both hand `N` the visitor **literally** (`hq_nn`, `hq_ly`, `hq_bt`, `rest_rule`), for the three kinds of visitors in use: `S S b`, a layer, the bottom `bt2 κ`.
   `w`, `f` count the steps below the outer wrappers, `a` and `o` the outer wrappers of the two kinds.  `Stk.visit`: on a visitor that a wrapper passes in `κ` steps, `N` comes to `b G` in `w + κ a + o` steps, and `G` falls to the visitor in `f`.  `st b cs` is the literal stack, with `w = 37 k`, `f = 6 k` for `k` codes (`stk_st`).
+  **`Stk` fixes how the term is built, and so its codes, not how it behaves.**  On a base `ba e C` the term determines the codes and the counts (`StackStop.Stk_det`); but two stacks with the same codes and different wrappers can be told apart by a code that gives its rest a visitor of another kind (`StackStop.told_apart`).  For programs and codes that keep to the interface below it serves as an invariant.
 * **The interface**, for any program `C` in the base and any stack:
   * LAUNCH (`launchS`): `F2 N` comes to `C` on the packet of `N`, in `48 + w + f + 13 a + o` steps;
   * READ (`read_top`): from the packet, `rdt` calls the TOP code with `n` and `S N' n`, `N'` a stack with the other codes, in `35 + w + f + 7 a + o` steps;
   * POP AND RETURN (`pop_run`): the code `d0 = S F2`, `21` leaves, calls `C` on the packet of `S N' n`, a stack with the other codes;
   * EMPTY (`read_empty`): on the empty stack `rdt` calls `C` on a term `S S v`, in `28 + 7 a + o` steps, and not on a packet, which is `S` on one term.
-* **M1, the stack is read off in order** (`m1_reaches`, `m1_calls`, `m1_empty`).  Base program `rdt`, `10` leaves, codes `d0`.  With `p` codes `d0` on top of the code `x`, any codes below, and the program labelled in the base: from `F2 (st …)` the code `x` is called after exactly `p + 1` calls of the program, with a rest that is the stack below `x`; exact step.  With `k` codes `d0` and nothing else: after `k + 1` calls on packets the program is called on `S S v`.
+* **M1, the reader `rdt` takes the codes newest first** (`m1_reaches`, `m1_calls`, `m1_empty`).  Base program `rdt`, `10` leaves, codes `d0`.  With `p` codes `d0` on top of the code `x`, any codes below, and the program labelled in the base: from `F2 (st …)` the code `x` is called after exactly `p + 1` calls of the program, with a rest that is the stack below `x`; exact step.  With `k` codes `d0` and nothing else: after `k + 1` calls the program is at the head on a term `S S v`.  `rdt` makes no use of the difference, and nothing is said about what it does there; `StackStop.rx` stops.
+  Other programs in the base read in another order: `S (S S) S` calls the oldest code first (`StackStop.oldest`).
 * **M2, push and pop for ever** (`round2`, `loop2`, `closed2`).  `gop = pw d0 Rr`, `62` leaves, puts a letter `d0` on the stack in the packet and reads it; `d0` takes it off and calls the program of the base.  One round, for any program `C` there: `147 + 2 (w + f) + 22 a + 2 o` steps, and **the stack has the same codes `cs` as before**, with one more wrapper of each kind.
   With `gop` in the base, from `F2 (st (ba e gop) cs)`, `k` codes: round `j` takes `147 + 86 k + 24 j` steps (`gap2`), and before each round the packet holds a stack with the codes `cs`.  For `cs = []` this is a closed pure S term with `93` leaves, endless.
   It holds **one** written occurrence of the program: with the label there, the `j`-th call is at step `tq k j`, and there are no others (`calls2`, `times2`).
-* **The stack below is the old one** (`still_there`).  After `j` rounds of M2, reading the packet with `rdt` calls the top code of `cs`, with a rest that is a stack with the remaining codes.  `rdt` is put there by hand, in the place of the program.
+* **The stack below has the old codes** (`still_there`).  After `j` rounds of M2, reading the packet with `rdt` calls the top code of `cs`, with a rest that is a stack with the remaining codes.  `rdt` is put there by hand, in the place of the program.
 
-**What is new against `PushPop`.**  There POP left a dummy that answered with the old symbol, and the number never got shorter.  Here the rest is the number under the letter itself, up to wrappers that hand on the visitor, and the codes come off newest first (`m1_reaches`).  Against `Launch`: the letters `pi` had such a rest only on given words; `lam` is put on an unknown number by a program.
+**What is new against `PushPop`.**  There POP left a dummy that answered with the old symbol, and the number never got shorter.  Here the rest is the number under the letter itself, up to wrappers that hand on the visitor, and `rdt` takes the codes off newest first (`m1_reaches`).  Against `Launch`: the letters `pi` had such a rest only on given words; `lam` is put on an unknown number by a program.
+**Not new:** `Travel.replace` and `Travel.erase` already take the top symbol off, put a word on and leave the rest literal, for every rest; `Travel.dec` takes letters off a number, and `OneStack` treats tapes of such symbols.  There each symbol is its own program and the tape goes on with the next one.  New against them: a letter with an arbitrary code, which is called with the rest; the return to one program in the base; and an empty stack that looks different to it.
+`Register` counts up with a number that is read, with one program slot in each letter; it has no symbols that are taken off.
 
-**What this is not.**  No run here takes a decision by a symbol after which both branches go on with the stack: M1 stops being the same machine at the first code that is not `d0`, and M2 only pops what it has just pushed.  The wrappers stay, so rounds get slower.  In M1 the stack is given.  There is one stack; a second store is not in sight in this file.  Nothing is said about Collatz or universality.
+**What this is not.**  No run here takes a decision by a symbol after which both branches go on with the stack: M1 stops being the same machine at the first code that is not `d0`, and M2 only pops what it has just pushed.  In M2 the wrappers stay, so its rounds get slower.  In M1 the stack is given.  There is one stack; a second store is not in sight in this file.  Nothing is said about Collatz or universality.
 -/
 
 namespace TruePop
@@ -240,7 +244,7 @@ theorem pop_run {e C N : Term} {cs : List Term} {w f a o : Nat} (h : Stk (ba e C
   exact ⟨u, r', h.rest n, ((h1.apps r).trans h2).cast (by omega)⟩
 theorem sizes : TransferLoop.sz d0 = 21 ∧ TransferLoop.sz rdt = 10 ∧ PureS d0 ∧ PureS rdt := ⟨rfl, rfl, by repeat constructor, by repeat constructor⟩
 
-/-! ## M1: the stack is read off in order -/
+/-! ## M1: `rdt` reads the stack off, newest first -/
 
 /-- One round of M1, for any program in the base: the code `d0` on top is taken off.  The counts are those of a stack that was literal at the start. -/
 theorem round1 {e C N : Term} {cs : List Term} {m o : Nat} (hm : cs.length = m) (h : Stk (ba e C) (d0 :: cs) (37 * (m + 1)) (6 * (m + 1)) 0 o N) (u : Term) (r : List Term) :
@@ -304,7 +308,7 @@ theorem first1 (e : Term) (l : List Term) (r : List Term) : ∃ u r',
   rwa [e1] at h1
 /-- The step at which the code below `p` codes `d0`, with `n` codes below it, is called. -/
 def t1 (p n : Nat) : Nat := 48 + 43 * (p + (n + 1)) + tm p (n + 1) 0 + (35 + 43 * (n + 1) + lo p 0)
-/-- **The codes come off newest first**: with `p` codes `d0` on top, the code `x` is called after `p + 1` calls of the program; its rest is the stack below it. -/
+/-- **`rdt` takes the codes off newest first**: with `p` codes `d0` on top, the code `x` is called after `p + 1` calls of the program; its rest is the stack below it. -/
 theorem m1_reaches (e x : Term) (cs : List Term) (p : Nat) (r : List Term) : ∃ N' w f a o v r', Stk (ba e K) cs w f a o N' ∧
     Run rdt (p + 1) (t1 p cs.length) (on (F2 ⬝ st (ba e K) (List.replicate p d0 ++ x :: cs)) r) (on (x ⬝ nn v ⬝ (S ⬝ N' ⬝ nn v)) r') := by
   obtain ⟨u, r₁, h1⟩ := first1 e (List.replicate p d0 ++ x :: cs) r
@@ -342,7 +346,7 @@ theorem m1_calls (e : Term) (cs : List Term) (p : Nat) :
   have a1 : ∀ (r : List Term) (t : Term), hdS (on t r) = hdS t := fun r => by induction r with | nil => exact fun _ => rfl | cons x r ih => exact fun t => ih (t ⬝ x)
   have a2 : ∀ (r : List Term) (t : Term), hdK (on t r) = hdK t := fun r => by induction r with | nil => exact fun _ => rfl | cons x r ih => exact fun t => ih (t ⬝ x)
   exact ⟨⟨_, h⟩, fun h' => h.stuck (by rw [a1]; rfl) (by rw [a2]; rfl) h'⟩
-/-- **The whole stack comes off**: after `k + 1` calls on packets the program is at the head on a term `S S v`. -/
+/-- **The whole stack comes off**: after `k + 1` calls the program is at the head on a term `S S v`. -/
 theorem m1_empty (e : Term) (k : Nat) (r : List Term) : ∃ v r',
     Run rdt (k + 1) (48 + 43 * k + tm k 0 0 + (28 + lo k 0)) (on (F2 ⬝ st (ba e K) (List.replicate k d0)) r) (on (K ⬝ nn v) r') := by
   obtain ⟨u, r₁, h1⟩ := first1 e (List.replicate k d0) r
@@ -407,7 +411,7 @@ theorem loop2 (e : Term) (cs : List Term) (r : List Term) : ∀ j, ∃ N u r', S
     let ⟨_, u, r₁, hs, h1⟩ := loop2 e cs r j
     let ⟨N', u', r', hs', h2⟩ := round2 hs u r₁
     ⟨N', u', r', hs', (h1.trans h2).cast (by show _ = tq cs.length j + (147 + 86 * cs.length + 24 * j); omega)⟩
-/-- **The stack below is the old one**: after `j` rounds `rdt` on the packet calls the top code of the start, with a rest that is a stack with the remaining codes. -/
+/-- **The stack below has the old codes**: after `j` rounds `rdt` on the packet calls the top code of the start, with a rest that is a stack with the remaining codes. -/
 theorem still_there (e c : Term) (cs : List Term) (r : List Term) (j : Nat) : ∃ N u r₁, Hd (tq (cs.length + 1) j) (on (F2 ⬝ st (ba e gop) (c :: cs)) r) (on (gop ⬝ pk2 N u) r₁) ∧
     ∃ N' w f a o v r', Stk (ba e gop) cs w f a o N' ∧ Hd (35 + 43 * (cs.length + 1) + 8 * j) (on (rdt ⬝ pk2 N u) r₁) (on (c ⬝ nn v ⬝ (S ⬝ N' ⬝ nn v)) r') := by
   obtain ⟨N, u, r₁, hs, h⟩ := loop2 e (c :: cs) r j
