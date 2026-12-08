@@ -221,6 +221,7 @@ import Ski.TableStrength
 import Ski.StateRead
 import Ski.OneStackCollatz
 import Ski.MuPair
+import Ski.FirstReader
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth

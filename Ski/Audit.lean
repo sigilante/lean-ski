@@ -413,6 +413,7 @@ import Ski.TableStrength
 import Ski.StateRead
 import Ski.OneStackCollatz
 import Ski.MuPair
+import Ski.FirstReader
 import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
@@ -7999,3 +8000,184 @@ open Ski.Audit
 
 /-- info: 'MuPair.older' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms MuPair.older
+
+-- FirstReader: a launched reader that calls its first argument; automata with two states on a stack, with a verdict; either store of a pair is popped and the other kept (UNIV-P4-FEEDBACK §155)
+#audit_clean
+  FirstReader.vb
+  FirstReader.v0
+  FirstReader.fin
+  FirstReader.l0
+  FirstReader.PQ
+  FirstReader.LQ
+  FirstReader.LQ_size
+  FirstReader.hl
+  FirstReader.re
+  FirstReader.launch0
+  FirstReader.read0
+  FirstReader.empty0
+  FirstReader.rest
+  FirstReader.Pk
+  FirstReader.pk_nn
+  FirstReader.pk_ly
+  FirstReader.pk_bt
+  FirstReader.pk_bt1
+  FirstReader.pk_qu
+  FirstReader.pk_vb
+  FirstReader.picks0
+  FirstReader.Pk.kd
+  FirstReader.Pk.hold
+  FirstReader.Ms
+  FirstReader.ms_mus
+  FirstReader.Ms.count
+  FirstReader.Ms.visit
+  FirstReader.Ms.bare
+  FirstReader.Ms.trip
+  FirstReader.Ms.top
+  FirstReader.pop
+  FirstReader.pop_empty
+  FirstReader.Fs
+  FirstReader.report
+  FirstReader.answer
+  FirstReader.cl
+  FirstReader.call
+  FirstReader.ta
+  FirstReader.ta_act
+  FirstReader.go
+  FirstReader.round
+  FirstReader.rounds
+  FirstReader.tm
+  FirstReader.runs_to
+  FirstReader.g0
+  FirstReader.machine
+  FirstReader.machine_steps
+  FirstReader.calls
+  FirstReader.calls_all
+  FirstReader.wr
+  FirstReader.lw
+  FirstReader.wr_rule
+  FirstReader.lw_rule
+  FirstReader.fall_lw
+  FirstReader.nu_wr
+  FirstReader.jp
+  FirstReader.jp_size
+  FirstReader.jump
+  FirstReader.ends
+  FirstReader.ends_run
+  FirstReader.gv
+  FirstReader.Aut
+  FirstReader.told
+  FirstReader.told_steps
+  FirstReader.stops_if
+  FirstReader.go_not
+  FirstReader.Par
+  FirstReader.par_stops
+  FirstReader.par_closed
+  FirstReader.wd
+  FirstReader.goes
+  FirstReader.wd_run
+  FirstReader.word_stops
+  FirstReader.vk
+  FirstReader.lk
+  FirstReader.v2
+  FirstReader.l2
+  FirstReader.pair_sizes
+  FirstReader.zD
+  FirstReader.launchk
+  FirstReader.readk
+  FirstReader.keptD
+  FirstReader.readD
+  FirstReader.launch2
+  FirstReader.read2
+  FirstReader.pair2
+  FirstReader.keptY
+  FirstReader.rest1
+  FirstReader.at_letter
+  FirstReader.pop_first
+  FirstReader.pop_second
+
+/-- info: 'FirstReader.launch0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.launch0
+
+/-- info: 'FirstReader.picks0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.picks0
+
+/-- info: 'FirstReader.read0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.read0
+
+/-- info: 'FirstReader.rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.rest
+
+/-- info: 'FirstReader.Pk.kd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.Pk.kd
+
+/-- info: 'FirstReader.Pk.hold' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstReader.Pk.hold
+
+/-- info: 'FirstReader.Ms.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.Ms.visit
+
+/-- info: 'FirstReader.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop
+
+/-- info: 'FirstReader.pop_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop_empty
+
+/-- info: 'FirstReader.call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.call
+
+/-- info: 'FirstReader.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.round
+
+/-- info: 'FirstReader.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.rounds
+
+/-- info: 'FirstReader.runs_to' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.runs_to
+
+/-- info: 'FirstReader.machine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.machine
+
+/-- info: 'FirstReader.machine_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms FirstReader.machine_steps
+
+/-- info: 'FirstReader.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.calls
+
+/-- info: 'FirstReader.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.calls_all
+
+/-- info: 'FirstReader.jump' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.jump
+
+/-- info: 'FirstReader.told' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.told
+
+/-- info: 'FirstReader.told_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms FirstReader.told_steps
+
+/-- info: 'FirstReader.par_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.par_stops
+
+/-- info: 'FirstReader.par_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.par_closed
+
+/-- info: 'FirstReader.word_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.word_stops
+
+/-- info: 'FirstReader.keptD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.keptD
+
+/-- info: 'FirstReader.readD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.readD
+
+/-- info: 'FirstReader.keptY' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.keptY
+
+/-- info: 'FirstReader.rest1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.rest1
+
+/-- info: 'FirstReader.pop_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop_first
+
+/-- info: 'FirstReader.pop_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop_second
