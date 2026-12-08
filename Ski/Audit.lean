@@ -372,6 +372,7 @@ import Ski.ParityLoad
 import Ski.ParityStack
 import Ski.Fold
 import Ski.Unit
+import Ski.TransferLoop
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -2950,3 +2951,58 @@ open Ski.Audit
 #audit_clean SimGroup.lookup_mem SimGroup.mem_of_check SimGroup.grp_of_check
   SimGroup.desugars_of_check SimGroup.R_datum SimGroup.datum_run SimGroup.file_hypotheses
   SimGroup.evenOdd_groups SimGroup.evenOdd_desugars SimGroup.evenOdd_fixed
+
+-- UNIV-P4-FEEDBACK §75: a transfer loop: one fixed tape, the number m as data, m + 1 layers, exit with the result on top
+#audit_clean
+  TransferLoop.hdl
+  TransferLoop.dat
+  TransferLoop.res
+  TransferLoop.call
+  TransferLoop.dat_succ
+  TransferLoop.dat_zero
+  TransferLoop.transfer
+  TransferLoop.sz
+  TransferLoop.sz_pos
+  TransferLoop.ext
+  TransferLoop.sz_res
+  TransferLoop.ext_lt
+  TransferLoop.res_inj
+  TransferLoop.rd
+  TransferLoop.Calls
+  TransferLoop.Calls.hd
+  TransferLoop.Calls.append
+  TransferLoop.layer
+  TransferLoop.dats
+  TransferLoop.dats_length
+  TransferLoop.read_back
+  TransferLoop.ex
+  TransferLoop.tp
+  TransferLoop.tp_eq
+  TransferLoop.num
+  TransferLoop.out
+  TransferLoop.tp_transfer
+  TransferLoop.out_inj
+  TransferLoop.tp_K
+  TransferLoop.pure_dat
+  TransferLoop.pure_ex
+  TransferLoop.pure_rd
+  TransferLoop.pure_tp
+  TransferLoop.pure_tp_num
+
+/-- info: 'TransferLoop.transfer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.transfer
+
+/-- info: 'TransferLoop.res_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.res_inj
+
+/-- info: 'TransferLoop.read_back' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TransferLoop.read_back
+
+/-- info: 'TransferLoop.tp_transfer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.tp_transfer
+
+/-- info: 'TransferLoop.out_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.out_inj
+
+/-- info: 'TransferLoop.tp_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.tp_K
