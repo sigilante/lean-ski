@@ -368,6 +368,7 @@ import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.ParityReader
 import Ski.ParitySwitch
+import Ski.ParityLoad
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -2389,6 +2390,28 @@ open Ski.Audit
 
 /-- info: 'ParitySwitch.bit_spec' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ParitySwitch.bit_spec
+
+-- UNIV-P4-FEEDBACK §33-40: store, wait, load for the parity reader; the load sets the bit of the switch; programs mixing keep / flip / clear and loads
+#audit_clean
+  ParityLoad.push ParityLoad.wait ParityLoad.load ParityLoad.store ParityLoad.storeGaps ParityLoad.code ParityLoad.waits ParityLoad.threes ParityLoad.pure_push ParityLoad.pure_wait ParityLoad.pure_load ParityLoad.pure_store ParityLoad.pure_waits ParityLoad.threes_sum ParityLoad.push_read ParityLoad.wait_read ParityLoad.wt ParityLoad.sub_wt ParityLoad.wt_wait ParityLoad.waits_read ParityLoad.sub_code ParityLoad.rA ParityLoad.rB ParityLoad.load_routes ParityLoad.load_hit ParityLoad.beta_first ParityLoad.loadGap ParityLoad.Loaded ParityLoad.load_read ParityLoad.bD ParityLoad.bB ParityLoad.beta_routes ParityLoad.store_false_β ParityLoad.store_read ParityLoad.slWord ParityLoad.slGaps ParityLoad.store_load ParityLoad.loaded_ne ParityLoad.ReadIn.two ParityLoad.ReadsW.two ParityLoad.Run.two ParityLoad.load_run ParityLoad.resT ParityLoad.resF ParityLoad.T_keep ParityLoad.T_flip ParityLoad.T_clear ParityLoad.F_keep ParityLoad.F_flip ParityLoad.F_clear ParityLoad.loaded_trans ParityLoad.load_sets ParityLoad.Ins ParityLoad.cells ParityLoad.mtape ParityLoad.mact ParityLoad.mbit ParityLoad.Holds ParityLoad.St.two ParityLoad.Holds.ne ParityLoad.holds_op ParityLoad.holds_ins ParityLoad.holds_prog ParityLoad.mixed ParityLoad.mtape_append ParityLoad.mixed_keep ParityLoad.pure_slWord ParityLoad.pure_mtape ParityLoad.mixed_keep_hr ParityLoad.walk_one ParityLoad.hdS_wt ParityLoad.walk ParityLoad.bare_load
+
+/-- info: 'ParityLoad.load_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.load_run
+
+/-- info: 'ParityLoad.load_sets' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.load_sets
+
+/-- info: 'ParityLoad.mixed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.mixed
+
+/-- info: 'ParityLoad.mixed_keep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.mixed_keep
+
+/-- info: 'ParityLoad.mixed_keep_hr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.mixed_keep_hr
+
+/-- info: 'ParityLoad.bare_load' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.bare_load
 
 -- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
 #audit_clean

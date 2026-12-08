@@ -176,6 +176,7 @@ import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.ParityReader
 import Ski.ParitySwitch
+import Ski.ParityLoad
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
