@@ -32,8 +32,8 @@ register of `Fold` the second place `g`.
   show `n mod 2`.  The step `N` has to be named: the head can be at `e K` again later (computed).
 * `switch_unit`, `mixed_unit`, `flips_unit`: the same for every end `U`.  The step at which `e U` is reached is given by the
   run of the reader on `p keep` (unique by `Run.det`), and `29` or `18` steps later `U` is at the head.  If the head of `U` is
-  not `S`, this is the first arrival of `U`.  For `U` with head `S` it need not be, and for `U = S` the second part holds with
-  both numbers when the bit is `1` (`ambiguous_S`); so for such ends these theorems do not read out the bit.
+  not `S`, this is the first arrival of `U`.  For `U` with head `S` it need not be, and then the two numbers need not tell
+  the bit: for `U = S` and bit `1` the second part holds with both (`ambiguous_S`).  Other ends with head `S` are not treated.
 
 **Building a nest of units and running it.**  For suitable cells the result is again a nest of terms `S (S t y)`.  The base
 `starter G a = S (E G a)` runs it: `starter G a s R →⁶ R (G R) (a R) ⋯` (`starter_rule`).
@@ -42,11 +42,13 @@ register of `Fold` the second place `g`.
 * `fold_unit`: with the base `starter G (code k)` the automaton of `Fold` then runs over the register `R` just built.  The
   base hands over `R (G R) (code k R) ⋯`, and two steps later the first handler is at the head with state `k` on top.  In
   all, `4 n + 12 + costs k w` steps lead to `T` with the state after `w` on top.
-* `count_unit`: if all `n` letters offer `p - 1`, then from state `0` this is the state of `n mod p`, after exactly
-  `12 + 18 n - 3 ⌈n / p⌉` steps, for every `p ≥ 1`.  `count_unit_K`: for `T = K` this is the first arrival of `K`.
+* `count_unit`: if all `n` letters offer `p - 1`, then from state `0` the run ends in state `(p - n mod p) mod p`
+  (`Fold.lab`), which determines `n mod p` (`Fold.lab_inj`), after exactly `12 + 18 n - 3 ⌈n / p⌉` steps, for every `p ≥ 1`.  `count_unit_K`: for `T = K` this is the first arrival of `K`.
 * `down_unit`: a countdown.  A numeral with `2 m` units builds `m` nested units `S (S (S S) y)` on `Y`, and the base
   `starter G a` runs them, in `4` steps each: `Y` is at the head after exactly `8 m + 6` steps.  `down_unit_K`: for `Y = K`
   this is the first arrival of `K`.
+In `fold_unit` and `count_unit` (in `down_unit`), if the head of `T` (of `Y`) is not `S`, this is its first arrival; otherwise
+it need not be (compare `Fold.not_first`).
 
 **Purity.**  The numeral is pure S if its codes and its base are (`pure_num`), so for pure `w` and `B` the term `build w B U`
 is a pure-S term applied to the end `U` of the tape (`pure_build`).  The end `U` is copied into the further arguments of the
@@ -311,7 +313,7 @@ theorem hd_prefix {n : Nat} {a b : Term} (h : Hd n a b) : ∀ m, m < n → ∃ v
       obtain ⟨v, hv, hs⟩ := ih m (Nat.lt_of_succ_lt_succ hm)
       exact ⟨v, .step h1 h2 hv, hs⟩
 
-/-- **With the end `S` the bit is not read out**: if it is `1`, then from the same term `e S ⋯` the end `S` is at the head
+/-- **With the end `S`, arrival after `18` steps does not show that the bit is `0`**: if it is `1`, then from the same term `e S ⋯` the end `S` is at the head
 after `29` and also after `18` steps. -/
 theorem ambiguous_S (p : List Op) (hp : bit p = true) (b : Term) :
     ∃ t₀ ts st, Run [] (prog (p ++ [.keep])) t₀ ts st ∧ ∃ r r' r'',
@@ -390,7 +392,7 @@ theorem fold_unit (T Y G b : Term) (k : Nat) (w : List Fold.Letter) :
   exact ⟨v, ((h.trans h1).trans h2).cast (by omega), ha⟩
 
 /-- **Built, then counted modulo `p = q + 1`.**  For `n` letters that offer `q`, the run from state `0` over the register just
-built arrives at `T` with the code of `n mod p` on top, in exactly `12 + 18 n - 3 ⌈n / p⌉` head steps from the numeral. -/
+built arrives at `T` with the code of `(p - n mod p) mod p` (`Fold.lab`) on top, in exactly `12 + 18 n - 3 ⌈n / p⌉` head steps from the numeral. -/
 theorem count_unit (T Y G b : Term) (q : Nat) (w : List Fold.Letter) (h : ∀ l ∈ w, l.1 = q) :
     ∃ N v, Hd N (regNum T w (starter G (Fold.code 0)) ⬝ b ⬝ Y) v ∧
       Fold.At (Fold.lab (q + 1) (w.length % (q + 1))) T Y v ∧
