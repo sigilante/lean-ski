@@ -376,6 +376,7 @@ import Ski.TransferLoop
 import Ski.NoLetter
 import Ski.Successor
 import Ski.AddrStack
+import Ski.SteeredLoop
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -3191,3 +3192,75 @@ open Ski.Audit
 
 /-- info: 'AddrStack.dead' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms AddrStack.dead
+
+-- UNIV-P4-FEEDBACK §83: a steered loop: one tape, a count that grows for ever, and its countdown
+#audit_clean
+  SteeredLoop.J
+  SteeredLoop.W
+  SteeredLoop.K1
+  SteeredLoop.rd
+  SteeredLoop.hh
+  SteeredLoop.ee
+  SteeredLoop.h0
+  SteeredLoop.tp
+  SteeredLoop.tp_eq
+  SteeredLoop.V
+  SteeredLoop.letters
+  SteeredLoop.V_bottom
+  SteeredLoop.take
+  SteeredLoop.write
+  SteeredLoop.hh_rule
+  SteeredLoop.h0_rule
+  SteeredLoop.on
+  SteeredLoop.walk
+  SteeredLoop.round
+  SteeredLoop.start
+  SteeredLoop.arrive
+  SteeredLoop.sz_V
+  SteeredLoop.sz_V_lt
+  SteeredLoop.V_inj
+  SteeredLoop.reader
+  SteeredLoop.sub
+  SteeredLoop.zero
+  SteeredLoop.Down
+  SteeredLoop.Down.hd
+  SteeredLoop.downs
+  SteeredLoop.down
+  SteeredLoop.down_steps
+  SteeredLoop.down_K
+  SteeredLoop.pure_J
+  SteeredLoop.pure_W
+  SteeredLoop.pure_hh
+  SteeredLoop.pure_h0
+  SteeredLoop.pure_tp
+  SteeredLoop.pure_V
+
+/-- info: 'SteeredLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.round
+
+/-- info: 'SteeredLoop.arrive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.arrive
+
+/-- info: 'SteeredLoop.V_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.V_inj
+
+/-- info: 'SteeredLoop.V_bottom' does not depend on any axioms -/
+#guard_msgs in #print axioms SteeredLoop.V_bottom
+
+/-- info: 'SteeredLoop.sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.sub
+
+/-- info: 'SteeredLoop.zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.zero
+
+/-- info: 'SteeredLoop.down' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.down
+
+/-- info: 'SteeredLoop.down_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.down_steps
+
+/-- info: 'SteeredLoop.down_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.down_K
+
+/-- info: 'SteeredLoop.pure_tp' does not depend on any axioms -/
+#guard_msgs in #print axioms SteeredLoop.pure_tp
