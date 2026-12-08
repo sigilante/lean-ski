@@ -8479,6 +8479,16 @@ open Ski.Audit
   ReusedLoop.start_closed
   ReusedLoop.called
   ReusedLoop.called_start
+  ReusedLoop.called_lit
+  ReusedLoop.Lp.pair
+  ReusedLoop.mus_inj
+  ReusedLoop.same_end
+  ReusedLoop.two
+  ReusedLoop.two_on
+  ReusedLoop.two_K
+  ReusedLoop.reads_letter
+  ReusedLoop.reads_base
+  ReusedLoop.pair_unique
   ReusedLoop.ms_notSX
   ReusedLoop.ms_unique
   ReusedLoop.then_table
@@ -8514,6 +8524,12 @@ open Ski.Audit
 
 /-- info: 'ReusedLoop.called_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReusedLoop.called_start
+
+/-- info: 'ReusedLoop.called_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.called_lit
+
+/-- info: 'ReusedLoop.pair_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.pair_unique
 
 /-- info: 'ReusedLoop.ms_unique' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ReusedLoop.ms_unique
@@ -8576,6 +8592,13 @@ open Ski.Audit
   TwoStateLoop.calls0
   TwoStateLoop.calls1
   TwoStateLoop.calls_all
+  TwoStateLoop.called
+  TwoStateLoop.vis_ne
+  TwoStateLoop.one_state
+  TwoStateLoop.er_mus
+  TwoStateLoop.er_start
+  TwoStateLoop.exit_one
+  TwoStateLoop.exit_all
   TwoStateLoop.start_closed
 
 /-- info: 'TwoStateLoop.leave' depends on axioms: [propext, Quot.sound] -/
@@ -8625,6 +8648,18 @@ open Ski.Audit
 
 /-- info: 'TwoStateLoop.calls_all' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwoStateLoop.calls_all
+
+/-- info: 'TwoStateLoop.called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.called
+
+/-- info: 'TwoStateLoop.one_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.one_state
+
+/-- info: 'TwoStateLoop.exit_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStateLoop.exit_one
+
+/-- info: 'TwoStateLoop.exit_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.exit_all
 
 /-- info: 'TwoStateLoop.start_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TwoStateLoop.start_closed

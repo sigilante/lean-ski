@@ -1,4 +1,5 @@
 import Ski.ReusedLoop
+import Ski.TableStrength
 open Term HnfS
 
 /-!
@@ -8,27 +9,31 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §165; `notes/checks/univ/fb209_twostates.py`
 
 `ReusedLoop` has one state.  Here the rounds alternate between two, with one written program `prog`, 124 leaves with the round programs of both states in it, in front of the second store.
 
-* **The state is a place in the text.**  On the visitor `zv q` of `F1` the program starts its own round program `q0 p1` on a term that holds `q` (`state0`); on the visitor `cv (wk P q)` of `ck P` it calls the program `P` in the visitor (`state1`).  The round of state 0 ends with the launcher `ck p1`, the round of state 1 with `F1`.  No program contains itself.
+* **The state is a place in the text.**  On the visitor `zv q` of `F1` the program gives `q` an argument that begins with its own round program `q0 p1`, and `q` calls it, on a term that holds `q` (`state0`, `Sh.go`); on the visitor `cv (wk P q)` of `ck P` it calls the program `P` in the visitor (`state1`).  The round of state 0 ends with the launcher `ck p1`, the round of state 1 with `F1`.  No program contains itself.
 * **The rounds for any launcher** (`Thru`, `pop0`, `pop1`, `empty0`, `empty1`).  A round takes a letter off, puts the pair together and calls its launcher `L` on it.  `Thru L` is all that is asked of `L` for this: what the round leaves, and the reader in it, must give the visitors `cv w` on to the old pair.  It holds for `ck P`, any `P`, and for `F1`.  What `L` sends must then be a visitor on which `prog` acts as above.
 * **Both visitors pass what the rounds of both states leave**, since both are of the form `cv w` (`Sh`).
-* **The state after `i` rounds** (`after_rounds`).  From `m + i` letters on the first store the program is called with the visitor of the state `i mod 2`; the first side has `m` letters, and the second side is the same term.
+* **The state after `i` rounds** (`after_rounds`).  From `m + i` letters on the first store the program is called with the visitor of the state `i mod 2`; the first side has `m` letters, and the second side is the same term.  This is the call number `i + 1` (`called`), the visitors of the two states are different terms (`vis_ne`), and on the base of this loop the count `m` is determined by the pair (`ReusedLoop.pair_unique`).
 * **The machine** (`loop`).  From `m` letters on the first store and `k + 1` on the second the run comes to the program `CD` in the base of the second, any term, on a packet with a stack of `k` letters, for all `m` and `k`.
-* **The calls** (`calls`, `calls0`, `calls1`, `calls_all`), each with the label in the place of the program counted.  `prog` is called `m + 2` times; the round program of state 0 in `(m + 2) / 2` rounds and once more at the end; that of state 1 in `(m + 1) / 2` rounds.  With the atom `I` for `CD` there are no more calls.  The last of the `m + 1` rounds finds the first store empty.
+* **The calls** (`calls`, `calls0`, `calls1`, `calls_all`), each with the label in the place of the program counted.  `prog` is called `m + 2` times; the round program of state 0 in `(m + 2) / 2` rounds and once more at the end; that of state 1 in `(m + 1) / 2` rounds.  With the atom `I` for `CD` there are no more calls.  The last of the `m + 1` rounds finds the first store empty.  The three counts are of the same run: with any exit the run without labels has the same number of steps (`exit_all`, for `e = e' = S`).
+* **Who hands the store over.**  Not `prog`, which only lets the visit go on: `cy`, 43 leaves, in the base of the first store, and the `S F2` in it, which takes one letter off the second store and launches the rest.  `F1`, 17 leaves, starts the run, and every letter holds a copy of it, which makes it readable; no letter holds `prog`, a round program or a state.
+* **In reach, unchanged.**  During the rounds the second side is the same term, and every visitor `cv w` sent to the pair comes to it, so to `prog` with `D (cv w)` next, not to `D` itself.  At the end one letter is taken off.
 
 **What this is not.**
+* **The states have no effect on the outcome.**  `loop` holds in the same words for the one-state program of `ReusedLoop` (`one_state`); both round programs do the same work, so this is a loop written out twice.  Only `after_rounds`, `called`, `calls0` and `calls1` see the states.
 * **The end is not told the state.**  `cy` in the base of the first store and `S F2` in it are the same texts in both states, and `CD` gets the same kind of packet for every `m`.  No program is known here that reads the state off there.
-* **The result does not depend on `m`**: `CD` gets the second store less one letter.  Nothing is computed from the number.
+* **The number handed over does not depend on `m`**: `CD` gets the second store less one letter.  (The packet as a term differs, in tests.)  Nothing is computed from the number.
 * **The second store is never written** during the rounds, and no letter goes from one store to the other.
 * **One pass.**  That `CD` can start another is not shown.
 * The state only alternates; the first store holds letters of one kind, so there is no table of symbols and states.
-* There are no step counts.  Nothing is said about universality.
+* An empty second store is not covered here (`ReusedLoop.bare_loop` is for one state).
+* The numbers of steps are not given.  Nothing is said about universality.
 -/
 
 namespace TwoStateLoop
 open OpenLetter hiding G
 open OwnRacer hiding G
 open S10 ParityReader ParityStack SteeredLoop RaceRound SelfStop SameCopy PushPop
-open Launch hiding push_rule read_top decides wd
+open Launch hiding push_rule read_top decides wd er
 open TruePop hiding rest_rule
 open StackTable (mu fm)
 open MuPair (mus nu_mus)
@@ -36,6 +41,7 @@ open FirstReader (Pk pk_vb hl re vk lk launchk readk at_letter Ms)
 open LastingPair (cv wk ck Qr Pair rebuild ck_launch pre_launch first_all second_a hl_second)
 open EndOfPass (ce enter at_base back_a)
 open ReusedLoop (zv qf cy deliver again mus_size mus_pure)
+open TableStrength (run_erD er_on)
 
 /-! ## The programs -/
 
@@ -54,7 +60,7 @@ def vw (p : Term) : Bool → Term → Term
   | true, q => wk p q
 def vis (p : Term) (s : Bool) (q : Term) : Term := cv (vw p s q)
 
-/-- **State 0**: the program starts its own round program, on a term that holds `q`. -/
+/-- **State 0**: `q` comes to the head with an argument that begins with the program's own `Q`.  A pair of the loop then calls it (`Sh.go`), on a term that holds `q`. -/
 theorem state0 (Q q t : Term) (r : List Term) : ∃ b r', Hd 16 (on (cq Q ⬝ zv q ⬝ t) r) (on (q ⬝ (Q ⬝ (S ⬝ q ⬝ b))) r') := by
   have h : ∃ b l, Hd 16 (cq Q ⬝ zv q ⬝ t) (on (q ⬝ (Q ⬝ (S ⬝ q ⬝ b))) l) := ⟨_, [_, _, _, _, _, _, _], .of_runH rfl⟩
   exact h.elim fun b h => h.elim fun _ h => ⟨b, _, over h r⟩
@@ -227,14 +233,14 @@ def nth (s : Bool) : Nat → Bool
 def tot (ic iq ip : Nat) : Bool → Nat → Nat
   | _, 0 => 0
   | s, i + 1 => cnt ic iq ip s + tot ic iq ip (!s) i
-/-- **`i` rounds**, with any store `D` and any program in the base of the first. -/
-theorem rounds (e C D : Term) (hc : Lab X c (cq q') ic) (hq : Lab X q' (q0 p) iq) (hp : Lab X p p1 ip) (m : Nat) : ∀ (i : Nat) (s : Bool) {q : Term}, Sh (mus (ba e C) (m + i)) (S ⬝ c ⬝ D) q → ∀ t r, ∃ n N t' r',
-    Sh (mus (ba e C) m) (S ⬝ c ⬝ D) N ∧ Run X (tot ic iq ip s i) n (on (c ⬝ vis p s q ⬝ t) r) (on (c ⬝ vis p (nth s i) N ⬝ t') r')
-  | 0, s, q, h, t, r => ⟨_, q, t, r, h, .hd (.refl _)⟩
-  | i + 1, s, q, h, t, r => by
-    obtain ⟨_, N, r₁, hN, h1⟩ := round hc hq hp (nu_mus (ba e C) (m + i)).ln h s t r
-    obtain ⟨_, N', t', r₂, hN', h2⟩ := rounds e C D hc hq hp m i (!s) hN (D ⬝ vis p (!s) N) r₁
-    exact ⟨_, N', t', r₂, hN', run_trans (h1.snoc (front c D _ r₁)) h2⟩
+/-- **`i` rounds**, with any store `D` and any program in the base of the first.  The second argument is the visit to `D`, literally. -/
+theorem rounds (e C D : Term) (hc : Lab X c (cq q') ic) (hq : Lab X q' (q0 p) iq) (hp : Lab X p p1 ip) (m : Nat) : ∀ (i : Nat) (s : Bool) {q : Term}, Sh (mus (ba e C) (m + i)) (S ⬝ c ⬝ D) q → ∀ r, ∃ n N r',
+    Sh (mus (ba e C) m) (S ⬝ c ⬝ D) N ∧ Run X (tot ic iq ip s i) n (on (c ⬝ vis p s q ⬝ (D ⬝ vis p s q)) r) (on (c ⬝ vis p (nth s i) N ⬝ (D ⬝ vis p (nth s i) N)) r')
+  | 0, s, q, h, r => ⟨_, q, r, h, .hd (.refl _)⟩
+  | i + 1, s, q, h, r => by
+    obtain ⟨_, N, r₁, hN, h1⟩ := round hc hq hp (nu_mus (ba e C) (m + i)).ln h s _ r
+    obtain ⟨_, N', r₂, hN', h2⟩ := rounds e C D hc hq hp m i (!s) hN r₁
+    exact ⟨_, N', r₂, hN', run_trans (h1.snoc (front c D _ r₁)) h2⟩
 /-- **The end**, in either state: the base program of the second store gets the rest of that store in a packet.  The program in front and the one of state 0 are called once more. -/
 theorem finish (e e' CD : Term) (k : Nat) (hc : Lab X c (cq q') ic) (hq : Lab X q' (q0 p) iq) (hp : Lab X p p1 ip) {q : Term} (h : Sh (ba e cy) (S ⬝ c ⬝ mus (ba e' CD) (k + 1)) q) (s : Bool) (t : Term) (r : List Term) :
     ∃ n N w f a o u r', Ms (ba e' CD) k w f a o N ∧ Run X (cnt ic iq ip s + (ic + iq)) n (on (c ⬝ vis p s q ⬝ t) r) (on (CD ⬝ pk2 N u) r') := by
@@ -248,16 +254,17 @@ theorem finish (e e' CD : Term) (k : Nat) (hc : Lab X c (cq q') ic) (hq : Lab X 
 
 /-- The start, with `c` in front of the second store: `m` letters on the first, `k + 1` on the second. -/
 def Start (c e C e' CD : Term) (m k : Nat) : Term := F1 ⬝ hl (mus (ba e C) m) (S ⬝ c ⬝ mus (ba e' CD) (k + 1))
-theorem first_call (c p e C e' CD : Term) (m k : Nat) : ∃ t r, Hd 27 (Start c e C e' CD m k) (on (c ⬝ vis p false (hl (mus (ba e C) m) (S ⬝ c ⬝ mus (ba e' CD) (k + 1))) ⬝ t) r) := by
+theorem first_call (c p e C e' CD : Term) (m k : Nat) : ∃ r, Hd 27 (Start c e C e' CD m k)
+    (on (c ⬝ vis p false (hl (mus (ba e C) m) (S ⬝ c ⬝ mus (ba e' CD) (k + 1))) ⬝ (mus (ba e' CD) (k + 1) ⬝ vis p false (hl (mus (ba e C) m) (S ⬝ c ⬝ mus (ba e' CD) (k + 1))))) r) := by
   obtain ⟨r₁, h1⟩ := ReusedLoop.start (hl (mus (ba e C) m) (S ⬝ c ⬝ mus (ba e' CD) (k + 1))) []
   obtain ⟨r₂, h2⟩ := hl_second (mus (ba e C) m) (S ⬝ c ⬝ mus (ba e' CD) (k + 1)) (S ⬝ hl (mus (ba e C) m) (S ⬝ c ⬝ mus (ba e' CD) (k + 1))) r₁
-  exact ⟨_, r₂, (h1.trans h2).trans (front c _ _ r₂)⟩
+  exact ⟨r₂, (h1.trans h2).trans (front c _ _ r₂)⟩
 /-- The calls on the whole way. -/
 theorem whole (e e' CD : Term) (m k : Nat) (hc : Lab X c (cq q') ic) (hq : Lab X q' (q0 p) iq) (hp : Lab X p p1 ip) : ∃ n N w f a o u r', Ms (ba e' CD) k w f a o N ∧
     Run X (tot ic iq ip false (m + 1) + (ic + iq)) n (Start c e cy e' CD m k) (on (CD ⬝ pk2 N u) r') := by
-  obtain ⟨t, r₁, h1⟩ := first_call c p e cy e' CD m k
-  obtain ⟨_, N, t', r₂, hN, h2⟩ := rounds e cy (mus (ba e' CD) (k + 1)) hc hq hp 0 m false (by rw [Nat.zero_add]; exact .hl _ _) t r₁
-  obtain ⟨_, N', w, f, a, o, u, r₃, hN', h3⟩ := finish e e' CD k hc hq hp hN (nth false m) t' r₂
+  obtain ⟨r₁, h1⟩ := first_call c p e cy e' CD m k
+  obtain ⟨_, N, r₂, hN, h2⟩ := rounds e cy (mus (ba e' CD) (k + 1)) hc hq hp 0 m false (by rw [Nat.zero_add]; exact .hl _ _) r₁
+  obtain ⟨_, N', w, f, a, o, u, r₃, hN', h3⟩ := finish e e' CD k hc hq hp hN (nth false m) _ r₂
   have key : ∀ i s, tot ic iq ip s i + (cnt ic iq ip (nth s i) + (ic + iq)) = tot ic iq ip s (i + 1) + (ic + iq) := by
     intro i
     induction i with
@@ -293,15 +300,25 @@ theorem Lab.self (X c : Term) : Lab X c c 0 := .inl ⟨rfl, rfl⟩
 /-- The label is there. -/
 theorem Lab.lab (c : Term) : Lab c K c 1 := .inr ⟨rfl, rfl, rfl⟩
 
-/-- **THE STATE AFTER `i` ROUNDS**: from `m + i` letters on the first store, the program in front of the second is called with the visitor of the state `i mod 2`, which holds a pair; the first side has `m` letters, and the second side is the same term.  `C` and `CD` are any terms. -/
-theorem after_rounds (e C e' CD : Term) (m i k : Nat) : ∃ n q t r, Sh (mus (ba e C) m) (S ⬝ prog ⬝ mus (ba e' CD) (k + 1)) q ∧
-    Hd n (Start prog e C e' CD (m + i) k) (on (prog ⬝ vis p1 (i % 2 == 1) q ⬝ t) r) := by
-  obtain ⟨t, r₁, h1⟩ := first_call prog p1 e C e' CD (m + i) k
-  obtain ⟨_, q, t', r₂, hq, h2⟩ := rounds (X := S) e C (mus (ba e' CD) (k + 1)) (.self _ prog) (.self _ (q0 p1)) (.self _ p1) m i false (.hl _ _) t r₁
+/-- **THE STATE AFTER `i` ROUNDS**: from `m + i` letters on the first store, the program in front of the second is called with the visitor of the state `i mod 2`, which holds a pair; the first side has `m` letters, and the second side is the same term.  The second argument is the visit to the second store, literally.  `C` and `CD` are any terms. -/
+theorem after_rounds (e C e' CD : Term) (m i k : Nat) : ∃ n q r, Sh (mus (ba e C) m) (S ⬝ prog ⬝ mus (ba e' CD) (k + 1)) q ∧
+    Hd n (Start prog e C e' CD (m + i) k) (on (prog ⬝ vis p1 (i % 2 == 1) q ⬝ (mus (ba e' CD) (k + 1) ⬝ vis p1 (i % 2 == 1) q)) r) := by
+  obtain ⟨r₁, h1⟩ := first_call prog p1 e C e' CD (m + i) k
+  obtain ⟨_, q, r₂, hq, h2⟩ := rounds (X := S) e C (mus (ba e' CD) (k + 1)) (.self _ prog) (.self _ (q0 p1)) (.self _ p1) m i false (.hl _ _) r₁
   rw [(nth_mod i).1] at h2
   rw [tot_zero] at h2
   cases h2 with
-  | hd h2 => exact ⟨_, q, t', r₂, hq, h1.trans h2⟩
+  | hd h2 => exact ⟨_, q, r₂, hq, h1.trans h2⟩
+/-- **THE CALL NUMBER `i + 1` IS IN THE STATE `i mod 2`**: with the label in the place of the one written program there are `i` calls before it. -/
+theorem called (e C e' CD : Term) (m i k : Nat) : ∃ n q r, Sh (mus (ba e C) m) (S ⬝ K ⬝ mus (ba e' CD) (k + 1)) q ∧
+    Run prog i n (Start K e C e' CD (m + i) k) (on (K ⬝ vis p1 (i % 2 == 1) q ⬝ (mus (ba e' CD) (k + 1) ⬝ vis p1 (i % 2 == 1) q)) r) := by
+  obtain ⟨r₁, h1⟩ := first_call K p1 e C e' CD (m + i) k
+  obtain ⟨_, q, r₂, hq, h2⟩ := rounds e C (mus (ba e' CD) (k + 1)) (.lab prog) (.self _ (q0 p1)) (.self _ p1) m i false (.hl _ _) r₁
+  rw [(nth_mod i).1, (tot_eq i).1.1] at h2
+  exact ⟨_, q, r₂, hq, StackTable.pre h1 h2⟩
+/-- The visitors of the two states are different terms, whatever they hold. -/
+theorem vis_ne {p q q' : Term} : vis p false q ≠ vis p true q' := by
+  intro h; simp [vis, vw, cv, wk] at h
 
 /-- **THE LOOP WITH TWO STATES**: the `m` letters of the first store are taken off one by one, in the states 0, 1, 0, …, and then the program `CD` in the base of the second store, any term, gets a packet with a stack of exactly `k` letters. -/
 theorem loop (e e' CD : Term) (m k : Nat) : ∃ n N w f a o u r', Ms (ba e' CD) k w f a o N ∧ Hd n (Start prog e cy e' CD m k) (on (CD ⬝ pk2 N u) r') := by
@@ -309,6 +326,10 @@ theorem loop (e e' CD : Term) (m k : Nat) : ∃ n N w f a o u r', Ms (ba e' CD) 
   rw [tot_zero] at h
   cases h with
   | hd h => exact ⟨n, N, w, f, a, o, u, r, hN, h⟩
+
+/-- **The states do not change the outcome**: the conclusion of `loop` holds in the same words for the one-state program `ReusedLoop.cl`. -/
+theorem one_state (e e' CD : Term) (m k : Nat) : ∃ n N w f a o u r', Ms (ba e' CD) k w f a o N ∧ Hd n (Start ReusedLoop.cl e cy e' CD m k) (on (CD ⬝ pk2 N u) r') :=
+  let ⟨N, w, f, a, o, u, r, h1, h2⟩ := ReusedLoop.loop e e' CD m k []; ⟨_, N, w, f, a, o, u, r, h1, h2⟩
 
 /-! ## The calls -/
 
@@ -337,6 +358,42 @@ theorem calls_all (e e' : Term) (m k : Nat) {j n : Nat} {v : Term} :
     exact (h1.stuck (ReturnBase.hdS_eq r (I ⬝ pk2 N u)) (ReturnBase.hdK_eq r (I ⬝ pk2 N u)) h).1
   · obtain ⟨_, N, _, _, _, _, u, r, _, h1⟩ := calls1 e e' I m k
     exact (h1.stuck (ReturnBase.hdS_eq r (I ⬝ pk2 N u)) (ReturnBase.hdK_eq r (I ⬝ pk2 N u)) h).1
+
+/-! ## One number of steps for all these runs, and any exit -/
+
+theorem er_mus {D u b : Term} : ∀ m, er D u (mus b m) = mus (er D u b) m
+  | 0 => rfl
+  | m + 1 => by show mu (er D u (mus b m)) = _; rw [er_mus m]; rfl
+theorem er_start (c D u : Term) (m k : Nat) : er D u (Start c S cy S I m k) = Start (er D u c) S cy S u m k := by
+  show F1 ⬝ (S ⬝ (T3 ⬝ er D u (mus (ba S cy) m)) ⬝ (S ⬝ er D u c ⬝ er D u (mus (ba S I) (k + 1)))) = _
+  rw [er_mus, er_mus]; rfl
+/-- A run with a label in the place of one program, up to the exit, has as many steps as the run without, for any exit `u`, and no run with the label has more calls. -/
+theorem exit_one (X c : Term) (j m k : Nat) (u : Term) (hX : PureS X) (hc : er X u c = prog)
+    (h : ∃ n N w f a o v r', Ms (ba S I) k w f a o N ∧ Run X j n (Start c S cy S I m k) (on (I ⬝ pk2 N v) r')) :
+    ∃ n, (∃ a r, Run X j n (Start c S cy S I m k) (on (I ⬝ a) r)) ∧ (∀ {j' n' v}, Run X j' n' (Start c S cy S I m k) v → j' ≤ j ∧ n' ≤ n) ∧ ∃ a r, Hd n (Start prog S cy S u m k) (on (u ⬝ a) r) := by
+  obtain ⟨n, N, _, _, _, _, v, r, _, h1⟩ := h
+  refine ⟨n, ⟨_, r, h1⟩, fun h' => h1.stuck (ReturnBase.hdS_eq r (I ⬝ pk2 N v)) (ReturnBase.hdK_eq r (I ⬝ pk2 N v)) h', ?_⟩
+  have h2 := run_erD (D := X) u (er_pure u hX) h1
+  rw [er_start, hc, er_on] at h2
+  exact ⟨_, _, h2⟩
+/-- **ONE NUMBER OF STEPS**: the run without labels, with any exit `u`, and the three runs in which the calls are counted have the same number of steps. -/
+theorem exit_all (m k : Nat) (u : Term) : ∃ n, (∃ a r, Hd n (Start prog S cy S u m k) (on (u ⬝ a) r)) ∧
+    (∃ a r, Run prog (m + 2) n (Start K S cy S I m k) (on (I ⬝ a) r)) ∧ (∃ a r, Run (q0 p1) ((m + 2) / 2 + 1) n (Start (cq K) S cy S I m k) (on (I ⬝ a) r)) ∧ (∃ a r, Run p1 ((m + 1) / 2) n (Start (cq (q0 K)) S cy S I m k) (on (I ⬝ a) r)) := by
+  have hp : PureS p1 := by repeat constructor
+  have hq : PureS (q0 p1) := by repeat constructor
+  obtain ⟨n, h1, _, _⟩ := exit_one prog K _ m k I prog_closed.1 rfl (calls S S I m k)
+  have arr : ∀ {X c j}, PureS X → er X I c = prog → (∃ n N w f a o v r', Ms (ba S I) k w f a o N ∧ Run X j n (Start c S cy S I m k) (on (I ⬝ pk2 N v) r')) → ∃ a r, Run X j n (Start c S cy S I m k) (on (I ⬝ a) r) := by
+    intro X c j hX hc h
+    obtain ⟨n', ⟨a, r, h2⟩, _, a', r', h3⟩ := exit_one X c j m k I hX hc h
+    obtain ⟨n'', ⟨a1, r1, h4⟩, _, a2, r2, h5⟩ := exit_one prog K _ m k I prog_closed.1 rfl (calls S S I m k)
+    obtain ⟨a3, r3, h6⟩ := h1
+    have e1 : n'' = n := Nat.le_antisymm (h6.stuck (ReturnBase.hdS_eq r3 (I ⬝ a3)) (ReturnBase.hdK_eq r3 (I ⬝ a3)) h4).2 (h4.stuck (ReturnBase.hdS_eq r1 (I ⬝ a1)) (ReturnBase.hdK_eq r1 (I ⬝ a1)) h6).2
+    have e2 : n' = n'' := Nat.le_antisymm (hd_le h3 h5 (ReturnBase.hdS_eq r2 (I ⬝ a2))) (hd_le h5 h3 (ReturnBase.hdS_eq r' (I ⬝ a')))
+    rw [← e1, ← e2]; exact ⟨a, r, h2⟩
+  obtain ⟨a0, r0, h0⟩ := id h1
+  have h2 := run_erD (D := prog) u (er_pure u prog_closed.1) h0
+  rw [er_start, er_on] at h2
+  exact ⟨n, ⟨_, _, h2⟩, h1, arr hq rfl (calls0 S S I m k), arr hp rfl (calls1 S S I m k)⟩
 
 /-- The start is closed and pure if `CD` is. -/
 theorem start_closed {CD : Term} (h : PureS CD) (m k : Nat) : PureS (Start prog S cy S CD m k) ∧ TransferLoop.sz (Start prog S cy S CD m k) = 245 + 33 * m + 33 * k + TransferLoop.sz CD := by

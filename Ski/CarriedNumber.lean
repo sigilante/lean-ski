@@ -11,7 +11,7 @@ A pop from a pair leaves a shell around the old pair, and a visitor for the seco
 * **The visitor** `rv P q` holds the program `P` and a term `q`.  `gl P` starts its argument on it (`gl_launch`, 42 steps).
 * **Two kinds of shell** (`sh1`, `sh0`).  On `rv O c` the shell `sh1` sends `rv P (jo (rv O c) h)` to the term `h` inside, a visitor that holds the old one (`sh1_rule`, 107 steps).  The shell `sh0` hands `rv O c` on as it is (`sh0_rule`, 90).  Both give visitors of the first kind to the rest `y` of the first store (`sh1_first`, `sh0_first`).
 * **The number** (`Num`, `carried`).  For every word of such shells on `D`, any term, one launch comes to `D` with a visitor that holds the number of shells `sh1`, after 42 steps and 107 or 90 for each shell.
-* **It is taken apart by one closed term** (`ul`, 14 leaves; `Num.pop`).  `ul (S S q)`, `q` the number `n + 1`, comes to `P (S S q')` with `q'` the number `n`, in 78 steps.  The number `0` is the term the visitor was launched on, literally.  The number is determined by the term (`num_unique`).
+* **It is taken apart by one closed term** (`ul`, 14 leaves; `Num.pop`).  `ul (S S q)`, `q` the number `n + 1`, comes to `P (S S q')` with `q'` the number `n`, in 78 steps.  The number `0` is the term the visitor was launched on, literally.  For given `P` and bottom `t` the number is determined by the term (`num_unique`); every term is `0` above itself.
 * **A shell `sh1` is what a pop leaves** (`popped`).  `pn (Q3 (gl P))` on the pair of `mu y` and `D` takes the letter off, and the run comes to `D` with a visitor that holds the number `1`.
 
 **What this is not.**
@@ -163,7 +163,7 @@ theorem num_size {P t q : Term} {n : Nat} (h : Num P t n q) : TransferLoop.sz t 
   induction h with
   | zero => exact Nat.le_refl _
   | succ h _ ih => simp only [jo, rv, TransferLoop.sz]; omega
-/-- **A term holds at most one number.** -/
+/-- **For given `P` and `t` a term holds at most one number.** -/
 theorem num_unique {P t q : Term} {n : Nat} (h : Num P t n q) : ∀ {n'}, Num P t n' q → n = n' := by
   induction h with
   | zero => intro n' h'; have := num_size h'; omega

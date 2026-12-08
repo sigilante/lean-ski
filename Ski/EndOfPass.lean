@@ -10,7 +10,7 @@ Notes: `notes/UNIV-P4-FEEDBACK.md` §158, §160; `notes/checks/univ/fb201_cell.p
 
 * **The program in the base of the first store** is `ce E = S (ck E)`, 22 leaves besides `E`.
 * **The end** (`end_pass`, `end_pair`, `end_pair2`).  On a pair whose first store is the bare base `ba e (ce E)` the next round leads to the second store `D`, any term, with a visitor `cv (wk E R)` that reads it.  For the literal pair this takes 192 steps.
-* **`E` gets the second store less one letter** (`pass`).  On two stacks with `m` and `k + 1` letters the program `r1 (rs M m)`, for any `M`, takes the `m` letters off and comes to `E` with a rest of the second stack with `k`.  So if that stack has one letter that is not counted, the count is handed over as it is.  Only the program of the rounds depends on `m`, and one with `a + m` written rounds serves `m` as well (`pass_upto`), so every number up to the number of rounds written.
+* **`E` gets the second store less one letter** (`pass`).  On two stacks with `m` and `k + 1` letters the program `r1 (rs M m)`, for any `M`, takes the `m` letters off and comes to `E` with a rest of the second stack with `k`.  So if that stack has one letter that is not counted, the count is handed over as it is.  Only the program of the rounds depends on `m`, and `r1 (rs M (a + m))`, with `a + m` later rounds after the first, serves `m` as well (`pass_upto`): so every number less than the number of rounds written.
 * **If the second store is empty, the program of its own base is called** (`end_empty`, for the round `r1` on an empty first store).  If the first store still has letters, the first round has already left in this way (`LastingPair.empty_second`).
 * **The second store becomes the first** (`Pair.swap`, `exchange`).  The new second store is a given term `D'`, written in the start; the old first store does not come back.  `S (S S D') x` is a pair with the first side `x` and the second side `D'`, and it is one closed prefix on `x` if `D'` is closed.  With `E = S (U (S (S S D')) M)` the run goes on with `M` on a pair of the old second stack, less one letter, and `D'`.
 
@@ -117,7 +117,7 @@ theorem pass (e E e' C M : Term) (m k : Nat) (r : List Term) : ∃ n R v u r',
 theorem rs_add (M : Term) (a : Nat) : ∀ m, LastingPair.rs (LastingPair.rs M a) m = LastingPair.rs M (a + m)
   | 0 => rfl
   | m + 1 => congrArg r2 (rs_add M a m)
-/-- **More rounds may be written than there are letters.** -/
+/-- **More rounds may be written than needed**: here `a + m + 1` are, and `m + 1` are needed, the last one to find the store empty. -/
 theorem pass_upto (e E e' C M : Term) (a m k : Nat) (r : List Term) : ∃ n R v u r',
     Hd n (on (r1 (rs M (a + m)) ⬝ hl (mus (ba e (ce E)) m) (mus (ba e' C) (k + 1))) r) (on (E ⬝ (S ⬝ S ⬝ R) ⬝ re (mus (ba e' C) k) v u) r') := by
   rw [← rs_add]; exact pass e E e' C (LastingPair.rs M a) m k r

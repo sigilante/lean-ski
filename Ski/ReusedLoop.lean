@@ -13,10 +13,12 @@ In `LastingPair` each round is a program of its own, and on a trip through the b
 * **The pairs of the loop** (`Lp`): the first is `hl Y Z`, and each round puts the new one around the old.  They give visitors of the first kind to the first store (`Lp.first`), and every visitor `cv w` to the second side `Z` (`Lp.second`), in `10 + 78 j` steps after `j` rounds.
 * **A round** (`round`) takes one letter off the first store and calls what is in front of the second.
 * **The end** (`finish`, `leave`).  In the base of the first store is `cy = ce (S F2)`.  When no letter is left it sends a visitor to the second side; `cl` is called once more and, as this visitor holds `S F2`, lets the visit to `D` go on.  `S F2` takes one letter off `D` and launches the rest.
-* **The machine** (`loop`).  From two literal stacks, `m` letters on the first and `k + 1` on the second, the run comes to the program `CD` in the base of the second, any term, on a packet with a stack of `k` letters, in the class `FirstReader.Ms`, after `516 + 104 k + 336 m + 65 m²` steps, for all `m` and `k`.
+* **The machine** (`loop`).  From two literal stacks, `m` letters on the first and `k + 1` on the second, the run comes to the program `CD` in the base of the second, any term, on a packet with a stack of `k` letters, in the class `FirstReader.Ms`, after `516 + 104 k + 336 m + 65 m²` steps, for all `m` and `k`; the run with the label has the same number (`loop_calls`).
 * **The program is written once** (`loop_calls`, `calls_all`).  With a label in its place it is called `m + 2` times on the way, once for each letter, once more to find the first store empty, and once at the end; with the atom `I` for `CD` there are no more calls.  The calls of the other programs are not counted here.
-* **Letter by letter** (`called`, `called_start`).  After `i` calls the first side has `i` letters less, and the second side is the same term.
-* **What is handed over** has one count (`ms_unique`) and can be used as a store: a table of `FirstReader` in the place of `CD` runs through it (`then_table`).
+* **Letter by letter** (`called`, `called_start`).  After `i` calls the first side has `i` letters less, and the second side is the same term.  At the call number `i + 1` from the start the second argument is literally the second store with the visitor (`called_lit`), and the number of letters on the first side is determined by the pair (`pair_unique`).
+* **In reach** means: every visitor `cv w` sent to the pair comes to `S cl D`, so to `cl` with `D (cv w)` next.  It does not mean that every visitor comes to `D`.
+* **Who hands the store over.**  Not `cl`, which only lets the visit go on: `cy`, 43 leaves, in the base of the first store sends the visitor, and the `S F2` in it takes the letter off and launches the rest.  The run is started by `F1`, 17 leaves, and every letter holds a copy of `F1`, which makes it readable.
+* **What is handed over** has one count (`ms_unique`) and can be used as a store: with a table of `FirstReader` in the place of `CD` the run comes to the exit of the table (`then_table`); that it goes through the letters is in the proof, not in the statement.
 
 **What this is not.**
 * **The result does not depend on `m`.**  The first store is used up, and what `CD` gets is the second store less one letter, whatever `m` is; only the steps and the calls depend on `m`.  Nothing is computed from the number.
@@ -275,6 +277,96 @@ theorem called_start (e e' CD : Term) (k m i : Nat) : ∃ n q t r, Lp (sd K e' C
   obtain ⟨n, q, t, r, hq, h3⟩ := called e e' CD k m i 0 (.nil _) (mus (ba e' CD) (k + 1) ⬝ zv (hl (mus (ba e cy) (m + i)) (sd K e' CD k))) r₂
   exact ⟨_, q, t, r, (Nat.zero_add i) ▸ hq, StackTable.pre ((h1.trans h2).trans (in_front K e' CD _ k r₂)) h3⟩
 
+/-- **The call number `i + 1`**: from the start with `m + i` letters there are `i` calls before it; then the visitor holds a pair with `m` letters on the first side, and the second argument is literally the second store with this visitor. -/
+theorem called_lit (e e' CD : Term) (k m i : Nat) : ∃ n q r, Lp (sd K e' CD k) i (mus (ba e cy) m) q ∧
+    Run cl i n (Start K e e' CD (m + i) k) (on (K ⬝ zv q ⬝ (mus (ba e' CD) (k + 1) ⬝ zv q)) r) := by
+  have go : ∀ (i j : Nat) {q : Term}, Lp (sd K e' CD k) j (mus (ba e cy) (m + i)) q → ∀ r, ∃ n q' r', Lp (sd K e' CD k) (j + i) (mus (ba e cy) m) q' ∧
+      Run cl i n (on (K ⬝ zv q ⬝ (mus (ba e' CD) (k + 1) ⬝ zv q)) r) (on (K ⬝ zv q' ⬝ (mus (ba e' CD) (k + 1) ⬝ zv q')) r') := by
+    intro i
+    induction i with
+    | zero => exact fun j q h r => ⟨0, q, r, h, .hd (.refl _)⟩
+    | succ i ih =>
+      intro j q h r
+      obtain ⟨q₁, r₁, hq, h1⟩ := round (nu_mus (ba e cy) (m + i)).ln h (mus (ba e' CD) (k + 1) ⬝ zv q) r
+      obtain ⟨n, q', r', h2, h3⟩ := ih (j + 1) hq r₁
+      exact ⟨_, q', r', by rw [show j + (i + 1) = j + 1 + i by omega]; exact h2,
+        .call (.refl _) (ReturnBase.hdK_eq r _) (by rw [unl_on]; exact StackTable.pre (h1.trans (in_front K e' CD _ k r₁)) h3)⟩
+  obtain ⟨r₁, h1⟩ := start (hl (mus (ba e cy) (m + i)) (sd K e' CD k)) []
+  obtain ⟨r₂, h2⟩ := hl_second (mus (ba e cy) (m + i)) (sd K e' CD k) (S ⬝ hl (mus (ba e cy) (m + i)) (sd K e' CD k)) r₁
+  obtain ⟨n, q, r, hq, h3⟩ := go i 0 (.nil _) r₂
+  exact ⟨_, q, r, (Nat.zero_add i) ▸ hq, StackTable.pre ((h1.trans h2).trans (in_front K e' CD _ k r₂)) h3⟩
+/-- A pair of the loop is a pair in the sense of `LastingPair`. -/
+theorem Lp.pair {Z y q : Term} {j : Nat} (h : Lp Z j y q) : LastingPair.Pair y Z q :=
+  ⟨fun hV r => let ⟨r', h1⟩ := h.first hV r; ⟨_, r', h1⟩, fun w r => let ⟨r', h1⟩ := h.second w r; ⟨_, r', h1⟩⟩
+/-- A stack of letters has one count. -/
+theorem mus_inj {b : Term} {m m' : Nat} (h : mus b m = mus b m') : m = m' := by
+  have := congrArg TransferLoop.sz h
+  rw [mus_size, mus_size] at this; omega
+/-- Two runs that end where no step is possible end at the same term. -/
+theorem same_end {n n' : Nat} {t v v' : Term} (h : Hd n t v) (h' : Hd n' t v') (hs : hdS v = false) (hs' : hdS v' = false) : v = v' := by
+  obtain rfl := Nat.le_antisymm (hd_le h h' hs') (hd_le h' h hs)
+  exact hd_same h h'
+/-- The first two arguments of the head `K`. -/
+def two : Term → Term × Term
+  | .app (.app .K x) y => (x, y)
+  | .app f _ => two f
+  | t => (t, t)
+theorem two_on (x y : Term) : ∀ (l : List Term) (t : Term), two t = (x, y) → (∃ a b, t = a ⬝ b ∧ a ≠ K ∧ ∀ z, a ≠ K ⬝ z) ∨ t = K ⬝ x ⬝ y → two (on t l) = (x, y) := by
+  intro l
+  induction l with
+  | nil => intro t h _; exact h
+  | cons z l ih =>
+    intro t h ht
+    have hne : t ≠ K ∧ ∀ w, t ≠ K ⬝ w := by
+      rcases ht with ⟨a, b, rfl, h1, h2⟩ | rfl
+      · exact ⟨(nomatch ·), fun w e => h1 (by injection e)⟩
+      · exact ⟨(nomatch ·), fun w e => by injection e with e _; cases e⟩
+    refine ih (t ⬝ z) ?_ (.inl ⟨t, z, rfl, hne⟩)
+    rw [two]
+    · exact h
+    · intro w e; exact hne.2 w e
+theorem two_K (x y : Term) (l : List Term) : two (on (K ⬝ x ⬝ y) l) = (x, y) := two_on x y l _ rfl (.inr rfl)
+
+/-- A letter calls the atom of the reader on the store below it. -/
+theorem reads_letter (e C : Term) (m : Nat) (r : List Term) : ∃ n u l, Hd n (on (mus (ba e C) (m + 1) ⬝ nn K) r) (on (K ⬝ nn u ⬝ StackTable.hm (mus (ba e C) m) (nn u) K) l) := by
+  obtain ⟨u, r₁, h1⟩ := at_letter (nu_mus (ba e C) m).ln (nn K) r
+  obtain ⟨r₂, h2⟩ := StackTable.mu_read (mus (ba e C) m) K u r₁
+  exact ⟨_, u, r₂, h1.trans h2⟩
+set_option maxRecDepth 20000 in
+/-- The bare base with `cy` in it calls that atom on something else. -/
+theorem reads_base (e : Term) (r : List Term) : ∃ a b l, Hd 108 (on (ba e cy ⬝ nn K) r) (on (K ⬝ (S ⬝ a) ⬝ b) l) ∧ a ≠ S := by
+  have h : ∃ a1 a2 b l, Hd 108 (ba e cy ⬝ nn K) (on (K ⬝ (S ⬝ (a1 ⬝ a2)) ⬝ b) l) := ⟨_, _, _, [_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
+  obtain ⟨a1, a2, b, l, h⟩ := h
+  exact ⟨a1 ⬝ a2, b, l ++ r, over h r, (nomatch ·)⟩
+/-- **The first side of a pair has one count**: on the base of this loop the number of letters is determined by the pair. -/
+theorem pair_unique {e Z Z' q : Term} {m m' : Nat} (h : LastingPair.Pair (mus (ba e cy) m) Z q) (h' : LastingPair.Pair (mus (ba e cy) m') Z' q) : m = m' := by
+  obtain ⟨_, r, h1⟩ := h.first (FirstReader.pk_nn K) []
+  obtain ⟨_, r', h1'⟩ := h'.first (FirstReader.pk_nn K) []
+  have ks : ∀ x y l, hdS (on (K ⬝ x ⬝ y) l) = false := fun x y l => ReturnBase.hdS_eq l _
+  cases m with
+  | zero =>
+    cases m' with
+    | zero => rfl
+    | succ m' =>
+      obtain ⟨a, b, l, h2, _⟩ := reads_base e r
+      obtain ⟨_, u, l', h2'⟩ := reads_letter e cy m' r'
+      have := congrArg two (same_end (h1.trans h2) (h1'.trans h2') (ks _ _ _) (ks _ _ _))
+      rw [two_K, two_K] at this; cases this
+  | succ m =>
+    obtain ⟨_, u, l, h2⟩ := reads_letter e cy m r
+    cases m' with
+    | zero =>
+      obtain ⟨a, b, l', h2', _⟩ := reads_base e r'
+      have := congrArg two (same_end (h1.trans h2) (h1'.trans h2') (ks _ _ _) (ks _ _ _))
+      rw [two_K, two_K] at this; cases this
+    | succ m' =>
+      obtain ⟨_, u', l', h2'⟩ := reads_letter e cy m' r'
+      have := congrArg two (same_end (h1.trans h2) (h1'.trans h2') (ks _ _ _) (ks _ _ _))
+      rw [two_K, two_K] at this
+      have h3 := (Prod.mk.inj this).2
+      simp only [StackTable.hm, Term.app.injEq, true_and] at h3
+      rw [mus_inj h3.1]
+
 theorem ms_notSX {e C X : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o (S ⬝ X)) : False := by
   generalize hN : S ⬝ X = N at h
   cases h with
@@ -351,7 +443,7 @@ theorem ms_unique {e C N : Term} {m w f j o : Nat} (h : Ms (ba e C) m w f j o N)
       | hold _ _ => simp [hl, T3] at hM
       | rest _ h2 => simp at hM; exact (ms_notSX (hM.1 ▸ h2)).elim
     | rest _ h1 => simp at hN; obtain ⟨rfl, _⟩ := hN; exact ih h1
-/-- **It can be used**: with a table of `FirstReader` in the place of `CD` the run goes on through the letters to the exit `E`. -/
+/-- **It can be used**: with a table of `FirstReader` in the place of `CD` the run comes to the exit `E`.  The proof goes through the `k` letters; the statement does not count them. -/
 theorem then_table (e e' E : Term) (t : Bool → Bool) (m k : Nat) : ∃ n a r', Hd n (Start cl e e' (ta t E) m k) (on (E ⬝ a) r') := by
   obtain ⟨N, w, f, a, o, u, r₁, hN, h1⟩ := loop e e' (ta t E) m k []
   obtain ⟨h', r₂, hh, h2⟩ := answer (Nu.zero _) (LQ (Fs (t false))) (LQ (Fs (t true))) E false hN u r₁
