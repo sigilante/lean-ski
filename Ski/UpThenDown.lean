@@ -25,7 +25,7 @@ no marked run has more calls or steps, and every arrival of the mark has the cal
 with `sg` for the mark.  `start_marks`: the start holds the mark `n + 2` times (`M`, `d` mark-free).  `mt_not_start`: `mt I n`, `n ≥ 1`,
 is not a subterm of the start (`d` over `S`).
 WHAT THIS IS NOT.  Form (I) only: the count is not compared with the input; the input is used up (one unit per call) and the made tower
-is a reversed count of it, walked down once.  The list behind the first argument is not described.  For the pure run only the end is
+is a copy of the count (all layers are alike), walked down once; the first `n` calls each use up one unit and make one layer, call `n + 1` is on the input's bottom and takes the top layer, calls up to `2 n` each take one more, and call `2 n + 1`, on `M V`, brings `M` to the head.  Which copy of the mark each call uses is not stated.  The list behind the first argument is not described.  For the pure run only the end is
 stated; the marked run is not shown to map into it here.  Nothing about machines or universality.
 -/
 
