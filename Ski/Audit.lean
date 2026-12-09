@@ -431,6 +431,8 @@ import Ski.UnitShapes
 import Ski.UnitMaker
 import Ski.NoUnitSharp
 import Ski.UpDown
+import Ski.WalkExit
+import Ski.UpThenDown
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -9939,3 +9941,89 @@ open Ski.Audit
 
 /-- info: 'UpDown.updown_round' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UpDown.updown_round
+
+-- WalkExit: a tower of walk layers over any bottom is walked down to it (UNIV-P4-FEEDBACK §230)
+#audit_clean
+  WalkExit.we
+  WalkExit.le
+  WalkExit.dw
+  WalkExit.we_eq
+  WalkExit.wd_down
+  WalkExit.wd_at
+  WalkExit.wd_exit
+  WalkExit.walkdown
+  WalkExit.walkdown_at
+  WalkExit.walkdown_pure
+  WalkExit.walkdown_all
+
+/-- info: 'WalkExit.walkdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown
+
+/-- info: 'WalkExit.walkdown_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown_at
+
+/-- info: 'WalkExit.walkdown_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown_pure
+
+/-- info: 'WalkExit.walkdown_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown_all
+
+-- UpThenDown: n layers made while the input is used up, then walked down to the exit (UNIV-P4-FEEDBACK §231)
+#audit_clean
+  UpThenDown.uu
+  UpThenDown.eb
+  UpThenDown.inp
+  UpThenDown.mt
+  UpThenDown.dv
+  UpThenDown.up_run
+  UpThenDown.turn_run
+  UpThenDown.zero_run
+  UpThenDown.walk_run
+  UpThenDown.bottom_run
+  UpThenDown.ud_up
+  UpThenDown.ud_walk1
+  UpThenDown.ud_walk
+  UpThenDown.ud_exit
+  UpThenDown.exit
+  UpThenDown.exit_at_up
+  UpThenDown.exit_at_down
+  UpThenDown.exit_pure
+  UpThenDown.exit_all
+  UpThenDown.exit_at_all
+  UpThenDown.sg_pure
+  UpThenDown.mt_pure
+  UpThenDown.inp_marks
+  UpThenDown.inp_size
+  UpThenDown.mt_size
+  UpThenDown.start_marks
+  UpThenDown.start_size
+  UpThenDown.nI
+  UpThenDown.nI_occ
+  UpThenDown.nI_pure
+  UpThenDown.inp_nI
+  UpThenDown.mt_nI
+  UpThenDown.mt_not_start
+
+/-- info: 'UpThenDown.exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit
+
+/-- info: 'UpThenDown.exit_at_up' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_at_up
+
+/-- info: 'UpThenDown.exit_at_down' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_at_down
+
+/-- info: 'UpThenDown.exit_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_pure
+
+/-- info: 'UpThenDown.exit_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_all
+
+/-- info: 'UpThenDown.exit_at_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_at_all
+
+/-- info: 'UpThenDown.start_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.start_marks
+
+/-- info: 'UpThenDown.mt_not_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.mt_not_start

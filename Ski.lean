@@ -239,6 +239,8 @@ import Ski.UnitShapes
 import Ski.UnitMaker
 import Ski.NoUnitSharp
 import Ski.UpDown
+import Ski.WalkExit
+import Ski.UpThenDown
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
