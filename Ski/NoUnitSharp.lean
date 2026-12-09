@@ -10,7 +10,7 @@ open Term HnfS
 HERE: the hypothesis "`Q` free of the way back" cannot be dropped.  With `X = pb`, the builder of `UnitMaker`, the run of `pb K I` reaches after 12 steps the term `nu K` on arguments, and `nu K = S (T3 (S K)) (S (gw K))` has the shape `S (T3 Y) (S Q)` with `Y = S K` and `Q = gw K`, and the way back `K` is in `Y` and ALSO in `Q` (`no_unit_sharp`).  This is `UnitMaker.build_fires` with `W := K`, `e := I`; `build_fires` holds for all terms.
 8 steps later the unit has called the mark on its handle: the FIRST arrival of a mark in that run is `K` at step 20, on the handle `hw K`, which holds the unit `nu K` (`sharp_arrival`, from `UnitMaker.build_run`).
 
-This is the nearest positive statement to `no_unit`: the same form of start, the same phase (before any mark is at the head), and the only difference is that `Q` holds the way back.
+Within the setting of `no_unit` (the same form of start, the same phase: before any mark is at the head) the hypothesis "`Q` free of `K`" is shown to be NEEDED: a unit occurs that meets every other hypothesis of `no_unit` and differs from the excluded class only in that its rest `Q` also holds the way back.  Nothing here says that this is the nearest such statement in any defined sense; the hypothesis "`K` in `Y`" is not tested here; only the one witness `X = pb` is given.
 
 WHAT THIS IS NOT.
 * The unit is made from the FIRST entry `K` alone.  The second entry `I` (the counter, in the order (A, H) = (K, I)) plays no part in it: `nu K` holds no `I`.  So it is NOT a unit over the counter.
