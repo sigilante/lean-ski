@@ -438,6 +438,7 @@ import Ski.ReRead2
 import Ski.ReReadText
 import Ski.WriteLaw
 import Ski.GateLaw
+import Ski.KeepWalk
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10454,3 +10455,29 @@ open Ski.Audit
 
 /-- info: 'GateLaw.escape_no_gate' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms GateLaw.escape_no_gate
+
+-- KeepWalk: the keeper walk (a register read while a second is handed on unchanged) and the hand-over (UNIV-P4-FEEDBACK §241, write round)
+#audit_clean
+  KeepWalk.cc
+  KeepWalk.kt
+  KeepWalk.keep_run
+  KeepWalk.keep_bottom
+  KeepWalk.kw_at
+  KeepWalk.kw_end
+  KeepWalk.keep_at
+  KeepWalk.keep
+  KeepWalk.keep_pure
+  KeepWalk.keep_pure_at
+  KeepWalk.keep_all
+  KeepWalk.keep_at_all
+  KeepWalk.kt_nK
+  KeepWalk.kt_size
+  KeepWalk.keep_marks
+  KeepWalk.turn_run
+  KeepWalk.first_read
+  KeepWalk.two_end
+  KeepWalk.two_phase
+  KeepWalk.two_turn
+
+/-- info: 'KeepWalk.two_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KeepWalk.two_phase
