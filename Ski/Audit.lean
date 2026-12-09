@@ -437,6 +437,7 @@ import Ski.ReRead
 import Ski.ReRead2
 import Ski.ReReadText
 import Ski.WriteLaw
+import Ski.GateLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10288,3 +10289,168 @@ open Ski.Audit
 
 /-- info: 'WriteLaw.uu_not_made' depends on axioms: [propext] -/
 #guard_msgs in #print axioms WriteLaw.uu_not_made
+
+-- GateLaw: a register gated in the start (first/second argument of S only) is never written (UNIV-P4-FEEDBACK §240)
+#audit_clean
+  GateLaw.SArg
+  GateLaw.Gate
+  GateLaw.Closed
+  GateLaw.Gated
+  GateLaw.occ_app
+  GateLaw.occ_atom
+  GateLaw.gate_iff
+  GateLaw.sarg_no_step
+  GateLaw.not_sarg3
+  GateLaw.step_gate
+  GateLaw.step_occ
+  GateLaw.step_gated
+  GateLaw.hd_gate
+  GateLaw.hd_occ
+  GateLaw.sarg_unl
+  GateLaw.unl_gate
+  GateLaw.unl_occ
+  GateLaw.run_gate
+  GateLaw.run_occ
+  GateLaw.RSuf
+  GateLaw.rsuf_closed
+  GateLaw.rsuf_sz
+  GateLaw.rsuf_big
+  GateLaw.rsuf_cons
+  GateLaw.rsuf_M
+  GateLaw.rsuf_mt
+  GateLaw.rsuf_mt_inv
+  GateLaw.occ_sz
+  GateLaw.sz_mt
+  GateLaw.mt_inj
+  GateLaw.gate_sg
+  GateLaw.gate_tx
+  GateLaw.gate_mt
+  GateLaw.gate_sub
+  GateLaw.gate_on
+  GateLaw.gate_front
+  GateLaw.args_not
+  GateLaw.head_S_args
+  GateLaw.gate_M
+  GateLaw.start_gate
+  GateLaw.occ_S
+  GateLaw.occ_K
+  GateLaw.rsuf_app_inv
+  GateLaw.rsuf_atom
+  GateLaw.mt_ne_S
+  GateLaw.mt_ne_SS
+  GateLaw.not_in_SS
+  GateLaw.sg_nodes
+  GateLaw.tx_nodes
+  GateLaw.occ_layer
+  GateLaw.start_nodes
+  GateLaw.Bot
+  GateLaw.Fit
+  GateLaw.bot_I
+  GateLaw.bot_sg
+  GateLaw.fit_I_S
+  GateLaw.fit_sg_SS
+  GateLaw.cd_gate
+  GateLaw.cd_occ
+  GateLaw.cd_nodes
+  GateLaw.cd_no_new_layer
+  GateLaw.cd_no_new_visitor
+  GateLaw.cd_no_suffix_entry
+  GateLaw.cd_head_S
+  GateLaw.pure_nodes
+  GateLaw.pure_no_new_layer
+  GateLaw.pure_no_suffix_entry
+  GateLaw.countdown_gated
+  GateLaw.reread_gated
+  GateLaw.reread_nodes
+  GateLaw.reread_no_new_layer
+  GateLaw.reread_no_new_visitor
+  GateLaw.reread_no_suffix_entry
+  GateLaw.reread_fit
+  GateLaw.countdown_fit
+  GateLaw.not_gated_of_new
+  GateLaw.upthendown_ungated
+  GateLaw.upthendown_writes
+  GateLaw.upthendown_no_gate
+  GateLaw.mt_ib_not_sarg
+  GateLaw.increment_ungated
+  GateLaw.increment_writes
+  GateLaw.increment_no_gate
+  GateLaw.e0
+  GateLaw.U0
+  GateLaw.B0
+  GateLaw.escape_run
+  GateLaw.escape_writes
+  GateLaw.escape_no_gate
+  GateLaw.escape_places
+  GateLaw.S1
+  GateLaw.step_gated_S1
+  GateLaw.reread_not_S1
+
+/-- info: 'GateLaw.step_gate' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.step_gate
+
+/-- info: 'GateLaw.step_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.step_occ
+
+/-- info: 'GateLaw.hd_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.hd_occ
+
+/-- info: 'GateLaw.run_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.run_occ
+
+/-- info: 'GateLaw.step_gated_S1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.step_gated_S1
+
+/-- info: 'GateLaw.countdown_gated' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.countdown_gated
+
+/-- info: 'GateLaw.reread_gated' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_gated
+
+/-- info: 'GateLaw.cd_occ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_occ
+
+/-- info: 'GateLaw.cd_nodes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_nodes
+
+/-- info: 'GateLaw.cd_no_new_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_no_new_layer
+
+/-- info: 'GateLaw.cd_no_new_visitor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_no_new_visitor
+
+/-- info: 'GateLaw.cd_no_suffix_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_no_suffix_entry
+
+/-- info: 'GateLaw.cd_head_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_head_S
+
+/-- info: 'GateLaw.pure_nodes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.pure_nodes
+
+/-- info: 'GateLaw.pure_no_new_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.pure_no_new_layer
+
+/-- info: 'GateLaw.pure_no_suffix_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.pure_no_suffix_entry
+
+/-- info: 'GateLaw.reread_nodes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_nodes
+
+/-- info: 'GateLaw.reread_no_new_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_no_new_layer
+
+/-- info: 'GateLaw.reread_no_new_visitor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_no_new_visitor
+
+/-- info: 'GateLaw.reread_no_suffix_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_no_suffix_entry
+
+/-- info: 'GateLaw.upthendown_no_gate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.upthendown_no_gate
+
+/-- info: 'GateLaw.increment_no_gate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.increment_no_gate
+
+/-- info: 'GateLaw.escape_no_gate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.escape_no_gate
