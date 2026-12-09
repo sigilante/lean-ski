@@ -18,14 +18,14 @@ WHAT IS PROVED.
 * `addloop_fresh`: for `P`, `d` over `S` the unit `nu (Ws K P n)` of round `n + 1` holds the mark at least four times, so it is not a subterm of the marked start; it is a subterm of the handle `hw (Ws K P n)`.
 
 READINGS AND DESCRIPTIONS, NOT THEOREMS.
-* "Every call after the first uses a copy of the unit's mark": the library has no notion of a descendant of a mark.  It follows from `nK_back` and `addloop_back` by an argument that is not in the file (no step creates a mark; a call puts the pure text for the head mark).
+* "Every call after the first uses a copy of the unit's mark": the library has no notion of a descendant of a mark.  For `P`, `d` over S it follows from `nK_back` and `addloop_back` by an argument that is not in the file (no step creates a mark; a call puts the pure text for the head mark).
 * "Nothing reads a count": a description of the construction.  The depth of the way back grows by one layer per round (round `k + 1` takes `35 + k` steps: `stp`), and no part of the texts was built to read it; no theorem says so.
 * "Each round's unit is fired at once, inside the builder's run, and is not placed in a tower": the firing is `build_fires`; "not placed in a tower" is a description.  The unit IS stored, inside the next way back (`unit_stored`); whether a stored unit ever comes to the head again is not established.
 
 WHAT THIS IS NOT.
 * There is no exit, and no count is read (see above).
-* The rest `P` of the start's unit is never fired (`rest_never`: with `P = I` no marked run ends with `I` at the head).
-* UNBOUNDEDLY MANY CALLS FROM FINITELY MANY MARKS IS NOT NEW: `PausedCounter.loop` has it, with one mark.  The fair contrast is only with `PausedCounter.countdown`, where each call uses up a copy.  What is new here: a fresh unit of the countdown's shape is BUILT AND FIRED in every round.
+* The rest `P` of the start's unit is never fired: PROVED ONLY FOR `P = I` (`rest_never`: with `P = I` no marked run ends with `I` at the head); for a rest over S nothing is proved.
+* UNBOUNDEDLY MANY CALLS FROM FINITELY MANY MARKS IS NOT NEW: `PausedCounter.loop` has it, with one mark.  The fair contrast is only with `PausedCounter.countdown`, where each call uses up a copy.  What is new here: a unit of the countdown's shape is built and fired in every round (`build_fires` for every way back and second entry; that the loop run passes through it follows by determinism and is not stated for the loop); "fresh" means only: for `P`, `d` over S it is not a subterm of the marked start (`addloop_fresh`).
 * The marked start holds the mark twice for `P`, `d` over `S`; the PURE start `tx (uz tx P) d` may hold the text more often (if `P` or `d` holds it).  "Called" is about the marked run; that the marked run maps into the pure run is not stated here.
 * Nothing about a counter that grows, a machine or universality.
 -/
