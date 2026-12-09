@@ -9008,7 +9008,7 @@ open Ski.Audit
 /-- info: 'TakeUnits.sizes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TakeUnits.sizes
 
--- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower; take and add in any order; the walk on en with a state; the loop with the program at the bottom (UNIV-P4-FEEDBACK §179, §180, §181, §183, §192)
+-- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower; take and add in any order; the walk on en with a state; the loop with the program at the bottom; the countdown (UNIV-P4-FEEDBACK §179, §180, §181, §183, §192, §208)
 #audit_clean
   PausedCounter.un
   PausedCounter.tw
@@ -9114,6 +9114,30 @@ open Ski.Audit
   PausedCounter.loop_at
   PausedCounter.ct_size
   PausedCounter.ct_marks
+  PausedCounter.uz
+  PausedCounter.tz
+  PausedCounter.zc
+  PausedCounter.vz
+  PausedCounter.uz_rule
+  PausedCounter.uz_calls_gen
+  PausedCounter.ssw_applies
+  PausedCounter.uz_calls
+  PausedCounter.zc_rule
+  PausedCounter.tz_handle
+  PausedCounter.cd_first
+  PausedCounter.cd_step
+  PausedCounter.cd_last
+  PausedCounter.Sy.cd_at
+  PausedCounter.Sy.cd
+  PausedCounter.countdown
+  PausedCounter.countdown_at
+  PausedCounter.countdown_all
+  PausedCounter.countdown_pure
+  PausedCounter.zc_pure
+  PausedCounter.er_tz
+  PausedCounter.countdown_same
+  PausedCounter.tz_marks
+  PausedCounter.countdown_closed
 
 /-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.fire
@@ -9237,3 +9261,33 @@ open Ski.Audit
 
 /-- info: 'PausedCounter.ct_marks' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PausedCounter.ct_marks
+
+/-- info: 'PausedCounter.uz_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.uz_rule
+
+/-- info: 'PausedCounter.uz_calls_gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.uz_calls_gen
+
+/-- info: 'PausedCounter.uz_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.uz_calls
+
+/-- info: 'PausedCounter.tz_handle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.tz_handle
+
+/-- info: 'PausedCounter.countdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown
+
+/-- info: 'PausedCounter.countdown_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_at
+
+/-- info: 'PausedCounter.countdown_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_all
+
+/-- info: 'PausedCounter.countdown_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_pure
+
+/-- info: 'PausedCounter.countdown_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.countdown_same
+
+/-- info: 'PausedCounter.countdown_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_closed

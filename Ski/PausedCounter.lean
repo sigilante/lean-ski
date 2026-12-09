@@ -2,12 +2,12 @@ import Ski.TakeUnits
 open Term HnfS
 
 /-!
-# The paused counter: a unit that hands its rest to the visitor (UNIV-P4-FEEDBACK §179, §180, §181, §183, §192)
+# The paused counter: a unit that hands its rest to the visitor (UNIV-P4-FEEDBACK §179, §180, §181, §183, §192, §208)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §179, §180, §181, §183; `notes/checks/univ/fb232_unbaked.py` (own check: towers `b`, `m ≤ 6`; walk `b ≤ 6`, `m ≤ b + 1`), `fb233_anyorder.py` (all programs of length up to 7), `fb234_baked.py` (`b ≤ 6`), `fb235_bottom.py` (9 calls).
+Notes: `notes/UNIV-P4-FEEDBACK.md` §179, §180, §181, §183; `notes/checks/univ/fb232_unbaked.py` (own check: towers `b`, `m ≤ 6`; walk `b ≤ 6`, `m ≤ b + 1`), `fb233_anyorder.py` (all programs of length up to 7), `fb234_baked.py` (`b ≤ 6`), `fb235_bottom.py` (9 calls), `fb239_carried.py` (`k ≤ 8`).
 
 The unit is `un P = T3 (S P)`, 5 leaves on any `P`; `tw e b` is `b` units on `e`.  Everything below holds for ALL terms in the places of the letters, with the exact number of head steps unless said otherwise.
-A theorem holds under any further arguments, which stay at the end of the stack, exactly when its statement has `∀ r` or a list `r`.  These are `fire`, `resume`, `cancel`, `walk`, `walk_pure`, `at_call`, `at_call_pure`, `fire_zero`, `fire_succ`, `add_rule`, `any_order`, `en_state`, `cv_resumes`, `baked`, `baked_pure`, `baked_at`, `wv_rule`, `wrap_rule`, `ct_fire`, `round`, `loop`, `loop_pure` (and the inner `Sy.walk`, `Sy.at_call`).  Every other theorem is stated for the start term alone: the bounds and images (`cancel_first`, `walk_all`, `walk_all_lt`, `baked_all`, `any_order_first`, `cancel_image`, `any_order_image` and their `_pure` forms), `take_zero`, `take_succ`, and the single rules and inner inductions (`cancel_in`, `cancel_step`, `cancel_out`, `walk_first`, `walk_next`, `sg_rule`, `cancel_run`, `en_state_run`, `cv_run`, `fire_zero_run`, `fire_succ_run`, `any_order_run`, `Sy.start`, `Sy.step`, `Sy.run`, `Sy.unit`, `Sy.baked`, `Sy.baked_at`, `ct_fire_run`, `round_rule`, `round_run`, `round_parts`, `Sy.loop`), and `loop_endless`, `loop_never`, `loop_at`, `loop_same`; `run_apps` and `Sy.over` are what lifts a run over further arguments.
+A theorem holds under any further arguments, which stay at the end of the stack, exactly when its statement has `∀ r` or a list `r`.  These are `fire`, `resume`, `cancel`, `walk`, `walk_pure`, `at_call`, `at_call_pure`, `fire_zero`, `fire_succ`, `add_rule`, `any_order`, `en_state`, `cv_resumes`, `baked`, `baked_pure`, `baked_at`, `wv_rule`, `wrap_rule`, `ct_fire`, `round`, `loop`, `loop_pure`, `uz_rule`, `uz_calls_gen`, `uz_calls`, `zc_rule`, `tz_handle`, `countdown`, `countdown_at`, `countdown_pure` (and the inner `Sy.walk`, `Sy.at_call`).  Every other theorem is stated for the start term alone: the bounds and images (`cancel_first`, `walk_all`, `walk_all_lt`, `baked_all`, `any_order_first`, `cancel_image`, `any_order_image` and their `_pure` forms), `take_zero`, `take_succ`, and the single rules and inner inductions (`cancel_in`, `cancel_step`, `cancel_out`, `walk_first`, `walk_next`, `sg_rule`, `cancel_run`, `en_state_run`, `cv_run`, `fire_zero_run`, `fire_succ_run`, `any_order_run`, `Sy.start`, `Sy.step`, `Sy.run`, `Sy.unit`, `Sy.baked`, `Sy.baked_at`, `ct_fire_run`, `round_rule`, `round_run`, `round_parts`, `Sy.loop`, `ssw_applies`, `cd_first`, `cd_step`, `cd_last`, `Sy.cd_at`, `Sy.cd`), and `loop_endless`, `loop_never`, `loop_at`, `loop_same`, `countdown_all`, `countdown_same`; `run_apps` and `Sy.over` are what lifts a run over further arguments.
 "Comes to the head" tells something only for a term whose head is not `S` (a mark, in the theorems that use marks): for a term with head `S` in the place of `e`, `k`, `M`, `Z` or `q₀` it says only that the whole term has that form after that many steps.
 
 * **Fire** (`fire`): `un P a z` comes in 4 steps to `a (S P a) z J`: the visitor `a` is called on the handle `S P a`, the paused rest.
@@ -24,11 +24,14 @@ A theorem holds under any further arguments, which stay at the end of the stack,
 * **THE LOOP WITH THE PROGRAM AT THE BOTTOM** (`loop`, §192): `wv = T3 (S S S)` (7 leaves) fires a counter `H` with a wrapper of `H` as the visitor: `wv H z` comes in 4 steps to `H (S S S H) z J` (`wv_rule`), and `S S S H v` is `H v (S H v)` in 2 steps (`wrap_rule`).  The text is `zt = prog wv [add, take]` (21 leaves); it is over `S`, so it holds no copy of the mark and no name of itself.  `ct Z k` is an empty counter on `Z` under wrappers and handles: fired by any `v` it brings `Z` to the head with `v` first, in exactly `2 + 3 k` steps (`ct_fire`).
   One round (`round`), for every `Z`: `zt (ct Z k)` brings `Z` to the head with first argument `ct Z (k + 1)`, in exactly `20 + 3 k` steps.  Its first 18 steps, for ANY counter `C` (`round_parts`): the text puts one unit on `C` (4), the take fires `un C` with the visitor `S wv (un C)` (4), the unit calls the visitor on the handle `S C V` (4), the visitor gives the handle to `wv` (1), `wv` fires the handle with a wrapper of the handle (4), and the handle gives that to `C` (1): `C` is fired with a wrapped handle on itself (not "with itself").  THE LOOP: with the mark `K` at the bottom and `zt` as its text, in the run of `wv K d` the text is called exactly `n` times and then `K` is at the head on `ct K n`, after exactly `lst n` steps, for every `n` (`loop`); `2 * lst n = 8 + 40 n + 3 n (n - 1)` (`lst_eq`), that is `lst n = 4 + 20 n + 3 n (n - 1) / 2`.
   There is a marked run with any number of calls (`loop_endless`), no marked run from the start ends at a term whose head is neither `S` nor the mark (`loop_never`), and a marked run with `n` calls that ends with the mark at the head has exactly `lst n` steps (`loop_at`): the arrivals of the mark are those of `loop` and no others.  With `zt` itself at the bottom: `wv zt d` comes to `zt (ct zt n)` after `lst n` steps (`loop_pure`).  THE MARKED RUN MAPS INTO THE PURE RUN, proved here for `d` over `S`, in this ONE direction (`loop_same`): every marked run from `wv K d` is a run of `wv zt d` with as many steps, the text put for the mark.  `wv`, `zt` are over `S`, and the start `wv K d` holds the mark once if `d` is over `S` (`loop_closed`); the pure start `wv zt d` holds the text once exactly if `d` does not hold it (not a theorem here).  `ct Z k` has `2^k (sz Z + 20) - 17` leaves (`ct_size`), and `ct K k` holds `2^k` marks (`ct_marks`).
+* **THE COUNTDOWN: THE UNIT CARRIES THE WAY BACK** (`countdown`, §208): the unit is `uz Z P = S (T3 (S Z)) (S P)`, 7 leaves besides the text `Z` and `P`; `tz Z M k` is `k` such units on `M`.  `uz Z P V` comes in 5 steps to `V (S Z V) (S P V) J` (`uz_rule`): the visitor gets the way back before the handle.  So for every visitor that applies its first argument to its second, such as `S S w` for any `w`, the unit calls ANY text `Z` on the handle `S P V`, in 8 steps for `S S w` (`uz_calls`, `uz_calls_gen`).  The text is `zc = T3 (S S)` (6 leaves): `zc H z` comes in 4 steps to `H (S S H) z J` (`zc_rule`).
+  With the mark `K` for the text, at the head and in every unit, and `zc` as its text: in the run of `K (tz K M k) d` the text is called exactly `k + 1` times and then `M` is at the head, after exactly `13 k + 4` steps, on `S S` of the first argument of the last call (`countdown`).  Call `j + 1`, `1 ≤ j ≤ k`, is after exactly `12 + 13 (j - 1)` steps, on the handle `S (tz K M (k - j)) V_j`, with `V_1 = S S (tz K M k)` and `V_{j+1} = S S (S (tz K M (k - j)) V_j)` (`countdown_at`; `vz K M k i` is `V_{i+1}`): ONE UNIT LESS at every call.  A handle on `i + 1` units, fired by any `S S w`, brings the text to the head on a handle on `i` units, and a handle on `M` brings `M` to the head (`tz_handle`).
+  With the exit `I` no marked run from the start has more calls or steps (`countdown_all`).  The same steps with `zc` itself at the head and in every unit (`countdown_pure`); every marked run maps into that run, for `M`, `d` over `S`, in this one direction (`countdown_same`).  `zc` is over `S`, and the start holds the mark `k + 1` times for `M`, `d` over `S` (`countdown_closed`).
 * **Closed** (`closed`, `sizes`): over `S` if the parameters are; `un` adds 5 leaves, a layer of `st` adds 2 leaves and the text (the two `S` of `S σ (S ·)`), 5 leaves with the text `sg`.
 
 **What this is not.**
 * The program `st σ M m` has one copy of the text per unit, and it is used up, like `tps` in `TakeUnits`.  No fixed program that reproduces itself along the walk is built.
-* Nothing is said about a machine or universality.  The only loop is `loop`, and it computes nothing (see below).  In `cancel` and `walk` nothing is written on a handle and nothing is tested.  `any_order` writes units on any counter, also on a handle, and it tells an empty counter in one way only: `Z` comes to the head instead of `M`.
+* Nothing is said about a machine or universality.  There are two loops: `loop`, in which no count changes, and `countdown`, in which a count goes down to the exit and nothing is added; neither computes anything else (see below).  In `cancel` and `walk` nothing is written on a handle and nothing is tested.  `any_order` writes units on any counter, also on a handle, and it tells an empty counter in one way only: `Z` comes to the head instead of `M`.
 * The exit `e` and the bottom `M` (and `k` in `cancel`) are arbitrary terms.  Nothing is said about what they do, and the counts are up to their first arrival at the head.
   "Called exactly `b` times and then `e` at the head" counts the calls strictly BEFORE that arrival.  If `e`, `M` or `q₀` (in `baked`) is the mark `K` or has it at the head, the arrival is itself one more call of the text; and if it runs on, there may be more (only for the inert `I` are the counts totals: `walk_all`, `walk_all_lt`, `baked_all`).
 * What stands behind the first argument of the head (in `at_call`: behind the second) is not described; it is the list `l`, which grows with the run.  `v` and `h` are not described either.
@@ -38,6 +41,7 @@ A theorem holds under any further arguments, which stay at the end of the stack,
 * In `baked` the state is given ONCE and is the state at every unit: `en` bakes it into the rest; there is no new state per unit.  The walker is `S S`; nothing is shown here for a walker `cv w`.  The only state texts are `cv x`, and such a text only resumes the rest: it never uses `x` (`cv_resumes` and `baked` hold for every `x`, also for the inert mark `I` in its place, so `x` does not come to the head before `q₀`).  There is no analogue of `baked_at` for the run with `cv x` itself, and no image theorem for `baked` (the run for any `q₀` is `baked` itself, which holds for all `q₀`).  Nothing is said about what `q₀` does.
 * The loop of `loop` is the SAME round again and again, each 3 steps longer than the one before.  No count that changes, no branch, nothing computed, no input: the term handed over grows and doubles, but the round is the same.  The counter holds one unit during part of each round (between the add and the take of `zt`) and is empty at each call.  The wrappers grow: `ct Z k` has two more layers per round (one wrapper `S S S ·` and one handle), and the junk on the stack grows too.  The counter DOUBLES: the term handed to the text at call `k + 1` holds `2^k` copies of the bottom (`ct_marks`); only the one that `ct_fire` reaches is called.
   "The `(k + 1)`-th call" is a statement about the MARKED run.  For the pure run, with `zt` itself at the bottom, only the form of the term at step `lst k` is stated (`loop_pure`), and that marked runs map into it (`loop_same`); it is not shown that `zt` stands in head position at no other step.  `ct Z k` is NOT in the class `Num` (which has no wrapper); that it is an empty counter is `ct_fire` alone, and `any_order` is not used for the round.  `round`, `ct_fire` hold for every `Z`; nothing is said about what another `Z` does.
+* In `countdown` the name of the text stands in EVERY unit: `k + 1` times in the start term (`countdown_closed`), as letters carry their text.  The text `zc` only goes on: it changes nothing but the visitor.  The loop ADDS no unit (a unit of this kind holds the text, and the text cannot hold itself); the count only goes down, once, to the exit.  "Called" is about the marked run; for the run with `zc` itself only the number of steps and the end are given (`countdown_pure`) and that marked runs map into it (`countdown_same`).  `M` is arbitrary and nothing is said after its arrival (if `M` is the mark or has it at the head, the arrival is one more call).  There is no input other than the tower.  The handles grow (`vz`), and the junk on the stack is not described.
 * `K` and `I` are marks: `step?` has rules for them, and runs in the sense of `Hd` stop there.
 -/
 
@@ -707,4 +711,125 @@ theorem ct_marks : ∀ k, Race.nK (ct K k) = 2 ^ k
       show 0 + 0 + 0 + (0 + Race.nK (ct K k) + (0 + Race.nK wv + (Race.nK T3 + (0 + Race.nK (ct K k))))) = _
       rw [StackTable.nK_pure wv_pure, show Race.nK T3 = 0 from rfl]; omega
     rw [e, ih, Nat.pow_succ, Nat.mul_comm]
+
+/-! ## The countdown: the unit carries the way back (§208) -/
+
+/-- **The unit that carries the text** `Z`, on `P`: 7 leaves besides `Z` and `P`. -/
+def uz (Z P : Term) : Term := S ⬝ (T3 ⬝ (S ⬝ Z)) ⬝ (S ⬝ P)
+/-- `k` such units on `M`. -/
+def tz (Z M : Term) : Nat → Term
+  | 0 => M
+  | k + 1 => uz Z (tz Z M k)
+/-- **The text of the countdown**: it fires its first argument `H` with the visitor `S S H`.  6 leaves. -/
+def zc : Term := T3 ⬝ (S ⬝ S)
+/-- The visitors of the countdown from `tz Z M k`: `vz Z M k i` is the visitor after call `i + 1`. -/
+def vz (Z M : Term) (k : Nat) : Nat → Term
+  | 0 => S ⬝ S ⬝ tz Z M k
+  | i + 1 => S ⬝ S ⬝ (S ⬝ tz Z M (k - (i + 1)) ⬝ vz Z M k i)
+/-- The unit gives the visitor the way back before the handle. -/
+theorem uz_rule (Z P V : Term) (r : List Term) : Hd 5 (on (uz Z P ⬝ V) r) (on (V ⬝ (S ⬝ Z ⬝ V) ⬝ (S ⬝ P ⬝ V) ⬝ (S ⬝ Z ⬝ V ⬝ (V ⬝ (S ⬝ Z ⬝ V)) ⬝ (S ⬝ P ⬝ V))) r) :=
+  (Hd.of_runH rfl : Hd 5 (uz Z P ⬝ V) _).apps r
+/-- **The unit calls any text `Z` on the handle**, for every visitor `V` that applies its first argument to its second in `n` steps. -/
+theorem uz_calls_gen {n : Nat} {V : Term} (hV : ∀ A B, ∃ l, Hd n (V ⬝ A ⬝ B) (on (A ⬝ B) l)) (Z P : Term) : ∃ l, ∀ r, Hd (5 + n + 1) (on (uz Z P ⬝ V) r) (on (Z ⬝ (S ⬝ P ⬝ V)) (l ++ r)) := by
+  obtain ⟨l, h1⟩ := hV (S ⬝ Z ⬝ V) (S ⬝ P ⬝ V)
+  have h0 := uz_rule Z P V []
+  have h2 : Hd (5 + n + 1) (uz Z P ⬝ V) (on (Z ⬝ (S ⬝ P ⬝ V)) ((V ⬝ (S ⬝ P ⬝ V)) :: (l ++ [S ⬝ Z ⬝ V ⬝ (V ⬝ (S ⬝ Z ⬝ V)) ⬝ (S ⬝ P ⬝ V)]))) :=
+    (h0.trans (over h1 [S ⬝ Z ⬝ V ⬝ (V ⬝ (S ⬝ Z ⬝ V)) ⬝ (S ⬝ P ⬝ V)])).trans (resume Z V (S ⬝ P ⬝ V) _)
+  exact ⟨_, fun r => over h2 r⟩
+/-- Every `S S w` is such a visitor, in 2 steps. -/
+theorem ssw_applies (w A B : Term) : ∃ l, Hd 2 (S ⬝ S ⬝ w ⬝ A ⬝ B) (on (A ⬝ B) l) := ⟨[_], .of_runH rfl⟩
+/-- **The unit calls the text on the handle**: for every `Z`, `P`, `w`, in exactly 8 steps. -/
+theorem uz_calls (Z P w : Term) : ∃ l, ∀ r, Hd 8 (on (uz Z P ⬝ (S ⬝ S ⬝ w)) r) (on (Z ⬝ (S ⬝ P ⬝ (S ⬝ S ⬝ w))) (l ++ r)) :=
+  uz_calls_gen (ssw_applies w) Z P
+/-- The text fires `H` with the visitor `S S H`. -/
+theorem zc_rule (H z : Term) (r : List Term) : Hd 4 (on (zc ⬝ H ⬝ z) r) (on (H ⬝ (S ⬝ S ⬝ H) ⬝ z ⬝ (S ⬝ S ⬝ H ⬝ (H ⬝ (S ⬝ S ⬝ H)) ⬝ z)) r) :=
+  (Hd.of_runH rfl : Hd 4 (zc ⬝ H ⬝ z) _).apps r
+/-- **The state is a counter that gets smaller**: a handle on a tower of `i + 1` units, fired by any visitor `S S w`, brings `Z` to the head on a handle on the tower of `i` units, in 9 steps; a handle on `M`, fired by any `v`, brings `M` to the head, in 1 step. -/
+theorem tz_handle (Z M a w : Term) (i : Nat) : (∃ l, ∀ r, Hd 9 (on (S ⬝ tz Z M (i + 1) ⬝ a ⬝ (S ⬝ S ⬝ w)) r) (on (Z ⬝ (S ⬝ tz Z M i ⬝ (S ⬝ S ⬝ w))) (l ++ r))) ∧
+    ∀ v r, Hd 1 (on (S ⬝ tz Z M 0 ⬝ a ⬝ v) r) (on (M ⬝ v ⬝ (a ⬝ v)) r) := by
+  refine ⟨?_, fun v r => resume M a v r⟩
+  have h : ∃ l, Hd 9 (S ⬝ uz Z (tz Z M i) ⬝ a ⬝ (S ⬝ S ⬝ w)) (on (Z ⬝ (S ⬝ tz Z M i ⬝ (S ⬝ S ⬝ w))) l) := ⟨[_, _, _, _], .of_runH rfl⟩
+  exact h.elim fun l h => ⟨l, fun r => over h r⟩
+/-- From the text on the whole tower to the next call. -/
+theorem cd_first (σ P z : Term) : ∃ z' l, Hd 12 (zc ⬝ uz σ P ⬝ z) (on (σ ⬝ (S ⬝ P ⬝ (S ⬝ S ⬝ uz σ P)) ⬝ z') l) := ⟨_, [_, _, _, _], .of_runH rfl⟩
+/-- **One round**: from the text on a handle on `uz σ P` to the next call, on a handle on `P`. -/
+theorem cd_step (σ P V z : Term) : ∃ z' l, Hd 13 (zc ⬝ (S ⬝ uz σ P ⬝ V) ⬝ z) (on (σ ⬝ (S ⬝ P ⬝ (S ⬝ S ⬝ (S ⬝ uz σ P ⬝ V))) ⬝ z') l) := ⟨_, [_, _, _, _, _], .of_runH rfl⟩
+/-- The last round: the handle on `M` brings `M` to the head. -/
+theorem cd_last (M V z : Term) : ∃ l, Hd 5 (zc ⬝ (S ⬝ M ⬝ V) ⬝ z) (on (M ⬝ (S ⬝ S ⬝ (S ⬝ M ⬝ V))) l) := ⟨[_, _, _], .of_runH rfl⟩
+theorem Sy.cd_at {σ : Term} {R : Nat → Nat → Term → Term → Prop} (s : Sy σ zc R) (M d : Term) (k : Nat) : ∀ j, j + 1 ≤ k → ∃ z l,
+    R (j + 1) (12 + 13 * j) (σ ⬝ tz σ M k ⬝ d) (on (σ ⬝ (S ⬝ tz σ M (k - (j + 1)) ⬝ vz σ M k j) ⬝ z) l) := by
+  intro j
+  induction j with
+  | zero =>
+    intro hk
+    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    obtain ⟨z', l, h1⟩ := cd_first σ (tz σ M k') d
+    rw [show k' + 1 - (0 + 1) = k' by omega]
+    exact ⟨z', l, s.to (s.tr (s.call [tz σ M (k' + 1), d]) (s.hd h1)) rfl rfl⟩
+  | succ j ih =>
+    intro hk
+    obtain ⟨z, l, h0⟩ := ih (by omega)
+    have e : k - (j + 1) = k - (j + 1 + 1) + 1 := by omega
+    have ev : vz σ M k (j + 1) = S ⬝ S ⬝ (S ⬝ uz σ (tz σ M (k - (j + 1 + 1))) ⬝ vz σ M k j) := by
+      show S ⬝ S ⬝ (S ⬝ tz σ M (k - (j + 1)) ⬝ vz σ M k j) = _
+      rw [e]; rfl
+    rw [e] at h0
+    obtain ⟨z', l', h1⟩ := cd_step σ (tz σ M (k - (j + 1 + 1))) (vz σ M k j) z
+    rw [ev]
+    exact ⟨z', l' ++ l, s.to (s.tr h0 (s.tr (s.call ((S ⬝ uz σ (tz σ M (k - (j + 1 + 1))) ⬝ vz σ M k j) :: z :: l)) (s.hd (SameCopy.over h1 l)))) rfl (by omega)⟩
+theorem Sy.cd {σ : Term} {R : Nat → Nat → Term → Term → Prop} (s : Sy σ zc R) (M d : Term) : ∀ k, ∃ l, R (k + 1) (13 * k + 4) (σ ⬝ tz σ M k ⬝ d) (on (M ⬝ vz σ M k k) l)
+  | 0 => ⟨[d, _], s.to (s.tr (s.call [M, d]) (s.hd (zc_rule M d []))) rfl rfl⟩
+  | k + 1 => by
+    obtain ⟨z, l, h0⟩ := s.cd_at M d (k + 1) k (Nat.le_refl _)
+    have ev : vz σ M (k + 1) (k + 1) = S ⬝ S ⬝ (S ⬝ M ⬝ vz σ M (k + 1) k) := by
+      show S ⬝ S ⬝ (S ⬝ tz σ M (k + 1 - (k + 1)) ⬝ vz σ M (k + 1) k) = _
+      rw [Nat.sub_self]; rfl
+    rw [Nat.sub_self] at h0
+    obtain ⟨l', h1⟩ := cd_last M (vz σ M (k + 1) k) z
+    rw [ev]
+    exact ⟨l' ++ l, s.to (s.tr h0 (s.tr (s.call ((S ⬝ M ⬝ vz σ M (k + 1) k) :: z :: l)) (s.hd (SameCopy.over h1 l)))) rfl (by omega)⟩
+/-- **THE COUNTDOWN.**  `K` marks the text, at the head and in every unit; its text is `zc`.  For all `k`, `M`, `d` and further arguments: in the run of `K (tz K M k) d` the text is called exactly `k + 1` times and then `M` is at the head, after exactly `13 k + 4` steps; its first argument is `vz K M k k`, that is `S S` on the first argument of the last call. -/
+theorem countdown (M d : Term) (k : Nat) : ∃ l, ∀ r, Run zc (k + 1) (13 * k + 4) (on (K ⬝ tz K M k ⬝ d) r) (on (M ⬝ vz K M k k) (l ++ r)) :=
+  let ⟨l, h⟩ := (sy_marks zc).cd M d k; ⟨l, fun r => (sy_marks zc).over h r⟩
+/-- **AT EVERY CALL.**  Call `j + 1`, `1 ≤ j ≤ k`, comes after `j` calls and exactly `12 + 13 (j - 1)` steps (the first call is the start itself); its first argument is the handle `S (tz K M (k - j)) (vz K M k (j - 1))`: ONE UNIT LESS at every call. -/
+theorem countdown_at (M d : Term) {j k : Nat} (hj : 1 ≤ j) (hk : j ≤ k) : ∃ z l, ∀ r, Run zc j (12 + 13 * (j - 1)) (on (K ⬝ tz K M k ⬝ d) r)
+    (on (K ⬝ (S ⬝ tz K M (k - j) ⬝ vz K M k (j - 1)) ⬝ z) (l ++ r)) := by
+  obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+  obtain ⟨z, l, h⟩ := (sy_marks zc).cd_at M d k i hk
+  rw [show i + 1 - 1 = i by omega]
+  exact ⟨z, l, fun r => (sy_marks zc).over h r⟩
+/-- With the inert exit `I` these are all the calls and all the steps: no marked run from the start has more. -/
+theorem countdown_all (d : Term) (k : Nat) {q n : Nat} {v : Term} (h : Run zc q n (K ⬝ tz K I k ⬝ d) v) : q ≤ k + 1 ∧ n ≤ 13 * k + 4 := by
+  obtain ⟨l, h1⟩ := countdown I d k
+  exact (h1 []).stuck ((ReturnBase.hdS_eq _ _).trans rfl) ((ReturnBase.hdK_eq _ _).trans rfl) h
+/-- The same run with the text `zc` itself at the head and in every unit: the same number of steps. -/
+theorem countdown_pure (M d : Term) (k : Nat) : ∃ l, ∀ r, Hd (13 * k + 4) (on (zc ⬝ tz zc M k ⬝ d) r) (on (M ⬝ vz zc M k k) (l ++ r)) :=
+  let ⟨l, h⟩ := (sy_pure zc).cd M d k; ⟨l, fun r => over h r⟩
+theorem zc_pure : PureS zc := .app (.app .S (.app .S (.app .S .S))) (.app .S .S)
+theorem er_tz (u : Term) {M : Term} (hM : PureS M) : ∀ k, er zc u (tz K M k) = tz zc M k
+  | 0 => SelfStop.er_pure u hM
+  | k + 1 => by
+    show S ⬝ (T3 ⬝ (S ⬝ zc)) ⬝ (S ⬝ er zc u (tz K M k)) = _
+    rw [er_tz u hM k]; rfl
+/-- **The marked run maps into the pure run** (this one direction), for `M`, `d` over `S`: every marked run from the start is a run of `zc (tz zc M k) d` with as many steps, the text put for the mark everywhere. -/
+theorem countdown_same {M d : Term} (hM : PureS M) (hd : PureS d) (u : Term) (k : Nat) {q m : Nat} {v : Term} (h : Run zc q m (K ⬝ tz K M k ⬝ d) v) :
+    Hd m (zc ⬝ tz zc M k ⬝ d) (er zc u v) := by
+  have h1 := h.er u zc_pure
+  have e : er zc u (K ⬝ tz K M k ⬝ d) = zc ⬝ tz zc M k ⬝ d := by
+    show zc ⬝ er zc u (tz K M k) ⬝ er zc u d = _
+    rw [er_tz u hM, SelfStop.er_pure u hd]
+  rwa [e] at h1
+theorem tz_marks {M : Term} (hM : PureS M) : ∀ k, Race.nK (tz K M k) = k
+  | 0 => StackTable.nK_pure hM
+  | k + 1 => by
+    show 0 + (Race.nK T3 + (0 + 1)) + (0 + Race.nK (tz K M k)) = k + 1
+    rw [tz_marks hM k, show Race.nK T3 = 0 from rfl]; omega
+/-- `zc` is over `S`, of 6 leaves; a unit adds 7 leaves besides `Z` and `P`, and is over `S` if they are; the start `K (tz K M k) d` holds the mark `k + 1` times, for `M`, `d` over `S`. -/
+theorem countdown_closed : PureS zc ∧ sz zc = 6 ∧ (∀ Z P : Term, sz (uz Z P) = 7 + sz Z + sz P) ∧ (∀ {Z P : Term}, PureS Z → PureS P → PureS (uz Z P)) ∧
+    ∀ {M d : Term}, PureS M → PureS d → ∀ k, Race.nK (K ⬝ tz K M k ⬝ d) = k + 1 := by
+  refine ⟨zc_pure, rfl, fun Z P => ?_, fun hZ hP => .app (.app .S (.app (.app .S (.app .S (.app .S .S))) (.app .S hZ))) (.app .S hP), @fun M d hM hd k => ?_⟩
+  · show 1 + (sz T3 + (1 + sz Z)) + (1 + sz P) = _
+    rw [show sz T3 = 4 from rfl]; omega
+  · show 1 + Race.nK (tz K M k) + Race.nK d = k + 1
+    rw [tz_marks hM k, StackTable.nK_pure hd]; omega
 end PausedCounter
