@@ -9008,7 +9008,7 @@ open Ski.Audit
 /-- info: 'TakeUnits.sizes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TakeUnits.sizes
 
--- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower; take and add in any order; the walk on en with a state (UNIV-P4-FEEDBACK §179, §180, §181, §183)
+-- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower; take and add in any order; the walk on en with a state; the loop with the program at the bottom (UNIV-P4-FEEDBACK §179, §180, §181, §183, §192)
 #audit_clean
   PausedCounter.un
   PausedCounter.tw
@@ -9087,6 +9087,29 @@ open Ski.Audit
   PausedCounter.baked_all
   PausedCounter.cancel_image_pure
   PausedCounter.any_order_image_pure
+  PausedCounter.wv
+  PausedCounter.zt
+  PausedCounter.ct
+  PausedCounter.vt
+  PausedCounter.ct_succ
+  PausedCounter.wv_rule
+  PausedCounter.wrap_rule
+  PausedCounter.ct_fire_run
+  PausedCounter.ct_fire
+  PausedCounter.round_rule
+  PausedCounter.round_run
+  PausedCounter.round
+  PausedCounter.lst
+  PausedCounter.lst_eq
+  PausedCounter.Sy.loop
+  PausedCounter.loop
+  PausedCounter.loop_pure
+  PausedCounter.loop_endless
+  PausedCounter.loop_never
+  PausedCounter.wv_pure
+  PausedCounter.zt_pure
+  PausedCounter.loop_same
+  PausedCounter.loop_closed
 
 /-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.fire
@@ -9171,3 +9194,30 @@ open Ski.Audit
 
 /-- info: 'PausedCounter.any_order_image_pure' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.any_order_image_pure
+
+/-- info: 'PausedCounter.ct_fire' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.ct_fire
+
+/-- info: 'PausedCounter.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.round
+
+/-- info: 'PausedCounter.lst_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.lst_eq
+
+/-- info: 'PausedCounter.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop
+
+/-- info: 'PausedCounter.loop_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_pure
+
+/-- info: 'PausedCounter.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_endless
+
+/-- info: 'PausedCounter.loop_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_never
+
+/-- info: 'PausedCounter.loop_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.loop_same
+
+/-- info: 'PausedCounter.loop_closed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.loop_closed

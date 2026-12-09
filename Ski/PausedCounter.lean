@@ -2,12 +2,12 @@ import Ski.TakeUnits
 open Term HnfS
 
 /-!
-# The paused counter: a unit that hands its rest to the visitor (UNIV-P4-FEEDBACK §179, §180, §181, §183)
+# The paused counter: a unit that hands its rest to the visitor (UNIV-P4-FEEDBACK §179, §180, §181, §183, §192)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §179, §180, §181, §183; `notes/checks/univ/fb232_unbaked.py` (own check: towers `b`, `m ≤ 6`; walk `b ≤ 6`, `m ≤ b + 1`), `fb233_anyorder.py` (all programs of length up to 7), `fb234_baked.py` (`b ≤ 6`).
+Notes: `notes/UNIV-P4-FEEDBACK.md` §179, §180, §181, §183; `notes/checks/univ/fb232_unbaked.py` (own check: towers `b`, `m ≤ 6`; walk `b ≤ 6`, `m ≤ b + 1`), `fb233_anyorder.py` (all programs of length up to 7), `fb234_baked.py` (`b ≤ 6`), `fb235_bottom.py` (9 calls).
 
 The unit is `un P = T3 (S P)`, 5 leaves on any `P`; `tw e b` is `b` units on `e`.  Everything below holds for ALL terms in the places of the letters, with the exact number of head steps unless said otherwise.
-A theorem holds under any further arguments, which stay at the end of the stack, exactly when its statement has `∀ r` or a list `r`.  These are `fire`, `resume`, `cancel`, `walk`, `walk_pure`, `at_call`, `at_call_pure`, `fire_zero`, `fire_succ`, `add_rule`, `any_order`, `en_state`, `cv_resumes`, `baked`, `baked_pure`, `baked_at` (and the inner `Sy.walk`, `Sy.at_call`).  Every other theorem is stated for the start term alone: the bounds and images (`cancel_first`, `walk_all`, `walk_all_lt`, `baked_all`, `any_order_first`, `cancel_image`, `any_order_image` and their `_pure` forms), `take_zero`, `take_succ`, and the single rules and inner inductions (`cancel_in`, `cancel_step`, `cancel_out`, `walk_first`, `walk_next`, `sg_rule`, `cancel_run`, `en_state_run`, `cv_run`, `fire_zero_run`, `fire_succ_run`, `any_order_run`, `Sy.start`, `Sy.step`, `Sy.run`, `Sy.unit`, `Sy.baked`, `Sy.baked_at`); `run_apps` and `Sy.over` are what lifts a run over further arguments.
+A theorem holds under any further arguments, which stay at the end of the stack, exactly when its statement has `∀ r` or a list `r`.  These are `fire`, `resume`, `cancel`, `walk`, `walk_pure`, `at_call`, `at_call_pure`, `fire_zero`, `fire_succ`, `add_rule`, `any_order`, `en_state`, `cv_resumes`, `baked`, `baked_pure`, `baked_at`, `wv_rule`, `wrap_rule`, `ct_fire`, `round`, `loop`, `loop_pure` (and the inner `Sy.walk`, `Sy.at_call`).  Every other theorem is stated for the start term alone: the bounds and images (`cancel_first`, `walk_all`, `walk_all_lt`, `baked_all`, `any_order_first`, `cancel_image`, `any_order_image` and their `_pure` forms), `take_zero`, `take_succ`, and the single rules and inner inductions (`cancel_in`, `cancel_step`, `cancel_out`, `walk_first`, `walk_next`, `sg_rule`, `cancel_run`, `en_state_run`, `cv_run`, `fire_zero_run`, `fire_succ_run`, `any_order_run`, `Sy.start`, `Sy.step`, `Sy.run`, `Sy.unit`, `Sy.baked`, `Sy.baked_at`, `ct_fire_run`, `round_rule`, `round_run`, `Sy.loop`), and `loop_endless`, `loop_never`, `loop_same`; `run_apps` and `Sy.over` are what lifts a run over further arguments.
 "Comes to the head" tells something only for a term whose head is not `S` (a mark, in the theorems that use marks): for a term with head `S` in the place of `e`, `k`, `M`, `Z` or `q₀` it says only that the whole term has that form after that many steps.
 
 * **Fire** (`fire`): `un P a z` comes in 4 steps to `a (S P a) z J`: the visitor `a` is called on the handle `S P a`, the paused rest.
@@ -21,18 +21,22 @@ A theorem holds under any further arguments, which stay at the end of the stack,
 * **TAKE AND ADD IN ANY ORDER** (`any_order`): a program `prog M w` is a list `w` of letters on `M`: `add` is `U S (U T3 ·)` (`add_rule`, 4 steps), `take` is the unit `un ·` itself.  Run on a counter of count `c` and one further argument: if some take meets count 0, `Z` comes to the head with first argument `S (prog M rest) N'`, `rest` the program after that take and `N'` a counter of count 0; otherwise `M` comes to the head with a counter of the last count as first argument (`out w c` says which).  For all `Z`, `M`, `w`, by induction.
   One take costs `h + 4` steps on an empty counter and `h + 9` otherwise (`take_zero`, `take_succ`).  With the marks `K`, `I` for `Z`, `M`: the mark that `out w c` names comes to the head, on the same first argument, and no mark is at the head before (`any_order_first`).  The run for any `Z`, `M` is the marked run with them put for the marks (`any_order_image`); the counter and the further argument are transformed too; the counter `tw K c` (units only) becomes `tw Z c`, and a further argument over `S` is unchanged (`any_order_image_pure`).
 * **THE WALK ON `en` WITH A STATE** (`baked`, §183): `B q₀ b` is `b` units `CounterTransfer.en` on `q₀`; the walker is `S S`; the state is the argument after it.  `en q (S S) t` brings `t` to the head in 10 steps, on `J` and on the paused rest `q (S S) t J` (`en_state`); the state `cv x`, any `x`, resumes its second argument in 5 steps (`cv_resumes`).  With the mark `K` as the state and `cv x` as its text: exactly `b` calls, and `q₀` at the head, on `S S` and `K`, after exactly `15 b` steps; call `k` is after `10 + 15 (k - 1)` steps, on `J` and on `B q₀ (b - k) (S S) K J` (`baked_at`).  With `I` for `q₀` no marked run from the start has more calls or more steps (`baked_all`).  The same steps with `cv x` itself (`baked_pure`).
+* **THE LOOP WITH THE PROGRAM AT THE BOTTOM** (`loop`, §192): `wv = T3 (S S S)` (7 leaves) fires a counter `H` with `H` in a wrapper: `wv H z` comes in 4 steps to `H (S S S H) z J` (`wv_rule`), and `S S S H v` is `H v (S H v)` in 2 steps (`wrap_rule`).  The text is `zt = prog wv [add, take]` (21 leaves).  `ct Z k` is an empty counter on `Z` under wrappers and handles: fired by any `v` it brings `Z` to the head with `v` first, in exactly `2 + 3 k` steps (`ct_fire`).
+  One round (`round`), for every `Z`: `zt (ct Z k)` brings `Z` to the head with first argument `ct Z (k + 1)`, in exactly `20 + 3 k` steps.  THE LOOP: with the mark `K` at the bottom and `zt` as its text, in the run of `wv K d` the text is called exactly `n` times and then `K` is at the head on `ct K n`, after exactly `lst n` steps, for every `n` (`loop`); `2 * lst n = 8 + 40 n + 3 n (n - 1)` (`lst_eq`), that is `lst n = 4 + 20 n + 3 n (n - 1) / 2`.
+  There is a marked run with any number of calls (`loop_endless`), and no marked run from the start ends at a term whose head is neither `S` nor the mark (`loop_never`).  With `zt` itself at the bottom: `wv zt d` comes to `zt (ct zt n)` after `lst n` steps (`loop_pure`).  THE MARKED RUN IS THE PURE RUN, proved here for `d` over `S` (`loop_same`): every marked run from `wv K d` is a run of `wv zt d` with as many steps, the text put for the mark.  `wv`, `zt` are over `S`, and the start `wv K d` holds the mark once (`loop_closed`).
 * **Closed** (`closed`, `sizes`): over `S` if the parameters are; `un` adds 5 leaves, a layer of `st` adds 2 leaves and the text (the two `S` of `S σ (S ·)`), 5 leaves with the text `sg`.
 
 **What this is not.**
 * The program `st σ M m` has one copy of the text per unit, and it is used up, like `tps` in `TakeUnits`.  No fixed program that reproduces itself along the walk is built.
-* Nothing is said about a loop, a machine or universality.  In `cancel` and `walk` nothing is written on a handle and nothing is tested.  `any_order` writes units on any counter, also on a handle, and it tells an empty counter in one way only: `Z` comes to the head instead of `M`.
+* Nothing is said about a machine or universality.  The only loop is `loop`, and it computes nothing (see below).  In `cancel` and `walk` nothing is written on a handle and nothing is tested.  `any_order` writes units on any counter, also on a handle, and it tells an empty counter in one way only: `Z` comes to the head instead of `M`.
 * The exit `e` and the bottom `M` (and `k` in `cancel`) are arbitrary terms.  Nothing is said about what they do, and the counts are up to their first arrival at the head.
   "Called exactly `b` times and then `e` at the head" counts the calls strictly BEFORE that arrival.  If `e`, `M` or `q₀` (in `baked`) is the mark `K` or has it at the head, the arrival is itself one more call of the text; and if it runs on, there may be more (only for the inert `I` are the counts totals: `walk_all`, `walk_all_lt`, `baked_all`).
 * What stands behind the first argument of the head (in `at_call`: behind the second) is not described; it is the list `l`, which grows with the run.  `v` and `h` are not described either.
 * The text `sg` is the one text for which the walk is proved.  For any other term in the place of `σ` only the first arrival is given (`walk_first`, `walk_next`).
 * Programs `prog M w` are straight lines and are used up.  `Z` and `M` are arbitrary terms, and nothing is said about what they do; the run of `any_order` is up to their first arrival at the head.  The number of steps of `any_order` is not given (it depends on the handles in the counters; only the single rules have exact numbers).  The counter that `M` or `Z` gets is described by `Num` only.
-  `Num` does not always determine the count: for `Z = S (S S)` the term `un N` is also the handle `S Z (S N)`, so one term has two counts (`Num.two_counts`), and then both outcomes of `any_order` hold of one run and tell nothing apart.  `Num.unique` excludes exactly this bottom.  No fixed program, no loop, no second counter, no machine.
+  `Num` does not always determine the count: for `Z = S (S S)` the term `un N` is also the handle `S Z (S N)`, so one term has two counts (`Num.two_counts`), and then both outcomes of `any_order` hold of one run and tell nothing apart.  `Num.unique` excludes exactly this bottom.  No fixed program, no second counter, no machine; `any_order` itself has no loop.
 * In `baked` the state is given ONCE and is the state at every unit: `en` bakes it into the rest; there is no new state per unit.  The walker is `S S`; nothing is shown here for a walker `cv w`.  The only state texts are `cv x`, and such a text only resumes the rest: it never uses `x` (`cv_resumes` and `baked` hold for every `x`, also for the inert mark `I` in its place, so `x` does not come to the head before `q₀`).  There is no analogue of `baked_at` for the run with `cv x` itself, and no image theorem for `baked` (the run for any `q₀` is `baked` itself, which holds for all `q₀`).  Nothing is said about what `q₀` does.
+* The loop of `loop` is the SAME round again and again, each 3 steps longer than the one before.  No state that changes, no branch, nothing computed, no input.  The counter holds one unit during part of each round (between the add and the take of `zt`) and is empty at each call.  The wrappers grow: `ct Z k` has two more layers per round (one wrapper `S S S ·` and one handle), and the junk on the stack grows too.  "Called" is about the marked run; for the run with `zt` itself at the bottom only the form of the term after `lst n` steps is given (`loop_pure`) and that it is the image of the marked run (`loop_same`).  `ct Z k` is NOT in the class `Num` (which has no wrapper); that it is an empty counter is `ct_fire` alone, and `any_order` is not used for the round.  `round`, `ct_fire` hold for every `Z`; nothing is said about what another `Z` does.
 * `K` and `I` are marks: `step?` has rules for them, and runs in the sense of `Hd` stop there.
 -/
 
@@ -567,4 +571,102 @@ theorem cancel_image_pure (e k : Term) {z : Term} (hz : PureS z) {b m n : Nat} {
 theorem any_order_image_pure (Z M : Term) (w : List Op) (c : Nat) {d : Term} (hd : PureS d) {n : Nat} {v : Term} (h : Hd n (prog I w ⬝ tw K c ⬝ d) v) : Hd n (prog M w ⬝ tw Z c ⬝ d) (er Z M v) := by
   have h1 := any_order_image Z M w (tw K c) d h
   rwa [er_tw, SelfStop.er_pure M hd] at h1
+
+/-! ## The loop with the program at the bottom (§192) -/
+
+/-- The first visitor: it fires a counter `H` with `H` in a wrapper. -/
+def wv : Term := T3 ⬝ (S ⬝ S ⬝ S)
+/-- **The text of the loop**: add, take, and then the visitor `wv`.  21 leaves. -/
+def zt : Term := prog wv [.add, .take]
+/-- **The counter that the text is called on**, at its call `k + 1`: empty, on the bottom `Z`, under `2 k + 1` wrappers `S S S ·` and handles. -/
+def ct (Z : Term) : Nat → Term
+  | 0 => S ⬝ S ⬝ S ⬝ Z
+  | k + 1 => S ⬝ S ⬝ S ⬝ (S ⬝ ct Z k ⬝ (S ⬝ wv ⬝ un (ct Z k)))
+/-- The visitor that is left as the argument of the handle in round `k + 1`. -/
+def vt (Z : Term) (k : Nat) : Term := S ⬝ wv ⬝ un (ct Z k)
+theorem ct_succ (Z : Term) (k : Nat) : ct Z (k + 1) = S ⬝ S ⬝ S ⬝ (S ⬝ ct Z k ⬝ vt Z k) := rfl
+/-- `wv` calls `H` on `H` in a wrapper. -/
+theorem wv_rule (H z : Term) (r : List Term) : Hd 4 (on (wv ⬝ H ⬝ z) r) (on (H ⬝ (S ⬝ S ⬝ S ⬝ H) ⬝ z ⬝ (S ⬝ S ⬝ S ⬝ H ⬝ (H ⬝ (S ⬝ S ⬝ S ⬝ H)) ⬝ z)) r) :=
+  (Hd.of_runH rfl : Hd 4 (wv ⬝ H ⬝ z) _).apps r
+/-- The wrapper gives every visitor to `H`. -/
+theorem wrap_rule (H v : Term) (r : List Term) : Hd 2 (on (S ⬝ S ⬝ S ⬝ H ⬝ v) r) (on (H ⬝ v ⬝ (S ⬝ H ⬝ v)) r) :=
+  (Hd.of_runH rfl : Hd 2 (S ⬝ S ⬝ S ⬝ H ⬝ v) _).apps r
+theorem ct_fire_run (Z v : Term) : ∀ k, ∃ l, Hd (2 + 3 * k) (ct Z k ⬝ v) (on (Z ⬝ v) l)
+  | 0 => ⟨[_], wrap_rule Z v []⟩
+  | k + 1 => by
+    obtain ⟨l, h1⟩ := ct_fire_run Z v k
+    have h0 : Hd 3 (ct Z (k + 1) ⬝ v) (on (ct Z k ⬝ v) [vt Z k ⬝ v, S ⬝ (S ⬝ ct Z k ⬝ vt Z k) ⬝ v]) := .of_runH rfl
+    exact ⟨_, (h0.trans (over h1 _)).cast (by omega)⟩
+/-- **`ct Z k` is an empty counter on `Z`**: fired by any `v` it brings `Z` to the head with `v` as first argument, after exactly `2 + 3 k` steps. -/
+theorem ct_fire (Z v : Term) (k : Nat) : ∃ l, ∀ r, Hd (2 + 3 * k) (on (ct Z k ⬝ v) r) (on (Z ⬝ v) (l ++ r)) :=
+  let ⟨l, h⟩ := ct_fire_run Z v k; ⟨l, fun r => over h r⟩
+/-- The text on any counter `C`: add, take, the unit calls the visitor, `wv` on the handle, the handle: `C` is fired with the next counter. -/
+theorem round_rule (C : Term) : ∃ l, Hd 18 (zt ⬝ C) (on (C ⬝ (S ⬝ S ⬝ S ⬝ (S ⬝ C ⬝ (S ⬝ wv ⬝ un C)))) l) := ⟨[_, _, _, _, _, _, _], .of_runH rfl⟩
+theorem round_run (Z : Term) (k : Nat) : ∃ l, Hd (20 + 3 * k) (zt ⬝ ct Z k) (on (Z ⬝ ct Z (k + 1)) l) := by
+  obtain ⟨l₁, h1⟩ := round_rule (ct Z k)
+  obtain ⟨l₂, h2⟩ := ct_fire_run Z (ct Z (k + 1)) k
+  exact ⟨l₂ ++ l₁, (h1.trans (over h2 l₁)).cast (by omega)⟩
+/-- **ONE ROUND**, for every bottom `Z`: the text, called on the counter `ct Z k`, brings `Z` to the head with first argument `ct Z (k + 1)`, after exactly `20 + 3 k` steps.  No further argument is needed. -/
+theorem round (Z : Term) (k : Nat) : ∃ l, ∀ r, Hd (20 + 3 * k) (on (zt ⬝ ct Z k) r) (on (Z ⬝ ct Z (k + 1)) (l ++ r)) :=
+  let ⟨l, h⟩ := round_run Z k; ⟨l, fun r => over h r⟩
+/-- The number of steps up to call `n + 1`: `4`, and `20 + 3 k` more for round `k + 1`. -/
+def lst : Nat → Nat
+  | 0 => 4
+  | n + 1 => lst n + (20 + 3 * n)
+/-- `lst n = 4 + 20 n + 3 n (n - 1) / 2`, without the division. -/
+theorem lst_eq : ∀ n, 2 * lst n = 8 + 40 * n + 3 * (n * (n - 1))
+  | 0 => rfl
+  | 1 => rfl
+  | n + 2 => by
+    have ih := lst_eq (n + 1)
+    have e1 : (n + 1) * (n + 1 - 1) = n * n + n := by rw [Nat.add_sub_cancel, Nat.add_mul, Nat.one_mul]
+    have e2 : (n + 2) * (n + 2 - 1) = n * n + 3 * n + 2 := by
+      rw [show n + 2 - 1 = n + 1 from rfl, Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.mul_one]; omega
+    rw [e1] at ih
+    rw [e2]
+    show 2 * (lst (n + 1) + (20 + 3 * (n + 1))) = _
+    omega
+theorem Sy.loop {σ : Term} {R : Nat → Nat → Term → Term → Prop} (s : Sy σ zt R) (d : Term) : ∀ n, ∃ l, R n (lst n) (wv ⬝ σ ⬝ d) (on (σ ⬝ ct σ n) l)
+  | 0 => ⟨[d, _], s.hd (wv_rule σ d [])⟩
+  | n + 1 => by
+    obtain ⟨l, h1⟩ := Sy.loop s d n
+    obtain ⟨l₂, h2⟩ := round_run σ n
+    exact ⟨l₂ ++ l, s.to (s.tr h1 (s.tr (s.call (ct σ n :: l)) (s.hd (SameCopy.over h2 l)))) rfl (by show lst n + (0 + (20 + 3 * n)) = lst n + (20 + 3 * n); omega)⟩
+/-- **THE LOOP.**  `K` marks the bottom and `zt` is its text.  For every `n`, every `d` and all further arguments: in the run of `wv K d` the text is called exactly `n` times and then the mark is at the head again, with first argument the counter `ct K n`, after exactly `lst n` steps. -/
+theorem loop (d : Term) (n : Nat) : ∃ l, ∀ r, Run zt n (lst n) (on (wv ⬝ K ⬝ d) r) (on (K ⬝ ct K n) (l ++ r)) :=
+  let ⟨l, h⟩ := (sy_marks zt).loop d n; ⟨l, fun r => (sy_marks zt).over h r⟩
+/-- The same with the text itself at the bottom: after `lst n` steps `zt` is at the head, called on `ct zt n`. -/
+theorem loop_pure (d : Term) (n : Nat) : ∃ l, ∀ r, Hd (lst n) (on (wv ⬝ zt ⬝ d) r) (on (zt ⬝ ct zt n) (l ++ r)) :=
+  let ⟨l, h⟩ := (sy_pure zt).loop d n; ⟨l, fun r => over h r⟩
+/-- **THE LOOP DOES NOT END**: for every `n` there is a marked run from the start with `n + 1` calls of the text. -/
+theorem loop_endless (d : Term) (n : Nat) : ∃ l, Run zt (n + 1) (lst n) (wv ⬝ K ⬝ d) (on (zt ⬝ ct K n) l) := by
+  obtain ⟨l, h⟩ := loop d n
+  have h1 := (h []).next ((ReturnBase.hdK_eq _ _).trans rfl)
+  rw [unl_on] at h1
+  exact ⟨l ++ [], h1⟩
+/-- No marked run from the start ends at a term whose head is neither `S` nor the mark. -/
+theorem loop_never (d : Term) {q m : Nat} {v : Term} (h : Run zt q m (wv ⬝ K ⬝ d) v) : hdS v = true ∨ hdK v = true := by
+  cases hs : hdS v with
+  | true => exact .inl rfl
+  | false =>
+    cases hk : hdK v with
+    | true => exact .inr rfl
+    | false =>
+      obtain ⟨l, h1⟩ := loop_endless d q
+      exact absurd (h.stuck hs hk h1).1 (Nat.not_succ_le_self q)
+theorem wv_pure : PureS wv := .app (.app .S (.app .S (.app .S .S))) (.app (.app .S .S) .S)
+theorem zt_pure : PureS zt :=
+  .app (.app .S (.app .S (.app (.app .S (.app .S (.app (.app .S (.app .S (.app .S .S))) (.app .S wv_pure)))) (.app .S (.app .S (.app .S .S)))))) .S
+/-- **The marked run is the run with the text at the bottom**: every marked run from `wv K d`, `d` over `S`, is a run of `wv zt d` with as many steps, if the text is put for the mark everywhere (and any `u` for `I`). -/
+theorem loop_same {d : Term} (hd : PureS d) (u : Term) {q m : Nat} {v : Term} (h : Run zt q m (wv ⬝ K ⬝ d) v) : Hd m (wv ⬝ zt ⬝ d) (er zt u v) := by
+  have h1 := h.er u zt_pure
+  have e : er zt u (wv ⬝ K ⬝ d) = wv ⬝ zt ⬝ d := by
+    show er zt u wv ⬝ zt ⬝ er zt u d = _
+    rw [SelfStop.er_pure u wv_pure, SelfStop.er_pure u hd]
+  rwa [e] at h1
+/-- `wv` and `zt` are over `S`, of 7 and 21 leaves; and the start `wv K d`, `d` over `S`, holds the mark once. -/
+theorem loop_closed : PureS wv ∧ PureS zt ∧ sz wv = 7 ∧ sz zt = 21 ∧ ∀ {d : Term}, PureS d → Race.nK (wv ⬝ K ⬝ d) = 1 :=
+  ⟨wv_pure, zt_pure, rfl, rfl, fun hd => by
+    show Race.nK wv + 1 + Race.nK _ = 1
+    rw [StackTable.nK_pure wv_pure, StackTable.nK_pure hd]⟩
 end PausedCounter
