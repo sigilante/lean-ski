@@ -12,14 +12,19 @@ WHAT IS PROVED.
 * `build_fires`: the builder on `W` and any second entry reaches `nu W` at the head on the visitor `S S (nu W)` after exactly 12 steps: the unit is built and FIRED.  `build_run`: 8 steps later (`uz_calls`) `W` is at the head on the handle `hw W`: 20 steps.  `build`: so for a way back `W` to `σ` in `n` steps (`WB`), `σ` is at the head on `hw W` after `20 + n` steps.
 * `text_run`, `start_run`: the text on a handle `hw W` (13 steps), or on the start's unit `uz σ P` (10 steps), comes to the builder on the next way back.  `Ws σ P k` are the way backs of the run; `wb_ws`: `Ws σ P k` is a way back in `k + 1` steps.
 * THE LOOP (`addloop`).  The mark `K` stands for the text, at the head and in the one unit `uz K P` of the start.  For all `P`, `d`, `n` and further arguments: in the run of `K (uz K P) d` the mark is at the head, on `hw (Ws K P n)`, after exactly `n + 1` calls of the text and exactly `stp n` steps: call `n + 2` is on `hw (Ws K P n)`.  `2 * stp n = 62 + 69 n + n²` (`stp_eq`); round `k + 1` takes `35 + k` steps.
-  `addloop_at`: a marked run that ends with the mark at the head has 0 steps (no call) or `stp n` steps (`n + 1` calls): the arrivals of the mark are those and no others.  `addloop_never`: no marked run from the start ends at a term whose head is neither `S` nor the mark.  `addloop_pure`: the same steps with the text itself for the mark everywhere; `pure_endless`: that run is endless.
-* THE MARKS.  For `P`, `d` over `S` the marked start holds the mark exactly TWICE (`addloop_fresh`).  Call 1 uses the head mark; `addloop_back`: after it the term `tx (uz K P) d` holds ONE mark, the unit's (`nK_back`), and from it the mark comes to the head after `n` calls for every `n`: every later call uses a descendant of the unit's mark.
+  `addloop_at`: THE ARRIVALS OF THE MARK are the start itself (no call, 0 steps) and those after `n + 1` calls at step `stp n`, and no others.  `addloop_never`: no marked run from the start ends at a term whose head is neither `S` nor the mark.  THE MARKED RUN NEVER ENDS: that is `addloop` for every `n` (with `stp_gt`: `n < stp n`) together with `addloop_never`; `addloop_endless` gives a marked run with `n + 2` calls for every `n`; there is no theorem of the form `Race.Endless` for the marked run.  `addloop_pure`: the same steps with the text itself for the mark everywhere; `pure_endless`: that pure run is endless (`Race.Endless`), for all `P`, `d`.
+* THE MARKS.  For `P`, `d` over `S` the marked start holds the mark exactly TWICE (`addloop_fresh`).  After the first call the term is `tx (uz K P) d`, which for `P`, `d` over `S` holds exactly ONE mark (`nK_back`), and from it the mark comes to the head after `n` calls and `stp n` steps, for every `n` (`addloop_back`).
+* `unit_stored`: the unit `nu (Ws σ P k)` of a round is a subterm of the next way back `Ws σ P (k + 1)`: every unit is stored inside the next way back.
 * `addloop_fresh`: for `P`, `d` over `S` the unit `nu (Ws K P n)` of round `n + 1` holds the mark at least four times, so it is not a subterm of the marked start; it is a subterm of the handle `hw (Ws K P n)`.
 
+READINGS AND DESCRIPTIONS, NOT THEOREMS.
+* "Every call after the first uses a copy of the unit's mark": the library has no notion of a descendant of a mark.  It follows from `nK_back` and `addloop_back` by an argument that is not in the file (no step creates a mark; a call puts the pure text for the head mark).
+* "Nothing reads a count": a description of the construction.  The depth of the way back grows by one layer per round (round `k + 1` takes `35 + k` steps: `stp`), and no part of the texts was built to read it; no theorem says so.
+* "Each round's unit is fired at once, inside the builder's run, and is not placed in a tower": the firing is `build_fires`; "not placed in a tower" is a description.  The unit IS stored, inside the next way back (`unit_stored`); whether a stored unit ever comes to the head again is not established.
+
 WHAT THIS IS NOT.
-* NOTHING READS A COUNT.  The depth of the way back grows by one layer per round (round `k + 1` takes `35 + k` steps), and nothing reads it.  There is no exit.
+* There is no exit, and no count is read (see above).
 * The rest `P` of the start's unit is never fired (`rest_never`: with `P = I` no marked run ends with `I` at the head).
-* Each round's unit is fired at once, inside the builder's run, and is NOT placed in a tower.
 * UNBOUNDEDLY MANY CALLS FROM FINITELY MANY MARKS IS NOT NEW: `PausedCounter.loop` has it, with one mark.  The fair contrast is only with `PausedCounter.countdown`, where each call uses up a copy.  What is new here: a fresh unit of the countdown's shape is BUILT AND FIRED in every round.
 * The marked start holds the mark twice for `P`, `d` over `S`; the PURE start `tx (uz tx P) d` may hold the text more often (if `P` or `d` holds it).  "Called" is about the marked run; that the marked run maps into the pure run is not stated here.
 * Nothing about a counter that grows, a machine or universality.
@@ -215,7 +220,7 @@ theorem sizes : TransferLoop.sz pb = 22 ∧ TransferLoop.sz tx = 27 ∧ ∀ W, T
 /-- **The unit is built and fired**: the builder on `W` and any second entry reaches `nu W` at the head, on the visitor `S S (nu W)`, after exactly 12 steps.  (`uz_calls` then calls `W` on the handle `hw W`, 8 steps later: `build_run`.) -/
 theorem build_fires (W e : Term) : ∃ l, Hd 12 (pb ⬝ W ⬝ e) (on (nu W) ((S ⬝ S ⬝ nu W) :: l)) :=
   ⟨[_, _, _, _, _, _], .of_runH rfl⟩
-/-- **After the first call one mark is left**: from `tx (uz K P) d`, the start with the text put for the head mark, the mark comes to the head on `hw (Ws K P n)` after `n` calls and `stp n` steps, for every `n`.  So every call after the first uses a descendant of the unit's mark. -/
+/-- **After the first call one mark is left**: from `tx (uz K P) d`, the start with the text put for the head mark, the mark comes to the head on `hw (Ws K P n)` after `n` calls and `stp n` steps, for every `n`.  (That every later call uses a copy of the one mark of that term, `nK_back`, is a reading: see the header.) -/
 theorem addloop_back (P d : Term) (n : Nat) : ∃ z l, SelfStop.Run tx n (stp n) (tx ⬝ uz K P ⬝ d) (on K (hw (Ws K P n) :: z :: l)) := by
   obtain ⟨z, l, h⟩ := addloop P d n
   have h' := h []
@@ -244,6 +249,14 @@ theorem addloop_never (P d : Term) {q m : Nat} {v : Term} (h : SelfStop.Run tx q
 /-- **The rest of the start's unit is never fired**: with the inert `I` for `P`, no marked run ends with `I` at the head. -/
 theorem rest_never (d : Term) {q m : Nat} {v : Term} (h : SelfStop.Run tx q m (K ⬝ uz K I ⬝ d) v) :
     ParityReader.hdS v = true ∨ ParityReader.hdK v = true := addloop_never I d h
+/-- A marked run with `n + 2` calls, for every `n`: the marked run goes on after every arrival of the mark. -/
+theorem addloop_endless (P d : Term) (n : Nat) : ∃ z l, SelfStop.Run tx (n + 2) (stp n) (K ⬝ uz K P ⬝ d) (on tx (hw (Ws K P n) :: z :: l)) := by
+  obtain ⟨z, l, h⟩ := addloop P d n
+  have h1 := (h []).next ((ReturnBase.hdK_eq _ _).trans rfl)
+  rw [SelfStop.unl_on, List.append_nil] at h1
+  exact ⟨z, l, h1⟩
+/-- **Every unit is stored inside the next way back.** -/
+theorem unit_stored (σ P : Term) (k : Nat) : MonoRank.Occ (nu (Ws σ P k)) (Ws σ P (k + 1)) := .right (.left (.right .refl))
 theorem stp_gt (n : Nat) : n < stp n := by have := stp_eq n; omega
 /-- The run with the text itself is endless. -/
 theorem pure_endless (P d : Term) : Race.Endless (tx ⬝ uz tx P ⬝ d) := fun j => by

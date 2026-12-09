@@ -9773,6 +9773,8 @@ open Ski.Audit
   UnitMaker.rest_never
   UnitMaker.stp_gt
   UnitMaker.pure_endless
+  UnitMaker.addloop_endless
+  UnitMaker.unit_stored
 
 /-- info: 'UnitMaker.build_fires' depends on axioms: [propext] -/
 #guard_msgs in #print axioms UnitMaker.build_fires
@@ -9827,3 +9829,9 @@ open Ski.Audit
 
 /-- info: 'UnitMaker.sizes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UnitMaker.sizes
+
+/-- info: 'UnitMaker.addloop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_endless
+
+/-- info: 'UnitMaker.unit_stored' does not depend on any axioms -/
+#guard_msgs in #print axioms UnitMaker.unit_stored

@@ -6,7 +6,7 @@ open Term HnfS
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §212; review §215.  From the probe `notes/checks/univ/probes/wzadd_WzAdd.lean`.
 
-SCOPE OF THE EXCLUSIONS (Part 1 and Part 3): the head run of `X K I`, `X` over `S`, with NO further arguments, up to and including the first term headed by a mark.  "Occurs" means `MonoRank.Occ`: as a subterm of a term of that run.  Both orders of the two marks are treated: (A, H) = (K, I), the way back first and the counter second; and (H, A) = (K, I).
+SCOPE OF THE EXCLUSIONS (Part 1 and Part 3): the head run of the start that is EXACTLY `X K I`, `X` over `S`, with NO further arguments, up to and including the first term headed by a mark.  What is excluded is a unit `S (T3 Y) (S Q)` with the way back IN `Y` and `Q` FREE of it; a unit that holds the way back nowhere, or in `Q` as well, is not excluded.  "Occurs" means `MonoRank.Occ`: as a subterm of a term of that run.  Both orders of the two marks are treated: (A, H) = (K, I), the way back first and the counter second; and (H, A) = (K, I).
 
 PART 1, unit shapes.  A unit of the countdown's kind is `S (T3 Y) (S Q)` (`PausedCounter.uz` with `Y = S Z`).
 * `holder_arg`, order (A, H) = (K, I): in every subterm `f e` in which `f` holds `K` and `e` does not, `e` ends in `I` and holds no closed prefix on an `I`-ending term.  `no_unit`: so no subterm `S (T3 Y) (S Q)` has `K` in `Y` and `Q` free of `K`; `no_naive_unit`: never `S (T3 (S K)) (S I)`.

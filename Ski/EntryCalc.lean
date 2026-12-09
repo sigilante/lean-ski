@@ -7,7 +7,8 @@ open Term HnfS
 Notes: `notes/UNIV-P4-FEEDBACK.md` §214; reviews §215, §217.  From the probe `notes/checks/univ/probes/wzadd2_Calc.lean`.
 
 A pure program `P` (over `S`) in front of a list of ENTRIES `es` (the designated arguments, arbitrary terms; a pure
-entry is still an entry, not part of the program): the term `on P es`.  One head step is exactly one of
+entry is still an entry, not part of the program): the term `on P es`.  One head step is one of (`step_entries`, a
+disjunction; that the cases exclude each other follows from the shape of `P`, with `stops`, and is not stated as a theorem)
 * M0: `P` has three or more spine arguments: a step inside `P`; the entries are untouched; the program stays pure;
 * M1: `P = S a b`, `es = e₁ :: r`: the entries become `e₁ :: (b e₁) :: r`, the program `a`;
 * M2: `P = S a`, `es = e₁ :: e₂ :: r`: the entries become `e₂ :: (e₁ e₂) :: r`, the program `a`;
@@ -18,9 +19,12 @@ entry is still an entry, not part of the program): the term `on P es`.  One head
 
 THE ENTRIES ARE THE DESIGNATED ARGUMENTS: which part of a term is "the program" and which are "the entries" is given with the term `on P es`, not read off it; a pure entry is still an entry.
 
-WHAT IS PROVED (`step_entries`, `stops`, `tail_kept`, `third_needs_call`), in one sentence: from a pure program on `a :: b :: T₀ ++ T` the run either still has a pure program and two entries in front of a tail ending in `T`, or it first passed through `S` on such a list with a non-empty rest, whose next step is an M3 calling the first entry on the head of that rest.
+"CALL" in this module means an M3 step: an entry applied at the head.  It is not a call of the mark, as in `UnitMaker` or `PausedCounter`.
 
-WHAT IS NOT PROVED.  POSITIONS ARE NOT TRACKED: nothing says where a given entry stands later, and `tail_kept` speaks of the ENDPOINT of the run (and of one earlier term in its second case), not of every term on the way.  "An entry at position three or later reaches position one or two only through an M3" is NOT a theorem here.  Nor is the statement about stored copies (`(b e₁) e₂` is created only by an M3 on `[e₁, b e₁, e₂, …]`); and `(b e₁)` CAN be applied to `e₂` at the head without `e₁` being called on `e₂` (`S (S S) S A H` reaches `S A H (A (S A) H)`: `applied_at_head`).
+WHAT IS PROVED (`step_entries`, `stops`, `tail_kept`, `third_needs_call`), in one sentence: from a pure program on `a :: b :: T₀ ++ T` the run either still has a pure program and two entries in front of a tail ending in `T`, or it earlier passed through `S` on such a list with a non-empty rest, whose next step is an M3 calling the first entry on the head of that rest.
+`tail_kept` holds for every `n`, and every term of a run is the endpoint of a prefix of it: so EVERY term before the first M3 step is a pure program in front of two entries and a list ending in `T`.
+
+WHAT IS NOT PROVED.  POSITIONS ARE NOT TRACKED: nothing says where a given entry stands later; `tail_kept` is stated for the ENDPOINT of a run (and for one earlier term in its second case), and says nothing of the terms after the first M3 step.  "An entry at position three or later reaches position one or two only through an M3" is NOT a theorem here.  Nor is the statement about stored copies (`(b e₁) e₂` is created only by an M3 on `[e₁, b e₁, e₂, …]`); and `(b e₁)` CAN be applied to `e₂` at the head without `e₁` being called on `e₂` (`S (S S) S A H` reaches `S A H (A (S A) H)`: `applied_at_head`).
 -/
 
 namespace EntryCalc
@@ -76,8 +80,8 @@ theorem stops (a b e₁ e₂ : Term) :
 either every term has the form `on P' (a' :: b' :: (T₁ ++ T))` with `P'` pure (the list `T` stays a suffix,
 behind at least two entries), or the run has passed, at some earlier step `m`, through a term
 `on S (a' :: b' :: (T₁ ++ T))` with `T₁ ++ T` non-empty, at which the next step is an M3: `a'` is called on the
-head of `T₁ ++ T`.  This speaks of the ENDPOINT `v` (first case) or of one earlier term (second case); positions
-of single entries are not tracked. -/
+head of `T₁ ++ T`.  This is stated for the endpoint `v` of any run, so it holds of every term before the first M3
+step; positions of single entries are not tracked. -/
 theorem tail_kept (T : List Term) : ∀ {n : Nat} {t v : Term}, Hd n t v → ∀ {P a b : Term} {T₀ : List Term},
     PureS P → t = on P (a :: b :: (T₀ ++ T)) →
     (∃ P' a' b' T₁, PureS P' ∧ v = on P' (a' :: b' :: (T₁ ++ T))) ∨
