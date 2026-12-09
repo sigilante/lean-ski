@@ -423,6 +423,9 @@ import Ski.Subtract
 import Ski.CounterTransfer
 import Ski.TakeUnits
 import Ski.PausedCounter
+import Ski.NoFlip
+import Ski.MonoRank
+import Ski.GrowthWall
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -9307,3 +9310,288 @@ open Ski.Audit
 
 /-- info: 'PausedCounter.countdown_at_pure' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PausedCounter.countdown_at_pure
+
+-- NoFlip: nothing that contains the second mark is applied to the first (UNIV-P4-FEEDBACK §202, §207)
+#audit_clean
+  NoFlip.nI
+  NoFlip.Inv
+  NoFlip.nK_app
+  NoFlip.inv_of_nK
+  NoFlip.inv_step
+  NoFlip.inv_run
+  NoFlip.inv_front
+  NoFlip.inv_on
+  NoFlip.inv_start
+  NoFlip.NoKI
+  NoFlip.noKI_run
+  NoFlip.no_flip_inv
+  NoFlip.no_flip
+  NoFlip.no_flip_S
+  NoFlip.no_flip_pure
+  NoFlip.flips
+  NoFlip.flips_x
+  NoFlip.Arr
+  NoFlip.arr_run
+  NoFlip.arr_of_nI
+  NoFlip.arrival_gen
+  NoFlip.arrival
+  NoFlip.Built
+  NoFlip.ArrB
+  NoFlip.arrB_run
+  NoFlip.arrival_built
+  NoFlip.not_built_nil
+  NoFlip.arrival_nil
+
+/-- info: 'NoFlip.inv_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.inv_run
+
+/-- info: 'NoFlip.noKI_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.noKI_run
+
+/-- info: 'NoFlip.no_flip_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip_inv
+
+/-- info: 'NoFlip.no_flip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip
+
+/-- info: 'NoFlip.no_flip_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip_S
+
+/-- info: 'NoFlip.no_flip_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip_pure
+
+/-- info: 'NoFlip.flips' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoFlip.flips
+
+/-- info: 'NoFlip.flips_x' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoFlip.flips_x
+
+/-- info: 'NoFlip.arrival_gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival_gen
+
+/-- info: 'NoFlip.arrival' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival
+
+/-- info: 'NoFlip.arrival_built' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival_built
+
+/-- info: 'NoFlip.arrival_nil' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival_nil
+
+-- MonoRank: the order of the rightmost leaves is kept by head steps; the rule would_grow (UNIV-P4-FEEDBACK §203, §207)
+#audit_clean
+  MonoRank.rl
+  MonoRank.rk
+  MonoRank.Mono
+  MonoRank.step_mono
+  MonoRank.hd_mono
+  MonoRank.pure_mono
+  MonoRank.start_mono
+  MonoRank.mono_front
+  MonoRank.Occ
+  MonoRank.mono_occ
+  MonoRank.rl_leaf
+  MonoRank.rank_order
+  MonoRank.no_swap
+  MonoRank.no_gadget
+  MonoRank.pass
+  MonoRank.pc
+  MonoRank.pc_pass
+  MonoRank.would_grow
+  MonoRank.would_grow_num
+
+/-- info: 'MonoRank.step_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MonoRank.step_mono
+
+/-- info: 'MonoRank.hd_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MonoRank.hd_mono
+
+/-- info: 'MonoRank.start_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.start_mono
+
+/-- info: 'MonoRank.rank_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.rank_order
+
+/-- info: 'MonoRank.no_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.no_swap
+
+/-- info: 'MonoRank.no_gadget' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.no_gadget
+
+/-- info: 'MonoRank.pc_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.pc_pass
+
+/-- info: 'MonoRank.would_grow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.would_grow
+
+/-- info: 'MonoRank.would_grow_num' does not depend on any axioms -/
+#guard_msgs in #print axioms MonoRank.would_grow_num
+
+-- GrowthWall: term shapes that the run of X K I never has (UNIV-P4-FEEDBACK §205, §207)
+#audit_clean
+  GrowthWall.mono_pure
+  GrowthWall.pure_noK
+  GrowthWall.hd
+  GrowthWall.args
+  GrowthWall.hd_app
+  GrowthWall.args_app
+  GrowthWall.hd_on
+  GrowthWall.args_on
+  GrowthWall.on_hd_args
+  GrowthWall.hd_pure
+  GrowthWall.args_pure
+  GrowthWall.args_le
+  GrowthWall.hd_le
+  GrowthWall.args_mono
+  GrowthWall.Srt
+  GrowthWall.mono_on
+  GrowthWall.rk_hd_leaf
+  GrowthWall.mono_srt
+  GrowthWall.srt_mem
+  GrowthWall.srt_append
+  GrowthWall.spine_order
+  GrowthWall.rank2
+  GrowthWall.hdS_hd
+  GrowthWall.step_on
+  GrowthWall.step_S
+  GrowthWall.rl_app
+  GrowthWall.Ab
+  GrowthWall.Bb
+  GrowthWall.Ab_nil
+  GrowthWall.Bb_nil
+  GrowthWall.Ab_cons
+  GrowthWall.Bb_cons
+  GrowthWall.Ab_append
+  GrowthWall.Bb_append
+  GrowthWall.mem_Ab
+  GrowthWall.mem_Bb
+  GrowthWall.ab_nil_of
+  GrowthWall.bb_nil_of
+  GrowthWall.ab_pure
+  GrowthWall.bb_pure
+  GrowthWall.bb_aend
+  GrowthWall.mem_r_I
+  GrowthWall.ab_srt2
+  GrowthWall.ab_args_ne
+  GrowthWall.hd_ne_I
+  GrowthWall.G
+  GrowthWall.BG
+  GrowthWall.PoB
+  GrowthWall.ABlk
+  GrowthWall.INVS
+  GrowthWall.INV
+  GrowthWall.ablk_single
+  GrowthWall.ablk_pair
+  GrowthWall.ablk_Krest
+  GrowthWall.ablk_long
+  GrowthWall.g_app
+  GrowthWall.g_inv_S
+  GrowthWall.bg_inv_S
+  GrowthWall.bg_inv_I
+  GrowthWall.bg_app
+  GrowthWall.bg_pure_app
+  GrowthWall.not_pob
+  GrowthWall.inv_start
+  GrowthWall.inv_step
+  GrowthWall.inv_run
+  GrowthWall.inv_of_start
+  GrowthWall.occ_args
+  GrowthWall.hd_start
+  GrowthWall.prefix_step
+  GrowthWall.prefix_by_x
+  GrowthWall.single_first
+  GrowthWall.every_I
+  GrowthWall.buried
+  GrowthWall.stays_buried
+  GrowthWall.buried_for_good
+  GrowthWall.prefix_buries
+  GrowthWall.args_un
+  GrowthWall.hd_un
+  GrowthWall.num_occ
+  GrowthWall.num_rl_ne_S
+  GrowthWall.num_ne_K
+  GrowthWall.num_hd
+  GrowthWall.num_not_bg
+  GrowthWall.num_not_G
+  GrowthWall.no_grown_head
+  GrowthWall.no_would_grow
+  GrowthWall.b_args_bg
+  GrowthWall.b_never_gets_counter
+  GrowthWall.mono_of_run
+  GrowthWall.KF
+  GrowthWall.Gr
+  GrowthWall.Loc
+  GrowthWall.CL
+  GrowthWall.occ_trans
+  GrowthWall.kf_app
+  GrowthWall.kf_on
+  GrowthWall.occ_base
+  GrowthWall.occ_mem
+  GrowthWall.occ_prefix
+  GrowthWall.occ_on
+  GrowthWall.pure_occ
+  GrowthWall.pure_not_gr
+  GrowthWall.gr_app
+  GrowthWall.cl_start
+  GrowthWall.cl_step
+  GrowthWall.cl_run
+  GrowthWall.cl_of_start
+  GrowthWall.left_of_growth
+  GrowthWall.k_never_gets_free_growth
+  GrowthWall.num_I_rl
+  GrowthWall.num_I_gr
+  GrowthWall.k_never_gets_free_counter
+
+/-- info: 'GrowthWall.inv_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.inv_step
+
+/-- info: 'GrowthWall.inv_of_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.inv_of_start
+
+/-- info: 'GrowthWall.spine_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.spine_order
+
+/-- info: 'GrowthWall.prefix_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.prefix_step
+
+/-- info: 'GrowthWall.prefix_by_x' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GrowthWall.prefix_by_x
+
+/-- info: 'GrowthWall.single_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.single_first
+
+/-- info: 'GrowthWall.buried' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.buried
+
+/-- info: 'GrowthWall.stays_buried' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.stays_buried
+
+/-- info: 'GrowthWall.buried_for_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.buried_for_good
+
+/-- info: 'GrowthWall.prefix_buries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.prefix_buries
+
+/-- info: 'GrowthWall.no_grown_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.no_grown_head
+
+/-- info: 'GrowthWall.no_would_grow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.no_would_grow
+
+/-- info: 'GrowthWall.b_args_bg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.b_args_bg
+
+/-- info: 'GrowthWall.b_never_gets_counter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.b_never_gets_counter
+
+/-- info: 'GrowthWall.cl_of_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.cl_of_start
+
+/-- info: 'GrowthWall.left_of_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.left_of_growth
+
+/-- info: 'GrowthWall.k_never_gets_free_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.k_never_gets_free_growth
+
+/-- info: 'GrowthWall.k_never_gets_free_counter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.k_never_gets_free_counter
