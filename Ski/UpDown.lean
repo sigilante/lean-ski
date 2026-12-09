@@ -15,18 +15,20 @@ THE RULES, for ALL terms, exact steps.
 * `turn_rule`: `zc` on `nu σ (S S w) A` comes in 12 steps to `σ` on `S (gw σ) (S S w)`: on the made unit the visitor is turned into a new layer.
 
 THE LOOP (`updown`).  `K` marks the text, `zc` is its text; the start is `K (nu K) d`.  For all `d`, `c` and `i ≤ c + 1` and all further arguments: the mark is at the head after exactly `nc c + i` calls and exactly `sc c + 15 i` steps, with first argument `ar K c i`: that is `hh K c` for `i = 0`, `dd K (hh K (c - i)) c` for `1 ≤ i ≤ c`, and `dd K (nu K) c` for `i = c + 1` (`ar_forms`).  `nc 0 = 1`, `nc (c + 1) = nc c + c + 2`, so `2 * nc c = 2 + c (c + 3)` (`nc_eq`); `sc 0 = 12`, `sc (c + 1) = sc c + 15 (c + 1) + 12`, so `2 * sc c = 24 (c + 1) + 15 c (c + 1)` (`sc_eq`).
-So ROUND `c` HAS `c + 2` ARRIVALS: the text is called once on each of the `c + 1` layers, top to bottom, and once on the made unit; then the tower has one layer more.
+So ROUND `c` HAS EXACTLY `c + 2` ARRIVALS (`nc_unique`, `updown_round`: the round `c` and the place `i ≤ c + 1` are determined by the number of calls).  In round `c` the text is called `c + 2` times: first on the top layer `hh c`, bare; then, for each lower layer `hh (c - 1)`, …, `hh 0`, and last for the made unit `nu`, on that layer or unit ALREADY APPLIED to the round's visitor `S S (hh c)` and to a way back (the term `dd`).  Then the tower has one layer more.
 * `updown_at`: every arrival of the mark is the start itself (no call, no step) or one of these.  `updown_endless`: there is a marked run with `q + 1` calls for every `q`.  `updown_never`: no marked run from the start ends at a term whose head is neither `S` nor the mark.
-* `updown_pure`: the same steps and the same forms with `zc` itself for the mark everywhere.  `updown_same`: every marked run maps into that pure run, for `d` over `S` (this one direction).
+* `updown_pure`: the same steps and the same forms with `zc` itself for the mark everywhere; only the head and the first argument are stated for the pure run (`z` and `l` are chosen independently of the marked run).  `updown_same`: every marked run maps into that pure run, for `d` over `S` (this one direction).
 * `updown_closed`: `zc` has 6 leaves, `nu K` 15, `hh K c` has `25 + 10 c` leaves and holds the mark exactly `c + 3` times; the start holds the mark exactly 3 times for `d` over `S`; and `hh K c` is not a subterm of the start, for `d` over `S`: the layers are not in the start.
 
+HOW IT STANDS TO THE EARLIER LOOPS.  `PausedCounter.countdown`: a count fixed by the `k + 1` copies in the start, going down once.  `UnitMaker.addloop`: something grows every round, one call per round, and nothing depends on the size.  `PausedCounter.loop`: one mark, no count.  HERE: a count made in the run, without bound, from a start with three marks (`d` over `S`), whose value sets the length of every round.
+
 WHAT THIS IS NOT.
-* The text is one six-leaf term, the countdown's `zc`; the marked start holds the mark THREE times, whatever the number of rounds.
-* The layers are HANDLES `S (gw σ) (S S ·)`, each holding the half unit `gw σ`; they are not units of the shape `uz`.
-* There is no exit and no input, and nothing else is computed: the number of arrivals in a round is the only thing that changes with the round, and no theorem says that any text READS it in another sense than that the walk down has `c + 1` steps.
+* The text is one six-leaf term, the countdown's `zc`.  The marked start holds the mark THREE times, for `d` over `S`, and the same start serves for every number of rounds.  The copies in the run grow: `hh K c` holds `c + 3` of them, made by the duplication of `S`.
+* THE COUNT that changes is the height of the tower.  It shows in the run only as the number of arrivals per round (`c + 2`); the top layer, the visitor, the step numbers and the list behind the first argument change with it; the list is not described.  Nothing branches on the count: `c` only sets the length of the round.
+* No exit (`updown_never`).  No input: the arrivals and the steps are the same for every `d`.  No other result is stated, and what accumulates behind the first argument is not described.
+* The layers are HANDLES `S (gw σ) (S S ·)`, each holding the made unit's rest `gw σ`, stacked on the made unit `nu σ` itself (the base of the tower is `nu σ`); they are not units `uz Z P`.
 * "Called" is about the marked run.  For the pure run only the form of the term at the given steps is stated (`updown_pure`), and that marked runs map into it (`updown_same`); it is not shown that `zc` stands at the head at no other step.
 * WHICH COPY of the mark each call uses is not stated.
-* What stands behind the first argument of the mark (the list `l`, which grows) is not described.
 * Nothing about a machine or universality.
 -/
 
@@ -161,7 +163,7 @@ theorem ud_all (s : Sy σ zc R) (d : Term) (c i : Nat) (hi : i ≤ c + 1) : ∃ 
   | succ m => exact ud_down s (ud_top s d c) m (Nat.le_of_succ_le_succ hi)
 end
 
-/-- **UP AND DOWN.**  `K` marks the text `zc`.  For every `d`, every round `c` and every `i ≤ c + 1`, under any further arguments: in the run of `K (nu K) d` the mark is at the head after exactly `nc c + i` calls and exactly `sc c + 15 i` steps, with first argument `ar K c i`: the top layer `hh K c` (`i = 0`), then one layer down at each arrival, `dd K (hh K (c - i)) c`, and at last the made unit, `dd K (nu K) c` (`i = c + 1`).  Round `c` has `c + 2` arrivals. -/
+/-- **UP AND DOWN.**  `K` marks the text `zc`.  For every `d`, every round `c` and every `i ≤ c + 1`, under any further arguments: in the run of `K (nu K) d` the mark is at the head after exactly `nc c + i` calls and exactly `sc c + 15 i` steps, with first argument `ar K c i`: the top layer `hh K c` (`i = 0`), then one layer down at each arrival, `dd K (hh K (c - i)) c`, and at last the made unit, `dd K (nu K) c` (`i = c + 1`).  So in round `c` the text is called `c + 2` times: first on the top layer `hh K c`, bare; then on each lower layer, and last on the made unit, ALREADY APPLIED to the round's visitor `S S (hh K c)` and to a way back (the term `dd`). -/
 theorem updown (d : Term) (c i : Nat) (hi : i ≤ c + 1) : ∃ z l, ∀ r, Run zc (nc c + i) (sc c + 15 * i) (on (K ⬝ nu K ⬝ d) r) (on (K ⬝ ar K c i ⬝ z) (l ++ r)) :=
   let ⟨z, l, h⟩ := ud_all (sy_marks zc) d c i hi; ⟨z, l, fun r => (sy_marks zc).over h r⟩
 /-- The same with the text `zc` itself for the mark everywhere: the same steps, the same forms. -/
@@ -176,6 +178,22 @@ theorem nc_cover : ∀ q, 1 ≤ q → ∃ c i, i ≤ c + 1 ∧ q = nc c + i
     rcases Nat.lt_or_ge i (c + 1) with h | h
     · exact ⟨c, i + 1, h, by omega⟩
     · exact ⟨c + 1, 0, Nat.zero_le _, by show q + 2 = nc c + (c + 2) + 0; omega⟩
+theorem nc_jump (c : Nat) : ∀ k, nc c + (c + 2) ≤ nc (c + 1 + k)
+  | 0 => Nat.le_refl _
+  | k + 1 => Nat.le_trans (nc_jump c k) (Nat.le_add_right _ _)
+/-- **The round and the place are determined by the number of calls**: `nc c + i`, `i ≤ c + 1`, has one decomposition. -/
+theorem nc_unique {c c' i i' : Nat} (hi : i ≤ c + 1) (hi' : i' ≤ c' + 1) (e : nc c + i = nc c' + i') : c = c' ∧ i = i' := by
+  have key : ∀ {a b j j' : Nat}, j ≤ a + 1 → a < b → nc a + j = nc b + j' → False := by
+    intro a b j j' hj hab e
+    obtain ⟨k, rfl⟩ : ∃ k, b = a + 1 + k := ⟨b - (a + 1), by omega⟩
+    have := nc_jump a k
+    omega
+  rcases Nat.lt_or_ge c c' with h | h
+  · exact (key hi h e).elim
+  · rcases Nat.lt_or_ge c' c with h' | h'
+    · exact (key hi' h' e.symm).elim
+    · obtain rfl := Nat.le_antisymm h' h
+      exact ⟨rfl, Nat.add_left_cancel e⟩
 /-- **The loop does not end**: a marked run with `q + 1` calls, for every `q`. -/
 theorem updown_endless (d : Term) : ∀ q, ∃ m v, Run zc (q + 1) m (K ⬝ nu K ⬝ d) v
   | 0 => ⟨0, _, (Run.hd (.refl _)).next rfl⟩
@@ -207,6 +225,12 @@ theorem updown_at (d : Term) {q m : Nat} {v : Term} (h : Run zc q m (K ⬝ nu K 
     have h2' := h2 []
     rw [← e] at h2'
     exact .inr ⟨c, i, hi, e, Nat.le_antisymm (h.le (h2'.next ((ReturnBase.hdK_eq _ _).trans rfl)) (Nat.lt_succ_self _)) (h2'.le (h.next hk) (Nat.lt_succ_self _))⟩
+/-- **ROUND `c` HAS EXACTLY `c + 2` ARRIVALS.**  A marked run from the start with `q ≥ 1` calls that ends with the mark at the head determines a round `c` and a place `i ≤ c + 1` with `q = nc c + i`; they are the only ones, and the run has exactly `sc c + 15 i` steps.  So the arrivals of round `c` are those with `i = 0, …, c + 1` and no others. -/
+theorem updown_round (d : Term) {q m : Nat} {v : Term} (h : Run zc q m (K ⬝ nu K ⬝ d) v) (hk : hdK v = true) (hq : 1 ≤ q) :
+    ∃ c i, i ≤ c + 1 ∧ q = nc c + i ∧ m = sc c + 15 * i ∧ ∀ c' i', i' ≤ c' + 1 → q = nc c' + i' → c' = c ∧ i' = i := by
+  rcases updown_at d h hk with ⟨e, -⟩ | ⟨c, i, hi, e, em⟩
+  · rw [e] at hq; exact absurd hq (Nat.not_succ_le_zero 0)
+  · exact ⟨c, i, hi, e, em, fun c' i' hi' e' => nc_unique hi' hi (e'.symm.trans e)⟩
 /-- **The marked run maps into the pure run** (this one direction), for `d` over `S`. -/
 theorem updown_same {d : Term} (hd : PureS d) (u : Term) {q m : Nat} {v : Term} (h : Run zc q m (K ⬝ nu K ⬝ d) v) : Hd m (zc ⬝ nu zc ⬝ d) (er zc u v) := by
   have h1 := h.er u zc_pure

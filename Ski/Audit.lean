@@ -9879,6 +9879,9 @@ open Ski.Audit
   UpDown.updown
   UpDown.updown_pure
   UpDown.nc_cover
+  UpDown.nc_jump
+  UpDown.nc_unique
+  UpDown.updown_round
   UpDown.updown_endless
   UpDown.updown_never
   UpDown.updown_at
@@ -9930,3 +9933,9 @@ open Ski.Audit
 
 /-- info: 'UpDown.updown_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UpDown.updown_closed
+
+/-- info: 'UpDown.nc_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.nc_unique
+
+/-- info: 'UpDown.updown_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_round
