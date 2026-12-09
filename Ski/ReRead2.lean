@@ -6,7 +6,7 @@ open Term HnfS
 
 Script: `notes/checks/univ/fb245a_increment.py` (registered prediction, held at the first run, n = 1..5, passes 0..4, steps and
 first and second entries).  NOT THE ASKED DESIGN (2a): the asked one had mark-free added layers, `n + k + 1` calls in pass `k`,
-and two marks; this one has marked added layers, two calls per added layer, and four marks.
+and two marks; this one has marked added layers, two calls per added layer, and four marks in the start for `d` mark-free.
 
 THE TERMS (`σ` a name of the text `sg = S S S`).  Bottom `ib σ = S sg (S σ)`: 6 leaves, the name ONCE.  Tower `T = mt (ib σ) n`
 (`n` layers `S sg ·` on `ib σ`).  `cc σ T 0 = T`, `cc σ T (k + 1) = S σ (cc σ T k)`.  Pass `p` has the visitor `cc (p + 1)` and

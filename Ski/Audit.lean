@@ -435,6 +435,8 @@ import Ski.WalkExit
 import Ski.UpThenDown
 import Ski.ReRead
 import Ski.ReRead2
+import Ski.ReReadText
+import Ski.WriteLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10170,3 +10172,119 @@ open Ski.Audit
 
 /-- info: 'ReRead2.pp_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReRead2.pp_eq
+
+-- ReReadText: the text need not be the layer head; one hypothesis Txt C; text tx = S S (S S); counts (UNIV-P4-FEEDBACK §236)
+#audit_clean
+  ReReadText.tx
+  ReReadText.Txt
+  ReReadText.txt_sg
+  ReReadText.txt_tx
+  ReReadText.walk_run
+  ReReadText.bottom_run
+  ReReadText.step_run
+  ReReadText.reread_run
+  ReReadText.g_walk
+  ReReadText.g_cd_at
+  ReReadText.g_cd_end
+  ReReadText.g_rr_walk
+  ReReadText.g_rr_pass
+  ReReadText.g_rr_top
+  ReReadText.g_rr_at
+  ReReadText.countdown2_gen
+  ReReadText.countdown2_at_gen
+  ReReadText.countdown2_pure_gen
+  ReReadText.countdown2_pure_at_gen
+  ReReadText.countdown2_all_gen
+  ReReadText.countdown2_at_all_gen
+  ReReadText.reread_gen
+  ReReadText.reread_pass_gen
+  ReReadText.reread_pure_gen
+  ReReadText.reread_endless_gen
+  ReReadText.reread_never_gen
+  ReReadText.reread_all_gen
+  ReReadText.reread_zero_gen
+  ReReadText.countdown2_sg
+  ReReadText.reread_sg
+  ReReadText.countdown2'
+  ReReadText.countdown2_at'
+  ReReadText.countdown2_pure'
+  ReReadText.countdown2_pure_at'
+  ReReadText.countdown2_all'
+  ReReadText.countdown2_at_all'
+  ReReadText.reread'
+  ReReadText.reread_pass'
+  ReReadText.reread_pure'
+  ReReadText.reread_endless'
+  ReReadText.reread_never'
+  ReReadText.reread_all'
+  ReReadText.reread_zero'
+  ReReadText.nO
+  ReReadText.nO_app_ne
+  ReReadText.ne_l
+  ReReadText.ne_r
+  ReReadText.occ_pos
+  ReReadText.nO_zero
+  ReReadText.nO_eq_zero_iff
+  ReReadText.nO_tx_mt
+  ReReadText.tx_not_mt
+  ReReadText.tx_not_mt_sg
+  ReReadText.nO_start
+  ReReadText.counts'
+  ReReadText.reread_counts'
+  ReReadText.nO_sg_mt
+  ReReadText.old_counts
+  ReReadText.old_counts_I
+
+/-- info: 'ReReadText.countdown2'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.countdown2'
+
+/-- info: 'ReReadText.countdown2_at_all'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.countdown2_at_all'
+
+/-- info: 'ReReadText.countdown2_pure'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.countdown2_pure'
+
+/-- info: 'ReReadText.reread'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread'
+
+/-- info: 'ReReadText.reread_all'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_all'
+
+/-- info: 'ReReadText.reread_endless'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_endless'
+
+/-- info: 'ReReadText.reread_never'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_never'
+
+/-- info: 'ReReadText.reread_pure'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_pure'
+
+/-- info: 'ReReadText.counts'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.counts'
+
+/-- info: 'ReReadText.reread_counts'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_counts'
+
+/-- info: 'ReReadText.tx_not_mt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.tx_not_mt
+
+/-- info: 'ReReadText.old_counts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.old_counts
+
+/-- info: 'ReReadText.txt_tx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReReadText.txt_tx
+
+-- WriteLaw: a made two-argument S head holds its first part in its second (UNIV-P4-FEEDBACK §236, Part 2 (i))
+#audit_clean
+  WriteLaw.step_app
+  WriteLaw.step_not_S1
+  WriteLaw.step_spine
+  WriteLaw.made_spine
+  WriteLaw.uu_not_made
+  WriteLaw.layer_spine
+
+/-- info: 'WriteLaw.made_spine' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteLaw.made_spine
+
+/-- info: 'WriteLaw.uu_not_made' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteLaw.uu_not_made

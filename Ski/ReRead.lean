@@ -28,7 +28,7 @@ Built on `UpThenDown` (`mt`, `dv`, `walk_run`, `bottom_run`, `ud_walk`); the tex
   `reread_pure`: the pure run at the same steps, `sg` at the head on `mt sg (n - i) (vs sg T k)` (head and first argument only).
   `reread_marks`: for `d` mark-free the start holds the mark exactly TWICE for every `n`, `T` none, every `vs K T k` once.
 * `n = 0` is EXCLUDED from these by the hypothesis `1 ≤ n`.  What `n = 0` does (`reread_zero`): one call and 5 steps, then the
-  mark is on `[d, sg d]`: the second pass reads `d`, so the loop depends on `d`.
+  mark is on `[d, sg d]`: the second pass reads `d`, so (a reading, not a theorem) the loop depends on `d`.
 
 WHAT THIS IS NOT.
 * Nothing is moved, decremented or built except the visitor's wrapper (`vs (k + 1) = sg (vs k)`); the tower `T` read in every
@@ -37,9 +37,13 @@ WHAT THIS IS NOT.
   made in the run.
 * The list behind the first argument is not described (in (1a) and (1b) the second argument is stated only where the
   theorem says so: `reread_pass`, `reread_zero`).
-* Which copy of the mark each call uses is not stated.  The start holds the mark twice; the text occurs in it unmarked as
-  well: `mt M n` holds `n` copies of `sg` (the layer heads) and, in (1b), `T` holds `n + 1` (the bottom too), and `T` occurs
-  twice in the start; these counts are read off the definitions, not proved.
+* Which copy of the mark each call uses is not stated.  The start holds the mark twice, but the layer heads and the
+  re-read bottom are unmarked copies of the text `sg` itself: `2 n` of them in `countdown2`'s start (`n` in each of the two
+  copies of `mt M n`, for `M`, `d` without `sg`), `2 (n + 1)` in the re-read's (the bottom too) (`ReReadText.old_counts`).
+  In both runs a layer head `sg` comes to the head, unmarked, at every layer walked (in (1b) the bottom `sg` at the end of
+  every pass), and that is not counted as a call.  `ReReadText` removes them: it proves the same runs, with the same arrivals and steps, for the text
+  `tx = S S (S S)`, which occurs in neither tower (the layers and the bottom keep `sg`, which is then not the text).  Note also
+  that `StackStop.stops` already has one mark for every `k`, with a text (`rx I`) that holds the exit atom `I`.
 * For the pure run only the head and the first argument at the given steps are stated; the marked run is not shown to map
   into it here.
 * Nothing about machines or universality.
