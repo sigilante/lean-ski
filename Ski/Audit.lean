@@ -433,6 +433,8 @@ import Ski.NoUnitSharp
 import Ski.UpDown
 import Ski.WalkExit
 import Ski.UpThenDown
+import Ski.ReRead
+import Ski.ReRead2
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10027,3 +10029,144 @@ open Ski.Audit
 
 /-- info: 'UpThenDown.mt_not_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UpThenDown.mt_not_start
+
+-- ReRead: the mark-free countdown from two marks; the re-read loop (UNIV-P4-FEEDBACK §234)
+#audit_clean
+  ReRead.mt_add
+  ReRead.cd_at
+  ReRead.cd_end
+  ReRead.countdown2
+  ReRead.countdown2_at
+  ReRead.countdown2_pure
+  ReRead.countdown2_pure_at
+  ReRead.countdown2_all
+  ReRead.countdown2_at_all
+  ReRead.mt_nK
+  ReRead.countdown2_marks
+  ReRead.vs
+  ReRead.vs_zero
+  ReRead.unwrap
+  ReRead.step_run
+  ReRead.reread_run
+  ReRead.st
+  ReRead.st_step
+  ReRead.st_eq
+  ReRead.rr_walk
+  ReRead.rr_pass
+  ReRead.rr_top
+  ReRead.rr_at
+  ReRead.reread
+  ReRead.reread_pass
+  ReRead.reread_pure
+  ReRead.reread_zero
+  ReRead.rr_cover
+  ReRead.rr_unique
+  ReRead.reread_endless
+  ReRead.reread_never
+  ReRead.reread_all
+  ReRead.vs_nK
+  ReRead.reread_marks
+
+/-- info: 'ReRead.countdown2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2
+
+/-- info: 'ReRead.countdown2_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_at
+
+/-- info: 'ReRead.countdown2_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_pure
+
+/-- info: 'ReRead.countdown2_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_all
+
+/-- info: 'ReRead.countdown2_at_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_at_all
+
+/-- info: 'ReRead.countdown2_marks' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReRead.countdown2_marks
+
+/-- info: 'ReRead.reread' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread
+
+/-- info: 'ReRead.reread_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_pass
+
+/-- info: 'ReRead.reread_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_pure
+
+/-- info: 'ReRead.reread_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_zero
+
+/-- info: 'ReRead.reread_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_all
+
+/-- info: 'ReRead.reread_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_endless
+
+/-- info: 'ReRead.reread_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_never
+
+/-- info: 'ReRead.reread_marks' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReRead.reread_marks
+
+/-- info: 'ReRead.st_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.st_eq
+
+-- ReRead2: an increment bottom with one mark (marked added layers; not the asked mark-free design)
+#audit_clean
+  ReRead2.ib
+  ReRead2.cc
+  ReRead2.qq
+  ReRead2.pp
+  ReRead2.qq_eq
+  ReRead2.pp_eq
+  ReRead2.qq_ge
+  ReRead2.vf_run
+  ReRead2.ml_run
+  ReRead2.ib_run
+  ReRead2.desc
+  ReRead2.walk_bottom
+  ReRead2.i_top
+  ReRead2.i_visit
+  ReRead2.i_layer
+  ReRead2.i_walk
+  ReRead2.increment
+  ReRead2.increment_visit
+  ReRead2.increment_layer
+  ReRead2.increment_walk
+  ReRead2.increment_walk0
+  ReRead2.increment_pure
+  ReRead2.increment_never
+  ReRead2.mt_nK1
+  ReRead2.cc_nK
+  ReRead2.increment_marks
+
+/-- info: 'ReRead2.increment' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment
+
+/-- info: 'ReRead2.increment_visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_visit
+
+/-- info: 'ReRead2.increment_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_layer
+
+/-- info: 'ReRead2.increment_walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_walk
+
+/-- info: 'ReRead2.increment_walk0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_walk0
+
+/-- info: 'ReRead2.increment_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_pure
+
+/-- info: 'ReRead2.increment_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_never
+
+/-- info: 'ReRead2.increment_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_marks
+
+/-- info: 'ReRead2.qq_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.qq_eq
+
+/-- info: 'ReRead2.pp_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.pp_eq
