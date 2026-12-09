@@ -422,6 +422,7 @@ import Ski.TwoStateLoop
 import Ski.Subtract
 import Ski.CounterTransfer
 import Ski.TakeUnits
+import Ski.PausedCounter
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -9006,3 +9007,78 @@ open Ski.Audit
 
 /-- info: 'TakeUnits.sizes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TakeUnits.sizes
+
+-- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower (UNIV-P4-FEEDBACK §179, §180)
+#audit_clean
+  PausedCounter.un
+  PausedCounter.tw
+  PausedCounter.st
+  PausedCounter.sg
+  PausedCounter.fire
+  PausedCounter.resume
+  PausedCounter.cancel_in
+  PausedCounter.cancel_step
+  PausedCounter.cancel_out
+  PausedCounter.walk_first
+  PausedCounter.walk_next
+  PausedCounter.sg_rule
+  PausedCounter.cancel_run
+  PausedCounter.cancel
+  PausedCounter.first_at
+  PausedCounter.cancel_first
+  PausedCounter.er_tw
+  PausedCounter.cancel_image
+  PausedCounter.run_apps
+  PausedCounter.Sy
+  PausedCounter.Sy.to
+  PausedCounter.Sy.over
+  PausedCounter.Sy.start
+  PausedCounter.Sy.step
+  PausedCounter.Sy.run
+  PausedCounter.Sy.walk
+  PausedCounter.Sy.at_call
+  PausedCounter.sy_marks
+  PausedCounter.sy_pure
+  PausedCounter.walk
+  PausedCounter.walk_pure
+  PausedCounter.walk_all
+  PausedCounter.at_call
+  PausedCounter.at_call_pure
+  PausedCounter.closed
+  PausedCounter.sizes
+
+/-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.fire
+
+/-- info: 'PausedCounter.resume' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.resume
+
+/-- info: 'PausedCounter.cancel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.cancel
+
+/-- info: 'PausedCounter.cancel_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.cancel_first
+
+/-- info: 'PausedCounter.cancel_image' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.cancel_image
+
+/-- info: 'PausedCounter.walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk
+
+/-- info: 'PausedCounter.walk_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk_pure
+
+/-- info: 'PausedCounter.walk_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk_all
+
+/-- info: 'PausedCounter.at_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.at_call
+
+/-- info: 'PausedCounter.at_call_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.at_call_pure
+
+/-- info: 'PausedCounter.closed' does not depend on any axioms -/
+#guard_msgs in #print axioms PausedCounter.closed
+
+/-- info: 'PausedCounter.sizes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.sizes
