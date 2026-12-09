@@ -52,7 +52,7 @@ at `M = sg`), and for the pure head run from `tx (mt M n (dv tx M n)) d r` (`pur
   a node `S S (mt S 0)`; for `M = S S` the text `tx = S S (S S)` is a node `S S (mt (S S) 0)`.
 (L5) CONSISTENCY: the law does not forbid the existing writes, because their starts are not gated.  `not_gated_of_new`: a run that
 makes a node with a `G`-argument found neither in the start nor in the text has an ungated start.
-* `UpThenDown`: the made tower's bottom `M` is the THIRD argument of the mark in `K (inp K n) M d` (`upthendown_ungated`);
+* `UpThenDown`: the made tower's bottom `M` is the SECOND argument of the mark in `K (inp K n) M d` (`upthendown_ungated`);
   `upthendown_writes`: after one call the made layer `S sg I` is there; `upthendown_no_gate`: no closed `G ∋ I` is gated in `K (inp K 1) I S`.
 * `ReRead2.increment`: the visitor `V` is the argument of the layer `T`, i.e. the THIRD argument of the layer's redex
   `S sg x V` (`increment_ungated`); `increment_writes` (`S K V` made, `n = 0`, `d = S`); `increment_no_gate`.
@@ -613,7 +613,7 @@ end
 
 open ReReadText (nO_eq_zero_iff)
 
-/-- **`UpThenDown`**: the bottom `M` of the made tower is the THIRD argument of the mark in the start `K (inp K n) M d`: a
+/-- **`UpThenDown`**: the bottom `M` of the made tower is the SECOND argument of the mark in the start `K (inp K n) M d`: a
 forbidden place.  So the suffixes of the made tower are not gated in that start, for every `M`, `n`, `d`. -/
 theorem upthendown_ungated (M d : Term) (n : Nat) : ¬ Gate (RSuf (mt M n)) (K ⬝ inp K n ⬝ M ⬝ d) :=
   fun g => nomatch g.1.2.2 (rsuf_M .refl n)
