@@ -9077,6 +9077,16 @@ open Ski.Audit
   PausedCounter.baked
   PausedCounter.baked_pure
   PausedCounter.baked_at
+  PausedCounter.Num.inv
+  PausedCounter.Num.sz_le
+  PausedCounter.un_hand
+  PausedCounter.Num.not_sss
+  PausedCounter.Num.unique
+  PausedCounter.Num.two_counts
+  PausedCounter.walk_all_lt
+  PausedCounter.baked_all
+  PausedCounter.cancel_image_pure
+  PausedCounter.any_order_image_pure
 
 /-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.fire
@@ -9146,3 +9156,18 @@ open Ski.Audit
 
 /-- info: 'PausedCounter.baked_at' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PausedCounter.baked_at
+
+/-- info: 'PausedCounter.Num.unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.Num.unique
+
+/-- info: 'PausedCounter.walk_all_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk_all_lt
+
+/-- info: 'PausedCounter.baked_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked_all
+
+/-- info: 'PausedCounter.cancel_image_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.cancel_image_pure
+
+/-- info: 'PausedCounter.any_order_image_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.any_order_image_pure
