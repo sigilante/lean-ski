@@ -9138,6 +9138,10 @@ open Ski.Audit
   PausedCounter.countdown_same
   PausedCounter.tz_marks
   PausedCounter.countdown_closed
+  PausedCounter.countdown_at_all
+  PausedCounter.countdown_all_gen
+  PausedCounter.countdown_no_more
+  PausedCounter.countdown_at_pure
 
 /-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.fire
@@ -9291,3 +9295,15 @@ open Ski.Audit
 
 /-- info: 'PausedCounter.countdown_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PausedCounter.countdown_closed
+
+/-- info: 'PausedCounter.countdown_at_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_at_all
+
+/-- info: 'PausedCounter.countdown_all_gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_all_gen
+
+/-- info: 'PausedCounter.countdown_no_more' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_no_more
+
+/-- info: 'PausedCounter.countdown_at_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_at_pure
