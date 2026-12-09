@@ -426,6 +426,9 @@ import Ski.PausedCounter
 import Ski.NoFlip
 import Ski.MonoRank
 import Ski.GrowthWall
+import Ski.EntryCalc
+import Ski.UnitShapes
+import Ski.UnitMaker
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -9595,3 +9598,232 @@ open Ski.Audit
 
 /-- info: 'GrowthWall.k_never_gets_free_counter' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms GrowthWall.k_never_gets_free_counter
+
+-- EntryCalc: a pure program in front of a list of entries; the tail is kept until a call (UNIV-P4-FEEDBACK §214, §215, §217)
+#audit_clean
+  EntryCalc.on_app
+  EntryCalc.pure_step
+  EntryCalc.step_entries
+  EntryCalc.stops
+  EntryCalc.tail_kept
+  EntryCalc.third_needs_call
+  EntryCalc.applied_at_head
+
+/-- info: 'EntryCalc.step_entries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EntryCalc.step_entries
+
+/-- info: 'EntryCalc.stops' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EntryCalc.stops
+
+/-- info: 'EntryCalc.tail_kept' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EntryCalc.tail_kept
+
+/-- info: 'EntryCalc.third_needs_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EntryCalc.third_needs_call
+
+/-- info: 'EntryCalc.applied_at_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EntryCalc.applied_at_head
+
+-- UnitShapes: which units that carry the way back the run of X K I can hold; the candidate N* (UNIV-P4-FEEDBACK §212, §215)
+#audit_clean
+  UnitShapes.rk_le_rl
+  UnitShapes.rl_occ
+  UnitShapes.rl_K_occ
+  UnitShapes.rl_I_occ
+  UnitShapes.holder_arg
+  UnitShapes.no_unit
+  UnitShapes.no_naive_unit
+  UnitShapes.holder_arg_rev
+  UnitShapes.no_unit_rev
+  UnitShapes.no_naive_unit_rev
+  UnitShapes.mixed_arrival
+  UnitShapes.sss_hands
+  UnitShapes.x1
+  UnitShapes.w1
+  UnitShapes.ns
+  UnitShapes.x1_rule
+  UnitShapes.w1_rule
+  UnitShapes.ns_rule
+  UnitShapes.ns_calls
+  UnitShapes.w1_handle
+  UnitShapes.Cnt
+  UnitShapes.on_cons
+  UnitShapes.cnt_tz
+  UnitShapes.cnt_w1
+  UnitShapes.cnt_ns
+  UnitShapes.nsT
+  UnitShapes.cnt_nsT
+  UnitShapes.cnt_not_unique
+  UnitShapes.not_bg_x1
+  UnitShapes.not_bg_sx1
+  UnitShapes.not_bg_t3
+  UnitShapes.ns_never_head
+  UnitShapes.ns_never_entry
+  UnitShapes.ns_rev_never
+
+/-- info: 'UnitShapes.rk_le_rl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.rk_le_rl
+
+/-- info: 'UnitShapes.holder_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.holder_arg
+
+/-- info: 'UnitShapes.no_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_unit
+
+/-- info: 'UnitShapes.no_naive_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_naive_unit
+
+/-- info: 'UnitShapes.holder_arg_rev' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.holder_arg_rev
+
+/-- info: 'UnitShapes.no_unit_rev' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_unit_rev
+
+/-- info: 'UnitShapes.no_naive_unit_rev' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_naive_unit_rev
+
+/-- info: 'UnitShapes.mixed_arrival' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.mixed_arrival
+
+/-- info: 'UnitShapes.sss_hands' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.sss_hands
+
+/-- info: 'UnitShapes.x1_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.x1_rule
+
+/-- info: 'UnitShapes.w1_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.w1_rule
+
+/-- info: 'UnitShapes.ns_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.ns_rule
+
+/-- info: 'UnitShapes.ns_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_calls
+
+/-- info: 'UnitShapes.w1_handle' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.w1_handle
+
+/-- info: 'UnitShapes.ns_never_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_never_head
+
+/-- info: 'UnitShapes.ns_never_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_never_entry
+
+/-- info: 'UnitShapes.ns_rev_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_rev_never
+
+/-- info: 'UnitShapes.cnt_tz' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.cnt_tz
+
+/-- info: 'UnitShapes.cnt_w1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.cnt_w1
+
+/-- info: 'UnitShapes.cnt_ns' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.cnt_ns
+
+/-- info: 'UnitShapes.cnt_nsT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.cnt_nsT
+
+/-- info: 'UnitShapes.cnt_not_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.cnt_not_unique
+
+-- UnitMaker: a text that builds and fires a fresh unit in every round (UNIV-P4-FEEDBACK §216, §217)
+#audit_clean
+  UnitMaker.q10
+  UnitMaker.q9
+  UnitMaker.q8
+  UnitMaker.q7
+  UnitMaker.q6
+  UnitMaker.q5
+  UnitMaker.q4
+  UnitMaker.q3
+  UnitMaker.q2
+  UnitMaker.pb
+  UnitMaker.tx
+  UnitMaker.gw
+  UnitMaker.nu
+  UnitMaker.hw
+  UnitMaker.build_run
+  UnitMaker.text_run
+  UnitMaker.start_run
+  UnitMaker.WB
+  UnitMaker.wb_base
+  UnitMaker.wb_step
+  UnitMaker.build
+  UnitMaker.Ws
+  UnitMaker.wb_ws
+  UnitMaker.stp
+  UnitMaker.addloop_gen
+  UnitMaker.addloop
+  UnitMaker.addloop_pure
+  UnitMaker.stp_eq
+  UnitMaker.addloop_at
+  UnitMaker.nK_occ
+  UnitMaker.pb_pure
+  UnitMaker.tx_pure
+  UnitMaker.nK_nu
+  UnitMaker.nK_ws
+  UnitMaker.addloop_fresh
+  UnitMaker.nu_shape
+  UnitMaker.sizes
+  UnitMaker.build_fires
+  UnitMaker.addloop_back
+  UnitMaker.nK_back
+  UnitMaker.addloop_never
+  UnitMaker.rest_never
+  UnitMaker.stp_gt
+  UnitMaker.pure_endless
+
+/-- info: 'UnitMaker.build_fires' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.build_fires
+
+/-- info: 'UnitMaker.build_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.build_run
+
+/-- info: 'UnitMaker.text_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.text_run
+
+/-- info: 'UnitMaker.start_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.start_run
+
+/-- info: 'UnitMaker.build' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.build
+
+/-- info: 'UnitMaker.wb_ws' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.wb_ws
+
+/-- info: 'UnitMaker.addloop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop
+
+/-- info: 'UnitMaker.addloop_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_pure
+
+/-- info: 'UnitMaker.stp_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.stp_eq
+
+/-- info: 'UnitMaker.addloop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_at
+
+/-- info: 'UnitMaker.addloop_fresh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_fresh
+
+/-- info: 'UnitMaker.addloop_back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_back
+
+/-- info: 'UnitMaker.nK_back' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.nK_back
+
+/-- info: 'UnitMaker.addloop_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_never
+
+/-- info: 'UnitMaker.rest_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.rest_never
+
+/-- info: 'UnitMaker.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.pure_endless
+
+/-- info: 'UnitMaker.nu_shape' does not depend on any axioms -/
+#guard_msgs in #print axioms UnitMaker.nu_shape
+
+/-- info: 'UnitMaker.sizes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.sizes

@@ -234,6 +234,9 @@ import Ski.PausedCounter
 import Ski.NoFlip
 import Ski.MonoRank
 import Ski.GrowthWall
+import Ski.EntryCalc
+import Ski.UnitShapes
+import Ski.UnitMaker
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
