@@ -60,7 +60,7 @@ makes a node with a `G`-argument found neither in the start nor in the text has 
   `escape_no_gate`: no closed `G ∋ B0` is gated in `e0`; `escape_places`: `S sg` stands as the second argument of `sg` (an
   ENTRY of a call) and `sg` as the argument of the mark, both suffixes of `B0`.
 THE ESCAPES (what the law does not cover).  (E1) a register standing in an argument place that is not "first or second of
-`S`": the third place of a redex (`UpThenDown`'s `M`, `ReRead2`'s visitor), an entry of a call (the escape's `S sg`), an argument
+`S`": the third place of a redex (`ReRead2`'s visitor), an entry of a call (`UpThenDown`'s `M`, the escape's `S sg`), an argument
 of the mark; any such start is simply not gated and nothing is said.  (E2) terms that ACT like the tower when fired without
 being it: `G` is a set of literal terms, so lazy redexes (e.g. `S (S S) g T`), closures, the visitor's depth (`vs k`), or any
 term that reduces to a suffix are not members and are not constrained.  (E3) the further arguments: `Fit` asks that they hold no
