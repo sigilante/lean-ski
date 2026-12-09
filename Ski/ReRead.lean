@@ -41,7 +41,7 @@ WHAT THIS IS NOT.
   re-read bottom are unmarked copies of the text `sg` itself: `2 n` of them in `countdown2`'s start (`n` in each of the two
   copies of `mt M n`, for `M`, `d` without `sg`), `2 (n + 1)` in the re-read's (the bottom too) (`ReReadText.old_counts`).
   In both runs a layer head `sg` comes to the head, unmarked, at every layer walked (in (1b) the bottom `sg` at the end of
-  every pass), and that is not counted as a call.  `ReReadText` removes them: it proves the same runs, with the same arrivals and steps, for the text
+  every pass), and that is not counted as a call.  `ReReadText` removes them as copies of the TEXT (the `sg` layer heads stay): it proves the same runs, with the same arrivals and steps, for the text
   `tx = S S (S S)`, which occurs in neither tower (the layers and the bottom keep `sg`, which is then not the text).  Note also
   that `StackStop.stops` already has one mark for every `k`, with a text (`rx I`) that holds the exit atom `I`.
 * For the pure run only the head and the first argument at the given steps are stated; the marked run is not shown to map

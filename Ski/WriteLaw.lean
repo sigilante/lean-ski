@@ -18,7 +18,7 @@ head reduction is deterministic and works on `t₀` until `t₀` is a head norma
 by `made_spine` it is either `t₀` itself (zero steps) or `S P (y P)`, so the written layer `y P B` holds `P`.  If `P` holds the
 mark (as it must when `P` itself brings the mark to the head with the next position, `S (σ X)` in the unit), the written layer
 holds the mark: marked layers, as in `ReRead2`.  For a layer applied to a visitor, `t₀ = S h x V`, zero steps is impossible.
-ESCAPES (not excluded): (E1) `P` mark-free, the mark reached through `y` or the arguments behind `B`; (E2) an accumulator that is
+ESCAPES (not excluded): (E4, found in review) a spine made as a SUBTERM earlier in the run and then brought to the head whole: `sg (S (K sg)) (S sg)` makes `uu K sg` as a subterm in two steps and, after one call, has it at the head, where it writes a mark-free wrapper `S sg ·`; (E1) `P` mark-free, the mark reached through `y` or the arguments behind `B`; (E2) an accumulator that is
 not a trailing argument (inside the visitor, as `ReRead`'s bottom and `ReRead2` do; a third entry); (E3) a spine that is a
 subterm of the start brought to the head whole (as `UpThenDown`'s units, which hold the mark).
 WHAT THIS IS NOT.  Not an impossibility of writing.  Only whole terms equal to `S P Q` are covered; the step from "the run of
