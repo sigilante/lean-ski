@@ -430,6 +430,7 @@ import Ski.EntryCalc
 import Ski.UnitShapes
 import Ski.UnitMaker
 import Ski.NoUnitSharp
+import Ski.UpDown
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -9851,3 +9852,81 @@ open Ski.Audit
 
 /-- info: 'NoUnitSharp.unit_no_I' does not depend on any axioms -/
 #guard_msgs in #print axioms NoUnitSharp.unit_no_I
+
+-- UpDown: a tower that gains one layer per round and is walked down in every round (UNIV-P4-FEEDBACK §223)
+#audit_clean
+  UpDown.hh
+  UpDown.lay
+  UpDown.dd
+  UpDown.ar
+  UpDown.nc
+  UpDown.sc
+  UpDown.hh_eq
+  UpDown.ar_forms
+  UpDown.nc_eq
+  UpDown.sc_eq
+  UpDown.first_run
+  UpDown.top_run
+  UpDown.down_run
+  UpDown.turn_run
+  UpDown.first_rule
+  UpDown.top_rule
+  UpDown.down_rule
+  UpDown.turn_rule
+  UpDown.ud_down
+  UpDown.ud_top
+  UpDown.ud_all
+  UpDown.updown
+  UpDown.updown_pure
+  UpDown.nc_cover
+  UpDown.updown_endless
+  UpDown.updown_never
+  UpDown.updown_at
+  UpDown.updown_same
+  UpDown.hh_size
+  UpDown.hh_marks
+  UpDown.occ_app_inv
+  UpDown.hh_not_start
+  UpDown.updown_closed
+
+/-- info: 'UpDown.first_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.first_rule
+
+/-- info: 'UpDown.top_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.top_rule
+
+/-- info: 'UpDown.down_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.down_rule
+
+/-- info: 'UpDown.turn_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.turn_rule
+
+/-- info: 'UpDown.ar_forms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.ar_forms
+
+/-- info: 'UpDown.nc_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.nc_eq
+
+/-- info: 'UpDown.sc_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.sc_eq
+
+/-- info: 'UpDown.updown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown
+
+/-- info: 'UpDown.updown_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_pure
+
+/-- info: 'UpDown.updown_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_at
+
+/-- info: 'UpDown.updown_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_endless
+
+/-- info: 'UpDown.updown_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_never
+
+/-- info: 'UpDown.updown_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UpDown.updown_same
+
+/-- info: 'UpDown.updown_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_closed
