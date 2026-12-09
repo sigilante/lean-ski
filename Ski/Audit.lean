@@ -9110,6 +9110,10 @@ open Ski.Audit
   PausedCounter.zt_pure
   PausedCounter.loop_same
   PausedCounter.loop_closed
+  PausedCounter.round_parts
+  PausedCounter.loop_at
+  PausedCounter.ct_size
+  PausedCounter.ct_marks
 
 /-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.fire
@@ -9221,3 +9225,15 @@ open Ski.Audit
 
 /-- info: 'PausedCounter.loop_closed' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.loop_closed
+
+/-- info: 'PausedCounter.round_parts' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.round_parts
+
+/-- info: 'PausedCounter.loop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_at
+
+/-- info: 'PausedCounter.ct_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.ct_size
+
+/-- info: 'PausedCounter.ct_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.ct_marks
