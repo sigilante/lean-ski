@@ -429,6 +429,7 @@ import Ski.GrowthWall
 import Ski.EntryCalc
 import Ski.UnitShapes
 import Ski.UnitMaker
+import Ski.NoUnitSharp
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -9835,3 +9836,18 @@ open Ski.Audit
 
 /-- info: 'UnitMaker.unit_stored' does not depend on any axioms -/
 #guard_msgs in #print axioms UnitMaker.unit_stored
+
+-- NoUnitSharp: the hypothesis "Q free of the way back" of UnitShapes.no_unit cannot be dropped (UNIV-P4-FEEDBACK §212, §216)
+#audit_clean
+  NoUnitSharp.no_unit_sharp
+  NoUnitSharp.sharp_arrival
+  NoUnitSharp.unit_no_I
+
+/-- info: 'NoUnitSharp.no_unit_sharp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoUnitSharp.no_unit_sharp
+
+/-- info: 'NoUnitSharp.sharp_arrival' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoUnitSharp.sharp_arrival
+
+/-- info: 'NoUnitSharp.unit_no_I' does not depend on any axioms -/
+#guard_msgs in #print axioms NoUnitSharp.unit_no_I
