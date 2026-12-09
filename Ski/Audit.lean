@@ -9008,7 +9008,7 @@ open Ski.Audit
 /-- info: 'TakeUnits.sizes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TakeUnits.sizes
 
--- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower (UNIV-P4-FEEDBACK §179, §180)
+-- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower; take and add in any order; the walk on en with a state (UNIV-P4-FEEDBACK §179, §180, §181, §183)
 #audit_clean
   PausedCounter.un
   PausedCounter.tw
@@ -9046,6 +9046,37 @@ open Ski.Audit
   PausedCounter.at_call_pure
   PausedCounter.closed
   PausedCounter.sizes
+  PausedCounter.Num
+  PausedCounter.fire_zero_run
+  PausedCounter.fire_succ_run
+  PausedCounter.fire_zero
+  PausedCounter.fire_succ
+  PausedCounter.Op
+  PausedCounter.prog
+  PausedCounter.add_rule
+  PausedCounter.take_zero
+  PausedCounter.take_succ
+  PausedCounter.out
+  PausedCounter.Ends
+  PausedCounter.Ends.pre
+  PausedCounter.any_order_run
+  PausedCounter.any_order
+  PausedCounter.any_order_first
+  PausedCounter.er_prog
+  PausedCounter.Num.er
+  PausedCounter.any_order_image
+  PausedCounter.jk
+  PausedCounter.en_state_run
+  PausedCounter.cv_run
+  PausedCounter.en_state
+  PausedCounter.cv_resumes
+  PausedCounter.B_add
+  PausedCounter.Sy.unit
+  PausedCounter.Sy.baked
+  PausedCounter.Sy.baked_at
+  PausedCounter.baked
+  PausedCounter.baked_pure
+  PausedCounter.baked_at
 
 /-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
 #guard_msgs in #print axioms PausedCounter.fire
@@ -9082,3 +9113,36 @@ open Ski.Audit
 
 /-- info: 'PausedCounter.sizes' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PausedCounter.sizes
+
+/-- info: 'PausedCounter.fire_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.fire_zero
+
+/-- info: 'PausedCounter.fire_succ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.fire_succ
+
+/-- info: 'PausedCounter.add_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.add_rule
+
+/-- info: 'PausedCounter.any_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.any_order
+
+/-- info: 'PausedCounter.any_order_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.any_order_first
+
+/-- info: 'PausedCounter.any_order_image' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.any_order_image
+
+/-- info: 'PausedCounter.en_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.en_state
+
+/-- info: 'PausedCounter.cv_resumes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.cv_resumes
+
+/-- info: 'PausedCounter.baked' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked
+
+/-- info: 'PausedCounter.baked_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked_pure
+
+/-- info: 'PausedCounter.baked_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked_at

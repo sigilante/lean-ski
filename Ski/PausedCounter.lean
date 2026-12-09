@@ -2,9 +2,9 @@ import Ski.TakeUnits
 open Term HnfS
 
 /-!
-# The paused counter: a unit that hands its rest to the visitor (UNIV-P4-FEEDBACK §179, §180)
+# The paused counter: a unit that hands its rest to the visitor (UNIV-P4-FEEDBACK §179, §180, §181, §183)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §179, §180; `notes/checks/univ/fb232_unbaked.py` (own check, `b`, `m ≤ 6`).
+Notes: `notes/UNIV-P4-FEEDBACK.md` §179, §180, §181, §183; `notes/checks/univ/fb232_unbaked.py` (own check, `b`, `m ≤ 6`), `fb233_anyorder.py` (all programs of length up to 7), `fb234_baked.py` (`b ≤ 6`).
 
 The unit is `un P = T3 (S P)`, 5 leaves on any `P`; `tw e b` is `b` units on `e`.  Everything below holds for ALL terms in the places of the letters, with the exact number of head steps, and under any further arguments, which stay at the end of the stack.
 
@@ -15,14 +15,20 @@ The unit is `un P = T3 (S P)`, 5 leaves on any `P`; `tw e b` is `b` units on `e`
 * **THE WALK** (`walk`): `st σ M m` is `m` layers `S σ (S ·)` on `M`.  With the mark `K` in the place of `σ` and `sg = S S S` as its text: in the run of `tw e b (st K M m) z` the text is called exactly `b` times and then `e` is at the head, after `9 b - 1` steps, if `1 ≤ b ≤ m`; it is called `m` times and then `M` is at the head, after `9 m + 4` steps, if `m < b`.
   (For `b = 0` the term is `e (st K M m) z` itself.)  With the exit `I` and `1 ≤ b ≤ m` no marked run from the start has more calls or more steps (`walk_all`).  The same number of steps with `sg` itself in the place of `σ` (`walk_pure`).
 * **At every call** (`at_call`): call `k` of the text, `1 ≤ k ≤ b, m`, is after `5 + 9 (k - 1)` steps, on `c = S (tw e (b - k)) v`, the paused rest, as first argument and on `S (st K M (m - k)) c`, the next visitor, as second.  The unmarked run is there at the same step (`at_call_pure`).
+* **Counters** (`Num`, §181): `Num Z n h N` holds for the bottom `Z` (count 0), for `un N` (one more) and for every handle `S N a`, `a` ANY term (the same count); `h` is the number of handles above the top unit.  Fired by any `v`, a counter of count 0 brings `Z` to the head with `v` as first argument, in `h` steps (`fire_zero`; no further argument is needed); a counter of count `n + 1`, with one further argument, brings `v` to the head with a counter of count `n` as first argument, in `h + 4` steps (`fire_succ`).
+* **TAKE AND ADD IN ANY ORDER** (`any_order`): a program `prog M w` is a list `w` of letters on `M`: `add` is `U S (U T3 ·)` (`add_rule`, 4 steps), `take` is the unit `un ·` itself.  Run on a counter of count `c` and one further argument: if some take meets count 0, `Z` comes to the head with first argument `S (prog M rest) N'`, `rest` the program after that take and `N'` a counter of count 0; otherwise `M` comes to the head with a counter of the last count as first argument (`out w c` says which).  For all `Z`, `M`, `w`, by induction.
+  One take costs `h + 4` steps on an empty counter and `h + 9` otherwise (`take_zero`, `take_succ`).  With marks for `Z`, `M` no mark is at the head before (`any_order_first`), and the run for any `Z`, `M` is the marked run with them put for the marks (`any_order_image`).
+* **THE WALK ON `en` WITH A STATE** (`baked`, §183): `B q₀ b` is `b` units `CounterTransfer.en` on `q₀`; the walker is `S S`; the state is the argument after it.  `en q (S S) t` brings `t` to the head in 10 steps, on `J` and on the paused rest `q (S S) t J` (`en_state`); the state `cv x`, any `x`, resumes its second argument in 5 steps (`cv_resumes`).  With the mark `K` as the state and `cv x` as its text: exactly `b` calls, and `q₀` at the head, on `S S` and `K`, after exactly `15 b` steps; call `k` is after `10 + 15 (k - 1)` steps, on `J` and on `B q₀ (b - k) (S S) K J` (`baked_at`).  The same steps with `cv x` itself (`baked_pure`).
 * **Closed** (`closed`, `sizes`): over `S` if the parameters are; `un` adds 5 leaves, a layer of `st` adds 2 leaves and the text (the two `S` of `S σ (S ·)`), 5 leaves with the text `sg`.
 
 **What this is not.**
 * The program `st σ M m` has one copy of the text per unit, and it is used up, like `tps` in `TakeUnits`.  No fixed program that reproduces itself along the walk is built.
-* Nothing is said about writing units on a handle, about a zero test, a loop, a machine or universality.
+* Nothing is said about a loop, a machine or universality.  In `cancel` and `walk` nothing is written on a handle and nothing is tested.  `any_order` writes units on any counter, also on a handle, and it tells an empty counter in one way only: `Z` comes to the head instead of `M`.
 * The exit `e` and the bottom `M` (and `k` in `cancel`) are arbitrary terms.  Nothing is said about what they do, and the counts are up to their first arrival at the head.  If `e` or `k` is itself a term with head `S`, "at the head" says only that the term has this form after that many steps.
 * What stands behind the first argument of the head (in `at_call`: behind the second) is not described; it is the list `l`, which grows with the run.  `v` and `h` are not described either.
 * The text `sg` is the one text for which the walk is proved.  For any other term in the place of `σ` only the first arrival is given (`walk_first`, `walk_next`).
+* Programs `prog M w` are straight lines and are used up.  `Z` and `M` are arbitrary terms, and nothing is said about what they do; the run of `any_order` is up to their first arrival at the head.  The number of steps of `any_order` is not given (it depends on the handles in the counters; only the single rules have exact numbers).  The counter that `M` or `Z` gets is described by `Num` only.  No fixed program, no loop, no second counter, no machine.
+* In `baked` the state is given ONCE and is the state at every unit: `en` bakes it into the rest; there is no new state per unit.  The walker is `S S`; nothing is shown for a walker `cv w`.  The only state texts are `cv x`.  Nothing is said about what `q₀` does.
 * `K` and `I` are marks: `step?` has rules for them, and runs in the sense of `Hd` stop there.
 -/
 
@@ -152,29 +158,29 @@ theorem run_apps {C : Term} {q n : Nat} {t v : Term} (h : Run C q n t v) (r : Li
   induction h with
   | hd h => exact .hd (h.apps r)
   | call h hk _ ih => exact .call (h.apps r) ((ReturnBase.hdK_eq r _).trans hk) (by rw [unl_on]; exact ih)
-/-- What the induction needs of a notion of run with a count of calls; `σ` stands for the text `sg`. -/
-structure Sy (σ : Term) (R : Nat → Nat → Term → Term → Prop) : Prop where
+/-- What the induction needs of a notion of run with a count of calls; `σ` stands for the text `τ`. -/
+structure Sy (σ τ : Term) (R : Nat → Nat → Term → Term → Prop) : Prop where
   hd : ∀ {n t v}, Hd n t v → R 0 n t v
   tr : ∀ {q q' n m t v w}, R q n t v → R q' m v w → R (q + q') (n + m) t w
   ap : ∀ {q n t v}, R q n t v → ∀ r, R q n (on t r) (on v r)
-  call : ∀ r, R 1 0 (on σ r) (on sg r)
+  call : ∀ r, R 1 0 (on σ r) (on τ r)
 section
-variable {σ : Term} {R : Nat → Nat → Term → Term → Prop}
-theorem Sy.to (_ : Sy σ R) {q q' n m t v} (h : R q n t v) (e : q = q') (e' : n = m) : R q' m t v := e ▸ e' ▸ h
-theorem Sy.over (s : Sy σ R) {q n t v} {l : List Term} (h : R q n t (on v l)) (r : List Term) : R q n (on t r) (on v (l ++ r)) := by
+variable {σ τ : Term} {R : Nat → Nat → Term → Term → Prop}
+theorem Sy.to (_ : Sy σ τ R) {q q' n m t v} (h : R q n t v) (e : q = q') (e' : n = m) : R q' m t v := e ▸ e' ▸ h
+theorem Sy.over (s : Sy σ τ R) {q n t v} {l : List Term} (h : R q n t (on v l)) (r : List Term) : R q n (on t r) (on v (l ++ r)) := by
   have h1 := s.ap h r
   rwa [show on (on v l) r = on v (l ++ r) from List.foldl_append.symm] at h1
 /-- The first unit and the first layer: one call, and the rest is resumed with the next visitor, a handle. -/
-theorem Sy.start (s : Sy σ R) (P N z : Term) : ∃ z' l, R 1 8 (un P ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ z) (on (P ⬝ (S ⬝ N ⬝ (S ⬝ P ⬝ (S ⬝ σ ⬝ (S ⬝ N)))) ⬝ z') l) := by
+theorem Sy.start (s : Sy σ sg R) (P N z : Term) : ∃ z' l, R 1 8 (un P ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ z) (on (P ⬝ (S ⬝ N ⬝ (S ⬝ P ⬝ (S ⬝ σ ⬝ (S ⬝ N)))) ⬝ z') l) := by
   obtain ⟨l, h1⟩ := walk_first σ P N z
   have h3 := SameCopy.over (sg_rule P (S ⬝ σ ⬝ (S ⬝ N)) (S ⬝ N ⬝ (S ⬝ P ⬝ (S ⬝ σ ⬝ (S ⬝ N))))) l
   exact ⟨_, _, s.to (s.tr (s.hd h1) (s.tr (s.call _) (s.hd h3))) rfl rfl⟩
 /-- **One unit, one layer, one call**, 9 steps. -/
-theorem Sy.step (s : Sy σ R) (P N h z : Term) : ∃ z' l, R 1 9 (un P ⬝ (S ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ h) ⬝ z) (on (P ⬝ (S ⬝ N ⬝ (S ⬝ P ⬝ (S ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ h))) ⬝ z') l) := by
+theorem Sy.step (s : Sy σ sg R) (P N h z : Term) : ∃ z' l, R 1 9 (un P ⬝ (S ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ h) ⬝ z) (on (P ⬝ (S ⬝ N ⬝ (S ⬝ P ⬝ (S ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ h))) ⬝ z') l) := by
   obtain ⟨l, h1⟩ := walk_next σ P N h z
   have h3 := SameCopy.over (sg_rule P (S ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ h) (S ⬝ N ⬝ (S ⬝ P ⬝ (S ⬝ (S ⬝ σ ⬝ (S ⬝ N)) ⬝ h)))) l
   exact ⟨_, _, s.to (s.tr (s.hd h1) (s.tr (s.call _) (s.hd h3))) rfl rfl⟩
-theorem Sy.run (s : Sy σ R) (e M : Term) : ∀ (j b m : Nat) (h z : Term), ∃ h' z' l,
+theorem Sy.run (s : Sy σ sg R) (e M : Term) : ∀ (j b m : Nat) (h z : Term), ∃ h' z' l,
     R j (9 * j) (tw e (b + j) ⬝ (S ⬝ st σ M (m + j) ⬝ h) ⬝ z) (on (tw e b ⬝ (S ⬝ st σ M m ⬝ h') ⬝ z') l) := by
   intro j
   induction j with
@@ -185,7 +191,7 @@ theorem Sy.run (s : Sy σ R) (e M : Term) : ∀ (j b m : Nat) (h z : Term), ∃ 
     obtain ⟨h', z', l₂, h2⟩ := ih b m (S ⬝ tw e (b + j) ⬝ (S ⬝ (S ⬝ σ ⬝ (S ⬝ st σ M (m + j))) ⬝ h)) z₁
     exact ⟨h', z', l₂ ++ l₁, s.to (s.tr h1 (s.over h2 l₁)) (by omega) (by omega)⟩
 /-- The walk, for both notions of run. -/
-theorem Sy.walk (s : Sy σ R) (e M z : Term) {b m : Nat} :
+theorem Sy.walk (s : Sy σ sg R) (e M z : Term) {b m : Nat} :
     (1 ≤ b → b ≤ m → ∃ h l, ∀ r, R b (9 * b - 1) (on (tw e b ⬝ st σ M m ⬝ z) r) (on (e ⬝ (S ⬝ st σ M (m - b) ⬝ h)) (l ++ r))) ∧
     (m < b → ∃ v l, ∀ r, R m (9 * m + 4) (on (tw e b ⬝ st σ M m ⬝ z) r) (on (M ⬝ (S ⬝ tw e (b - m - 1) ⬝ v)) (l ++ r))) := by
   constructor
@@ -219,7 +225,7 @@ theorem Sy.walk (s : Sy σ R) (e M z : Term) {b m : Nat} :
       rw [show d + 1 + i + 1 - (i + 1) - 1 = d by omega]
       exact ⟨_, _, fun r => s.over h3 r⟩
 /-- Call `j + 1`: after `j` calls and `5 + 9 j` steps `σ` is at the head, on the paused rest and on the next visitor. -/
-theorem Sy.at_call (s : Sy σ R) (e M z : Term) (j b m : Nat) : ∃ v l, ∀ r, R j (5 + 9 * j) (on (tw e (b + 1 + j) ⬝ st σ M (m + 1 + j) ⬝ z) r)
+theorem Sy.at_call (s : Sy σ sg R) (e M z : Term) (j b m : Nat) : ∃ v l, ∀ r, R j (5 + 9 * j) (on (tw e (b + 1 + j) ⬝ st σ M (m + 1 + j) ⬝ z) r)
     (on σ ((S ⬝ tw e b ⬝ v) :: (S ⬝ st σ M m ⬝ (S ⬝ tw e b ⬝ v)) :: (l ++ r))) := by
   cases j with
   | zero =>
@@ -235,18 +241,18 @@ theorem Sy.at_call (s : Sy σ R) (e M z : Term) (j b m : Nat) : ∃ v l, ∀ r, 
     exact ⟨_, _, fun r => s.over h3 r⟩
 end
 /-- Runs with the mark `K` in the place of the text. -/
-theorem sy_marks : Sy K (Run sg) := ⟨.hd, fun h h' => CounterTransfer.Run.then h h', run_apps, CounterTransfer.one⟩
+theorem sy_marks (τ : Term) : Sy K τ (Run τ) := ⟨.hd, fun h h' => CounterTransfer.Run.then h h', run_apps, CounterTransfer.one⟩
 /-- Runs with the text itself; the calls are not counted. -/
-theorem sy_pure : Sy sg (fun _ n t v => Hd n t v) := ⟨fun h => h, Hd.trans, Hd.apps, fun _ => .refl _⟩
+theorem sy_pure (τ : Term) : Sy τ τ (fun _ n t v => Hd n t v) := ⟨fun h => h, Hd.trans, Hd.apps, fun _ => .refl _⟩
 
 /-- **THE WALK**, with the mark `K` in the place of the text of every layer.  `1 ≤ b ≤ m`: the text is called exactly `b` times, then the exit `e` is at the head, called on a handle on the `m - b` layers that are left.  `m < b`: `m` calls, then the bottom `M` is at the head, called on the paused rest, which has `b - m - 1` units. -/
 theorem walk (e M z : Term) {b m : Nat} :
     (1 ≤ b → b ≤ m → ∃ h l, ∀ r, Run sg b (9 * b - 1) (on (tw e b ⬝ st K M m ⬝ z) r) (on (e ⬝ (S ⬝ st K M (m - b) ⬝ h)) (l ++ r))) ∧
-    (m < b → ∃ v l, ∀ r, Run sg m (9 * m + 4) (on (tw e b ⬝ st K M m ⬝ z) r) (on (M ⬝ (S ⬝ tw e (b - m - 1) ⬝ v)) (l ++ r))) := sy_marks.walk e M z
+    (m < b → ∃ v l, ∀ r, Run sg m (9 * m + 4) (on (tw e b ⬝ st K M m ⬝ z) r) (on (M ⬝ (S ⬝ tw e (b - m - 1) ⬝ v)) (l ++ r))) := (sy_marks sg).walk e M z
 /-- The same run with the text `sg` in every layer: the same numbers of steps. -/
 theorem walk_pure (e M z : Term) {b m : Nat} :
     (1 ≤ b → b ≤ m → ∃ h l, ∀ r, Hd (9 * b - 1) (on (tw e b ⬝ st sg M m ⬝ z) r) (on (e ⬝ (S ⬝ st sg M (m - b) ⬝ h)) (l ++ r))) ∧
-    (m < b → ∃ v l, ∀ r, Hd (9 * m + 4) (on (tw e b ⬝ st sg M m ⬝ z) r) (on (M ⬝ (S ⬝ tw e (b - m - 1) ⬝ v)) (l ++ r))) := sy_pure.walk e M z
+    (m < b → ∃ v l, ∀ r, Hd (9 * m + 4) (on (tw e b ⬝ st sg M m ⬝ z) r) (on (M ⬝ (S ⬝ tw e (b - m - 1) ⬝ v)) (l ++ r))) := (sy_pure sg).walk e M z
 /-- With the inert exit `I` these are all the calls and all the steps: no marked run from the start has more. -/
 theorem walk_all (M z : Term) {b m : Nat} (hb : 1 ≤ b) (hm : b ≤ m) {q n : Nat} {v : Term} (h : Run sg q n (tw I b ⬝ st K M m ⬝ z) v) : q ≤ b ∧ n ≤ 9 * b - 1 := by
   obtain ⟨x, l, h1⟩ := (walk I M z).1 hb hm
@@ -258,7 +264,7 @@ theorem at_call (e M z : Term) {k b m : Nat} (hk : 1 ≤ k) (hb : k ≤ b) (hm :
   obtain ⟨b', rfl⟩ : ∃ b', b = b' + 1 + j := ⟨b - (j + 1), by omega⟩
   obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 + j := ⟨m - (j + 1), by omega⟩
   rw [show j + 1 - 1 = j by omega, show b' + 1 + j - (j + 1) = b' by omega, show m' + 1 + j - (j + 1) = m' by omega]
-  exact sy_marks.at_call e M z j b' m'
+  exact (sy_marks sg).at_call e M z j b' m'
 /-- The run with the text itself is at the same place after the same number of steps. -/
 theorem at_call_pure (e M z : Term) {k b m : Nat} (hk : 1 ≤ k) (hb : k ≤ b) (hm : k ≤ m) : ∃ v l, ∀ r, Hd (5 + 9 * (k - 1)) (on (tw e b ⬝ st sg M m ⬝ z) r)
     (on sg ((S ⬝ tw e (b - k) ⬝ v) :: (S ⬝ st sg M (m - k) ⬝ (S ⬝ tw e (b - k) ⬝ v)) :: (l ++ r))) := by
@@ -266,7 +272,7 @@ theorem at_call_pure (e M z : Term) {k b m : Nat} (hk : 1 ≤ k) (hb : k ≤ b) 
   obtain ⟨b', rfl⟩ : ∃ b', b = b' + 1 + j := ⟨b - (j + 1), by omega⟩
   obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 + j := ⟨m - (j + 1), by omega⟩
   rw [show j + 1 - 1 = j by omega, show b' + 1 + j - (j + 1) = b' by omega, show m' + 1 + j - (j + 1) = m' by omega]
-  exact sy_pure.at_call e M z j b' m'
+  exact (sy_pure sg).at_call e M z j b' m'
 
 /-! ## Closed terms and sizes -/
 
@@ -292,4 +298,193 @@ theorem sizes (P e σ M : Term) : sz sg = 3 ∧ sz (un P) = 5 + sz P ∧ (∀ b,
   · induction n with
     | zero => simp only [st]; omega
     | succ n ih => rw [hs, ih]; show 2 + 3 + _ = _; omega
+
+/-! ## Take and add in any order (§181) -/
+
+/-- **Counters** on the bottom `Z`.  `Num Z n h N`: `N` has count `n`, under `h` handles above its top unit (above `Z`, if `n = 0`).  A handle `S N a`, for ANY `a`, has the count of `N`. -/
+inductive Num (Z : Term) : Nat → Nat → Term → Prop
+  | zero : Num Z 0 0 Z
+  | unit {n h N} : Num Z n h N → Num Z (n + 1) 0 (un N)
+  | hand {n h N} (a : Term) : Num Z n h N → Num Z n (h + 1) (S ⬝ N ⬝ a)
+theorem fire_zero_run {Z N : Term} {n h : Nat} (hN : Num Z n h N) : n = 0 → ∀ v, ∃ l, Hd h (N ⬝ v) (on (Z ⬝ v) l) := by
+  induction hN with
+  | zero => exact fun _ v => ⟨[], .refl _⟩
+  | unit _ _ => exact fun e => absurd e (Nat.succ_ne_zero _)
+  | hand a _ ih =>
+    intro e v
+    obtain ⟨l, h1⟩ := ih e v
+    exact ⟨l ++ [a ⬝ v], ((resume _ a v []).trans (over h1 [a ⬝ v])).cast (by omega)⟩
+theorem fire_succ_run {Z N : Term} {m h : Nat} (hN : Num Z m h N) : ∀ n, m = n + 1 → ∀ v d, ∃ N' h' l, Num Z n h' N' ∧ Hd (h + 4) (N ⬝ v ⬝ d) (on (v ⬝ N') l) := by
+  induction hN with
+  | zero => exact fun n e => absurd e.symm (Nat.succ_ne_zero n)
+  | @unit n₀ h₀ N₀ hN₀ _ =>
+    intro n e v d
+    obtain rfl : n₀ = n := Nat.succ.inj e
+    exact ⟨S ⬝ N₀ ⬝ v, h₀ + 1, [d, _], .hand v hN₀, (fire N₀ v d []).cast (by omega)⟩
+  | hand a _ ih =>
+    intro n e v d
+    obtain ⟨N', h', l, hN', h1⟩ := ih n e v (a ⬝ v)
+    exact ⟨N', h', l ++ [d], hN', ((resume _ a v [d]).trans (over h1 [d])).cast (by omega)⟩
+/-- **An empty counter gives the visitor to the bottom**: `Z` is at the head with the visitor `v` as first argument, after one step for each handle. -/
+theorem fire_zero {Z N : Term} {h : Nat} (hN : Num Z 0 h N) (v : Term) : ∃ l, ∀ r, Hd h (on (N ⬝ v) r) (on (Z ⬝ v) (l ++ r)) :=
+  let ⟨l, h1⟩ := fire_zero_run hN rfl v; ⟨l, fun r => over h1 r⟩
+/-- **A counter that is not empty calls the visitor on a counter with one unit less**, after 4 steps and one for each handle above the top unit; one further argument `d` is needed. -/
+theorem fire_succ {Z N : Term} {n h : Nat} (hN : Num Z (n + 1) h N) (v d : Term) : ∃ N' h' l, Num Z n h' N' ∧ ∀ r, Hd (h + 4) (on (N ⬝ v ⬝ d) r) (on (v ⬝ N') (l ++ r)) :=
+  let ⟨N', h', l, hN', h1⟩ := fire_succ_run hN n rfl v d; ⟨N', h', l, hN', fun r => over h1 r⟩
+
+/-- The two letters of a program. -/
+inductive Op
+  | add
+  | take
+/-- **Programs**: a straight line of letters, then `M`.  `add` is two writers of the library, `take` is the unit itself. -/
+def prog (M : Term) : List Op → Term
+  | [] => M
+  | .add :: w => RaceRound.U S (RaceRound.U T3 (prog M w))
+  | .take :: w => un (prog M w)
+/-- **Add**: `X` is called on the counter with one unit more. -/
+theorem add_rule (X N : Term) (r : List Term) : Hd 4 (on (RaceRound.U S (RaceRound.U T3 X) ⬝ N) r) (on (X ⬝ un N ⬝ (S ⬝ N ⬝ un N) ⬝ (N ⬝ (S ⬝ N))) r) :=
+  (Hd.of_runH rfl : Hd 4 (RaceRound.U S (RaceRound.U T3 X) ⬝ N) _).apps r
+/-- **Take from an empty counter**: the bottom gets the rest of the program and the counter, as one handle. -/
+theorem take_zero {Z N : Term} {h : Nat} (P : Term) (hN : Num Z 0 h N) (d : Term) : ∃ l, Hd (h + 4) (un P ⬝ N ⬝ d) (on (Z ⬝ (S ⬝ P ⬝ N)) l) := by
+  obtain ⟨l, h1⟩ := fire_zero_run hN rfl (S ⬝ P ⬝ N)
+  exact ⟨l ++ [d, _], ((fire P N d []).trans (over h1 [d, _])).cast (by omega)⟩
+/-- **Take**: the rest of the program is called on a counter with one unit less. -/
+theorem take_succ {Z N : Term} {n h : Nat} (P : Term) (hN : Num Z (n + 1) h N) (d : Term) : ∃ N' h' d' l, Num Z n h' N' ∧ Hd (h + 9) (un P ⬝ N ⬝ d) (on (P ⬝ N' ⬝ d') l) := by
+  obtain ⟨N', h', l, hN', h1⟩ := fire_succ_run hN n rfl (S ⬝ P ⬝ N) d
+  exact ⟨N', h', N ⬝ N', l ++ [_], hN',
+    (((fire P N d []).trans (over h1 [S ⬝ P ⬝ N ⬝ (N ⬝ (S ⬝ P ⬝ N)) ⬝ d])).trans (resume P N N' _)).cast (by omega)⟩
+/-- What a program does to a count: the rest of the program after the first take that meets count 0, or else the last count. -/
+def out : List Op → Nat → List Op ⊕ Nat
+  | [], c => .inr c
+  | .add :: w, c => out w (c + 1)
+  | .take :: w, 0 => .inl w
+  | .take :: w, c + 1 => out w c
+/-- How the run from `t` ends. -/
+def Ends (Z M t : Term) : List Op ⊕ Nat → Prop
+  | .inl rest => ∃ N' h' k l, Num Z 0 h' N' ∧ Hd k t (on (Z ⬝ (S ⬝ prog M rest ⬝ N')) l)
+  | .inr c => ∃ N' h' k l, Num Z c h' N' ∧ Hd k t (on (M ⬝ N') l)
+theorem Ends.pre {Z M t t' : Term} {o : List Op ⊕ Nat} {j : Nat} {l₀ : List Term} (h : Hd j t (on t' l₀)) (g : Ends Z M t' o) : Ends Z M t o := by
+  cases o with
+  | inl rest => obtain ⟨N', h', k, l, hN, hk⟩ := g; exact ⟨N', h', j + k, l ++ l₀, hN, h.trans (over hk l₀)⟩
+  | inr c => obtain ⟨N', h', k, l, hN, hk⟩ := g; exact ⟨N', h', j + k, l ++ l₀, hN, h.trans (over hk l₀)⟩
+theorem any_order_run (Z M : Term) : ∀ (w : List Op) {c h : Nat} {N : Term}, Num Z c h N → ∀ d, Ends Z M (prog M w ⬝ N ⬝ d) (out w c) := by
+  intro w
+  induction w with
+  | nil =>
+    intro c h N hN d
+    show ∃ N' h' k l, Num Z c h' N' ∧ Hd k (M ⬝ N ⬝ d) (on (M ⬝ N') l)
+    exact ⟨N, h, 0, [d], hN, .refl _⟩
+  | cons o w ih =>
+    intro c h N hN d
+    cases o with
+    | add =>
+      have h1 : Hd 4 (prog M (.add :: w) ⬝ N ⬝ d) (on (prog M w ⬝ un N ⬝ (S ⬝ N ⬝ un N)) [N ⬝ (S ⬝ N), d]) := add_rule (prog M w) N [d]
+      exact Ends.pre h1 (ih (.unit hN) _)
+    | take =>
+      cases c with
+      | zero =>
+        obtain ⟨l, h1⟩ := take_zero (prog M w) hN d
+        show ∃ N' h' k l, Num Z 0 h' N' ∧ Hd k (un (prog M w) ⬝ N ⬝ d) (on (Z ⬝ (S ⬝ prog M w ⬝ N')) l)
+        exact ⟨N, h, _, l, hN, h1⟩
+      | succ c =>
+        obtain ⟨N', h', d', l, hN', h1⟩ := take_succ (prog M w) hN d
+        exact Ends.pre (t := prog M (.take :: w) ⬝ N ⬝ d) h1 (ih hN' d')
+/-- **TAKE AND ADD IN ANY ORDER.**  For every program `w`, every counter `N` of count `c` and every further argument `d`: if some take of `w` meets count 0 (`out w c = .inl rest`), the run comes to the bottom `Z` at the head, with first argument the handle `S (prog M rest) N'` on the rest of the program after that take, `N'` a counter of count 0.  Otherwise it comes to `M` at the head, with first argument a counter of the last count.  The number of steps `k` is not given: it depends on the handles in the counters. -/
+theorem any_order (Z M : Term) (w : List Op) {c h : Nat} {N : Term} (hN : Num Z c h N) (d : Term) :
+    (∀ rest, out w c = .inl rest → ∃ N' h' k l, Num Z 0 h' N' ∧ ∀ r, Hd k (on (prog M w ⬝ N ⬝ d) r) (on (Z ⬝ (S ⬝ prog M rest ⬝ N')) (l ++ r))) ∧
+    (∀ c', out w c = .inr c' → ∃ N' h' k l, Num Z c' h' N' ∧ ∀ r, Hd k (on (prog M w ⬝ N ⬝ d) r) (on (M ⬝ N') (l ++ r))) := by
+  have g := any_order_run Z M w hN d
+  constructor
+  · intro rest e
+    rw [e] at g
+    obtain ⟨N', h', k, l, hN', hk⟩ := g
+    exact ⟨N', h', k, l, hN', fun r => over hk r⟩
+  · intro c' e
+    rw [e] at g
+    obtain ⟨N', h', k, l, hN', hk⟩ := g
+    exact ⟨N', h', k, l, hN', fun r => over hk r⟩
+/-- **Not before.**  With the marks `K` for `Z` and `I` for `M`: the run comes to a term whose head is a mark, after some number `k` of steps; every run from the start has at most `k` steps, and before `k` the head is `S`. -/
+theorem any_order_first (w : List Op) {c h : Nat} {N : Term} (hN : Num K c h N) (d : Term) {n : Nat} {v : Term} (hv : Hd n (prog I w ⬝ N ⬝ d) v) :
+    ∃ k t, Hd k (prog I w ⬝ N ⬝ d) t ∧ hdS t = false ∧ n ≤ k ∧ (n < k → hdS v = true) := by
+  have g := any_order_run K I w hN d
+  cases ho : out w c with
+  | inl rest =>
+    rw [ho] at g
+    obtain ⟨N', h', k, l, -, hk⟩ := g
+    have hs : hdS (on (K ⬝ (S ⬝ prog I rest ⬝ N')) l) = false := (ReturnBase.hdS_eq _ _).trans rfl
+    exact ⟨k, _, hk, hs, first_at hk hs hv⟩
+  | inr c' =>
+    rw [ho] at g
+    obtain ⟨N', h', k, l, -, hk⟩ := g
+    have hs : hdS (on (I ⬝ N') l) = false := (ReturnBase.hdS_eq _ _).trans rfl
+    exact ⟨k, _, hk, hs, first_at hk hs hv⟩
+theorem er_prog (Z M : Term) : ∀ w, er Z M (prog I w) = prog M w
+  | [] => rfl
+  | .add :: w => by
+    show S ⬝ (S ⬝ (S ⬝ (S ⬝ er Z M (prog I w)) ⬝ T3)) ⬝ S = _
+    rw [er_prog Z M w]; rfl
+  | .take :: w => by show T3 ⬝ (S ⬝ er Z M (prog I w)) = _; rw [er_prog Z M w]; rfl
+/-- Counters on the mark `K` become counters on `Z`. -/
+theorem Num.er (Z M : Term) {n h : Nat} {N : Term} (hN : Num K n h N) : Num Z n h (SelfStop.er Z M N) := by
+  induction hN with
+  | zero => exact .zero
+  | unit _ ih => exact .unit ih
+  | hand a _ ih => exact .hand (SelfStop.er Z M a) ih
+/-- **The marked run is the run for any `Z`, `M`**: put `Z` for `K` and `M` for `I` everywhere; the same steps. -/
+theorem any_order_image (Z M : Term) (w : List Op) (N d : Term) {n : Nat} {v : Term} (h : Hd n (prog I w ⬝ N ⬝ d) v) : Hd n (prog M w ⬝ er Z M N ⬝ er Z M d) (er Z M v) := by
+  have h1 := er_hd (C := Z) M h
+  have e1 : er Z M (prog I w ⬝ N ⬝ d) = er Z M (prog I w) ⬝ er Z M N ⬝ er Z M d := rfl
+  rw [e1, er_prog] at h1
+  exact h1
+
+/-! ## The unit `en` with the walker `S S` and the state as an argument (§183) -/
+
+/-- The entry that the walker `S S` leaves at a unit `en` on `q`, with the state `t`. -/
+def jk (q t : Term) : Term := q ⬝ (S ⬝ S) ⬝ (S ⬝ S ⬝ (q ⬝ (S ⬝ S))) ⬝ t
+theorem en_state_run (q t : Term) : ∃ e, Hd 10 (CounterTransfer.en ⬝ q ⬝ (S ⬝ S) ⬝ t) (on t [jk q t, q ⬝ (S ⬝ S) ⬝ t ⬝ jk q t, e]) := ⟨_, .of_runH rfl⟩
+theorem cv_run (x J R : Term) : ∃ l, Hd 5 (LastingPair.cv x ⬝ J ⬝ R) (on R l) := ⟨[_, _, _], .of_runH rfl⟩
+/-- **The state comes to the head** at a unit `en`, for all `q`, `t`: its first argument is `J = jk q t`, its second is the paused rest `q (S S) t J`, the walk on `q` with the same state. -/
+theorem en_state (q t : Term) : ∃ e, ∀ r, Hd 10 (on (CounterTransfer.en ⬝ q ⬝ (S ⬝ S) ⬝ t) r) (on (t ⬝ jk q t ⬝ (q ⬝ (S ⬝ S) ⬝ t ⬝ jk q t)) (e :: r)) :=
+  let ⟨e, h⟩ := en_state_run q t; ⟨e, fun r => over h r⟩
+/-- **The state `cv x` resumes its second argument**, for all terms. -/
+theorem cv_resumes (x J R : Term) : ∃ l, ∀ r, Hd 5 (on (LastingPair.cv x ⬝ J ⬝ R) r) (on R (l ++ r)) :=
+  let ⟨l, h⟩ := cv_run x J R; ⟨l, fun r => over h r⟩
+theorem B_add (q : Term) (a : Nat) : ∀ j, CounterTransfer.B (CounterTransfer.B q a) j = CounterTransfer.B q (a + j)
+  | 0 => rfl
+  | j + 1 => congrArg (CounterTransfer.en ⬝ ·) (B_add q a j)
+/-- One unit: one call of the state, 15 steps, and the same walk on what is below. -/
+theorem Sy.unit {σ x : Term} {R : Nat → Nat → Term → Term → Prop} (s : Sy σ (LastingPair.cv x) R) (q : Term) : ∃ l, R 1 15 (CounterTransfer.en ⬝ q ⬝ (S ⬝ S) ⬝ σ) (on (q ⬝ (S ⬝ S) ⬝ σ) l) := by
+  obtain ⟨e, h1⟩ := en_state_run q σ
+  obtain ⟨l, h2⟩ := cv_run x (jk q σ) (q ⬝ (S ⬝ S) ⬝ σ ⬝ jk q σ)
+  have h3 : Hd 5 (on (LastingPair.cv x) [jk q σ, q ⬝ (S ⬝ S) ⬝ σ ⬝ jk q σ, e]) (on (q ⬝ (S ⬝ S) ⬝ σ) (jk q σ :: (l ++ [e]))) := SameCopy.over h2 [e]
+  exact ⟨_, s.to (s.tr (s.hd h1) (s.tr (s.call _) (s.hd h3))) rfl rfl⟩
+theorem Sy.baked {σ x : Term} {R : Nat → Nat → Term → Term → Prop} (s : Sy σ (LastingPair.cv x) R) (q₀ : Term) : ∀ b, ∃ l, R b (15 * b) (CounterTransfer.B q₀ b ⬝ (S ⬝ S) ⬝ σ) (on (q₀ ⬝ (S ⬝ S) ⬝ σ) l) := by
+  intro b
+  induction b with
+  | zero => exact ⟨[], s.hd (.refl _)⟩
+  | succ b ih =>
+    obtain ⟨l₁, h1⟩ := s.unit (CounterTransfer.B q₀ b)
+    obtain ⟨l₂, h2⟩ := ih
+    exact ⟨l₂ ++ l₁, s.to (s.tr h1 (s.over h2 l₁)) (by omega) (by omega)⟩
+theorem Sy.baked_at {σ x : Term} {R : Nat → Nat → Term → Term → Prop} (s : Sy σ (LastingPair.cv x) R) (q₀ : Term) (j b : Nat) : ∃ l,
+    R j (10 + 15 * j) (CounterTransfer.B q₀ (b + 1 + j) ⬝ (S ⬝ S) ⬝ σ)
+      (on σ (jk (CounterTransfer.B q₀ b) σ :: (CounterTransfer.B q₀ b ⬝ (S ⬝ S) ⬝ σ ⬝ jk (CounterTransfer.B q₀ b) σ) :: l)) := by
+  obtain ⟨l₁, h1⟩ := s.baked (CounterTransfer.B q₀ (b + 1)) j
+  rw [B_add] at h1
+  obtain ⟨e, h2⟩ := en_state_run (CounterTransfer.B q₀ b) σ
+  exact ⟨e :: l₁, s.to (s.tr h1 (s.hd (SameCopy.over h2 l₁))) (by omega) (by omega)⟩
+/-- **THE WALK ON `en` WITH A STATE.**  `K` marks the state, given once as an argument after the walker `S S`; its text is `cv x`, for any `x`.  From `b` units on `q₀` the text is called exactly `b` times, and after exactly `15 b` steps `q₀` is at the head, on the walker and the state. -/
+theorem baked (q₀ x : Term) (b : Nat) : ∃ l, ∀ r, Run (LastingPair.cv x) b (15 * b) (on (CounterTransfer.B q₀ b ⬝ (S ⬝ S) ⬝ K) r) (on (q₀ ⬝ (S ⬝ S) ⬝ K) (l ++ r)) :=
+  let ⟨l, h⟩ := (sy_marks (LastingPair.cv x)).baked q₀ b; ⟨l, fun r => (sy_marks _).over h r⟩
+/-- The same run with the text `cv x` itself as the state. -/
+theorem baked_pure (q₀ x : Term) (b : Nat) : ∃ l, ∀ r, Hd (15 * b) (on (CounterTransfer.B q₀ b ⬝ (S ⬝ S) ⬝ LastingPair.cv x) r) (on (q₀ ⬝ (S ⬝ S) ⬝ LastingPair.cv x) (l ++ r)) :=
+  let ⟨l, h⟩ := (sy_pure (LastingPair.cv x)).baked q₀ b; ⟨l, fun r => over h r⟩
+/-- **AT EVERY CALL.**  Call `k` of the state comes after `k - 1` calls and `10 + 15 (k - 1)` steps; its first argument is `J = jk (B q₀ (b - k)) K` and its second is the paused rest `B q₀ (b - k) (S S) K J`, with the same `J`. -/
+theorem baked_at (q₀ x : Term) {k b : Nat} (hk : 1 ≤ k) (hb : k ≤ b) : ∃ l, ∀ r, Run (LastingPair.cv x) (k - 1) (10 + 15 * (k - 1)) (on (CounterTransfer.B q₀ b ⬝ (S ⬝ S) ⬝ K) r)
+    (on K (jk (CounterTransfer.B q₀ (b - k)) K :: (CounterTransfer.B q₀ (b - k) ⬝ (S ⬝ S) ⬝ K ⬝ jk (CounterTransfer.B q₀ (b - k)) K) :: (l ++ r))) := by
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  obtain ⟨b', rfl⟩ : ∃ b', b = b' + 1 + j := ⟨b - (j + 1), by omega⟩
+  rw [show j + 1 - 1 = j by omega, show b' + 1 + j - (j + 1) = b' by omega]
+  obtain ⟨l, h⟩ := (sy_marks (LastingPair.cv x)).baked_at q₀ j b'
+  exact ⟨l, fun r => (sy_marks _).over h r⟩
 end PausedCounter
