@@ -258,6 +258,7 @@ import Ski.MoveLoop
 import Ski.StallLaw
 import Ski.FirstArrival
 import Ski.MoveStep
+import Ski.MoveData
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

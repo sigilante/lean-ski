@@ -450,6 +450,7 @@ import Ski.MoveLoop
 import Ski.StallLaw
 import Ski.FirstArrival
 import Ski.MoveStep
+import Ski.MoveData
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11056,3 +11057,40 @@ open Ski.Audit
 
 /-- info: 'MoveStep.bottom_cc' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms MoveStep.bottom_cc
+
+-- MoveData: program with a data entry; the move NOT reached; the late law; two failed designs pinned (UNIV-P4-FEEDBACK §277)
+#audit_clean
+  MoveData.mv
+  MoveData.req
+  MoveData.Late
+  MoveData.occ
+  MoveData.Lch
+  MoveData.req_le
+  MoveData.late_ton
+  MoveData.lch_le
+  MoveData.late_step
+  MoveData.late_run
+  MoveData.late_closed
+  MoveData.lch_xs
+  MoveData.late_init
+  MoveData.occ_of_mv
+  MoveData.late_args
+  MoveData.ev
+  MoveData.data_take
+  MoveData.data_first
+  MoveData.ct
+  MoveData.cc_layer
+  MoveData.cc_walk
+  MoveData.relay_data
+
+/-- info: 'MoveData.late_args' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveData.late_args
+
+/-- info: 'MoveData.data_take' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveData.data_take
+
+/-- info: 'MoveData.cc_walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveData.cc_walk
+
+/-- info: 'MoveData.relay_data' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveData.relay_data
