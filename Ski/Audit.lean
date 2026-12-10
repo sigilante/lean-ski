@@ -443,6 +443,7 @@ import Ski.OrderLaw
 import Ski.WalkWrite
 import Ski.JoinLoop
 import Ski.JoinText
+import Ski.ReaderCompare
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10759,3 +10760,47 @@ open Ski.Audit
 
 /-- info: 'JoinText.idle_same' depends on axioms: [propext] -/
 #guard_msgs in #print axioms JoinText.idle_same
+
+-- ReaderCompare: the reader is the unbaked unit (rfl); the compare of a reader tower with a unit tower, exact handles and steps; the kept entry drifts 4 places per layer (UNIV-P4-FEEDBACK §258)
+#audit_clean
+  ReaderCompare.rd_eq_un
+  ReaderCompare.rt
+  ReaderCompare.rt_eq
+  ReaderCompare.hh
+  ReaderCompare.r1_take
+  ReaderCompare.r1_unit
+  ReaderCompare.r1_handle
+  ReaderCompare.r1_bottom
+  ReaderCompare.r1_bottom_handle
+  ReaderCompare.walk
+  ReaderCompare.compare_le
+  ReaderCompare.compare_gt
+  ReaderCompare.tw_num
+  ReaderCompare.hh_num
+  ReaderCompare.gt_num
+  ReaderCompare.rd_not_made
+  ReaderCompare.r1_unit_full
+  ReaderCompare.r1_handle_full
+  ReaderCompare.walk_keep
+  ReaderCompare.compare_keep
+
+/-- info: 'ReaderCompare.rd_eq_un' does not depend on any axioms -/
+#guard_msgs in #print axioms ReaderCompare.rd_eq_un
+
+/-- info: 'ReaderCompare.walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.walk
+
+/-- info: 'ReaderCompare.compare_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.compare_le
+
+/-- info: 'ReaderCompare.compare_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.compare_gt
+
+/-- info: 'ReaderCompare.walk_keep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.walk_keep
+
+/-- info: 'ReaderCompare.compare_keep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.compare_keep
+
+/-- info: 'ReaderCompare.rd_not_made' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReaderCompare.rd_not_made
