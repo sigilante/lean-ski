@@ -260,6 +260,7 @@ import Ski.FirstArrival
 import Ski.MoveStep
 import Ski.MoveData
 import Ski.TriDec
+import Ski.FetchLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

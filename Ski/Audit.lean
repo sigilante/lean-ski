@@ -452,6 +452,7 @@ import Ski.FirstArrival
 import Ski.MoveStep
 import Ski.MoveData
 import Ski.TriDec
+import Ski.FetchLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11113,3 +11114,45 @@ open Ski.Audit
 
 /-- info: 'TriDec.sg_item' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TriDec.sg_item
+
+-- FetchLoop: the E = S fetch in the library; the fetch law for every round; the loop NOT reached; two designs pinned (UNIV-P4-FEEDBACK §283)
+#audit_clean
+  FetchLoop.fetch_any
+  FetchLoop.fetch_any_last
+  FetchLoop.fetch_one
+  FetchLoop.fetch_last
+  FetchLoop.s_unit
+  FetchLoop.s_exit
+  FetchLoop.third_entry
+  FetchLoop.fetch_le
+  FetchLoop.fetch_eq
+  FetchLoop.round_fetch
+  FetchLoop.round_fetch_eq
+  FetchLoop.qh
+  FetchLoop.vv
+  FetchLoop.x1
+  FetchLoop.two_fetch
+  FetchLoop.round_two
+  FetchLoop.two_exit
+  FetchLoop.round_two_exit
+  FetchLoop.wb
+  FetchLoop.d2_back
+  FetchLoop.d2_next
+
+/-- info: 'FetchLoop.fetch_any' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FetchLoop.fetch_any
+
+/-- info: 'FetchLoop.fetch_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FetchLoop.fetch_one
+
+/-- info: 'FetchLoop.fetch_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FetchLoop.fetch_le
+
+/-- info: 'FetchLoop.round_fetch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FetchLoop.round_fetch
+
+/-- info: 'FetchLoop.two_fetch' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FetchLoop.two_fetch
+
+/-- info: 'FetchLoop.d2_back' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FetchLoop.d2_back
