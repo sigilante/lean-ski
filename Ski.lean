@@ -254,6 +254,7 @@ import Ski.JoinText
 import Ski.ReaderCompare
 import Ski.WriteCompare
 import Ski.MoveParts
+import Ski.MoveLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

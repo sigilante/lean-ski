@@ -446,6 +446,7 @@ import Ski.JoinText
 import Ski.ReaderCompare
 import Ski.WriteCompare
 import Ski.MoveParts
+import Ski.MoveLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10879,3 +10880,31 @@ open Ski.Audit
 
 /-- info: 'MoveParts.ss_drain' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms MoveParts.ss_drain
+
+-- MoveLoop: the move with units that carry the writer; the un-format input NOT reached (UNIV-P4-FEEDBACK §265)
+#audit_clean
+  MoveLoop.wu
+  MoveLoop.wu_eq_U
+  MoveLoop.wt
+  MoveLoop.mt
+  MoveLoop.round
+  MoveLoop.move_from
+  MoveLoop.move
+  MoveLoop.wt_add
+  MoveLoop.move_at
+  MoveLoop.mt_kt
+  MoveLoop.uu
+  MoveLoop.ut
+  MoveLoop.round_un
+  MoveLoop.move_un_from
+  MoveLoop.move_un
+  MoveLoop.relay
+
+/-- info: 'MoveLoop.move' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveLoop.move
+
+/-- info: 'MoveLoop.move_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveLoop.move_at
+
+/-- info: 'MoveLoop.move_un' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveLoop.move_un
