@@ -10,23 +10,27 @@ the failed designs below are stated exactly and checked by the kernel instead).
 PROVED (pure head steps `Hd`, all terms; the walk for every notion of run `Sy σ S R`, so for the marked run with calls):
 * `take_unit`: a remainder handle `S (un P) a` fired on `x` with `w` comes in 5 steps to `x` on
   `[S P x, a x, J, w]` (`nh`, `tj`): the visitor is handed the new handle first.  `take_empty`: `S M a x w` is `M` on
-  `[x, a x, w]` after 1 step.
-* `walk_rem`: the join walk (`JoinLoop.walk_gen`) with the remainder `h` in the visitor's read-only slot, `V = S σ h`, kept
-  `Y`, over ANY bottom `B`: `k + 1` layers, exactly `k + 1` calls and `6 (k + 1)` steps, to `B` on `[V, Y, h (B V) Y, …]`.
+  `[x, a x, w]` after 1 step (the S rule, for EVERY `M`: "empty" is a reading, not a hypothesis).
+* `walk_rem`: the join walk (`JoinLoop.walk_gen`) with the remainder `h` in the visitor's slot, `V = S σ h` (NOT read-only: `h` is applied at
+  every layer, so the list behind holds `k` more pending firings `h (kt B j V) Y`), kept `Y`, over ANY bottom `B`: `k + 1` layers, exactly `k + 1` calls and `6 (k + 1)` steps, to `B` on `[V, Y, h (B V) Y, …]`.
   `last_layer`: the exact 5 steps of the last layer.
 * `junk_unit`, `junk_empty`: that last junk `h (B V) Y`, once at the head on any `r`: input not empty, 5 steps to `B` on
-  `[V, S P (B V), a (B V), J, Y, r…]` (the take's visitor is `B V`; the new tower `Y` stands at place 4); input empty,
+  `[V, S P (B V), a (B V), J, Y, r…]` (the take's visitor is `B V`; the kept `Y` is the FIFTH entry of `B`); input empty,
   1 step to `M` on `[B V, a (B V), Y, r…]`.
 THE WALL (a reading by hand, NOT a theorem): with `W = h` the bottom `B` is at the head twice with the same first entry
 `V`: after the walk on `[V, Y, J0, …]` (it must bring `J0` to the head) and after the take on `[V, h', a (B V), …]` (it must
 start the next walk and NOT fire `h'` nor bring the third entry up).  A bottom that brings its third entry up does it
-again at the second visit (`a (B V)` = the previous `B V'` on `B V`, which then brings the take's junk up: a second take);
+again at the second visit (unsupported beyond that: `a` is arbitrary in the theorems);
 a bottom that fires its second entry fires `h'`.  The other cases of a bottom were not excluded.
+AFTER REVIEW (hand): what holds is only that for fixed `B`, `V` the index of the FIRST entry to arrive and the step count
+to it are the same at both visits; bottoms whose first arrival is entry 4 or later (at the second visit entry 5 is `Y`),
+and everything after the first arrival, are open.  `J0` need not be brought up by `B` itself.
 FAILED DESIGNS, exact (kernel-checked):
 * `ss_drain`: bottom `S S`, kept `Y = S cc T`: from `B` on `[V, Y, J0, r…]`, 13 steps to the NEW handle at the head on
-  `[a (B V), …]`: a second take follows the first with no walk and no write.
-* `sh_visitor`: `W = S h`: the junk `S h (B V) Y` fires the remainder on the kept `Y`; for `Y` a tower that is `Y` walked
-  with a HANDLE as visitor (6 steps), i.e. `ReaderCompare`'s compare, which uses up one input unit per layer.
+  `[a (B V), …]`: if `P` is a unit a second take STARTS (only the endpoint is stated).  The name says more than the
+  theorem: that the design drains the input is NOT proved (nothing is said after step 13; `a` is arbitrary).
+* `sh_visitor`: `W = S h`: the junk `S h (B V) Y` fires the remainder on the kept `Y`; 6 steps to `Y` on
+  `[S P Y, a Y, J, B V Y, r…]`.  Reading by hand, not stated: for a tower `Y` this begins `ReaderCompare`'s compare.
 WHAT THIS IS NOT.  No loop, no round, no halt from a fixed start, no made tower, no arrival accounting: the move instruction is
 NOT reached.  `B`, `a`, `T`, `Y` are arbitrary; nothing is said after the stated terms; "at the head" means something only
 for heads other than `S`.  Nothing about machines or universality.
@@ -70,7 +74,7 @@ theorem walk_rem (s : Sy σ S R) (B h Y : Term) (k : Nat) : ∃ l,
 end
 
 /-- THE LAST JUNK, input not empty: `S (un P) a (B V) Y` on `r`: 5 steps to `B V` on `[S P (B V), a (B V), J, Y, r…]`:
-the bottom is the visitor of the take, and meets the new handle first and the kept `Y` at place 3. -/
+the bottom is the visitor of the take, and `B V` meets the new handle as first entry and the kept `Y` as fourth. -/
 theorem junk_unit (P a B V Y : Term) (r : List Term) : Hd 5 (on (S ⬝ un P ⬝ a ⬝ (B ⬝ V) ⬝ Y) r)
     (on B (V :: nh P (B ⬝ V) :: a ⬝ (B ⬝ V) :: tj P (B ⬝ V) (a ⬝ (B ⬝ V)) :: Y :: r)) :=
   over (take_unit P a (B ⬝ V) Y) r
@@ -79,7 +83,7 @@ theorem junk_empty (M a B V Y : Term) (r : List Term) : Hd 1 (on (S ⬝ M ⬝ a 
     (on M (B ⬝ V :: a ⬝ (B ⬝ V) :: Y :: r)) := over (take_empty M a (B ⬝ V) Y) r
 
 /-- FAILED DESIGN (bottom `S S`, kept `Y = S cc T`): from the bottom on `[V, Y, J0, r…]` with `J0 = h (B V) Y`,
-`h = S (un P) a`, after 13 steps the NEW handle is fired on `a (B V)`: a second take with no walk and no write. -/
+`h = S (un P) a`, after 13 steps the NEW handle is at the head on `a (B V)`: for `P` a unit a second take starts.  Draining is not proved. -/
 theorem ss_drain (P a V T : Term) (r : List Term) :
     let B := S ⬝ S
     let Y := S ⬝ cc ⬝ T
@@ -91,8 +95,8 @@ theorem ss_drain (P a V T : Term) (r : List Term) :
   intro B Y J0 h'
   exact over (l := []) (.of_runH rfl) r
 
-/-- FAILED DESIGN (`W = S h`): the junk `S h (B V) Y` at the head fires the remainder on the KEPT `Y`; for a tower `Y`
-that is a walk of `Y` with the new handle as visitor (5 + 1 steps to `Y` on `[S P Y, a Y, J, B V Y, r…]`). -/
+/-- FAILED DESIGN (`W = S h`): the junk `S h (B V) Y` at the head fires the remainder on the KEPT `Y`; 5 + 1 steps
+to `Y` on `[S P Y, a Y, J, B V Y, r…]`.  Nothing is stated after that. -/
 theorem sh_visitor (P a B V Y : Term) (r : List Term) : Hd 6 (on (S ⬝ (S ⬝ un P ⬝ a) ⬝ (B ⬝ V) ⬝ Y) r)
     (on Y (nh P Y :: a ⬝ Y :: tj P Y (a ⬝ Y) :: B ⬝ V ⬝ Y :: r)) := over (l := []) (.of_runH rfl) r
 
