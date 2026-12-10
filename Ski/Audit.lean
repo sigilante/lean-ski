@@ -441,6 +441,7 @@ import Ski.GateLaw
 import Ski.KeepWalk
 import Ski.OrderLaw
 import Ski.WalkWrite
+import Ski.JoinLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10597,3 +10598,71 @@ open Ski.Audit
 /-- info: 'WalkWrite.tw_not_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms WalkWrite.tw_not_start
 
+
+-- JoinLoop: round k writes one layer and reads the tower of k layers with one call per layer (text S; the bottom holds the mark once) (UNIV-P4-FEEDBACK §252)
+#audit_clean
+  JoinLoop.rd
+  JoinLoop.wr
+  JoinLoop.bo
+  JoinLoop.tw
+  JoinLoop.vi
+  JoinLoop.write_run
+  JoinLoop.layer_run
+  JoinLoop.text_run
+  JoinLoop.bottom_run
+  JoinLoop.nc
+  JoinLoop.st
+  JoinLoop.layer_gen
+  JoinLoop.walk_gen
+  JoinLoop.arrive_gen
+  JoinLoop.round_gen
+  JoinLoop.lp_gen
+  JoinLoop.at_gen
+  JoinLoop.nc_eq
+  JoinLoop.st_eq
+  JoinLoop.nc_cover
+  JoinLoop.nc_jump
+  JoinLoop.nc_unique
+  JoinLoop.round
+  JoinLoop.join_round
+  JoinLoop.join
+  JoinLoop.join_pure
+  JoinLoop.join_round_pure
+  JoinLoop.join_at
+  JoinLoop.join_endless
+  JoinLoop.join_never
+  JoinLoop.st_gt
+  JoinLoop.pure_endless
+  JoinLoop.join_same
+  JoinLoop.cc_pure
+  JoinLoop.tw_nK
+  JoinLoop.tw_size
+  JoinLoop.marks
+  JoinLoop.tw_not_start
+
+/-- info: 'JoinLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.round
+
+/-- info: 'JoinLoop.join_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join_round
+
+/-- info: 'JoinLoop.join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join
+
+/-- info: 'JoinLoop.join_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join_at
+
+/-- info: 'JoinLoop.join_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join_never
+
+/-- info: 'JoinLoop.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.pure_endless
+
+/-- info: 'JoinLoop.join_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinLoop.join_same
+
+/-- info: 'JoinLoop.marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.marks
+
+/-- info: 'JoinLoop.tw_not_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.tw_not_start
