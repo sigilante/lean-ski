@@ -9,7 +9,10 @@ No script, no search: every run here is a hand design checked by the kernel (`.o
 
 THE FORMAT CHANGE (said plainly).  The input is NOT a tower of `un`-units.  A unit CARRIES THE WRITER `A`:
 `wu A P = S (S P) A` (= `RaceRound.U A P`, `wu_eq_U`; compare `un P = S cc (S P)`).  The input `wt A M n` is `n` such
-units over the exit `M`, so it holds `n` copies of `A`.  The made tower `mt A T k` is `k` layers `A ·` over `T`.
+units over the exit `M`, so it holds at least `n` copies of `A` (one per unit).
+PRIOR CONTENT (after review): `round` is `RaceRound.U_rule`; `move` for the writer `J e` is `SelfCount.add`; `round_un`
+is `PausedCounter.add_rule` (`ut M n` is `prog M` of `n` adds).  New here: the general writer, `move_at`, the exact
+`4 n` and made tower of `move_un`, `mt_kt`, `relay`.  The made tower `mt A T k` is `k` layers `A ·` over `T`.
 There is no visitor and no handle: the input's top unit is at the head and the made tower is its first entry.
 
 PROVED (pure head steps `Hd`, all terms `A`, `M`, `T`, `P`, all lists):
@@ -17,21 +20,23 @@ PROVED (pure head steps `Hd`, all terms `A`, `M`, `T`, `P`, all lists):
   the made tower at entry 1 again, one junk entry inserted at entry 2 (behind the made tower).
 * `move_from`, `move`: the input of `n` units on `[T, l…]` comes in exactly `2 n` steps to `M` on `[mt A T n, l'…]`
   (some `l'`): `M` at the head, the made tower of `n` layers its first entry.  `move_at`: after exactly `2 j` steps the
-  remainder `wt A M m` (input `m + j`) is at the head on `[mt A T j, …]`: every round's state as a term.
+  remainder `wt A M m` (input `m + j`) is at the head on `[mt A T j, …]`: every round's head and first entry (the entries behind
+  are existential).
 * `mt_kt`: with `A = S cc` the made tower is `KeepWalk.kt T n` (the join loop's layers `S cc ·`).
 * THE `un`-MADE VARIANT: units `uu P = wu S (wu T3 P)` (two writers per unit, `S` then `T3`): `round_un` (exactly 4
   steps, `P` on `[un T, S T (un T), T (S T), l…]`), `move_un_from`, `move_un`: `n` units on `[T, l…]`, exactly `4 n`
   steps, `M` on `[tw T n, l'…]`: the made tower is `PausedCounter.tw T n`, a tower of the unbaked units of the take.
 * `relay` (the Poet's idea 2, checked): `S S h' (X q) J w` comes in 2 steps to `X` on `[q, J, h' (X q) J, w]`
-  (his `[S S, …]` holds only for `q = S S`).  Not used.
+  (by hand: his `[S S, …]` holds only for `q = S S`).  Not used.
 
-WHAT THIS IS NOT.  The input format is not the made format (`wu A ·` against `A ·`; `uu ·` against `un ·`): the made
-tower cannot be fed to the same move, so this is not a closed register, and two such moves do not make a counter
-machine.  Making them equal needs a layer `A` with `A T` behaving as `wu A T`, i.e. a self-reproducing writer; none is
+WHAT THIS IS NOT.  The input format is not the made format (`wu A ·` against `A ·`; `uu ·` against `un ·`): no theorem
+here feeds the made tower to a move, and `mt A T n` is not in general an input `wt A M n` (degenerate exception:
+`A = S (S P)` gives `A T = wu T P`, a unit whose writer is `T`).  Reading: not a closed register; two such moves do not
+make a counter machine.  Making them equal needs a layer `A` with `A T` behaving as `wu A T`, i.e. a self-reproducing writer; none is
 given.  The move with the `un`-format input (a visitor that rebuilds itself after each take) is NOT reached: no
 theorem here is about it.  "`M` at the head" is an arrival only for `M` whose head is not `S` (e.g. a mark); for other
-`M` it is the form of the term at that step.  Junk: `l'` is existential (`n` or `2 n` entries are added behind the
-made tower; their terms are in `round`/`round_un`).  Nothing about machines or universality.
+`M` it is the form of the term at that step.  Junk: `l'` is existential (by hand: `n` or `2 n` entries are added behind
+the made tower; their terms are in `round`/`round_un`; no theorem states the length).  Nothing about machines or universality.
 -/
 
 namespace MoveLoop
