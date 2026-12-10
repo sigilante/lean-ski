@@ -448,6 +448,7 @@ import Ski.WriteCompare
 import Ski.MoveParts
 import Ski.MoveLoop
 import Ski.StallLaw
+import Ski.FirstArrival
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10961,3 +10962,77 @@ open Ski.Audit
 
 /-- info: 'StallLaw.ss_drain_law' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StallLaw.ss_drain_law
+
+-- FirstArrival: the generic first arrival is the first or second argument; StallLaw.w45 is vacuous (UNIV-P4-FEEDBACK §271)
+#audit_clean
+  FirstArrival.vfree
+  FirstArrival.Hk
+  FirstArrival.Sm
+  FirstArrival.ip
+  FirstArrival.two
+  FirstArrival.gd
+  FirstArrival.rb
+  FirstArrival.cmb
+  FirstArrival.sm
+  FirstArrival.invb
+  FirstArrival.hc
+  FirstArrival.F
+  FirstArrival.qs
+  FirstArrival.and_l
+  FirstArrival.and_r
+  FirstArrival.sm_c
+  FirstArrival.sm_h
+  FirstArrival.sm_closed
+  FirstArrival.cmb_cl
+  FirstArrival.cmb_nc
+  FirstArrival.sm_ton
+  FirstArrival.fold_h
+  FirstArrival.fold_ps
+  FirstArrival.isEmpty_snoc
+  FirstArrival.fold_ok
+  FirstArrival.fold_bad
+  FirstArrival.invF
+  FirstArrival.ip_snoc
+  FirstArrival.two_snoc
+  FirstArrival.ip_C0
+  FirstArrival.ip_C1
+  FirstArrival.ip_C2
+  FirstArrival.gd_cmb
+  FirstArrival.rb_cmb
+  FirstArrival.gd_cmb_cl
+  FirstArrival.sS
+  FirstArrival.transfer
+  FirstArrival.no_bad
+  FirstArrival.ip1
+  FirstArrival.ip12
+  FirstArrival.inv_triv
+  FirstArrival.core
+  FirstArrival.thd_S
+  FirstArrival.ton_snoc
+  FirstArrival.ton_thd_targs
+  FirstArrival.tstep_ton
+  FirstArrival.inv_step
+  FirstArrival.inv_run
+  FirstArrival.lo_of_inv
+  FirstArrival.fold_xs_ok
+  FirstArrival.gd_x
+  FirstArrival.ip_xs
+  FirstArrival.inv_init
+  FirstArrival.first_arrival
+  FirstArrival.vfree_cl
+  FirstArrival.gen_first
+  FirstArrival.gen_ge4
+  FirstArrival.w45_vacuous
+  FirstArrival.w3_witness
+
+/-- info: 'FirstArrival.inv_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.inv_run
+
+/-- info: 'FirstArrival.first_arrival' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.first_arrival
+
+/-- info: 'FirstArrival.gen_first' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.gen_first
+
+/-- info: 'FirstArrival.w45_vacuous' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.w45_vacuous
