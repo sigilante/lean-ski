@@ -440,6 +440,7 @@ import Ski.WriteLaw
 import Ski.GateLaw
 import Ski.KeepWalk
 import Ski.OrderLaw
+import Ski.WalkWrite
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10551,4 +10552,48 @@ open Ski.Audit
 
 /-- info: 'OrderLaw.bare_never_doubled' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms OrderLaw.bare_never_doubled
+
+
+-- WalkWrite: a loop that adds one mark-free layer to a literal tower every round; the mark at the tower's bottom (after UNIV-P4-FEEDBACK §249)
+#audit_clean
+  WalkWrite.dz
+  WalkWrite.tw
+  WalkWrite.bt
+  WalkWrite.write_run
+  WalkWrite.layer_run
+  WalkWrite.walk
+  WalkWrite.st
+  WalkWrite.st_eq
+  WalkWrite.loop_gen
+  WalkWrite.st_eq'
+  WalkWrite.round
+  WalkWrite.loop
+  WalkWrite.loop_pure
+  WalkWrite.loop_at
+  WalkWrite.loop_never
+  WalkWrite.loop_endless
+  WalkWrite.st_gt
+  WalkWrite.pure_endless
+  WalkWrite.dz_pure
+  WalkWrite.marks
+  WalkWrite.tw_size
+  WalkWrite.tw_not_start
+
+/-- info: 'WalkWrite.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.round
+
+/-- info: 'WalkWrite.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.loop
+
+/-- info: 'WalkWrite.loop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.loop_at
+
+/-- info: 'WalkWrite.loop_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.loop_never
+
+/-- info: 'WalkWrite.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.pure_endless
+
+/-- info: 'WalkWrite.tw_not_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.tw_not_start
 
