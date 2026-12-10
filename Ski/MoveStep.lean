@@ -2,7 +2,7 @@ import Ski.MoveParts
 open Term HnfS
 
 /-!
-# MoveStep: the move instruction is NOT reached; what the take gives the visitor, and four failed rounds pinned
+# MoveStep: the move instruction is NOT reached; what the take gives the visitor, and three failed designs pinned at a stated step (none of them is a round)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §262–§274 (the task: one unit off an `un`-input, one layer on a made tower, from a
 start of fixed size).  No script, no search, no `#eval`: every run below is a hand design whose end term was written
@@ -49,6 +49,17 @@ recover a round is not proved.  The obstruction paragraph is a hand reading.
 
 FAILED DESIGNS.  `self_copy` (fixed self-copying visitor), `bottom_cc` (walk bottom, visitor first at both visits),
 `relay_take` (relay visitor: drains, does not write).  Earlier ones: `MoveParts.ss_drain`, `MoveParts.sh_visitor`.
+AFTER REVIEW (§276; this block corrects the prose above where they differ).  The theorems state END TERMS only.
+"Two units taken", "nothing written", "no walk restarted", "drains", "nothing written can reach it" are READINGS:
+no statement holds a tower; the original handle often survives in pending copies (`self_copy`: `h1 h2 (D v)` and
+`h1 (D D) X1`; `relay_take`: entries 4 and 5); "a second take starts" needs `take_unit` applied afterwards;
+`junk_take` starts with the junk already at the head; `relay_take` too says nothing after its end term.  THE
+OBSTRUCTION above is weaker than written: the right source is `FirstArrival.first_arrival` (n = 1) with
+`StallLaw.lift`, not `uniform`; "visitors grow" does not follow and growth is not fatal in itself; the entry-2
+regress is unproved.  What the hand argument excludes at most: a CONSTANT closed visitor of period 1, with no copy of
+itself in `w` or the entries behind, that brings entry 1 up first.  OPEN: a visitor `c h` carrying the current handle;
+a fixed program `c` with a growing data entry; a bare copy of the visitor carried in `w` and renewed by `S`'s third
+argument; a self-applicative visitor `u u`; period > 1; the entry-2 branch.
 -/
 
 namespace MoveStep
