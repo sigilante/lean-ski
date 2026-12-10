@@ -30,13 +30,13 @@ MARKS AND MADE TERMS (`marks`, `tw_not_start`), for `z` over `S`: the start hold
 call holds none; for `n ≥ 1` the tower `tw z (bt K z) n` is not a subterm of the start (it is made in the run).
 
 WHAT THIS IS NOT.
-* THE REGISTER HOLDS THE MARK: its bottom is `K (dz z)`.  It is in the escape class "registers that hold the mark"
-  of the order law (`OrderLaw`: the law assumes the written layer `B` mark-free, and here `B = S (dz z) A` holds the
+* THE REGISTER HOLDS THE MARK: its bottom is `K (dz z)`.  It is OUTSIDE the order law: `after_write`'s hypothesis that the written layer is mark-free fails
+  (`OrderLaw`: here `B = S (dz z) A` holds the
   bottom's mark); it is not a mark-free register.  The layers are mark-free and carry no passengers; the bottom is the
   same term in every round (by the definition of `tw`; that its copies come from the start's by duplication is a
   description, not a theorem).
 * What stands ahead of the tower at each call is the pure `dz z`; the mark-holder that receives the new tower after
-  the write is `d A`, mark-holding only through `A`'s bottom (a description of `write_run`).  No unit with a marked
+  the write is `d A`, mark-holding only through `A`'s bottom (a description of `write_run`).  [A reading, no theorem:] no unit with a marked
   receiver is made.
 * The old tower is READ (walked) by head steps, one layer per 6 steps, with NO calls: not the "one call per layer"
   walk.  One call per round.
