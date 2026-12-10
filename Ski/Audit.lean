@@ -449,6 +449,7 @@ import Ski.MoveParts
 import Ski.MoveLoop
 import Ski.StallLaw
 import Ski.FirstArrival
+import Ski.MoveStep
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11025,6 +11026,16 @@ open Ski.Audit
   FirstArrival.w45_vacuous
   FirstArrival.w3_witness
 
+-- MoveStep: the move NOT reached; the junk of a take is the next take; three failed rounds pinned (UNIV-P4-FEEDBACK §274)
+#audit_clean
+  MoveStep.junk_take
+  MoveStep.layer_probe
+  MoveStep.relay_take
+  MoveStep.D
+  MoveStep.d_call
+  MoveStep.self_copy
+  MoveStep.bottom_cc
+
 /-- info: 'FirstArrival.inv_run' depends on axioms: [propext] -/
 #guard_msgs in #print axioms FirstArrival.inv_run
 
@@ -11036,3 +11047,12 @@ open Ski.Audit
 
 /-- info: 'FirstArrival.w45_vacuous' depends on axioms: [propext] -/
 #guard_msgs in #print axioms FirstArrival.w45_vacuous
+
+/-- info: 'MoveStep.junk_take' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveStep.junk_take
+
+/-- info: 'MoveStep.self_copy' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveStep.self_copy
+
+/-- info: 'MoveStep.bottom_cc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveStep.bottom_cc
