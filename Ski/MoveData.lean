@@ -50,6 +50,17 @@ template; the real item contains the instance of `x j` as a subterm (not stated 
 FAILED DESIGNS.  (1) relay as data, `relay_data`; (2) visitor tower with layer `cc`, `cc_walk`; (3) fixed program with
 passive data: excluded at the first arrival by `data_take`.  By hand, not proved: no layer
 was found that passes `[h, X, w]` to the tower below with `h` and `w` bare at the same places.
+AFTER REVIEW (§279; this block corrects the prose above where they differ).  `late_args` and the second conjunct of
+`data_take` are about the OPEN TEMPLATE of the generic run, not about the real terms.  What is excluded: a template of
+the handle's argument over `x 1` (the data) and closed code alone.  What is NOT excluded: real arguments built from the
+data and closed code, because the take's own entries `a (k v)`, the junk and `w` are themselves built from `v` and closed
+terms.  Kernel-checked instance (review, scratch): `k = S S` has template first item `x 3`, so the handle is fired on
+`a (k v)`; with `a = S S` that is `k (k v)`.  So "(3) fixed program with passive data: excluded" above is too strong:
+only the template over `x 1` and closed code is excluded at the first arrival; continuations through `a x` and `w`
+remain open, and `relay_data` pins one instance only.  At `i = n` the late law says only that every item is open.
+"Stale", "brings that handle up", "the next visitor holds" are readings; `cc_walk` is not connected to a take by any
+theorem; with `r` layers the junk and `w` stand `r` places further back (one place per layer).  Runs that never reach
+a variable head, and everything after the first arrival, are unconstrained.
 -/
 namespace MoveData
 open StallLaw (Tm tstep thdS trun ton xs inst cl lift inst_ton inst_cl thd targs)
