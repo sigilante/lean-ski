@@ -447,6 +447,7 @@ import Ski.ReaderCompare
 import Ski.WriteCompare
 import Ski.MoveParts
 import Ski.MoveLoop
+import Ski.StallLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10908,3 +10909,55 @@ open Ski.Audit
 
 /-- info: 'MoveLoop.move_un' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms MoveLoop.move_un
+
+-- StallLaw: the stall of the move design as a law (head runs uniform in the entries), with its escapes (UNIV-P4-FEEDBACK §268)
+#audit_clean
+  StallLaw.Tm
+  StallLaw.cl
+  StallLaw.inst
+  StallLaw.tstep
+  StallLaw.thdS
+  StallLaw.trun
+  StallLaw.ton
+  StallLaw.inst_cl
+  StallLaw.inst_ton
+  StallLaw.hdS_inst
+  StallLaw.step_inst
+  StallLaw.lift
+  StallLaw.xs
+  StallLaw.gen
+  StallLaw.ent
+  StallLaw.map_xs
+  StallLaw.inst_gen
+  StallLaw.uniform
+  StallLaw.arrive
+  StallLaw.thd
+  StallLaw.targs
+  StallLaw.thd_ton
+  StallLaw.targs_ton
+  StallLaw.thdS_ton_x
+  StallLaw.ton_x_inj
+  StallLaw.stop_unique
+  StallLaw.arrival_unique
+  StallLaw.v2
+  StallLaw.junk_v2
+  StallLaw.w3
+  StallLaw.w2
+  StallLaw.w2_take
+  StallLaw.w1
+  StallLaw.w45
+  StallLaw.ss_gen
+  StallLaw.ss_between
+  StallLaw.ss_drain_law
+
+/-- info: 'StallLaw.uniform' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.uniform
+
+/-- info: 'StallLaw.w3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.w3
+
+/-- info: 'StallLaw.w2_take' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.w2_take
+
+/-- info: 'StallLaw.ss_drain_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.ss_drain_law
