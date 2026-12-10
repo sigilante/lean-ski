@@ -46,7 +46,7 @@ WHAT THIS IS NOT.
 * The calls are on the rest of the read tower applied to the visitor, NOT on the bare mark; the second entry of every call is
   junk (`tw K k` applied to that rest), and the text `S` pushes it behind the kept third entry.
 * Round `k` makes exactly `k` calls: the bottom makes no call.  The count shows in the number of arrivals per round and the
-  steps.  No exit; no shorter tower is made (the walk's entries are subterms of the read tower); nothing is said about the list behind the first three entries (it holds the junk of every
+  steps.  No exit; [a reading, no theorem:] no shorter tower is made (the walk's first entries are suffixes of the read tower applied to the visitor); nothing is said about the list behind the first three entries (it holds the junk of every
   call and the old visitors).  Which copy of the mark each call uses is not stated.  Nothing about machines or universality.
 * ONE OF THE TWO MARKS IS IDLE (`JoinText.idle_join`, `idle_at`, `idle_marks`): the writer's mark (inside `rd K`) goes into the
   visitor of round 0, which reads no layer, and into junk; from `wr σ0 (bo K)` with ANY `σ0` in its place (e.g. the text
