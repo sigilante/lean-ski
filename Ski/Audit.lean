@@ -451,6 +451,7 @@ import Ski.StallLaw
 import Ski.FirstArrival
 import Ski.MoveStep
 import Ski.MoveData
+import Ski.TriDec
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11094,3 +11095,21 @@ open Ski.Audit
 
 /-- info: 'MoveData.relay_data' depends on axioms: [propext] -/
 #guard_msgs in #print axioms MoveData.relay_data
+
+-- TriDec: triangular decrement NOT reached; round 1 in full, the handle tower over the input, one failed design (UNIV-P4-FEEDBACK §280)
+#audit_clean
+  TriDec.lt
+  TriDec.items
+  TriDec.write_layer
+  TriDec.unroll
+  TriDec.round_one_full
+  TriDec.sg_item
+
+/-- info: 'TriDec.unroll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TriDec.unroll
+
+/-- info: 'TriDec.round_one_full' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TriDec.round_one_full
+
+/-- info: 'TriDec.sg_item' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TriDec.sg_item
