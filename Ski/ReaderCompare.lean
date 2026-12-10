@@ -30,7 +30,7 @@ THE COMPARE (`walk`, `compare_le`, `compare_gt`), all `E`, `M`, `z`, all further
   "9 n + 5" is wrong (it is `10 n + 4`); these are `cancel`'s numbers.
 * THE KEPT ENTRY DRIFTS (`walk_keep`, `compare_keep`): the entry `z` behind the input stands, when `E` arrives after `k = j + 1`
   layers, exactly `4 j` places behind `E`'s first two entries (stack place `4 k - 2`, counting from 0): FOUR places per layer
-  after the first.  So nothing can ride behind the input to the made bottom at a fixed place.
+  after the first.  That no copy of it stands at a fixed place is NOT proved (a reading; sampled for small k only).
 * `rd_not_made` (`WriteLaw.layer_spine`): `rd T` is the result of a positive number of head steps only if `T = cc`.
 WHAT THIS IS NOT.  No loop, no round, no writer: Part 2 of the task after §258 (a loop that writes a reader layer and compares each round) is
 NOT reached.  The only bounded enumeration (pure-`S` `U` up to 11 leaves with `U T Q z ⇒ Q X z …`, `X h ⇒ T h …`) found no
