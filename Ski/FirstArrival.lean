@@ -21,7 +21,8 @@ The invariant `invb` on the whole `S`-headed term is: closed items form a prefix
 if `n₃` is present, `n₃` is good or `n₁`, `n₂` are robust.  It holds for `t y₁ y₂ y₃ …` (`t` closed, `y₁`, `y₂` low:
 `y₃ …` are not good, `y₁`, `y₂` are robust).  It is preserved by the step `S i₁ i₂ i₃ R → i₁ i₃ (i₂ i₃) R` (four cases by
 the number of leading closed items; a non-`S` closed first item stops the run).  It forbids a high variable at the head:
-the head after a step is the head of `n₁`, which is good.  Booleans: the predicates are computed by the structural
+the head after a step is the head of `i₁`: a closed item (head `S`, `K` or `I`) or, if `i₁` is open, `n₁`, which is
+good, so its head is not a high variable.  Booleans: the predicates are computed by the structural
 summary `sm` (head kind, closedness, shape, and the (good, robust) pair of every open item).
 
 PROVED (all terms of `Tm`; `K` and `I` inert, as in `StallLaw.trun`):
@@ -29,7 +30,7 @@ PROVED (all terms of `Tm`; `K` and `I` inert, as in `StallLaw.trun`):
 * `first_arrival`: for every closed `t` (`vfree t`, i.e. no variable: `S`, `K`, `I` allowed) and all `n k m i u`,
   `trun m (ton t (xs n k)) = some (ton (.x i) u) → i = n ∨ i = n + 1`.
 * `gen_first`: for EVERY `B V : Term` (pure S or not), `trun m (gen B V k) = some (ton (.x i) u) → i = 2 ∨ i = 3`.
-* `w45_vacuous`, `gen_ge4`: no generic run of `gen B V k` ends with `x j`, `j ≥ 4`; so the hypotheses of `StallLaw.w45`
+* `w45_vacuous`, `gen_ge4`: no generic run of `gen B V k` ends with `x j`, `j ≥ 4`, at the head (on any template); so the hypotheses of `StallLaw.w45`
   are never satisfied and its four statements are vacuous.
 * `w3_witness` (kernel `rfl`, one hand-built instance): `B = S (S S)`, `V = S S` brings `x 3` up after 5 steps, so
   `i = 3` is attained (`StallLaw.ss_gen` attains `i = 2`).
@@ -37,7 +38,8 @@ WHAT THIS IS NOT.  Only the FIRST arrival of the GENERIC run (`trun`, `S` rule o
 contracted) is described; nothing about what happens after it, about runs where `K` or `I` act, or about the real
 visits beyond what `StallLaw.uniform` / `arrive` already transfer.  No existence of an arrival is claimed (runs may
 diverge or stop at `S` with fewer than three items or at `K`, `I`).  Nothing about moves, machines or universality.
-Where it stops: the escape "first arrival at entry 4 or later" of `StallLaw` is closed; the escapes "everything after
+Where it stops: the escape "first arrival at entry 4 or later" of `StallLaw` is closed for the generic run (entry 1,
+the visitor, is a constant there and can still come up first: `StallLaw.w1`, e.g. `B = S S S`); the escapes "everything after
 the first arrival", "too few entries" and "different visitors" are untouched.
 -/
 

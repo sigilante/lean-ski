@@ -50,6 +50,8 @@ template) is fixed by `B`, `V`, `k`; up to it the real run agrees for every list
 the real run depends on the entries.  Of `ss_drain` only the last 2 of the 13 steps are an instance of the law.
 WITNESSES (review, kernel `rfl` in a scratch file, not in the module): entry 3 first for `B = S (S S)`, `V = S S`
 (5 steps); `V` first for `B = S S S`.  For entry 4 or later NO witness is known: `w45` may be vacuous.
+LATER (§272–§273): `FirstArrival.w45_vacuous` proves that it IS vacuous: no generic run of `gen B V k` brings entry 4
+or later up first, for any `B`, `V`.  The first escape below is thereby closed.
 ESCAPES (what the statements leave open, by their hypotheses):
 * first arrival at entry 4 or later: `w45` only says what comes up (`tj` or the kept `Y` at the second visit, the rest
   `r` at the first); whether that helps is not studied.  Whether a bottom `B` (pure S, or with inert `K`, `I`) with a
