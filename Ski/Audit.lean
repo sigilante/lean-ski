@@ -445,6 +445,7 @@ import Ski.JoinLoop
 import Ski.JoinText
 import Ski.ReaderCompare
 import Ski.WriteCompare
+import Ski.MoveParts
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10856,3 +10857,25 @@ open Ski.Audit
 
 /-- info: 'WriteCompare.first_two_wait' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms WriteCompare.first_two_wait
+
+-- MoveParts: the take; the join walk with the remainder in the visitor; two failed designs of the move (UNIV-P4-FEEDBACK §262)
+#audit_clean
+  MoveParts.nh
+  MoveParts.tj
+  MoveParts.take_unit
+  MoveParts.take_empty
+  MoveParts.last_layer
+  MoveParts.walk_rem
+  MoveParts.junk_unit
+  MoveParts.junk_empty
+  MoveParts.ss_drain
+  MoveParts.sh_visitor
+
+/-- info: 'MoveParts.walk_rem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveParts.walk_rem
+
+/-- info: 'MoveParts.junk_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveParts.junk_unit
+
+/-- info: 'MoveParts.ss_drain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveParts.ss_drain
