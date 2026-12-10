@@ -39,7 +39,7 @@ WHAT THIS IS NOT.
   copies come from the start's by duplication is a description, not a theorem.
 * The register is used in THREE copies per round: in round `k` the tower of `k` layers is read (fired on `V`), another copy sits
   inside the visitor `V = S K (tw K k)` (as the second argument of `S`: never written), and a third is inside the kept tower
-  `tw K (k + 1)`, written in round `k - 1`'s write.  The tower READ in round `k` is not the tower WRITTEN in round `k`: round `k`
+  `tw K (k + 1)`, which round `k` itself writes first (`write_run`).  The tower READ in round `k` is the OLD one: round `k`
   writes `tw K (k + 1)` and reads `tw K k`.
 * The calls are on the rest of the read tower applied to the visitor, NOT on the bare mark; the second entry of every call is
   junk (`tw K k` applied to that rest), and the text `S` pushes it behind the kept third entry.
