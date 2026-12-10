@@ -444,6 +444,7 @@ import Ski.WalkWrite
 import Ski.JoinLoop
 import Ski.JoinText
 import Ski.ReaderCompare
+import Ski.WriteCompare
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10804,3 +10805,54 @@ open Ski.Audit
 
 /-- info: 'ReaderCompare.rd_not_made' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ReaderCompare.rd_not_made
+
+-- WriteCompare: lead (A): sg cc (S T) z writes un T and fires the old tower T on z with un T z waiting; one round of the
+-- count-up compare (E after 10k + 5 steps with the waiting term at place 4k - 2; M after 10n + 10); E's first two entries hold
+-- no copy of the made tower (UNIV-P4-FEEDBACK §259)
+#audit_clean
+  WriteCompare.jA
+  WriteCompare.leadA
+  WriteCompare.rs
+  WriteCompare.wait_eq
+  WriteCompare.round_zero
+  WriteCompare.round_le
+  WriteCompare.round_gt
+  WriteCompare.Occ
+  WriteCompare.Occ.refl
+  WriteCompare.Occ.left
+  WriteCompare.Occ.right
+  WriteCompare.Occ.trans
+  WriteCompare.Occ.sz_le
+  WriteCompare.Occ.app_inv
+  WriteCompare.Occ.atom_inv
+  WriteCompare.noK_twI
+  WriteCompare.K_twK
+  WriteCompare.twK_not_twI
+  WriteCompare.tw_sz
+  WriteCompare.twK_lt
+  WriteCompare.cc_ne_tw
+  WriteCompare.not_in_hh
+  WriteCompare.first_two
+  WriteCompare.wait_has
+  WriteCompare.first_two_wait
+
+/-- info: 'WriteCompare.leadA' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteCompare.leadA
+
+/-- info: 'WriteCompare.round_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteCompare.round_zero
+
+/-- info: 'WriteCompare.round_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.round_le
+
+/-- info: 'WriteCompare.round_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.round_gt
+
+/-- info: 'WriteCompare.not_in_hh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.not_in_hh
+
+/-- info: 'WriteCompare.first_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.first_two
+
+/-- info: 'WriteCompare.first_two_wait' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.first_two_wait
