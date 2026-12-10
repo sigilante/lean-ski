@@ -5,7 +5,7 @@ open Term HnfS
 # StallLaw: the stall of the move design as a law (head runs are uniform in the entries); with its escapes
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §264 (the wall as restated by the reviewer) and §268 (the task).  No script, no
-search in the module.  Everything below is a theorem of Lean; the readings in the prose are marked "reading".
+search in the module.  Everything under PROVED is a theorem of Lean; THE WALL and ESCAPES are readings (corrected after review, §270).
 
 GENERIC ENTRIES, HOW THEY ARE MODELLED.  `Tm` is `Term` with variables `x i` added.  A closed term enters as a
 constant (`cl`), so the bottom `B` and the visitor `V` are FIXED terms (any terms, not only pure S), and the variables
@@ -13,43 +13,52 @@ cannot occur in them.  `tstep`, `thdS`, `trun` are the `S`-rule head step, the h
 `ParityStack.runH`, read on `Tm`: a variable at the head, like `K` or `I`, is never contracted, so a generic run stops
 at the first term whose head is not `S`.  `gen B V k` is `B` on `[V, x 2, …, x (k + 1)]`: entry `j` is `x j` (entry 1 is
 `V`).  A visit `B` on `V :: l` instantiates `x (j + 2) := l[j]` (`ent V l`).  A generic run is a hypothesis
-`trun m (gen B V k) = some …`; for a given `B` it is checked by `rfl` (as in `ss_gen`).
+`trun m (gen B V k) = some …`; for a given `B` it can be checked by `rfl` when the run stops (as in `ss_gen`).
 
-PROVED (pure head steps `Hd`, all terms `B`, `V`, `P`, `a`, `Y`, `J0`, all lists):
+PROVED (pure head steps `Hd`, all terms `B`, `V`, `P`, `a`, `Y`, `J0`, all lists long enough: `k ≤ |l|`,
+in the corollaries `+ 2`, `+ 3`, `+ 4`):
 * (U) `lift`: every generic run of `m` steps is, under EVERY instantiation of the variables, a head run of exactly `m`
   steps between the instances (no side condition: variables are never contracted, so only `S`-headed terms are
   stepped).  `uniform`: `B` on `V :: l`, `k ≤ |l|`, runs exactly `m` steps to the instance of the generic end, followed
   by the entries past `k`.  `arrive`: if the generic end is `x i` on a template `u`, the visit is at entry `i` (of
   that visit) on `u` instantiated, after exactly `m` steps; every term before has head `S` (that is `Hd`).
-* (D) `arrival_unique`: from one generic term the step count, the arriving variable and its template are unique
+* (D) `arrival_unique`: from one generic term (so for FIXED `k`; nothing is stated across different `k`, and
+  existence of an arrival is not claimed) the step count, the arriving variable and its template are unique
   (`stop_unique`: a generic run stops at its first non-`S` head).  For the instantiated runs the library has
   determinism already: `SelfStop.hd_same` (the term after `m` steps is unique) and `SelfStop.hd_le`.
 * (W) the two visits of `MoveParts`, the first `B` on `[V, Y, J0, r…]` (end of `walk_rem`, `J0 = h (B V) Y` there; here
   `J0` is any term) and the second `B` on `V :: v2 P a B V Y r = [V, S P (B V), a (B V), tj …, Y, r…]` (end of
   `junk_unit`, `junk_v2`).  For one generic run of `B` with visitor `V`, at both visits after the SAME `m` steps on the
-  SAME template:
+  same OPEN template `u`, instantiated with each visit's own entries:
   `w3` (entry 3 first): `J0` at the first visit, `a (B V)` at the second.
   `w2` (entry 2 first): `Y` at the first visit, the new handle `S P (B V)` at the second; `w2_take`: if the template has
   at least two entries and `P = un P'`, a second take follows in 5 more steps (`MoveParts.take_unit`): the first
-  template entry is handed the newer handle `S P' y0`, before anything else of the visit has arrived.
-  `w1` (`V` first, i.e. the generic end is `V` on a template): `V` at both visits.
+  template entry is handed the newer handle `S P' y0`, every term before it having head `S` (nothing about walks is stated).
+  `w1`: if the generic run reaches `V` on a template after `m` steps, both visits do too.  This is a stop only if
+  `V`'s head is not `S`; for a pure-S `V` it never is.
   `w45` (the escape entries): entry 4 first gives `tj` at the second visit and `r[0]` at the first; entry 5 first gives
   the kept `Y` at the second visit and `r[1]` at the first.
 * `ss_drain_law`: `MoveParts.ss_drain`, the same statement, proved through the law: `ss_between` (11 steps from the
   first visit of `S S` to its second) and `w2` with the generic run `ss_gen` (`S S V x2 x3`, 2 steps, to `x 2` on
   `[x 3, V x2 x3]`).
-THE WALL (reading of `w3`, `w2`): a bottom whose first arrival at the first visit is `J0` (entry 3) brings `a (B V)` up
+THE WALL (reading of `w3`, `w2`; the hypothesis is about the GENERIC run, not about the real first visit: a real
+visit where `J0` comes up first need not have a generic arrival at `x 3`): a bottom whose generic first arrival is
+entry 3 brings `J0` up at the first visit and `a (B V)` up
 at the second visit, not a walk with `Y`; a bottom whose first arrival is entry 2 fires the new handle on the same
-template (a second take when the input goes on).  The first arrival does not depend on the entries.
+template (a second take when the input goes on).  The generic first arrival (step count, entry index, open
+template) is fixed by `B`, `V`, `k`; up to it the real run agrees for every list of at least `k` entries; after it
+the real run depends on the entries.  Of `ss_drain` only the last 2 of the 13 steps are an instance of the law.
+WITNESSES (review, kernel `rfl` in a scratch file, not in the module): entry 3 first for `B = S (S S)`, `V = S S`
+(5 steps); `V` first for `B = S S S`.  For entry 4 or later NO witness is known: `w45` may be vacuous.
 ESCAPES (what the statements leave open, by their hypotheses):
 * first arrival at entry 4 or later: `w45` only says what comes up (`tj` or the kept `Y` at the second visit, the rest
   `r` at the first); whether that helps is not studied.  Whether a bottom `B` (pure S, or with inert `K`, `I`) with a
   first arrival at entry 4 or later EXISTS is not said: no example is given.
 * everything after the first arrival: the laws stop there.  An arriving entry with head `S` (`S P (B V)`, `tj`, a
   `J0 = h (B V) Y`) goes on running; the theorems say nothing about that.
-* generic runs that need more entries than a visit supplies (`k ≤ r.length + 2` resp. `+ 4` are hypotheses).
-* generic runs in which no entry reaches the head: they diverge, or stop at an `S`-headed normal form for lack of
-  entries, or stop at a constant (`K`, `I`, or a non-`S` head inside `V` or `B`); `uniform` still transfers every
+* generic runs that need more entries than a visit supplies (`k ≤ r.length + 2`, `+ 3`, `+ 4` are hypotheses).
+* generic runs in which no entry reaches the head: they diverge, or stop at an `S`-headed term with fewer than three arguments
+  (three-way split by hand, not proved), or stop at a constant (`K`, `I`, or a non-`S` head inside `V` or `B`); `uniform` still transfers every
   step of them, `arrive` and the (W) corollaries do not apply.
 * `V` is fixed: the law compares two visits with the SAME visitor.  The generic run may depend on `V` (it runs
   through `V` when `V` is at the head with head `S`).
