@@ -10,12 +10,12 @@ THE TERMS.  Layer head `cc = S (S S)` (3 leaves, no mark); keeper tower `kt M j`
 layer, no mark).  The VISITOR IS THE BARE MARK: the start is `K (kt M n K) B`.  Text `sg = S S S`.
 THE RULE (`keep_run`, all terms, 6 steps): the text on `[S cc x σ, B]` comes to `σ` on `[x σ, B]`.  Hand: `sg A B → A B (S A B)`
 (2); `S cc x σ B → cc σ (x σ) B` (1); `S (S S) σ (x σ) → S S (x σ) (σ (x σ)) → S (σ (x σ)) (x σ (σ (x σ)))` (2); applied to `B`:
-`σ (x σ) B (x σ (σ (x σ)) B)` (1).  `B` stands as the THIRD argument of the last redex: an entry, copied, never wrapped, never fired.
+`σ (x σ) B (x σ (σ (x σ)) B)` (1).  `B` stands as the THIRD argument of the last redex: copied; the SECOND ENTRY of the next call is `B` itself.  (Behind the named arguments the run does make nodes on copies of `B`: each layer leaves `x σ (σ (x σ)) B` and the text's `S (S cc x σ) B`, the bottom `S (M σ) B`; these are not stated by the top-level theorems, whose list behind is existential.)
 `keep_bottom`: the text on `[M σ, B]` comes in 2 steps to `M` on `[σ, B, S (M σ) B]`.
 THE THEOREMS (marked run `Run sg`, `K` the mark).
 * `keep_at`: for `i ≤ n`, after exactly `i` calls and `6 i` steps the mark is at the head on `[kt M (n - i) K, B]`, the SAME `B`.
 * `keep`: exactly `n + 1` calls, then `M` at the head after exactly `6 n + 2` steps, on `[K, B, …]`: the bottom receives a copy of
-  the mark AND the kept term, both as entries.  `keep_all`, `keep_at_all`: for `M` whose head is neither `S` nor the mark, no
+  the mark AND the kept term, as its first two arguments.  `keep_all`, `keep_at_all`: for `M` whose head is neither `S` nor the mark, no
   marked run has more calls or steps, and every arrival has `q ≤ n` calls and exactly `6 q` steps.  `keep_pure`, `keep_pure_at`:
   the pure run (`sg` for the mark) at the same steps.  `keep_marks`: for `M`, `B` mark-free the start holds the mark exactly TWICE
   for every `n` (head, visitor), the tower none, the start has `4 n + 2 + sz M + sz B` leaves.
@@ -25,9 +25,9 @@ THE THEOREMS (marked run `Run sg`, `K` the mark).
   `n + m + 3` calls, and `M'` at the head after exactly `6 n + 6 m + 12` steps with first argument `S K (mt M' (m + 1))`.  The start
   holds the mark twice (for `M'` mark-free); the visitor `S K (mt M' (m + 1))` is made in the run.
 WHAT THIS IS NOT.
-* NOT A WRITE.  Nothing is built on `B`; no count moves.  The keeper walk reads a mark-free register from two marks (as
+* NOT A WRITE.  The second entry is not changed and no count moves (but see above: nodes on copies of `B` are made behind).  The keeper walk reads a mark-free register from two marks (as
   `ReRead.countdown2` does) while carrying a second term as the second entry unchanged; `countdown2` replaces its second entry at
-  the first call.  In the gate law's words (`GateLaw`): `B` is kept in an ENTRY place the whole time, the read tower's suffixes stand
+  the first call.  In the gate law's words (`GateLaw`): [a reading, not a theorem] `B` is the second entry at every arrival (in between it passes through the third place of a redex), the read tower's suffixes stand
   only as first/second arguments of `S` and as functions.
 * The hand-over does NOT close a bounce: after it the second tower's copy in the visitor `S K ·` stands as the second argument of
   an `S` (gated: never an entry again) and the walk's second entries are `mt M' (m + 1)` applied to the read position, so no kept
