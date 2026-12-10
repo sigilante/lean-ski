@@ -439,6 +439,7 @@ import Ski.ReReadText
 import Ski.WriteLaw
 import Ski.GateLaw
 import Ski.KeepWalk
+import Ski.OrderLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10481,3 +10482,73 @@ open Ski.Audit
 
 /-- info: 'KeepWalk.two_phase' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms KeepWalk.two_phase
+
+-- OrderLaw: the order law (a tower behind every mark-holder is never handed to the mark again); route 1 does not close (UNIV-P4-FEEDBACK §246)
+#audit_clean
+  OrderLaw.Ord
+  OrderLaw.nK_app
+  OrderLaw.ord_free
+  OrderLaw.ord_mfree
+  OrderLaw.step_nK0
+  OrderLaw.step_ord
+  OrderLaw.hd_ord
+  OrderLaw.unl_free
+  OrderLaw.unl_ord
+  OrderLaw.run_ord
+  OrderLaw.ord_occ
+  OrderLaw.ord_node
+  OrderLaw.ord_on
+  OrderLaw.ord_on_head
+  OrderLaw.on_free
+  OrderLaw.Tw
+  OrderLaw.rsuf_app_inv
+  OrderLaw.tw_closed
+  OrderLaw.rsuf_occ
+  OrderLaw.occ_nK
+  OrderLaw.rsuf_K
+  OrderLaw.tw_K
+  OrderLaw.tw_h0
+  OrderLaw.tw_mt
+  OrderLaw.wt
+  OrderLaw.tw_wt
+  OrderLaw.wt_sg
+  OrderLaw.gu
+  OrderLaw.gu_use
+  OrderLaw.after_write
+  OrderLaw.never_called
+  OrderLaw.never_fed
+  OrderLaw.sz_occ
+  OrderLaw.sz_app
+  OrderLaw.gu_fits
+  OrderLaw.round_never_called
+  OrderLaw.round_never_fed
+  OrderLaw.escape_ahead
+  OrderLaw.escape_packet
+  OrderLaw.rsuf_I
+  OrderLaw.mt_I_nK
+  OrderLaw.mt_I_no_wrap
+  OrderLaw.mt_mt
+  OrderLaw.mt_round
+  OrderLaw.bare_h0
+  OrderLaw.bare_closed
+  OrderLaw.bare_never_doubled
+  OrderLaw.bare_no_KK
+
+/-- info: 'OrderLaw.run_ord' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.run_ord
+
+/-- info: 'OrderLaw.after_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.after_write
+
+/-- info: 'OrderLaw.never_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.never_called
+
+/-- info: 'OrderLaw.mt_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.mt_round
+
+/-- info: 'OrderLaw.round_never_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.round_never_called
+
+/-- info: 'OrderLaw.bare_never_doubled' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.bare_never_doubled
+

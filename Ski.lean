@@ -247,6 +247,7 @@ import Ski.ReReadText
 import Ski.WriteLaw
 import Ski.GateLaw
 import Ski.KeepWalk
+import Ski.OrderLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
