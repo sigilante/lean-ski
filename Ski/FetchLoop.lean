@@ -61,6 +61,19 @@ WHAT THIS IS NOT.  Not a loop, not the triangular decrement, not a halving or an
 no design here passes round 2.  The fetch law is about `E = S` and the un-unit compare only.  Nothing is shown to be
 impossible: no fixed design is excluded, and the junk item `x1` is not shown to be useless.  `M`, `B` arbitrary:
 "at the head" says something only for heads other than `S`.  Nothing about machines or universality.
+AFTER REVIEW (§285; this block corrects the prose above where they differ).  `round_fetch` / `round_fetch_eq` DO cover
+the end of a round started from `rs S M k n` for every `k ≥ 1`; what is missing: no theorem takes `rs S M k n` to
+`rs S M (k+1) n`, and the run from `rs S M 1 n` is followed only to step 46 (`n ≥ 3`) or 42 (`n = 2`).  "Exits exactly
+when made ≥ input" is FALSE as worded: `rs S M 1 2` has made 1 < input 2 and `round_two_exit` has `M` at the head at
+step 42.  True: from `rs S M k n`, `k ≥ 1`, the round ends with `M` at the head if `k ≥ n` (`round_fetch_eq`,
+`WriteCompare.round_gt`), otherwise with `x` at the head; later steps may still reach `M`.  For `j ≥ 1` the fetch law
+pins only how the term factors (`x` at the head and as the slot of the first two entries), not which term `x` is;
+"the place-2 entry", "the first of the 4j junk items", "`two_fetch` names it" come from the proof, not from a
+statement; the `x` of `fetch_eq` is a separate existential.  All of `e3`, `x`, `x1`, `wb B` have head `S`: "at the
+head" describes the factoring at that step, not a stop.  `d2_back` / `d2_next` state one cycle and 9 further steps;
+no per-cycle law is stated.  Places count from 0, entries from 1.  "Not a count of 2" is interpretation.
+REVIEW, kernel `rfl` in scratch (not in this module): `x1` at the head does not use the handle: it fires its own made
+unit and after 9 steps the FULL input is at the head with visitor `S S qh`: a new walk of the full input, nested.
 -/
 
 namespace FetchLoop
