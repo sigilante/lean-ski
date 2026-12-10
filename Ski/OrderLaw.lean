@@ -27,7 +27,7 @@ mark-free.  Every tower `wt d' B k` (`k` layers `S d' ·` on `B`; `wt sg B k = m
 * `round_never_called`, `round_never_fed`: the same with a COPY OF THE UNIT carried behind (`r = gu d :: l`), for any `d`, `C`
   with `S d C` mark-free and `S d` not on `C`'s right spine (`gu_fits`).  `mt_round`: concretely for the countdown's towers
   (bottom `I`, layers `S sg ·`): from `gu sg (mt I n)` with `gu sg` behind, for EVERY mark-free text, the mark is never called
-  on `mt I (n + 1 + k)` and no mark-holder is applied to it, for any `k`.  One round of route 1 does not close: the carried copy
+  on `mt I (n + 1 + k)` and no mark-holder is applied to it, for any `k`.  [A reading, corrected after review: the law excludes only the tower being passed to the mark or fed to a mark-holder; the tower can still be read by being APPLIED to a marked visitor, e.g. to the carried unit itself.]  In the sense of passing: the carried copy
   can never be used on the tower the first copy made.
 * `bare_never_doubled`, `bare_no_KK` (`G = {σ}`): from the text on `[σ, a, r…]` (`a` mark-free, `r` ordered for `{σ}` and not
   `σ`), no node `f σ` with `f` holding the mark is ever made; in particular `σ σ` never occurs, so the receiver `σ σ` (the unit
