@@ -250,6 +250,7 @@ import Ski.KeepWalk
 import Ski.OrderLaw
 import Ski.WalkWrite
 import Ski.JoinLoop
+import Ski.JoinText
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

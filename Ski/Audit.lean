@@ -442,6 +442,7 @@ import Ski.KeepWalk
 import Ski.OrderLaw
 import Ski.WalkWrite
 import Ski.JoinLoop
+import Ski.JoinText
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -10666,3 +10667,95 @@ open Ski.Audit
 
 /-- info: 'JoinLoop.tw_not_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms JoinLoop.tw_not_start
+
+-- JoinText: the join loop for every text C with C A B Y ⇒ A Y in n steps (Txt3); JoinLoop re-derived at S; run_det; the term at every arrival; the idle mark (UNIV-P4-FEEDBACK §254, §255)
+#audit_clean
+  JoinText.Txt3
+  JoinText.txt3_S
+  JoinText.st
+  JoinText.st_eq
+  JoinText.st_one
+  JoinText.st_gt
+  JoinText.run_det
+  JoinText.run_det'
+  JoinText.layer_gen
+  JoinText.walk_gen
+  JoinText.arrive_gen
+  JoinText.round_gen
+  JoinText.first_round
+  JoinText.lp_gen
+  JoinText.lp0_gen
+  JoinText.at_gen
+  JoinText.round
+  JoinText.join_round
+  JoinText.join
+  JoinText.join_pure
+  JoinText.join_round_pure
+  JoinText.join_at
+  JoinText.join_endless
+  JoinText.join_never
+  JoinText.pure_endless
+  JoinText.join_same
+  JoinText.idle_first
+  JoinText.idle_round
+  JoinText.idle_join
+  JoinText.idle_at
+  JoinText.idle_endless
+  JoinText.idle_never
+  JoinText.idle_same
+  JoinText.nK_pure
+  JoinText.nK_wr
+  JoinText.idle_marks
+  JoinText.round_S
+  JoinText.join_round_S
+  JoinText.join_S
+  JoinText.join_pure_S
+  JoinText.join_round_pure_S
+  JoinText.join_at_S
+  JoinText.join_endless_S
+  JoinText.join_never_S
+  JoinText.pure_endless_S
+  JoinText.join_same_S
+  JoinText.join_at_form_S
+
+/-- info: 'JoinText.run_det' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.run_det
+
+/-- info: 'JoinText.join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join
+
+/-- info: 'JoinText.join_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_at
+
+/-- info: 'JoinText.idle_join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_join
+
+/-- info: 'JoinText.idle_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_at
+
+/-- info: 'JoinText.idle_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_marks
+
+/-- info: 'JoinText.join_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_never
+
+/-- info: 'JoinText.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.pure_endless
+
+/-- info: 'JoinText.join_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_S
+
+/-- info: 'JoinText.join_at_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_at_S
+
+/-- info: 'JoinText.join_at_form_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_at_form_S
+
+/-- info: 'JoinText.idle_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_first
+
+/-- info: 'JoinText.join_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinText.join_same
+
+/-- info: 'JoinText.idle_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinText.idle_same

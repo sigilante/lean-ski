@@ -26,7 +26,8 @@ THE LOOP (marked run `Run S` from `wr K (bo K)`; `nc k = k (k - 1) / 2` (`nc_eq`
   `[tw K (k - 1 - i) V, tw K k (tw K (k - 1 - i) V), tw K (k + 1)]`, `V = vi K k`: call `i` of round `k` is on the rest of the
   tower of `k` layers under its `i + 1` top layers, fired on `V`, with the tower of `k + 1` layers as the third entry.
 * `join_at`: EVERY arrival of the mark is one of these: `q = nc k + i`, `i < k`, unique (`nc_unique`, `nc_cover`), and the run
-  has exactly `st k + 6 i + 10` steps.  So round `k` has exactly `k` arrivals (`c = 0`; round 0 has none).
+  has exactly `st k + 6 i + 10` steps.  So round `k` has exactly `k` arrivals (round 0 has none).  The TERM at every arrival (determinism of `Run`) is
+  `JoinText.join_at` / `JoinText.join_at_form_S`.
 * `join_endless`, `join_never`; `join_pure`, `join_round_pure`, `pure_endless`: the same with `S` for the mark everywhere;
   `join_same`: every marked run maps into the pure run step for step.
 * `marks`: the start holds the mark exactly twice and has 23 leaves; the layer `S cc` holds none; the tower `tw K k` holds it
@@ -37,15 +38,28 @@ WHAT THIS IS NOT.
 * NOT A MARK-FREE REGISTER: the bottom `bo K` holds the mark once (the order law's escape "registers that hold the mark").  The
   layers hold none and carry no passengers.  The bottom is the same term in every tower by the definition of `tw`; that its
   copies come from the start's by duplication is a description, not a theorem.
-* The register is used in THREE copies per round: in round `k` the tower of `k` layers is read (fired on `V`), another copy sits
-  inside the visitor `V = S K (tw K k)` (as the second argument of `S`: never written), and a third is inside the kept tower
-  `tw K (k + 1)`, which round `k` itself writes first (`write_run`).  The tower READ in round `k` is the OLD one: round `k`
+* The register stands in AT LEAST THREE PLACES per round: in round `k` the tower of `k` layers is read (fired on `V`), another
+  copy sits inside the visitor `V = S K (tw K k)` (as the second argument of `S`: never written), a third is inside the kept
+  tower `tw K (k + 1)`, which round `k` itself writes first (`write_run`), and the read tower also stands in every call's second
+  entry (`tw K k` applied to the rest).  The tower READ in round `k` is the OLD one: round `k`
   writes `tw K (k + 1)` and reads `tw K k`.
 * The calls are on the rest of the read tower applied to the visitor, NOT on the bare mark; the second entry of every call is
   junk (`tw K k` applied to that rest), and the text `S` pushes it behind the kept third entry.
 * Round `k` makes exactly `k` calls: the bottom makes no call.  The count shows in the number of arrivals per round and the
-  steps.  No exit, no decrement; nothing is said about the list behind the first three entries (it holds the junk of every
+  steps.  No exit; no shorter tower is made (the walk's entries are subterms of the read tower); nothing is said about the list behind the first three entries (it holds the junk of every
   call and the old visitors).  Which copy of the mark each call uses is not stated.  Nothing about machines or universality.
+* ONE OF THE TWO MARKS IS IDLE (`JoinText.idle_join`, `idle_at`, `idle_marks`): the writer's mark (inside `rd K`) goes into the
+  visitor of round 0, which reads no layer, and into junk; from `wr σ0 (bo K)` with ANY `σ0` in its place (e.g. the text
+  unmarked) every arrival is the same, with the same calls, steps and entries.  The mark that does the work is the BOTTOM's:
+  from round 1 on every writer `wr K` is made by `bottom_run` from `bo K` (which copy fires at each call is still not stated).
+* COMPARED WITH `UpDown` (§254): the calls there, too, are on tower-rests applied to the visitor (no contrast).  The contrasts
+  are: two marks (one of them idle) against three; a literal tower of mark-free layers holding one mark, against `c + 3` marks;
+  `k` calls in round `k`.
+* THE SCEPTIC'S POINT.  With the text the atom `S`, a call takes no step: it is one ordinary `S` step whose head `S` descends
+  from a marked leaf.  Over the pure run (`join_pure`, `join_same`) the marked statements add only the classification "of the
+  `6 k + 6` head steps of round `k`, exactly `k` fire a marked `S`".  The count belongs to a colouring, not to a subroutine.
+  `JoinText` gives the same loop for every text `C` with `C A B Y ⇒ A Y …` in a fixed number `n` of steps (`Txt3 C n`); its
+  only instance in the library is `S` (`n = 1`): no other pure-`S` text with that rule was found (`JoinText`'s header).
 -/
 
 namespace JoinLoop
