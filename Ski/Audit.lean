@@ -467,6 +467,7 @@ import Ski.FreeRound
 import Ski.NoQuine
 import Ski.FirstTouch
 import Ski.PassiveNoGo
+import Ski.CopyRegress
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11902,3 +11903,103 @@ open Ski.Audit
 
 /-- info: 'PassiveNoGo.left_with_firing' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PassiveNoGo.left_with_firing
+-- CopyRegress: stored copies (the atom K) as arguments across firings: argument birth, never_meets, the class law, packages, descent and no rebirth of the text in the right order; the general regress slogan is false (dup) (UNIV-P4-FEEDBACK §327). NOT REVIEWED
+#audit_clean
+  CopyRegress.thas_refl
+  CopyRegress.thas_of_occ
+  CopyRegress.fhas_refl
+  CopyRegress.fhas_of_occ
+  CopyRegress.hasK_occ
+  CopyRegress.hasK_on
+  CopyRegress.clean_of_not
+  CopyRegress.hasK_of_tb
+  CopyRegress.aocc_app
+  CopyRegress.aocc_S
+  CopyRegress.aocc_K
+  CopyRegress.aocc_I
+  CopyRegress.aocc_on
+  CopyRegress.occ_entry
+  CopyRegress.pre_dec
+  CopyRegress.hd_arg
+  CopyRegress.fire_arg
+  CopyRegress.arg_birth
+  CopyRegress.no_K_arg
+  CopyRegress.no_slot
+  CopyRegress.callback
+  CopyRegress.callback_no_arg
+  CopyRegress.slot_regress
+  CopyRegress.after_callback
+  CopyRegress.fire_nm
+  CopyRegress.fr_nm
+  CopyRegress.never_meets_fr
+  CopyRegress.never_KK_fr
+  CopyRegress.no_bare_entry
+  CopyRegress.no_self_release
+  CopyRegress.left_nomeet
+  CopyRegress.right_nomeet
+  CopyRegress.class_law
+  CopyRegress.start_inv
+  CopyRegress.left_start
+  CopyRegress.class_left
+  CopyRegress.entries_law
+  CopyRegress.no_slot_shape
+  CopyRegress.fr_good
+  CopyRegress.class_right
+  CopyRegress.right_start
+  CopyRegress.entries_right
+  CopyRegress.dup
+  CopyRegress.isK
+  CopyRegress.nArg
+  CopyRegress.dup_count
+  CopyRegress.package_law
+  CopyRegress.clean_birth
+  CopyRegress.left_descent_fails
+  CopyRegress.rebirth_false
+  CopyRegress.FW
+  CopyRegress.fw_fr
+  CopyRegress.hd_never_arg
+  CopyRegress.fw_inv
+  CopyRegress.descent
+  CopyRegress.text_never_arg
+  CopyRegress.program_never_arg
+  CopyRegress.class_nonempty
+
+/-- info: 'CopyRegress.arg_birth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.arg_birth
+
+/-- info: 'CopyRegress.slot_regress' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.slot_regress
+
+/-- info: 'CopyRegress.never_meets_fr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.never_meets_fr
+
+/-- info: 'CopyRegress.no_bare_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.no_bare_entry
+
+/-- info: 'CopyRegress.class_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.class_law
+
+/-- info: 'CopyRegress.entries_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.entries_law
+
+/-- info: 'CopyRegress.class_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.class_right
+
+/-- info: 'CopyRegress.package_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.package_law
+
+/-- info: 'CopyRegress.clean_birth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.clean_birth
+
+/-- info: 'CopyRegress.descent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.descent
+
+/-- info: 'CopyRegress.text_never_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.text_never_arg
+
+/-- info: 'CopyRegress.program_never_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.program_never_arg
+
+/-- info: 'CopyRegress.dup_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.dup_count
+
