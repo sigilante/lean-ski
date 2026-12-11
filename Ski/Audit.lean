@@ -455,6 +455,7 @@ import Ski.TriDec
 import Ski.FetchLoop
 import Ski.Adjacency
 import Ski.ReturnLaw
+import Ski.ArrNotRegular
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11265,3 +11266,52 @@ open Ski.Audit
 /-- info: 'ReturnLaw.return_inert' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ReturnLaw.return_inert
 
+
+-- ArrNotRegular: the arrival set is not recognised by a finite bottom-up tree automaton, also over S and K only (UNIV-P4-FEEDBACK §291, §292)
+#audit_clean
+  ArrNotRegular.Arr
+  ArrNotRegular.hdK_on
+  ArrNotRegular.hdS_on
+  ArrNotRegular.hdS_of_hdK
+  ArrNotRegular.Hd.drop
+  ArrNotRegular.not_arr_stuck
+  ArrNotRegular.not_arr_of
+  ArrNotRegular.Sink
+  ArrNotRegular.fam
+  ArrNotRegular.arr_le
+  ArrNotRegular.not_arr_gt
+  ArrNotRegular.arr_iff
+  ArrNotRegular.FinAlg
+  ArrNotRegular.FinAlg.eval
+  ArrNotRegular.FinAlg.Rec
+  ArrNotRegular.scan
+  ArrNotRegular.php
+  ArrNotRegular.same_state
+  ArrNotRegular.not_rec_of_sink
+  ArrNotRegular.sink_I
+  ArrNotRegular.arr_not_regular
+  ArrNotRegular.NoI
+  ArrNotRegular.pure_noI
+  ArrNotRegular.pure_hdS
+  ArrNotRegular.om
+  ArrNotRegular.om_pure
+  ArrNotRegular.om_no_hnf
+  ArrNotRegular.endless
+  ArrNotRegular.sink_of_no_hnf
+  ArrNotRegular.sink_om
+  ArrNotRegular.tw_noI
+  ArrNotRegular.fam_noI
+  ArrNotRegular.arr_not_regular_SK
+  ArrNotRegular.arr_not_regular'
+
+/-- info: 'ArrNotRegular.arr_not_regular' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.arr_not_regular
+
+/-- info: 'ArrNotRegular.arr_not_regular_SK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.arr_not_regular_SK
+
+/-- info: 'ArrNotRegular.arr_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.arr_iff
+
+/-- info: 'ArrNotRegular.sink_om' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.sink_om

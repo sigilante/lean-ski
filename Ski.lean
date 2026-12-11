@@ -263,6 +263,7 @@ import Ski.TriDec
 import Ski.FetchLoop
 import Ski.Adjacency
 import Ski.ReturnLaw
+import Ski.ArrNotRegular
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
