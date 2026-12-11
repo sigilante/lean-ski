@@ -456,6 +456,10 @@ import Ski.FetchLoop
 import Ski.Adjacency
 import Ski.ReturnLaw
 import Ski.ArrNotRegular
+import Ski.Rebase
+import Ski.SlotLaw
+import Ski.SlotRound
+import Ski.SlotParts
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11315,3 +11319,140 @@ open Ski.Audit
 
 /-- info: 'ArrNotRegular.sink_om' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ArrNotRegular.sink_om
+
+
+-- Rebase: a made counter over the input is "if k < n then e else M" for every e; the natural lead is a dead end (UNIV-P4-FEEDBACK §297)
+#audit_clean
+  Rebase.al
+  Rebase.at_
+  Rebase.pw
+  Rebase.jl
+  Rebase.al_step
+  Rebase.iter
+  Rebase.write_al
+  Rebase.self_al
+  Rebase.lead_mu
+  Rebase.ul
+  Rebase.ut
+  Rebase.uj
+  Rebase.ul_step
+  Rebase.tw_un
+  Rebase.rebase
+  Rebase.cmp_gt'
+  Rebase.cmp_le'
+  Rebase.ct
+  Rebase.cond_lt
+  Rebase.cond_ge
+  Rebase.cond_zero
+  Rebase.hd_
+  Rebase.write_test
+  Rebase.dead_end
+
+/-- info: 'Rebase.iter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.iter
+
+/-- info: 'Rebase.rebase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.rebase
+
+/-- info: 'Rebase.cond_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.cond_lt
+
+/-- info: 'Rebase.cond_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.cond_ge
+
+/-- info: 'Rebase.cond_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.cond_zero
+
+/-- info: 'Rebase.dead_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.dead_end
+
+
+-- SlotLaw: the input as a handle S U a; the compare's junk unwinds to the free slot a (k < n), exit to M (n ≤ k) (UNIV-P4-FEEDBACK §298)
+#audit_clean
+  SlotLaw.xv
+  SlotLaw.hc
+  SlotLaw.vs
+  SlotLaw.hc_eq
+  SlotLaw.lay
+  SlotLaw.bot
+  SlotLaw.bot_exit
+  SlotLaw.lay_exit
+  SlotLaw.up24
+  SlotLaw.up21
+  SlotLaw.walk
+  SlotLaw.up24x
+  SlotLaw.up21x
+  SlotLaw.chain
+  SlotLaw.unwind_one
+  SlotLaw.unwind_succ
+  SlotLaw.exit_eq
+  SlotLaw.exit_lt
+  SlotLaw.slot_law
+  SlotLaw.exit_law
+  SlotLaw.start
+  SlotLaw.push
+
+/-- info: 'SlotLaw.slot_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotLaw.slot_law
+
+/-- info: 'SlotLaw.exit_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotLaw.exit_law
+
+/-- info: 'SlotLaw.start' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotLaw.start
+
+
+-- SlotRound: a round with a free continuation (every k, n), the exit, a PREPAID loop (not a loop by a fixed program) (UNIV-P4-FEEDBACK §299)
+#audit_clean
+  SlotRound.T3
+  SlotRound.Yw
+  SlotRound.Zl
+  SlotRound.Vis
+  SlotRound.lead_start
+  SlotRound.fire_vis
+  SlotRound.fall
+  SlotRound.round
+  SlotRound.exit
+  SlotRound.Zn
+  SlotRound.st
+  SlotRound.rounds
+  SlotRound.search
+  SlotRound.peel
+  SlotRound.peel_on
+  SlotRound.view
+  SlotRound.round1
+  SlotRound.round2
+  SlotRound.round3
+  SlotRound.exit1_eq
+  SlotRound.exit1_lt
+  SlotRound.exit2_eq
+  SlotRound.exit2_lt
+  SlotRound.three_rounds
+  SlotRound.exit3_eq_aux
+
+/-- info: 'SlotRound.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.round
+
+/-- info: 'SlotRound.exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.exit
+
+/-- info: 'SlotRound.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.rounds
+
+/-- info: 'SlotRound.search' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.search
+
+/-- info: 'SlotRound.three_rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.three_rounds
+
+
+-- SlotParts: parts and pinned dead ends, agent D (UNIV-P4-FEEDBACK §296)
+#audit_clean
+  SlotParts.pile_resume
+  SlotParts.kt_refire
+  SlotParts.α
+  SlotParts.finish
+  SlotParts.finish5
+
+/-- info: 'SlotParts.finish5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotParts.finish5

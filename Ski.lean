@@ -264,6 +264,10 @@ import Ski.FetchLoop
 import Ski.Adjacency
 import Ski.ReturnLaw
 import Ski.ArrNotRegular
+import Ski.Rebase
+import Ski.SlotLaw
+import Ski.SlotRound
+import Ski.SlotParts
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
