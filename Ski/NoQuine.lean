@@ -27,6 +27,19 @@ program may FIRE; only uniform solutions (runs that are images of the atom run) 
 hand.  The hypothesis `hL` of `loop_of_L` and non-constant families `W_k` are open.  The library's loops do not
 contradict it: `SelfWrite`'s code is STORED in the start (an old argument, copied), never born.  No claim about
 universality.
+AFTER REVIEW (§315; this block corrects the prose above where they differ).  `Good` for this taint says: no part
+containing `K` or `I` is applied to a pure part (in a spine, a tainted head forces all entries tainted; otherwise the
+pure entries come first).  The hypothesis on pure subterms counts those INSIDE the arguments too: the law covers
+arguments whose pure parts already lie inside `w` (such as `S K`, `I`), not arguments like `K S`.  The conclusion is
+about `w` as an ARGUMENT (any depth); `never_arg` alone says nothing about `w` in function position.  The proof uses
+the prefix invariant, a descent invariant (`Der`: every pure subterm of a reachable term lies in a weak reduct of a
+subterm of `w`) and `HeadRec.no_ground_loop`.  `no_open_piece` needs `w` pure (so `U` pure) and refutes the target
+`Zl U w` on `σ :: J` by the instance `T = K`, `x = I`.  ADDED: `no_pure_birth` (under the same hypotheses no step builds
+a new pure node containing `w`) and `no_step7` (the lead's step-7 state, where `w` occurs only applied, is not
+reached either, for the same atom instance).  The counterexample without hypotheses is `S S S S → S S (S S)` (the
+pure-parts hypothesis fails); `Predecessor.reassembly_example` is a different example.  "Only uniform solutions are
+excluded" is NOT yet an argument: it needs a two-atom substitution lemma and a preimage argument.  For `SelfWrite` the
+law's hypotheses simply fail (its code is an argument of the start); "copied, never born" is a hand reading.
 -/
 
 namespace NoQuine
@@ -220,6 +233,127 @@ theorem hW_const (M W : Term) (N : Nat) (hw : PureS W)
     · exact not_occ_app hf
     · cases hf
   · exact Adjacency.aocc_of_occ ⟨_, .refl⟩ (Adjacency.occ_mem _ (List.mem_cons_self ..))
+
+/-! ## Extension (second review, §315): no new pure node containing `w`; the lead's step-7 state -/
+
+/-- Under never_arg's hypotheses: no step of the run builds a NEW pure node containing `w`. -/
+theorem no_pure_birth {w t0 : Term} (g0 : Good (fun t => tb t = true) t0)
+    (h0 : ∀ T, Occ T t0 → tb T = false → Occ T w) (hw : PureS w)
+    {n : Nat} {a b c : Term} {r : List Term} (h : Hd n t0 (on S (a :: b :: c :: r))) (N : Term)
+    (hN : N = b ⬝ c ∨ N = a ⬝ c ∨ ∃ r₁ r₂, r = r₁ ++ r₂ ∧ N = on (a ⬝ c ⬝ (b ⬝ c)) r₁)
+    (hNp : tb N = false) (hwN : Occ w N) : False := by
+  have D0 : ∀ T, Occ T t0 → tb T = false → NoQuine.Der w T :=
+    fun T hT hc => ⟨T, T, h0 T hT hc, .refl _, .refl⟩
+  obtain ⟨g, D⟩ := run h g0 D0
+  have hQo : Occ (S ⬝ a ⬝ b ⬝ c) (on S (a :: b :: c :: r)) := Adjacency.occ_self_on (S ⬝ a ⬝ b ⬝ c) r
+  have fin : ∀ s v', Occ s w → WStep s v' ∨ (∃ t', WStep s t' ∧ WSteps t' v') → HeadRec.Sub s v' → False := by
+    intro s v' h1 hst hsv
+    rcases hst with hst | ⟨t', h6, h7⟩
+    · exact HeadRec.no_ground_loop (pure_of_tb (tb_occ h1 (tb_of_pure hw))) hst (.refl _) hsv
+    · exact HeadRec.no_ground_loop (pure_of_tb (tb_occ h1 (tb_of_pure hw))) h6 h7 hsv
+  rcases hN with rfl | rfl | ⟨r₁, r₂, er, rfl⟩
+  · have hc : tb c = false := ((tb_or _ _).1 hNp).2
+    obtain ⟨s, v, h1, h2, h3⟩ := D _ hQo (redex_clean g hc)
+    obtain ⟨v', h4, h5⟩ := lift (WStep.S a b c) h3
+    obtain ⟨t', h6, h7⟩ := plus h2 h4
+    exact fin s v' h1 (.inr ⟨t', h6, h7⟩)
+      (HeadRec.Sub.trans (occ_sub h1) (HeadRec.Sub.trans (occ_sub hwN) (HeadRec.Sub.trans (.right _ .refl) h5)))
+  · have hc : tb c = false := ((tb_or _ _).1 hNp).2
+    obtain ⟨s, v, h1, h2, h3⟩ := D _ hQo (redex_clean g hc)
+    obtain ⟨v', h4, h5⟩ := lift (WStep.S a b c) h3
+    obtain ⟨t', h6, h7⟩ := plus h2 h4
+    exact fin s v' h1 (.inr ⟨t', h6, h7⟩)
+      (HeadRec.Sub.trans (occ_sub h1) (HeadRec.Sub.trans (occ_sub hwN) (HeadRec.Sub.trans (.left _ .refl) h5)))
+  · obtain ⟨h0', hr⟩ := (tb_on r₁ _).1 hNp
+    have hc0 : tb c = false := ((tb_or _ _).1 ((tb_or _ _).1 h0').1).2
+    have hQ := redex_clean g hc0
+    have hQ' : tb (on (S ⬝ a ⬝ b ⬝ c) r₁) = false := (tb_on r₁ _).2 ⟨hQ, hr⟩
+    have hocc : Occ (on (S ⬝ a ⬝ b ⬝ c) r₁) (on S (a :: b :: c :: r)) := by
+      show Occ _ (on (S ⬝ a ⬝ b ⬝ c) r); rw [er]; exact Adjacency.occ_prefix _ r₁ r₂
+    obtain ⟨s, v, h1, h2, h3⟩ := D _ hocc hQ'
+    obtain ⟨v', h4, h5⟩ := lift (wstep_on r₁ (WStep.S a b c)) h3
+    obtain ⟨t', h6, h7⟩ := plus h2 h4
+    exact fin s v' h1 (.inr ⟨t', h6, h7⟩) (HeadRec.Sub.trans (occ_sub h1) (HeadRec.Sub.trans (occ_sub hwN) h5))
+
+/-- The lead's STEP-7 state (T := K) is not reached from `w (S K) I` either. -/
+theorem no_step7 (U w : Term) (J : List Term) (hw : PureS w) {n : Nat} :
+    ¬ Hd n (w ⬝ (S ⬝ K) ⬝ I)
+      (on U ([SlotRound.Vis w (PausedCounter.un K), w ⬝ (S ⬝ PausedCounter.un K) ⬝ SlotRound.Vis w (PausedCounter.un K),
+        PausedCounter.un K ⬝ (S ⬝ PausedCounter.un K), S ⬝ K ⬝ PausedCounter.un K] ++ J)) := by
+  intro h
+  have g0 : Good (fun t => tb t = true) (w ⬝ (S ⬝ K) ⬝ I) :=
+    Taint.good_on [S ⬝ K, I] w (Taint.good_clean (tb_of_pure hw)) (by
+      intro x hx; simp at hx
+      rcases hx with rfl | rfl
+      · exact ⟨⟨trivial, trivial, fun _ => rfl⟩, rfl⟩
+      · exact ⟨trivial, rfl⟩)
+  have h0 : ∀ T, Occ T (w ⬝ (S ⬝ K) ⬝ I) → tb T = false → Occ T w := by
+    intro T hT hc
+    rcases WriteCompare.Occ.app_inv hT with rfl | hT | hT
+    · simp [tb] at hc
+    · rcases WriteCompare.Occ.app_inv hT with rfl | hT | hT
+      · simp [tb] at hc
+      · exact hT
+      · rcases WriteCompare.Occ.app_inv hT with rfl | hT | hT
+        · simp [tb] at hc
+        · cases hT; exact occ_S hw
+        · cases hT; simp [tb] at hc
+    · cases hT; simp [tb] at hc
+  have hn : ¬ AOcc w (w ⬝ (S ⬝ K) ⬝ I) := by
+    rintro ⟨f, hf⟩
+    rcases WriteCompare.Occ.app_inv hf with e | hf | hf
+    · cases (Term.app.inj e).2; cases hw
+    · rcases WriteCompare.Occ.app_inv hf with e | hf | hf
+      · cases (Term.app.inj e).2; cases hw with | app h1 h2 => cases h2
+      · exact not_occ_app hf
+      · rcases WriteCompare.Occ.app_inv hf with e | hf | hf
+        · cases (Term.app.inj e).2; cases hw
+        · cases hf
+        · cases hf
+    · cases hf
+  -- the tainted node p = w (S (un K)) occurs in the target, not in the start
+  have hp : Occ (w ⬝ (S ⬝ PausedCounter.un K)) (on U ([SlotRound.Vis w (PausedCounter.un K),
+      w ⬝ (S ⬝ PausedCounter.un K) ⬝ SlotRound.Vis w (PausedCounter.un K),
+      PausedCounter.un K ⬝ (S ⬝ PausedCounter.un K), S ⬝ K ⬝ PausedCounter.un K] ++ J)) :=
+    WriteCompare.Occ.trans (WriteCompare.Occ.left (SlotRound.Vis w (PausedCounter.un K)) .refl) (Adjacency.occ_mem _ (by simp))
+  have hp0 : ¬ Occ (w ⬝ (S ⬝ PausedCounter.un K)) (w ⬝ (S ⬝ K) ⬝ I) := by
+    intro hq
+    have big : ∀ {x : Term}, Occ (w ⬝ x) w → False := fun {x} h => by
+      have := h.sz_le
+      have h2 := TransferLoop.sz_pos x
+      simp only [TransferLoop.sz] at this; omega
+    rcases WriteCompare.Occ.app_inv hq with e | hq | hq
+    · cases e
+    · rcases WriteCompare.Occ.app_inv hq with e | hq | hq
+      · cases e
+      · exact big hq
+      · rcases WriteCompare.Occ.app_inv hq with e | hq | hq
+        · cases e
+        · cases hq
+        · cases hq
+    · cases hq
+  obtain ⟨j, a, b, c, r, -, hx, hcase⟩ := Adjacency.made h hp hp0
+  have nv := fun (hA : AOcc w (on S (a :: b :: c :: r))) => never_arg g0 h0 hn hw hx hA
+  rcases hcase with e | e | ⟨r₁, r₂, er, e⟩
+  · cases (Term.app.inj e).1
+    exact nv ⟨S ⬝ a, Adjacency.occ_self_on _ (c :: r)⟩
+  · cases (Term.app.inj e).1
+    exact nv ⟨S, Adjacency.occ_self_on _ (b :: c :: r)⟩
+  · rcases List.eq_nil_or_concat r₁ with rfl | ⟨r₁', z, rfl⟩
+    · -- a c (b c) = w (S (un K)): then a c = w pure, so c pure, but b c = S (un K) gives c = un K tainted
+      have e1 := Term.app.inj e
+      have hwac : a ⬝ c = w := e1.1.symm
+      have hbc : b ⬝ c = S ⬝ PausedCounter.un K := e1.2.symm
+      cases (Term.app.inj hbc).2
+      have := tb_of_pure hw
+      rw [← hwac] at this
+      have := ((tb_or _ _).1 this).2
+      simp [PausedCounter.un, tb] at this
+    · rw [List.concat_eq_append, show on (a ⬝ c ⬝ (b ⬝ c)) (r₁' ++ [z]) = on (a ⬝ c ⬝ (b ⬝ c)) r₁' ⬝ z from List.foldl_append] at e
+      have e1 := (Term.app.inj e).1
+      exact no_pure_birth g0 h0 hw hx _ (.inr (.inr ⟨r₁', [z] ++ r₂, by rw [er]; simp, rfl⟩))
+        (by rw [← e1]; exact tb_of_pure hw) (by rw [← e1]; exact .refl)
+
 
 end NoQuine
 

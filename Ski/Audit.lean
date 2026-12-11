@@ -11712,6 +11712,8 @@ open Ski.Audit
   NoQuine.not_occ_app
   NoQuine.no_open_piece
   NoQuine.hW_const
+  NoQuine.no_pure_birth
+  NoQuine.no_step7
 
 /-- info: 'NoQuine.never_arg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoQuine.never_arg
@@ -11721,3 +11723,6 @@ open Ski.Audit
 
 /-- info: 'NoQuine.hW_const' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoQuine.hW_const
+
+/-- info: 'NoQuine.no_step7' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.no_step7
