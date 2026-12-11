@@ -77,6 +77,22 @@ that a holder which was fused can never be given the new counter.  `no_descent` 
 INSIDE one block, about function parts ending in `w`- or `σ`-leaves, or about a start with another order of the
 blocks.  The ranks are by origin of leaf occurrences along the labelled run, not a property of the erased term.
 Nothing about machines or universality.
+AFTER REVIEW (§322; this block corrects the prose above where they differ).  NOT "the two structural halves" of the
+Dilemma: what is proved are two statements about its horns: on the left, a CLEAN receiver at the counter's first touch
+forces start shape (ii) [so with h2, `touch_left` leaves (0) no touch, (i) the carry at step 0, or (ii)]; on the right,
+`no_descent`.  In case (iii) "a tainted" does not mean the holder is in control: the taint may come from the entries in
+front, or `a = q H` with `q` clean: `q_gets_both`: `S (S S) q H σ` reaches `q H σ (H (q H) σ)` in 3 steps: a clean `q`
+receives both the holder and the bare counter at the first touch.  The lift of runs to labelled runs is proved for
+`LMono` starts only.  `first_touch`'s first disjunct says only that the last term has the pattern.  STRONGER, added
+below: `no_descent_strong`: no application has a function part CONTAINING a leaf of `X` or `r` and an argument ending in
+a leaf of `w` or `σ`; a subterm ending in a `w`- or `σ`-leaf contains only such leaves.  THE ESCAPE `wrap_called` IS
+CLOSED for a counter made on the left: `post_fusion`: the term after a case-(ii) fusion, `a` on `σ :: Θ σ :: s`, is
+itself a `start3` shape with `X := Θ σ`, so nothing containing a leaf of the fused entry is ever applied to anything
+ending in a leaf of `a` or of the bare `σ`; `lead_after_fusion` pins the lead's entries (new counter at place 1, fused
+entry at place 4).  WHAT REMAINS (hand): the fused entry incrementing ITS OWN copy of the old counter ("Lemma B":
+a closed `B` with `B H σ` reaching the input on the new counter with slot `G H σ⁺`), which nothing here forbids; or a
+counter rebuilt with its rightmost leaf taken from the right side.  The statements are about ORIGINS of leaf
+occurrences, not about erased terms.
 -/
 
 namespace FirstTouch
@@ -669,5 +685,59 @@ theorem touch_tainted (b H σ : Term) : Hd 2 (S ⬝ S ⬝ b ⬝ H ⬝ σ) (H ⬝
 /-- ESCAPE (the fused entry is not dead).  A holder wrapped as `S H`, fused with the old counter, hands the NEXT
 argument `y` to `H` bare: `S H σ y → H y (σ y)`. -/
 theorem wrap_called (H σ y : Term) : Hd 1 (S ⬝ H ⬝ σ ⬝ y) (H ⬝ y ⬝ (σ ⬝ y)) := .of_runH rfl
+
+/-! ## After the review (§322): the strong form of `no_descent`; the post-fusion term; the escape checked -/
+
+
+/-- some leaf has rank ≥ k -/
+def HasGe (k : Nat) : LT → Prop
+  | .S j => k ≤ j
+  | .K j => k ≤ j
+  | .I j => k ≤ j
+  | .app F G => HasGe k F ∨ HasGe k G
+
+theorem hasge_lrm (k : Nat) : ∀ T : LT, LMono T → HasGe k T → k ≤ lrm T
+  | .S _, _, h => h
+  | .K _, _, h => h
+  | .I _, _, h => h
+  | .app F G, m, h => by
+    rcases h with h | h
+    · exact Nat.le_trans (hasge_lrm k F m.2.1 h) m.1
+    · exact hasge_lrm k G m.2.2 h
+
+/-- Strong no_descent: any function part containing ANY leaf of X or of r (rank ≥ 2) never takes an
+argument ending in a leaf of w or σ; and every subterm ending in a w- or σ-leaf has only w- and σ-leaves. -/
+theorem no_descent_strong (w σ X : Term) (r : List Term) {n : Nat} {v : Term}
+    (h : Hd n (on w (σ :: X :: r)) v) :
+    ∃ V, LHd n (start3 w σ X r) V ∧ er V = v ∧
+      (∀ F G, LOcc (.app F G) V → HasGe 2 F → 2 ≤ lrm G) ∧
+      (∀ P, LOcc P V → lrm P ≤ 1 → ¬ HasGe 2 P) := by
+  rw [← er_start3] at h
+  obtain ⟨V, hV, eV, mV⟩ := ascent h _ rfl (lmono_start3 w σ X r)
+  refine ⟨V, hV, eV, fun F G ho hF => ?_, fun P ho hP hg => ?_⟩
+  · have m := lmono_occ ho mV
+    exact Nat.le_trans (hasge_lrm 2 F m.2.1 hF) m.1
+  · have := hasge_lrm 2 P (lmono_occ ho mV) hg
+    omega
+
+open PausedCounter (un) in
+section
+theorem lead_after_fusion (Y H T : Term) :
+    Hd 5 (S ⬝ (S ⬝ (S ⬝ (S ⬝ (S ⬝ Y) ⬝ S)) ⬝ SlotRound.T3) ⬝ (S ⬝ H) ⬝ (S ⬝ T))
+      (on Y [S ⬝ un T, un T ⬝ (S ⬝ un T), S ⬝ T ⬝ un T, S ⬝ H ⬝ (S ⬝ T)]) := .of_runH rfl
+
+-- (B) clean q handed BOTH the holder and the bare counter at the counter's first touch (case iii, a = q H)
+theorem q_gets_both (q H σ : Term) :
+    Hd 3 (S ⬝ (S ⬝ S) ⬝ q ⬝ H ⬝ σ) (q ⬝ H ⬝ σ ⬝ (H ⬝ (q ⬝ H) ⬝ σ)) := .of_runH rfl
+
+-- (C) the escape dies: no_descent read at the post-fusion term a σ (Θ σ) s
+theorem post_fusion (a Θ σ : Term) (s : List Term) {m : Nat} {v : Term}
+    (h : Hd (m + 1) (on S (a :: Θ :: σ :: s)) v) :
+    ∃ V, FirstTouch.LHd m (FirstTouch.start3 a σ (Θ ⬝ σ) s) V ∧ FirstTouch.er V = v ∧
+      ∀ F G, FirstTouch.LOcc (.app F G) V → FirstTouch.lrm F = 2 → 2 ≤ FirstTouch.lrm G := by
+  have h1 := FirstTouch.hd_succ_inv h (Adjacency.step_of a Θ σ s)
+  exact FirstTouch.no_descent a σ (Θ ⬝ σ) s h1
+
+end
 
 end FirstTouch

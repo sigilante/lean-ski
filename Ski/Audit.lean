@@ -11807,6 +11807,12 @@ open Ski.Audit
   FirstTouch.touch_fusion
   FirstTouch.touch_tainted
   FirstTouch.wrap_called
+  FirstTouch.HasGe
+  FirstTouch.hasge_lrm
+  FirstTouch.no_descent_strong
+  FirstTouch.lead_after_fusion
+  FirstTouch.q_gets_both
+  FirstTouch.post_fusion
 
 /-- info: 'FirstTouch.first_touch' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FirstTouch.first_touch
@@ -11822,3 +11828,6 @@ open Ski.Audit
 
 /-- info: 'FirstTouch.round_no_descent' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FirstTouch.round_no_descent
+
+/-- info: 'FirstTouch.no_descent_strong' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.no_descent_strong
