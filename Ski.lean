@@ -261,6 +261,8 @@ import Ski.MoveStep
 import Ski.MoveData
 import Ski.TriDec
 import Ski.FetchLoop
+import Ski.Adjacency
+import Ski.ReturnLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

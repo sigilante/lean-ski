@@ -453,6 +453,8 @@ import Ski.MoveStep
 import Ski.MoveData
 import Ski.TriDec
 import Ski.FetchLoop
+import Ski.Adjacency
+import Ski.ReturnLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11156,3 +11158,110 @@ open Ski.Audit
 
 /-- info: 'FetchLoop.d2_back' depends on axioms: [propext] -/
 #guard_msgs in #print axioms FetchLoop.d2_back
+
+-- Adjacency: the adjacency calculus (entry list after a step, pairs, births, drift) (UNIV-P4-FEEDBACK §289, §290)
+#audit_clean
+  Adjacency.step_entries
+  Adjacency.step_of
+  Adjacency.hd1
+  Adjacency.Nb
+  Adjacency.Nb.here
+  Adjacency.Nb.there
+  Adjacency.nb_append
+  Adjacency.nb_step
+  Adjacency.occ_self_on
+  Adjacency.occ_prefix
+  Adjacency.occ_mem
+  Adjacency.occ_on
+  Adjacency.Adj
+  Adjacency.adj_of_on
+  Adjacency.adj_sub
+  Adjacency.adj_step
+  Adjacency.Good
+  Adjacency.adj_run
+  Adjacency.AOcc
+  Adjacency.aocc_of_occ
+  Adjacency.aocc_mem
+  Adjacency.aocc_step
+  Adjacency.back
+  Adjacency.born
+  Adjacency.occ_step
+  Adjacency.made
+  Adjacency.step_spine'
+  Adjacency.made_spine'
+  Adjacency.args_onS
+  Adjacency.step_suffix
+  Adjacency.kept_run
+  Adjacency.drift_run
+  Adjacency.bare_step
+  Adjacency.on_spine
+  Adjacency.fire_drift
+  Adjacency.fire_handle
+  Adjacency.layer_drift
+  Adjacency.layer_drift_unit
+  Adjacency.join_drift0
+  Adjacency.sg_pass
+  Adjacency.join_layer_steps
+
+/-- info: 'Adjacency.step_entries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.step_entries
+
+/-- info: 'Adjacency.adj_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.adj_run
+
+/-- info: 'Adjacency.born' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.born
+
+/-- info: 'Adjacency.made' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.made
+
+/-- info: 'Adjacency.made_spine'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.made_spine'
+
+/-- info: 'Adjacency.drift_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.drift_run
+
+/-- info: 'Adjacency.fire_drift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.fire_drift
+
+/-- info: 'Adjacency.layer_drift_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.layer_drift_unit
+
+/-- info: 'Adjacency.join_drift0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.join_drift0
+
+/-- info: 'Adjacency.join_layer_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Adjacency.join_layer_steps
+
+
+-- ReturnLaw: RETURN-N NOT reached; the shape of a return (all E, M); the inert bottom (UNIV-P4-FEEDBACK §289, §290)
+#audit_clean
+  ReturnLaw.occ_of_aocc
+  ReturnLaw.return_shape
+  ReturnLaw.tw_succ_ne_cc
+  ReturnLaw.sz_S
+  ReturnLaw.not_in_rs
+  ReturnLaw.round_shape
+  ReturnLaw.hd_prefix
+  ReturnLaw.hd_pos
+  ReturnLaw.hdS_on_false
+  ReturnLaw.return_inert
+  ReturnLaw.I_not_T3
+  ReturnLaw.I_tw
+  ReturnLaw.I_in_twI
+  ReturnLaw.big_twI
+  ReturnLaw.noN_twI
+  ReturnLaw.round_shape_I
+
+/-- info: 'ReturnLaw.return_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.return_shape
+
+/-- info: 'ReturnLaw.round_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.round_shape
+
+/-- info: 'ReturnLaw.round_shape_I' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.round_shape_I
+
+/-- info: 'ReturnLaw.return_inert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.return_inert
+
