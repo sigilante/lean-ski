@@ -73,6 +73,21 @@ WHAT THIS IS NOT.  Not a statement about a pure-S holder, hence not a statement 
 program: it says that a round whose test state has the slot `f σ⁺` with the holder in `f` is not reached WHILE THE
 HOLDER IS AN INERT ATOM.  Not the Dilemma of §319 in general (one target shape; one model of "passive").  Nothing
 about machines or universality.
+AFTER REVIEW (§325; this block corrects the prose above where they differ).  `sharp_S` does NOT show that `σ ≠ S` is
+needed in `passive_no_go`: it has a further K-free entry `τ`, so it breaks two hypotheses at once; whether `σ ≠ S` is
+needed with no clean entry behind is OPEN.  Further entries: in the `K` theorems each must contain `K` and have no
+forbidden node; the σ-headed option exists only in `passive_left` / `passive_entries`.  The entries there must each
+satisfy `Inv` (left) / `Good` (right).  The exception "arguments headed by `σ`" is NOT the rebase format: in rebase the
+COUNTER is the function part (`X ⬝ e`), a clean function on a tainted argument, allowed in both orders.  ESCAPE (e1)
+NARROWED, theorem added below: `left_with_firing`: along runs that interleave head segments with FIRINGS (the head part
+replaced by any clean term: `FR`, `fire_keeps`, `fr_inv`), from `B K σ` no `f ⬝ S (T3 σ)` with `K` in `f` ever occurs:
+the marked `K`s are the holder copies that have never reached the head; a copy that is never fired never takes the
+new counter, however many other copies fire.  What escapes is the TEXT a firing releases, not the copies left unfired.
+Transfer to a real pure-S holder `H` is clean when `σ` contains no copy of `H` (by hand).  THE MAP (hand): holder takes
+the new counter: excluded in both orders for never-fired copies; the new counter takes the holder: excluded in the
+left order when the argument ends in a holder- or program-leaf (`FirstTouch.ascent`), ALLOWED in the right order
+(the rebase direction: the counter applied to the continuation).  Small runs added: `carry_lazy`, `sg_fires`,
+`self_release`, `cc_unfold`.
 -/
 
 namespace PassiveNoGo
@@ -388,5 +403,51 @@ theorem clean_entry_behind (σ : Term) :
 /-- THE EXCEPTION IN THE LEFT ORDER IS REAL: the fusion makes `(K) ⬝ σ`: a `K`-containing function part on the
 `K`-free argument `σ` (headed by `σ`). -/
 theorem fusion_node (a σ : Term) : Hd 1 (S ⬝ a ⬝ K ⬝ σ) (a ⬝ σ ⬝ (K ⬝ σ)) := .of_runH rfl
+
+/-! ## After the review (§325): the invariant survives firing; small runs -/
+
+/-- Unmarking (firing) the head occurrence keeps `Inv`: replace the head atom `K` by any clean term. -/
+theorem fire_keeps {tn A : Term → Prop} (happ : ∀ a b, tn (a ⬝ b) ↔ tn a ∨ tn b)
+    (l : List Term) (h H : Term) (g : Inv tn A (on h l)) (hH : ¬ tn H) : Inv tn A (on H l) :=
+  inv_swap happ l h H g (inv_clean happ hH) (fun t => absurd t hH)
+
+/-- Runs with firings: head steps, or replace the head part by a clean one. -/
+inductive FR (tn : Term → Prop) : Term → Term → Prop
+  | refl (t : Term) : FR tn t t
+  | hd {n : Nat} {t u v : Term} : Hd n t u → FR tn u v → FR tn t v
+  | fire {h H v : Term} (l : List Term) : ¬ tn H → FR tn (on H l) v → FR tn (on h l) v
+
+theorem fr_inv {tn A : Term → Prop} (happ : ∀ a b, tn (a ⬝ b) ↔ tn a ∨ tn b) (hA1 : ∀ b c, A (b ⬝ c) → A b)
+    (hA2 : ∀ g, A g → ¬ tn g) {t v : Term} (h : FR tn t v) : Inv tn A t → Inv tn A v := by
+  induction h with
+  | refl _ => exact id
+  | hd h _ ih => exact fun g => ih (inv_hd happ hA1 hA2 h g)
+  | fire l hH _ ih => exact fun g => ih (fire_keeps happ l _ _ g hH)
+
+/-- The passive no-go SURVIVES FIRINGS of holder copies at the head (left order): the copies never fired are never
+applied to `σ⁺`. -/
+theorem left_with_firing {B σ : Term} (hB : hasK B = false) (hσ : hasK σ = false) (hS : σ ≠ S) {v : Term}
+    (h : FR tK (B ⬝ K ⬝ σ) v) {f : Term} (hf : hasK f = true) : ¬ Has (f ⬝ (S ⬝ (T3 ⬝ σ))) v := by
+  intro hh
+  have it : Inv tK (Cl tK σ) (B ⬝ K ⬝ σ) :=
+    ⟨⟨inv_clean tK_app (not_tK hB), trivial, fun c _ => c.1 rfl⟩, inv_clean tK_app (not_tK hσ),
+      fun c _ => c.2 .refl⟩
+  have iv := fr_inv tK_app (cl_left tK_app σ) (fun _ c => c.1) h it
+  have hτ : hasK (T3 ⬝ σ) = false := by show (hasK T3 || hasK σ) = false; rw [hσ]; rfl
+  refine (inv_sub iv hh).2.2 ⟨fun c => ?_, not_pre_unit hS (ne_unit T3 σ)⟩ hf
+  rcases (tK_app S _).1 c with c | c
+  · cases c
+  · exact not_tK hτ c
+
+/-- The fired holder's wrapper leaves a copy of the inner part, applied to the first argument. -/
+theorem cc_unfold (X x y : Term) : Hd 3 (KeepWalk.cc ⬝ X ⬝ x ⬝ y) (X ⬝ x ⬝ y ⬝ (x ⬝ (X ⬝ x) ⬝ y)) := .of_runH rfl
+
+/-- The carry gives the holder the lazy counter `σ c`. -/
+theorem carry_lazy (H σ c : Term) : Hd 1 (S ⬝ H ⬝ σ ⬝ c) (H ⬝ c ⬝ (σ ⬝ c)) := .of_runH rfl
+
+theorem sg_fires (H σ : Term) : Hd 2 (S ⬝ S ⬝ S ⬝ H ⬝ σ) (H ⬝ σ ⬝ (S ⬝ H ⬝ σ)) := .of_runH rfl
+/-- A holder holding B twice hands B a clean copy of B (bare) in front. -/
+theorem self_release (B Q R c : Term) :
+    Hd 2 (S ⬝ (S ⬝ B ⬝ Q ⬝ B) ⬝ R ⬝ c) (B ⬝ B ⬝ (Q ⬝ B) ⬝ c ⬝ (R ⬝ c)) := .of_runH rfl
 
 end PassiveNoGo

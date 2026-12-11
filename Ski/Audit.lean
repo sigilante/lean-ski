@@ -11869,6 +11869,14 @@ open Ski.Audit
   PassiveNoGo.t3_born
   PassiveNoGo.sharp_S
   PassiveNoGo.clean_entry_behind
+  PassiveNoGo.fire_keeps
+  PassiveNoGo.FR
+  PassiveNoGo.fr_inv
+  PassiveNoGo.left_with_firing
+  PassiveNoGo.cc_unfold
+  PassiveNoGo.carry_lazy
+  PassiveNoGo.sg_fires
+  PassiveNoGo.self_release
   PassiveNoGo.fusion_node
 
 /-- info: 'PassiveNoGo.no_node' depends on axioms: [propext, Quot.sound] -/
@@ -11891,3 +11899,6 @@ open Ski.Audit
 
 /-- info: 'PassiveNoGo.no_spine_state' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PassiveNoGo.no_spine_state
+
+/-- info: 'PassiveNoGo.left_with_firing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.left_with_firing
