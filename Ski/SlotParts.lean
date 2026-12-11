@@ -29,6 +29,8 @@ reachable; no slot reaching `[S (S S) (S T'), S U, a']` is given (the open probl
 remarks on the board (no lockstep in the join walk; what stands side by side at places 2, 3) are not theorems.  Not a
 loop.  Nothing about machines or universality.
 Credit: PART 3, agent D (notes §296).
+AFTER REVIEW (§301).  That `J` is a pending item of the join walk is by hand.  "Here or elsewhere" above means: in
+the four modules Rebase, SlotLaw, SlotRound, SlotParts.
 -/
 
 namespace SlotParts

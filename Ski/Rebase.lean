@@ -45,6 +45,14 @@ WHAT THIS IS NOT.  Not a loop and not a round law: no theorem takes a round to t
 term `e(X)` with `e(X) ⇒ ul X ⬝ e (ul X)` is given or excluded (the missing piece in this format, §297).  `dead_end`
 pins where ONE natural lead ends; it excludes no other lead.  Nothing about machines or universality.
 Credit: PART 3, agent A (notes §297); the slot format is agents B, C (`SlotLaw`, `SlotRound`).
+AFTER REVIEW (§301; this block corrects the prose above where they differ).  The "iff" above is FALSE as stated
+(`e := M`: `cond_lt` puts `M` at the head for `k < n`).  What holds: IF `k < n`, `e` is at the head at step `14 k + 4`;
+IF `1 ≤ n ≤ k`, `M` is at the head at step `4 k + 10 n - 1` (`4 k` if `n = 0`); no converse and no other step is
+stated.  `e`'s first entry is a handle on the input rest of `n - k - 1` units whose slot is `e` for `k = 0` and a handle
+`S e (…)` for `k ≥ 1`; the full input `tw M n` and the counter are in no named entry (the walk consumes the counter's
+layers); "input untouched" is not a statement here.  `dead_end` pins where the writer `sg (S X) g` leads, for every
+`g`: `g F`, with the new layer-tower only inside `F`'s slot; whether some `g` continues from there is NOT excluded.
+A layer `ul x` adds 9 leaves.  "No writer is given" (not: there is none).
 -/
 
 namespace Rebase

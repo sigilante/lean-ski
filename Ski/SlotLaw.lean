@@ -42,6 +42,11 @@ WHAT THIS IS NOT.  Not a slot that writes: `a` is free, and no slot `a_k` with
 round law: no theorem takes one round start to the next.  B's hand dead end (two terms from one data copy in a fixed
 order) is not a theorem.  Nothing about machines or universality.
 Credit: PART 3, agent B (notes §298); the handle-input format is agent C's (§299).  `SlotRound` uses this module.
+AFTER REVIEW (§301; this block corrects the prose above where they differ).  `slot_law` needs `1 ≤ k` and the entry
+`z`; `Q` is existential (in the proof it is the original handle `S (tw P n) a` for `k = 1` and a handle chain ending in
+it for `k ≥ 2`); the slot's first entry is a handle on the input after TWO units, for every `k`.  `exit_law`: `1 ≤ k`,
+`n ≤ k` (`n = 0` included); `k = 0` is never covered.  "Transparent" is a hand reading of `S S Q`.  In `start`, "the
+handle input `y C`" holds only for `y = S U`.  The continuation does not receive the input intact.
 -/
 
 namespace SlotLaw

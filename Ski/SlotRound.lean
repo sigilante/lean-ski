@@ -48,6 +48,16 @@ WHAT THIS IS NOT.  Not a loop by a fixed program; not a round law for a fixed st
 "any term".  Nothing about machines or universality.
 Credit: PART 3, agents C (rounds, exit, prepaid loop; §299) and B (`SlotLaw`, §298); the parts and pinned dead ends in
 the last section are agent D's (§296).
+AFTER REVIEW (§301; this block corrects the prose above where they differ).  In `round` the term `X` is EXISTENTIAL
+(in the proof `X = S S Q`; the statement does not export its shape).  `round` and `exit` together cover `k ≥ 1`,
+`n ≥ 1`; `n = 0` and `k = 0` are not covered.  `w`'s named arguments are the wrapped counter and `X` only: `w` has the
+input only if it holds it.  `search`: the size of the start is, by hand, `(n - 2) (5 n + |M| + 12) + |w| + c`.
+REVIEW, kernel-checked in scratch (not in this module): the frame count is a BUDGET: any `m ≥ n - 2` frames give `M`
+at the same step, and with `m ≤ n - 3` frames `w` is at the head on the counter of `1 + m` units: a bounded search
+whose bound is paid for in the start.  THE OPEN PIECE, precisely: a pure-S context `W` such that for `w = W[U]`, every
+`σ = S T` and every `x`, `w σ x` reaches by head steps `Zl U w` on `σ :: J` (or the lead's step-7 state); it must hold
+for every `x` because `X` is existential here.  Nothing in these modules refutes or confirms RETURN-N of §289 (other
+format).  `Ncfp.no_fpc` does not exclude the open piece (it concerns `Y f = f (Y f)` under conversion).
 -/
 
 namespace SlotRound
