@@ -90,6 +90,20 @@ statement about pure-S stored copies: `K` is an atom, and only the copies that h
 entries behind a package and the shape of clean births, nothing more; the "hand-off descent" of §327 (R4) is NOT
 proved.  `program_never_arg` is about the right order (`Good`: in every spine the clean items form a prefix) and
 uniform firings; it says nothing in the left order.  Nothing about machines or universality.  NOT REVIEWED.
+AFTER REVIEW (§331; this block corrects the prose above where they differ).  `FR` is LIBERAL: a firing may replace any
+head part (even the whole term, or a prefix carrying arguments) by any clean term; the intended runs are a
+subrelation, so the no-go statements are only stronger; no positive statement follows from `FR`.  WRONG ABOVE: "left-
+order descent from exactly `B K σ`: neither proved nor refuted": the `NoQuine.Der` descent for ALL pure subterms is
+FALSE already there: `S S K σ → S σ (K σ)` (σ weak-normal, ≠ S; added below as `left_descent_bare`); what stays open is
+only the restriction to clean ARGUMENTS OF K-CONTAINING PARTS from exactly `B K σ`.  `left_descent_fails`: Lean proves
+the step only; "σ σ is in no weak reduct of a clean subterm of the start" is by hand, for weak-normal σ (use a PURE
+normal σ, e.g. `S S`; σ = I is a bad example: `I I` is tainted).  `package_law` needs the start `NoMeet` AND
+`Inv tK (Cl tK σ)`.  `program_never_arg` / `descent` DO NOT COVER REAL LOOP STATES: their hypotheses exclude the text
+or a stored copy applied to any pure argument at the start (`w σ` with σ pure; `K ⬝ y` with y a pure tower): in
+particular not the stalled design's state after its callback.  "Headed by σ" (`Pre σ g`) means: σ is a spine prefix of
+`g` as trees; for σ = `S T` exactly the terms `S T x₁ … x_m`; a new unit `S T'` (T' ≠ T), a tower `T3 (S y)` and the
+incremented `S (T3 σ)` are NOT σ-headed; `S T (anything)` is.  `rebirth_false` is a closed term (not symbolic).
+No count of bare copies in argument positions is monotone (`dup_count`); what holds is that zero stays zero (R1).
 -/
 
 namespace CopyRegress
@@ -615,5 +629,8 @@ theorem class_nonempty {w : Term} (hw : PureS w) :
       · cases e
       · exact aocc_K h
       · exact aocc_I h
+
+/-- The `Der` descent fails in the left order from exactly `B K σ` (review §331): one step; `S σ` is new. -/
+theorem left_descent_bare (σ : Term) : Hd 1 (S ⬝ S ⬝ K ⬝ σ) (S ⬝ σ ⬝ (K ⬝ σ)) := .of_runH rfl
 
 end CopyRegress

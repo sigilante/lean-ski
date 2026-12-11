@@ -11955,6 +11955,7 @@ open Ski.Audit
   CopyRegress.clean_birth
   CopyRegress.left_descent_fails
   CopyRegress.rebirth_false
+  CopyRegress.left_descent_bare
   CopyRegress.FW
   CopyRegress.fw_fr
   CopyRegress.hd_never_arg
