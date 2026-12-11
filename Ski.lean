@@ -273,6 +273,7 @@ import Ski.Taint
 import Ski.NoWriter
 import Ski.FreeRound
 import Ski.NoQuine
+import Ski.FirstTouch
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

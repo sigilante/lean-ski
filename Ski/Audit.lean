@@ -465,6 +465,7 @@ import Ski.Taint
 import Ski.NoWriter
 import Ski.FreeRound
 import Ski.NoQuine
+import Ski.FirstTouch
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11737,3 +11738,87 @@ open Ski.Audit
 
 /-- info: 'NoQuine.opaqueArgs' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoQuine.opaqueArgs
+
+-- FirstTouch: the first touch of an untouched entry (fusion / carry); the holder left of the counter; ASCENT for ranks of leaf occurrences (UNIV-P4-FEEDBACK §319, §320)
+#audit_clean
+  FirstTouch.rsuf_app
+  FirstTouch.FT
+  FirstTouch.Fusion
+  FirstTouch.Carry
+  FirstTouch.ft_start
+  FirstTouch.fusion_ft
+  FirstTouch.carry_ft
+  FirstTouch.fusion_next
+  FirstTouch.carry_next
+  FirstTouch.ft_cases
+  FirstTouch.ft_step
+  FirstTouch.hd_succ_inv
+  FirstTouch.until_run
+  FirstTouch.first_touch
+  FirstTouch.rsuf_tn
+  FirstTouch.tn_on_head
+  FirstTouch.tn_on_mem
+  FirstTouch.tn_on_elim
+  FirstTouch.FTp
+  FirstTouch.FT0
+  FirstTouch.FusionT
+  FirstTouch.ftp_step
+  FirstTouch.ft0_step
+  FirstTouch.ft_of_left
+  FirstTouch.run_left
+  FirstTouch.touch_left
+  FirstTouch.LT
+  FirstTouch.er
+  FirstTouch.lrm
+  FirstTouch.LMono
+  FirstTouch.lon
+  FirstTouch.LStep
+  FirstTouch.LHd
+  FirstTouch.LOcc
+  FirstTouch.er_lon
+  FirstTouch.lt_inv
+  FirstTouch.lmono_head
+  FirstTouch.lmono_swap
+  FirstTouch.lift_step
+  FirstTouch.ascent
+  FirstTouch.lmono_occ
+  FirstTouch.lmono_spine
+  FirstTouch.ascent_args
+  FirstTouch.cst
+  FirstTouch.er_cst
+  FirstTouch.lrm_cst
+  FirstTouch.lmono_cst
+  FirstTouch.start3
+  FirstTouch.er_start3
+  FirstTouch.lmono_tail3
+  FirstTouch.lmono_start3
+  FirstTouch.ascent3
+  FirstTouch.no_descent
+  FirstTouch.HasR
+  FirstTouch.hasr_lon_head
+  FirstTouch.hasr_lon_mem
+  FirstTouch.hasr_lon_elim
+  FirstTouch.lstep_ranks
+  FirstTouch.lhd_ranks
+  FirstTouch.lstep_er
+  FirstTouch.lhd_er
+  FirstTouch.round_no_descent
+  FirstTouch.touch_carry
+  FirstTouch.touch_fusion
+  FirstTouch.touch_tainted
+  FirstTouch.wrap_called
+
+/-- info: 'FirstTouch.first_touch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.first_touch
+
+/-- info: 'FirstTouch.touch_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.touch_left
+
+/-- info: 'FirstTouch.ascent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.ascent
+
+/-- info: 'FirstTouch.no_descent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.no_descent
+
+/-- info: 'FirstTouch.round_no_descent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.round_no_descent
