@@ -509,7 +509,7 @@ theorem layer_drift_unit (B P a w : Term) (s : List Term) :
   obtain ⟨-, L, hL, h⟩ := layer_drift (PausedCounter.un B) P a w s
   exact ⟨L, hL, h⟩
 
-/-- **The join loop's layer with the text `S`** (`JoinLoop.layer_run`, `text_run`): the kept `Y` is the third entry before
+/-- **The join loop's layer with the text `S`** (`JoinLoop.layer_run`, `text_run`): the kept `Y` is the FOURTH entry before
 (place 4, behind `cc, x, V`) and stands at place `|args x| + 2` after, directly behind `V`: with `x` a layer `S cc x'` that is
 place 4 again (drift 0).  `Y` is NOT untouched: the text call `S (x V) (W (x V)) Y` takes it as its third argument. -/
 theorem join_drift0 (W x Y : Term) (s : List Term) : ∃ l,
