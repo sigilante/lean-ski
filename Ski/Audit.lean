@@ -11312,6 +11312,8 @@ open Ski.Audit
   ArrNotRegular.fam_noI
   ArrNotRegular.arr_not_regular_SK
   ArrNotRegular.arr_not_regular'
+  ArrNotRegular.F
+  ArrNotRegular.om_eq
 
 /-- info: 'ArrNotRegular.arr_not_regular' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ArrNotRegular.arr_not_regular
@@ -11422,6 +11424,7 @@ open Ski.Audit
   SlotRound.st
   SlotRound.rounds
   SlotRound.search
+  SlotRound.search_r
   SlotRound.peel
   SlotRound.peel_on
   SlotRound.view
@@ -11714,6 +11717,11 @@ open Ski.Audit
   NoQuine.hW_const
   NoQuine.no_pure_birth
   NoQuine.no_step7
+  NoQuine.good_occ
+  NoQuine.opaqueArgs
+  NoQuine.opaque_needed
+  NoQuine.pure_parts_needed
+  NoQuine.prefix_needed
 
 /-- info: 'NoQuine.never_arg' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoQuine.never_arg
@@ -11726,3 +11734,6 @@ open Ski.Audit
 
 /-- info: 'NoQuine.no_step7' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoQuine.no_step7
+
+/-- info: 'NoQuine.opaqueArgs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.opaqueArgs

@@ -62,6 +62,9 @@ AFTER REVIEW 2 (§313).  THE OPEN PIECE AS STATED ABOVE ("for every `σ = S T` a
 `w`: `NoQuine.no_open_piece` (one instance with atoms).  What remains open is weaker and is what the loop needs: the
 same reduction only for `σ = S (tw S k)` and the `x` that `round` actually supplies (pure-S terms, which `w` may fire),
 with `round` restated to export `X`.
+AFTER REVIEW 3 (§316).  "`w` has the input only if it holds it" was TOO STRONG: the input `U` is in neither named entry
+of `w`, but in the proof `X = S S Q` with `Q` a chain of handles ending in a handle on the input after its first unit;
+the statement does not export `X`.  `search_r` adds the form with further arguments.
 -/
 
 namespace SlotRound
@@ -264,5 +267,11 @@ theorem three_rounds (P w : Term) : ∃ X l,
 /-- The exit in round 3 alone, input of exactly 5 units: from the round-3 start, `M` at the head after 54 steps (its composition with `round1`, `round2` is not stated here). -/
 theorem exit3_eq_aux (M w : Term) : ∃ l, Hd 54 (Zl (tw M 5) w ⬝ (S ⬝ tw S 3)) (on M l) := by
   exact ⟨_, view 22 _ rfl _ _ rfl⟩
+
+/-- `search` with further arguments: the form "there is `l` such that for every `r`" (paper S35, review §316). -/
+theorem search_r (M w : Term) (j : Nat) : ∃ l, ∀ r,
+    Hd (st 1 j + (10 * (j + 3) + 4)) (on (Zn (tw M (j + 3)) w (j + 1) ⬝ (S ⬝ tw S 1)) r) (on M (l ++ r)) := by
+  obtain ⟨l, h⟩ := search M w j
+  exact ⟨l, fun r => over h r⟩
 
 end SlotRound

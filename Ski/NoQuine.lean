@@ -355,5 +355,53 @@ theorem no_step7 (U w : Term) (J : List Term) (hw : PureS w) {n : Nat} :
         (by rw [← e1]; exact tb_of_pure hw) (by rw [← e1]; exact .refl)
 
 
+/-! ## Opaque inputs in general (review of paper S34, §316) -/
+
+theorem good_occ {p : Term} : ∀ {t : Term}, Occ p t → Good (fun t => tb t = true) t → Good (fun t => tb t = true) p := by
+  intro t h g
+  induction h with
+  | refl => exact g
+  | left x _ ih => exact ih g.1
+  | right f _ ih => exact ih g.2.1
+
+/-- General opaque-argument corollary (title claim), derived from never_arg. -/
+theorem opaqueArgs (w : Term) (hw : PureS w) (xs : List Term)
+    (hx : ∀ x ∈ xs, tb x = true ∧ Good (fun t => tb t = true) x ∧ ∀ T, Occ T x → tb T = false → Occ T w)
+    {n : Nat} {v : Term} (h : Hd n (on w xs) v) : ¬ AOcc w v := by
+  have hwp := NoQuine.tb_of_pure hw
+  refine NoQuine.never_arg ?_ ?_ ?_ hw h
+  · exact Taint.good_on xs w (Taint.good_clean hwp) (fun x hm => ⟨(hx x hm).2.1, (hx x hm).1⟩)
+  · intro T hT hc
+    rcases Adjacency.occ_on w xs hT with h1 | ⟨z, hz, h1⟩ | ⟨l₁, z, l₂, e, rfl⟩
+    · exact h1
+    · exact (hx z hz).2.2 T h1 hc
+    · have hzt := (hx z (by rw [e]; simp)).1
+      have := ((NoQuine.tb_or _ _).1 hc).2
+      rw [hzt] at this; cases this
+  · rintro ⟨f, hf⟩
+    rcases Adjacency.occ_on w xs hf with h1 | ⟨z, hz, h1⟩ | ⟨l₁, z, l₂, e, e2⟩
+    · exact NoQuine.not_occ_app h1
+    · have g := good_occ h1 (hx z hz).2.1
+      have hf0 : tb f = false := by
+        cases e : tb f with
+        | false => rfl
+        | true => have h3 : tb w = true := g.2.2 e; rw [hwp] at h3; cases h3
+      have := (hx z hz).2.2 _ h1 ((NoQuine.tb_or _ _).2 ⟨hf0, hwp⟩)
+      exact NoQuine.not_occ_app this
+    · have hz := (hx z (by rw [e]; simp)).1
+      cases (Term.app.inj e2).2
+      rw [hwp] at hz; cases hz
+
+
+/-- The pure-parts hypothesis is needed also for tainted inputs: here `w = S S` becomes an argument after 3 steps. -/
+theorem opaque_needed : Hd 3 (S ⬝ S ⬝ K ⬝ (S ⬝ S ⬝ S ⬝ S ⬝ K) ⬝ I)
+    (S ⬝ S ⬝ (S ⬝ S) ⬝ K ⬝ I ⬝ (K ⬝ (S ⬝ S ⬝ S ⬝ S ⬝ K) ⬝ I)) := .of_runH rfl
+
+/-- Without the pure-parts hypothesis: `S S` is born as an argument in one step from a pure start. -/
+theorem pure_parts_needed : Hd 1 (S ⬝ S ⬝ S ⬝ S) (S ⬝ S ⬝ (S ⬝ S)) := .of_runH rfl
+
+/-- Without the prefix condition: `S K` applied to `S`; `S S` is born as an argument. -/
+theorem prefix_needed : Hd 1 (S ⬝ K ⬝ S ⬝ S) (K ⬝ S ⬝ (S ⬝ S)) := .of_runH rfl
+
 end NoQuine
 

@@ -46,7 +46,9 @@ AFTER REVIEW (§301; this block corrects the prose above where they differ).  `s
 `z`; `Q` is existential (in the proof it is the original handle `S (tw P n) a` for `k = 1` and a handle chain ending in
 it for `k ≥ 2`); the slot's first entry is a handle on the input after TWO units, for every `k`.  `exit_law`: `1 ≤ k`,
 `n ≤ k` (`n = 0` included); `k = 0` is never covered.  "Transparent" is a hand reading of `S S Q`.  In `start`, "the
-handle input `y C`" holds only for `y = S U`.  The continuation does not receive the input intact.
+handle input `y C`" holds only for `y = S U`.  The input is in no NAMED entry of the continuation (CORRECTED, §316: "does not receive the
+input intact" was false: in the proof `Q` is a chain of handles ending in the original handle `S (tw P n) a`, so the full
+input occurs inside `S S Q`; for `k = 1`, `Q` is that handle; the statement does not export this).
 -/
 
 namespace SlotLaw

@@ -263,5 +263,14 @@ theorem arr_not_regular_SK : ¬ ∃ A : FinAlg, A.Rec NoI Arr :=
 theorem arr_not_regular' : ¬ ∃ A : FinAlg, A.Rec (fun _ => True) Arr :=
   fun ⟨A, hA⟩ => arr_not_regular_SK ⟨A, fun t _ => hA t trivial⟩
 
+/-- The Fibonacci-style family `F 0 = F 1 = S`, `F (n + 2) = F n (F (n + 1))` (paper S36). -/
+def F : Nat → Term
+  | 0 => S
+  | 1 => S
+  | n + 2 => F n ⬝ F (n + 1)
+
+/-- The sink `om` is `F 8`. -/
+theorem om_eq : om = F 8 := rfl
+
 end ArrNotRegular
 
