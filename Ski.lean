@@ -274,6 +274,7 @@ import Ski.NoWriter
 import Ski.FreeRound
 import Ski.NoQuine
 import Ski.FirstTouch
+import Ski.PassiveNoGo
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

@@ -466,6 +466,7 @@ import Ski.NoWriter
 import Ski.FreeRound
 import Ski.NoQuine
 import Ski.FirstTouch
+import Ski.PassiveNoGo
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11831,3 +11832,62 @@ open Ski.Audit
 
 /-- info: 'FirstTouch.no_descent_strong' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FirstTouch.no_descent_strong
+
+-- PassiveNoGo: with the holder an inert atom K, nothing containing K is applied to a unit S τ (both orders); the test state with slot f σ⁺ is not reached (UNIV-P4-FEEDBACK §323)
+#audit_clean
+  PassiveNoGo.Inv
+  PassiveNoGo.inv_head
+  PassiveNoGo.inv_swap
+  PassiveNoGo.inv_step
+  PassiveNoGo.inv_hd
+  PassiveNoGo.inv_sub
+  PassiveNoGo.no_node
+  PassiveNoGo.inv_clean
+  PassiveNoGo.inv_on
+  PassiveNoGo.has_on_head
+  PassiveNoGo.has_on_mem
+  PassiveNoGo.good_of_clean
+  PassiveNoGo.Pre
+  PassiveNoGo.pre_inv
+  PassiveNoGo.not_pre_unit
+  PassiveNoGo.Cl
+  PassiveNoGo.cl_left
+  PassiveNoGo.sz
+  PassiveNoGo.ne_unit
+  PassiveNoGo.passive_entries
+  PassiveNoGo.passive_left
+  PassiveNoGo.passive_right
+  PassiveNoGo.tK
+  PassiveNoGo.tK_app
+  PassiveNoGo.not_tK
+  PassiveNoGo.no_unit_arg
+  PassiveNoGo.passive_no_go
+  PassiveNoGo.no_test_state
+  PassiveNoGo.no_spine_state
+  PassiveNoGo.unit_front_clean
+  PassiveNoGo.counter_built
+  PassiveNoGo.t3_born
+  PassiveNoGo.sharp_S
+  PassiveNoGo.clean_entry_behind
+  PassiveNoGo.fusion_node
+
+/-- info: 'PassiveNoGo.no_node' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_node
+
+/-- info: 'PassiveNoGo.passive_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.passive_left
+
+/-- info: 'PassiveNoGo.passive_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.passive_right
+
+/-- info: 'PassiveNoGo.no_unit_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_unit_arg
+
+/-- info: 'PassiveNoGo.passive_no_go' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.passive_no_go
+
+/-- info: 'PassiveNoGo.no_test_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_test_state
+
+/-- info: 'PassiveNoGo.no_spine_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_spine_state
