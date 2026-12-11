@@ -47,6 +47,13 @@ WHAT THIS IS NOT.  Not an impossibility result: there is no "no quine" theorem h
 `D ⬝ D` CAN be born.  No claim of universality.  The self-reproducing continuation (SlotRound's open piece) is neither
 built nor excluded.
 Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agent T's.
+AFTER REVIEW (§313; this block corrects the prose above where they differ).  `pred_iff` is about one head S-STEP
+(with the K and I rules every term has predecessors); places count from 0; the predecessor per split is unique.
+`prefix_was_arg` is trivially true when `p` is already an argument of the start (`j = 0`); "born in increasing order,
+each at place 2" is in its proof, not its statement.  `reassembly_example` supplies `D`'s parts (`d` and `S d`) as
+separate entries: it is not the generic start of `D`.  LATER: `NoQuine.never_arg` proves that a pure-S program run on
+opaque arguments is never re-born as an argument; so "neither built nor excluded" above holds only for the piece
+with pure-S arguments that may be fired.  The regress by itself excluded nothing (it bottoms out at `S`).
 -/
 
 

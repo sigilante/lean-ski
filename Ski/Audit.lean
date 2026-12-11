@@ -464,6 +464,7 @@ import Ski.Predecessor
 import Ski.Taint
 import Ski.NoWriter
 import Ski.FreeRound
+import Ski.NoQuine
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11690,3 +11691,33 @@ open Ski.Audit
 
 /-- info: 'FreeRound.test_then_walk' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FreeRound.test_then_walk
+
+-- NoQuine: a pure-S program run on opaque arguments is never re-born as an argument (UNIV-P4-FEEDBACK §313)
+#audit_clean
+  NoQuine.lift
+  NoQuine.occ_sub
+  NoQuine.wstep_on
+  NoQuine.plus
+  NoQuine.tb_or
+  NoQuine.tb_on
+  NoQuine.tb_occ
+  NoQuine.pure_of_tb
+  NoQuine.tb_of_pure
+  NoQuine.Der
+  NoQuine.redex_clean
+  NoQuine.one
+  NoQuine.run
+  NoQuine.never_arg
+  NoQuine.occ_S
+  NoQuine.not_occ_app
+  NoQuine.no_open_piece
+  NoQuine.hW_const
+
+/-- info: 'NoQuine.never_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.never_arg
+
+/-- info: 'NoQuine.no_open_piece' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.no_open_piece
+
+/-- info: 'NoQuine.hW_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.hW_const

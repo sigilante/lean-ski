@@ -41,6 +41,11 @@ by 2); the drift argument "no fixed `e` reaches the copy"; the behaviour of `res
 WHAT THIS IS NOT.  Not a loop: no `e` is given for which the round closes, and nothing here says one exists or not.  No
 claim of universality.  The self-reproducing continuation (SlotRound's open piece) is neither built nor excluded.
 Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agents R's and Q's.
+AFTER REVIEW (§313; this block corrects the prose above where they differ).  `keep_lt` is for the counter
+`ul (S (tw M n) q)`, `n = b + k + 2`, not for `ct M n 1`.  In `build` the handle input is `S U (un y)` and the made
+tower `un y` is fired on it; "`y` is never fired" is NOT stated.  `rests_meet` states only: `M` at the head after 16
+steps from the stated term; "false exit", "made count below the input", "the rests are equal" are hand readings of a
+composition that is not in Lean.  LATER: see `NoQuine` for what is excluded.
 -/
 
 namespace NoWriter

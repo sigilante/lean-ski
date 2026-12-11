@@ -54,6 +54,14 @@ WHAT THIS IS NOT.  Not a family `W k` satisfying `hW`, and not a loop: `loop_of_
 whose hypotheses are open.  No claim of universality.  The self-reproducing continuation (SlotRound's open piece) is
 neither built nor excluded.
 Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agents P's and Q's.
+AFTER REVIEW (§313; this block corrects the prose above where they differ).  `free_round`: `X` is existential, fixed
+before `r`.  `loop_of_piece` / `loop_of_L` are implications on hypotheses nobody has constructed; `hW` does NOT express
+"fixed program" (`W : Nat → Term` is arbitrary), it fails for every constant pure-S family (`NoQuine.hW_const`) and, by
+hand, cannot be prepaid (it is demanded for all `k ≥ 2`); in `hL`, `L` is any term.  `w6`, `w7` are independent `rfl`
+runs, not proved instances of the library's round.  In `test_then_walk` the `∃ l0` is vacuous and "with the test's
+handle and junk behind" is not stated.  `dead_dd`'s docstring was FALSE ("`T` on `β D σ`"): after 5 steps `T` is at
+the head on `[β σ (β D σ), …]` (corrected below).  LATER: `NoQuine.never_arg` excludes the `D D` plan for the generic
+start, beyond the marked-copy model.
 -/
 
 
@@ -395,8 +403,8 @@ theorem dead_wrapper (U s β ρ d x : Term) :
         x,
         β ⬝ (S ⬝ S ⬝ ρ ⬝ (S ⬝ (S ⬝ (S ⬝ (S ⬝ U) ⬝ s))) ⬝ d) ⬝ x]) := .of_runH rfl
 
-/-- The literal plan `w = D D`, `D = S S β`: after 3 steps the wrapped counter `S T` is the FIRST ENTRY (the next step opens it:
-`T` comes to the head on `β D σ`). -/
+/-- The literal plan `w = D D`, `D = S S β`: after 3 steps the wrapped counter `S T` is the FIRST ENTRY (after 5 steps `T` is at
+the head on `[β σ (β D σ), …]`: review, one rfl in scratch). -/
 theorem dead_dd (T β x : Term) :
     Hd 3 (S ⬝ S ⬝ β ⬝ (S ⬝ S ⬝ β) ⬝ (S ⬝ T) ⬝ x)
       (on S [S ⬝ T, β ⬝ (S ⬝ T), β ⬝ (S ⬝ S ⬝ β) ⬝ (S ⬝ T), x]) := .of_runH rfl

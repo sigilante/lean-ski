@@ -39,6 +39,13 @@ no taint.  By hand only (§304): no counting argument closes the inverted-contex
 WHAT THIS IS NOT.  Not a theorem that no writer exists; nothing about a concrete counter.  No claim of universality.
 The self-reproducing continuation (SlotRound's open piece) is neither built nor excluded.
 Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agent R's.
+AFTER REVIEW (§313; this block corrects the prose above where they differ).  The taints satisfying `happ` are exactly
+"contains an atom from a fixed set"; with `¬ tn S` they are false on all pure-S terms, where `Good` is vacuous.
+`no_writer` needs every INITIAL entry Good and tainted (a pure-S handle, `z` or junk entry breaks it); its conclusion
+is about `ul K`, not about a concrete counter; "passive" means only: the run stops when an atom is at the head.  The
+instances that exist are `no_writer_FX` and `no_writer_FGX` only.  "Not reachable from a Good start" means: no term of
+a run from a Good start contains it.  "The atom model is not faithful" overstated: `reassembly_example` supplies the
+parts; for a pure-S code started on atom arguments the whole code is never re-born (`NoQuine.never_arg`).
 -/
 
 

@@ -58,6 +58,10 @@ whose bound is paid for in the start.  THE OPEN PIECE, precisely: a pure-S conte
 `σ = S T` and every `x`, `w σ x` reaches by head steps `Zl U w` on `σ :: J` (or the lead's step-7 state); it must hold
 for every `x` because `X` is existential here.  Nothing in these modules refutes or confirms RETURN-N of §289 (other
 format).  `Ncfp.no_fpc` does not exclude the open piece (it concerns `Y f = f (Y f)` under conversion).
+AFTER REVIEW 2 (§313).  THE OPEN PIECE AS STATED ABOVE ("for every `σ = S T` and every `x`") IS IMPOSSIBLE for pure-S
+`w`: `NoQuine.no_open_piece` (one instance with atoms).  What remains open is weaker and is what the loop needs: the
+same reduction only for `σ = S (tw S k)` and the `x` that `round` actually supplies (pure-S terms, which `w` may fire),
+with `round` restated to export `X`.
 -/
 
 namespace SlotRound
