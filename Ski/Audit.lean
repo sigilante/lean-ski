@@ -460,6 +460,10 @@ import Ski.Rebase
 import Ski.SlotLaw
 import Ski.SlotRound
 import Ski.SlotParts
+import Ski.Predecessor
+import Ski.Taint
+import Ski.NoWriter
+import Ski.FreeRound
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -11456,3 +11460,233 @@ open Ski.Audit
 
 /-- info: 'SlotParts.finish5' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SlotParts.finish5
+
+
+-- Predecessor: the backward calculus of head steps, the self-order law, two regress lemmas (QUINE battery, agent T; UNIV-P4-FEEDBACK §305, §309)
+#audit_clean
+  Predecessor.on_append
+  Predecessor.pred_iff
+  Predecessor.zl_pred
+  Predecessor.Lsp
+  Predecessor.Bad
+  Predecessor.lsp_occ
+  Predecessor.lsp_on
+  Predecessor.lsp_on_of_mem
+  Predecessor.lsp_of_occ_head
+  Predecessor.bad_step
+  Predecessor.bad_run
+  Predecessor.self_app_needs_reassembly
+  Predecessor.reassembly_example
+  Predecessor.reassemble
+  Predecessor.gadget
+  Predecessor.skel
+  Predecessor.fn_not_entry
+  Predecessor.prefix_was_arg
+  Predecessor.alpha_open
+  Predecessor.alpha_birth
+
+/-- info: 'Predecessor.pred_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.pred_iff
+
+/-- info: 'Predecessor.bad_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.bad_run
+
+/-- info: 'Predecessor.self_app_needs_reassembly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.self_app_needs_reassembly
+
+/-- info: 'Predecessor.reassembly_example' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Predecessor.reassembly_example
+
+/-- info: 'Predecessor.fn_not_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.fn_not_entry
+
+/-- info: 'Predecessor.prefix_was_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.prefix_was_arg
+
+
+-- Taint: a taint-order invariant of head runs; no writer of ul over an opaque right-nested atom (QUINE battery, agent R; UNIV-P4-FEEDBACK §304)
+#audit_clean
+  Taint.Good
+  Taint.Has
+  Taint.good_head
+  Taint.good_swap
+  Taint.good_step
+  Taint.good_hd
+  Taint.good_sub
+  Taint.no_inverted
+  Taint.no_al
+  Taint.no_ul
+  Taint.good_on
+  Taint.tb
+  Taint.tb_app
+  Taint.good_clean
+  Taint.good_code_data
+  Taint.no_writer
+  Taint.no_writer_FX
+  Taint.no_writer_FGX
+  Taint.zl_not_good
+  Taint.vis_good
+  Taint.spine_birth
+  Taint.chain
+  Taint.chain_ul
+  Taint.two_behind
+  Taint.sb
+  Taint.sb_on
+  Taint.sb_hd
+  Taint.front_copy_fired
+
+/-- info: 'Taint.good_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.good_step
+
+/-- info: 'Taint.no_inverted' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.no_inverted
+
+/-- info: 'Taint.no_ul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.no_ul
+
+/-- info: 'Taint.no_writer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.no_writer
+
+/-- info: 'Taint.sb_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.sb_hd
+
+
+-- NoWriter: the made count as a unit tower over a fixed e; where its pieces stand after the test; NOT a loop (QUINE battery, agents R, Q; UNIV-P4-FEEDBACK §304, §307, §308)
+#audit_clean
+  NoWriter.incr
+  NoWriter.incr_lt
+  NoWriter.incr_ge
+  NoWriter.chain_bottom
+  NoWriter.chain_link
+  NoWriter.take
+  NoWriter.keep_lt
+  NoWriter.CR
+  NoWriter.build
+  NoWriter.e_first
+  NoWriter.e_second
+  NoWriter.fired_new
+  NoWriter.rests_meet
+  NoWriter.g_fires
+  NoWriter.g_fires_T3
+  NoWriter.peel
+  NoWriter.hh_unwind
+  NoWriter.inner_fires
+  NoWriter.top_calls_e
+  NoWriter.hh_top
+
+/-- info: 'NoWriter.incr_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.incr_lt
+
+/-- info: 'NoWriter.incr_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.incr_ge
+
+/-- info: 'NoWriter.keep_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.keep_lt
+
+/-- info: 'NoWriter.build' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoWriter.build
+
+/-- info: 'NoWriter.rests_meet' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoWriter.rests_meet
+
+/-- info: 'NoWriter.hh_unwind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.hh_unwind
+
+
+-- FreeRound: the round for any slot; CONDITIONAL loop theorems (hypotheses not constructed); marked-copy model; cc-nest; SelfWrite rows (QUINE battery, agents P, Q; UNIV-P4-FEEDBACK §306, §310, §311)
+#audit_clean
+  FreeRound.hasK
+  FreeRound.hasK_app
+  FreeRound.NoMeet
+  FreeRound.Has
+  FreeRound.nm_head
+  FreeRound.not_true_false
+  FreeRound.nm_swap
+  FreeRound.nm_step
+  FreeRound.nm_hd
+  FreeRound.nm_sub
+  FreeRound.never_meets
+  FreeRound.never_KK
+  FreeRound.nm_clean
+  FreeRound.nm_on
+  FreeRound.clean_ne_K
+  FreeRound.dd_never
+  FreeRound.wrapped_start
+  FreeRound.front_step
+  FreeRound.front_two
+  FreeRound.free_round
+  FreeRound.free_exit
+  FreeRound.loop_of_piece
+  FreeRound.g5
+  FreeRound.gv1
+  FreeRound.gH
+  FreeRound.gH1
+  FreeRound.gH2
+  FreeRound.reassemble
+  FreeRound.reassemble3
+  FreeRound.skeleton
+  FreeRound.loop_of_L
+  FreeRound.fire_any
+  FreeRound.skeleton_gen
+  FreeRound.call3
+  FreeRound.dead_wrapper
+  FreeRound.dead_dd
+  FreeRound.nest
+  FreeRound.pass2
+  FreeRound.nest_pass
+  FreeRound.front_fired
+  FreeRound.bottomA
+  FreeRound.test_of_nest
+  FreeRound.top_open
+  FreeRound.inc_junk
+  FreeRound.mode1
+  FreeRound.B4
+  FreeRound.B3
+  FreeRound.B2
+  FreeRound.c_eq
+  FreeRound.G
+  FreeRound.H
+  FreeRound.A2
+  FreeRound.D
+  FreeRound.E
+  FreeRound.F
+  FreeRound.Z
+  FreeRound.new_eq
+  FreeRound.r1
+  FreeRound.r3
+  FreeRound.r9
+  FreeRound.r12
+  FreeRound.r15
+  FreeRound.r19
+  FreeRound.r22
+  FreeRound.r23
+  FreeRound.w6
+  FreeRound.w7
+  FreeRound.test_then_walk
+
+/-- info: 'FreeRound.free_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.free_round
+
+/-- info: 'FreeRound.free_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.free_exit
+
+/-- info: 'FreeRound.loop_of_piece' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.loop_of_piece
+
+/-- info: 'FreeRound.loop_of_L' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.loop_of_L
+
+/-- info: 'FreeRound.dd_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.dd_never
+
+/-- info: 'FreeRound.nest_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.nest_pass
+
+/-- info: 'FreeRound.test_of_nest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.test_of_nest
+
+/-- info: 'FreeRound.inc_junk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FreeRound.inc_junk
+
+/-- info: 'FreeRound.test_then_walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.test_then_walk

@@ -268,6 +268,10 @@ import Ski.Rebase
 import Ski.SlotLaw
 import Ski.SlotRound
 import Ski.SlotParts
+import Ski.Predecessor
+import Ski.Taint
+import Ski.NoWriter
+import Ski.FreeRound
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
