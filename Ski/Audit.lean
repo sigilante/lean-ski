@@ -468,6 +468,7 @@ import Ski.NoQuine
 import Ski.FirstTouch
 import Ski.PassiveNoGo
 import Ski.CopyRegress
+import Ski.Koopman
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12004,3 +12005,152 @@ open Ski.Audit
 /-- info: 'CopyRegress.dup_count' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CopyRegress.dup_count
 
+-- Koopman: one-step predecessors preserve recognisability (pre1_recognisable: any position; pre1_recognisable_head: head step of an S-headed term); the backward chain (pre_stable, pre_limit, stage_rec); the normal-form chain and the head chain to Arr are strictly increasing and stage n needs more than n states of a deterministic FinAlg (nf_chain, stages_and_arr) (UNIV-P4-FEEDBACK §330, §332). Reviewed
+#audit_clean
+  Koopman.Enc
+  Koopman.Enc.fin
+  Koopman.Enc.bool
+  Koopman.prod_lt
+  Koopman.pos_of_lt_mul
+  Koopman.Enc.prod
+  Koopman.Enc.option
+  Koopman.Enc.map
+  Koopman.Enc.set
+  Koopman.Alg
+  Koopman.Alg.eval
+  Koopman.Alg.toFin
+  Koopman.Alg.eval_toFin
+  Koopman.Alg.acc_toFin
+  Koopman.anyFin
+  Koopman.anyFin_iff
+  Koopman.Shape
+  Koopman.shApp
+  Koopman.shapeOf
+  Koopman.shApp2_ne
+  Koopman.shape_s2_inv
+  Koopman.shape_k1_inv
+  Koopman.shape_i_inv
+  Koopman.Shape.code
+  Koopman.Shape.uncode
+  Koopman.Enc.shape
+  Koopman.StW
+  Koopman.imgL
+  Koopman.imgR
+  Koopman.rootW
+  Koopman.imgL_iff
+  Koopman.imgR_iff
+  Koopman.preW
+  Koopman.preW_eval
+  Koopman.preW_acc
+  Koopman.encW
+  Koopman.pre1_recognisable
+  Koopman.set_M
+  Koopman.encW_M
+  Koopman.HStep
+  Koopman.StH
+  Koopman.rootH
+  Koopman.preH
+  Koopman.hr
+  Koopman.hr_app
+  Koopman.preH_eval
+  Koopman.hr_acc
+  Koopman.preH_acc
+  Koopman.encH
+  Koopman.pre1_recognisable_head
+  Koopman.encH_M
+  Koopman.Pre
+  Koopman.Path
+  Koopman.pre_base
+  Koopman.pre_mono
+  Koopman.pre_add
+  Koopman.pre_le
+  Koopman.pre_succ_iff
+  Koopman.pre_iff
+  Koopman.pre_stable
+  Koopman.pre_limit
+  Koopman.pre_congr
+  Koopman.stage_rec
+  Koopman.path_wsteps
+  Koopman.wsteps_path
+  Koopman.path_hd
+  Koopman.hd_path
+  Koopman.collide
+  Koopman.isS0
+  Koopman.isS1
+  Koopman.isS2
+  Koopman.rc
+  Koopman.isS1_step
+  Koopman.isS2_step
+  Koopman.isS2_inv
+  Koopman.rc_app_ge
+  Koopman.rc_step
+  Koopman.rc_path
+  Koopman.rc_normal
+  Koopman.rc_le_of_stage
+  Koopman.normal_S
+  Koopman.normal_S1
+  Koopman.normal_S2
+  Koopman.tn
+  Koopman.nn
+  Koopman.tn_pure
+  Koopman.nn_normal
+  Koopman.rc_tn
+  Koopman.path_right
+  Koopman.tn_path
+  Koopman.tn_stage
+  Koopman.tn_stage_iff
+  Koopman.nf_chain_strict
+  Koopman.tn_shift
+  Koopman.nf_stage_index
+  Koopman.HK
+  Koopman.pre_head_iff
+  Koopman.arr_iff_stage
+  Koopman.arrival_exact
+  Koopman.kAlg
+  Koopman.kAlg_eval
+  Koopman.kFin
+  Koopman.kFin_rec
+  Koopman.head_stage_rec
+  Koopman.dl
+  Koopman.dl_run
+  Koopman.dl_stage_iff
+  Koopman.head_chain_strict
+  Koopman.dl_shift
+  Koopman.head_stage_index
+  Koopman.fam_stage_iff
+  Koopman.fam_never
+  Koopman.s36_stage_index
+  Koopman.stages_and_arr
+  Koopman.dl_noI
+  Koopman.Q4
+  Koopman.Q4.ok
+  Koopman.app4
+  Koopman.nfAlg
+  Koopman.Inv
+  Koopman.inv_ok
+  Koopman.nf_inv
+  Koopman.encQ4
+  Koopman.nfFin
+  Koopman.nfFin_N
+  Koopman.nfFin_rec
+  Koopman.nf_stage_rec
+  Koopman.nf_chain
+  Koopman.head_stage_index_SK
+
+/-- info: 'Koopman.pre1_recognisable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.pre1_recognisable
+
+/-- info: 'Koopman.pre1_recognisable_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Koopman.pre1_recognisable_head
+
+/-- info: 'Koopman.pre_limit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.pre_limit
+
+/-- info: 'Koopman.nf_chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.nf_chain
+
+/-- info: 'Koopman.head_stage_index' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.head_stage_index
+
+/-- info: 'Koopman.stages_and_arr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.stages_and_arr
