@@ -67,6 +67,17 @@ is how drift 0 arises" holds for untouched entries only; in both walks drift 0 i
 WHAT THIS IS NOT.  No statement about which configurations are reachable from a given start (for that see
 `ReturnLaw`); `adj_run` is a closure principle whose hypotheses must be checked for each `Φ`.  Nothing about machines or
 universality.
+AFTER REVIEW (§295; this block corrects the prose above where they differ).  `adj_step` has FOUR new kinds of pair
+besides the old ones: `(c, b c)`; `(x, c)` with `a = f x`; `(x, c)` with `b = f x` (inside the new node `b c`);
+`(b c, r₀)`.  `adj_run`'s closure conditions must hold at EVERY `Good Φ` term, not only at reachable ones.  `born`:
+an argument (any spine, any depth) of a later term that is an argument nowhere in the start was born at some step as
+`b c` with the next term `a` on `[c, b c, r…]`; it does not say the later occurrence descends from that birth.
+`kept_run` / `drift_run` ASSUME the suffix at every step before the last (the one-step fact is `step_suffix`) and state
+totals.  THE GOAL'S GENERALISED DRIFT LEMMA IS NOT PROVED AS A LEMMA: what exists is `drift_run` (needs a bound at
+every step, which fails inside a fire: its third step has the bare `S` first) and exact drifts for two shapes: one
+fire with a handle-shaped visitor (+1, `fire_handle`) and one compare layer on a unit (+4, `layer_drift_unit`).  In the
+join layer `Y` returns to place 4 only for a layer `x = S cc x'` (in general it ends at place `|args x| + 2`); that it
+does so "because" it is re-placed is a hand reading of `join_layer_steps`.
 -/
 
 namespace Adjacency

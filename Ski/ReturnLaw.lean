@@ -70,6 +70,16 @@ every `k ≤ n`); the drift-0 walk of `JoinLoop` (`Adjacency.join_drift0`).
 WHAT THIS IS NOT.  Not RETURN-N for pure-`S` `E` or for any `E` whose head is `S`; not an impossibility of a loop, of a
 compare that continues, or of any of the escapes (e1)–(e6); not a statement about which of the stages (1)–(3) a given `E`
 reaches.  Nothing about machines or universality.
+AFTER REVIEW (§295; this block corrects the prose above where they differ).  "Halts" means: the S-rule head run stops
+(`Hd` has no K- or I-step); `return_inert` is the TRIVIAL class, for `k < n`.  The restart is S-headed for `10 k + 15`
+steps.  Lead A NEVER forms `S T'`: it makes `un T` behind `S T`; after its third step it is `S` on `[S, T', S T T', z]`,
+which is not configuration (1) (that needs `S`, `T'` at places 2 and 3).  So all three configurations carry content and
+none is known to occur in the proved round (`round_le`).  The existentials `a`, `b`, `r` are unrelated across the
+three configurations.  Escapes: every target that contains `S T'` as an argument — (e2), (e3), (e4), and (e1) when the
+wrapper is kept — still passes configuration (1) by `born`; only (e5), (e6) and a lead without the `S` wrapper avoid it.
+REVIEW, kernel `rfl` in scratch (not in this module): from `cc (sg cc) (S T') U` three steps reach the round start,
+passing configurations (2) and (3); so the real constraint lies between (1) and (2): clearing `T'` from in front of
+`S T'`.  RETURN-N for bottoms with head `S` is neither proved nor refuted.
 -/
 
 namespace ReturnLaw
