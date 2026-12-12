@@ -41,6 +41,23 @@ WHAT THIS IS NOT.
 * The list behind the first argument is not described; which copy of the mark each call uses is not stated; for the pure run
   only the head and first argument at the given steps are stated; nothing about machines or universality.
 
+
+AFTER REVIEW.
+* Every theorem was checked against the statement given for it above.  The headline theorems depend on `propext` and
+  `Quot.sound` only.  The claim "same statements" was checked for all thirteen: each `*_gen` theorem instantiated at `sg`
+  has exactly the type of the matching `ReRead` theorem (`countdown2`, `_at`, `_pure`, `_pure_at`, `_all`, `_at_all`,
+  `reread`, `_pass`, `_pure`, `_endless`, `_never`, `_all`, `_zero`), and the check is by `rfl` on the theorems.
+* What `Txt C` says: within two head steps the text only passes control, `C A B` becoming `A B` followed by further
+  arguments.  So the text does none of the run's work.  Every layer, the re-read bottom and every wrapper acts by the rule of
+  `sg`, and the wrappers `sg ⬝ vs k` are built in the run.  The title's claim is true as stated: the text need not be the
+  layer head.  It is not a claim that the run is driven by the text.  The code that drives it, `sg`, is in the start
+  unmarked at `2 n` positions (countdown, `M`, `d` without `sg`) and `2 (n + 1)` positions (re-read, `d` without `sg`), as
+  `old_counts` proves for the marked starts.
+* "Head neither `S` nor the mark" (`countdown2_all'`, `countdown2_at_all'`): on the atoms `S`, `K`, `I` this means the head
+  of `M` is `I`.  The hypothesis has the witness `M = I`.
+* `counts'` and `reread_counts'` count the positions equal to the one term `tx`.  `old_counts` assumes `M` holds no `sg`
+  for both conjuncts, although the second conjunct (the re-read start) does not use that assumption.
+* This module covers `ReRead` only.  The increment of `ReRead2` still has `sg` as its text and as its layer heads.
 -/
 
 namespace ReReadText

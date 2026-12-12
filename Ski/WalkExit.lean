@@ -9,6 +9,20 @@ open Term HnfS
 `E` is at the head after exactly `15 (c + 1) + 4` steps, with first argument `S S (we K E c)` (the
 round's visitor, which holds the whole tower) and second argument the way back
 `S K (S S E (S S (we K E c)))`.
+
+AFTER REVIEW.
+* `walkdown`, `walkdown_at`, `walkdown_pure`, `walkdown_all` hold as stated.  They depend on `propext` and `Quot.sound` only.
+* "The mark is called exactly `c + 2` times and then `E` is at the head": `walkdown` gives a marked run with `c + 2` calls
+  and `15 (c + 1) + 4` steps that ends with `E` at the head.  The step count at a given number of calls is unique, so
+  "exactly" is warranted for the counts.  The theorem does not say that this is the FIRST time `E` is at the head (which
+  matters only if `E` can itself appear at the head), and it does not say what follows.  That the run then stops is proved
+  only for `E = I` (`walkdown_all`).
+* Not said above: the tower is marked code, not a mark-free input.  `gw K` holds the mark once, so `we K E c` holds it
+  `c + 1` times, and for `E`, `d` mark-free the start `K (we K E c) d` holds it `c + 2` times.  This was checked during
+  review and is not stated as a theorem in this module.  Which copy of the mark each call uses is not stated.
+* The tower is in the start: nothing here makes, moves or decrements it.  "The round's visitor" and "the way back" are names
+  for the first and second arguments, not properties proved of them.  The list behind the second argument is not described.
+  Nothing about machines or universality.
 -/
 
 namespace WalkExit

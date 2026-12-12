@@ -39,6 +39,31 @@ WHAT THIS IS NOT.
 * No decrement, no exit.  The list behind the first argument is not described except where the theorems say so.  Which copy
   of the mark each call uses is not stated.  For the pure run only the head and the first two arguments at the step `pp n p`.
 * Nothing about machines or universality.
+
+AFTER REVIEW.
+* Every theorem was checked against the statement given for it above.  The call and step counts (`qq`, `pp`, `qq_eq`,
+  `pp_eq`) and the four families of arrivals hold as stated.  The headline theorems depend on `propext` and `Quot.sound` only.
+* Correction to "Pass `p` has the visitor `cc (p + 1)` and the tower `cc p`": `cc p` is the visitor's own tower (the
+  visitor is `cc (p + 1) = S σ (cc p)`); it is not the part walked in pass `p`.  For `p ≥ 1`, pass `p` starts on
+  `[cc (p + 1), cc (p - 1) (cc (p + 1))]`.  It walks the `p - 1` marked layers of `cc (p - 1)` (two calls each), makes one
+  visitor-first call, then walks `T` and the bottom.  Pass 0 walks `T` alone.  The bottom wraps the old visitor `V` into the
+  new visitor `S σ V`.  The next pass walks the old visitor's tower, and `V` itself is first walked, as a marked layer, two
+  passes later.
+* Correction to "no marked run with every number of calls is exhibited": the families do cover every number of calls.
+  Pass 0 has offsets `0..n` (`increment_walk0`).  Pass `p + 1` has offsets `qq n p + j` for `j = 0 .. 2 p + 1 + n`
+  (`increment_visit` gives the even `j ≤ 2 p`, `increment_layer` the odd `j ≤ 2 p + 1`, `increment_walk` gives
+  `2 p + 1 .. 2 p + 1 + n`).  Since `qq n (p + 1) = qq n p + (2 p + 1 + n) + 1`, there is no gap.  This is arithmetic on
+  the theorem statements and is NOT stated as a theorem here.  It is also NOT stated that the arrival after a given number
+  of calls is unique.
+* "First arrival of pass `p + 1`" is a name for the arrival after `qq n p` calls.  Passes are defined by these counts, not
+  by a theorem.
+* Not said above: the text `sg` also occurs UNMARKED in the start.  Each layer head `S sg ·` holds one copy and the bottom
+  `ib K = S sg (S K)` holds one, so `T` holds `n + 1` copies.  `T` occurs twice in the start, so for `d` without `sg` the
+  start holds `sg` at `2 (n + 1)` positions.  These layer heads come to the head unmarked at every layer walked, and those
+  arrivals are not counted as calls.  The count was checked during review and is not stated as a theorem in this module.
+  `ReReadText` replaces the text by `tx` for `ReRead` only, not for this increment.
+* "Four marks" is `increment_marks` (for `d` mark-free).  The marked run's terms hold more marks as the passes go on (the
+  visitor of pass `p` holds `p + 2`), so the run does not have a fixed number of marks.
 -/
 
 namespace ReRead2
