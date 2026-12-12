@@ -289,6 +289,7 @@ import Ski.ArrivalTime
 import Ski.SweepTypes
 import Ski.TokenLaws
 import Ski.BorrowCounter
+import Ski.CompactCounter
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

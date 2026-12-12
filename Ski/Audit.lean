@@ -481,6 +481,7 @@ import Ski.ArrivalTime
 import Ski.SweepTypes
 import Ski.TokenLaws
 import Ski.BorrowCounter
+import Ski.CompactCounter
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13645,3 +13646,127 @@ open Ski.Audit
 
 /-- info: 'BorrowCounter.machine_pin' depends on axioms: [propext] -/
 #guard_msgs in #print axioms BorrowCounter.machine_pin
+
+-- CompactCounter: places of linear size for the borrow counter under the caller Y (Q X) of BorrowCounter: the doubling part M = V V with V = S (S S) (M_rule, dbl_rule), places Kc (j+1) = S (M (Kc j)) of 27 + 7j leaves with borrow rounds in 14 + 7j steps (borrow_c, chain_c, machine_c on any place list), the full count of value 2^j - 1 in leaves W + 7j^2 + 50j leaves (headline_full), and a closed 65-leaf pure-S start Y (Q (M X0)) whose endless head run loads one more place at every reload with bases Xo i of 35 + 7i leaves (reload_x, orbit_x, endless_x, pure_start). Reviewed
+#audit_clean
+  CompactCounter.V
+  CompactCounter.M
+  CompactCounter.V_rule
+  CompactCounter.M_rule
+  CompactCounter.dbl_rule
+  CompactCounter.Kd
+  CompactCounter.pl
+  CompactCounter.fulld
+  CompactCounter.descend_d
+  CompactCounter.Cd
+  CompactCounter.Cd_append
+  CompactCounter.fulld_eq
+  CompactCounter.ChainD
+  CompactCounter.ChainD.append
+  CompactCounter.chain_ruler_d
+  CompactCounter.rds
+  CompactCounter.chain_rds
+  CompactCounter.rds_length
+  CompactCounter.costd
+  CompactCounter.junkd
+  CompactCounter.costd_append
+  CompactCounter.junkd_append
+  CompactCounter.ruler_costd
+  CompactCounter.ruler_junkd
+  CompactCounter.rds_cost
+  CompactCounter.rds_junk
+  CompactCounter.chain_run_d
+  CompactCounter.Kc
+  CompactCounter.pc
+  CompactCounter.fullc
+  CompactCounter.Cc
+  CompactCounter.Kc_zero
+  CompactCounter.Kc_succ
+  CompactCounter.pc_eq
+  CompactCounter.pc_zero_ne
+  CompactCounter.land
+  CompactCounter.descend_c
+  CompactCounter.borrow_c
+  CompactCounter.place_c
+  CompactCounter.fullc_eq
+  CompactCounter.borrow_cc
+  CompactCounter.chain_c
+  CompactCounter.machine_c
+  CompactCounter.round_calls_c
+  CompactCounter.zero_x
+  CompactCounter.reload_c
+  CompactCounter.Kd_leaves
+  CompactCounter.Kc_leaves
+  CompactCounter.pc_leaves
+  CompactCounter.pd_leaves
+  CompactCounter.size
+  CompactCounter.Cc_leaves
+  CompactCounter.tri
+  CompactCounter.tri_sq
+  CompactCounter.fullc_leaves
+  CompactCounter.X0
+  CompactCounter.Xo
+  CompactCounter.px
+  CompactCounter.fullx
+  CompactCounter.Cx
+  CompactCounter.Xo_succ
+  CompactCounter.land_x
+  CompactCounter.descend_x
+  CompactCounter.borrow_x
+  CompactCounter.reload_x
+  CompactCounter.chain_x
+  CompactCounter.machine_x
+  CompactCounter.cycle_x
+  CompactCounter.orbit_x
+  CompactCounter.endless_x
+  CompactCounter.Xo_leaves
+  CompactCounter.start_leaves
+  CompactCounter.headline_full
+  CompactCounter.headline_single
+  CompactCounter.pure_start
+  CompactCounter.pure_Xo
+  CompactCounter.pure_Kc
+  CompactCounter.Xo_ne_layer
+  CompactCounter.pin_borrow_c1
+  CompactCounter.pin_borrow_c1_off
+  CompactCounter.pin_reload_x0
+  CompactCounter.pin_reload_x0_off
+  CompactCounter.pin_reload_x0_early
+  CompactCounter.redirect
+  CompactCounter.calls_first
+  CompactCounter.calls_second
+  CompactCounter.ChainD.nil
+  CompactCounter.ChainD.borrow
+
+/-- info: 'CompactCounter.borrow_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.borrow_c
+
+/-- info: 'CompactCounter.chain_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.chain_c
+
+/-- info: 'CompactCounter.machine_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.machine_c
+
+/-- info: 'CompactCounter.headline_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.headline_full
+
+/-- info: 'CompactCounter.headline_single' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.headline_single
+
+/-- info: 'CompactCounter.reload_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.reload_x
+
+/-- info: 'CompactCounter.orbit_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.orbit_x
+
+/-- info: 'CompactCounter.endless_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.endless_x
+
+/-- info: 'CompactCounter.machine_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.machine_x
+
+/-- info: 'CompactCounter.pure_start' does not depend on any axioms -/
+#guard_msgs in #print axioms CompactCounter.pure_start
+
+/-- info: 'CompactCounter.pin_reload_x0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CompactCounter.pin_reload_x0
