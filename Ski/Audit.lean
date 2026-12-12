@@ -470,6 +470,7 @@ import Ski.PassiveNoGo
 import Ski.CopyRegress
 import Ski.Koopman
 import Ski.Eden
+import Ski.PackageBody
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12261,3 +12262,117 @@ open Ski.Audit
 
 /-- info: 'Eden.target_in_FR' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Eden.target_in_FR
+
+-- PackageBody: the term in front of a bare stored copy (a body) is a Desc-descendant of the program text B alone (bodies_from_program, package_der; σ and fired text contribute no subterm, selection not excluded); FK strictly inside FR tK (fk_strict); loose_false (clean-part form) and arg_side (K-containing-part form); normal_program_bodies; chain3; last-entry wrapper laws (no_unit_handoff, no_two_units, ntu_instance). Reviewed
+#audit_clean
+  PackageBody.BStep
+  PackageBody.Desc
+  PackageBody.Desc.trans
+  PackageBody.body_step
+  PackageBody.body_hd
+  PackageBody.body_fire
+  PackageBody.FK
+  PackageBody.fk_fr
+  PackageBody.fw_fk
+  PackageBody.body_law
+  PackageBody.body_clean
+  PackageBody.start_bodies
+  PackageBody.bodies_from_start
+  PackageBody.bodies_from_program
+  PackageBody.desc_der
+  PackageBody.package_der
+  PackageBody.content_der
+  PackageBody.package_content
+  PackageBody.sub_lt
+  PackageBody.no_self_desc
+  PackageBody.no_self_package
+  PackageBody.clean_ac
+  PackageBody.hasK_on_false
+  PackageBody.clean_spine
+  PackageBody.Normal
+  PackageBody.normal_occ
+  PackageBody.normal_steps
+  PackageBody.nB
+  PackageBody.nσ
+  PackageBody.der_normal
+  PackageBody.normal_program_bodies
+  PackageBody.loose_run
+  PackageBody.loose_run_sym
+  PackageBody.loose_false
+  PackageBody.arg_side
+  PackageBody.open_dup
+  PackageBody.open_fuse
+  PackageBody.open_fire
+  PackageBody.t3_open
+  PackageBody.f0
+  PackageBody.f1
+  PackageBody.f2
+  PackageBody.f3
+  PackageBody.j0
+  PackageBody.j1
+  PackageBody.j2
+  PackageBody.chain_a
+  PackageBody.chain_b
+  PackageBody.chain_c
+  PackageBody.chain3
+  PackageBody.chain3_direct
+  PackageBody.t3_desc
+  PackageBody.chain_desc
+  PackageBody.chain_grows
+  PackageBody.chain_not_contained
+  PackageBody.incr_stop
+  PackageBody.desc_S
+  PackageBody.fr_liberal_breaks
+  PackageBody.fk_strict
+  PackageBody.step_on
+  PackageBody.step_of_step?
+  PackageBody.hd_steps
+  PackageBody.steps_pure
+  PackageBody.own_run_wrap
+  PackageBody.wrap_inv
+  PackageBody.wrap_linear
+  PackageBody.wrap_small
+  PackageBody.no_unit_wrap
+  PackageBody.no_unit_handoff
+  PackageBody.no_unit_package
+  PackageBody.dup_after_run
+  PackageBody.wrap_trans
+  PackageBody.first_wrapper
+  PackageBody.second_wrapper
+  PackageBody.no_two_units
+  PackageBody.no_two_units_size
+  PackageBody.pS
+  PackageBody.ntu_instance
+
+/-- info: 'PackageBody.body_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.body_law
+
+/-- info: 'PackageBody.bodies_from_program' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.bodies_from_program
+
+/-- info: 'PackageBody.package_der' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.package_der
+
+/-- info: 'PackageBody.normal_program_bodies' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.normal_program_bodies
+
+/-- info: 'PackageBody.fk_strict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.fk_strict
+
+/-- info: 'PackageBody.arg_side' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.arg_side
+
+/-- info: 'PackageBody.loose_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PackageBody.loose_false
+
+/-- info: 'PackageBody.no_self_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.no_self_package
+
+/-- info: 'PackageBody.chain3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PackageBody.chain3
+
+/-- info: 'PackageBody.no_unit_handoff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.no_unit_handoff
+
+/-- info: 'PackageBody.no_two_units' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.no_two_units
