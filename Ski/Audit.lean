@@ -478,6 +478,7 @@ import Ski.SelectorReader
 import Ski.WordLoop
 import Ski.Token
 import Ski.ArrivalTime
+import Ski.SweepTypes
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13171,3 +13172,226 @@ open Ski.Audit
 
 /-- info: 'ArrivalTime.nT_one_one' does not depend on any axioms -/
 #guard_msgs in #print axioms ArrivalTime.nT_one_one
+
+-- SweepTypes: a write-and-continue unit on a run-time rest (sw = S (S S) S, sw_step: the rest called on the written passenger T (S T) a, one junk entry behind); one full pass over all words of writes and blanks on any bottom with the junk explicit (pass_junk, pass); uniqueness of the sweep unit for the inert atom rest alone with nothing behind (sweep_unique; scope: behind_trivial, behind_sw, pure_rest_other, written_not_ctx, no_clean_return, kappa_wall); returns over the bottom S S (sw_A_B, kappa_A), the restart-plus-blank loop W2_round (nothing tested: W2_uniform, W2_round_len), three writes endless (W3_endless, W3_no_return); an eight-state automaton for the return behaviour of words over S S (automaton, ty_F_iff, returns, falls, excl, tn_le), tests of the type alone settle by round 3 (exit_round, sharp), the junk count of top blanks carried untested (blank_tower). Reviewed
+#audit_clean
+  SweepTypes.sw
+  SweepTypes.sw_pure
+  SweepTypes.sweep3
+  SweepTypes.sw_ctx
+  SweepTypes.sw_step
+  SweepTypes.rc
+  SweepTypes.fib
+  SweepTypes.fib_shift
+  SweepTypes.comb_step
+  SweepTypes.comb_run
+  SweepTypes.fam
+  SweepTypes.Lt
+  SweepTypes.unit
+  SweepTypes.tw
+  SweepTypes.wr
+  SweepTypes.cost
+  SweepTypes.junk
+  SweepTypes.junk_len
+  SweepTypes.pass_junk
+  SweepTypes.pass
+  SweepTypes.junk_wb
+  SweepTypes.tw_snoc
+  SweepTypes.wr_snoc_w
+  SweepTypes.append_step
+  SweepTypes.spl
+  SweepTypes.spine_step
+  SweepTypes.progA
+  SweepTypes.spine
+  SweepTypes.spine_write
+  SweepTypes.spine_headed
+  SweepTypes.tower_is_ctx
+  SweepTypes.hd0
+  SweepTypes.hd_last
+  SweepTypes.KE
+  SweepTypes.ke_step
+  SweepTypes.head_law
+  SweepTypes.nf_head
+  SweepTypes.split2
+  SweepTypes.split3
+  SweepTypes.tail_split
+  SweepTypes.fam_unreach
+  SweepTypes.sweep_unique
+  SweepTypes.no_spine_unit
+  SweepTypes.behind_trivial
+  SweepTypes.behind_sw
+  SweepTypes.pure_rest_other
+  SweepTypes.pure_rest_other_ne
+  SweepTypes.written_not_ctx
+  SweepTypes.two_entries
+  SweepTypes.no_clean_return
+  SweepTypes.kappa_wall
+  SweepTypes.kappa_wall_c
+  SweepTypes.u
+  SweepTypes.u_pure
+  SweepTypes.u_step
+  SweepTypes.u_written
+  SweepTypes.W1
+  SweepTypes.W2
+  SweepTypes.W3
+  SweepTypes.T1
+  SweepTypes.W2_pure
+  SweepTypes.bot_E
+  SweepTypes.ret1
+  SweepTypes.ret_b
+  SweepTypes.ret2
+  SweepTypes.wr_W2
+  SweepTypes.RetA
+  SweepTypes.RetB
+  SweepTypes.W1_A
+  SweepTypes.sw_A_B
+  SweepTypes.blank_A_B
+  SweepTypes.kappa_A
+  SweepTypes.Restart
+  SweepTypes.Blank
+  SweepTypes.Tr
+  SweepTypes.Tr.self
+  SweepTypes.RetB.restart
+  SweepTypes.blank_u
+  SweepTypes.pw
+  SweepTypes.walk
+  SweepTypes.round
+  SweepTypes.tcost
+  SweepTypes.rounds
+  SweepTypes.tcost_ge
+  SweepTypes.W2_B
+  SweepTypes.W2_restart
+  SweepTypes.W2_round
+  SweepTypes.W2_uniform
+  SweepTypes.walk_len
+  SweepTypes.W2_round_len
+  SweepTypes.Q
+  SweepTypes.Q_step
+  SweepTypes.Q_restart
+  SweepTypes.kappa2_falls
+  SweepTypes.W3_falls
+  SweepTypes.W3_rounds
+  SweepTypes.W3_endless
+  SweepTypes.W3_no_return
+  SweepTypes.above_W3_no_return
+  SweepTypes.S1
+  SweepTypes.bot2
+  SweepTypes.cD
+  SweepTypes.R2
+  SweepTypes.R2.blank
+  SweepTypes.TyBw
+  SweepTypes.TyBb
+  SweepTypes.TyWW
+  SweepTypes.TyD
+  SweepTypes.bw_Bw
+  SweepTypes.bb_Bb
+  SweepTypes.ww_WW
+  SweepTypes.wb_D
+  SweepTypes.Rch
+  SweepTypes.Rch1
+  SweepTypes.Rch.refl
+  SweepTypes.Rch.trans
+  SweepTypes.Rch.step
+  SweepTypes.Rch1.mk
+  SweepTypes.E_step
+  SweepTypes.E_step1
+  SweepTypes.endless_of_unbounded
+  SweepTypes.endless_of_inv
+  SweepTypes.Thru
+  SweepTypes.Thru.refl
+  SweepTypes.Thru.pre
+  SweepTypes.restart_fall
+  SweepTypes.thru_u
+  SweepTypes.Fall
+  SweepTypes.Fall.blank
+  SweepTypes.Fall.write
+  SweepTypes.Fall.no_return
+  SweepTypes.jBw_thru
+  SweepTypes.sw_Bw_fall
+  SweepTypes.QT
+  SweepTypes.QT_step
+  SweepTypes.jWW_falls
+  SweepTypes.sw_WW_fall
+  SweepTypes.sw_Bb_fall
+  SweepTypes.sw_D_fall
+  SweepTypes.Ty
+  SweepTypes.δ
+  SweepTypes.ty
+  SweepTypes.δn
+  SweepTypes.tn
+  SweepTypes.Has
+  SweepTypes.has_step
+  SweepTypes.automaton
+  SweepTypes.lvl
+  SweepTypes.δ_F
+  SweepTypes.w_deep
+  SweepTypes.δ_absorb
+  SweepTypes.two_deep
+  SweepTypes.len_deep
+  SweepTypes.deep_len
+  SweepTypes.ty_absorb
+  SweepTypes.ty_F_iff
+  SweepTypes.δ_ne_E
+  SweepTypes.returns
+  SweepTypes.falls
+  SweepTypes.no_return
+  SweepTypes.excl
+  SweepTypes.tn_le
+  SweepTypes.run
+  SweepTypes.run_append
+  SweepTypes.ty_run
+  SweepTypes.δ_mono
+  SweepTypes.run_mono
+  SweepTypes.lvl_le
+  SweepTypes.fix3
+  SweepTypes.pwr
+  SweepTypes.run_pwr3
+  SweepTypes.run_pwr_stable
+  SweepTypes.ty_stable
+  SweepTypes.exit_round
+  SweepTypes.loop_type
+  SweepTypes.w_rounds
+  SweepTypes.sharp
+  SweepTypes.www_falls
+  SweepTypes.wbw_falls
+  SweepTypes.wwb_falls
+  SweepTypes.wbb_falls
+  SweepTypes.bww_WW
+  SweepTypes.bbw_Bw
+  SweepTypes.bwb_D
+  SweepTypes.bbb_Bb
+  SweepTypes.bt
+  SweepTypes.bj
+  SweepTypes.bj_len
+  SweepTypes.blank_tower
+  SweepTypes.bj_call
+
+/-- info: 'SweepTypes.pass_junk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.pass_junk
+
+/-- info: 'SweepTypes.sweep_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.sweep_unique
+
+/-- info: 'SweepTypes.W2_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.W2_round
+
+/-- info: 'SweepTypes.W3_no_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.W3_no_return
+
+/-- info: 'SweepTypes.automaton' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.automaton
+
+/-- info: 'SweepTypes.returns' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.returns
+
+/-- info: 'SweepTypes.excl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.excl
+
+/-- info: 'SweepTypes.exit_round' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SweepTypes.exit_round
+
+/-- info: 'SweepTypes.blank_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.blank_tower
+
+/-- info: 'SweepTypes.ty_F_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms SweepTypes.ty_F_iff

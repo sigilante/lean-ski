@@ -286,6 +286,7 @@ import Ski.SelectorReader
 import Ski.WordLoop
 import Ski.Token
 import Ski.ArrivalTime
+import Ski.SweepTypes
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
