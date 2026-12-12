@@ -58,6 +58,8 @@ that more leads than `n − 2` change nothing.
 "Regular" is defined by a finite deterministic bottom-up tree automaton (`FinAlg`); the textbook equivalence with
 other definitions is not formalised and not used.
 
+S37 (the backward chain of predecessor sets) is backed by `Ski/Koopman.lean`, which uses `ArrNotRegular.arr_not_regular`; see its row in `README.md`.
+
 ## What these modules do not say
 
 No claim of universality. No loop by a fixed program: `SlotRound.search_r` is a search whose bound is paid for in the
