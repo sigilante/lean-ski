@@ -471,6 +471,7 @@ import Ski.CopyRegress
 import Ski.Koopman
 import Ski.Eden
 import Ski.PackageBody
+import Ski.SpineQueue
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12376,3 +12377,97 @@ open Ski.Audit
 
 /-- info: 'PackageBody.no_two_units' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PackageBody.no_two_units
+
+-- SpineQueue: positions of entries along head runs (position map nx/step_get/trk, queue among original entries, far_trk), the potential ex and its exact balance (ex_run, far_exact; far_cost with the - ex a' term, coord_counter), potential 0 = right comb, right spine (rl_hd), marked model (tainted_gains, bound attained: tainted_tight). Reviewed
+#audit_clean
+  SpineQueue.tot
+  SpineQueue.zeros
+  SpineQueue.Run
+  SpineQueue.Run.hd
+  SpineQueue.step_inv
+  SpineQueue.run_of_hd
+  SpineQueue.nx
+  SpineQueue.trk
+  SpineQueue.get_app
+  SpineQueue.step_get
+  SpineQueue.step_new
+  SpineQueue.trk_entry
+  SpineQueue.nx_lt
+  SpineQueue.nx_front
+  SpineQueue.nx_gap
+  SpineQueue.trk_order
+  SpineQueue.trk_behind
+  SpineQueue.queue
+  SpineQueue.Far
+  SpineQueue.far_trk
+  SpineQueue.no_free_return
+  SpineQueue.len_run
+  SpineQueue.next_wide
+  SpineQueue.next_call
+  SpineQueue.ex
+  SpineQueue.args_ne
+  SpineQueue.ex_atom
+  SpineQueue.ex_first
+  SpineQueue.sumex
+  SpineQueue.gains
+  SpineQueue.gains_le
+  SpineQueue.ex_run
+  SpineQueue.return_cost
+  SpineQueue.far_cost
+  SpineQueue.far_exact
+  SpineQueue.Comb
+  SpineQueue.comb_of_ex
+  SpineQueue.ex_of_comb
+  SpineQueue.rc
+  SpineQueue.ex_rc
+  SpineQueue.pure_gain
+  SpineQueue.ex_table
+  SpineQueue.Run.apps
+  SpineQueue.hd_step
+  SpineQueue.call_is_S
+  SpineQueue.stack_return
+  SpineQueue.coord_counter
+  SpineQueue.gl
+  SpineQueue.last_step
+  SpineQueue.rl
+  SpineQueue.rl_on
+  SpineQueue.rl_last
+  SpineQueue.rl_step
+  SpineQueue.rl_hd
+  SpineQueue.last_index
+  SpineQueue.hasK_rc
+  SpineQueue.rc_not_pre
+  SpineQueue.clean_third
+  SpineQueue.run_inv
+  SpineQueue.tainted_calls
+  SpineQueue.comb_call_clean
+  SpineQueue.run_hdS
+  SpineQueue.kcomb_no_call
+  SpineQueue.pre_ex
+  SpineQueue.tainted_gains
+  SpineQueue.tainted_far
+  SpineQueue.tainted_tight
+  SpineQueue.clockB
+  SpineQueue.clockW
+  SpineQueue.clock_law
+
+/-- info: 'SpineQueue.ex_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.ex_run
+
+/-- info: 'SpineQueue.far_cost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.far_cost
+
+/-- info: 'SpineQueue.far_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.far_exact
+
+/-- info: 'SpineQueue.queue' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.queue
+
+/-- info: 'SpineQueue.rl_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.rl_hd
+
+/-- info: 'SpineQueue.tainted_gains' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.tainted_gains
+
+/-- info: 'SpineQueue.tainted_tight' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineQueue.tainted_tight
