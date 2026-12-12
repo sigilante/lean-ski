@@ -282,6 +282,7 @@ import Ski.Halve
 import Ski.Handover
 import Ski.NoGrowth
 import Ski.Invisible
+import Ski.Horizon
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
