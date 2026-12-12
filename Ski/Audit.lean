@@ -476,6 +476,7 @@ import Ski.ForLoop
 import Ski.WordReader
 import Ski.SelectorReader
 import Ski.WordLoop
+import Ski.Token
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12906,3 +12907,203 @@ open Ski.Audit
 
 /-- info: 'WordLoop.M_size' depends on axioms: [propext] -/
 #guard_msgs in #print axioms WordLoop.M_size
+
+-- Token: a token machine for S-terms with K, I inert (the lambda-IAM rules with the S leaf compiled into one label-checking table): it halts at the origin of the head occurrence of the end of the head run with the argument count on its tape (simulation, arrival, stuck, halt_shape, halts_iff, halts_iff_end), or runs for ever exactly when the head run does (divergence); sound for every reduct; orig_leaf; the label-blind table takes the same steps and runs (blind_agrees, blind_runs); hand-derived pins T1-T3. Reviewed
+#audit_clean
+  Token.Pos
+  Token.Ad
+  Token.Sym
+  Token.St
+  Token.child
+  Token.node
+  Token.sLeaf
+  Token.sLeafB
+  Token.stepG
+  Token.step
+  Token.stepB
+  Token.stepN
+  Token.init
+  Token.sl1
+  Token.sl4
+  Token.sl2
+  Token.sl7
+  Token.sl3
+  Token.sl6
+  Token.sl5
+  Token.sl8
+  Token.mapA
+  Token.mapS
+  Token.sLeaf_map
+  Token.sLeaf_sub
+  Token.map_rep
+  Token.stepG_D
+  Token.stepG_S
+  Token.stepG_Sn
+  Token.stepG_K
+  Token.stepG_I
+  Token.stepG_none
+  Token.step_D
+  Token.step_S
+  Token.step_Sn
+  Token.step_K
+  Token.step_I
+  Token.step_none
+  Token.up_p
+  Token.up_in
+  Token.up_out
+  Token.stepN_cons
+  Token.stepN_add
+  Token.none_ne
+  Token.halt_max
+  Token.halt_det
+  Token.run_or_halt
+  Token.base
+  Token.node_append
+  Token.node_on_base
+  Token.node_on_spine
+  Token.node_on_rest
+  Token.desc
+  Token.origF
+  Token.orig
+  Token.origF_base
+  Token.origF_rest
+  Token.rev_base
+  Token.Rx
+  Token.rx_on
+  Token.boxes
+  Token.sO
+  Token.fA
+  Token.fT
+  Token.fL
+  Token.Reg
+  Token.R
+  Token.orig_reg
+  Token.rx_n2
+  Token.rx_n1
+  Token.rx_nS
+  Token.rx_k1
+  Token.rx_k2
+  Token.reg_node
+  Token.sim1
+  Token.simN
+  Token.Leaf
+  Token.R_leaf
+  Token.HdO
+  Token.HdO.hd
+  Token.HdO.of_hd
+  Token.args_leaf
+  Token.hd_leaf
+  Token.sLeaf_short
+  Token.leaf_final
+  Token.desc_on
+  Token.sound
+  Token.complete_aux
+  Token.complete
+  Token.simulation
+  Token.arrival
+  Token.stuck
+  Token.halt_shape
+  Token.hd_stop
+  Token.leaf_stop
+  Token.divergence
+  Token.subAt
+  Token.subAt_snoc
+  Token.node_eq_sub
+  Token.Red
+  Token.red_on
+  Token.orig_sub
+  Token.orig_leaf
+  Token.step_sub
+  Token.sLeafB_short
+  Token.blind_agrees
+  Token.stepNB
+  Token.blind_runs_from
+  Token.blind_runs
+  Token.halts_iff
+  Token.halts_iff_end
+  Token.run
+  Token.run_stepN
+  Token.Pins.at'
+  Token.Pins.f
+  Token.Pins.r
+  Token.Pins.ps
+  Token.Pins.T1
+  Token.Pins.T1a
+  Token.Pins.T1b
+  Token.Pins.U1
+  Token.Pins.hd1
+  Token.Pins.tok1
+  Token.Pins.T2
+  Token.Pins.T2a
+  Token.Pins.U2
+  Token.Pins.hd2
+  Token.Pins.tok2
+  Token.Pins.T3
+  Token.Pins.T3a
+  Token.Pins.T3b
+  Token.Pins.T3c
+  Token.Pins.U3
+  Token.Pins.hd3
+  Token.Pins.tok3
+  Token.Pins.tok3_not_other
+  Token.Pins.isZ2
+  Token.Pins.z2_in_log
+  Token.Pins.z2_not_in_log_T1
+  Token.Pins.Loop.tm
+  Token.Pins.Loop.S1
+  Token.Pins.Loop.S2
+  Token.Pins.Loop.S1'
+  Token.Pins.Loop.S2'
+  Token.Pins.Loop.S3
+  Token.Pins.Loop.S4
+  Token.Pins.Loop.body
+  Token.Pins.Loop.arrive
+  Token.Pins.Loop.head
+  Token.Pins.Flip.t1
+  Token.Pins.Flip.flip1
+  Token.Pins.Sel.Tx
+  Token.Pins.Sel.k1
+  Token.Pins.Sel.tt
+  Token.Pins.Sel.S1
+  Token.Pins.Sel.S2
+  Token.Pins.Sel.S3
+  Token.Pins.Sel.S4
+  Token.Pins.Sel.S5
+  Token.Pins.Sel.S6
+  Token.Pins.Sel.ite1
+
+/-- info: 'Token.simulation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.simulation
+
+/-- info: 'Token.arrival' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.arrival
+
+/-- info: 'Token.stuck' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.stuck
+
+/-- info: 'Token.halt_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.halt_shape
+
+/-- info: 'Token.divergence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.divergence
+
+/-- info: 'Token.sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.sound
+
+/-- info: 'Token.complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.complete
+
+/-- info: 'Token.orig_leaf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.orig_leaf
+
+/-- info: 'Token.blind_agrees' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.blind_agrees
+
+/-- info: 'Token.blind_runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.blind_runs
+
+/-- info: 'Token.halts_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.halts_iff
+
+/-- info: 'Token.halts_iff_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.halts_iff_end
