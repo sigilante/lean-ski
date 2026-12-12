@@ -479,6 +479,7 @@ import Ski.WordLoop
 import Ski.Token
 import Ski.ArrivalTime
 import Ski.SweepTypes
+import Ski.TokenLaws
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13395,3 +13396,73 @@ open Ski.Audit
 
 /-- info: 'SweepTypes.ty_F_iff' does not depend on any axioms -/
 #guard_msgs in #print axioms SweepTypes.ty_F_iff
+
+-- TokenLaws: conservation laws of the token machine. Weight law: Phi = w(tape) + w(log) - depth is preserved by every transition on every state, no reachability or label condition (weight_step; w(p) = w(X) = 1, w(Y[l]) = w(l), w(Z1[l]) = w(l) - 1, w(Z2[l,l']) = w(l) + w(l') - 1); log law (log_step, log_init); count law: |tape| - lefts - #Z1(tape) - #Z1(log) preserved on every state (count_step), hence |tape| = lefts(o) + #Z1(tape) + #Z1(log) from the start (count_law), lefts = function edges on the path from the root; at every reached (o, d, p^k, L): k = lefts o + #Z1(L) (arrival_count, arrival_weight), at the head visits of sound (head_count); any two of the three laws give the third; the exits of an S leaf on p p ? (exit_p, exit_Z1, exit_Z2, exit_none); the count law on pins T1-T3 (law1-law3). Reviewed
+#audit_clean
+  Token.Tr
+  Token.step_tr
+  Token.wA
+  Token.wS
+  Token.wT
+  Token.wL
+  Token.Phi
+  Token.sLeaf_w
+  Token.weight_step
+  Token.weight_run
+  Token.weight_init
+  Token.lefts
+  Token.lefts_boxes
+  Token.log_step
+  Token.log_run
+  Token.log_init
+  Token.z1
+  Token.z2
+  Token.xs
+  Token.xs_z2
+  Token.wA_z1
+  Token.wA_counts
+  Token.zS
+  Token.zT
+  Token.zL
+  Token.wT_z
+  Token.wL_z
+  Token.zT_rep
+  Token.count_step
+  Token.count_law
+  Token.arrival_count
+  Token.arrival_weight
+  Token.head_count
+  Token.exit_p
+  Token.exit_Z1
+  Token.exit_Z2
+  Token.exit_none
+  Token.Pins.law1
+  Token.Pins.law2
+  Token.Pins.law3
+
+/-- info: 'Token.weight_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.weight_step
+
+/-- info: 'Token.weight_init' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.weight_init
+
+/-- info: 'Token.log_init' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.log_init
+
+/-- info: 'Token.count_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.count_step
+
+/-- info: 'Token.count_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.count_law
+
+/-- info: 'Token.arrival_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.arrival_count
+
+/-- info: 'Token.arrival_weight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.arrival_weight
+
+/-- info: 'Token.head_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.head_count
+
+/-- info: 'Token.exit_Z2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Token.exit_Z2
