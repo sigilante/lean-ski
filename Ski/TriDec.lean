@@ -42,7 +42,7 @@ AFTER REVIEW (§282; this block corrects the prose above where they differ).  `r
 "entry 3" counts from 1, "place 4 k - 2" counts from 0 (the same place for `k = 1`).  `FirstArrival` limits only the
 FIRST arrival: neither the waiting term nor `i1` is shown to be out of reach, and the compare is not shown not to
 close.  "Failed design" is a hand judgement; `sg_item` pins only the term after 7 steps.  REVIEW, kernel `rfl` in a
-scratch file (not in this module): with `E = S` and `n ≥ 2` the round-1 waiting term IS at the head 21 steps after the
+separate file (not in this module): with `E = S` and `n ≥ 2` the round-1 waiting term IS at the head 21 steps after the
 start `rs S M 1 n` (entry 1, the handle, is fired on the bare entry 3 and the input rest calls it as its visitor).
 That starts round 2's compare but not its write (its slot is `S Q e3`, not `tw S 3 ⬝ U`), and by one computed run
 (`n = 4`, 40 steps) it does not iterate: at `k = 2` the slot stands at place 6 and a fixed fetch reaches place 2.

@@ -77,7 +77,7 @@ which is not configuration (1) (that needs `S`, `T'` at places 2 and 3).  So all
 none is known to occur in the proved round (`round_le`).  The existentials `a`, `b`, `r` are unrelated across the
 three configurations.  Escapes: every target that contains `S T'` as an argument — (e2), (e3), (e4), and (e1) when the
 wrapper is kept — still passes configuration (1) by `born`; only (e5), (e6) and a lead without the `S` wrapper avoid it.
-REVIEW, kernel `rfl` in scratch (not in this module): from `cc (sg cc) (S T') U` three steps reach the round start,
+REVIEW, kernel `rfl` in a separate file (not in this module): from `cc (sg cc) (S T') U` three steps reach the round start,
 passing configurations (2) and (3); so the real constraint lies between (1) and (2): clearing `T'` from in front of
 `S T'`.  RETURN-N for bottoms with head `S` is neither proved nor refuted.
 -/

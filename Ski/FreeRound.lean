@@ -5,14 +5,14 @@ import Ski.Rebase
 open Term HnfS
 
 /-!
-# FreeRound: SlotRound's round for any slot, the loop it would give (conditional), the marked self-copy, the cc-nest, SelfWrite's round in rows (QUINE battery, agents P and Q)
+# FreeRound: SlotRound's round for any slot, the loop it would give (conditional), the marked self-copy, the cc-nest, SelfWrite's round in rows
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (agent P: §306, §311; agent Q: §310).  Integrated from agent P's
-kernel-checked drafts (`Self.lean`, `Free.lean`, `Dead.lean`, `Nest.lean`; namespaces `QuineP` … `QuineP4`) and agent
-Q's (`SW.lean`, `Graft.lean`; namespaces `QuineQs`, `QuineQg`), all now `FreeRound`.  No script, no search, no
+Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (here §306, §310, §311).  Integrated from
+kernel-checked drafts (`Self.lean`, `Free.lean`, `Dead.lean`, `Nest.lean`; namespaces `QuineP` … `QuineP4`; and
+`SW.lean`, `Graft.lean`; namespaces `QuineQs`, `QuineQg`), all now `FreeRound`.  No script, no search, no
 enumeration; every run is a hand prediction checked by `rfl`, or a composition of library runs.  Statements are
-unchanged from the drafts.  (`FreeRound.reassemble` is agent P's `S S S a b ⇒ a b (S a b)`; agent T's different
-`reassemble` is `Predecessor.reassemble`.)
+unchanged from the drafts.  (`FreeRound.reassemble` is `S S S a b ⇒ a b (S a b)`; the different
+`reassemble` of the other draft is `Predecessor.reassemble`.)
 
 PROVED (`tw`, `un` from `PausedCounter`; every term named arbitrary unless a hypothesis says otherwise).
 * `free_round` (hypotheses `2 ≤ k`, `k < n`; ANY slot term `W`, any `P`, `y`): `∃ X l, ∀ r`, from `tw P (n + 1)` on
@@ -40,20 +40,23 @@ PROVED (`tw`, `un` from `PausedCounter`; every term named arbitrary unless a hyp
   `skeleton_gen`, `call3`, `dead_wrapper` (8 steps; its end term is pinned, nothing more), `dead_dd` (3 steps).
 * SelfWrite's round in rows: `r1`, `r3`, `r9`, `r12`, `r15`, `r19`, `r22`, `r23` (from `c ⬝ X ⬝ r`, `c` = `SelfWrite.c`,
   `X`, `r` arbitrary) and `w6`, `w7` are instances of the library's own round (`SelfWrite.joint`, `OpenLetter`), each
-  checked by `rfl`; definitions `B2`, `B3`, `B4`, `G`, `H`, `A2`, `D`, `E`, `F`, `Z`; `c_eq`, `new_eq` (`rfl`).
-* `test_then_walk` (hypothesis `k < n`): `∃ l0, ∀ r, ∃ r'`, from `ct M n k ⬝ (g ⬝ (S ⬝ nest c N Mf d) ⬝ (S ⬝ l c' M') ⬝ G)
+  checked by `rfl` [SUPERSEDED for `w6`, `w7`: see AFTER REVIEW below: they are independent `rfl` runs, NOT proved
+  instances of the library's round]; definitions `B2`, `B3`, `B4`, `G`, `H`, `A2`, `D`, `E`, `F`, `Z`; `c_eq`, `new_eq` (`rfl`).
+* `test_then_walk` (hypothesis `k < n`): `∃ l0, ∀ r, ∃ r'` (the `∃ l0` is vacuous), from `ct M n k ⬝ (g ⬝ (S ⬝ nest c N Mf d) ⬝ (S ⬝ l c' M') ⬝ G)
   ⬝ z` on `r` (`nest` = `OpenLetter.nest`), after exactly `14 k + 4 + (12 + 12 d)` steps
   `c ⬝ (S ⬝ l c' M') ⬝ (S ⬝ N ⬝ (S ⬝ l c' M'))` is at the head on `r'`.
 * Helpers: `hasK`, `hasK_app`, `Has`, `nm_head`, `not_true_false`, `nm_swap`, `nm_sub`, `nm_clean`, `nm_on`, `clean_ne_K`.
 
-BY HAND, NOT PROVED HERE (§306, §310, §311): that the D D quine is ruled out beyond the marked-copy model; the wrapper
+BY HAND, NOT PROVED HERE (§306, §310, §311): that the D D quine is ruled out beyond the marked-copy model [SUPERSEDED: see AFTER REVIEW
+below: `NoQuine.never_arg` excludes the `D D` plan for the generic start]; the wrapper
 regress around `dead_wrapper`; the readings (P1)/(P2) of SelfWrite's table; the dead end of the nest at the increment
 and the openings (a)–(c) of §311.
 
 WHAT THIS IS NOT.  Not a family `W k` satisfying `hW`, and not a loop: `loop_of_piece` and `loop_of_L` are implications
 whose hypotheses are open.  No claim of universality.  The self-reproducing continuation (SlotRound's open piece) is
-neither built nor excluded.
-Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agents P's and Q's.
+not built; as stated for every `σ = S T` and every `x` it is impossible for pure-S `w` (`NoQuine.no_open_piece`); for
+the pure-S arguments the loop supplies, which `w` may fire, it is neither built nor excluded.
+Source: notes §303–§311 (here §306, §310, §311).
 AFTER REVIEW (§313; this block corrects the prose above where they differ).  `free_round`: `X` is existential, fixed
 before `r`.  `loop_of_piece` / `loop_of_L` are implications on hypotheses nobody has constructed; `hW` does NOT express
 "fixed program" (`W : Nat → Term` is arbitrary), it fails for every constant pure-S family (`NoQuine.hW_const`) and, by
@@ -404,7 +407,7 @@ theorem dead_wrapper (U s β ρ d x : Term) :
         β ⬝ (S ⬝ S ⬝ ρ ⬝ (S ⬝ (S ⬝ (S ⬝ (S ⬝ U) ⬝ s))) ⬝ d) ⬝ x]) := .of_runH rfl
 
 /-- The literal plan `w = D D`, `D = S S β`: after 3 steps the wrapped counter `S T` is the FIRST ENTRY (after 5 steps `T` is at
-the head on `[β σ (β D σ), …]`: review, one rfl in scratch). -/
+the head on `[β σ (β D σ), …]`: review, one rfl in a separate file). -/
 theorem dead_dd (T β x : Term) :
     Hd 3 (S ⬝ S ⬝ β ⬝ (S ⬝ S ⬝ β) ⬝ (S ⬝ T) ⬝ x)
       (on S [S ⬝ T, β ⬝ (S ⬝ T), β ⬝ (S ⬝ S ⬝ β) ⬝ (S ⬝ T), x]) := .of_runH rfl

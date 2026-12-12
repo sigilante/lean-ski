@@ -4,7 +4,7 @@ open Term HnfS
 /-!
 # Subtract and compare: one number runs on the other (UNIV-P4-FEEDBACK §172)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §172; `notes/checks/univ/fb223_brun.py` (I0, I1).  The letter `nu` is the Poet's.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §172; `notes/checks/univ/fb223_brun.py` (I0, I1).  The letter `nu` was suggested in discussion.
 
 Two numbers need not be two stores in one term.  Here the number `b` is a program and the number `a` is its argument: `nus M b` is `b` letters `nu` in front of a term `M`, and it is applied to the stack `mus (ba e C) a` of `a` letters `mu` on a base with the program `C`.
 

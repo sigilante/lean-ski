@@ -5,7 +5,7 @@ open Term
 /-!
 # The Pre-chain ("Koopman") instrument: what is provable (UNIV-P4-FEEDBACK §319, §328: K1, K2, K4)
 
-Construction after the user's Koopman / Pre-chain instrument (`koop.py`); Lean by a constructor agent; reviewed
+Construction after N. E. Davis's backward-chain instrument (Koopman / Pre-chain); reviewed
 (notes `UNIV-P4-FEEDBACK.md` §330, §332).  Every theorem uses at most `propext`, `Quot.sound` (axiom gate in
 `Ski/Audit.lean`).
 
@@ -27,7 +27,7 @@ PROVED.
   The third component is the state of THE head reduct (`Option (Fin N)`; `preH_eval`),
   `M = N * (7 * (N * N) * (N + 1))`.
 * K2, any relation `R` and set `L` (`Pre R L n`: stage `n + 1` is `L ∪ Pre¹(stage n)`): (i) `pre_mono`, `pre_le`;
-  `pre_succ_iff` (stage `n + 1` is also stage `n ∪ Pre¹(stage n)`, the form `koop.py` iterates); `pre_iff` (stage `n`
+  `pre_succ_iff` (stage `n + 1` is also stage `n ∪ Pre¹(stage n)`, the form the instrument iterates); `pre_iff` (stage `n`
   = reaches `L` in at most `n` steps); (ii) `pre_stable`, `pre_limit`: if stage `n + 1 ⊆` stage `n` the chain is
   constant from `n` on and stage `n` is `Pre*(L)`; `stage_rec`: every stage from a recognised set is recognised, given
   the one-step construction.
@@ -59,8 +59,8 @@ WHAT THIS IS NOT.
   carries no information about the limit, in either direction: that is the note's finding 1, now with a proof of the
   growth for these two chains; that the first limit is regular is Waldmann's theorem, cited.
 * All lower bounds are for DETERMINISTIC bottom-up automata (`FinAlg`); nothing is said about nondeterministic ones.
-  The construction of `pre1_recognisable` is the determinised state of the user's instrument (`koop.py`: (state,
-  redex-prefix shape, set of reduct states)) extended by the K and I shapes; it is not minimised.  That one-step
+  The construction of `pre1_recognisable` is the determinised state of that instrument, (state,
+  redex-prefix shape, set of reduct states), extended by the K and I shapes; it is not minimised.  That one-step
   predecessors preserve recognisability under left-linear rules is presumably known; no source has been checked.  The
   measured index and rank curves, the limit windows and the census figures of `koopman-instrument-findings.md` are
   computations, not theorems; the only theorem about them is the lower bound index(stage n) > n, which the measured
@@ -520,7 +520,7 @@ theorem pre_le {n m : Nat} (hnm : n ≤ m) {t : Term} (h : Pre R L n t) : Pre R 
   have := pre_add n h (m - n)
   rwa [show n + (m - n) = m by omega] at this
 
-/-- The other form of the step (the one `koop.py` iterates): stage `n + 1` is stage `n` ∪ `Pre¹(stage n)`. -/
+/-- The other form of the step (the one the instrument iterates): stage `n + 1` is stage `n` ∪ `Pre¹(stage n)`. -/
 theorem pre_succ_iff (n : Nat) (t : Term) : Pre R L (n + 1) t ↔ Pre R L n t ∨ ∃ u, R t u ∧ Pre R L n u :=
   ⟨fun h => h.elim (fun h => .inl (pre_base n h)) .inr, fun h => h.elim (pre_mono n) .inr⟩
 
@@ -962,7 +962,7 @@ def nfFin : FinAlg := nfAlg.toFin encQ4
 
 theorem nfFin_N : nfFin.N = 4 := rfl
 
-/-- **The normal forms of pure `S` are recognised by a four-state algebra** (`koop.py`'s `nf_automaton`). -/
+/-- **The normal forms of pure `S` are recognised by a four-state algebra** (the instrument's `nf_automaton`). -/
 theorem nfFin_rec : nfFin.Rec PureS Normal := fun t ht =>
   (show nfFin.acc (nfFin.eval t) = true ↔ nfAlg.acc (nfAlg.eval t) = true by
     rw [show nfFin.acc (nfFin.eval t) = nfAlg.acc (nfAlg.eval t) from Alg.acc_toFin nfAlg encQ4 t]).trans

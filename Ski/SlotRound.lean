@@ -4,8 +4,8 @@ open Term HnfS
 /-!
 # SlotRound: a round with a free continuation for every `k`, `n`; the exit; a PREPAID loop (not a loop by a fixed program)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §299 (PART 3, agent C).  Integrated from agent C's kernel-checked drafts (`Law.lean`,
-namespace `C3`, which carried a private copy of agent B's file: that copy is NOT kept, `SlotLaw` is used instead;
+Notes: `notes/UNIV-P4-FEEDBACK.md` §299 (PART 3).  Integrated from kernel-checked drafts (`Law.lean`,
+namespace `C3`, which carried a private copy of the `SlotLaw` draft: that copy is NOT kept, `SlotLaw` is used instead;
 `Rounds.lean`).  No script, no search, no enumeration.  Every run is a hand design checked by the kernel
 (`.of_runH rfl`, or `view` on `runH … = some _` by `rfl`), or an induction / composition of such runs and `SlotLaw`.
 Statements are unchanged from the drafts.
@@ -27,11 +27,11 @@ PROVED (pure head steps `Hd`; `P`, `M`, `w`, `U`, `T` arbitrary unless a hypothe
   steps `w ⬝ S (tw S (k + m))` is at the head, then `L ++ r`.
 * `search` (input `n = j + 3 ≥ 3` units over `M`): `∃ l`, from `Zn (tw M (j + 3)) w (j + 1) ⬝ S (tw S 1)` the exit `M` is
   at the head after exactly `st 1 j + (10 (j + 3) + 4)` steps.  Rounds `k = 1 … n - 3` continue, round `n - 2` exits.
-* Direct `rfl` instances (agent C's first checks; all subsumed by `round` / `exit`, kept as independent kernel runs):
+* Direct `rfl` instances (first checks; all subsumed by `round` / `exit`, kept as independent kernel runs):
   `round1` (71 steps, input 4), `round2` (105, input 5), `round3` (139, input 6), `three_rounds` (315 steps from
   `Zn (tw P 6) w 3 ⬝ S (tw S 1)` to `w ⬝ S (tw S 4) ⬝ X`), exits `exit1_eq` (34), `exit1_lt` (27), `exit2_eq` (44),
   `exit2_lt` (37), `exit3_eq_aux` (54).  Helpers `peel`, `peel_on`, `view` (read a computed run as a head on its last
-  `k` entries).  Agent C's `unwind1/2/3` are NOT kept: they are the instances `m = 0` of `SlotLaw.unwind_one`
+  `k` entries).  The drafts' `unwind1/2/3` are NOT kept: they are the instances `m = 0` of `SlotLaw.unwind_one`
   (`unwind1`) and `SlotLaw.unwind_succ` with `j = 0`, `1` (`unwind2`, `unwind3`).
 
 WHAT `search` IS: A PREPAID FOR-LOOP.  Its start holds `n - 2` nested lead frames and `n - 2` copies of the input (each
@@ -41,22 +41,24 @@ program: the program grows with the input.  Not covered: `n = 0` (by any theorem
 says that `M` is at the head at the stated step).  "At the head" says something only if the head of `w` (resp. `M`) is
 not `S`.
 
-THE MISSING PIECE (open; neither built nor excluded): a term `w` with `w s x ⇒ Zl U w s` (the lead as its own
+THE MISSING PIECE (not built; AS STATED HERE, for every `s` and every `x`, it is IMPOSSIBLE for pure-S `w`, by
+`NoQuine.no_open_piece`: see AFTER REVIEW 2 below, which states the weaker form that is still open): a term `w` with `w s x ⇒ Zl U w s` (the lead as its own
 continuation).  With it, `round` would give a loop by a fixed program.  (The same piece in the other formats: §299.)
 
 WHAT THIS IS NOT.  Not a loop by a fixed program; not a round law for a fixed start term; nothing about `w` beyond
 "any term".  Nothing about machines or universality.
-Credit: PART 3, agents C (rounds, exit, prepaid loop; §299) and B (`SlotLaw`, §298); the parts and pinned dead ends in
-the last section are agent D's (§296).
+Sources: notes §299 (rounds, exit, prepaid loop) and §298 (`SlotLaw`); the parts and pinned dead ends in
+the last section are from §296.
 AFTER REVIEW (§301; this block corrects the prose above where they differ).  In `round` the term `X` is EXISTENTIAL
 (in the proof `X = S S Q`; the statement does not export its shape).  `round` and `exit` together cover `k ≥ 1`,
 `n ≥ 1`; `n = 0` and `k = 0` are not covered.  `w`'s named arguments are the wrapped counter and `X` only: `w` has the
-input only if it holds it.  `search`: the size of the start is, by hand, `(n - 2) (5 n + |M| + 12) + |w| + c`.
-REVIEW, kernel-checked in scratch (not in this module): the frame count is a BUDGET: any `m ≥ n - 2` frames give `M`
+input only if it holds it [SUPERSEDED: see AFTER REVIEW 3 below: too strong].  `search`: the size of the start is, by hand, `(n - 2) (5 n + |M| + 12) + |w| + c`.
+REVIEW, kernel-checked in a separate file (not in this module): the frame count is a BUDGET: any `m ≥ n - 2` frames give `M`
 at the same step, and with `m ≤ n - 3` frames `w` is at the head on the counter of `1 + m` units: a bounded search
 whose bound is paid for in the start.  THE OPEN PIECE, precisely: a pure-S context `W` such that for `w = W[U]`, every
 `σ = S T` and every `x`, `w σ x` reaches by head steps `Zl U w` on `σ :: J` (or the lead's step-7 state); it must hold
-for every `x` because `X` is existential here.  Nothing in these modules refutes or confirms RETURN-N of §289 (other
+for every `x` because `X` is existential here.  [SUPERSEDED: see AFTER REVIEW 2 below: the piece as stated in this
+sentence is IMPOSSIBLE for pure-S `w` (`NoQuine.no_open_piece`); a weaker form is open.]  Nothing in these modules refutes or confirms RETURN-N of §289 (other
 format).  `Ncfp.no_fpc` does not exclude the open piece (it concerns `Y f = f (Y f)` under conversion).
 AFTER REVIEW 2 (§313).  THE OPEN PIECE AS STATED ABOVE ("for every `σ = S T` and every `x`") IS IMPOSSIBLE for pure-S
 `w`: `NoQuine.no_open_piece` (one instance with atoms).  What remains open is weaker and is what the loop needs: the
@@ -74,7 +76,7 @@ open SteeredLoop (on)
 open SameCopy (over)
 open SlotLaw (xv)
 
-/-- `T3 = S (S (S S))`, the same term as `Launch.T3` (agent C's own definition, kept). -/
+/-- `T3 = S (S (S S))`, the same term as `Launch.T3` (the draft's own definition, kept). -/
 def T3 : Term := S ⬝ KeepWalk.cc
 def Yw (U w : Term) : Term := S ⬝ (S ⬝ (S ⬝ U)) ⬝ w
 /-- The lead for the input `U` and the continuation `w`. -/
@@ -195,7 +197,7 @@ theorem search (M w : Term) (j : Nat) : ∃ l,
   exact ⟨_, a⟩
 
 
-/-! ## Direct `rfl` instances (agent C, `Rounds.lean`) -/
+/-! ## Direct `rfl` instances (from the draft `Rounds.lean`) -/
 
 def peel : Nat → Term → List Term → Term × List Term
   | k + 1, f ⬝ x, acc => peel k f (x :: acc)

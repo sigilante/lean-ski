@@ -20,7 +20,7 @@ The machine has to write the parities of `N, T N, T (T N), …` in this order, u
 * `no_one_stack`, `no_one_stack'`: the corollary in which all parities are asked for, also those after `1` (`Mac.Does`).
 * `no_table`: in particular no table of `StackTable`, whatever bit it writes for each symbol; `tab_go` ties the machine `tab` to the steps `Go` there.
 
-**The proof** (the Poet's, §151; with larger numbers above `r` in the review).
+**The proof** (§151; with larger numbers above `r` in the review).
 * `affine`: `it j (2 ^ n * R + r) = 3 ^ od j r * 2 ^ (n - j) * R + it j r` for `j ≤ n`, where `od j r` counts the odd numbers among the first `j`.  So the first `n` parities do not depend on `R`, and the next one does.
 * `falls`: on the `n` low digits `r` the machine must therefore come to the digits of `R`, in some state, before it has written more than `n` bits.  Here `R` is `2` or `3`.
 * `same`: if `r` and `r'` come there in the same state, they have equally many odd numbers among the first `n`.  Here `R` is `2 ^ p + 1` or `2 ^ p + 2` with `p` large: the next `p` parities determine a number modulo `2 ^ p` (`mod_of_par`), and that gives two linear equations (`lin`).

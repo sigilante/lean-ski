@@ -12,7 +12,7 @@ PROVED.
 * `arr_iff` (any sink `M` with `Sink M`, i.e. no `on M r` is in `Arr`): `fam M z k n = tw K k ⬝ tw M n ⬝ z` is in `Arr`
   exactly when `k ≤ n`.  (`arr_le`: `k ≤ n`, from `ReaderCompare.compare_le`, `K` at the head after `10 k - 1` steps, and
   at once for `k = 0`; `not_arr_gt`: `n < k`, from `ReaderCompare.compare_gt`, `M` at the head after `10 n + 4` steps,
-  and then `Sink M` and determinism, `not_arr_of`.)  The Poet's "iff `1 ≤ k ≤ n`" (§289) is wrong at `k = 0`:
+  and then `Sink M` and determinism, `not_arr_of`.)  The "iff `1 ≤ k ≤ n`" of §289 is wrong at `k = 0`:
   `K (tw M n) z` has `K` at the head at once.
 * Version 1 (two atoms): `sink_I`: `I` is a sink; `arr_not_regular`: no finite algebra recognises `Arr`.
 * Version 2 (one atom over `S`): `om := (BExp.fibT 8 (S, S)).1`, a pure-`S` term with no head normal form

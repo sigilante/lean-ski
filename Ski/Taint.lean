@@ -3,9 +3,9 @@ import Ski.SlotRound
 open Term HnfS
 
 /-!
-# Taint: a taint-order invariant of head runs, and what it says about writing a counter over opaque data (QUINE battery, agent R)
+# Taint: a taint-order invariant of head runs, and what it says about writing a counter over opaque data
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (agent R: §304, §308).  Integrated from agent R's kernel-checked drafts
+Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (here §304, §308).  Integrated from kernel-checked drafts
 (`Taint.lean`, and the parts of `Build.lean` about writing; namespace `QuineR`, now `Taint`; the rest of `Build.lean` is
 in `Ski.NoWriter`).  No script, no search, no enumeration.  Statements are unchanged from the drafts.
 
@@ -30,15 +30,19 @@ general statement.  `Good tn t`: `t` has no node `a ⬝ b` with `tn a` and `¬ t
   `S (S n) (S (S n)) S r₀` with `n = al T3 X` reaches `X` on `[T3 (ul X), ul X (T3 (ul X)), S (ul X), r₀]` in 4 steps
   (the old counter `X` is at the head).  Helpers: `good_head`, `good_swap`, `good_sub`, `tb_app`, `sb`, `sb_on`.
 
-NOT COVERED by `no_writer` (agent R's own list, §304): an INVERTED context around the data (a clean right sibling above
+NOT COVERED by `no_writer` (the list of §304): an INVERTED context around the data (a clean right sibling above
 `K`); runs that FIRE the data during the write (the run with the atom stops when `K` is at the head); lazy counters;
 a concrete counter substituted for the atom (see `sb_hd` above).  For SELF-CODE the atom model is not faithful: a clean
 copy of the code can be RE-ASSEMBLED from its own children (`Predecessor.reassembly_example`), and such a copy carries
-no taint.  By hand only (§304): no counting argument closes the inverted-context case.
+no taint.  [SUPERSEDED: see AFTER REVIEW below: "the atom model is not faithful" is overstated; `reassembly_example`
+supplies the parts, and for a pure-S code started on atom arguments the whole code is never re-born
+(`NoQuine.never_arg`).]  By hand only (§304): no counting argument closes the inverted-context case.
 
 WHAT THIS IS NOT.  Not a theorem that no writer exists; nothing about a concrete counter.  No claim of universality.
-The self-reproducing continuation (SlotRound's open piece) is neither built nor excluded.
-Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agent R's.
+The self-reproducing continuation (SlotRound's open piece) is not built; as stated for every `σ = S T` and every `x` it
+is impossible for pure-S `w` (`NoQuine.no_open_piece`); for the pure-S arguments the loop supplies, which `w` may fire,
+it is neither built nor excluded.
+Source: notes §303–§311 (here §304, §308).
 AFTER REVIEW (§313; this block corrects the prose above where they differ).  The taints satisfying `happ` are exactly
 "contains an atom from a fixed set"; with `¬ tn S` they are false on all pure-S terms, where `Good` is vacuous.
 `no_writer` needs every INITIAL entry Good and tainted (a pure-S handle, `z` or junk entry breaks it); its conclusion

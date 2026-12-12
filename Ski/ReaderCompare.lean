@@ -5,13 +5,13 @@ open Term HnfS
 # The reader is the unbaked unit: the compare of a reader tower with a unit tower (UNIV-P4-FEEDBACK §257, §258)
 
 Script: `notes/checks/univ/fb253a_usearch.py` (the one bounded enumeration of the allowance, for the write unit `U`; log
-`logs/fb253a_usearch.log`).  No other script.  Notes: `notes/UNIV-P4-FEEDBACK.md` §258 (the Poet's lead).
+`logs/fb253a_usearch.log`).  No other script.  Notes: `notes/UNIV-P4-FEEDBACK.md` §258 (the lead).
 
 THE IDENTITY (`rd_eq_un`, `rt_eq`, by `rfl`).  The join loop's reader `rd A = S cc (S A)` with `cc = S (S S)` is LITERALLY the
 unbaked unit `un A = T3 (S A)` of `PausedCounter` (`T3 = S (S (S S)) = S cc`).  So a tower of readers `rt E k` is the unit tower
-`tw E k`, and the Poet's compare of a reader tower with a unit tower is `PausedCounter.cancel` with the made bottom `E` as the
+`tw E k`, and the suggested compare of a reader tower with a unit tower is `PausedCounter.cancel` with the made bottom `E` as the
 exit and the input bottom `M`.  This module adds the EXACT handles (cancel has them existential), the place of a kept entry, and
-the one-step rules in the Poet's form.  (`rd` is not the join loop's LAYER: the layer is `S cc x = T3 x`.)
+the one-step rules in the suggested form.  (`rd` is not the join loop's LAYER: the layer is `S cc x = T3 x`.)
 THE RULES, all terms, exact head steps (`Hd`: every term before the last has head `S`).
 * `r1_take`: `rd A Q z` comes in 4 steps to `Q` on `[S A Q, z, …]`, for ANY `Q`.
 * `r1_unit`: `rd A (un P) z`: 9 steps to `A` on `[h, un P h, z, …]`, `h = S P (S A (un P))`.
@@ -26,7 +26,7 @@ THE COMPARE (`walk`, `compare_le`, `compare_gt`), all `E`, `M`, `z`, all further
   on `M` with one handle (`hh_num`).
 * `n < k`: after EXACTLY `10 n + 4` steps `M` is at the head on `[S (tw E (k - n - 1)) (hh n (k - n) 0), …]`, a counter of
   count `k - n - 1` on `E` with one handle (`gt_num`).  (`k = 0`: the term is `E (tw M n) z` itself.)
-  The Poet's numbers (§258): (1, 1) 9 steps and (2, 1) 14 steps are right; "9 k" is right only for `k = 1` (it is `10 k - 1`),
+  The suggested numbers (§258): (1, 1) 9 steps and (2, 1) 14 steps are right; "9 k" is right only for `k = 1` (it is `10 k - 1`),
   "9 n + 5" is wrong (it is `10 n + 4`); these are `cancel`'s numbers.
 * THE KEPT ENTRY DRIFTS (`walk_keep`, `compare_keep`): the entry `z` behind the input stands, when `E` arrives after `k = j + 1`
   layers, exactly `4 j` places behind `E`'s first two entries (stack place `4 k - 2`, counting from 0): FOUR places per layer

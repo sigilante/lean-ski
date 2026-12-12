@@ -6,7 +6,7 @@ open Term HnfS
 /-!
 # FirstTouch: who receives an untouched entry first; ASCENT for ranks of leaf occurrences; the two cases of the Dilemma
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §319 (the Poet's FIRST-TOUCH, ASCENT and the Dilemma), §320.  No script, no search,
+Notes: `notes/UNIV-P4-FEEDBACK.md` §319 (FIRST-TOUCH, ASCENT and the Dilemma), §320.  No script, no search,
 no enumeration.  Everything is proved for all terms; four one- or two-step runs are kernel-checked (`.of_runH rfl`,
 every piece symbolic).
 

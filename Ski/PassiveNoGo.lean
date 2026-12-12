@@ -40,13 +40,15 @@ PROVED.
 * Kernel-checked runs.  `counter_built`: `S (S (S (S a S)) T3) H σ` reaches `a` on
   `[T3 σ, σ⁺, σ (T3 σ), H σ]` in 4 steps: WITH THE HOLDER ON THE LEFT THE NEW COUNTER IS BUILT, by the clean `a`-side,
   after the fusion at step 0; the holder ends in the last entry, on the old counter.  `t3_born` (2 steps).
-  `fusion_node`: the exception "headed by `σ`" is real (`S a K σ → a σ (K σ)`).  `sharp_S`: with `σ = S` the
-  statement fails in one step (`S K S τ → K τ (S τ)`).  `clean_entry_behind`: with a `K`-free entry `S` behind,
+  `fusion_node`: the exception "headed by `σ`" is real (`S a K σ → a σ (K σ)`).  `sharp_S`: the one-step run
+  `S K S τ → K τ (S τ)` with `σ = S` AND a further `K`-free entry `τ` behind (two hypotheses broken at once: it does
+  NOT show that `σ ≠ S` is needed; see AFTER REVIEW below).  `clean_entry_behind`: with a `K`-free entry `S` behind,
   3 steps give `(K σ) ⬝ S`.
 
 THE CLASS.  The holder is the ATOM `K` (in `passive_left` / `passive_right`: any tainted term with `Inv` / `Good`);
 the program and the counter are `K`-free; the start is the program on the two entries in either order; further
-entries are absent, or each contains `K` (left order: or is headed by `σ`) and has no forbidden node; `σ ≠ S`.  The
+entries are absent, or each contains `K` and has no forbidden node (the option "or is headed by `σ`" exists only in
+`passive_left` / `passive_entries`, not in the `K` theorems: see AFTER REVIEW below); `σ ≠ S`.  The
 conclusions are about terms (subterms of the terms of the run), not about origins of leaf occurrences.
 
 WHAT WAS WRONG IN THE HAND ARGUMENT (§323, and the task's sketch).  "With `H` left of `σ` the node `T3 σ` is never
@@ -58,16 +60,17 @@ ESCAPES (not excluded by anything here).
 * (e1) THE HOLDER IS FIRED.  The real holder is a pure-S term (`cc^j B`); it has no taint, and firing it calls `B` on
   two entries (`FreeRound.nest_pass`).  The theorems are about the atom `K`; nothing is transferred to a pure-S holder
   (`Taint.sb_hd` transfers runs, not "contains").  The right half for arbitrary `H`, firing included, in terms of
-  ORIGINS of leaves, is `FirstTouch.no_descent_strong`.
+  ORIGINS of leaves, is `FirstTouch.no_descent_strong`.  [NARROWED: see AFTER REVIEW below, `left_with_firing`.]
 * (e2) The program at the bottom of the counter, no separate holder (`NoWriter.incr_lt`): no `K`, no statement.
 * (e3) Another format.  A unit that contains `K` (supplied by tainted material): `S τ` is then tainted, no statement.
-  In the LEFT order, an argument headed by `σ` (the counter applied to a continuation, `f ⬝ (σ x)`: the rebase
-  format): allowed by `passive_left`, and `fusion_node` shows the first such node.  In the RIGHT order there is no such
+  In the LEFT order, an argument headed by `σ` (the counter applied to a continuation, `f ⬝ (σ x)`; this is NOT the rebase
+  format, where the counter is the function part: see AFTER REVIEW below): allowed by `passive_left`, and `fusion_node` shows the first such node.  In the RIGHT order there is no such
   exception.
 * (e4) Further entries behind that are `K`-free and not headed by `σ` (`clean_entry_behind`: the entry `S`).
 * (e5) A `W` in which the holder-containing part is not applied to `σ⁺`: for instance `W = g σ⁺ H` (holder last), or
   `σ⁺` as a function part.  No run to such a state is exhibited here either.
-* The counter `σ = S` (`sharp_S`).
+* The counter `σ = S`: not covered.  Whether `σ ≠ S` is needed with no clean entry behind is open (`sharp_S` has a
+  clean entry behind: see AFTER REVIEW below).
 
 WHAT THIS IS NOT.  Not a statement about a pure-S holder, hence not a statement about any loop by a fixed pure-S
 program: it says that a round whose test state has the slot `f σ⁺` with the holder in `f` is not reached WHILE THE

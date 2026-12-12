@@ -6,7 +6,7 @@ open Term HnfS
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §280–§283 (the task: a triangular decrement; the reviewer's 21-step fetch, §282).
 No script, no search.  Every run below is a hand design or a hand trace checked by the kernel (`.of_runH rfl`), or a
-composition of library theorems.  One `#eval` of ONE run was made in a scratch file (not in this module); it is
+composition of library theorems.  One `#eval` of ONE run was made in a separate file (not in this module); it is
 labelled "computed only" where it is used.
 
 NOT REACHED.  No theorem here states a loop, a round `k` for every `k`, a continuation past round 2, or an exit
@@ -72,7 +72,7 @@ pins only how the term factors (`x` at the head and as the slot of the first two
 statement; the `x` of `fetch_eq` is a separate existential.  All of `e3`, `x`, `x1`, `wb B` have head `S`: "at the
 head" describes the factoring at that step, not a stop.  `d2_back` / `d2_next` state one cycle and 9 further steps;
 no per-cycle law is stated.  Places count from 0, entries from 1.  "Not a count of 2" is interpretation.
-REVIEW, kernel `rfl` in scratch (not in this module): `x1` at the head does not use the handle: it fires its own made
+REVIEW, kernel `rfl` in a separate file (not in this module): `x1` at the head does not use the handle: it fires its own made
 unit and after 9 steps the FULL input is at the head with visitor `S S qh`: a new walk of the full input, nested.
 -/
 

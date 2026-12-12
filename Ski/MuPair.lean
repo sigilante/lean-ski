@@ -4,7 +4,7 @@ open Term HnfS
 /-!
 # The rest of a read of `mu` holds two terms (UNIV-P4-FEEDBACK §151, §152)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §151, §152; the observation is the Poet's, the pair with any second store the Wizard's.  The letter `mu` and its code `fm` are those of `StackTable`, the reader `rq Q` and its visitor `vq Q D` those of `StateRead`.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §151, §152; the observation was suggested in discussion, the pair with any second store in review.  The letter `mu` and its code `fm` are those of `StackTable`, the reader `rq Q` and its visitor `vq Q D` those of `StateRead`.
 
 * **The pair** `pr y D Q n = S (T3 y) (n (vq Q D n))` is defined for all terms; every rule here needs `n = S S u`.  `y`, `D`, `Q`, `u` are any terms.
   A reader `S S b` on it comes to `y` in 7 steps (`first`), and so do layers (9, `first_ly`) and the two bottoms `bt2` (13) and `bt1` (46).

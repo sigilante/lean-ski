@@ -5,11 +5,11 @@ import Ski.ReaderCompare
 open Term HnfS
 
 /-!
-# NoWriter: the made count as a unit tower over a fixed term `e`; where its pieces stand after the test (QUINE battery, agents R and Q)
+# NoWriter: the made count as a unit tower over a fixed term `e`; where its pieces stand after the test
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (agent R: §304, §307, §308; agent Q: §307).  Integrated from agent R's
+Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (here §304, §307, §308).  Integrated from
 kernel-checked drafts (`Build.lean`, the no-writer part; `Line2.lean`; `Fire.lean`; namespaces `QuineR`, `QuineR2`,
-`QuineR3`) and agent Q's (`Unwind.lean`, `Tail.lean`; namespaces `QuineQ`, `QuineQt`), all now `NoWriter`.  No script,
+`QuineR3`; and `Unwind.lean`, `Tail.lean`; namespaces `QuineQ`, `QuineQt`), all now `NoWriter`.  No script,
 no search, no enumeration; every run is a hand prediction checked by `rfl`, or a composition of library runs.
 Statements are unchanged from the drafts.
 
@@ -35,12 +35,14 @@ PROVED (`ct`, `ul`, `al` from `Rebase`; `hh` from `ReaderCompare`; `xv` from `Sl
   ⬝ xv Q) :: (l ++ s)`.  `inner_fires` (7 steps), `top_calls_e` (1 step), `hh_top` (`rfl`).
 
 BY HAND, NOT PROVED HERE: the compositions with `Rebase.cond_lt` described in the notes (§307, §308: what `fired_new`'s
-end term does after the old counter's test; route (iii) of agent Q landing in the slot format with the threshold moved
+end term does after the old counter's test; route (iii) landing in the slot format with the threshold moved
 by 2); the drift argument "no fixed `e` reaches the copy"; the behaviour of `rests_meet`'s compare for longer rests.
 
 WHAT THIS IS NOT.  Not a loop: no `e` is given for which the round closes, and nothing here says one exists or not.  No
-claim of universality.  The self-reproducing continuation (SlotRound's open piece) is neither built nor excluded.
-Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agents R's and Q's.
+claim of universality.  The self-reproducing continuation (SlotRound's open piece) is not built; as stated for
+every `σ = S T` and every `x` it is impossible for pure-S `w` (`NoQuine.no_open_piece`); for the pure-S arguments the
+loop supplies, which `w` may fire, it is neither built nor excluded.
+Source: notes §303–§311 (here §304, §307, §308).
 AFTER REVIEW (§313; this block corrects the prose above where they differ).  `keep_lt` is for the counter
 `ul (S (tw M n) q)`, `n = b + k + 2`, not for `ct M n 1`.  In `build` the handle input is `S U (un y)` and the made
 tower `un y` is fired on it; "`y` is never fired" is NOT stated.  `rests_meet` states only: `M` at the head after 16

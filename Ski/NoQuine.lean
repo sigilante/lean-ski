@@ -7,7 +7,7 @@ open Term HnfS
 /-!
 # NoQuine: a pure-S program run on opaque arguments is never re-born as an argument
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §313.  Written by the reviewer of the second battery (in scratch), integrated unchanged.
+Notes: `notes/UNIV-P4-FEEDBACK.md` §313.  Written during a review, integrated unchanged.
 
 PROVED (S-rule head runs `Hd`; `K` and `I` are inert atoms; the taint is "contains `K` or `I`"):
 * `never_arg`: let `w` be pure S; let the start `t0` be `Taint.Good` for that taint (in every spine the closed items
@@ -21,11 +21,13 @@ PROVED (S-rule head runs `Hd`; `K` and `I` are inert atoms; the taint is "contai
 * `hW_const`: the hypothesis `hW` of `FreeRound.loop_of_piece` fails for every CONSTANT pure-S family `W`.
 
 WHAT THIS IS NOT.  Not "no quine" in general: the law is FALSE without its hypotheses (`S a S a → a a (S a)` gives
-birth to `S a`: supplied closed parts must be excluded; `Predecessor.reassembly_example`).  It does not exclude the
+birth to `S a`: supplied closed parts must be excluded; `Predecessor.reassembly_example` is a different example: see AFTER REVIEW below).  It does not exclude the
 piece that the loop actually needs: there the arguments are pure-S terms (`σ = S (tw S k)`, `x = S S Q`), which the
 program may FIRE; only uniform solutions (runs that are images of the atom run) are excluded, and that transfer is by
-hand.  The hypothesis `hL` of `loop_of_L` and non-constant families `W_k` are open.  The library's loops do not
-contradict it: `SelfWrite`'s code is STORED in the start (an old argument, copied), never born.  No claim about
+hand [SUPERSEDED: see AFTER REVIEW below: "only uniform solutions are excluded" is NOT yet an argument; it needs a
+two-atom substitution lemma and a preimage argument].  The hypothesis `hL` of `loop_of_L` and non-constant families `W_k` are open.  The library's loops do not
+contradict it: `SelfWrite`'s code is STORED in the start (an old argument, copied), never born [SUPERSEDED: see AFTER REVIEW below: for `SelfWrite` the law's hypotheses simply fail; "copied, never born" is
+a hand reading].  No claim about
 universality.
 AFTER REVIEW (§315; this block corrects the prose above where they differ).  `Good` for this taint says: no part
 containing `K` or `I` is applied to a pure part (in a spine, a tainted head forces all entries tainted; otherwise the

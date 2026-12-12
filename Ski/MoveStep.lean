@@ -14,7 +14,7 @@ PROVED (pure head steps `Hd`, all terms in the places of the letters):
 * `junk_take`: the junk of a take is itself the NEXT take: `tj (un P) x w` comes in 5 steps to `x` on
   `[h1, S P (x h1), x (x h1), J, w]`, `h1 = S (un P) x`: the visitor of that take is `x h1`, the take's own visitor
   applied to the handle it was given; the second argument `w` is the SAME as before (so nothing written can reach it).
-* `layer_probe` (the Poet's probe, checked): a layer `S cc T` fired on `q`, `r` comes in 4 steps to `q` on
+* `layer_probe` (a probe suggested in discussion, checked): a layer `S cc T` fired on `q`, `r` comes in 4 steps to `q` on
   `[T q, r, T q (q (T q)) r]`.  (The handle side is `MoveParts.take_unit`: `q` on `[S P q, a q, J, r]` in 5 steps.)
 * `relay_take`: the visitor `S S B` (any `B`) fires the new handle at once on the entry `a (S S B)`: from the take,
   12 steps to `a (S S B)` on `[S P (a X), X (a X), J, B h1 (a X), J1, w]`: two units taken, the second visitor is the

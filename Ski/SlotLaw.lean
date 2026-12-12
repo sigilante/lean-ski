@@ -4,8 +4,8 @@ open Term HnfS
 /-!
 # SlotLaw: with the input given as a handle `S U a`, the compare's junk unwinds to the free slot `a`, for every `k < n`
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §298 (PART 3, agent B; the format is agent C's observation, §299, board entry C 1).
-Integrated from agent B's kernel-checked drafts (`Unwind.lean`, namespace `B3`; `Start.lean`, namespace `B4`).
+Notes: `notes/UNIV-P4-FEEDBACK.md` §298 (PART 3; the format is the observation of §299).
+Integrated from kernel-checked drafts (`Unwind.lean`, namespace `B3`; `Start.lean`, namespace `B4`).
 No script, no search, no enumeration.  Every run is a hand trace checked by the kernel (`.of_runH rfl`), or an induction /
 composition of such runs.  Statements are unchanged from the drafts.
 
@@ -33,7 +33,7 @@ PROVED (pure head steps `Hd`; `P`, `M`, `a`, `z`, `Q`, `W`, … arbitrary unless
   head, ten resp. eight entries named), `up24x`, `up21x`, `walk` (the compare walk, `10 j + 10`), `chain` (`24 (j + 1)`),
   `unwind_one` (`k = 1`, input `m + 2`, 16 steps), `unwind_succ` (`k = j + 2`, input `m + j + 3`, `34 j + 47` steps).
   Definitions: `xv`, `hc` (the handle chain), `vs` (its slots), `hc_eq`.
-* START AND PUSH (agent B's two small gadgets, `rfl`): `start` (4 steps: `S S b (S (S T)) y` ⇒ `T ⬝ (y ⬝ C) ⬝ (C ⬝ (y ⬝ C))`,
+* START AND PUSH (two small gadgets, `rfl`): `start` (4 steps: `S S b (S (S T)) y` ⇒ `T ⬝ (y ⬝ C) ⬝ (C ⬝ (y ⬝ C))`,
   `C = b (S (S T)) y`: the tower `T` fired on the handle input `y C`), `push` (2 steps:
   `S S F (S S P D) y` ⇒ `S S P D y (F (S S P D) y)`: a front entry moved behind `y`).
 
@@ -41,7 +41,7 @@ WHAT THIS IS NOT.  Not a slot that writes: `a` is free, and no slot `a_k` with
 `a_k ⇒ tw S (k + 1) (S U a_(k+1))` (the missing self-reproducing slot, §298) is given or excluded.  Not a loop and not a
 round law: no theorem takes one round start to the next.  B's hand dead end (two terms from one data copy in a fixed
 order) is not a theorem.  Nothing about machines or universality.
-Credit: PART 3, agent B (notes §298); the handle-input format is agent C's (§299).  `SlotRound` uses this module.
+Source: notes §298 (PART 3); the handle-input format is from §299.  `SlotRound` uses this module.
 AFTER REVIEW (§301; this block corrects the prose above where they differ).  `slot_law` needs `1 ≤ k` and the entry
 `z`; `Q` is existential (in the proof it is the original handle `S (tw P n) a` for `k = 1` and a handle chain ending in
 it for `k ≥ 2`); the slot's first entry is a handle on the input after TWO units, for every `k`.  `exit_law`: `1 ≤ k`,
@@ -254,7 +254,7 @@ theorem exit_law (M a z : Term) {k n : Nat} (hk : 1 ≤ k) (hn : n ≤ k) : ∃ 
     exact ⟨l, fun r => by rw [if_pos rfl]; exact (hl r).cast (by omega)⟩
 
 
-/-! ## Start configuration and push gadget (agent B, `Start.lean`) -/
+/-! ## Start configuration and push gadget (from the draft `Start.lean`) -/
 
 /-- Start config: `S S b (S (S T)) y` fires `T` on `y C`, `C = b (S (S T)) y`, after 4 steps. -/
 theorem start (T b y : Term) :

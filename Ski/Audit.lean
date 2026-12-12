@@ -11458,7 +11458,7 @@ open Ski.Audit
 #guard_msgs in #print axioms SlotRound.three_rounds
 
 
--- SlotParts: parts and pinned dead ends, agent D (UNIV-P4-FEEDBACK §296)
+-- SlotParts: parts and pinned dead ends (UNIV-P4-FEEDBACK §296)
 #audit_clean
   SlotParts.pile_resume
   SlotParts.kt_refire
@@ -11470,7 +11470,7 @@ open Ski.Audit
 #guard_msgs in #print axioms SlotParts.finish5
 
 
--- Predecessor: the backward calculus of head steps, the self-order law, two regress lemmas (QUINE battery, agent T; UNIV-P4-FEEDBACK §305, §309)
+-- Predecessor: the backward calculus of head steps, the self-order law, two regress lemmas (UNIV-P4-FEEDBACK §305, §309)
 #audit_clean
   Predecessor.on_append
   Predecessor.pred_iff
@@ -11512,7 +11512,7 @@ open Ski.Audit
 #guard_msgs in #print axioms Predecessor.prefix_was_arg
 
 
--- Taint: a taint-order invariant of head runs; no writer of ul over an opaque right-nested atom (QUINE battery, agent R; UNIV-P4-FEEDBACK §304)
+-- Taint: a taint-order invariant of head runs; no writer of ul over an opaque right-nested atom (UNIV-P4-FEEDBACK §304)
 #audit_clean
   Taint.Good
   Taint.Has
@@ -11559,7 +11559,7 @@ open Ski.Audit
 #guard_msgs in #print axioms Taint.sb_hd
 
 
--- NoWriter: the made count as a unit tower over a fixed e; where its pieces stand after the test; NOT a loop (QUINE battery, agents R, Q; UNIV-P4-FEEDBACK §304, §307, §308)
+-- NoWriter: the made count as a unit tower over a fixed e; where its pieces stand after the test; NOT a loop (UNIV-P4-FEEDBACK §304, §307, §308)
 #audit_clean
   NoWriter.incr
   NoWriter.incr_lt
@@ -11601,7 +11601,7 @@ open Ski.Audit
 #guard_msgs in #print axioms NoWriter.hh_unwind
 
 
--- FreeRound: the round for any slot; CONDITIONAL loop theorems (hypotheses not constructed); marked-copy model; cc-nest; SelfWrite rows (QUINE battery, agents P, Q; UNIV-P4-FEEDBACK §306, §310, §311)
+-- FreeRound: the round for any slot; CONDITIONAL loop theorems (hypotheses not constructed); marked-copy model; cc-nest; SelfWrite rows (UNIV-P4-FEEDBACK §306, §310, §311)
 #audit_clean
   FreeRound.hasK
   FreeRound.hasK_app
@@ -11904,7 +11904,7 @@ open Ski.Audit
 
 /-- info: 'PassiveNoGo.left_with_firing' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PassiveNoGo.left_with_firing
--- CopyRegress: stored copies (the atom K) as arguments across firings: argument birth, never_meets, the class law, packages, descent and no rebirth of the text in the right order; the general regress slogan is false (dup) (UNIV-P4-FEEDBACK §327). NOT REVIEWED
+-- CopyRegress: stored copies (the atom K) as arguments across firings: argument birth, never_meets, the class law, packages, descent and no rebirth of the text in the right order; the general regress slogan is false (dup) (UNIV-P4-FEEDBACK §327)
 #audit_clean
   CopyRegress.thas_refl
   CopyRegress.thas_of_occ

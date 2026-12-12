@@ -24,7 +24,7 @@ THE LOOP FOR EVERY SUCH TEXT (marked run `Run C` from `wr K (bo K)`; a layer cos
   head at the same steps; `join_same` (`C` pure): every marked run maps into the pure run step for step.
 * THE TEXT `S`: `round_S`, `join_round_S`, `join_S`, `join_pure_S`, `join_round_pure_S`, `join_at_S`, `join_endless_S`,
   `join_never_S`, `pure_endless_S`, `join_same_S` are `JoinLoop`'s statements verbatim, re-derived from the generic ones
-  (`st_one : st 1 k = JoinLoop.st k`); `join_at_form_S`: the term at every arrival (the review's scratch `join_at_form`).
+  (`st_one : st 1 k = JoinLoop.st k`); `join_at_form_S`: the term at every arrival (the review's `join_at_form`).
 
 THE IDLE MARK (one mark).  `idle_first`: for ANY `σ0` in the writer's place, `wr σ0 (bo K)` comes with no call in exactly 6
 steps to `wr K (tw K 1)`: round 0 reads no layer, and the writer of round 1 is made by `bottom_run` from the BOTTOM's mark.

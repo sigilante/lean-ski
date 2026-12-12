@@ -4,7 +4,7 @@ open Term HnfS
 /-!
 # MoveLoop: the move with units that carry the writer (the input drives); the `un`-format input is NOT reached
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §262–§265 (the task: "decrement and test A, increment B"; the Poet's ideas 2 and 4).
+Notes: `notes/UNIV-P4-FEEDBACK.md` §262–§265 (the task: "decrement and test A, increment B"; ideas 2 and 4 of the discussion).
 No script, no search: every run here is a hand design checked by the kernel (`.of_runH rfl`) and closed by induction.
 
 THE FORMAT CHANGE (said plainly).  The input is NOT a tower of `un`-units.  A unit CARRIES THE WRITER `A`:
@@ -26,7 +26,7 @@ PROVED (pure head steps `Hd`, all terms `A`, `M`, `T`, `P`, all lists):
 * THE `un`-MADE VARIANT: units `uu P = wu S (wu T3 P)` (two writers per unit, `S` then `T3`): `round_un` (exactly 4
   steps, `P` on `[un T, S T (un T), T (S T), l…]`), `move_un_from`, `move_un`: `n` units on `[T, l…]`, exactly `4 n`
   steps, `M` on `[tw T n, l'…]`: the made tower is `PausedCounter.tw T n`, a tower of the unbaked units of the take.
-* `relay` (the Poet's idea 2, checked): `S S h' (X q) J w` comes in 2 steps to `X` on `[q, J, h' (X q) J, w]`
+* `relay` (idea 2, checked): `S S h' (X q) J w` comes in 2 steps to `X` on `[q, J, h' (X q) J, w]`
   (by hand: his `[S S, …]` holds only for `q = S S`).  Not used.
 
 WHAT THIS IS NOT.  The input format is not the made format (`wu A ·` against `A ·`; `uu ·` against `un ·`): no theorem
@@ -127,7 +127,7 @@ theorem move_un (M T : Term) (n : Nat) (l : List Term) : ∃ l',
   rw [Nat.zero_add] at h
   exact h
 
-/-- The Poet's relay (idea 2), checked: 2 steps to `X` on `[q, J, h' (X q) J, w]`. -/
+/-- The relay (idea 2), checked: 2 steps to `X` on `[q, J, h' (X q) J, w]`. -/
 theorem relay (h' X q J w : Term) :
     Hd 2 (S ⬝ S ⬝ h' ⬝ (X ⬝ q) ⬝ J ⬝ w) (X ⬝ q ⬝ J ⬝ (h' ⬝ (X ⬝ q) ⬝ J) ⬝ w) := .of_runH rfl
 

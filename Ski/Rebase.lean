@@ -4,7 +4,7 @@ open Term HnfS
 /-!
 # Rebase: a made counter over the input is a conditional with a free continuation; the natural lead is a dead end
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §297 (PART 3, agent A).  Integrated from agent A's kernel-checked drafts
+Notes: `notes/UNIV-P4-FEEDBACK.md` §297 (PART 3).  Integrated from kernel-checked drafts
 (`Rebase.lean`, namespace `A3`, and `Dead.lean`, namespace `A3d`, which repeated the definitions; one copy here).
 No script, no search, no enumeration.  Every run is a hand-built one checked by the kernel (`.of_runH rfl`), or an
 induction / composition of such runs and library theorems.  Statements are unchanged from the drafts.
@@ -24,7 +24,10 @@ PROVED (pure head steps `Hd`; all terms named are arbitrary unless a hypothesis 
     `[hh M e n 0 (k - n), hh M e (n - 1) 1 (k - n + 1) ⬝ hh M e n 0 (k - n)]`, then `l`, then `r`.
   - `cond_zero` (`n = 0`, no extra entry needed): after exactly `4 k` steps `M` is at the head on `tw e k :: uj k e`,
     then `r`.
-  So: `e` at the head iff `k < n` (14 k + 4 steps), `M` at the head iff `k ≥ n`.  "At the head" says something only if
+  So: `e` at the head iff `k < n` (14 k + 4 steps), `M` at the head iff `k ≥ n`.
+  [SUPERSEDED: see AFTER REVIEW below: the "iff" is FALSE; only the two implications hold, as stated in `cond_lt` and
+  `cond_ge` / `cond_zero`: IF `k < n`, `e` is at the head; IF `k ≥ n`, `M` is at the head; no converse.]
+  "At the head" says something only if
   the head of `e` (resp. `M`) is not `S`: `Hd` counts S-rule head steps, and a term with head `S` may run on.
   Helpers: `cmp_gt'`, `cmp_le'` (ReaderCompare's `compare_gt` / `compare_le` with any list `L` in front of `z`).
 * THREE LEADS (one-step patterns, all `rfl`): `write_al` (`sg (S X) g` ⇒ `X` on `[al g X, g (al g X)]`, 3 steps: the
@@ -37,14 +40,15 @@ PROVED (pure head steps `Hd`; all terms named are arbitrary unless a hypothesis 
     LITERALLY: the end term is `g ⬝ F` (the layer constant applied to an input handle) on a second handle; no lead
     occurs among the named terms.  The counter was tested twice (once with continuation `Y`, once with `g F`).
 
-BY HAND, NOT THEOREMS (agent A's and agent D's adjacency arguments, §296, §297): a kept entry standing behind a handle
+BY HAND, NOT THEOREMS (the adjacency arguments of §296, §297): a kept entry standing behind a handle
 lockstep must drift; only layers of the shape `S (S x) g` change the walked state; a term `(S z) c` is born only by
 firing `z` (on `[c, (S z) c]` or in the self form).  None of these is stated or proved here.
 
-WHAT THIS IS NOT.  Not a loop and not a round law: no theorem takes a round to the next one.  There is no writer: no
+WHAT THIS IS NOT.  Not a loop and not a round law: no theorem takes a round to the next one.  No writer is given (not: there is none): no
 term `e(X)` with `e(X) ⇒ ul X ⬝ e (ul X)` is given or excluded (the missing piece in this format, §297).  `dead_end`
-pins where ONE natural lead ends; it excludes no other lead.  Nothing about machines or universality.
-Credit: PART 3, agent A (notes §297); the slot format is agents B, C (`SlotLaw`, `SlotRound`).
+pins where ONE natural lead ends (at `g F`; whether some `g` continues from there is not excluded: see AFTER REVIEW
+below); it excludes no other lead.  Nothing about machines or universality.
+Source: notes §297 (PART 3); the slot format is that of `SlotLaw`, `SlotRound`.
 AFTER REVIEW (§301; this block corrects the prose above where they differ).  The "iff" above is FALSE as stated
 (`e := M`: `cond_lt` puts `M` at the head for `k < n`).  What holds: IF `k < n`, `e` is at the head at step `14 k + 4`;
 IF `1 ≤ n ≤ k`, `M` is at the head at step `4 k + 10 n - 1` (`4 k` if `n = 0`); no converse and no other step is

@@ -39,7 +39,7 @@ PROVED.
   by `σ`.  (ii) `no_slot_shape`: `(S S K) ⬝ y` with `y` clean, not headed by `σ`, never occurs.  (iii) right order
   (`right_start`: `B σ K r`, entries of `r` `K`-containing and `Good`; or any `Good` start): every argument of a
   `K`-containing part contains `K`, no exception; every entry of a fired copy contains `K`.
-* R4 (b), packages and clean births.  `package_law` (left order, `NoMeet` start): when a package `h y K` is at the
+* R4 (b), packages and clean births.  `package_law` (left order; start `NoMeet` AND `Inv tK (Cl tK σ)`): when a package `h y K` is at the
   head on further entries `l`, no entry of `l` is a bare `K` and each contains `K` or is headed by `σ` (nothing is
   assumed about `h`, `y`).  `clean_birth` (left order): at a step `S a b c r` of the run whose new argument `b c` is
   clean, either the whole redex `S a b c` is clean, or `b` and `c` are both headed by `σ`.
@@ -62,7 +62,8 @@ WHAT IS FALSE (pinned).
   no rebirth of the WHOLE text `w`, in the right order.)
 * The `NoQuine.Der` descent in the LEFT order with a `σ`-headed entry behind: FALSE.  `left_descent_fails`:
   `S K σ σ → K σ (σ σ)`: the clean argument `σ σ` is made under a `K`-containing receiver; it is in no weak reduct of a
-  clean subterm of the start (`σ` normal, e.g. `σ = I`: by hand).  This is the second alternative of `clean_birth`.
+  clean subterm of the start (by hand, for weak-normal `σ`; take a PURE normal `σ`, e.g. `S S`, not `σ = I`: see AFTER
+  REVIEW below).  This is the second alternative of `clean_birth`.
 
 THE CLASS.  R1: any start with `¬ AOcc K`.  R2: any `NoMeet` start.  R3 left: any start with `Inv tK (Cl tK σ)`;
 R3 right: any `Good tK` start.  Runs: `FR tK` (head runs and replacement of any head part by any clean term).
@@ -82,14 +83,17 @@ ESCAPES (not excluded by anything here).
 * Non-uniform runs: the fired-in text assembled from released fragments.  `FR` allows any clean text (R1–R3 hold
   then); the descent `text_never_arg` holds only for firings by subterms of one fixed `w`, in the right order.
 * Further clean entries behind (not headed by `σ`): outside `left_start` (`PassiveNoGo.clean_entry_behind`).
-* Left order, descent from exactly `B K σ` (no further entries): neither proved nor refuted here.
+* Left order, descent from exactly `B K σ` (no further entries): neither proved nor refuted here.  [SUPERSEDED: see
+  AFTER REVIEW below: the `NoQuine.Der` descent for all pure subterms is FALSE already there (`left_descent_bare`);
+  open is only its restriction to clean arguments of `K`-containing parts.]
 
 WHAT THIS IS NOT.  Not "the copy regress" as a general law: its general form is false (`dup`, `dup_count`).  Not a
 statement about pure-S stored copies: `K` is an atom, and only the copies that have never reached the head are marked.
 `package_law` and `clean_birth` do not say that a packer never obtains a constant it does not hold: they bound the
 entries behind a package and the shape of clean births, nothing more; the "hand-off descent" of §327 (R4) is NOT
 proved.  `program_never_arg` is about the right order (`Good`: in every spine the clean items form a prefix) and
-uniform firings; it says nothing in the left order.  Nothing about machines or universality.  NOT REVIEWED.
+uniform firings; it says nothing in the left order, and it does not cover real loop states (see AFTER REVIEW below).
+Nothing about machines or universality.
 AFTER REVIEW (§331; this block corrects the prose above where they differ).  `FR` is LIBERAL: a firing may replace any
 head part (even the whole term, or a prefix carrying arguments) by any clean term; the intended runs are a
 subrelation, so the no-go statements are only stronger; no positive statement follows from `FR`.  WRONG ABOVE: "left-

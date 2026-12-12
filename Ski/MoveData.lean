@@ -54,7 +54,7 @@ AFTER REVIEW (§279; this block corrects the prose above where they differ).  `l
 `data_take` are about the OPEN TEMPLATE of the generic run, not about the real terms.  What is excluded: a template of
 the handle's argument over `x 1` (the data) and closed code alone.  What is NOT excluded: real arguments built from the
 data and closed code, because the take's own entries `a (k v)`, the junk and `w` are themselves built from `v` and closed
-terms.  Kernel-checked instance (review, scratch): `k = S S` has template first item `x 3`, so the handle is fired on
+terms.  Kernel-checked instance (review, in a separate file): `k = S S` has template first item `x 3`, so the handle is fired on
 `a (k v)`; with `a = S S` that is `k (k v)`.  So "(3) fixed program with passive data: excluded" above is too strong:
 only the template over `x 1` and closed code is excluded at the first arrival; continuations through `a x` and `w`
 remain open, and `relay_data` pins one instance only.  At `i = n` the late law says only that every item is open.

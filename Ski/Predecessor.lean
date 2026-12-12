@@ -5,9 +5,9 @@ import Ski.Rebase
 open Term HnfS
 
 /-!
-# Predecessor: the backward calculus of head steps, the self-order law, and two regress lemmas (QUINE battery, agent T)
+# Predecessor: the backward calculus of head steps, the self-order law, and two regress lemmas
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (agent T: §305, §309).  Integrated from agent T's kernel-checked drafts
+Notes: `notes/UNIV-P4-FEEDBACK.md` §302–§311 (here §305, §309).  Integrated from kernel-checked drafts
 (`Calc.lean`, `Order.lean`, `Ax.lean`, `Reassemble.lean`, `Gadget.lean`, `Skel.lean`, `Regress.lean`, `Front2.lean`;
 namespaces `QuineT` … `QuineT7`, all now `Predecessor`).  No script, no search, no enumeration; every run is a hand
 prediction checked by `rfl`, or a proof.  Statements are unchanged from the drafts.  The unnamed `example` of `Ax.lean`
@@ -37,7 +37,7 @@ PROVED (pure head steps; `Hd n t u` = `n` head `S`-steps from `t` to `u`; every 
   the coordinator's skeleton), `alpha_open` (2 steps), `alpha_birth` (3 steps).  Helpers: `on_append`, `lsp_occ`,
   `lsp_on`, `lsp_on_of_mem`, `lsp_of_occ_head`.
 
-BY HAND, NOT PROVED HERE (agents T and P, §305, §309, §311): the regress ("a term's function part is never among the
+BY HAND, NOT PROVED HERE (§305, §309, §311): the regress ("a term's function part is never among the
 entries its own opening yields; grouping level `j` needs level `j + 1`": `fn_not_entry` and `prefix_was_arg` are the
 only parts in Lean, and `prefix_was_arg` does not say that the earlier birth of `p` is impossible); the claim C(m);
 the 2-front law; the backward lists of depth 4 from the two round starts; and that the start `w σ x` with `w = D ⬝ D`
@@ -45,8 +45,10 @@ is not `Bad D` (the hypothesis `ht` of `self_app_needs_reassembly` is not discha
 
 WHAT THIS IS NOT.  Not an impossibility result: there is no "no quine" theorem here, and the exception above shows that
 `D ⬝ D` CAN be born.  No claim of universality.  The self-reproducing continuation (SlotRound's open piece) is neither
-built nor excluded.
-Credit: QUINE battery, agents P, Q, R, T (§303–§311); this module is agent T's.
+built nor excluded.  [SUPERSEDED: see AFTER REVIEW below: as stated for every `σ = S T` and every `x` it is impossible
+for pure-S `w` (`NoQuine.no_open_piece`); "neither built nor excluded" holds only for pure-S arguments that may be
+fired.]
+Source: notes §303–§311 (here §305, §309).
 AFTER REVIEW (§313; this block corrects the prose above where they differ).  `pred_iff` is about one head S-STEP
 (with the K and I rules every term has predecessors); places count from 0; the predecessor per split is unique.
 `prefix_was_arg` is trivially true when `p` is already an argument of the start (`j = 0`); "born in increasing order,

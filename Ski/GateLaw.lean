@@ -6,7 +6,7 @@ open Term HnfS
 /-!
 # The gate law: a register that stands only where `S` can hold it is never written (UNIV-P4-FEEDBACK §240)
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §240 (the Poet's law and the hand check of one step).  Tested before proving by a
+Notes: `notes/UNIV-P4-FEEDBACK.md` §240 (the law and the hand check of one step).  Tested before proving by a
 throw-away `#eval` (not in the library): the countdown (`M = I`, `n = 0..4`, 300 steps) and the re-read (`M = sg`, `d = S S`,
 marked and pure, 400 steps) stayed gated and made no new node with a suffix as argument; `UpThenDown`'s start was not gated.
 

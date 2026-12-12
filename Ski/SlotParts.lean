@@ -4,9 +4,9 @@ import Ski.MoveParts
 open Term HnfS
 
 /-!
-# SlotParts: PARTS AND PINNED DEAD ENDS (agent D)
+# SlotParts: PARTS AND PINNED DEAD ENDS
 
-Notes: `notes/UNIV-P4-FEEDBACK.md` §296 (PART 3, agent D).  Integrated from agent D's kernel-checked drafts
+Notes: `notes/UNIV-P4-FEEDBACK.md` §296 (PART 3).  Integrated from kernel-checked drafts
 (`DCheck.lean`, namespace `PartD`; `DCheck2.lean`, namespace `PartD2`).  No script, no search, no enumeration; every
 theorem is ONE hand-chosen run checked by the kernel (`.of_runH rfl`), symbolic in every variable.  Statements are
 unchanged from the drafts.  No other module uses these theorems.
@@ -23,12 +23,12 @@ PROVED (pure head steps `Hd`; all terms arbitrary; any further arguments `r` beh
   `[S U a', a' (S U a'), a' (S (un T) a') (S U a'), …]`, for all `T`, `U`, `a'`: the made tower `un T` on the handle
   input `S U a'` (the format of `SlotLaw`).
 
-WHAT THIS IS NOT.  "Dead end" is agent D's judgement about two designs; the theorems pin one run each and exclude
+WHAT THIS IS NOT.  "Dead end" is a hand judgement about two designs; the theorems pin one run each and exclude
 nothing.  The finishing sequences reach a round start from a configuration that no theorem here or elsewhere shows to be
 reachable; no slot reaching `[S (S S) (S T'), S U, a']` is given (the open problem as D states it, §296).  D's hand
 remarks on the board (no lockstep in the join walk; what stands side by side at places 2, 3) are not theorems.  Not a
 loop.  Nothing about machines or universality.
-Credit: PART 3, agent D (notes §296).
+Source: notes §296 (PART 3).
 AFTER REVIEW (§301).  That `J` is a pending item of the join walk is by hand.  "Here or elsewhere" above means: in
 the four modules Rebase, SlotLaw, SlotRound, SlotParts.
 -/
