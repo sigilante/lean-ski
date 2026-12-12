@@ -473,6 +473,7 @@ import Ski.Eden
 import Ski.PackageBody
 import Ski.SpineQueue
 import Ski.ForLoop
+import Ski.WordReader
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12553,3 +12554,61 @@ open Ski.Audit
 
 /-- info: 'ForLoop.no_W_body' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ForLoop.no_W_body
+
+-- WordReader: a fixed encoding of words over three letters read to the bottom by the visitor S S with a state bit (run); decides/decides_iff/decides_any (K iff no c, I iff some c); excl; flip question open (S_kind0, S_one_first, one_T). Reviewed
+#audit_clean
+  WordReader.v
+  WordReader.jl
+  WordReader.fire
+  WordReader.Sym
+  WordReader.code
+  WordReader.wd
+  WordReader.one
+  WordReader.step_b
+  WordReader.step_c
+  WordReader.step_a
+  WordReader.step_a0
+  WordReader.step_a1
+  WordReader.Bot
+  WordReader.exit0
+  WordReader.exit1
+  WordReader.St
+  WordReader.fin
+  WordReader.cost
+  WordReader.run
+  WordReader.hasC
+  WordReader.fin_false
+  WordReader.fin_spec
+  WordReader.decides
+  WordReader.excl
+  WordReader.decides_iff
+  WordReader.decides_any
+  WordReader.code_pure
+  WordReader.become
+  WordReader.push_thunk
+  WordReader.push_end
+  WordReader.push_state
+  WordReader.fresh0
+  WordReader.fresh_J
+  WordReader.fresh_S
+  WordReader.fresh_rot
+  WordReader.S_kind0
+  WordReader.S_one_first
+  WordReader.a_S_one
+  WordReader.bot_S_one
+  WordReader.one_T
+
+/-- info: 'WordReader.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.run
+
+/-- info: 'WordReader.decides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.decides
+
+/-- info: 'WordReader.decides_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.decides_iff
+
+/-- info: 'WordReader.decides_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.decides_any
+
+/-- info: 'WordReader.excl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.excl
