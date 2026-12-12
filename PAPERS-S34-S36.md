@@ -1,6 +1,6 @@
 # Lean index for papers S34, S35, S36
 
-Local and embargoed: branch `pure-s-launch`, tag `pure-s-return-2026-12-11` (commit `486f91d`). Not pushed.
+Branch `pure-s-launch`, tag `pure-s-return-2026-12-11` (commit `486f91d`).
 
 All theorems below are in `#audit_clean` (`Ski/Audit.lean`), which admits only `propext` and `Quot.sound`.
 Reproduce with `lake build` and read the log.
