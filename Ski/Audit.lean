@@ -474,6 +474,7 @@ import Ski.PackageBody
 import Ski.SpineQueue
 import Ski.ForLoop
 import Ski.WordReader
+import Ski.SelectorReader
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12612,3 +12613,153 @@ open Ski.Audit
 
 /-- info: 'WordReader.excl' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms WordReader.excl
+
+-- SelectorReader: words as nests of one-hole contexts (keep, reset, set, the flip S (S □) S with one copy of the rest, tests that continue); probe law for all depths; run with exact cost; every two-state automaton with a mark exit (dfa_reads, dfa_iff), with outcome sinks via tests (dfa4_reads); the applicative flip's 2^m ends (ends_flips). Reviewed
+#audit_clean
+  SelectorReader.flp
+  SelectorReader.flp_step
+  SelectorReader.flp_marked
+  SelectorReader.Sel
+  SelectorReader.sel
+  SelectorReader.odd
+  SelectorReader.sel_Sel
+  SelectorReader.Sel_sel
+  SelectorReader.Sel_iff
+  SelectorReader.sel_inj
+  SelectorReader.Sel_fun
+  SelectorReader.jk
+  SelectorReader.pk
+  SelectorReader.pa
+  SelectorReader.wrap_step
+  SelectorReader.base_step
+  SelectorReader.probe
+  SelectorReader.probe_Sel
+  SelectorReader.odd_mod
+  SelectorReader.jk_len
+  SelectorReader.R0
+  SelectorReader.G1
+  SelectorReader.Tx
+  SelectorReader.Kp
+  SelectorReader.kp_step
+  SelectorReader.rst_step
+  SelectorReader.set_step
+  SelectorReader.ite_call
+  SelectorReader.ite_sel
+  SelectorReader.Prog
+  SelectorReader.enc
+  SelectorReader.fin
+  SelectorReader.cost
+  SelectorReader.run
+  SelectorReader.run_Sel
+  SelectorReader.run_rst
+  SelectorReader.run_set
+  SelectorReader.fin_par
+  SelectorReader.PureP
+  SelectorReader.enc_pure
+  SelectorReader.lv
+  SelectorReader.ends
+  SelectorReader.mk
+  SelectorReader.Mp
+  SelectorReader.Mp.ap
+  SelectorReader.Mp.of
+  SelectorReader.Mp.of_ap
+  SelectorReader.Act
+  SelectorReader.cact
+  SelectorReader.comp
+  SelectorReader.fnl
+  SelectorReader.sem
+  SelectorReader.fin_comp
+  SelectorReader.reads
+  SelectorReader.reads0
+  SelectorReader.reads1
+  SelectorReader.asz
+  SelectorReader.csz
+  SelectorReader.lv_mk
+  SelectorReader.lv_Kp
+  SelectorReader.lv_R0
+  SelectorReader.lv_G1
+  SelectorReader.lv_cact
+  SelectorReader.size_word
+  SelectorReader.asz_le
+  SelectorReader.csz_le
+  SelectorReader.size_le
+  SelectorReader.ends_maps
+  SelectorReader.cost_fnl
+  SelectorReader.cost_maps
+  SelectorReader.arith
+  SelectorReader.cost_le
+  SelectorReader.fin_flips
+  SelectorReader.cost_flips
+  SelectorReader.sem_flips
+  SelectorReader.parity_flips
+  SelectorReader.csz_flips
+  SelectorReader.parity_size
+  SelectorReader.FT
+  SelectorReader.ftA
+  SelectorReader.hit
+  SelectorReader.sem_ft
+  SelectorReader.ft_reads
+  SelectorReader.hit_flips
+  SelectorReader.hit_first
+  SelectorReader.runD
+  SelectorReader.dW
+  SelectorReader.dfa
+  SelectorReader.sem_dfa
+  SelectorReader.dfa_reads
+  SelectorReader.dfa_iff
+  SelectorReader.dW_maps
+  SelectorReader.dfa_size
+  SelectorReader.dfa_cost
+  SelectorReader.sk
+  SelectorReader.wordE
+  SelectorReader.runE
+  SelectorReader.sem_tst
+  SelectorReader.sem_mp
+  SelectorReader.sk_sem
+  SelectorReader.sem_wordE
+  SelectorReader.dfa4_reads
+  SelectorReader.flp_not_inv
+  SelectorReader.set_keeps_old
+  SelectorReader.flip2
+  SelectorReader.flips2
+  SelectorReader.fin_flip2
+  SelectorReader.ends_flips
+  SelectorReader.one_le_lv
+  SelectorReader.ends_le_lv
+  SelectorReader.flips_size
+  SelectorReader.cse
+  SelectorReader.relay_set
+  SelectorReader.applied_one
+  SelectorReader.applied_zero
+  SelectorReader.lazy_sel
+  SelectorReader.sel_second
+
+/-- info: 'SelectorReader.flp_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelectorReader.flp_step
+
+/-- info: 'SelectorReader.probe' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.probe
+
+/-- info: 'SelectorReader.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.run
+
+/-- info: 'SelectorReader.reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.reads
+
+/-- info: 'SelectorReader.cost_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.cost_le
+
+/-- info: 'SelectorReader.dfa_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.dfa_reads
+
+/-- info: 'SelectorReader.dfa_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.dfa_iff
+
+/-- info: 'SelectorReader.dfa4_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.dfa4_reads
+
+/-- info: 'SelectorReader.flp_not_inv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelectorReader.flp_not_inv
+
+/-- info: 'SelectorReader.ends_flips' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelectorReader.ends_flips

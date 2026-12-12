@@ -282,6 +282,7 @@ import Ski.PackageBody
 import Ski.SpineQueue
 import Ski.ForLoop
 import Ski.WordReader
+import Ski.SelectorReader
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
