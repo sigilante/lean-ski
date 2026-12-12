@@ -472,6 +472,7 @@ import Ski.Koopman
 import Ski.Eden
 import Ski.PackageBody
 import Ski.SpineQueue
+import Ski.ForLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12471,3 +12472,84 @@ open Ski.Audit
 
 /-- info: 'SpineQueue.tainted_tight' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SpineQueue.tainted_tight
+
+-- ForLoop: counted loop over W-numerals with any body (forloop, exact n (k+2)); bodies and counts; the passenger law at the inert bottom Z := K (passenger_law, no_W_body, no_reentry; uniform in the bottom, nothing about a fixed pure bottom); pure_to_marked. Reviewed
+#audit_clean
+  ForLoop.b
+  ForLoop.W
+  ForLoop.P
+  ForLoop.Nm
+  ForLoop.b_run_s
+  ForLoop.w_run_s
+  ForLoop.u_rule
+  ForLoop.level_S
+  ForLoop.b_level_S
+  ForLoop.hdS_on
+  ForLoop.forloopQ
+  ForLoop.forloop
+  ForLoop.body_SS
+  ForLoop.body_clock
+  ForLoop.body_wrap
+  ForLoop.body_num
+  ForLoop.inner
+  ForLoop.inner_walk
+  ForLoop.inner_bottom
+  ForLoop.body_rounds
+  ForLoop.count_SS
+  ForLoop.count_clock
+  ForLoop.rounds
+  ForLoop.count_wrap
+  ForLoop.exit_stops
+  ForLoop.num_zero_exit
+  ForLoop.num_not_persist
+  ForLoop.no_step_to_S
+  ForLoop.no_step_to_SA
+  ForLoop.stop_shape
+  ForLoop.stop_shape_run
+  ForLoop.stop_SZ
+  ForLoop.zplus_run
+  ForLoop.no_reentry
+  ForLoop.swap
+  ForLoop.node
+  ForLoop.clean
+  ForLoop.cl_app
+  ForLoop.Nm_clean
+  ForLoop.start_inv
+  ForLoop.not_pre_inc
+  ForLoop.no_inc
+  ForLoop.no_inc_call
+  ForLoop.start_not_inv
+  ForLoop.hdS_pure
+  ForLoop.hasK_pure
+  ForLoop.er_step_none
+  ForLoop.hdK_on
+  ForLoop.spineK
+  ForLoop.er_on
+  ForLoop.head_cases
+  ForLoop.pure_to_marked
+  ForLoop.passenger_law
+  ForLoop.body_passenger
+  ForLoop.no_const_inc
+  ForLoop.no_W_inc
+  ForLoop.no_W_body
+
+/-- info: 'ForLoop.forloop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.forloop
+
+/-- info: 'ForLoop.num_not_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.num_not_persist
+
+/-- info: 'ForLoop.no_reentry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.no_reentry
+
+/-- info: 'ForLoop.pure_to_marked' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.pure_to_marked
+
+/-- info: 'ForLoop.passenger_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.passenger_law
+
+/-- info: 'ForLoop.body_passenger' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.body_passenger
+
+/-- info: 'ForLoop.no_W_body' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.no_W_body
