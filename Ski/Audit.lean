@@ -482,6 +482,7 @@ import Ski.SweepTypes
 import Ski.TokenLaws
 import Ski.BorrowCounter
 import Ski.CompactCounter
+import Ski.FirstCall
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13770,3 +13771,97 @@ open Ski.Audit
 
 /-- info: 'CompactCounter.pin_reload_x0' depends on axioms: [propext] -/
 #guard_msgs in #print axioms CompactCounter.pin_reload_x0
+
+-- FirstCall: what a token receives when it first comes to the head: any head run from the image σ_t m (σ_t = SelfStop.er t I, K ↦ t) is the image of the marked run until K is at the head (lockstep, lockstep_excl); at the first call the argument's pre-image contains the mark or is e-headed, for the start u t e with u, e K-free and ANY token t (first_call_law, no_bare_first_call, first_call_total_u); with nothing behind, it contains the token (first_call_last); the same at every arrival of a never-fired copy (every_call_law); where it stops: pre_S, occ_S, bare_when_e_headed, refuted_tainted_unit, refuted_entry_behind_S (unit S), part_call; compound units with a second entry open (compound_1..4). Reviewed
+#audit_clean
+  FirstCall.or_false_split
+  FirstCall.sg_clean
+  FirstCall.occ_sg
+  FirstCall.pre_sg
+  FirstCall.hdK_clean
+  FirstCall.hdS_sg
+  FirstCall.hd_det
+  FirstCall.lockstep
+  FirstCall.hd_mid
+  FirstCall.lockstep_excl
+  FirstCall.on_cons_app
+  FirstCall.hd_app_of_pos
+  FirstCall.arrive
+  FirstCall.sg_arrive
+  FirstCall.arrival_class
+  FirstCall.first_call_inv
+  FirstCall.first_call_total
+  FirstCall.start_inv
+  FirstCall.sg_start
+  FirstCall.first_call_law
+  FirstCall.first_call_clean
+  FirstCall.no_bare_first_call
+  FirstCall.first_call_total_u
+  FirstCall.pre_hasK
+  FirstCall.first_call_last
+  FirstCall.first_call_last_real
+  FirstCall.MR
+  FirstCall.MR.refl
+  FirstCall.MR.hd
+  FirstCall.MR.fire
+  FirstCall.mr_fr
+  FirstCall.sg_fire
+  FirstCall.mr_image
+  FirstCall.mr_complete
+  FirstCall.every_call_inv
+  FirstCall.every_call_law
+  FirstCall.branch_first
+  FirstCall.branch_first_only
+  FirstCall.branch_second
+  FirstCall.real_first
+  FirstCall.real_second
+  FirstCall.pre_S
+  FirstCall.occ_S
+  FirstCall.bare_when_e_headed_marked
+  FirstCall.bare_when_e_headed
+  FirstCall.unit_holds_token
+  FirstCall.refuted_tainted_unit
+  FirstCall.behind_two_S
+  FirstCall.refuted_entry_behind_S
+  FirstCall.part_call
+  FirstCall.part_call_marked
+  FirstCall.compound_1
+  FirstCall.compound_2
+  FirstCall.compound_3
+  FirstCall.compound_4
+
+/-- info: 'FirstCall.lockstep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.lockstep
+
+/-- info: 'FirstCall.lockstep_excl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.lockstep_excl
+
+/-- info: 'FirstCall.first_call_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_law
+
+/-- info: 'FirstCall.no_bare_first_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.no_bare_first_call
+
+/-- info: 'FirstCall.first_call_total_u' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_total_u
+
+/-- info: 'FirstCall.first_call_last' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_last
+
+/-- info: 'FirstCall.first_call_last_real' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_last_real
+
+/-- info: 'FirstCall.mr_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.mr_complete
+
+/-- info: 'FirstCall.every_call_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.every_call_law
+
+/-- info: 'FirstCall.bare_when_e_headed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.bare_when_e_headed
+
+/-- info: 'FirstCall.refuted_tainted_unit' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.refuted_tainted_unit
+
+/-- info: 'FirstCall.refuted_entry_behind_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.refuted_entry_behind_S
