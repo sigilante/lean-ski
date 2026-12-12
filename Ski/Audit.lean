@@ -480,6 +480,7 @@ import Ski.Token
 import Ski.ArrivalTime
 import Ski.SweepTypes
 import Ski.TokenLaws
+import Ski.BorrowCounter
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13466,3 +13467,181 @@ open Ski.Audit
 
 /-- info: 'Token.exit_Z2' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Token.exit_Z2
+
+-- BorrowCounter: a self-decrementing count under the fixed pure-S caller Y = S (S (S (S S S))) S with Q = S Y (S (S Y)): borrow rounds Y (Q (pd j W)) => Y (Q (full j W)) in 14 + 2j steps (borrow, borrow_cnt, val_borrow on any place list), the zero dispatch Y (Q W) => W in 11 steps (call), any list in val ds rounds (chain_any, machine), a per-round hook over any bottom (round_calls, borrow_g, countdown_g), the endless reload from the 9-leaf term S S S (S (S (S S S))) S (orbit_time, endless, up_round), the non-periodic reloading base (again_*), nested loops, and the unread unary passenger (ticks_unread). Reviewed
+#audit_clean
+  BorrowCounter.C
+  BorrowCounter.B
+  BorrowCounter.A
+  BorrowCounter.T0
+  BorrowCounter.Y
+  BorrowCounter.P
+  BorrowCounter.Q
+  BorrowCounter.R
+  BorrowCounter.a1
+  BorrowCounter.a2
+  BorrowCounter.a3
+  BorrowCounter.T0_leaves
+  BorrowCounter.S_step
+  BorrowCounter.A_rule
+  BorrowCounter.Y_rule
+  BorrowCounter.Q_rule
+  BorrowCounter.R_rule
+  BorrowCounter.call
+  BorrowCounter.two
+  BorrowCounter.To
+  BorrowCounter.To.refl
+  BorrowCounter.To.trans
+  BorrowCounter.To.cast
+  BorrowCounter.To.under
+  BorrowCounter.zero_calls
+  BorrowCounter.round_of
+  BorrowCounter.Eg
+  BorrowCounter.pdg
+  BorrowCounter.fullg
+  BorrowCounter.descend_g
+  BorrowCounter.round_calls
+  BorrowCounter.borrow_g
+  BorrowCounter.ruler
+  BorrowCounter.ChainG
+  BorrowCounter.ChainG.append
+  BorrowCounter.chain_ruler_g
+  BorrowCounter.costg
+  BorrowCounter.junkg
+  BorrowCounter.chain_run_g
+  BorrowCounter.countdown_g
+  BorrowCounter.costg_append
+  BorrowCounter.ruler_costg
+  BorrowCounter.E
+  BorrowCounter.pd
+  BorrowCounter.full
+  BorrowCounter.O
+  BorrowCounter.E_zero
+  BorrowCounter.E_succ
+  BorrowCounter.pd_eq
+  BorrowCounter.full_succ
+  BorrowCounter.a2_E
+  BorrowCounter.a1_O
+  BorrowCounter.descend
+  BorrowCounter.borrow
+  BorrowCounter.reloadE
+  BorrowCounter.O_step
+  BorrowCounter.reloadO
+  BorrowCounter.Cnt
+  BorrowCounter.below
+  BorrowCounter.Cnt_append
+  BorrowCounter.full_eq
+  BorrowCounter.borrow_cnt
+  BorrowCounter.val
+  BorrowCounter.val_append
+  BorrowCounter.val_below
+  BorrowCounter.val_borrow
+  BorrowCounter.val_zero
+  BorrowCounter.Chain
+  BorrowCounter.Chain.append
+  BorrowCounter.chain_ruler
+  BorrowCounter.cost
+  BorrowCounter.junk
+  BorrowCounter.chain_run
+  BorrowCounter.countdown
+  BorrowCounter.cost_append
+  BorrowCounter.junk_append
+  BorrowCounter.ruler_length
+  BorrowCounter.ruler_cost
+  BorrowCounter.ruler_junk
+  BorrowCounter.ruler_mem
+  BorrowCounter.chain_any
+  BorrowCounter.count_any
+  BorrowCounter.unary_count
+  BorrowCounter.exit_full
+  BorrowCounter.exit_full_steps
+  BorrowCounter.exit_K
+  BorrowCounter.machine
+  BorrowCounter.machine_at0
+  BorrowCounter.seq
+  BorrowCounter.b4_rule
+  BorrowCounter.b5_rule
+  BorrowCounter.place_E
+  BorrowCounter.wrap_layer
+  BorrowCounter.reload_g
+  BorrowCounter.again
+  BorrowCounter.again0_rule
+  BorrowCounter.again_head
+  BorrowCounter.again_reload
+  BorrowCounter.again_round
+  BorrowCounter.again_runs
+  BorrowCounter.again_leaves
+  BorrowCounter.cycleE
+  BorrowCounter.cycleO
+  BorrowCounter.up_round
+  BorrowCounter.start
+  BorrowCounter.orbit_time
+  BorrowCounter.endless
+  BorrowCounter.strip
+  BorrowCounter.at_
+  BorrowCounter.runH_of_Hd
+  BorrowCounter.strip_add
+  BorrowCounter.strip_on
+  BorrowCounter.at_of_To
+  BorrowCounter.bnd46
+  BorrowCounter.bnd61
+  BorrowCounter.bnd75
+  BorrowCounter.bnd152
+  BorrowCounter.bnd184
+  BorrowCounter.pin32
+  BorrowCounter.pin46
+  BorrowCounter.pin47_off
+  BorrowCounter.machine_pin
+  BorrowCounter.machine_pin_26
+  BorrowCounter.machine_pin_16
+  BorrowCounter.E_leaves
+  BorrowCounter.leaves_fixed
+  BorrowCounter.pd0_leaves
+  BorrowCounter.E_ne_layer
+  BorrowCounter.O_ne_layer
+  BorrowCounter.body_inner
+  BorrowCounter.nested
+  BorrowCounter.nested_steps
+  BorrowCounter.lay
+  BorrowCounter.tick
+  BorrowCounter.layN
+  BorrowCounter.ticks
+  BorrowCounter.ticks_unread
+  BorrowCounter.finish
+  BorrowCounter.unary_out
+
+/-- info: 'BorrowCounter.borrow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.borrow
+
+/-- info: 'BorrowCounter.borrow_cnt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.borrow_cnt
+
+/-- info: 'BorrowCounter.val_borrow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.val_borrow
+
+/-- info: 'BorrowCounter.chain_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.chain_any
+
+/-- info: 'BorrowCounter.machine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.machine
+
+/-- info: 'BorrowCounter.orbit_time' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.orbit_time
+
+/-- info: 'BorrowCounter.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.endless
+
+/-- info: 'BorrowCounter.up_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.up_round
+
+/-- info: 'BorrowCounter.call' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BorrowCounter.call
+
+/-- info: 'BorrowCounter.countdown_g' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.countdown_g
+
+/-- info: 'BorrowCounter.pin32' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BorrowCounter.pin32
+
+/-- info: 'BorrowCounter.machine_pin' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BorrowCounter.machine_pin
