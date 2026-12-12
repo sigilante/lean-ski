@@ -469,6 +469,7 @@ import Ski.FirstTouch
 import Ski.PassiveNoGo
 import Ski.CopyRegress
 import Ski.Koopman
+import Ski.Eden
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12164,3 +12165,99 @@ open Ski.Audit
 
 /-- info: 'Koopman.stages_and_arr' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Koopman.stages_and_arr
+
+-- Eden: backward head steps (predecessors, Garden of Eden terms, chain_bound: a head S-run into t has fewer than |t|^|t| steps); births (born_or, freeze, two_front, lead_assembly, possibly vacuous); the round start (target_eden, lead_two_front; target_in_FR: the class law of CopyRegress does not exclude it); the anchor (anchor_opens, anchor_two). Reviewed
+#audit_clean
+  Eden.HasPred
+  Eden.hasPred_iff
+  Eden.pred_at
+  Eden.pred_first
+  Eden.pred_unique
+  Eden.two_preds
+  Eden.EdenL
+  Eden.eden_onS
+  Eden.eden_atoms
+  Eden.eden_SSSS
+  Eden.pred_front
+  Eden.sz_on_shift
+  Eden.sz_step
+  Eden.sz_step_le
+  Eden.sz_hd
+  Eden.key
+  Eden.key_lt
+  Eden.key_on
+  Eden.len_le_sz
+  Eden.key_step
+  Eden.key_run
+  Eden.chain_bound
+  Eden.no_cycle
+  Eden.pure_back
+  Eden.ancestors
+  Eden.first_entry_arg
+  Eden.born_or
+  Eden.hd_last
+  Eden.freeze
+  Eden.born_app
+  Eden.aocc_in
+  Eden.pred2
+  Eden.two_front
+  Eden.lazy_birth
+  Eden.Aw
+  Eden.zl_eq
+  Eden.tw_ne_T3
+  Eden.lead_front
+  Eden.lead_eden
+  Eden.target_eden
+  Eden.target_pred
+  Eden.lead_depth2
+  Eden.lead_from_tower
+  Eden.lead_assembly
+  Eden.lead_two_front
+  Eden.target_in_FR
+  Eden.Zs
+  Eden.anchor7
+  Eden.anchor6
+  Eden.anchor5
+  Eden.anchor4
+  Eden.anchor3
+  Eden.anchor2
+  Eden.anchor1
+  Eden.anchor_chain
+  Eden.anchor_opens
+  Eden.anchor_two
+
+/-- info: 'Eden.hasPred_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.hasPred_iff
+
+/-- info: 'Eden.pred_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Eden.pred_unique
+
+/-- info: 'Eden.chain_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.chain_bound
+
+/-- info: 'Eden.no_cycle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.no_cycle
+
+/-- info: 'Eden.target_eden' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.target_eden
+
+/-- info: 'Eden.freeze' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.freeze
+
+/-- info: 'Eden.two_front' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.two_front
+
+/-- info: 'Eden.lead_assembly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.lead_assembly
+
+/-- info: 'Eden.lead_two_front' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.lead_two_front
+
+/-- info: 'Eden.anchor_opens' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Eden.anchor_opens
+
+/-- info: 'Eden.anchor_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.anchor_two
+
+/-- info: 'Eden.target_in_FR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Eden.target_in_FR
