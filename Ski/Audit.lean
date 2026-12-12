@@ -2636,7 +2636,7 @@ open Ski.Audit
 
 /-- info: 'UnitNum.down_unit_K' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms UnitNum.down_unit_K
--- UNIV-P4-FEEDBACK §44: in the head reduction of x a b ρ, x closed pure S, a and b variables, ρ any terms, the first variable at the head is a or b
+-- Horizon: in the head reduction of x a b ρ, x closed pure S, a and b variables, ρ any terms, a variable at the head is a or b; no early stop if ρ is nonempty
 #audit_clean
   Horizon.HStep Horizon.HSteps Horizon.hv Horizon.apps Horizon.apps_append Horizon.hv_apps Horizon.HStep.vstep Horizon.HStep.hv_none Horizon.step_under Horizon.no_step_two Horizon.step_list Horizon.closed_list Horizon.HV Horizon.Opn Horizon.HV.app Horizon.Opn.app Horizon.Opn.closed_app Horizon.Inv Horizon.HV.apps Horizon.inv_step Horizon.inv_steps Horizon.inv_start Horizon.horizon Horizon.horizon_ne Horizon.HStep.apps Horizon.step_of_three Horizon.horizon_total Horizon.third_after_open Horizon.first_occurs Horizon.second_occurs Horizon.HStep.S Horizon.HStep.left Horizon.HSteps.refl Horizon.HSteps.step Horizon.Opn.var Horizon.Opn.mix
 

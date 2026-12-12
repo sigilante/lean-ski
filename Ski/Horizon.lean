@@ -1,36 +1,41 @@
 import Ski.Routing
 
 /-!
-# The two-argument horizon of pure S (UNIV-P4-FEEDBACK §44)
-
-Notes: `notes/UNIV-P4-FEEDBACK.md` §44, `notes/checks/univ/fb45_horizon.py`.
+# The two-argument horizon of pure S
 
 Terms are `PureSBasics.Open.VTerm` (pure S with variables); `Routing.vc t = true` says that `t` is closed.
 `HStep` contracts the head redex: `S f g x r₁ ⋯ r_m → f x (g x) r₁ ⋯ r_m`.  There is no step from a term with a
-variable at the head, so a head reduction stops at the first variable that reaches the head.
+variable at the head, so a head reduction stops at the first variable that reaches the head.  The step is unique
+(`step_list`), so a sequence of `HStep`s is the head reduction.
 
-**Theorem** `horizon`.  Let `x` be closed, `a`, `b` variables and `ρ` *any* list of terms.  If the head reduction of
-`x a b ρ` reaches a term with a variable at the head, that variable is `a` or `b`.  So among `x a₁ a₂ a₃ ⋯` the first
-variable at the head is `a₁` or `a₂`, never a later one (`horizon_ne`).  Both occur (`first_occurs`,
-`second_occurs`).
-**Theorem** `horizon_total`.  If `ρ` is not empty, the head reduction never stops with `S` at the head: every term it reaches has
-`a` or `b` at the head or a further head step.  So it is infinite or stops with `a` or `b` at the head.
+**Theorem** `horizon`.  Let `x` be closed, `a`, `b` variables (not necessarily distinct) and `ρ` any list of terms.  If the
+head reduction of `x a b ρ` reaches a term with a variable at the head, that variable is `a` or `b`.  The statement is about
+variable names: if `a` or `b` also occurs in `ρ`, it does not say which occurrence came to the head.  `horizon_ne`: a variable
+different from `a` and `b` never comes to the head.  So if `a₁, a₂, a₃, …` are distinct variables, the variable at the head of
+`x a₁ a₂ a₃ ⋯` is `a₁` or `a₂`, never a later one.  Both occur: `S a b c → a c (b c)` (`first_occurs`) and
+`S (S S) (S S) a b →⁵ b ⋯` (`second_occurs`).
 
-**Relation to `WriteOnlyMono`** (release v1.33.0).  If all arguments are distinct variables and there are at least three, both theorems are
-`WriteOnlyMono.first_head` and `WriteOnlyMono.hnf_head`, up to the presentation of head reduction.  Arbitrary `ρ` follows from that case by
-substitution, and `ρ = []` by adding an argument.  The proof here is direct and shorter.  It does not use that file.
+**Theorem** `horizon_total`.  If at least one term follows `a` and `b`, every term that the head reduction reaches has `a` or `b`
+at the head or a further head step.  So the reduction is infinite or stops with `a` or `b` at the head, never with `S`.  The
+hypothesis is needed: `S a b` has no step and `S` at the head.
+
+**Relation to `WriteOnlyMono`** (release v1.33.0).  For `a = x₀`, `b = x₁`, `ρ = x₂ ⋯ x_N` with `N ≥ 2`, `horizon` and
+`horizon_total` specialize to `WriteOnlyMono.first_head` and `WriteOnlyMono.hnf_head`, up to the presentation of head
+reduction (`hstep`, `viter` there).  Conversely, those theorems give the general case by renaming and substitution, and `ρ = []` by adding an
+argument.  That derivation is by hand, not in Lean.  The proof here is direct and shorter; it does not use that file.
 
 **Not implied by the invariant of Visser and van Oostrom** (terms whose right spines end in a variable; *Dance of the Starlings*, Thm 22):
-`S (S S a) b c` reaches `c` (`third_after_open`).
+for an open term in place of `x` the third argument can come first: `S (S S a) b c →³ c ⋯` (`third_after_open`).
 
 **Proof.**  Write the term as `S` applied to a list of arguments.  As long as no variable is at the head, the list is
 `C ++ N ++ ρ`: `C` closed, every entry of `N` open in the sense of `Opn` (a term with head `a` or `b`, or an
-`S`-headed term whose arguments are closed first and then open, at least one), and either `N` has at least three entries, or it
-has two and both have a variable at the head (`Inv`).  A step keeps this form (`inv_step`), so it never has a term of `ρ` as
-its first argument.
+`S`-headed term whose arguments are closed terms followed by one or more open terms), and either `N` has at least three entries, or it
+has two and both have `a` or `b` at the head (`Inv`).  The start satisfies this with `N = [a, b]` (`inv_start`).  A step keeps this form
+(`inv_step`), so no entry of `ρ` is ever an argument of a head step.
 
 **Not covered.**  What happens after a variable has reached the head (there is no head step); steps elsewhere in the
-term; arguments `a`, `b` that are not variables.
+term; arguments `a`, `b` that are not variables; which occurrence of a variable comes to the head when it occurs more than once in the
+arguments.
 -/
 
 namespace Horizon
