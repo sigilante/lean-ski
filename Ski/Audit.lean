@@ -475,6 +475,7 @@ import Ski.SpineQueue
 import Ski.ForLoop
 import Ski.WordReader
 import Ski.SelectorReader
+import Ski.WordLoop
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -12763,3 +12764,145 @@ open Ski.Audit
 
 /-- info: 'SelectorReader.ends_flips' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SelectorReader.ends_flips
+
+-- WordLoop: a fixed 8-leaf restart M over words (blank, mark with its writer, stop): search for the first non-blank letter, write, restart, one format for all words and generations (gen, gens, halt_run, grow_gens, tc_closed, no_exit); the dynamics settle along last letters (look_nx, lst_lt, settles); end terms with seal_law (covers rests independent of the passenger only); pre-fired units and a two-generation machine (grun, twogen, twogen_iff). Reviewed
+#audit_clean
+  WordLoop.ub
+  WordLoop.ql
+  WordLoop.M
+  WordLoop.blank_step
+  WordLoop.mark_step
+  WordLoop.ql_push
+  WordLoop.M_step
+  WordLoop.W
+  WordLoop.prog
+  WordLoop.tw
+  WordLoop.push
+  WordLoop.len
+  WordLoop.rapp
+  WordLoop.push_tw
+  WordLoop.write
+  WordLoop.Look
+  WordLoop.look
+  WordLoop.depth
+  WordLoop.search_fire
+  WordLoop.search_stop
+  WordLoop.search_bot
+  WordLoop.nx
+  WordLoop.gen
+  WordLoop.Gens
+  WordLoop.Gens.cast
+  WordLoop.gens
+  WordLoop.halt_run
+  WordLoop.bottom_run
+  WordLoop.look_rapp
+  WordLoop.never_bottom
+  WordLoop.bl
+  WordLoop.bl_blank
+  WordLoop.bl_add
+  WordLoop.look_bl
+  WordLoop.len_bl
+  WordLoop.rapp_bl
+  WordLoop.nx_bl
+  WordLoop.tc
+  WordLoop.grow_gens
+  WordLoop.tc_closed
+  WordLoop.ub_pure
+  WordLoop.M_pure
+  WordLoop.M_size
+  WordLoop.NoStop
+  WordLoop.prog_pure
+  WordLoop.tw_pure
+  WordLoop.pure_on_head
+  WordLoop.pure_hd
+  WordLoop.pure_no_exit
+  WordLoop.no_exit
+  WordLoop.sel
+  WordLoop.lst
+  WordLoop.sel_bot
+  WordLoop.look_rapp_eq
+  WordLoop.look_nx
+  WordLoop.ht
+  WordLoop.lst_lt
+  WordLoop.lst_bottom_blanks
+  WordLoop.settles
+  WordLoop.next_halts
+  WordLoop.next_same
+  WordLoop.chain
+  WordLoop.ht_chain
+  WordLoop.last_not_first
+  WordLoop.seal_end
+  WordLoop.restart_ptr
+  WordLoop.report_end
+  WordLoop.keep2_end
+  WordLoop.half_layer_end
+  WordLoop.seal_law
+  WordLoop.gu
+  WordLoop.twT
+  WordLoop.gw
+  WordLoop.gb_step
+  WordLoop.gc_step
+  WordLoop.ga0_step
+  WordLoop.ga1_step
+  WordLoop.gcost
+  WordLoop.grun
+  WordLoop.progT
+  WordLoop.pushT
+  WordLoop.writeT
+  WordLoop.twT_snoc
+  WordLoop.pushT_tw
+  WordLoop.G1
+  WordLoop.set_step
+  WordLoop.End3
+  WordLoop.end3_step
+  WordLoop.g1prog
+  WordLoop.g1_writes
+  WordLoop.g1_len
+  WordLoop.twogen
+  WordLoop.twogen_iff
+  WordLoop.twT_wd
+  WordLoop.writes_G2_word
+  WordLoop.g2_handover_end
+  WordLoop.g2_code_S
+
+/-- info: 'WordLoop.gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.gen
+
+/-- info: 'WordLoop.gens' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.gens
+
+/-- info: 'WordLoop.halt_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.halt_run
+
+/-- info: 'WordLoop.bottom_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.bottom_run
+
+/-- info: 'WordLoop.grow_gens' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.grow_gens
+
+/-- info: 'WordLoop.tc_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.tc_closed
+
+/-- info: 'WordLoop.no_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.no_exit
+
+/-- info: 'WordLoop.settles' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.settles
+
+/-- info: 'WordLoop.look_nx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WordLoop.look_nx
+
+/-- info: 'WordLoop.lst_lt' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WordLoop.lst_lt
+
+/-- info: 'WordLoop.seal_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.seal_law
+
+/-- info: 'WordLoop.twogen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.twogen
+
+/-- info: 'WordLoop.twogen_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.twogen_iff
+
+/-- info: 'WordLoop.M_size' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WordLoop.M_size
