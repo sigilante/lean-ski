@@ -477,6 +477,7 @@ import Ski.WordReader
 import Ski.SelectorReader
 import Ski.WordLoop
 import Ski.Token
+import Ski.ArrivalTime
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13107,3 +13108,66 @@ open Ski.Audit
 
 /-- info: 'Token.halts_iff_end' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Token.halts_iff_end
+
+-- ArrivalTime: arrival time is not bounded by a constant times the size. Head arrival at the K-headed terms of hT n (4n+11 leaves, one K) is exactly n times the size (head_tau); every reduction of the pure term nT n m (2n+2m+3 leaves) to normal form, at any positions, has at least n(m+1) steps (nf_tau, nf_tau_diag; right-depth law rd_step, pure terms only; unique normal form nf_is), and a path of exactly 2n(m+1) steps exists (nT_path, nf_stage, nf_bounds); the n = m = 1 path of 4 steps (nT_one_one). Reviewed
+#audit_clean
+  ArrivalTime.hT
+  ArrivalTime.sz_NmK
+  ArrivalTime.sz_P
+  ArrivalTime.sz_hT
+  ArrivalTime.head_tau
+  ArrivalTime.rdepth
+  ArrivalTime.pure_step
+  ArrivalTime.rd_step
+  ArrivalTime.rd_path
+  ArrivalTime.nm_law
+  ArrivalTime.Phi
+  ArrivalTime.inner
+  ArrivalTime.iter_steps
+  ArrivalTime.nT
+  ArrivalTime.nV
+  ArrivalTime.nT_steps
+  ArrivalTime.normal_Nm
+  ArrivalTime.normal_wrap
+  ArrivalTime.normal_Phi
+  ArrivalTime.normal_nV
+  ArrivalTime.rd_wrap
+  ArrivalTime.rd_Phi
+  ArrivalTime.rd_nV
+  ArrivalTime.pure_Nm
+  ArrivalTime.pure_nT
+  ArrivalTime.sz_NmS
+  ArrivalTime.sz_nT
+  ArrivalTime.normal_stuck
+  ArrivalTime.nf_is
+  ArrivalTime.nf_tau
+  ArrivalTime.nf_tau_diag
+  ArrivalTime.path_trans
+  ArrivalTime.path_cast
+  ArrivalTime.nm_path
+  ArrivalTime.iter_path
+  ArrivalTime.nT_path
+  ArrivalTime.nf_stage
+  ArrivalTime.nf_bounds
+  ArrivalTime.nT_one_one
+
+/-- info: 'ArrivalTime.head_tau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.head_tau
+
+/-- info: 'ArrivalTime.rd_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ArrivalTime.rd_step
+
+/-- info: 'ArrivalTime.nf_tau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nf_tau
+
+/-- info: 'ArrivalTime.nf_tau_diag' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nf_tau_diag
+
+/-- info: 'ArrivalTime.nT_path' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nT_path
+
+/-- info: 'ArrivalTime.nf_bounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nf_bounds
+
+/-- info: 'ArrivalTime.nT_one_one' does not depend on any axioms -/
+#guard_msgs in #print axioms ArrivalTime.nT_one_one
