@@ -37,7 +37,9 @@ WHAT THIS DOES NOT COVER.  Rounds that use the structure of `h`, `J` or `v`; fix
 containing the token; two or more entries between the rest and the live entry; entries behind the live entry; the
 rest not directly behind the unit; acting through the parts of a fired token; targets other than `Y (v (h v))`; the
 first-call law's separate open case for compound units (`FirstCall`, a different statement).  Seal's "`¬ Danger` is
-sufficient for no, not known to be necessary" is not decided here.  No claim about universality.
+sufficient for no, not known to be necessary" is not decided here.  No claim about universality.  Two or more entries
+between, entries behind the live entry, and pure entries between the unit and the rest are answered no in
+`SealLayouts` (`layout_between`, `layout_behind`, `layout_prefix`, `layout_ext`).
 
 AFTER REVIEW (statement fidelity; mechanical check; hand re-derivation).  Every result elaborates with no `sorry`, no
 `native_decide`, no axiom declaration and no `set_option`; `#print axioms` on every declaration gives `propext` and

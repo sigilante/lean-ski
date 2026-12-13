@@ -486,6 +486,7 @@ import Ski.FirstCall
 import Ski.Routes
 import Ski.Seal
 import Ski.SealClosed
+import Ski.SealLayouts
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14129,3 +14130,69 @@ open Ski.Audit
 
 /-- info: 'SealClosed.atomS_no_zip_inst' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SealClosed.atomS_no_zip_inst
+
+-- SealLayouts: the rest is not sealed with the live entry in the other pure layouts (layout_between: k ≥ 1 entries free of K and I between, F ≠ S or k ≥ 2; layout_behind: entries free of I behind the live entry; layout_prefix: entries free of K and I between the unit and the rest; layout_pure; layout_ext: for F ≠ S, entries free of K after the rest that may contain or be I, then entries free of I), via SealClosed.Q at the start a K (b K) σ₁ … σ_k (q_start_gen, no_danger_layout) and Seal.clear_step at any place of the live entry (clear_start, clear_behind); the hypotheses are necessary (Between, between_holds, ctrl_a, ctrl_b, ctrl_c_trivial, k0_fails, atom_k1_fails, atom_k2_run, ext_first_needed). Reviewed; danger_hasK, clear_of_noK, clear_seg, layout_ext and ext_first_needed come from the review and have had no second reading
+#audit_clean
+  SealLayouts.mem_of_last
+  SealLayouts.noA_of_noK
+  SealLayouts.noA_app
+  SealLayouts.noA_on
+  SealLayouts.noA_Kapp
+  SealLayouts.cK_list_zero
+  SealLayouts.cH_list_zero
+  SealLayouts.q_start_gen
+  SealLayouts.no_danger_open_gen
+  SealLayouts.not_danger_one_gen
+  SealLayouts.not_danger_atom2
+  SealLayouts.no_danger_layout
+  SealLayouts.tI_layout
+  SealLayouts.layout_between
+  SealLayouts.clear_app
+  SealLayouts.clear_on
+  SealLayouts.clear_of_noI
+  SealLayouts.clear_start
+  SealLayouts.clear_behind
+  SealLayouts.layout_behind
+  SealLayouts.copies_behind
+  SealLayouts.layout_prefix
+  SealLayouts.layout_pure
+  SealLayouts.k0_fails
+  SealLayouts.atom_k1_fails
+  SealLayouts.atom_k2_run
+  SealLayouts.Between
+  SealLayouts.between_holds
+  SealLayouts.ctrl_a
+  SealLayouts.ctrl_b
+  SealLayouts.ctrl_c_trivial
+  SealLayouts.danger_hasK
+  SealLayouts.clear_of_noK
+  SealLayouts.clear_seg
+  SealLayouts.layout_ext
+  SealLayouts.ext_first_needed
+
+/-- info: 'SealLayouts.layout_between' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_between
+
+/-- info: 'SealLayouts.layout_behind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_behind
+
+/-- info: 'SealLayouts.layout_prefix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_prefix
+
+/-- info: 'SealLayouts.layout_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_pure
+
+/-- info: 'SealLayouts.layout_ext' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_ext
+
+/-- info: 'SealLayouts.no_danger_layout' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.no_danger_layout
+
+/-- info: 'SealLayouts.ctrl_a' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.ctrl_a
+
+/-- info: 'SealLayouts.ctrl_b' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealLayouts.ctrl_b
+
+/-- info: 'SealLayouts.ext_first_needed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealLayouts.ext_first_needed
