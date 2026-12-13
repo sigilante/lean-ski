@@ -48,20 +48,19 @@ WHAT IS PROVED.
    (`x′` free of `K` and `I`) performs it, even at that single instance (`no_zip_one`, `no_zip_one_uniform`); more
    generally an `I`-free `x` with `x K σ` not dangerous does not (`zip_inst_needs_danger`).
 
-STILL OPEN (a question, not a claim).  For pure S-terms `a`, `b`, `σ`: does some term of the head run from
-`S a b K σ I` contain the node `K ⬝ I`?  Every other compound `F` free of `K` and `I` is settled: a compound pure `F`
-has a head run that diverges, or ends at a one-argument `S x`, or ends at a two-argument `S a b` (it never reaches an
-atom).  If it diverges, the answer is no (by hand, below); if it ends at `S x`, no (`family_reach`); if it ends at
-`S a b`, the question at `F` is the question at `S a b` (by hand, below).  Sufficient for no: `¬ Danger (S a b K σ)`;
-sufficient for yes: `DangerA (S a b K σ)`.
+CLOSED (answer no): `SealClosed.copies_no`, with `¬ Danger (S a b K σ)` (`SealClosed.no_danger_open`) and
+`¬ Danger (F K σ)` for every pure `F ≠ S` (`SealClosed.no_danger_unit`).  The question was: for pure S-terms `a`,
+`b`, `σ`, does some term of the head run from `S a b K σ I` contain the node `K ⬝ I`?  Every other compound `F` free
+of `K` and `I` falls in one of three cases: a compound pure `F` has a head run that diverges, or ends at a one-argument
+`S x`, or ends at a two-argument `S a b` (it never reaches an atom); if it ends at `S x`, no (`family_reach`).
+Sufficient for no: `¬ Danger (S a b K σ)`; sufficient for yes: `DangerA (S a b K σ)`.
 
 BY HAND (stated as such; not mechanized, used by no result in this file).  (1) The left-count invariance: a count of
 the subtrees standing between the rest and the live entry in the leaf word, used to locate where `K ⬝ I` can form.
 (2) The last-entry law: when a head run of positive length ends at a two-argument `S a b`, `a` is the last entry of the
 term before and `b` ends with it, so the rightmost leaves of `a`, of `b` and of the start agree.  (3) The divergent
-case: if the head run of `F` diverges, the run of `F K σ I` is that run with `K`, `σ`, `I` behind, and never contains
-`K ⬝ I`.  (4) The reduction of `F` to its normal form: if the head run of `F` ends at `S a b`, the run of `F K σ I`
-passes through `S a b K σ I` with no node `K ⬝ I` before it.
+case, and (4) the reduction of `F` to its normal form: superseded, not needed (`SealClosed.no_danger_unit` proves
+`¬ Danger (F K σ)` directly for every pure `F ≠ S` and `σ` free of `K`).
 
 THE APPLIED STACK UNDER `Y` (`Uc`, `Uc_leaves`, `Ap`, `Jt`, `Ys`, `self_round`, `self_round_to`, `self_count`,
 `self_exit`, `self_machine`).  The unit `Uc = S (S cu) S` (13 leaves) on BARE rests; the state `Ys r = Y (J (S r J))`,
@@ -71,7 +70,8 @@ THE APPLIED STACK UNDER `Y` (`Uc`, `Uc_leaves`, `Ap`, `Jt`, `Ys`, `self_round`, 
 `self_machine`).  One count, no comparison.  Prior art: `BorrowCounter.unary_count` (a uniform applied unit, one pop
 per caller round, 55 leaves, 14 steps and 9 arguments under `Y∘Q`); this is a cheaper variant, not new in kind.
 
-WHAT THIS IS NOT.  Nothing here answers the open shape `S a b`.  No claim about universality.
+WHAT THIS IS NOT.  Nothing in this file answers the open shape `S a b`; it is answered no in `SealClosed`.  No claim
+about universality.
 
 AFTER REVIEW (statement fidelity; mechanical check; hand recount).  Every result elaborates with no `sorry` and no
 `native_decide`; axioms `propext` and `Quot.sound` only (several use none).  The invariant `Clear` (no node `f ⬝ I`

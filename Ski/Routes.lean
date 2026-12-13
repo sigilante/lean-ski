@@ -69,11 +69,12 @@ entry.  It does NOT cover copies: a rest is copied whenever it is a third entry.
 `m ⬝ L`, `m` free of the live mark and nothing behind `L`, no term holding the mark is ever applied to a term free of
 it; so at a sealing step `S a r L` the first entry `a` holds no copy of `L`.
 
-OPEN (a question, not a claim).  For `F`, `σ` free of `K` and `I`, `F` not the atom `S`: does some term of the head
-run from `F K σ I` contain the node `K ⬝ I`?  Eight compound units worked by hand (`S S`, `S S S`, `S (S S)`,
-`S S (S S)`, `S (S S) S`, `S (S S) (S S)`, `S (S (S S))`, `S (S S S)`) stay clear; there is no proof and no
-counterexample.  For the reduction (no, whenever `F K σ` is not dangerous, a property of the head run of `F K σ`
-alone) see `Seal`; for why `σ` must be free of `I`, see `Seal.header_needs_I_free`.
+CLOSED (answer no): `SealClosed.copies_no`.  The question: for `F`, `σ` free of `K` and `I`, `F` not the atom `S`,
+does some term of the head run from `F K σ I` contain the node `K ⬝ I`?  The answer: no term of that run contains
+it.  Eight compound units were worked by hand before the proof (`S S`, `S S S`, `S (S S)`, `S S (S S)`,
+`S (S S) S`, `S (S S) (S S)`, `S (S (S S))`, `S (S S S)`) and stayed clear.  For the reduction (no, whenever `F K σ`
+is not dangerous, a property of the head run of `F K σ` alone) see `Seal`; for why `σ` must be free of `I`, see
+`Seal.header_needs_I_free`.
 
 WHAT THIS IS NOT.  Nothing here compares the borrow counter's applied places (the zip's operands are prepaid towers,
 the ladder's unit is `S S x`).  No claim about universality.

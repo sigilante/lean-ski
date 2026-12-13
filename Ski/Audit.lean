@@ -485,6 +485,7 @@ import Ski.CompactCounter
 import Ski.FirstCall
 import Ski.Routes
 import Ski.Seal
+import Ski.SealClosed
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14054,3 +14055,77 @@ open Ski.Audit
 
 /-- info: 'Seal.self_count' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Seal.self_count
+
+-- SealClosed: the copies question answered no (copies_no, copies_no_pure: for F, σ pure S-terms, F not the atom S, no term of the head run from F K σ I contains K ⬝ I), via two counts on the entry list and the invariant Q (q_step, q_hd, q_end, q_start; no_danger_open, no_danger_unit with the lift lift_or_short); the atom S is needed (hF_needed); consequence with Seal.zip_round_gives_seal: no pure term performs the zip round uniformly in h, J, v (no_zip_round, no_zip_inst, atomS_no_zip_inst). Reviewed; pure_iff, copies_no_pure, hF_needed, near_not_Q and the zip corollaries come from the review and have had no second reading
+#audit_clean
+  SealClosed.bn
+  SealClosed.cK
+  SealClosed.cH
+  SealClosed.cK_append
+  SealClosed.cH_append
+  SealClosed.cK_pos
+  SealClosed.cH_pos
+  SealClosed.hasK_of_hdK
+  SealClosed.hdS_false_of_hdK
+  SealClosed.hdK_false_of_noK
+  SealClosed.cK_zero
+  SealClosed.cH_zero
+  SealClosed.hasK_on_iff
+  SealClosed.hdS_on
+  SealClosed.argK_of_hdS
+  SealClosed.args_noK
+  SealClosed.last_append
+  SealClosed.last_snoc
+  SealClosed.Doom
+  SealClosed.Norm
+  SealClosed.R
+  SealClosed.Q
+  SealClosed.on_ne_K
+  SealClosed.q_step
+  SealClosed.q_hd
+  SealClosed.q_end
+  SealClosed.q_start
+  SealClosed.no_danger_open
+  SealClosed.no_dangerA_open
+  SealClosed.open_shape_no
+  SealClosed.family_reach2
+  SealClosed.tI_on_iff
+  SealClosed.pure_hdS
+  SealClosed.pure_step
+  SealClosed.pure_hd
+  SealClosed.len_after
+  SealClosed.never_S
+  SealClosed.lift_or_short
+  SealClosed.no_danger_unit
+  SealClosed.copies_no
+  SealClosed.pure_iff
+  SealClosed.copies_no_pure
+  SealClosed.hF_needed
+  SealClosed.near_not_Q
+  SealClosed.atomS_no_zip_inst
+  SealClosed.no_zip_round
+  SealClosed.no_zip_inst
+
+/-- info: 'SealClosed.copies_no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.copies_no
+
+/-- info: 'SealClosed.copies_no_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.copies_no_pure
+
+/-- info: 'SealClosed.no_danger_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_danger_unit
+
+/-- info: 'SealClosed.no_danger_open' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_danger_open
+
+/-- info: 'SealClosed.hF_needed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealClosed.hF_needed
+
+/-- info: 'SealClosed.no_zip_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_zip_round
+
+/-- info: 'SealClosed.no_zip_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_zip_inst
+
+/-- info: 'SealClosed.atomS_no_zip_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealClosed.atomS_no_zip_inst
