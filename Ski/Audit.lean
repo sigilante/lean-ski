@@ -484,6 +484,7 @@ import Ski.BorrowCounter
 import Ski.CompactCounter
 import Ski.FirstCall
 import Ski.Routes
+import Ski.Seal
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13961,3 +13962,95 @@ open Ski.Audit
 
 /-- info: 'Routes.seal_unit_clean' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Routes.seal_unit_clean
+
+-- Seal: when a rest can be sealed with a live entry across one entry (marks K and I; unit and middle entry free of both): a reduction to the head run of the unit (clear_of_not_danger: no K ⬝ I when F K σ is not dangerous; danger_iff, danger_iff_desc), families settled (family_one, family_reach, delivered_gate_clear), the refuting class (refute_of_dangerA), the gate and a bridge to the zip (zip_round_gives_seal; no_zip_one), and an applied stack under Y (self_count, a cheaper variant of BorrowCounter.unary_count). Open: the shape S a b. Reviewed; the descent form, the family corollaries and the bridge corollaries come from the review and have had no second reading
+#audit_clean
+  Seal.Danger
+  Seal.Clear
+  Seal.occ_on'
+  Seal.occ_in
+  Seal.clear_step
+  Seal.clear_hd
+  Seal.no_I_node
+  Seal.clear_of_not_danger
+  Seal.danger_step
+  Seal.danger_hd
+  Seal.danger_hdS
+  Seal.danger_aocc
+  Seal.safe_of_reach
+  Seal.step_on
+  Seal.danger_iff
+  Seal.Desc
+  Seal.danger_of_desc
+  Seal.desc_back
+  Seal.desc_of_danger
+  Seal.danger_iff_desc
+  Seal.family_one
+  Seal.not_danger_one
+  Seal.no_I_three
+  Seal.family_reach
+  Seal.delivered_gate_clear
+  Seal.DangerA
+  Seal.dangerA_danger
+  Seal.refute_of_dangerA
+  Seal.atomS_dangerous
+  Seal.atomS_dangerA
+  Seal.near_miss_danger
+  Seal.near_miss_dangerA
+  Seal.near_miss_run
+  Seal.Gt
+  Seal.gate
+  Seal.gate_K
+  Seal.gap_zip
+  Seal.delivered_gate_K
+  Seal.delivered_cu
+  Seal.sacrifice
+  Seal.occ_on_head
+  Seal.zip_round_gives_seal
+  Seal.zip_inst_needs_danger
+  Seal.no_zip_one
+  Seal.no_zip_one_uniform
+  Seal.header_needs_I_free
+  Seal.Uc
+  Seal.Uc_leaves
+  Seal.Ap
+  Seal.Jt
+  Seal.Ys
+  Seal.self_round
+  Seal.self_round_to
+  Seal.self_count
+  Seal.self_exit
+  Seal.self_machine
+
+/-- info: 'Seal.clear_of_not_danger' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.clear_of_not_danger
+
+/-- info: 'Seal.danger_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.danger_iff
+
+/-- info: 'Seal.danger_iff_desc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.danger_iff_desc
+
+/-- info: 'Seal.family_reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.family_reach
+
+/-- info: 'Seal.delivered_gate_clear' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.delivered_gate_clear
+
+/-- info: 'Seal.refute_of_dangerA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.refute_of_dangerA
+
+/-- info: 'Seal.zip_round_gives_seal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Seal.zip_round_gives_seal
+
+/-- info: 'Seal.no_zip_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.no_zip_one
+
+/-- info: 'Seal.no_zip_one_uniform' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.no_zip_one_uniform
+
+/-- info: 'Seal.header_needs_I_free' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Seal.header_needs_I_free
+
+/-- info: 'Seal.self_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.self_count
