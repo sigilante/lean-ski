@@ -487,6 +487,7 @@ import Ski.Routes
 import Ski.Seal
 import Ski.SealClosed
 import Ski.SealLayouts
+import Ski.TwoStones
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14196,3 +14197,55 @@ open Ski.Audit
 
 /-- info: 'SealLayouts.ext_first_needed' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SealLayouts.ext_first_needed
+
+-- TwoStones: two unary counts firing on each other with the bottom S S (fire7, two_firings, two_firings', three_firings, third_bottom; orbit: the second count is fired from its original value every round, a for-loop over the first count); the two-stone law in the head run with K and I inert (stones: K-headed entries in front of the first I-carrier; stones_mono: with two stones the count never falls; two_stones: I is not called before a stone is called; no_skip; no_skip_bottom: no pure bottom reaches the fresh partner uniformly for all terms U, s, f, which does not cover a bottom built for the actual counts; one_stone_sharp, one_not_enough: one stone is not enough); relation to SealClosed (two_stones_still_seal). Reviewed; stones_mono, one_not_enough and two_stones_still_seal come from the review and have had no second reading
+#audit_clean
+  TwoStones.ρ
+  TwoStones.p
+  TwoStones.H
+  TwoStones.J
+  TwoStones.p_eq
+  TwoStones.fire7
+  TwoStones.two_firings
+  TwoStones.two_firings'
+  TwoStones.three_firings
+  TwoStones.third_bottom
+  TwoStones.pw
+  TwoStones.orbit
+  TwoStones.stones
+  TwoStones.stones_append_free
+  TwoStones.hasI_app
+  TwoStones.args_noI
+  TwoStones.hdK_of_free
+  TwoStones.Stn
+  TwoStones.stn_step
+  TwoStones.stones_mono
+  TwoStones.stn_hd
+  TwoStones.stn_not_I
+  TwoStones.two_stones
+  TwoStones.no_skip
+  TwoStones.no_skip_bottom
+  TwoStones.one_stone_sharp
+  TwoStones.one_not_enough
+  TwoStones.two_stones_still_seal
+
+/-- info: 'TwoStones.two_stones' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.two_stones
+
+/-- info: 'TwoStones.stones_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.stones_mono
+
+/-- info: 'TwoStones.no_skip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.no_skip
+
+/-- info: 'TwoStones.no_skip_bottom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.no_skip_bottom
+
+/-- info: 'TwoStones.one_not_enough' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStones.one_not_enough
+
+/-- info: 'TwoStones.orbit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.orbit
+
+/-- info: 'TwoStones.two_stones_still_seal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStones.two_stones_still_seal
