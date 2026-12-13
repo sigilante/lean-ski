@@ -488,6 +488,7 @@ import Ski.Seal
 import Ski.SealClosed
 import Ski.SealLayouts
 import Ski.TwoStones
+import Ski.TwoMark
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14249,3 +14250,69 @@ open Ski.Audit
 
 /-- info: 'TwoStones.two_stones_still_seal' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwoStones.two_stones_still_seal
+
+-- TwoMark: a two-mark simulation of the real run by the marked run (Img: S kept, each K position filled by a P-term, each I position by a Q-term, independently); lockstep2: the real run stays related until the marked run first has a non-S head, and nothing is called before; real_two_stones; positionally, from ρ U H s f r with ρ S-headed and ρ, H I-free in marked form, for ANY U, s, f and tail: no fresh or tail position reaches the head before a position filled by U or s does (fresh_after_call, count_fresh_after_call, handle_fresh_after_call); positional, not spelling (positional_f_S); fresh_after_call_real keeps the marked side and its second disjunct is trivial at U = S (real_right_trivial); at the third firing of two unary counts the first call is the stale partner at time 7 (third_firing_fresh, third_firing_calls_stale, marked7, third_B_is_stale). Nothing after the first call. Reviewed; marked7, imgL_len, on_inj, args_onK, third_B_is_stale, positional_f_S and real_right_trivial come from the review and have had no second reading
+#audit_clean
+  TwoMark.Img
+  TwoMark.img_step
+  TwoMark.img_step_none
+  TwoMark.lockstep2
+  TwoMark.on_snoc
+  TwoMark.img_hdK
+  TwoMark.img_pure
+  TwoMark.img_on_I
+  TwoMark.stn_cases
+  TwoMark.ImgL
+  TwoMark.img_spine
+  TwoMark.real_two_stones
+  TwoMark.mstart
+  TwoMark.mstart_stones
+  TwoMark.PU
+  TwoMark.QF
+  TwoMark.img_start
+  TwoMark.fresh_after_call
+  TwoMark.img_hdS_on
+  TwoMark.fresh_after_call_real
+  TwoMark.cstart
+  TwoMark.cstart_stones
+  TwoMark.pure_pdg
+  TwoMark.count_fresh_after_call
+  TwoMark.handle_fresh_after_call
+  TwoMark.positional_f_S
+  TwoMark.real_right_trivial
+  TwoMark.round_start
+  TwoMark.X3
+  TwoMark.R3
+  TwoMark.pure_ρ
+  TwoMark.third_firing_fresh
+  TwoMark.third_firing_calls_stale
+  TwoMark.called_count_fires
+  TwoMark.marked7
+  TwoMark.imgL_len
+  TwoMark.on_inj
+  TwoMark.args_onK
+  TwoMark.third_B_is_stale
+
+/-- info: 'TwoMark.lockstep2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoMark.lockstep2
+
+/-- info: 'TwoMark.real_two_stones' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.real_two_stones
+
+/-- info: 'TwoMark.fresh_after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.fresh_after_call
+
+/-- info: 'TwoMark.fresh_after_call_real' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.fresh_after_call_real
+
+/-- info: 'TwoMark.count_fresh_after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.count_fresh_after_call
+
+/-- info: 'TwoMark.handle_fresh_after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.handle_fresh_after_call
+
+/-- info: 'TwoMark.third_firing_fresh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.third_firing_fresh
+
+/-- info: 'TwoMark.third_B_is_stale' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoMark.third_B_is_stale

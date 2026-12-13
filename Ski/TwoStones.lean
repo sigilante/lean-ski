@@ -28,7 +28,9 @@ CONSEQUENCE AND ITS SCOPE.  `no_skip_bottom`: no pure bottom `ρ` of a unary pla
 uniformly for ALL terms `U`, `s`, `f` (the instance `U = s = K`, `f = I`).  This does NOT exclude a bottom built for
 the actual counts, which are `S`-headed and fire (`hdK (p W) = false`): in a real start the stale partner is not a
 stone.  The transfer of the law to real counts needs a simulation of the real run by the marked run up to the first
-call of a term headed by `U` or `s`; that simulation is not proved here.
+call of a term headed by `U` or `s`.  That simulation is proved in `TwoMark` (`lockstep2`, `fresh_after_call`,
+`count_fresh_after_call`): from such a start, for any `U`, `s`, `f` and tail, no fresh or tail position reaches the
+head before a position filled by `U` or `s` does; nothing is proved about the run after that call.
 
 THE PINS.  Two unary counts firing on each other with the bottom `S S`: one firing takes 7 steps (`fire7`); two take
 14 (`two_firings`, `two_firings'`), three 21 (`three_firings`), and at the third firing the stale original partner is
@@ -56,16 +58,17 @@ MODEL: head runs through `S`-headed terms; `K` stands for an OPAQUE count, which
 to the head" means "the fresh entry is not called before a stone is called".  SCOPE: the law says nothing about the
 real counts, which are `S`-headed and fire (`p W` is not a stone).  `no_skip_bottom` refutes a bottom that works for
 ALL terms `U`, `s`, `f` (instance `K`, `K`, `I`); it does not exclude a bottom that works only for the actual counts.
-What it excludes, read through a simulation that is NOT formalized here (the real run agrees with the marked run
-until a term headed by `U` or `s` is at the head): from `ρ U H s f`, `ρ` and `H` free of `I`, the fresh partner `f`
-is reached only after the rest `U` or the stale partner `s` has been called.  A bottom that skips the stale partner
-but first calls the rest is not excluded by the law.  Relation to `SealClosed`: same step decomposition, different
-counter (prefix in front of the first `I`-carrier, not the whole list) and different target (`I` at the head, not the
-node `K ⬝ I`); neither implies the other (`two_stones_still_seal`: `S S K K I ⇒² K I (K K I)` has two stones and forms
-the node; the copies start `F K σ I` has one stone).  The hand account of why no alternating round is built (order
-law, two stones, three ways out) is a heuristic and is not proved.  No claim about universality.  The results
-`stones_mono`, `one_not_enough` and `two_stones_still_seal` were contributed by the review itself: they are
-kernel-checked and gated, but have had no second reading.
+What it excludes for real counts is read through a simulation of the real run by the marked run.  That simulation
+is proved in `TwoMark` (`lockstep2`, `fresh_after_call`, `count_fresh_after_call`): from `ρ U H s f r` with `ρ`
+`S`-headed and `ρ`, `H` free of `I`, for any `U`, `s`, `f` and tail, no fresh or tail position reaches the head
+before a position filled by `U` or `s` does; nothing is proved about the run after that call.  A bottom that skips
+the stale partner but first calls the rest is not excluded by the law.  Relation to `SealClosed`: same step
+decomposition, different counter (prefix in front of the first `I`-carrier, not the whole list) and different
+target (`I` at the head, not the node `K ⬝ I`); neither implies the other (`two_stones_still_seal`:
+`S S K K I ⇒² K I (K K I)` has two stones and forms the node; the copies start `F K σ I` has one stone).
+The hand account of why no alternating round is built (order law, two stones, three ways out) is a heuristic and is
+not proved.  No claim about universality.  The results `stones_mono`, `one_not_enough` and `two_stones_still_seal`
+were contributed by the review itself: they are kernel-checked and gated, but have had no second reading.
 -/
 
 namespace TwoStones
