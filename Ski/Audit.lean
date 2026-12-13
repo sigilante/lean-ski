@@ -483,6 +483,7 @@ import Ski.TokenLaws
 import Ski.BorrowCounter
 import Ski.CompactCounter
 import Ski.FirstCall
+import Ski.Routes
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -13865,3 +13866,98 @@ open Ski.Audit
 
 /-- info: 'FirstCall.refuted_entry_behind_S' depends on axioms: [propext] -/
 #guard_msgs in #print axioms FirstCall.refuted_entry_behind_S
+
+-- Routes: a ladder for an applied stack (n units S S x on a bare rest hand the base n arguments in 2n steps, exact residues; ladder, resume, ladder_call), a two-count zip under the idle caller Y (PausedCounter.cancel in a closed state: a destructive subtraction with a sign exit; zip), the slot pins inside the first-call law (slot_token is the second branch of FirstCall.first_call_inv; slot_in_law), and where handles and sealed pairs are born (born_atomic, handle_born, seal_born; scope pins handle_delivered, seal_sigma; the originals law originals_never_sealed_run; the live invariant live_inv, seal_unit_clean). Reviewed; the slot laws and the fourth section come from the review and have had no second reading
+#audit_clean
+  Routes.Lad
+  Routes.rungs
+  Routes.rungs_length
+  Routes.ladder
+  Routes.ladder_to
+  Routes.resume
+  Routes.ladder_call
+  Routes.rung_skip
+  Routes.cu
+  Routes.Zs
+  Routes.cu_rule
+  Routes.zip_round
+  Routes.zip_exit
+  Routes.two_rounds
+  Routes.zip_le
+  Routes.zip_gt
+  Routes.zip
+  Routes.cu_leaves
+  Routes.Zs_leaves
+  Routes.slot_token
+  Routes.both_bare
+  Routes.peel
+  Routes.hasK_YQ
+  Routes.slot_inv
+  Routes.slot_token_marked
+  Routes.slot_in_law
+  Routes.occ_inv
+  Routes.occ_on
+  Routes.on_app_is_app
+  Routes.Atom
+  Routes.atom_S
+  Routes.atom_K
+  Routes.born_atomic_step
+  Routes.born_atomic
+  Routes.handle_born
+  Routes.seal_born
+  Routes.handle_at_head
+  Routes.handle_behind
+  Routes.handle_delivered
+  Routes.handle_delivered_marked
+  Routes.seal_sigma
+  Routes.seal_adjacent
+  Routes.seal_called
+  Routes.refresh
+  Routes.trace
+  Routes.wrap_V
+  Routes.wrap_VS
+  Routes.wrap_T3
+  Routes.two_calls_2
+  Routes.a2_handle
+  Routes.originals_apart
+  Routes.originals_never_sealed
+  Routes.originals_never_sealed_run
+  Routes.hasI
+  Routes.tI
+  Routes.tI_app
+  Routes.Free
+  Routes.live_inv
+  Routes.seal_unit_clean
+
+/-- info: 'Routes.ladder' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.ladder
+
+/-- info: 'Routes.zip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.zip
+
+/-- info: 'Routes.peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.peel
+
+/-- info: 'Routes.slot_in_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.slot_in_law
+
+/-- info: 'Routes.born_atomic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.born_atomic
+
+/-- info: 'Routes.handle_born' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.handle_born
+
+/-- info: 'Routes.seal_born' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.seal_born
+
+/-- info: 'Routes.handle_delivered' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Routes.handle_delivered
+
+/-- info: 'Routes.originals_never_sealed_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.originals_never_sealed_run
+
+/-- info: 'Routes.live_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.live_inv
+
+/-- info: 'Routes.seal_unit_clean' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.seal_unit_clean
