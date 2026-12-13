@@ -490,6 +490,7 @@ import Ski.SealLayouts
 import Ski.TwoStones
 import Ski.TwoMark
 import Ski.OneStone
+import Ski.CcHalve
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14483,3 +14484,67 @@ open Ski.Audit
 
 /-- info: 'OneStone.zE_inv' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OneStone.zE_inv
+
+-- CcHalve: no fixed pure-S caller reads the parity of a compact count (format 1, Cc ds W) whose base W it does not control (T0 or K is enough; the quotient plays no part): the law (sealed: under NoReturn every I-headed outcome is reached before the count first comes to the head; blind: the same marked term at the same time for any other count; NoReturn necessary, sealed_needs_noReturn), NoReturn for the bases K and T0 (noReturn_K, noReturn_T0; the base I breaks it), the refutation (core, no_parity_branch, no_halve_branch, no_branch_rep). Not covered: a base chosen by the design, pure-S-only continuations (weak_target_S), format 2, doubling. Reviewed; state_is_fill, pure_Y, pure_Q, no_branch_any_lists, no_branch_rep, noReturn_ne_S, sealed_needs_noReturn, not_noReturn_SI, not_noReturn_base_I and weak_target_S come from the review and have had no second reading
+#audit_clean
+  CcHalve.Ctx
+  CcHalve.fill
+  CcHalve.er_fill
+  CcHalve.emb
+  CcHalve.fill_emb
+  CcHalve.state_is_fill
+  CcHalve.isPure
+  CcHalve.pure_of
+  CcHalve.pure_Y
+  CcHalve.pure_Q
+  CcHalve.hd
+  CcHalve.hd_on
+  CcHalve.hdS_on
+  CcHalve.hdS_of_hd
+  CcHalve.hdK_on
+  CcHalve.hdS_er
+  CcHalve.hd_split
+  CcHalve.hd_cmp
+  CcHalve.fired_to_base
+  CcHalve.NoReturn
+  CcHalve.noReturn_K
+  CcHalve.T0_endless
+  CcHalve.noReturn_T0
+  CcHalve.noReturn_ne_S
+  CcHalve.not_noReturn_base_I
+  CcHalve.not_noReturn_SI
+  CcHalve.sealed
+  CcHalve.sealed_needs_noReturn
+  CcHalve.blind
+  CcHalve.fa
+  CcHalve.fa_on
+  CcHalve.fa_er
+  CcHalve.F0
+  CcHalve.F1
+  CcHalve.core
+  CcHalve.Cc_hdS
+  CcHalve.no_branch_K
+  CcHalve.no_branch_pure
+  CcHalve.no_parity_branch
+  CcHalve.no_halve_branch
+  CcHalve.no_branch_any_lists
+  CcHalve.no_branch_rep
+  CcHalve.weak_target_S
+
+/-- info: 'CcHalve.sealed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.sealed
+
+/-- info: 'CcHalve.blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.blind
+
+/-- info: 'CcHalve.core' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.core
+
+/-- info: 'CcHalve.no_parity_branch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.no_parity_branch
+
+/-- info: 'CcHalve.no_halve_branch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.no_halve_branch
+
+/-- info: 'CcHalve.no_branch_rep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.no_branch_rep
