@@ -38,7 +38,8 @@ SIBLING RESULT.  `Opaque.opaque_lemma`: for a closed pure-S term `t` with no hea
 
 NOT COVERED.  A base chosen by the design (whether a returning base can read the parity from the count-dependent
 trailing arguments is open); pure-S-only continuations (the reached-at-some-time target degenerates:
-`weak_target_S`); format 2 (`Y (Q (M X))`); doubling and tripling (the target state is `S`-headed: nothing here).
+`weak_target_S`); format 2 (`Y (Q (M X))`).  Doubling and tripling: answered, for the stuck base K, in
+`ValueLaw` (`no_double`, `no_triple`, `conserve`).
 No claim about universality.
 
 AFTER REVIEW (statement fidelity, mechanical check, hand check of every proof).  Every declaration elaborates with no

@@ -299,6 +299,7 @@ import Ski.TwoStones
 import Ski.TwoMark
 import Ski.OneStone
 import Ski.CcHalve
+import Ski.ValueLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover

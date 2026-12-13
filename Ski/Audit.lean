@@ -491,6 +491,7 @@ import Ski.TwoStones
 import Ski.TwoMark
 import Ski.OneStone
 import Ski.CcHalve
+import Ski.ValueLaw
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14548,3 +14549,72 @@ open Ski.Audit
 
 /-- info: 'CcHalve.no_branch_rep' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CcHalve.no_branch_rep
+
+-- ValueLaw: time is conserved for the compact counter (format 1, Cc ds W, base K marking the copies): the law (conserve: time at which a state Y (Q (Cc ds' K)) is reached plus its exact remaining time work ds' + 11 equals the time of the first firing plus the count's exact time work ds; exact times state_to_base, fired_to_base_exact, closed runH pins), the value bound (bound), the refutations for a fixed one-hole pure-S caller and a base it does not control (no_growth, no_double, no_triple and variants; no_growth_rep for a design's own lists, 2 f n - 3 n unbounded), sharpness (shift_uniform, growth_one). Not covered: a base chosen by the design, pure bases, starting terms with run-time trailing arguments, nested targets, format 2. Reviewed; shift_uniform, growth_one, state_is_fill1, on_fill and the closed pins come from the review and have had no second reading
+#audit_clean
+  ValueLaw.hdS_of_hdK
+  ValueLaw.hdS_of_hdK'
+  ValueLaw.hd_er
+  ValueLaw.work
+  ValueLaw.work_eq
+  ValueLaw.length_le_val
+  ValueLaw.work_ge
+  ValueLaw.below_length
+  ValueLaw.state_to_base
+  ValueLaw.fired_to_base_exact
+  ValueLaw.pin_fired0
+  ValueLaw.pin_fired0_stop
+  ValueLaw.pin_state0
+  ValueLaw.pin_state0_stop
+  ValueLaw.pin_fired1
+  ValueLaw.pin_fired1_stop
+  ValueLaw.pin_state1
+  ValueLaw.pin_state1_stop
+  ValueLaw.pin_fired00
+  ValueLaw.conserve
+  ValueLaw.marked_time_unique
+  ValueLaw.bound
+  ValueLaw.Ctx1
+  ValueLaw.fill
+  ValueLaw.er_fill
+  ValueLaw.val_rep
+  ValueLaw.no_growth
+  ValueLaw.no_double
+  ValueLaw.no_double1
+  ValueLaw.no_triple
+  ValueLaw.no_triple1
+  ValueLaw.no_triple2
+  ValueLaw.no_growth_rep
+  ValueLaw.no_double_rep
+  ValueLaw.no_triple_rep
+  ValueLaw.emb
+  ValueLaw.fill_emb
+  ValueLaw.pure_pc
+  ValueLaw.top
+  ValueLaw.fill_top
+  ValueLaw.shift_uniform
+  ValueLaw.shift_reached
+  ValueLaw.growth_one
+  ValueLaw.on_fill
+  ValueLaw.state_is_fill1
+
+/-- info: 'ValueLaw.conserve' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.conserve
+
+/-- info: 'ValueLaw.no_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_growth
+
+/-- info: 'ValueLaw.no_double' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_double
+
+/-- info: 'ValueLaw.no_triple' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_triple
+
+/-- info: 'ValueLaw.no_growth_rep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_growth_rep
+
+/-- info: 'ValueLaw.shift_uniform' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.shift_uniform
+
+/-- info: 'ValueLaw.growth_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.growth_one
