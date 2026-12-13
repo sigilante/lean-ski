@@ -489,6 +489,7 @@ import Ski.SealClosed
 import Ski.SealLayouts
 import Ski.TwoStones
 import Ski.TwoMark
+import Ski.OneStone
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14316,3 +14317,169 @@ open Ski.Audit
 
 /-- info: 'TwoMark.third_B_is_stale' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwoMark.third_B_is_stale
+
+-- OneStone: places that fire on the partner first (Fires: L K I hands the partner I a hand-over o before the rest is called); the baked-state law for every pure place (baked_law, positional; no_return_marked; rest_first); what the hand-over head decides (handover_has_partner, no_bare_rest, head_cases; K I: reflector, the stale-replay law; I: replay; S: handle_escape, zip_handover outside the class); a conditional comparison of towers, vacuous if no pure place fires with the hand-over S K I (half, cmp_le, cmp_gt); a prepaid ping-pong, the protocol of PausedCounter.cancel with a one-argument unit (Prepaid.ping, 8 steps a pair); last-mile states, sufficient not necessary (LastMile); the wrap hand-over law conditional on no Armed state before the hand-over (no_bad_handover_of_unarmed, no_wrap_handover_of_unarmed, not_fires_SKI_of_unarmed), the exception real (LastMile.armed_gives, armed_example_inv), reachability of an Armed state open (zE pins). Reviewed; the narrowing of Armed, not_fires_SKI_of_unarmed, not_armed_Ihead, not_armed_Khead, gamma_not_armed, xiFront and the beta_front/gamma_front pins come from the integration of the reviews and have had no second reading
+#audit_clean
+  OneStone.fill
+  OneStone.img_fill
+  OneStone.img_fill_eq
+  OneStone.img_hd
+  OneStone.fill_hd
+  OneStone.fill_pure
+  OneStone.fill_on
+  OneStone.on_append
+  OneStone.on_on_cons
+  OneStone.hasK_fill_IK
+  OneStone.bstart
+  OneStone.stones_rep
+  OneStone.bstart_stones
+  OneStone.PW
+  OneStone.img_on
+  OneStone.imgL_append
+  OneStone.imgL_rep
+  OneStone.imgL_tail
+  OneStone.img_bstart
+  OneStone.baked_law
+  OneStone.no_return_marked
+  OneStone.rest_first
+  OneStone.Fires
+  OneStone.fires_real
+  OneStone.handover_has_partner
+  OneStone.no_bare_rest
+  OneStone.two_firings
+  OneStone.third_call
+  OneStone.tower
+  OneStone.reflector
+  OneStone.replay
+  OneStone.head_cases
+  OneStone.p_fires
+  OneStone.pure_p
+  OneStone.orbit_again
+  OneStone.handle_escape
+  OneStone.zip_handover
+  OneStone.half
+  OneStone.cmp_le
+  OneStone.cmp_gt
+  OneStone.Prepaid.unit
+  OneStone.Prepaid.ptower
+  OneStone.Prepaid.unit_leaves
+  OneStone.Prepaid.fire3
+  OneStone.Prepaid.round
+  OneStone.Prepaid.round_to
+  OneStone.Prepaid.two_rounds
+  OneStone.Prepaid.ping_le
+  OneStone.Prepaid.ping_gt
+  OneStone.Prepaid.ping
+  OneStone.Prepaid.marked_no_stone
+  OneStone.Prepaid.marked_round
+  OneStone.LastMile.wrap
+  OneStone.LastMile.stateA
+  OneStone.LastMile.stateB
+  OneStone.LastMile.stateC
+  OneStone.LastMile.lastmile_marked
+  OneStone.LastMile.delivered_wrap
+  OneStone.LastMile.birth_gives
+  OneStone.LastMile.armed_gives
+  OneStone.Bad
+  OneStone.St
+  OneStone.rk
+  OneStone.addB
+  OneStone.stpI
+  OneStone.stp
+  OneStone.run
+  OneStone.Xi
+  OneStone.Inv
+  OneStone.Armed
+  OneStone.addB_mono
+  OneStone.stpI_mono
+  OneStone.stp_mono
+  OneStone.run_mono
+  OneStone.run_cons
+  OneStone.run_append
+  OneStone.run_fail
+  OneStone.ne_fail_of_rk
+  OneStone.rk_of_ne_fail
+  OneStone.stp_I
+  OneStone.stp_ne
+  OneStone.hasK_app'
+  OneStone.hdK_app'
+  OneStone.args_run
+  OneStone.bad_args
+  OneStone.abs_step
+  OneStone.stp_gen
+  OneStone.bits_I
+  OneStone.hk_hs
+  OneStone.inv_step
+  OneStone.inv_hd
+  OneStone.not_bad_of_noK
+  OneStone.run_clean
+  OneStone.inv_start
+  OneStone.bad_SKI
+  OneStone.not_inv_bad
+  OneStone.no_bad_handover_of_unarmed
+  OneStone.no_wrap_handover_of_unarmed
+  OneStone.not_fires_SKI_of_unarmed
+  OneStone.sk_born_step
+  OneStone.sk_born
+  OneStone.birth_not_inv
+  OneStone.armed_example
+  OneStone.armed_example_inv
+  OneStone.not_armed_Ihead
+  OneStone.not_armed_Khead
+  OneStone.xiFront
+  OneStone.beta_step
+  OneStone.beta_front_before
+  OneStone.beta_front_after
+  OneStone.beta_bad
+  OneStone.beta_not_inv
+  OneStone.gamma_step
+  OneStone.gamma_front_before
+  OneStone.gamma_front_after
+  OneStone.gamma_xi_before
+  OneStone.gamma_xi_after
+  OneStone.gamma_not_armed
+  OneStone.okL
+  OneStone.spineOK
+  OneStone.Z
+  OneStone.z_armed_example
+  OneStone.zE
+  OneStone.zE_Z
+  OneStone.zE_armed
+  OneStone.zE_inv
+  OneStone.zE_run
+  OneStone.z_step_before
+  OneStone.z_step
+  OneStone.z_step_after
+
+/-- info: 'OneStone.baked_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.baked_law
+
+/-- info: 'OneStone.reflector' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.reflector
+
+/-- info: 'OneStone.cmp_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.cmp_le
+
+/-- info: 'OneStone.cmp_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.cmp_gt
+
+/-- info: 'OneStone.Prepaid.ping' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.Prepaid.ping
+
+/-- info: 'OneStone.inv_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.inv_step
+
+/-- info: 'OneStone.no_wrap_handover_of_unarmed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.no_wrap_handover_of_unarmed
+
+/-- info: 'OneStone.not_fires_SKI_of_unarmed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.not_fires_SKI_of_unarmed
+
+/-- info: 'OneStone.LastMile.armed_gives' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStone.LastMile.armed_gives
+
+/-- info: 'OneStone.armed_example_inv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStone.armed_example_inv
+
+/-- info: 'OneStone.zE_inv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStone.zE_inv
