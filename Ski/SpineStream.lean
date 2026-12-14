@@ -25,7 +25,7 @@ RELATION TO `s_sweep.py`.  `run_machine` (:282) is the same head run on the spin
 relabelling is injective, so it does not change periodicity.  `eventual_period` (:372) tests a period `p` below a
 third of a finite window that skips its first quarter; `EvPeriodic` is the limit notion it approximates.
 `classify_stream` (:514) says PERIODIC when the test passes at depths `k0, k0 + 1, k0 + 2`, `k0` being the least
-depth `≥ 2` where the window shows two shapes.  None of the finite-window choices is formalised.
+depth `≥ 2` where the window shows two shapes (with two further branches: a stream shorter than 60 entries is UNKNOWN, and a stream constant to depth 8 is PERIODIC).  None of the finite-window choices is formalised.
 
 GENERIC (any certificate `c` with `check c t = true`; namespace `SpineStream.Cert`).
 * `outer_prefix`: from step `c.steps r` on, every state of the run of `t` has the rest of round `r`, reversed, as the
@@ -45,9 +45,9 @@ frozen from `X k` on (`X_cut`), so every entry's shape is fixed by finitely many
 * `const4`, `periodic_le4`: at every depth `k ≤ 4` the truncated stream is eventually constant.
 * `not_periodic5`: at depth 5 it is not eventually periodic.  The round's incoming rotating entry `E1 0 m` has a shape
   `τ` that no entry `E1 i _`, `E2 _ _ i` with `i ≥ 1` has: `τ` appears once per round (`tau_often`), and round `r`
-  holds `2 (r + 3)` consecutive teeth without it (`tau_gaps`).  The depth-5 word is `5556 (57)^(m-1)` per round.
+  holds `2 (r + 3)` consecutive teeth without it (`tau_gaps`).  The depth-5 word is `5556 (57)^(m-1)` per round (computed for the first rounds; not formalised).
 * `periodicAt_iff`: `PeriodicAt (tooth cex ex) k ↔ k ≤ 4`.
-So the census label PERIODIC for this term is true of the depths the classifier looks at (`k0 = 2`, depths 2, 3, 4)
+So the census label PERIODIC for this term is true of the depths the classifier looks at (the script's run on this term finds `k0 = 2` and tests depths 2, 3, 4; an observation, not formalised)
 and false at every depth `≥ 5`: at depth 5 the stream is a bouncer word whose runs grow by one block per round.  The
 label records the observation depth, not a periodic stream.
 
