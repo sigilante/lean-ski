@@ -12,10 +12,10 @@ module proves the matching upper bound in the same model of computation (SKI ter
 
 * `fire_semidec`: for every tree automaton `A` over an alphabet with decidable equality and every letter `a`,
   `Fire A.obs a` is `SemiDec`.  No restriction to pure-S inputs is needed: the automaton reads `K` and `I` leaves
-  too, and the head run `Hd` simply stops at a term whose head is not `S`.
+  too, and the head run `Hd` stops at a term whose head is not `S` or that is a weak head normal form.
 * `halts_complete`: every `SemiDec` set many-one reduces to `Halts` (by re-encoding, `Requote.requote`).
 * `fire_complete`: for a witnessing package, `Fire_ω` is `SemiDec` and every `SemiDec` set reduces to it
-  (`Σ⁰₁`-completeness in this model).
+  (`Σ⁰₁`-completeness in this model, read through the Church–Turing convention of `Univwild`).
 * `eternal_complete`: for a witnessing package, the eternal terms are the complement of a `SemiDec` set
   (`CoSemiDec`), every `CoSemiDec` set reduces to them, and they are not `SemiDec` (`Π⁰₁`-completeness in this
   model).

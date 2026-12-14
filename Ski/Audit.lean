@@ -14693,7 +14693,7 @@ open Ski.Audit
   Univwild.not_universal_of_certifiable
 -- FireSemidec: the upper bound for Univwild.  Fire_ω is SemiDec for every tree automaton (decidable alphabet) and
 -- letter, on all terms; Halts is SemiDec-complete by requoting; hence, for a witnessing package, Fire_ω is
--- Σ⁰₁-complete and eternity Π⁰₁-complete in this model.  The Halts → Fire direction is constructive (bounded descent).
+-- Σ⁰₁-complete and eternity Π⁰₁-complete in this model.  The soundness direction (the search halts → `Fire`) is constructive (bounded descent).
 #audit_clean
   FireSemidec.orb_of_hd
   FireSemidec.hd_of_orb

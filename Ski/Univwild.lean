@@ -31,7 +31,7 @@ enumerable and every sound certificate system for it misses some pure-S term", a
   reaches a weak head normal form.  Identifying these with Turing computability and recursive enumerability is the
   Church-Turing convention; it is a reading of the definitions, not a theorem of this file.
 * **The halting problem.**  `H = Halts`: instances are SKI terms, `I ∈ H` iff `I` reaches a weak head normal form.
-  It is `SemiDec` (`halts_semidec`); its `Σ⁰₁`-completeness is the classical theorem and is NOT formalised: not
+  It is `SemiDec` (`halts_semidec`); its `Σ⁰₁`-completeness is the classical theorem and is NOT formalised (the in-model analogue, every `SemiDec` set reduces to `Halts`, is `FireSemidec.halts_complete`): not
   used by these theorems (only `co_halts_not_semidec` is); carrying the contrapositive to packages over another
   `Σ⁰₁`-complete `H′` needs a `Computable` many-one reduction from `Halts` to `H′`, which is not formalised.
 * **Package.**  A total `Computable` encoder `e` from instances to closed pure-S terms, a rational observer `ω` and a letter
