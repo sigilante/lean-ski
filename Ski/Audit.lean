@@ -15605,7 +15605,7 @@ open Ski.Audit
   PassengerTouch.dec_unreached
   PassengerTouch.dprime_unreached
 
--- OrbitArith: arithmetic of certified orbits (per MCert): counter value affine in the cycle number with period-len offsets (nAt_closed), head steps quadratic on each residue class (steps_closed, two_stepsAt), degree one / no superlinear counter growth in rounds, graph and range by linear arithmetic with residues, step times not affine (steps_second_diff, steps_not_affine); instances c21, c32, c36, LinearCerts.c09
+-- OrbitArith: arithmetic of certified orbits (per MCert): counter value affine in the cycle number with period-len offsets (nAt_closed), head steps quadratic on each residue class (steps_closed, two_stepsAt), degree one / no superlinear counter growth in rounds, graph and range by linear arithmetic with residues, step times not affine (steps_second_diff, steps_not_affine); polarization (ret_add, mul_def, sq_def: multiplication from return times and addition, observer-level); step-time set has no infinite arithmetic progression and is not ultimately periodic (no_progression, not_ultimately_periodic); instances c21, c32, c36, LinearCerts.c09
 #audit_clean
   OrbitArith.sum
   OrbitArith.tri
@@ -15631,9 +15631,11 @@ open Ski.Audit
   OrbitArith.R_mod
   OrbitArith.R_mul_add
   OrbitArith.off_closed
+  OrbitArith.off_add_len
   OrbitArith.off_mono
   OrbitArith.blk_len
   OrbitArith.cY_le
+  OrbitArith.len_pos_of_ok
   OrbitArith.nxt_eq
   OrbitArith.nAt_eq
   OrbitArith.cnt_snoc
@@ -15670,6 +15672,22 @@ open Ski.Audit
   OrbitArith.stepsAt_second_diff
   OrbitArith.steps_second_diff
   OrbitArith.steps_not_affine
+  OrbitArith.ret
+  OrbitArith.tri_add
+  OrbitArith.ret_eq
+  OrbitArith.ret_add
+  OrbitArith.mul_def
+  OrbitArith.mul_def_ex
+  OrbitArith.sq_def
+  OrbitArith.steps_lt_succ
+  OrbitArith.steps_mono
+  OrbitArith.lt_of_steps_lt
+  OrbitArith.stepsAt_succ
+  OrbitArith.cycle_gap
+  OrbitArith.progression_rounds
+  OrbitArith.no_progression
+  OrbitArith.periodic_progression
+  OrbitArith.not_ultimately_periodic
   OrbitArith.ok_of_check
   OrbitArith.ok_of_checkPath
   OrbitArith.orbit_closed
@@ -15683,3 +15701,4 @@ open Ski.Audit
   OrbitArith.coeff09
   OrbitArith.arith09
   OrbitArith.not_affine_instances
+  OrbitArith.no_progression_instances

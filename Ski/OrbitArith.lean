@@ -10,7 +10,8 @@ the counter value `c.nAt r`, and the head-step count `c.steps r` at the start of
 
 COEFFICIENTS (all finite sums over the certificate's numeric fields; `sum f k = f 0 + … + f (k - 1)`):
 * `inc c j  = yb j - cY (j + 1)`                             (counter increment of round `j`);
-* `off c i  = Σ_{j<i} inc c j`                               (offset inside a cycle; `off c L = D`, `drift_eq`);
+* `off c i  = Σ_{j<i} inc c j`                               (offset after `i` rounds; `off c L = D`, `drift_eq`;
+  NOT periodic: `off c (i + L) = off c i + off c L`, `off_add_len`; the increments `inc` are, `inc_add_len`);
 * `blk c i  = Σ_{j<i} blockLen (j + 1)`                      (`blk c L` = the sum of all block lengths, `blk_len`);
 * `cost c n j = frameLen j + blockLen (j + 1) * (n + off c j + ga j)`;
 * `base c i = Σ_{j<i} cost c 0 j`;
@@ -18,7 +19,7 @@ COEFFICIENTS (all finite sums over the certificate's numeric fields; `sum f k = 
 
 PROVED, for every `c` whose phases pass their tests (`h : ∀ i, c.phaseOk i = true`; this follows from `check`,
 `ok_of_check`, `ok_of_checkPath`):
-* `nAt_closed`:   `c.nAt (q * L + i) = c.n0 + q * D + off c i` (affine in `q`, offsets of period `L`);
+* `nAt_closed`:   `c.nAt (q * L + i) = c.n0 + q * D + off c i` (affine in `q`; the offset depends only on `i`, and for `i < L` takes one of `L` values);
   `nAt_divmod`:   `c.nAt r = c.n0 + r / L * D + off c (r % L)`;
 * `steps_closed`: `c.steps (q * L + i) = stepsAt c q i`, where
   `stepsAt c q i = trLen + q * (base c L + blk c L * n0) + blk c L * (D * tri q) + base c i + blk c i * (n0 + q * D)`;
@@ -26,7 +27,7 @@ PROVED, for every `c` whose phases pass their tests (`h : ∀ i, c.phaseOk i = t
   the coefficient of `q²` in `steps` is `blk c L * D / 2`;
 * `lenK_closed`:  one cycle from parameter `n` takes `base c L + blk c L * n` head steps (`k = L`);
 * degree 1: `degree_one` (`c.nAt (r + L) = c.nAt r + D` and `c.R (r + L) = c.R r`), `nAt_le_linear`
-  (`c.nAt r ≤ c.n0 + (r + 1) * D`, needs `0 < L`), and `no_superlinear`, which needs NO hypothesis: for every
+  (`c.nAt r ≤ c.n0 + (r + 1) * D`; `0 < L` follows from the phase tests, `len_pos_of_ok`), and `no_superlinear`, which needs NO hypothesis: for every
   `MCert` there are `a b` with `c.nAt r ≤ a + b * r` for all `r`;
 * definability in round coordinates, by linear arithmetic with residues: `nAt_graph`, `nAt_graph_qf` (the graph
   of `r ↦ c.nAt r`), `nAt_range` (the set of counter values), `phase_rounds` with `R_mod` (the rounds with phase
@@ -35,6 +36,14 @@ PROVED, for every `c` whose phases pass their tests (`h : ∀ i, c.phaseOk i = t
   (`c.steps (r + 2 * L) + c.steps r = 2 * c.steps (r + L) + blk c L * D`) and `steps_not_affine` (if
   `0 < blk c L * D`, the times `c.steps (q * L)` of the returns to phase 0 are not `a + b * q`), whereas the
   counter values there are `c.n0 + q * D` (`nAt_cycle`);
+* polarization (OBSERVER-LEVEL definability; `ret c q = c.steps (q * L)` is the time of the `q`-th return to
+  phase 0): `ret_add` (`ret c (x + y) + ret c 0 = ret c x + ret c y + blk c L * D * (x * y)`), and, if
+  `0 < blk c L * D`, `mul_def` (`z = x * y ↔ ret c (x + y) + ret c z + ret c 1 = ret c x + ret c y + ret c (z + 1)`),
+  `mul_def_ex` (the same with a witness, `∃ w, …`), `sq_def` (`y := x`).  The right sides use only `+`, `=`, the
+  numerals 0 and 1, and `ret c`;
+* the step-time set `S = {c.steps r}` contains no infinite arithmetic progression when `0 < blk c L * D`
+  (`no_progression`), hence is not ultimately periodic (`not_ultimately_periodic`); from `cycle_gap`
+  (`c.steps r + blk c L * D * (r / L) ≤ c.steps (r + L)`) and strict monotonicity of `c.steps`;
 * `orbit_closed`: for a checked certificate the head run of `t` reaches, after exactly `stepsAt c q i` steps,
   the round state of phase `i` with parameter `c.n0 + q * D + off c i`.
 INSTANCES (`decide` for the coefficients): `MultiCert.c21`, `c32`, `c36` (two phases, drift 1; cycle lengths
@@ -46,11 +55,20 @@ NOT CLAIMED.
   Nothing is claimed about a census class, about terms without a certificate, or about universality.
 * "Presburger-definable" is used only for what is proved here: the graph of `r ↦ c.nAt r`, the set of its values,
   and the set of rounds with a given phase INDEX `r % L` are given by the displayed formulas (linear arithmetic
-  with a fixed modulus `L`).  The phase index is the position in the certificate's list; two positions may carry
+  with a fixed modulus `L`).  The formulas contain `off c (r % L)` or `off c i` with `i < L`: to read them as
+  Presburger formulas one replaces that term by the finite disjunction over the `L` residues, with the `L`
+  numerals `off c 0, …, off c (L - 1)`.  That expansion is NOT formalized here (no syntax of Presburger formulas
+  is defined); what is proved is the displayed equivalences.  The phase index is the position in the certificate's list; two positions may carry
   equal phases, and no claim is made about when two round states are equal as terms.
-* The step-time set is NOT shown Presburger-definable, and is not claimed to be undefinable either: it is shown
-  to be the image of `L` quadratic polynomials, and its `L`-spaced subsequence is shown not affine when
-  `0 < blk c L * D`.
+* "Not semilinear" for the step-time set `S` is proved in this form only: `S` contains no infinite arithmetic
+  progression, and `S` is not ultimately periodic (both under `0 < blk c L * D`).  Every infinite semilinear
+  (= ultimately periodic) subset of `Nat` contains an infinite arithmetic progression, and `S` is infinite, so
+  these imply that `S` is not semilinear; that last implication, and semilinear sets themselves, are NOT
+  formalized.  Gaps between CONSECUTIVE step times are not claimed to grow (a phase with `blockLen = 0` gives a
+  constant gap once per cycle); `cycle_gap` is about `L` rounds.
+* `mul_def` and `sq_def` are statements about the function `ret c : Nat → Nat` and addition.  They do NOT say that
+  the certified term, or any term, computes products, tests a counter for zero, or is universal; and they give no
+  undecidability statement (none is formalized) for any theory.
 * Nothing is said about the rotating entry and the rest (`stateAt`), which grow with the run.
 * The bound in `no_superlinear` is a bound on the parameter of THIS certificate format (one counter, increments
   independent of the counter); it is not a statement about certificate formats with several counters.
@@ -185,6 +203,12 @@ theorem R_mul_add (q i : Nat) : c.R (q * c.len + i) = c.R i := by
 theorem off_closed (q i : Nat) : off c (q * c.len + i) = q * off c c.len + off c i :=
   sum_periodic (inc_add_len c) q i
 
+/-- The offsets are NOT periodic: one more cycle adds the cycle offset (the increments `inc` are periodic). -/
+theorem off_add_len (i : Nat) : off c (i + c.len) = off c i + off c c.len := by
+  have := off_closed c 1 i
+  rw [Nat.one_mul, Nat.one_mul, Nat.add_comm c.len i] at this
+  rw [this]; omega
+
 theorem off_mono {i k : Nat} (h : i ≤ k) : off c i ≤ off c k := sum_mono _ h
 
 /-- `blk c len` is the sum of the block lengths of all phases. -/
@@ -197,6 +221,20 @@ theorem cY_le (h : ∀ i, c.phaseOk i = true) (i : Nat) : (c.ph (i + 1)).cY ≤ 
   have := h i
   simp only [phaseOk, Bool.and_eq_true, decide_eq_true_eq] at this
   exact this.2
+
+/-- The phase tests force a nonempty phase list: with no phases every `ph i` is the default phase, whose
+`frameLen` is 0, against the test `0 < frameLen`. -/
+theorem len_pos_of_ok (h : ∀ i, c.phaseOk i = true) : 0 < c.len := by
+  cases Nat.eq_zero_or_pos c.len with
+  | inr hL => exact hL
+  | inl h0 =>
+    have hp : c.phases = [] := List.eq_nil_of_length_eq_zero h0
+    have hph : c.ph 0 = default := by simp only [ph, hp]; rfl
+    have := h 0
+    simp only [phaseOk, Bool.and_eq_true, decide_eq_true_eq] at this
+    have hf := this.1.2
+    rw [hph] at hf
+    exact absurd hf (Nat.lt_irrefl 0)
 
 theorem nxt_eq (h : ∀ i, c.phaseOk i = true) (i n : Nat) : c.nxt i n = n + inc c i := by
   have := cY_le c h i
@@ -349,9 +387,10 @@ theorem nAt_succ (h : ∀ i, c.phaseOk i = true) (r : Nat) :
   ⟨nxt_eq c h r _, inc_add_len c r⟩
 
 /-- **Linear bound**: the counter grows at most by the drift per round (in fact per cycle). -/
-theorem nAt_le_linear (h : ∀ i, c.phaseOk i = true) (hL : 0 < c.len) (r : Nat) :
+theorem nAt_le_linear (h : ∀ i, c.phaseOk i = true) (r : Nat) :
     c.n0 + r / c.len * c.drift ≤ c.nAt r ∧ c.nAt r ≤ c.n0 + (r / c.len + 1) * c.drift ∧
       c.nAt r ≤ c.n0 + (r + 1) * c.drift := by
+  have hL := len_pos_of_ok c h
   have e := nAt_divmod c h r
   have h1 : off c (r % c.len) ≤ c.drift := by
     rw [drift_eq c h]; exact off_mono c (Nat.le_of_lt (Nat.mod_lt _ hL))
@@ -393,8 +432,9 @@ theorem nAt_graph_qf (h : ∀ i, c.phaseOk i = true) (r n : Nat) :
   exact ⟨fun e => by omega, fun e => by omega⟩
 
 /-- **The graph of the counter** by linear arithmetic with residues. -/
-theorem nAt_graph (h : ∀ i, c.phaseOk i = true) (hL : 0 < c.len) (r n : Nat) :
+theorem nAt_graph (h : ∀ i, c.phaseOk i = true) (r n : Nat) :
     c.nAt r = n ↔ ∃ q i, r = q * c.len + i ∧ i < c.len ∧ n = c.n0 + off c i + q * c.drift := by
+  have hL := len_pos_of_ok c h
   constructor
   · intro e
     exact ⟨r / c.len, r % c.len, (Nat.div_add_mod' r c.len).symm, Nat.mod_lt _ hL, (nAt_graph_qf c h r n).1 e⟩
@@ -402,14 +442,14 @@ theorem nAt_graph (h : ∀ i, c.phaseOk i = true) (hL : 0 < c.len) (r n : Nat) :
     rw [nAt_closed c h]; omega
 
 /-- **The set of counter values** is a finite union of arithmetic progressions with common difference `drift`. -/
-theorem nAt_range (h : ∀ i, c.phaseOk i = true) (hL : 0 < c.len) (n : Nat) :
+theorem nAt_range (h : ∀ i, c.phaseOk i = true) (n : Nat) :
     (∃ r, c.nAt r = n) ↔ ∃ i q, i < c.len ∧ n = c.n0 + off c i + q * c.drift := by
   constructor
   · rintro ⟨r, e⟩
-    obtain ⟨q, i, _, hi, hn⟩ := (nAt_graph c h hL r n).1 e
+    obtain ⟨q, i, _, hi, hn⟩ := (nAt_graph c h r n).1 e
     exact ⟨i, q, hi, hn⟩
   · rintro ⟨i, q, hi, hn⟩
-    exact ⟨q * c.len + i, (nAt_graph c h hL _ n).2 ⟨q, i, rfl, hi, hn⟩⟩
+    exact ⟨q * c.len + i, (nAt_graph c h _ n).2 ⟨q, i, rfl, hi, hn⟩⟩
 
 /-- **The rounds with phase index `j`** are the arithmetic progression `j + len * ℕ`. -/
 theorem phase_rounds {j : Nat} (hj : j < c.len) (r : Nat) : r % c.len = j ↔ ∃ q, r = q * c.len + j := by
@@ -420,8 +460,9 @@ theorem phase_rounds {j : Nat} (hj : j < c.len) (r : Nat) : r % c.len = j ↔ �
     rw [Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hj]
 
 /-- **The graph of the step count**: on residue class `i`, the quadratic `stepsAt c · i`. -/
-theorem steps_graph (h : ∀ i, c.phaseOk i = true) (hL : 0 < c.len) (r t : Nat) :
+theorem steps_graph (h : ∀ i, c.phaseOk i = true) (r t : Nat) :
     c.steps r = t ↔ ∃ q i, r = q * c.len + i ∧ i < c.len ∧ t = stepsAt c q i := by
+  have hL := len_pos_of_ok c h
   constructor
   · intro e
     exact ⟨r / c.len, r % c.len, (Nat.div_add_mod' r c.len).symm, Nat.mod_lt _ hL,
@@ -430,14 +471,14 @@ theorem steps_graph (h : ∀ i, c.phaseOk i = true) (hL : 0 < c.len) (r t : Nat)
     exact steps_closed c h q i
 
 /-- **The set of step times** at which a round starts is the union of the images of `len` quadratics. -/
-theorem steps_image (h : ∀ i, c.phaseOk i = true) (hL : 0 < c.len) (t : Nat) :
+theorem steps_image (h : ∀ i, c.phaseOk i = true) (t : Nat) :
     (∃ r, c.steps r = t) ↔ ∃ i q, i < c.len ∧ t = stepsAt c q i := by
   constructor
   · rintro ⟨r, e⟩
-    obtain ⟨q, i, _, hi, ht⟩ := (steps_graph c h hL r t).1 e
+    obtain ⟨q, i, _, hi, ht⟩ := (steps_graph c h r t).1 e
     exact ⟨i, q, hi, ht⟩
   · rintro ⟨i, q, hi, ht⟩
-    exact ⟨q * c.len + i, (steps_graph c h hL _ t).2 ⟨q, i, rfl, hi, ht⟩⟩
+    exact ⟨q * c.len + i, (steps_graph c h _ t).2 ⟨q, i, rfl, hi, ht⟩⟩
 
 /-! ## Head-step coordinates are quadratic, not additive -/
 
@@ -476,6 +517,164 @@ theorem steps_not_affine (h : ∀ i, c.phaseOk i = true) (hpos : 0 < blk c c.len
   rw [Nat.one_mul] at h1
   rw [Nat.zero_add, Nat.zero_add, h0, h1, h2] at hd
   omega
+
+/-! ## Polarization: multiplication from the return-time function and addition
+
+OBSERVER-LEVEL definability.  `ret c q` is the head-step time of the `q`-th return to phase 0.  The theorems below
+say that the graph of multiplication on `Nat` is cut out by an equation between sums of values of `ret c`.  They
+are statements about the arithmetic of one function `Nat → Nat` read off a certificate; they do NOT say that the
+certified term, or any term, computes a product or tests anything. -/
+
+/-- The head-step time of the `q`-th return to phase 0. -/
+def ret (q : Nat) : Nat := c.steps (q * c.len)
+
+theorem tri_add (x : Nat) : ∀ y, tri (x + y) = tri x + tri y + x * y
+  | 0 => rfl
+  | y + 1 => by
+    show tri (x + y) + (x + y) = tri x + (tri y + y) + x * (y + 1)
+    rw [tri_add x y, Nat.mul_add, Nat.mul_one]; omega
+
+/-- The return times: constant, linear and triangular part. -/
+theorem ret_eq (h : ∀ i, c.phaseOk i = true) (q : Nat) :
+    ret c q = c.trLen + q * (base c c.len + blk c c.len * c.n0) + blk c c.len * c.drift * tri q := by
+  have e := steps_closed c h q 0
+  rw [Nat.add_zero] at e
+  rw [ret, e, stepsAt, Nat.mul_assoc]
+  show _ + 0 + 0 * _ = _
+  rw [Nat.zero_mul]; rfl
+
+/-- **Polarization identity**: the defect of additivity of the return times is the product, scaled by the
+second difference `blk c len * drift`. -/
+theorem ret_add (h : ∀ i, c.phaseOk i = true) (x y : Nat) :
+    ret c (x + y) + ret c 0 = ret c x + ret c y + blk c c.len * c.drift * (x * y) := by
+  have ex := ret_eq c h x
+  have ey := ret_eq c h y
+  have exy := ret_eq c h (x + y)
+  have e0 : ret c 0 = c.trLen := by rw [ret_eq c h, Nat.zero_mul]; rfl
+  rw [tri_add, Nat.add_mul, Nat.mul_add (blk c c.len * c.drift), Nat.mul_add (blk c c.len * c.drift)] at exy
+  rw [exy, ex, ey, e0]; omega
+
+/-- **Multiplication from the return times and addition** (quantifier-free; only `+`, `=`, the numeral 1 and
+`ret c`).  Needs a positive second difference `blk c len * drift`. -/
+theorem mul_def (h : ∀ i, c.phaseOk i = true) (hpos : 0 < blk c c.len * c.drift) (x y z : Nat) :
+    z = x * y ↔ ret c (x + y) + ret c z + ret c 1 = ret c x + ret c y + ret c (z + 1) := by
+  have h1 := ret_add c h x y
+  have h2 := ret_add c h z 1
+  rw [Nat.mul_one] at h2
+  constructor
+  · intro e
+    rw [← e] at h1
+    omega
+  · intro e
+    have : blk c c.len * c.drift * z = blk c c.len * c.drift * (x * y) := by omega
+    exact Nat.eq_of_mul_eq_mul_left hpos this
+
+/-- The same with an explicit witness `w` for the scaled product, in the shape `∃ …`. -/
+theorem mul_def_ex (h : ∀ i, c.phaseOk i = true) (hpos : 0 < blk c c.len * c.drift) (x y z : Nat) :
+    z = x * y ↔ ∃ w, ret c (z + 1) + ret c 0 = ret c z + ret c 1 + w ∧
+      ret c (x + y) + ret c 0 = ret c x + ret c y + w := by
+  have h1 := ret_add c h x y
+  have h2 := ret_add c h z 1
+  rw [Nat.mul_one] at h2
+  constructor
+  · intro e
+    rw [← e] at h1
+    exact ⟨_, h2, h1⟩
+  · rintro ⟨w, e2, e1⟩
+    have : blk c c.len * c.drift * z = blk c c.len * c.drift * (x * y) := by omega
+    exact Nat.eq_of_mul_eq_mul_left hpos this
+
+/-- **Squaring from the return times and addition.** -/
+theorem sq_def (h : ∀ i, c.phaseOk i = true) (hpos : 0 < blk c c.len * c.drift) (x z : Nat) :
+    z = x * x ↔ ret c (x + x) + ret c z + ret c 1 = ret c x + ret c x + ret c (z + 1) :=
+  mul_def c h hpos x x z
+
+/-! ## The step-time set contains no infinite arithmetic progression
+
+The gap argument, in cycle form.  Consecutive step times need not have growing gaps (a phase with `blockLen = 0`
+gives a constant gap once per cycle), but `len` consecutive ones span a growing interval (`cycle_gap`). -/
+
+theorem steps_lt_succ (h : ∀ i, c.phaseOk i = true) (r : Nat) : c.steps r < c.steps (r + 1) := by
+  have hf : 0 < (c.ph r).frameLen := by
+    have := h r; simp only [phaseOk, Bool.and_eq_true, decide_eq_true_eq] at this; exact this.1.2
+  show c.steps r < c.steps r + c.phaseLen r (c.nAt r)
+  simp only [phaseLen]; omega
+
+theorem steps_mono (h : ∀ i, c.phaseOk i = true) {a b : Nat} (hab : a ≤ b) : c.steps a ≤ c.steps b := by
+  induction hab with
+  | refl => exact Nat.le_refl _
+  | step _ ih => exact Nat.le_trans ih (Nat.le_of_lt (steps_lt_succ c h _))
+
+/-- The step count is strictly increasing, so it reflects the order. -/
+theorem lt_of_steps_lt (h : ∀ i, c.phaseOk i = true) {a b : Nat} (hs : c.steps a < c.steps b) : a < b := by
+  cases Nat.lt_or_ge a b with
+  | inl hlt => exact hlt
+  | inr hge => exact absurd (steps_mono c h hge) (Nat.not_le_of_gt hs)
+
+theorem stepsAt_succ (q i : Nat) :
+    stepsAt c (q + 1) i =
+      stepsAt c q i + (base c c.len + blk c c.len * c.n0) + blk c c.len * (c.drift * q) + blk c i * c.drift := by
+  simp only [stepsAt]
+  show c.trLen + (q + 1) * (base c c.len + blk c c.len * c.n0) + blk c c.len * (c.drift * (tri q + q)) +
+      base c i + blk c i * (c.n0 + (q + 1) * c.drift) = _
+  simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul]
+  omega
+
+/-- **Cycle gap**: `len` rounds after round `r` take at least `blk c len * drift * (r / len)` head steps. -/
+theorem cycle_gap (h : ∀ i, c.phaseOk i = true) (r : Nat) :
+    c.steps r + blk c c.len * c.drift * (r / c.len) ≤ c.steps (r + c.len) := by
+  have e0 := Nat.div_add_mod' r c.len
+  have e1 : r + c.len = (r / c.len + 1) * c.len + r % c.len := by rw [Nat.add_mul, Nat.one_mul]; omega
+  rw [e1, steps_closed c h, steps_divmod c h r, stepsAt_succ, Nat.mul_assoc]
+  omega
+
+/-- Along an arithmetic progression inside the step-time set, the rounds advance at least as fast as the index. -/
+theorem progression_rounds (h : ∀ i, c.phaseOk i = true) {a p : Nat} (hp : 0 < p)
+    (H : ∀ k, ∃ r, c.steps r = a + p * k) {r0 k0 : Nat} (h0 : c.steps r0 = a + p * k0) :
+    ∀ j, ∃ r, c.steps r = a + p * (k0 + j) ∧ r0 + j ≤ r
+  | 0 => ⟨r0, h0, Nat.le_refl _⟩
+  | j + 1 => by
+    obtain ⟨r, hr, hle⟩ := progression_rounds h hp H h0 j
+    obtain ⟨r', hr'⟩ := H (k0 + (j + 1))
+    have hlt : c.steps r < c.steps r' := by
+      rw [hr, hr', show k0 + (j + 1) = k0 + j + 1 from rfl, Nat.mul_succ]; omega
+    have := lt_of_steps_lt c h hlt
+    exact ⟨r', hr', by omega⟩
+
+/-- **No infinite arithmetic progression.**  If some block has positive length and the drift is positive, the set
+of head-step times at which a round starts contains no infinite arithmetic progression `a, a + p, a + 2 p, …`
+(`0 < p`). -/
+theorem no_progression (h : ∀ i, c.phaseOk i = true) (hpos : 0 < blk c c.len * c.drift) :
+    ¬ ∃ a p, 0 < p ∧ ∀ k, ∃ r, c.steps r = a + p * k := by
+  rintro ⟨a, p, hp, H⟩
+  have hL := len_pos_of_ok c h
+  obtain ⟨r0, h0⟩ := H 0
+  obtain ⟨r1, h1, hle1⟩ := progression_rounds c h hp H h0 ((p * c.len + 1) * c.len)
+  obtain ⟨r2, h2, hle2⟩ := progression_rounds c h hp H h1 c.len
+  have hq : p * c.len + 1 ≤ r1 / c.len := (Nat.le_div_iff_mul_le hL).2 (by omega)
+  have hg := cycle_gap c h r1
+  have hm := steps_mono c h hle2
+  have hbig : p * c.len + 1 ≤ blk c c.len * c.drift * (r1 / c.len) :=
+    Nat.le_trans hq (Nat.le_mul_of_pos_left _ hpos)
+  rw [Nat.mul_add] at h2
+  omega
+
+/-- A set closed under `+ p` above `N` contains a progression of difference `p`. -/
+theorem periodic_progression (h : ∀ i, c.phaseOk i = true) {N p : Nat}
+    (H : ∀ t, N ≤ t → ((∃ r, c.steps r = t) ↔ ∃ r, c.steps r = t + p)) :
+    ∀ k, ∃ r, c.steps r = c.steps N + p * k
+  | 0 => ⟨N, rfl⟩
+  | k + 1 => by
+    have hN : N ≤ c.steps N + p * k := Nat.le_trans (steps_ge h N) (Nat.le_add_right _ _)
+    obtain ⟨r, hr⟩ := (H _ hN).1 (periodic_progression h H k)
+    exact ⟨r, by rw [hr, Nat.mul_succ, Nat.add_assoc]⟩
+
+/-- **The step-time set is not ultimately periodic** (same hypotheses): there are no threshold `N` and period
+`p > 0` with `t ∈ S ↔ t + p ∈ S` for all `t ≥ N`, where `S = {c.steps r}`.  Only the direction `→` is used. -/
+theorem not_ultimately_periodic (h : ∀ i, c.phaseOk i = true) (hpos : 0 < blk c c.len * c.drift) :
+    ¬ ∃ N p, 0 < p ∧ ∀ t, N ≤ t → ((∃ r, c.steps r = t) ↔ ∃ r, c.steps r = t + p) := by
+  rintro ⟨N, p, hp, H⟩
+  exact no_progression c h hpos ⟨c.steps N, p, hp, periodic_progression c h H⟩
 
 /-! ## The run in closed form -/
 
@@ -645,5 +844,15 @@ theorem not_affine_instances :
    steps_not_affine c32 (ok_of_checkPath c32 check32).2 (by decide),
    steps_not_affine c36 (ok_of_checkPath c36 check36).2 (by decide),
    steps_not_affine LinearCerts.c09 (ok_of_checkPath LinearCerts.c09 LinearCerts.check09).2 (by decide)⟩
+
+/-- In the four instances the step-time set contains no infinite arithmetic progression. -/
+theorem no_progression_instances :
+    (¬ ∃ a p, 0 < p ∧ ∀ k, ∃ r, c21.steps r = a + p * k) ∧ (¬ ∃ a p, 0 < p ∧ ∀ k, ∃ r, c32.steps r = a + p * k) ∧
+    (¬ ∃ a p, 0 < p ∧ ∀ k, ∃ r, c36.steps r = a + p * k) ∧
+    (¬ ∃ a p, 0 < p ∧ ∀ k, ∃ r, LinearCerts.c09.steps r = a + p * k) :=
+  ⟨no_progression c21 (ok_of_checkPath c21 check21).2 (by decide),
+   no_progression c32 (ok_of_checkPath c32 check32).2 (by decide),
+   no_progression c36 (ok_of_checkPath c36 check36).2 (by decide),
+   no_progression LinearCerts.c09 (ok_of_checkPath LinearCerts.c09 LinearCerts.check09).2 (by decide)⟩
 
 end OrbitArith
