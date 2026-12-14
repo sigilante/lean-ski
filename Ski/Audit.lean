@@ -517,6 +517,7 @@ import Ski.FinBT
 import Ski.SimGroup
 import Ski.SimFront
 import Ski.Univwild
+import Ski.FireSemidec
 
 /-!
 # The audit manifest — build-enforced
@@ -14678,7 +14679,7 @@ open Ski.Audit
 
 -- Univwild: universality forces uncertifiable terms, at fixed conventions (head run Hd, rational observer = TreeAut,
 -- computability and r.e. = SKI-definable on quoteT codes, H = halting to whnf).  No hypotheses beyond the definitions;
--- Fire_ω ∈ Σ⁰₁ is not formalised and not used.  Both directions of the universality question remain open.
+-- Fire_ω ∈ Σ⁰₁ is not used here (it is proved in FireSemidec).  Both directions of the universality question remain open.
 #audit_clean
   Univwild.whnf_wsteps
   Univwild.halts_iff
@@ -14692,6 +14693,43 @@ open Ski.Audit
   Univwild.eternal_not_semidec
   Univwild.pure_eternal_not_semidec
   Univwild.not_universal_of_certifiable
+-- FireSemidec: the upper bound for Univwild.  Fire_ω is SemiDec for every tree automaton (decidable alphabet) and
+-- letter, on all terms; Halts is SemiDec-complete by requoting; hence, for a witnessing package, Fire_ω is
+-- Σ⁰₁-complete and eternity Π⁰₁-complete in this model.  The soundness direction (the search halts → `Fire`) is constructive (bounded descent).
+#audit_clean
+  FireSemidec.orb_of_hd
+  FireSemidec.hd_of_orb
+  FireSemidec.fire_iff
+  FireSemidec.kpow_spec
+  FireSemidec.kn_spec
+  FireSemidec.sel_split
+  FireSemidec.sel_spec
+  FireSemidec.sel_ofFn
+  FireSemidec.lamR_spec
+  FireSemidec.lamT_spec
+  FireSemidec.fanR_spec
+  FireSemidec.fanT_spec
+  FireSemidec.appTC_spec
+  FireSemidec.evA_unroll
+  FireSemidec.evA_case
+  FireSemidec.evA_spec
+  FireSemidec.obsC_spec
+  FireSemidec.hdC_unroll
+  FireSemidec.hdC_case
+  FireSemidec.hdC_spec
+  FireSemidec.nxtC_spec
+  FireSemidec.srT_unroll
+  FireSemidec.srT_case
+  FireSemidec.srT_fire
+  FireSemidec.srT_pass
+  FireSemidec.srT_complete
+  FireSemidec.sr_sound
+  FireSemidec.fire_semidec
+  FireSemidec.manyOne_trans
+  FireSemidec.halts_complete
+  FireSemidec.fire_complete
+  FireSemidec.eternal_co_semidec
+  FireSemidec.eternal_complete
 -- SpineLift: an endless head run at a node below weak head normal forms means the whole term has no normal form
 #audit_clean
   SpineLift.wstep_S1
