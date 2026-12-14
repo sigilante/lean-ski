@@ -456,6 +456,7 @@ import Ski.FetchLoop
 import Ski.Adjacency
 import Ski.ReturnLaw
 import Ski.ArrNotRegular
+import Ski.SpineLift
 import Ski.Rebase
 import Ski.SlotLaw
 import Ski.SlotRound
@@ -14726,3 +14727,36 @@ open Ski.Audit
   RoundCert.Ex.steps_succ_ex
   RoundCert.Ex.steps_ex
   RoundCert.Ex.endless_ex
+-- SpineLift: an endless head run at a node below weak head normal forms means the whole term has no normal form
+#audit_clean
+  SpineLift.wstep_S1
+  SpineLift.wstep_K1
+  SpineLift.wstep_S2
+  SpineLift.wsteps_S1
+  SpineLift.wsteps_K1
+  SpineLift.wsteps_S2
+  SpineLift.normal_left
+  SpineLift.normal_right
+  SpineLift.Child
+  SpineLift.Below
+  SpineLift.Child.normalizing
+  SpineLift.normalizing_steps
+  SpineLift.normalizing_below
+  SpineLift.endless_step
+  SpineLift.endless_not_whnf
+  SpineLift.endless_not_steps
+  SpineLift.normal_whnf
+  SpineLift.not_normalizing_endless
+  SpineLift.lift
+  SpineLift.no_normal_reduct
+  SpineLift.child?
+  SpineLift.child?_sound
+  SpineLift.follow
+  SpineLift.follow_sound
+  SpineLift.checkPath
+  SpineLift.checkPath_sound
+  SpineLift.botB
+  SpineLift.botB_endless
+  SpineLift.census
+  SpineLift.census_check
+  SpineLift.census_no_nf
