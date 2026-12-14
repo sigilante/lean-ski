@@ -367,6 +367,138 @@ import Ski.PureSBasics
 import Ski.SmallestDivergent
 import Ski.FireSkip
 import Ski.ParityReader
+import Ski.ParitySwitch
+import Ski.ParityLoad
+import Ski.ParityStack
+import Ski.Fold
+import Ski.Unit
+import Ski.TransferLoop
+import Ski.NoLetter
+import Ski.Successor
+import Ski.AddrStack
+import Ski.SteeredLoop
+import Ski.Race
+import Ski.Divide
+import Ski.HeadTypes
+import Ski.SlotToll
+import Ski.Forget
+import Ski.SelfCount
+import Ski.DoubleLetter
+import Ski.RaceRound
+import Ski.OpenLetter
+import Ski.SelfWrite
+import Ski.Travel
+import Ski.OneStack
+import Ski.Register
+import Ski.EvenOdd
+import Ski.RegisterReads
+import Ski.ReturnBase
+import Ski.RightRank
+import Ski.BranchReturn
+import Ski.TwoSides
+import Ski.OwnRacer
+import Ski.OneUnknown
+import Ski.Nesting
+import Ski.SelfStop
+import Ski.CodedLetter
+import Ski.SameCopy
+import Ski.PushPop
+import Ski.OldestFirst
+import Ski.ReadReturn
+import Ski.Launch
+import Ski.TruePop
+import Ski.StackStop
+import Ski.StackTable
+import Ski.TableStrength
+import Ski.StateRead
+import Ski.OneStackCollatz
+import Ski.MuPair
+import Ski.FirstReader
+import Ski.LastingPair
+import Ski.EndOfPass
+import Ski.CarriedNumber
+import Ski.ReusedLoop
+import Ski.TwoStateLoop
+import Ski.Subtract
+import Ski.CounterTransfer
+import Ski.TakeUnits
+import Ski.PausedCounter
+import Ski.NoFlip
+import Ski.MonoRank
+import Ski.GrowthWall
+import Ski.EntryCalc
+import Ski.UnitShapes
+import Ski.UnitMaker
+import Ski.NoUnitSharp
+import Ski.UpDown
+import Ski.WalkExit
+import Ski.UpThenDown
+import Ski.ReRead
+import Ski.ReRead2
+import Ski.ReReadText
+import Ski.WriteLaw
+import Ski.GateLaw
+import Ski.KeepWalk
+import Ski.OrderLaw
+import Ski.WalkWrite
+import Ski.JoinLoop
+import Ski.JoinText
+import Ski.ReaderCompare
+import Ski.WriteCompare
+import Ski.MoveParts
+import Ski.MoveLoop
+import Ski.StallLaw
+import Ski.FirstArrival
+import Ski.MoveStep
+import Ski.MoveData
+import Ski.TriDec
+import Ski.FetchLoop
+import Ski.Adjacency
+import Ski.ReturnLaw
+import Ski.ArrNotRegular
+import Ski.Rebase
+import Ski.SlotLaw
+import Ski.SlotRound
+import Ski.SlotParts
+import Ski.Predecessor
+import Ski.Taint
+import Ski.NoWriter
+import Ski.FreeRound
+import Ski.NoQuine
+import Ski.FirstTouch
+import Ski.PassiveNoGo
+import Ski.CopyRegress
+import Ski.Koopman
+import Ski.Eden
+import Ski.PackageBody
+import Ski.SpineQueue
+import Ski.ForLoop
+import Ski.WordReader
+import Ski.SelectorReader
+import Ski.WordLoop
+import Ski.Token
+import Ski.ArrivalTime
+import Ski.SweepTypes
+import Ski.TokenLaws
+import Ski.BorrowCounter
+import Ski.CompactCounter
+import Ski.FirstCall
+import Ski.Routes
+import Ski.Seal
+import Ski.SealClosed
+import Ski.SealLayouts
+import Ski.TwoStones
+import Ski.TwoMark
+import Ski.OneStone
+import Ski.CcHalve
+import Ski.ValueLaw
+import Ski.Firing
+import Ski.StateCounter
+import Ski.Halve
+import Ski.Handover
+import Ski.NoGrowth
+import Ski.Invisible
+import Ski.Horizon
 import Ski.WriteOnlyMono
 import Ski.BareLookahead
 import Ski.BareShift
@@ -2370,6 +2502,174 @@ open Ski.Audit
 /-- info: 'ParityReader.parity_reader_hr' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ParityReader.parity_reader_hr
 
+-- UNIV-P4-FEEDBACK §22-23: the blocks keep / flip / clear are a programmable bit for the parity reader, for every program; five patterns, 15 transitions, 3 first blocks
+#audit_clean
+  ParitySwitch.β ParitySwitch.Q ParitySwitch.Op ParitySwitch.blk ParitySwitch.prog ParitySwitch.act ParitySwitch.bitFrom ParitySwitch.bit ParitySwitch.lastOp ParitySwitch.pure_β ParitySwitch.pure_Q ParitySwitch.pure_blk ParitySwitch.pure_prog ParitySwitch.p1 ParitySwitch.p3 ParitySwitch.p4 ParitySwitch.p3e ParitySwitch.w3 ParitySwitch.two ParitySwitch.K0 ParitySwitch.K1 ParitySwitch.C0 ParitySwitch.C1 ParitySwitch.E0 ParitySwitch.lt ParitySwitch.rt ParitySwitch.unK0 ParitySwitch.unK1 ParitySwitch.unC0 ParitySwitch.unC1 ParitySwitch.unE0 ParitySwitch.res ParitySwitch.K0_keep ParitySwitch.K0_flip ParitySwitch.K0_clear ParitySwitch.K1_keep ParitySwitch.K1_flip ParitySwitch.K1_clear ParitySwitch.C0_keep ParitySwitch.C0_flip ParitySwitch.C0_clear ParitySwitch.C1_keep ParitySwitch.C1_flip ParitySwitch.C1_clear ParitySwitch.E0_keep ParitySwitch.E0_flip ParitySwitch.E0_clear ParitySwitch.res1 ParitySwitch.first_keep ParitySwitch.first_flip ParitySwitch.first_clear ParitySwitch.St ParitySwitch.St_K0 ParitySwitch.St_K1 ParitySwitch.St_C0 ParitySwitch.St_C1 ParitySwitch.St_E0 ParitySwitch.lift ParitySwitch.trans ParitySwitch.trans_prog ParitySwitch.first ParitySwitch.state ParitySwitch.gap ParitySwitch.gap2 ParitySwitch.probes ParitySwitch.switch ParitySwitch.bitFrom_append ParitySwitch.bit_clear ParitySwitch.flips ParitySwitch.bitFrom_noclear ParitySwitch.bit_noclear ParitySwitch.bit_spec ParitySwitch.lastOp_snoc ParitySwitch.bit_keep ParitySwitch.switch_keep ParitySwitch.switch_hr ParitySwitch.switch_keep_hr
+
+/-- info: 'ParitySwitch.switch' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ParitySwitch.switch
+
+/-- info: 'ParitySwitch.switch_hr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParitySwitch.switch_hr
+
+/-- info: 'ParitySwitch.switch_keep_hr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParitySwitch.switch_keep_hr
+
+/-- info: 'ParitySwitch.bit_noclear' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParitySwitch.bit_noclear
+
+/-- info: 'ParitySwitch.bit_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParitySwitch.bit_spec
+
+-- UNIV-P4-FEEDBACK §33-40: store, wait, load for the parity reader; the load sets the bit of the switch; programs mixing keep / flip / clear and loads
+#audit_clean
+  ParityLoad.push ParityLoad.wait ParityLoad.load ParityLoad.store ParityLoad.storeGaps ParityLoad.code ParityLoad.waits ParityLoad.threes ParityLoad.pure_push ParityLoad.pure_wait ParityLoad.pure_load ParityLoad.pure_store ParityLoad.pure_waits ParityLoad.threes_sum ParityLoad.push_read ParityLoad.wait_read ParityLoad.wt ParityLoad.sub_wt ParityLoad.wt_wait ParityLoad.waits_read ParityLoad.sub_code ParityLoad.rA ParityLoad.rB ParityLoad.load_routes ParityLoad.load_hit ParityLoad.beta_first ParityLoad.loadGap ParityLoad.Loaded ParityLoad.load_read ParityLoad.bD ParityLoad.bB ParityLoad.beta_routes ParityLoad.store_false_β ParityLoad.store_read ParityLoad.slWord ParityLoad.slGaps ParityLoad.store_load ParityLoad.loaded_ne ParityLoad.ReadIn.two ParityLoad.ReadsW.two ParityLoad.Run.two ParityLoad.load_run ParityLoad.resT ParityLoad.resF ParityLoad.T_keep ParityLoad.T_flip ParityLoad.T_clear ParityLoad.F_keep ParityLoad.F_flip ParityLoad.F_clear ParityLoad.loaded_trans ParityLoad.load_sets ParityLoad.Ins ParityLoad.cells ParityLoad.mtape ParityLoad.mact ParityLoad.mbit ParityLoad.Holds ParityLoad.St.ne ParityLoad.holds_excl ParityLoad.ld_false ParityLoad.ld_true ParityLoad.Holds.ne ParityLoad.holds_op ParityLoad.holds_ins ParityLoad.holds_prog ParityLoad.mixed ParityLoad.mtape_append ParityLoad.mixed_keep ParityLoad.pure_slWord ParityLoad.pure_mtape ParityLoad.mixed_keep_hr ParityLoad.walk_one ParityLoad.hdS_wt ParityLoad.walk ParityLoad.bare_load
+
+/-- info: 'ParityLoad.load_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.load_run
+
+/-- info: 'ParityLoad.load_sets' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.load_sets
+
+/-- info: 'ParityLoad.mixed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.mixed
+
+/-- info: 'ParityLoad.mixed_keep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.mixed_keep
+
+/-- info: 'ParityLoad.mixed_keep_hr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.mixed_keep_hr
+
+/-- info: 'ParityLoad.bare_load' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityLoad.bare_load
+
+-- UNIV-P4-FEEDBACK §49-50: a stack of return addresses inside one argument of a head run; simulation with exact step counts and its converse (end K), 2^n turns, every program ends (sharp bound), bounded depth
+#audit_clean
+  ParityStack.Hd ParityStack.Hd.trans ParityStack.Hd.cast ParityStack.Hd.apps ParityStack.Hd.iter ParityStack.Hd.of_iter ParityStack.runH ParityStack.Hd.of_runH ParityStack.Ins ParityStack.tp ParityStack.cells ParityStack.tp_eq ParityStack.pure_cells ParityStack.Label ParityStack.Cfg ParityStack.Ev ParityStack.Step ParityStack.Exec ParityStack.Exec.append ParityStack.Step.det ParityStack.Exec.det ParityStack.Step.total ParityStack.layers ParityStack.At ParityStack.cost ParityStack.costs ParityStack.costs_append ParityStack.dd ParityStack.hd_push ParityStack.hd_wait ParityStack.hd_pop ParityStack.hd_exit ParityStack.sim_step ParityStack.sim ParityStack.full ParityStack.hd_base ParityStack.start ParityStack.reader_hd ParityStack.start_reader ParityStack.reader_empty ParityStack.tailOf ParityStack.loopOf ParityStack.waits_exec ParityStack.loop_exec ParityStack.loop_count ParityStack.loop_reader ParityStack.wts ParityStack.wt ParityStack.two_pos ParityStack.Step.wt_lt ParityStack.Exec.wt_le ParityStack.Exec.uniq ParityStack.ends ParityStack.terminates ParityStack.loop_len ParityStack.bound_sharp ParityStack.pushes ParityStack.Fits ParityStack.Step.fits ParityStack.Exec.fits ParityStack.depth ParityStack.reader_terminates ParityStack.sp ParityStack.sp_fold ParityStack.tpK_ne ParityStack.tp_inj ParityStack.layers_inj ParityStack.Sh ParityStack.At.sh ParityStack.At.inj ParityStack.no_sh ParityStack.lay_ne ParityStack.inside ParityStack.visits ParityStack.ambiguous ParityStack.Hd.refl ParityStack.Hd.step ParityStack.Ins.push ParityStack.Ins.run ParityStack.Ins.wait ParityStack.Step.push ParityStack.Step.wait ParityStack.Step.pop ParityStack.Step.exit ParityStack.Exec.nil ParityStack.Exec.cons ParityStack.Ev.push ParityStack.Ev.wait ParityStack.Ev.pop ParityStack.Ev.exit ParityStack.Cfg.mk ParityStack.Cfg.pc ParityStack.Cfg.stk
+
+/-- info: 'ParityStack.sim' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ParityStack.sim
+
+/-- info: 'ParityStack.start_reader' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.start_reader
+
+/-- info: 'ParityStack.loop_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.loop_count
+
+/-- info: 'ParityStack.loop_reader' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.loop_reader
+
+/-- info: 'ParityStack.terminates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.terminates
+
+/-- info: 'ParityStack.reader_terminates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.reader_terminates
+
+/-- info: 'ParityStack.At.inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ParityStack.At.inj
+
+/-- info: 'ParityStack.visits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.visits
+
+/-- info: 'ParityStack.Exec.uniq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.Exec.uniq
+
+/-- info: 'ParityStack.bound_sharp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.bound_sharp
+
+/-- info: 'ParityStack.depth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ParityStack.depth
+
+-- UNIV-P4-FEEDBACK §59: a finite state handed along a register of nested letters S (S t y); the state after n letters is n mod p, for every p
+#audit_clean
+  Fold.E Fold.node Fold.E_rule Fold.node_rule Fold.code Fold.handler
+  Fold.Letter Fold.hnd Fold.reg Fold.rst Fold.reg_eq Fold.next
+  Fold.cost Fold.run Fold.costs Fold.At Fold.hd_zero Fold.hd_succ
+  Fold.letter Fold.word Fold.start Fold.fold Fold.fold_K Fold.code_inj
+  Fold.pure_code Fold.sp_at Fold.At.state Fold.reg_inj Fold.not_first Fold.lab Fold.lab_inj
+  Fold.run_append Fold.costs_append Fold.next_lab Fold.mod_p Fold.mod_p_zero Fold.looks
+  Fold.costs_looks Fold.run_looks Fold.run_le Fold.looks_mod_p Fold.mod_p_cost Fold.fold_mod_p Fold.ones
+  Fold.two_letters Fold.parity Fold.pure_reg
+
+/-- info: 'Fold.fold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.fold
+
+/-- info: 'Fold.fold_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.fold_K
+
+/-- info: 'Fold.At.state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Fold.At.state
+
+/-- info: 'Fold.mod_p_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.mod_p_zero
+
+/-- info: 'Fold.mod_p_cost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.mod_p_cost
+
+/-- info: 'Fold.fold_mod_p' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.fold_mod_p
+
+/-- info: 'Fold.two_letters' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Fold.two_letters
+
+-- UNIV-P4-FEEDBACK §67: the unit S (S N g), a numeral with a running result; it builds a tape and starts the reader on it, with the switch and the mixed programs (first arrivals of K pinned); it builds a register of Fold and runs the automaton on it; a countdown
+#audit_clean
+  UnitNum.unit UnitNum.unit_rule UnitNum.num UnitNum.acc UnitNum.prev UnitNum.left UnitNum.left_length UnitNum.tape_snoc UnitNum.acc_eq UnitNum.prev_concat UnitNum.law UnitNum.law_replicate UnitNum.pure_num UnitNum.maker UnitNum.build UnitNum.pure_build UnitNum.start UnitNum.build_run UnitNum.build_read UnitNum.firstK_uniq UnitNum.firstK_of_hd UnitNum.build_K UnitNum.switch_unit_K UnitNum.switch_unit UnitNum.pure_mixed UnitNum.mixed_unit_K UnitNum.mixed_unit UnitNum.flips_replicate UnitNum.bit_flips UnitNum.flips_unit_K UnitNum.flips_unit UnitNum.hdS_form UnitNum.hd_prefix UnitNum.ambiguous_S UnitNum.unit_eq_node UnitNum.starter UnitNum.starter_rule UnitNum.makes UnitNum.makes_starts UnitNum.regCells UnitNum.regCells_length UnitNum.reg_tape UnitNum.regNum UnitNum.makes_reg UnitNum.fold_unit UnitNum.count_unit UnitNum.count_unit_K UnitNum.pure_starter UnitNum.pure_regCells UnitNum.pure_regNum UnitNum.downCells UnitNum.downCells_length UnitNum.down UnitNum.downs UnitNum.downNum UnitNum.down_unit UnitNum.down_unit_K UnitNum.pure_downCells UnitNum.pure_downNum
+
+/-- info: 'UnitNum.law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.law
+
+/-- info: 'UnitNum.start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.start
+
+/-- info: 'UnitNum.switch_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.switch_unit_K
+
+/-- info: 'UnitNum.switch_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.switch_unit
+
+/-- info: 'UnitNum.mixed_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.mixed_unit_K
+
+/-- info: 'UnitNum.mixed_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.mixed_unit
+
+/-- info: 'UnitNum.flips_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.flips_unit_K
+
+/-- info: 'UnitNum.flips_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.flips_unit
+
+/-- info: 'UnitNum.ambiguous_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.ambiguous_S
+
+/-- info: 'UnitNum.makes_reg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.makes_reg
+
+/-- info: 'UnitNum.fold_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.fold_unit
+
+/-- info: 'UnitNum.count_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.count_unit
+
+/-- info: 'UnitNum.count_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.count_unit_K
+
+/-- info: 'UnitNum.down_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.down_unit
+
+/-- info: 'UnitNum.down_unit_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitNum.down_unit_K
+-- Horizon: in the head reduction of x a b ρ, x closed pure S, a and b variables, ρ any terms, a variable at the head is a or b; no early stop if ρ is nonempty
+#audit_clean
+  Horizon.HStep Horizon.HSteps Horizon.hv Horizon.apps Horizon.apps_append Horizon.hv_apps Horizon.HStep.vstep Horizon.HStep.hv_none Horizon.step_under Horizon.no_step_two Horizon.step_list Horizon.closed_list Horizon.HV Horizon.Opn Horizon.HV.app Horizon.Opn.app Horizon.Opn.closed_app Horizon.Inv Horizon.HV.apps Horizon.inv_step Horizon.inv_steps Horizon.inv_start Horizon.horizon Horizon.horizon_ne Horizon.HStep.apps Horizon.step_of_three Horizon.horizon_total Horizon.third_after_open Horizon.first_occurs Horizon.second_occurs Horizon.HStep.S Horizon.HStep.left Horizon.HSteps.refl Horizon.HSteps.step Horizon.Opn.var Horizon.Opn.mix
+
+/-- info: 'Horizon.horizon' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Horizon.horizon
+
+/-- info: 'Horizon.horizon_total' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Horizon.horizon_total
+
 -- UNIV-P4-MONO (notes/UNIV-P4-MONO.md §2–§4, corrected statements): write-only monotonicity for pure S. Merged S-state invariant (Lemma Ω + FRONTIER + REGIME) preserved by every S-step; FIRST-HEAD (hnf head is x0 or x1); MONO 1–2; N-IND; bridge to head reduction on VTerm
 #audit_clean
   WriteOnlyMono.vhd WriteOnlyMono.vargs WriteOnlyMono.isOpen WriteOnlyMono.Below WriteOnlyMono.isApp WriteOnlyMono.opens WriteOnlyMono.vhd_app WriteOnlyMono.vhd_atom WriteOnlyMono.isOpen_of_vhd_var WriteOnlyMono.vhd_of_closed WriteOnlyMono.below_mono WriteOnlyMono.below_of_closed WriteOnlyMono.closed_of_below_zero WriteOnlyMono.below_vhd WriteOnlyMono.below_vargs WriteOnlyMono.closed_vargs WriteOnlyMono.vargs_ne_nil WriteOnlyMono.fold_vargs WriteOnlyMono.vhd_foldl WriteOnlyMono.vargs_foldl WriteOnlyMono.eq_S_of_vargs_nil WriteOnlyMono.opens_append WriteOnlyMono.opens_le_length WriteOnlyMono.opens_eq_zero WriteOnlyMono.opens_of_closed WriteOnlyMono.opens_vargs WriteOnlyMono.tail WriteOnlyMono.tail_cons WriteOnlyMono.tail_length WriteOnlyMono.tail_nil WriteOnlyMono.getElem?_tail WriteOnlyMono.getElem?_tail_of_le WriteOnlyMono.tail_split WriteOnlyMono.toNat_or_left WriteOnlyMono.open_of_opens_two WriteOnlyMono.sstep WriteOnlyMono.srun WriteOnlyMono.HeadStep WriteOnlyMono.IsP WriteOnlyMono.IsQ WriteOnlyMono.Regime WriteOnlyMono.InvAt WriteOnlyMono.Inv WriteOnlyMono.Good WriteOnlyMono.IsP.isOpen WriteOnlyMono.IsQ.isOpen WriteOnlyMono.invAt_len WriteOnlyMono.inv_step WriteOnlyMono.init_step WriteOnlyMono.good_step WriteOnlyMono.good_srun WriteOnlyMono.good_init WriteOnlyMono.good_len WriteOnlyMono.isPb WriteOnlyMono.isQb WriteOnlyMono.opens_eq_countP WriteOnlyMono.countP_split WriteOnlyMono.regime_exact WriteOnlyMono.reach_inv WriteOnlyMono.first_head_frame WriteOnlyMono.run_S WriteOnlyMono.mono_frame WriteOnlyMono.getElem?_tail_split WriteOnlyMono.positions WriteOnlyMono.sstep_append WriteOnlyMono.srun_append WriteOnlyMono.headStep_append_iff WriteOnlyMono.n_ind WriteOnlyMono.hstep WriteOnlyMono.viter WriteOnlyMono.hstep_sound WriteOnlyMono.viter_sound WriteOnlyMono.hstep_var WriteOnlyMono.hstep_foldl WriteOnlyMono.sfold WriteOnlyMono.bridge_sstep WriteOnlyMono.bridge_head WriteOnlyMono.run_terms WriteOnlyMono.frameTerm WriteOnlyMono.frameTerm_eq WriteOnlyMono.hnf_of_viter WriteOnlyMono.first_head WriteOnlyMono.mono WriteOnlyMono.mono_mf 
@@ -2786,3 +3086,11585 @@ open Ski.Audit
 #audit_clean SimGroup.lookup_mem SimGroup.mem_of_check SimGroup.grp_of_check
   SimGroup.desugars_of_check SimGroup.R_datum SimGroup.datum_run SimGroup.file_hypotheses
   SimGroup.evenOdd_groups SimGroup.evenOdd_desugars SimGroup.evenOdd_fixed
+
+-- UNIV-P4-FEEDBACK §75: a transfer loop: one fixed tape, the number m as data, m + 1 layers, exit with the result on top
+#audit_clean
+  TransferLoop.hdl
+  TransferLoop.dat
+  TransferLoop.res
+  TransferLoop.call
+  TransferLoop.dat_succ
+  TransferLoop.dat_zero
+  TransferLoop.transfer
+  TransferLoop.sz
+  TransferLoop.sz_pos
+  TransferLoop.ext
+  TransferLoop.sz_res
+  TransferLoop.ext_lt
+  TransferLoop.res_inj
+  TransferLoop.rd
+  TransferLoop.Calls
+  TransferLoop.Calls.hd
+  TransferLoop.Calls.append
+  TransferLoop.layer
+  TransferLoop.dats
+  TransferLoop.dats_length
+  TransferLoop.read_back
+  TransferLoop.ex
+  TransferLoop.tp
+  TransferLoop.tp_eq
+  TransferLoop.num
+  TransferLoop.out
+  TransferLoop.tp_transfer
+  TransferLoop.out_inj
+  TransferLoop.tp_K
+  TransferLoop.pure_dat
+  TransferLoop.pure_ex
+  TransferLoop.pure_rd
+  TransferLoop.pure_tp
+  TransferLoop.pure_tp_num
+
+/-- info: 'TransferLoop.transfer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.transfer
+
+/-- info: 'TransferLoop.res_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.res_inj
+
+/-- info: 'TransferLoop.read_back' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TransferLoop.read_back
+
+/-- info: 'TransferLoop.tp_transfer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.tp_transfer
+
+/-- info: 'TransferLoop.out_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.out_inj
+
+/-- info: 'TransferLoop.tp_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.tp_K
+
+-- UNIV-P4-FEEDBACK §75: entry at the data, first arrival at the exit; §76: no fixed letter before the rest is run
+#audit_clean TransferLoop.res' TransferLoop.direct TransferLoop.extra_call TransferLoop.arg1 TransferLoop.arg1_foldl TransferLoop.no_early TransferLoop.first_exit
+  NoLetter.Has
+  NoLetter.Word
+  NoLetter.Ok
+  NoLetter.word_no_step
+  NoLetter.has_step
+  NoLetter.ok_step
+  NoLetter.ok_of_not_has
+  NoLetter.onVars
+  NoLetter.ok_onVars
+  NoLetter.ok_steps
+  NoLetter.args_ok
+  NoLetter.no_letter
+  NoLetter.occS
+  NoLetter.occS_word
+  NoLetter.no_fixed_letter
+  NoLetter.handler
+
+/-- info: 'TransferLoop.direct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.direct
+
+/-- info: 'TransferLoop.first_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TransferLoop.first_exit
+
+/-- info: 'TransferLoop.extra_call' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TransferLoop.extra_call
+
+/-- info: 'NoLetter.ok_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.ok_steps
+
+/-- info: 'NoLetter.no_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.no_letter
+
+/-- info: 'NoLetter.no_fixed_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoLetter.no_fixed_letter
+
+-- UNIV-P4-FEEDBACK §78: a successor block on the tape; numbers of one kind, made by the tape, no number given
+#audit_clean
+  Successor.W
+  Successor.hd_W
+  Successor.nb
+  Successor.size
+  Successor.size_nb
+  Successor.layer'
+  Successor.pass
+  Successor.blk
+  Successor.blk_tape
+  Successor.succ
+  Successor.blks
+  Successor.adds
+  Successor.adds_length
+  Successor.chain
+  Successor.MARK
+  Successor.zero
+  Successor.cnt
+  Successor.made
+  Successor.size_made
+  Successor.count
+  Successor.count_K
+  Successor.adr
+  Successor.through
+  Successor.jump
+  Successor.again
+  Successor.pure_W
+  Successor.pure_blks
+  Successor.pure_cnt
+
+/-- info: 'Successor.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.pass
+
+/-- info: 'Successor.succ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.succ
+
+/-- info: 'Successor.chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.chain
+
+/-- info: 'Successor.zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Successor.zero
+
+/-- info: 'Successor.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.count
+
+/-- info: 'Successor.count_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.count_K
+
+/-- info: 'Successor.size_made' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.size_made
+
+/-- info: 'Successor.jump' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.jump
+
+/-- info: 'Successor.again' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Successor.again
+
+-- UNIV-P4-FEEDBACK §79, §80: a stack of addresses: push, look, pop; programs of these, a tape that loops, and the limits
+#audit_clean
+  AddrStack.Go
+  AddrStack.Go.trans
+  AddrStack.on
+  AddrStack.go
+  AddrStack.top
+  AddrStack.Half
+  AddrStack.Rep
+  AddrStack.Half.run
+  AddrStack.Half.of
+  AddrStack.rep_S
+  AddrStack.hd_β
+  AddrStack.land
+  AddrStack.hdl
+  AddrStack.handler
+  AddrStack.rep_push
+  AddrStack.rep_nil
+  AddrStack.INC
+  AddrStack.TEST
+  AddrStack.DEC
+  AddrStack.Go1
+  AddrStack.Go1.of
+  AddrStack.zero
+  AddrStack.inc
+  AddrStack.test
+  AddrStack.dec_start
+  AddrStack.dec
+  AddrStack.dec_nil
+  AddrStack.Op
+  AddrStack.tp
+  AddrStack.Cfg
+  AddrStack.step
+  AddrStack.steps
+  AddrStack.At
+  AddrStack.top_map
+  AddrStack.sim_step
+  AddrStack.sim
+  AddrStack.full
+  AddrStack.run
+  AddrStack.lp
+  AddrStack.lp_steps
+  AddrStack.loop
+  AddrStack.loop_endless
+  AddrStack.incs
+  AddrStack.Inv
+  AddrStack.inv_top
+  AddrStack.inv_step
+  AddrStack.steps_inv
+  AddrStack.depth_le
+  AddrStack.Live
+  AddrStack.live_step
+  AddrStack.dead
+
+/-- info: 'AddrStack.zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AddrStack.zero
+
+/-- info: 'AddrStack.inc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.inc
+
+/-- info: 'AddrStack.test' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.test
+
+/-- info: 'AddrStack.dec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.dec
+
+/-- info: 'AddrStack.dec_nil' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.dec_nil
+
+/-- info: 'AddrStack.sim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.sim
+
+/-- info: 'AddrStack.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.run
+
+/-- info: 'AddrStack.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.loop
+
+/-- info: 'AddrStack.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.loop_endless
+
+/-- info: 'AddrStack.depth_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.depth_le
+
+/-- info: 'AddrStack.dead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AddrStack.dead
+
+-- UNIV-P4-FEEDBACK §83: an endless loop with an unbounded count whose bottom holds the return address, and its countdown
+#audit_clean
+  SteeredLoop.J
+  SteeredLoop.W
+  SteeredLoop.K1
+  SteeredLoop.rd
+  SteeredLoop.hh
+  SteeredLoop.ee
+  SteeredLoop.h0
+  SteeredLoop.tp
+  SteeredLoop.tp_eq
+  SteeredLoop.V
+  SteeredLoop.letters
+  SteeredLoop.V_bottom
+  SteeredLoop.take
+  SteeredLoop.write
+  SteeredLoop.hh_rule
+  SteeredLoop.h0_rule
+  SteeredLoop.on
+  SteeredLoop.walk
+  SteeredLoop.round
+  SteeredLoop.start
+  SteeredLoop.arrive
+  SteeredLoop.sz_V
+  SteeredLoop.sz_V_lt
+  SteeredLoop.V_inj
+  SteeredLoop.reader
+  SteeredLoop.sub
+  SteeredLoop.zero
+  SteeredLoop.Down
+  SteeredLoop.Down.hd
+  SteeredLoop.downs
+  SteeredLoop.down
+  SteeredLoop.down_steps
+  SteeredLoop.down_K
+  SteeredLoop.pure_J
+  SteeredLoop.pure_W
+  SteeredLoop.pure_hh
+  SteeredLoop.pure_h0
+  SteeredLoop.pure_tp
+  SteeredLoop.pure_V
+
+/-- info: 'SteeredLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.round
+
+/-- info: 'SteeredLoop.arrive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.arrive
+
+/-- info: 'SteeredLoop.V_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.V_inj
+
+/-- info: 'SteeredLoop.V_bottom' does not depend on any axioms -/
+#guard_msgs in #print axioms SteeredLoop.V_bottom
+
+/-- info: 'SteeredLoop.sub' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.sub
+
+/-- info: 'SteeredLoop.zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.zero
+
+/-- info: 'SteeredLoop.down' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.down
+
+/-- info: 'SteeredLoop.down_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.down_steps
+
+/-- info: 'SteeredLoop.down_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.down_K
+
+/-- info: 'SteeredLoop.pure_tp' does not depend on any axioms -/
+#guard_msgs in #print axioms SteeredLoop.pure_tp
+
+-- §83, after review: the run never ends, the bottom decides the address, the countdown inside the loop, a passenger
+#audit_clean SteeredLoop.endless SteeredLoop.never_K SteeredLoop.walkG SteeredLoop.steer SteeredLoop.subL SteeredLoop.downG
+  SteeredLoop.hh_ne_h0 SteeredLoop.at_round SteeredLoop.passenger
+
+/-- info: 'SteeredLoop.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.endless
+
+/-- info: 'SteeredLoop.never_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.never_K
+
+/-- info: 'SteeredLoop.steer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.steer
+
+/-- info: 'SteeredLoop.subL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.subL
+
+/-- info: 'SteeredLoop.downG' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.downG
+
+/-- info: 'SteeredLoop.hh_ne_h0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SteeredLoop.hh_ne_h0
+
+/-- info: 'SteeredLoop.at_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.at_round
+
+/-- info: 'SteeredLoop.passenger' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SteeredLoop.passenger
+
+-- UNIV-P4-FEEDBACK §88: two numbers that run each other; no finite table for a marker; add and subtract one in constant time; a round that returns
+#audit_clean
+  Race.L
+  Race.letter
+  Race.num
+  Race.two
+  Race.race_le
+  Race.race_lt
+  Race.base
+  Race.branch_le
+  Race.branch_lt
+  Race.Endless
+  Race.Endless.hd
+  Race.Endless.apps
+  Race.Endless.of_hd
+  Race.Endless.not_firstK
+  Race.O
+  Race.pure_O
+  Race.Mill
+  Race.Mill.step
+  Race.Mill.long
+  Race.endless_O
+  Race.nK
+  Race.nK_num
+  Race.nK_AB
+  Race.Sk
+  Race.A
+  Race.B
+  Race.marker_yes
+  Race.marker_no
+  Race.marker_iff
+  Race.SK
+  Race.SK.of_pure
+  Race.sk_num
+  Race.pigeon
+  Race.no_table
+  Race.no_table_K
+  Race.INC
+  Race.DEC
+  Race.INC_tape
+  Race.DEC_tape
+  Race.inc
+  Race.dec
+  Race.dec_half
+  Race.dec_zero
+  Race.dec_half_zero
+  Race.dd
+  Race.dd_tape
+  Race.R
+  Race.R_eq
+  Race.T
+  Race.T_succ
+  Race.T_zero
+  Race.repair
+  Race.repair_zero
+  Race.dec_T
+  Race.visit
+  Race.reach
+  Race.C
+  Race.EC
+  Race.M
+  Race.toSS
+  Race.over
+  Race.pair
+  Race.odd
+  Race.even
+  Race.pure_dd
+  Race.pure_num
+  Race.Ch
+  Race.chain_yes
+  Race.chain_no
+  Race.chain_iff
+  Race.chain_stops
+  Race.Stops
+  Race.SK.hdS
+  Race.SK.step
+  Race.hd_of_firstK
+  Race.iter_none
+  Race.Endless.not_stops
+  Race.no_table_stops
+  Race.rule_differs
+  Race.forms
+
+/-- info: 'Race.letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.letter
+
+/-- info: 'Race.race_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.race_le
+
+/-- info: 'Race.race_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.race_lt
+
+/-- info: 'Race.branch_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.branch_le
+
+/-- info: 'Race.branch_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.branch_lt
+
+/-- info: 'Race.endless_O' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.endless_O
+
+/-- info: 'Race.marker_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.marker_iff
+
+/-- info: 'Race.marker_no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.marker_no
+
+/-- info: 'Race.no_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.no_table
+
+/-- info: 'Race.no_table_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.no_table_K
+
+/-- info: 'Race.inc' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.inc
+
+/-- info: 'Race.dec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.dec
+
+/-- info: 'Race.dec_half' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.dec_half
+
+/-- info: 'Race.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.visit
+
+/-- info: 'Race.reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.reach
+
+/-- info: 'Race.odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.odd
+
+/-- info: 'Race.even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.even
+
+/-- info: 'Race.chain_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.chain_iff
+
+/-- info: 'Race.hd_of_firstK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.hd_of_firstK
+
+/-- info: 'Race.no_table_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.no_table_stops
+
+/-- info: 'Race.rule_differs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.rule_differs
+
+/-- info: 'Race.forms' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Race.forms
+
+-- UNIV-P4-FEEDBACK §91: a race that restores the shorter number; the marker comes to the head iff k + 1 divides l + 1
+#audit_clean
+  Divide.uu
+  Divide.uu_tape
+  Divide.U
+  Divide.V
+  Divide.V_drop
+  Divide.restore
+  Divide.full
+  Divide.restore_zero
+  Divide.jump
+  Divide.round
+  Divide.rounds
+  Divide.split
+  Divide.run_dvd
+  Divide.run_not
+  Divide.dvd_iff
+  Divide.at_full
+  Divide.at_half
+  Divide.at_zero
+  Divide.endless_left
+  Divide.Ok
+  Divide.Uk
+  Divide.bK
+  Divide.Tc
+  Divide.pass
+  Divide.pass_jump
+  Divide.pass_end
+  Divide.pass_long
+  Divide.len_Ok
+  Divide.counter_run
+  Divide.counter_no
+  Divide.counter
+  Divide.counter_stops
+  Divide.sk_num'
+  Divide.sk_U
+  Divide.sk_Tc
+  Divide.T
+  Divide.T_eq
+  Divide.pass_div
+  Divide.pass_dvd
+  Divide.divides
+  Divide.divides_stops
+  Divide.yes
+  Divide.no
+  Divide.sk_T
+  Divide.sz_num
+  Divide.sz_T
+  Divide.counter_run.short
+
+/-- info: 'Divide.restore' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Divide.restore
+
+/-- info: 'Divide.jump' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.jump
+
+/-- info: 'Divide.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.round
+
+/-- info: 'Divide.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.rounds
+
+/-- info: 'Divide.run_dvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.run_dvd
+
+/-- info: 'Divide.run_not' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.run_not
+
+/-- info: 'Divide.dvd_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.dvd_iff
+
+/-- info: 'Divide.at_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.at_full
+
+/-- info: 'Divide.at_half' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.at_half
+
+/-- info: 'Divide.at_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.at_zero
+
+/-- info: 'Divide.counter_no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.counter_no
+
+/-- info: 'Divide.counter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.counter
+
+/-- info: 'Divide.counter_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.counter_stops
+
+/-- info: 'Divide.pass_dvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.pass_dvd
+
+/-- info: 'Divide.yes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.yes
+
+/-- info: 'Divide.no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.no
+
+/-- info: 'Divide.divides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.divides
+
+/-- info: 'Divide.divides_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.divides_stops
+
+/-- info: 'Divide.sz_T' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Divide.sz_T
+
+/-- info: 'Race.chain_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Race.chain_stops
+
+-- UNIV-P4-FEEDBACK §95, Theorem A: intersection types for the marker and for stopping; finite sets of types are finite tables; one rule used n times
+#audit_clean
+  HeadTypes.Ty
+  HeadTypes.flat
+  HeadTypes.ofL
+  HeadTypes.flat_ofL
+  HeadTypes.up
+  HeadTypes.raw
+  HeadTypes.ap
+  HeadTypes.mem_up
+  HeadTypes.mem_raw
+  HeadTypes.up_mono
+  HeadTypes.raw_mono
+  HeadTypes.ap_mono
+  HeadTypes.isS
+  HeadTypes.Der
+  HeadTypes.Der.up
+  HeadTypes.Der.ap
+  HeadTypes.Hits
+  HeadTypes.Hits.stops
+  HeadTypes.Hits.app
+  HeadTypes.sem
+  HeadTypes.sem_flat
+  HeadTypes.sem_exp
+  HeadTypes.sem_up
+  HeadTypes.sem_ap
+  HeadTypes.sem_S
+  HeadTypes.sound
+  HeadTypes.sound_hits
+  HeadTypes.sound_stops
+  HeadTypes.split
+  HeadTypes.splits
+  HeadTypes.expand
+  HeadTypes.exp_app
+  HeadTypes.exp_step
+  HeadTypes.exp_hd
+  HeadTypes.der_hdK
+  HeadTypes.complete_hits
+  HeadTypes.der_none
+  HeadTypes.sk_hd
+  HeadTypes.complete_stops
+  HeadTypes.hits_iff
+  HeadTypes.stops_iff
+  HeadTypes.hits_firstK
+  HeadTypes.tab
+  HeadTypes.mem_tab_app
+  HeadTypes.mem_tab_K
+  HeadTypes.mem_tab_S
+  HeadTypes.der_of_tab
+  HeadTypes.tab_mono
+  HeadTypes.tab_up
+  HeadTypes.tab_of_der
+  HeadTypes.stops_union
+  HeadTypes.hits_union
+  HeadTypes.enc
+  HeadTypes.dec
+  HeadTypes.enc_lt
+  HeadTypes.mem_dec_enc
+  HeadTypes.enc_congr
+  HeadTypes.tab_sub
+  HeadTypes.st
+  HeadTypes.stAp
+  HeadTypes.mem_dec_st
+  HeadTypes.st_app
+  HeadTypes.table
+  HeadTypes.no_single
+  HeadTypes.Ctx
+  HeadTypes.Ctx.plug
+  HeadTypes.itr
+  HeadTypes.st_plug
+  HeadTypes.EvPer
+  HeadTypes.st_itr
+  HeadTypes.periodic
+  HeadTypes.stops_periodic
+  HeadTypes.hits_periodic
+  HeadTypes.der_none.three
+
+/-- info: 'HeadTypes.sound' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.sound
+
+/-- info: 'HeadTypes.complete_hits' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.complete_hits
+
+/-- info: 'HeadTypes.complete_stops' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.complete_stops
+
+/-- info: 'HeadTypes.hits_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.hits_iff
+
+/-- info: 'HeadTypes.stops_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.stops_iff
+
+/-- info: 'HeadTypes.hits_firstK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.hits_firstK
+
+/-- info: 'HeadTypes.der_of_tab' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.der_of_tab
+
+/-- info: 'HeadTypes.tab_of_der' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.tab_of_der
+
+/-- info: 'HeadTypes.tab_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.tab_mono
+
+/-- info: 'HeadTypes.stops_union' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.stops_union
+
+/-- info: 'HeadTypes.hits_union' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.hits_union
+
+/-- info: 'HeadTypes.table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.table
+
+/-- info: 'HeadTypes.no_single' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.no_single
+
+/-- info: 'HeadTypes.periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.periodic
+
+/-- info: 'HeadTypes.stops_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.stops_periodic
+
+/-- info: 'HeadTypes.hits_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.hits_periodic
+
+-- HeadTypes, after the review: bounded length of Θ, races and a number against its copy need unboundedly many types
+#audit_clean
+  HeadTypes.no_der_I
+  HeadTypes.need_SK
+  HeadTypes.race_unbounded
+  HeadTypes.common
+  HeadTypes.st_uniform
+  HeadTypes.stops_bounded
+  HeadTypes.selfR
+  HeadTypes.selfP
+  HeadTypes.selfC
+  HeadTypes.self_itr
+  HeadTypes.self_zero
+  HeadTypes.self_hits
+  HeadTypes.self_off
+  HeadTypes.no_bound
+  HeadTypes.one_rule_unbounded
+
+/-- info: 'HeadTypes.need_SK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms HeadTypes.need_SK
+
+/-- info: 'HeadTypes.race_unbounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.race_unbounded
+
+/-- info: 'HeadTypes.stops_bounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.stops_bounded
+
+/-- info: 'HeadTypes.self_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.self_hits
+
+/-- info: 'HeadTypes.no_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.no_bound
+
+/-- info: 'HeadTypes.one_rule_unbounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HeadTypes.one_rule_unbounded
+
+-- UNIV-P4-FEEDBACK §97, §100: the law of the slot, the count law, unknowns in slots and opaque probes
+#audit_clean
+  SlotToll.Lf
+  SlotToll.LT
+  SlotToll.hd
+  SlotToll.args
+  SlotToll.St
+  SlotToll.st
+  SlotToll.stp
+  SlotToll.Run
+  SlotToll.st_app
+  SlotToll.Run.trans
+  SlotToll.stp_S
+  SlotToll.Run.heads
+  SlotToll.Run.stuck
+  SlotToll.Run.rest
+  SlotToll.has
+  SlotToll.cnt
+  SlotToll.cnt_nil
+  SlotToll.cnt_cons
+  SlotToll.cnt_append
+  SlotToll.cnt_le_length
+  SlotToll.cnt_args
+  SlotToll.count_step
+  SlotToll.three
+  SlotToll.has_args
+  SlotToll.blocked
+  SlotToll.leaves
+  SlotToll.is
+  SlotToll.has_is
+  SlotToll.is_false
+  SlotToll.after
+  SlotToll.Lt
+  SlotToll.one
+  SlotToll.letter
+  SlotToll.ons
+  SlotToll.ons_args
+  SlotToll.Sig
+  SlotToll.Sig.arg
+  SlotToll.sig_ons2
+  SlotToll.never_run
+  SlotToll.slot_never
+  SlotToll.tower_takes
+  SlotToll.tower_waits
+  SlotToll.app_ne
+  SlotToll.Taken
+  SlotToll.slot_when
+  SlotToll.slot_sig
+  SlotToll.slot_iff
+  SlotToll.Lt_not_sig
+  SlotToll.half_not_sig
+  SlotToll.exit_toll
+  SlotToll.er
+  SlotToll.tm
+  SlotToll.tm_st
+  SlotToll.stp_tm
+  SlotToll.Run.toHd
+  SlotToll.lift
+  SlotToll.lab
+  SlotToll.er_lab
+  SlotToll.cut
+  SlotToll.Tower
+  SlotToll.tower_of_sig
+  SlotToll.leaves_lab
+  SlotToll.slot_term
+  SlotToll.slot_term_conv
+  SlotToll.K_passes
+  SlotToll.two_closed
+  SlotToll.sig_blocks
+  SlotToll.sig_takes
+  SlotToll.free_first
+  SlotToll.free_second
+  SlotToll.var
+  SlotToll.sub
+  SlotToll.Occ
+  SlotToll.sub_congr
+  SlotToll.args_sub
+  SlotToll.sub_run
+  SlotToll.sub_run_st
+  SlotToll.asg
+  SlotToll.asg_ne
+  SlotToll.asg_not
+  SlotToll.asg_map
+  SlotToll.at1
+  SlotToll.handed
+  SlotToll.ln
+  SlotToll.ln_in
+  SlotToll.sub_free
+  SlotToll.Free
+  SlotToll.opaque_probe
+  SlotToll.un
+  SlotToll.un_S
+  SlotToll.un_true
+  SlotToll.Sealed
+  SlotToll.sealed_free
+  SlotToll.sealed_hd
+  SlotToll.st_ons
+  SlotToll.sealed_ons
+  SlotToll.ons_sealed
+  SlotToll.sealed_run
+  SlotToll.sealed_unknown
+  SlotToll.late
+  SlotToll.later_argument
+
+/-- info: 'SlotToll.count_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.count_step
+
+/-- info: 'SlotToll.blocked' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.blocked
+
+/-- info: 'SlotToll.never_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.never_run
+
+/-- info: 'SlotToll.slot_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_never
+
+/-- info: 'SlotToll.slot_when' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_when
+
+/-- info: 'SlotToll.slot_sig' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.slot_sig
+
+/-- info: 'SlotToll.slot_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_iff
+
+/-- info: 'SlotToll.slot_term' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_term
+
+/-- info: 'SlotToll.slot_term_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.slot_term_conv
+
+/-- info: 'SlotToll.Lt_not_sig' does not depend on any axioms -/
+#guard_msgs in #print axioms SlotToll.Lt_not_sig
+
+/-- info: 'SlotToll.half_not_sig' does not depend on any axioms -/
+#guard_msgs in #print axioms SlotToll.half_not_sig
+
+/-- info: 'SlotToll.K_passes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.K_passes
+
+/-- info: 'SlotToll.exit_toll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.exit_toll
+
+/-- info: 'SlotToll.lift' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.lift
+
+/-- info: 'SlotToll.sig_blocks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.sig_blocks
+
+/-- info: 'SlotToll.sig_takes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.sig_takes
+
+/-- info: 'SlotToll.free_first' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.free_first
+
+/-- info: 'SlotToll.handed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.handed
+
+/-- info: 'SlotToll.opaque_probe' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.opaque_probe
+
+/-- info: 'SlotToll.sealed_unknown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotToll.sealed_unknown
+
+/-- info: 'SlotToll.later_argument' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotToll.later_argument
+
+-- UNIV-P4-FEEDBACK §107: what a race forgets: one round of L-numbers forgets the slots and everything below; only the difference counts
+#audit_clean
+  Forget.mk
+  Forget.sig_un
+  Forget.Good
+  Forget.Good.hd
+  Forget.has_app
+  Forget.repl
+  Forget.not_sig_app
+  Forget.redex
+  Forget.Dead
+  Forget.split
+  Forget.three_above
+  Forget.args_of_dead
+  Forget.never
+  Forget.three_bury
+  Forget.Yy
+  Forget.Hh
+  Forget.top3
+  Forget.Hh_not_sig
+  Forget.exit_dead
+  Forget.Parts
+  Forget.exit_good
+  Forget.after_race
+  Forget.NT
+  Forget.NT_good
+  Forget.NT_redex
+  Forget.NT_repl
+  Forget.NT_run
+  Forget.twin
+  Forget.never_tower
+  Forget.put
+  Forget.put_free
+  Forget.put_map
+  Forget.pst
+  Forget.put_st
+  Forget.lift_put
+  Forget.put_run
+  Forget.forget_gen
+  Forget.put_un
+  Forget.put_app
+  Forget.put_S
+  Forget.forget
+  Forget.rd3
+  Forget.rd3_dead
+  Forget.rd3_good
+  Forget.atom
+  Forget.atom_on
+  Forget.atom_tm
+  Forget.free_lab
+  Forget.Exit
+  Forget.heads_gen
+  Forget.put_lab
+  Forget.exit_heads
+  Forget.After
+  Forget.after_heads
+  Forget.hdK_atom
+  Forget.to_exit_le
+  Forget.to_exit_lt
+  Forget.hits_hd
+  Forget.after_hits
+  Forget.round_hits
+  Forget.nn
+  Forget.race_diff
+  Forget.Tl
+  Forget.setup
+  Forget.diff_any
+  Forget.not_dvd
+  Forget.not_ndvd
+  Forget.not_hits
+  Forget.zc
+  Forget.zQ
+  Forget.zero_fails
+  Forget.rep_split
+  Forget.exit_le
+  Forget.exit_gt
+
+/-- info: 'Forget.three_bury' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.three_bury
+
+/-- info: 'Forget.round_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.round_hits
+
+/-- info: 'Forget.race_diff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.race_diff
+
+/-- info: 'Forget.diff_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.diff_any
+
+/-- info: 'Forget.not_dvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.not_dvd
+
+/-- info: 'Forget.not_ndvd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.not_ndvd
+
+/-- info: 'Forget.zero_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Forget.zero_fails
+
+/-- info: 'Forget.after_race' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.after_race
+
+/-- info: 'Forget.never_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.never_tower
+
+/-- info: 'Forget.forget' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.forget
+
+/-- info: 'Forget.exit_heads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.exit_heads
+
+/-- info: 'Forget.to_exit_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.to_exit_le
+
+/-- info: 'Forget.to_exit_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.to_exit_lt
+
+/-- info: 'Forget.exit_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.exit_le
+
+/-- info: 'Forget.exit_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Forget.exit_gt
+
+-- UNIV-P4-FEEDBACK §101: a number run on its own successor; only S and S S climb two letters
+#audit_clean
+  SelfCount.nm
+  SelfCount.nm_shift
+  SelfCount.nm_add
+  SelfCount.sz_nm
+  SelfCount.nm_inj
+  SelfCount.letter
+  SelfCount.pass
+  SelfCount.pass_SS
+  SelfCount.pass_code
+  SelfCount.q
+  SelfCount.q_push
+  SelfCount.turn
+  SelfCount.U
+  SelfCount.U_rule
+  SelfCount.us
+  SelfCount.add
+  SelfCount.bs
+  SelfCount.round
+  SelfCount.rounds
+  SelfCount.count
+  SelfCount.endless
+  SelfCount.spine_q
+  SelfCount.Off
+  SelfCount.off_not_q
+  SelfCount.off_on
+  SelfCount.off_letter
+  SelfCount.off_pass
+  SelfCount.off_round
+  SelfCount.between
+  SelfCount.only_at
+  SelfCount.pure_q
+  SelfCount.pure_start
+  SelfCount.seventeen
+  SelfCount.block
+  SelfCount.climb_S
+  SelfCount.climb_SS
+  SelfCount.Fr
+  SelfCount.fr_hd
+  SelfCount.fr_app
+  SelfCount.sig_or
+  SelfCount.fr_of
+  SelfCount.Nev
+  SelfCount.nev_step
+  SelfCount.nev_none
+  SelfCount.dead_nev
+  SelfCount.Nd
+  SelfCount.nd_r
+  SelfCount.nev_two
+  SelfCount.Aq
+  SelfCount.Bq
+  SelfCount.Aq.good
+  SelfCount.Bq.good
+  SelfCount.ne_of
+  SelfCount.nev_letter
+  SelfCount.nev_A
+  SelfCount.nev_Aq
+  SelfCount.nev_AA
+  SelfCount.nev_Bq
+  SelfCount.nev_alt
+  SelfCount.climb_never
+  SelfCount.only_two
+
+/-- info: 'SelfCount.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.pass
+
+/-- info: 'SelfCount.pass_SS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.pass_SS
+
+/-- info: 'SelfCount.pass_code' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.pass_code
+
+/-- info: 'SelfCount.turn' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.turn
+
+/-- info: 'SelfCount.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.count
+
+/-- info: 'SelfCount.nm_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.nm_inj
+
+/-- info: 'SelfCount.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.rounds
+
+/-- info: 'SelfCount.only_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.only_at
+
+/-- info: 'SelfCount.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.endless
+
+/-- info: 'SelfCount.add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.add
+
+/-- info: 'SelfCount.seventeen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.seventeen
+
+/-- info: 'SelfCount.block' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.block
+
+/-- info: 'SelfCount.climb_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.climb_S
+
+/-- info: 'SelfCount.climb_SS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfCount.climb_SS
+
+/-- info: 'SelfCount.climb_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.climb_never
+
+/-- info: 'SelfCount.only_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfCount.only_two
+
+-- UNIV-P4-FEEDBACK §108: the letter that runs the rest twice, and the letter that carries two unknowns
+#audit_clean
+  DoubleLetter.D
+  DoubleLetter.th
+  DoubleLetter.D_rule
+  DoubleLetter.th_rule
+  DoubleLetter.base_rule
+  DoubleLetter.dn
+  DoubleLetter.ft
+  DoubleLetter.pre
+  DoubleLetter.Use
+  DoubleLetter.Use.hd
+  DoubleLetter.Use.trans
+  DoubleLetter.Use.cast
+  DoubleLetter.walk
+  DoubleLetter.arg
+  DoubleLetter.run_of
+  DoubleLetter.back
+  DoubleLetter.visits
+  DoubleLetter.doubles
+  DoubleLetter.doubles_K
+  DoubleLetter.P
+  DoubleLetter.P_rule
+  DoubleLetter.pn
+  DoubleLetter.carry
+  DoubleLetter.mark
+  DoubleLetter.pass
+  DoubleLetter.q
+  DoubleLetter.round
+  DoubleLetter.count
+  DoubleLetter.endless
+  DoubleLetter.pure_P
+  DoubleLetter.pure_start
+  DoubleLetter.seventeen
+
+/-- info: 'DoubleLetter.D_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DoubleLetter.D_rule
+
+/-- info: 'DoubleLetter.th_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DoubleLetter.th_rule
+
+/-- info: 'DoubleLetter.walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.walk
+
+/-- info: 'DoubleLetter.visits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.visits
+
+/-- info: 'DoubleLetter.doubles' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.doubles
+
+/-- info: 'DoubleLetter.doubles_K' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.doubles_K
+
+/-- info: 'DoubleLetter.P_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms DoubleLetter.P_rule
+
+/-- info: 'DoubleLetter.carry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.carry
+
+/-- info: 'DoubleLetter.mark' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.mark
+
+/-- info: 'DoubleLetter.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.count
+
+/-- info: 'DoubleLetter.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms DoubleLetter.endless
+
+-- UNIV-P4-FEEDBACK §112, §113: a count that keeps a second item; a race in every round with the whole state kept
+#audit_clean
+  RaceRound.t
+  RaceRound.state_turn
+  RaceRound.state_round
+  RaceRound.state_loop
+  RaceRound.state_loop_S
+  RaceRound.l
+  RaceRound.ls
+  RaceRound.ls_shift
+  RaceRound.U
+  RaceRound.l_rule
+  RaceRound.U_rule
+  RaceRound.SS_rule
+  RaceRound.wr
+  RaceRound.write
+  RaceRound.item
+  RaceRound.item_rule
+  RaceRound.first
+  RaceRound.two
+  RaceRound.later_le
+  RaceRound.later_gt
+  RaceRound.race_le
+  RaceRound.race_gt
+  RaceRound.to_race
+  RaceRound.home
+  RaceRound.back
+  RaceRound.round
+  RaceRound.loop
+  RaceRound.loop_endless
+  RaceRound.exit_le
+  RaceRound.exit_zero
+  RaceRound.spend_le
+  RaceRound.spend_gt
+
+/-- info: 'RaceRound.state_turn' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RaceRound.state_turn
+
+/-- info: 'RaceRound.state_loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.state_loop
+
+/-- info: 'RaceRound.state_loop_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.state_loop_S
+
+/-- info: 'RaceRound.write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.write
+
+/-- info: 'RaceRound.race_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.race_le
+
+/-- info: 'RaceRound.race_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.race_gt
+
+/-- info: 'RaceRound.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.round
+
+/-- info: 'RaceRound.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.loop
+
+/-- info: 'RaceRound.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.loop_endless
+
+/-- info: 'RaceRound.exit_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.exit_le
+
+/-- info: 'RaceRound.exit_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.exit_zero
+
+/-- info: 'RaceRound.spend_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.spend_le
+
+/-- info: 'RaceRound.spend_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RaceRound.spend_gt
+
+-- UNIV-P4-FEEDBACK §113: no program sees how many first-takers a count has
+#audit_clean
+  Invisible.o
+  Invisible.Jt
+  Invisible.zn
+  Invisible.core
+  Invisible.letterJ
+  Invisible.core_dead
+  Invisible.dead_nil
+  Invisible.Rch
+  Invisible.Rch.after
+  Invisible.Rch.drop
+  Invisible.swap
+  Invisible.pt
+  Invisible.pt_st
+  Invisible.pt_ne
+  Invisible.pt_run
+  Invisible.lift_or
+  Invisible.fresh
+  Invisible.X
+  Invisible.Own
+  Invisible.OwnS
+  Invisible.own_st
+  Invisible.own_run
+  Invisible.arrives
+  Invisible.put_core
+  Invisible.layer
+  Invisible.R
+  Invisible.R.symm
+  Invisible.Jt_not_sig
+  Invisible.R.sig
+  Invisible.R.ns
+  Invisible.R.step
+  Invisible.R.core
+  Invisible.R.repl
+  Invisible.Cl
+  Invisible.visit
+  Invisible.redexes
+  Invisible.claim
+  Invisible.Nf
+  Invisible.Nf.stp
+  Invisible.nf_rest
+  Invisible.visit_no_nf
+  Invisible.claim_nf
+  Invisible.second
+  Invisible.arrival
+  Invisible.arrival_iff
+  Invisible.Tower
+  Invisible.Same
+  Invisible.lb
+  Invisible.er_lb
+  Invisible.map_lb
+  Invisible.lb_nm
+  Invisible.tower_er
+  Invisible.not_sig_lb
+  Invisible.Same.toR
+  Invisible.hdK_tm
+  Invisible.hits_tm
+  Invisible.invisible
+  Invisible.Ends
+  Invisible.nf_tm
+  Invisible.invisible_ends
+  Invisible.visitor
+  Invisible.same_on
+  Invisible.blind
+  Invisible.blind_ends
+  Invisible.blind_base
+  Invisible.nm_not_tower
+  Invisible.blind_turn
+  Invisible.no_hit
+  Invisible.tower_sees
+  Invisible.zero_seen
+
+/-- info: 'Invisible.core_dead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.core_dead
+
+/-- info: 'Invisible.visit_no_nf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.visit_no_nf
+
+/-- info: 'Invisible.arrival' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.arrival
+
+/-- info: 'Invisible.arrival_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.arrival_iff
+
+/-- info: 'Invisible.claim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.claim
+
+/-- info: 'Invisible.invisible' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.invisible
+
+/-- info: 'Invisible.invisible_ends' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.invisible_ends
+
+/-- info: 'Invisible.visitor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.visitor
+
+/-- info: 'Invisible.blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind
+
+/-- info: 'Invisible.blind_ends' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind_ends
+
+/-- info: 'Invisible.blind_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind_base
+
+/-- info: 'Invisible.blind_turn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Invisible.blind_turn
+
+/-- info: 'Invisible.tower_sees' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Invisible.tower_sees
+
+/-- info: 'Invisible.zero_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Invisible.zero_seen
+
+-- OpenLetter: OPEN, COUNTDOWN, RESET, the closed loop, FLIP, SEARCH and RETURN, codes descend (UNIV-P4-FEEDBACK §114)
+#audit_clean
+  OpenLetter.g
+  OpenLetter.g_rule
+  OpenLetter.half_rule
+  OpenLetter.Lay
+  OpenLetter.Lay.run
+  OpenLetter.opens
+  OpenLetter.rest_acts
+  OpenLetter.layer_seen
+  OpenLetter.opens_lay
+  OpenLetter.home_lay
+  OpenLetter.Reads
+  OpenLetter.Reads.hd
+  OpenLetter.Reads.cast
+  OpenLetter.Reads.trans
+  OpenLetter.Reads.one
+  OpenLetter.letter_goes_home
+  OpenLetter.c₀
+  OpenLetter.last
+  OpenLetter.count_reads
+  OpenLetter.countdown
+  OpenLetter.countdown_data
+  OpenLetter.write_reads
+  OpenLetter.H
+  OpenLetter.reset_reads
+  OpenLetter.reset
+  OpenLetter.G
+  OpenLetter.G_lay
+  OpenLetter.H_ne
+  OpenLetter.cycle
+  OpenLetter.tri
+  OpenLetter.loop
+  OpenLetter.loop_endless
+  OpenLetter.sz_wr
+  OpenLetter.size
+  OpenLetter.pure_g
+  OpenLetter.pure_J
+  OpenLetter.pure_wr
+  OpenLetter.pure_start
+  OpenLetter.cf
+  OpenLetter.Y
+  OpenLetter.Y_lay
+  OpenLetter.flip_d
+  OpenLetter.flip_c
+  OpenLetter.flip_gap
+  OpenLetter.alt
+  OpenLetter.flip
+  OpenLetter.flip_endless
+  OpenLetter.flip_closed
+  OpenLetter.wd
+  OpenLetter.blank
+  OpenLetter.mark
+  OpenLetter.blanks
+  OpenLetter.search
+  OpenLetter.pass_wd
+  OpenLetter.ret
+  OpenLetter.ret_turn
+  OpenLetter.return_wd
+  OpenLetter.search_return
+  OpenLetter.wd_blanks
+  OpenLetter.self_search
+  OpenLetter.w₀
+  OpenLetter.writes
+  OpenLetter.writes_letter
+  OpenLetter.w₀_size
+  OpenLetter.acts_as_old
+  OpenLetter.nest
+  OpenLetter.nest_acts
+  OpenLetter.open_nest
+  OpenLetter.open_new
+  OpenLetter.Cl
+  OpenLetter.Sub
+  OpenLetter.PSub
+  OpenLetter.Normal
+  OpenLetter.Sub.trans
+  OpenLetter.PSub.sub
+  OpenLetter.Sub.step
+  OpenLetter.Inv
+  OpenLetter.Inv.closed
+  OpenLetter.Inv.sub
+  OpenLetter.Inv.of_sub
+  OpenLetter.Inv.step
+  OpenLetter.unk
+  OpenLetter.unk_parts
+  OpenLetter.unk_step
+  OpenLetter.Inv.steps
+  OpenLetter.descend
+  OpenLetter.descend_letter
+  OpenLetter.bad
+  OpenLetter.bad_writes
+  OpenLetter.badL
+  OpenLetter.letter_fails
+  OpenLetter.w₀_normal
+  OpenLetter.occ
+  OpenLetter.badH
+  OpenLetter.newH
+  OpenLetter.badH_size
+  OpenLetter.head_fails
+  OpenLetter.he_new
+
+/-- info: 'OpenLetter.opens' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.opens
+
+/-- info: 'OpenLetter.opens_lay' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.opens_lay
+
+/-- info: 'OpenLetter.countdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.countdown
+
+/-- info: 'OpenLetter.countdown_data' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.countdown_data
+
+/-- info: 'OpenLetter.reset' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.reset
+
+/-- info: 'OpenLetter.cycle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.cycle
+
+/-- info: 'OpenLetter.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.loop
+
+/-- info: 'OpenLetter.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.loop_endless
+
+/-- info: 'OpenLetter.size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.size
+
+/-- info: 'OpenLetter.pure_start' does not depend on any axioms -/
+#guard_msgs in #print axioms OpenLetter.pure_start
+
+/-- info: 'OpenLetter.flip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip
+
+/-- info: 'OpenLetter.flip_gap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip_gap
+
+/-- info: 'OpenLetter.flip_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip_endless
+
+/-- info: 'OpenLetter.blank' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.blank
+
+/-- info: 'OpenLetter.mark' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.mark
+
+/-- info: 'OpenLetter.search' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.search
+
+/-- info: 'OpenLetter.return_wd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.return_wd
+
+/-- info: 'OpenLetter.search_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.search_return
+
+/-- info: 'OpenLetter.descend' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.descend
+
+/-- info: 'OpenLetter.descend_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.descend_letter
+
+/-- info: 'OpenLetter.bad_writes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.bad_writes
+
+/-- info: 'OpenLetter.flip_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.flip_closed
+
+/-- info: 'OpenLetter.self_search' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.self_search
+
+/-- info: 'OpenLetter.writes_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.writes_letter
+
+/-- info: 'OpenLetter.w₀_normal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.w₀_normal
+
+/-- info: 'OpenLetter.open_new' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.open_new
+
+/-- info: 'OpenLetter.open_nest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenLetter.open_nest
+
+/-- info: 'OpenLetter.letter_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.letter_fails
+
+/-- info: 'OpenLetter.head_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.head_fails
+
+/-- info: 'OpenLetter.he_new' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenLetter.he_new
+
+-- SelfWrite: a code that writes its own next letter and opens it, for every N and k (UNIV-P4-FEEDBACK §117)
+#audit_clean
+  SelfWrite.m
+  SelfWrite.c
+  SelfWrite.new
+  SelfWrite.written
+  SelfWrite.joint
+  SelfWrite.s
+  SelfWrite.s_nest
+  SelfWrite.round
+  SelfWrite.loop
+  SelfWrite.loop_endless
+  SelfWrite.rest_never
+  SelfWrite.sz_s
+  SelfWrite.grows
+  SelfWrite.pure_U
+  SelfWrite.pure_c
+  SelfWrite.c_size
+  SelfWrite.closed
+
+/-- info: 'SelfWrite.joint' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfWrite.joint
+
+/-- info: 'SelfWrite.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.round
+
+/-- info: 'SelfWrite.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.loop
+
+/-- info: 'SelfWrite.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.loop_endless
+
+/-- info: 'SelfWrite.rest_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.rest_never
+
+/-- info: 'SelfWrite.grows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.grows
+
+/-- info: 'SelfWrite.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfWrite.closed
+
+-- Travel: the writer in the rest, DEC, a tape of programs, pushes for ever, the two-entry law (UNIV-P4-FEEDBACK §119, §120)
+#audit_clean
+  Travel.cc
+  Travel.wv
+  Travel.v
+  Travel.vh
+  Travel.write
+  Travel.hat
+  Travel.J_rule
+  Travel.uu
+  Travel.opens_any
+  Travel.runs
+  Travel.Rd
+  Travel.Rd.refl
+  Travel.Rd.trans
+  Travel.Rd.cast
+  Travel.Rd.of
+  Travel.dec_round
+  Travel.dec
+  Travel.dec_base
+  Travel.pure_J
+  Travel.pure_v
+  Travel.pure_nm
+  Travel.sz_nm
+  Travel.dec_closed
+  Travel.sy
+  Travel.hw
+  Travel.pr
+  Travel.put
+  Travel.hw_run
+  Travel.replace
+  Travel.push_one
+  Travel.erase
+  Travel.tp
+  Travel.tp_append
+  Travel.put_tp
+  Travel.Runs
+  Travel.Runs.rd
+  Travel.Runs.cast
+  Travel.Runs.base
+  Travel.E
+  Travel.D
+  Travel.D_size
+  Travel.double_run
+  Travel.double_base
+  Travel.Prog
+  Travel.Prog.one
+  Travel.runs_empty
+  Travel.smaller
+  Travel.not_self
+  Travel.rewrite
+  Travel.pop
+  Travel.sy_S_run
+  Travel.sy_S
+  Travel.push_run
+  Travel.push_state
+  Travel.push_is_l
+  Travel.letter
+  Travel.pops
+  Travel.skip
+  Travel.replace_letter
+  Travel.w
+  Travel.down_half
+  Travel.down_state
+  Travel.push_half
+  Travel.push_whole
+  Travel.push_at
+  Travel.push_next
+  Travel.push_round
+  Travel.pushes
+  Travel.pushes_endless
+  Travel.pushes_closed
+  Travel.ins
+  Travel.install
+  Travel.two_dead
+  Travel.tower_inv
+  Travel.two_hits
+  Travel.tower_takes
+  Travel.sig_or
+  Travel.isX
+  Travel.low
+  Travel.Cl
+  Travel.Cl.app
+  Travel.Wd
+  Travel.Dt
+  Travel.x_low
+  Travel.Wd.has
+  Travel.Wd.not_cl
+  Travel.sig_cl
+  Travel.Wd.not_sig
+  Travel.Dt.inv
+  Travel.Dt.repl
+  Travel.Lw
+  Travel.Dt.prefix
+  Travel.lows
+  Travel.parts
+  Travel.join_low
+  Travel.join
+  Travel.Inv
+  Travel.inv_st
+  Travel.Inv.step
+  Travel.Inv.run
+  Travel.In
+  Travel.In.dt
+  Travel.In.low
+  Travel.Dt.args
+  Travel.Inv.entry
+  Travel.Jl
+  Travel.Dt.no_letter
+  Travel.no_letter
+
+/-- info: 'Travel.runs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.runs
+
+/-- info: 'Travel.dec_round' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.dec_round
+
+/-- info: 'Travel.dec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.dec
+
+/-- info: 'Travel.dec_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.dec_base
+
+/-- info: 'Travel.dec_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.dec_closed
+
+/-- info: 'Travel.replace' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.replace
+
+/-- info: 'Travel.Runs.rd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.Runs.rd
+
+/-- info: 'Travel.double_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.double_run
+
+/-- info: 'Travel.double_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.double_base
+
+/-- info: 'Travel.runs_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.runs_empty
+
+/-- info: 'Travel.not_self' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.not_self
+
+/-- info: 'Travel.rewrite' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.rewrite
+
+/-- info: 'Travel.push_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.push_state
+
+/-- info: 'Travel.skip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.skip
+
+/-- info: 'Travel.replace_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.replace_letter
+
+/-- info: 'Travel.pushes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.pushes
+
+/-- info: 'Travel.push_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.push_at
+
+/-- info: 'Travel.pushes_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.pushes_endless
+
+/-- info: 'Travel.pushes_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.pushes_closed
+
+/-- info: 'Travel.install' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.install
+
+/-- info: 'Travel.two_dead' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.two_dead
+
+/-- info: 'Travel.two_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.two_hits
+
+/-- info: 'Travel.tower_takes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Travel.tower_takes
+
+/-- info: 'Travel.no_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.no_letter
+
+-- Register: a number on its own successor, two numbers (UNIV-P4-FEEDBACK §123)
+#audit_clean
+  Register.Wv
+  Register.Wr
+  Register.Wv.cast
+  Register.Wr.cast
+  Register.Wv.v
+  Register.Wv.hat
+  Register.drop
+  Register.O_rule
+  Register.forgotten
+  Register.O_is_K
+  Register.const
+  Register.X_use
+  Register.Wv.body
+  Register.Wr.body
+  Register.num
+  Register.to_letter
+  Register.to_base
+  Register.Calls
+  Register.Calls.hd
+  Register.Calls.cast
+  Register.Calls.trans
+  Register.calls_round
+  Register.two_words
+  Register.wd
+  Register.calls_loop
+  Register.start_base
+  Register.wd_long
+  Register.wd_not_periodic
+  Register.p
+  Register.N
+  Register.N_zero
+  Register.N_succ
+  Register.letter_vh
+  Register.base_vh
+  Register.round_any
+  Register.round_two
+  Register.round_next
+  Register.calls_count
+  Register.count
+  Register.pure_vh
+  Register.count_closed
+  Register.letter_body
+  Register.letter_Q
+  Register.be
+  Register.a
+  Register.two_letter
+  Register.two_base
+  Register.two_letters
+  Register.two_round
+  Register.tri_up
+  Register.two_count
+  Register.Kn
+  Register.Kn_cost
+  Register.two_numbers
+  Register.two_closed
+  Register.two_endless
+  Register.for_b
+
+/-- info: 'Register.drop' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.drop
+
+/-- info: 'Register.Wv.body' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.Wv.body
+
+/-- info: 'Register.letter_vh' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.letter_vh
+
+/-- info: 'Register.base_vh' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.base_vh
+
+/-- info: 'Register.round_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.round_any
+
+/-- info: 'Register.round_next' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.round_next
+
+/-- info: 'Register.calls_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.calls_round
+
+/-- info: 'Register.calls_loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.calls_loop
+
+/-- info: 'Register.calls_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.calls_count
+
+/-- info: 'Register.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.count
+
+/-- info: 'Register.count_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.count_closed
+
+/-- info: 'Register.wd_not_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.wd_not_periodic
+
+/-- info: 'Register.letter_body' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.letter_body
+
+/-- info: 'Register.letter_Q' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.letter_Q
+
+/-- info: 'Register.two_letter' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.two_letter
+
+/-- info: 'Register.two_base' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.two_base
+
+/-- info: 'Register.two_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_round
+
+/-- info: 'Register.two_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_count
+
+/-- info: 'Register.Kn_cost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.Kn_cost
+
+/-- info: 'Register.two_numbers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_numbers
+
+/-- info: 'Register.for_b' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.for_b
+
+-- EvenOdd: the branch on even or odd, the machine as S with one further rule (UNIV-P4-FEEDBACK §124)
+#audit_clean
+  EvenOdd.T
+  EvenOdd.y
+  EvenOdd.tower_step
+  EvenOdd.y_shift
+  EvenOdd.tower_run
+  EvenOdd.on_snoc
+  EvenOdd.y_front
+  EvenOdd.y_odd
+  EvenOdd.y_even
+  EvenOdd.y_odd_two
+  EvenOdd.y_even_two
+  EvenOdd.B
+  EvenOdd.branch_rule
+  EvenOdd.branch_state
+  EvenOdd.branch_run
+  EvenOdd.on_on
+  EvenOdd.branch_odd
+  EvenOdd.branch_even
+  EvenOdd.branch_zero
+  EvenOdd.branch_even_any
+  EvenOdd.side
+  EvenOdd.back_odd
+  EvenOdd.back_even
+  EvenOdd.Pt
+  EvenOdd.plain
+  EvenOdd.plain_run
+  EvenOdd.plain_even
+  EvenOdd.plain_odd
+  EvenOdd.lp
+  EvenOdd.lp_endless
+  EvenOdd.hdK_on
+  EvenOdd.Fam
+  EvenOdd.fam_odd
+  EvenOdd.fam_even
+  EvenOdd.parity_hits
+  EvenOdd.parity_stops
+  EvenOdd.pure_T
+  EvenOdd.pure_lp
+  EvenOdd.fam_SK
+  EvenOdd.nK_pure
+  EvenOdd.fam_oneK
+  EvenOdd.old_parity
+  EvenOdd.sz_T
+  EvenOdd.sz_lp
+  EvenOdd.sz_Fam
+  EvenOdd.A
+  EvenOdd.aon
+  EvenOdd.lit
+  EvenOdd.hole
+  EvenOdd.Go
+  EvenOdd.Gos
+  EvenOdd.Gos.snoc
+  EvenOdd.Go.pos
+  EvenOdd.hA
+  EvenOdd.args
+  EvenOdd.hA_on
+  EvenOdd.args_on
+  EvenOdd.go_det
+  EvenOdd.tr
+  EvenOdd.tr_on
+  EvenOdd.Go.lit
+  EvenOdd.Gos.lit
+  EvenOdd.run_lit
+  EvenOdd.atom_lit
+  EvenOdd.endless_lit
+  EvenOdd.Free
+  EvenOdd.Free.far
+  EvenOdd.not_both
+  EvenOdd.atom_iff
+  EvenOdd.stuck
+  EvenOdd.but_hits
+  EvenOdd.Re
+  EvenOdd.Re.tr
+  EvenOdd.noX
+  EvenOdd.Re.uniq
+  EvenOdd.Rl
+  EvenOdd.Re.on
+  EvenOdd.Re.on_inv
+  EvenOdd.Go.sim
+  EvenOdd.Gos.sim
+  EvenOdd.simulate
+  EvenOdd.simulate_atom
+  EvenOdd.aT
+  EvenOdd.ay
+  EvenOdd.ay_shift
+  EvenOdd.abs_tower
+
+/-- info: 'EvenOdd.tower_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.tower_run
+
+/-- info: 'EvenOdd.y_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_odd
+
+/-- info: 'EvenOdd.y_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_even
+
+/-- info: 'EvenOdd.y_odd_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_odd_two
+
+/-- info: 'EvenOdd.y_even_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.y_even_two
+
+/-- info: 'EvenOdd.branch_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.branch_rule
+
+/-- info: 'EvenOdd.branch_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_state
+
+/-- info: 'EvenOdd.branch_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_run
+
+/-- info: 'EvenOdd.branch_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_odd
+
+/-- info: 'EvenOdd.branch_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_even
+
+/-- info: 'EvenOdd.branch_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.branch_zero
+
+/-- info: 'EvenOdd.lp_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.lp_endless
+
+/-- info: 'EvenOdd.parity_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.parity_hits
+
+/-- info: 'EvenOdd.parity_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.parity_stops
+
+/-- info: 'EvenOdd.fam_SK' does not depend on any axioms -/
+#guard_msgs in #print axioms EvenOdd.fam_SK
+
+/-- info: 'EvenOdd.Go.sim' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.Go.sim
+
+/-- info: 'EvenOdd.simulate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.simulate
+
+/-- info: 'EvenOdd.simulate_atom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.simulate_atom
+
+/-- info: 'EvenOdd.abs_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.abs_tower
+
+/-- info: 'EvenOdd.back_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.back_odd
+
+/-- info: 'EvenOdd.back_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.back_even
+
+/-- info: 'EvenOdd.plain_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.plain_even
+
+/-- info: 'EvenOdd.plain_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.plain_odd
+
+/-- info: 'EvenOdd.fam_oneK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.fam_oneK
+
+/-- info: 'EvenOdd.old_parity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.old_parity
+
+/-- info: 'EvenOdd.go_det' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.go_det
+
+/-- info: 'EvenOdd.run_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.run_lit
+
+/-- info: 'EvenOdd.atom_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.atom_lit
+
+/-- info: 'EvenOdd.endless_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.endless_lit
+
+/-- info: 'EvenOdd.atom_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EvenOdd.atom_iff
+
+/-- info: 'EvenOdd.stuck' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.stuck
+
+/-- info: 'EvenOdd.but_hits' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EvenOdd.but_hits
+/-- info: 'Register.O_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.O_rule
+
+/-- info: 'Register.forgotten' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.forgotten
+
+/-- info: 'Register.O_is_K' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.O_is_K
+
+/-- info: 'Register.const' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.const
+
+/-- info: 'Register.X_use' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.X_use
+
+/-- info: 'Register.two_words' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Register.two_words
+
+/-- info: 'Register.two_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Register.two_closed
+
+-- RegisterReads: the closed counting run with labels: all its reads, not eventually periodic (UNIV-P4-FEEDBACK §123)
+#audit_clean
+  RegisterReads.L
+  RegisterReads.em
+  RegisterReads.lvh
+  RegisterReads.er
+  RegisterReads.sH
+  RegisterReads.dH
+  RegisterReads.Run
+  RegisterReads.excl
+  RegisterReads.Run.trans
+  RegisterReads.Run.cast
+  RegisterReads.Run.det
+  RegisterReads.ons
+  RegisterReads.sH_app
+  RegisterReads.Run.app
+  RegisterReads.Run.apps
+  RegisterReads.ev
+  RegisterReads.ev_run
+  RegisterReads.lst
+  RegisterReads.lA
+  RegisterReads.l0
+  RegisterReads.lN
+  RegisterReads.rd1
+  RegisterReads.ldrop
+  RegisterReads.lletter
+  RegisterReads.lbase
+  RegisterReads.lround
+  RegisterReads.lstart
+  RegisterReads.lcount
+  RegisterReads.reads_only
+  RegisterReads.reads_not_periodic
+  RegisterReads.er_vh
+  RegisterReads.er_start
+  RegisterReads.er_lN
+  RegisterReads.er_d
+  RegisterReads.er_s
+  RegisterReads.Run.er
+  RegisterReads.er_ons
+  RegisterReads.er_state
+
+/-- info: 'RegisterReads.lcount' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.lcount
+
+/-- info: 'RegisterReads.reads_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.reads_only
+
+/-- info: 'RegisterReads.reads_not_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.reads_not_periodic
+
+/-- info: 'RegisterReads.Run.er' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RegisterReads.Run.er
+
+/-- info: 'RegisterReads.er_start' does not depend on any axioms -/
+#guard_msgs in #print axioms RegisterReads.er_start
+
+/-- info: 'RegisterReads.er_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RegisterReads.er_state
+
+-- OneStack: nothing below a state is read; a class of operators on one stack: used up, or a loop with a fixed body (UNIV-P4-FEEDBACK §121, §122)
+#audit_clean
+  OneStack.nt_app
+  OneStack.nt_two
+  OneStack.seven
+  OneStack.state_blind
+  OneStack.rd_hits
+  OneStack.layer_blind
+  OneStack.layer_seen
+  OneStack.ho
+  OneStack.po
+  OneStack.ho_run
+  OneStack.opP
+  OneStack.opL
+  OneStack.opR
+  OneStack.opP_rd
+  OneStack.opR_rd
+  OneStack.opL_head
+  OneStack.opL_run
+  OneStack.loop_drops
+  OneStack.lay
+  OneStack.ly
+  OneStack.lay_grows
+  OneStack.Ans
+  OneStack.opL_ans
+  OneStack.Ans.down
+  OneStack.Ans.ly
+  OneStack.Ans.half
+  OneStack.Ans.full
+  OneStack.recur
+  OneStack.loop_at
+  OneStack.loop_half
+  OneStack.loop_full
+  OneStack.ly_w
+  OneStack.Op
+  OneStack.Loops
+  OneStack.Good
+  OneStack.Good.comp
+  OneStack.Good.word
+  OneStack.Good.pre
+  OneStack.Op.good
+  OneStack.one_stack
+  OneStack.Loops.endless
+  OneStack.ho_hw
+  OneStack.prog_op
+
+/-- info: 'OneStack.state_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.state_blind
+
+/-- info: 'OneStack.rd_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.rd_hits
+
+/-- info: 'OneStack.layer_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.layer_blind
+
+/-- info: 'OneStack.layer_seen' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStack.layer_seen
+
+/-- info: 'OneStack.loop_drops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.loop_drops
+
+/-- info: 'OneStack.recur' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.recur
+
+/-- info: 'OneStack.loop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.loop_at
+
+/-- info: 'OneStack.lay_grows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.lay_grows
+
+/-- info: 'OneStack.one_stack' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.one_stack
+
+/-- info: 'OneStack.Loops.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.Loops.endless
+
+/-- info: 'OneStack.prog_op' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStack.prog_op
+
+/-- info: 'Travel.push_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Travel.push_round
+
+-- ReturnBase: a word is built while a word is read, the program in the base comes back, a closed counter with 26 leaves (UNIV-P4-FEEDBACK §125, §126)
+#audit_clean
+  ReturnBase.let_
+  ReturnBase.rb
+  ReturnBase.built
+  ReturnBase.pre
+  ReturnBase.built_succ
+  ReturnBase.letter
+  ReturnBase.read_build
+  ReturnBase.read_any
+  ReturnBase.layer
+  ReturnBase.through
+  ReturnBase.go_back
+  ReturnBase.sq
+  ReturnBase.d
+  ReturnBase.Bc
+  ReturnBase.be
+  ReturnBase.d_letter
+  ReturnBase.base_rule
+  ReturnBase.Wrap
+  ReturnBase.Num
+  ReturnBase.Wrap.run
+  ReturnBase.Num.run
+  ReturnBase.round
+  ReturnBase.tm
+  ReturnBase.tm_closed
+  ReturnBase.count
+  ReturnBase.tm_long
+  ReturnBase.counter_closed
+  ReturnBase.L
+  ReturnBase.em
+  ReturnBase.lbe
+  ReturnBase.er
+  ReturnBase.sH
+  ReturnBase.dH
+  ReturnBase.Run
+  ReturnBase.excl
+  ReturnBase.Run.trans
+  ReturnBase.Run.cast
+  ReturnBase.Run.det
+  ReturnBase.ons
+  ReturnBase.sH_app
+  ReturnBase.Run.app
+  ReturnBase.Run.apps
+  ReturnBase.lD
+  ReturnBase.LWrap
+  ReturnBase.LNum
+  ReturnBase.llayer
+  ReturnBase.lletter
+  ReturnBase.lbase
+  ReturnBase.LWrap.run
+  ReturnBase.LNum.run
+  ReturnBase.lround
+  ReturnBase.lw
+  ReturnBase.lcount
+  ReturnBase.reads_only
+  ReturnBase.er_start
+  ReturnBase.er_d
+  ReturnBase.er_s
+  ReturnBase.Run.er
+  ReturnBase.qq
+  ReturnBase.visit
+  ReturnBase.visit_next
+  ReturnBase.qn
+  ReturnBase.literal
+  ReturnBase.signal
+  ReturnBase.nK_step
+  ReturnBase.nK_head
+  ReturnBase.no_K
+  ReturnBase.hdK_eq
+  ReturnBase.hdS_eq
+  ReturnBase.tower_em
+  ReturnBase.tower_waits
+  ReturnBase.third_waits
+  ReturnBase.layers
+  ReturnBase.layers_wrap
+  ReturnBase.layers_num
+  ReturnBase.sz_wrap
+  ReturnBase.sz_num
+  ReturnBase.num_inj
+  ReturnBase.go_back_num
+  ReturnBase.er_wrap
+  ReturnBase.er_num
+  ReturnBase.kS
+  ReturnBase.on_app
+  ReturnBase.kS_T
+  ReturnBase.kS_rb
+  ReturnBase.through_two
+  ReturnBase.came_state
+  ReturnBase.branch_blind
+  ReturnBase.literal_sees
+  ReturnBase.through_blind
+  ReturnBase.came
+  ReturnBase.came_odd
+  ReturnBase.came_even
+
+/-- info: 'ReturnBase.read_build' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.read_build
+
+/-- info: 'ReturnBase.through' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.through
+
+/-- info: 'ReturnBase.go_back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.go_back
+
+/-- info: 'ReturnBase.base_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.base_rule
+
+/-- info: 'ReturnBase.Num.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.Num.run
+
+/-- info: 'ReturnBase.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.round
+
+/-- info: 'ReturnBase.tm_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.tm_closed
+
+/-- info: 'ReturnBase.count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.count
+
+/-- info: 'ReturnBase.counter_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.counter_closed
+
+/-- info: 'ReturnBase.lcount' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.lcount
+
+/-- info: 'ReturnBase.reads_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.reads_only
+
+/-- info: 'ReturnBase.Run.er' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.Run.er
+
+/-- info: 'ReturnBase.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.visit
+
+/-- info: 'ReturnBase.literal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.literal
+
+/-- info: 'ReturnBase.signal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.signal
+
+/-- info: 'ReturnBase.third_waits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.third_waits
+
+/-- info: 'ReturnBase.num_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.num_inj
+
+/-- info: 'ReturnBase.go_back_num' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.go_back_num
+
+/-- info: 'ReturnBase.er_num' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.er_num
+
+/-- info: 'ReturnBase.kS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReturnBase.kS
+
+/-- info: 'ReturnBase.kS_T' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.kS_T
+
+/-- info: 'ReturnBase.kS_rb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.kS_rb
+
+/-- info: 'ReturnBase.through_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.through_two
+
+/-- info: 'ReturnBase.branch_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.branch_blind
+
+/-- info: 'ReturnBase.through_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.through_blind
+
+/-- info: 'ReturnBase.came_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.came_odd
+
+/-- info: 'ReturnBase.came_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnBase.came_even
+
+-- RightRank: the right-S rank never grows; each S put on an inert number costs the program one unit of it (UNIV-P4-FEEDBACK §128)
+#audit_clean
+  RightRank.rk
+  RightRank.rk_S
+  RightRank.rk_app
+  RightRank.rk_fun
+  RightRank.rk_arg
+  RightRank.rk_mono
+  RightRank.rk_S3
+  RightRank.St
+  RightRank.St.app
+  RightRank.St.from_app
+  RightRank.St.ne_S
+  RightRank.St.ne_S'
+  RightRank.rk_st
+  RightRank.rk_step
+  RightRank.inner_I
+  RightRank.inner_K
+  RightRank.St.of_step
+  RightRank.rk_hd
+  RightRank.Part
+  RightRank.rk_sub
+  RightRank.Part.on
+  RightRank.Part.entry
+  RightRank.rk_on
+  RightRank.tw
+  RightRank.Mark
+  RightRank.tw_ne_S
+  RightRank.rk_tw
+  RightRank.tw_app
+  RightRank.Cap
+  RightRank.Cap.red
+  RightRank.no_tw
+  RightRank.Cap.st
+  RightRank.Cap.hd
+  RightRank.Cap.part
+  RightRank.part_tw
+  RightRank.Cap.free
+  RightRank.Cap.on
+  RightRank.tw_zero
+  RightRank.cap_start
+  RightRank.price
+  RightRank.first_arg
+  RightRank.inc_pays
+  RightRank.no_inc
+  RightRank.Cap.mono
+  RightRank.tw_sz
+  RightRank.Cap.ex
+  RightRank.bounded
+  RightRank.not_part_pure
+  RightRank.up
+  RightRank.up_one
+  RightRank.tw_S
+  RightRank.up_run
+  RightRank.up_ne_S
+  RightRank.rk_up
+  RightRank.up_pure
+
+/-- info: 'RightRank.rk_st' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_st
+
+/-- info: 'RightRank.rk_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_step
+
+/-- info: 'RightRank.rk_hd' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_hd
+
+/-- info: 'RightRank.rk_on' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RightRank.rk_on
+
+/-- info: 'RightRank.Cap.st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.Cap.st
+
+/-- info: 'RightRank.price' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.price
+
+/-- info: 'RightRank.first_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.first_arg
+
+/-- info: 'RightRank.inc_pays' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.inc_pays
+
+/-- info: 'RightRank.no_inc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.no_inc
+
+/-- info: 'RightRank.up_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.up_run
+
+/-- info: 'RightRank.rk_up' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.rk_up
+
+/-- info: 'RightRank.bounded' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RightRank.bounded
+
+-- BranchReturn: a loop that decides by the parity of a kept number in every round; S is the only letter that changes sides (UNIV-P4-FEEDBACK §127)
+#audit_clean
+  BranchReturn.A
+  BranchReturn.A_rule
+  BranchReturn.both_run
+  BranchReturn.both_odd
+  BranchReturn.both_even
+  BranchReturn.keep
+  BranchReturn.keep_odd
+  BranchReturn.keep_even
+  BranchReturn.nt_A
+  BranchReturn.nt_x
+  BranchReturn.nt_T
+  BranchReturn.blind
+  BranchReturn.second_blind
+  BranchReturn.xs
+  BranchReturn.x
+  BranchReturn.fold
+  BranchReturn.carry_down
+  BranchReturn.carry
+  BranchReturn.L
+  BranchReturn.em
+  BranchReturn.er
+  BranchReturn.sH
+  BranchReturn.dH
+  BranchReturn.Run
+  BranchReturn.dH_app
+  BranchReturn.dH_inv
+  BranchReturn.sH_app
+  BranchReturn.sH_inv
+  BranchReturn.excl
+  BranchReturn.Run.trans
+  BranchReturn.Run.cast
+  BranchReturn.Run.det
+  BranchReturn.ons
+  BranchReturn.Run.app
+  BranchReturn.Run.apps
+  BranchReturn.er_em
+  BranchReturn.er_s
+  BranchReturn.er_d
+  BranchReturn.Run.er
+  BranchReturn.er_ons
+  BranchReturn.od
+  BranchReturn.od_iff
+  BranchReturn.lE
+  BranchReturn.lx
+  BranchReturn.lO
+  BranchReturn.lpick
+  BranchReturn.lA_rule
+  BranchReturn.lfold
+  BranchReturn.even_side
+  BranchReturn.cl
+  BranchReturn.ct
+  BranchReturn.choose
+  BranchReturn.rep
+  BranchReturn.down
+  BranchReturn.rt
+  BranchReturn.lg
+  BranchReturn.rep_one
+  BranchReturn.rep_nil
+  BranchReturn.rt_odd
+  BranchReturn.od_even
+  BranchReturn.rt_even
+  BranchReturn.lround
+  BranchReturn.er_E
+  BranchReturn.er_x
+  BranchReturn.er_c
+  BranchReturn.round
+  BranchReturn.tt
+  BranchReturn.lw
+  BranchReturn.tt_long
+  BranchReturn.loop
+  BranchReturn.loop_closed
+  BranchReturn.lloop
+  BranchReturn.er_start
+  BranchReturn.log_only
+  BranchReturn.hasA
+  BranchReturn.hasA_em
+  BranchReturn.hasA_x
+  BranchReturn.lx_ne
+  BranchReturn.lw_odd
+  BranchReturn.odd_never
+  BranchReturn.even_calls
+  BranchReturn.itr
+  BranchReturn.nK_itr
+  BranchReturn.nt_app
+  BranchReturn.nt_I
+  BranchReturn.nt_K
+  BranchReturn.no_second
+  BranchReturn.tower_Pt
+  BranchReturn.tower_tail
+  BranchReturn.sides_tail
+  BranchReturn.pass
+  BranchReturn.both_first
+  BranchReturn.only_S_tower
+  BranchReturn.only_S
+  BranchReturn.T_itr
+  BranchReturn.T_sides
+
+/-- info: 'BranchReturn.A_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BranchReturn.A_rule
+
+/-- info: 'BranchReturn.both_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.both_odd
+
+/-- info: 'BranchReturn.both_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.both_even
+
+/-- info: 'BranchReturn.fold' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BranchReturn.fold
+
+/-- info: 'BranchReturn.carry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.carry
+
+/-- info: 'BranchReturn.lround' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.lround
+
+/-- info: 'BranchReturn.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.round
+
+/-- info: 'BranchReturn.rt_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.rt_odd
+
+/-- info: 'BranchReturn.rt_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.rt_even
+
+/-- info: 'BranchReturn.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.loop
+
+/-- info: 'BranchReturn.loop_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.loop_closed
+
+/-- info: 'BranchReturn.log_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.log_only
+
+/-- info: 'BranchReturn.odd_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.odd_never
+
+/-- info: 'BranchReturn.even_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.even_calls
+
+/-- info: 'BranchReturn.Run.er' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.Run.er
+
+/-- info: 'BranchReturn.no_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.no_second
+
+/-- info: 'BranchReturn.only_S_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.only_S_tower
+
+/-- info: 'BranchReturn.only_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.only_S
+
+/-- info: 'BranchReturn.T_sides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.T_sides
+
+/-- info: 'BranchReturn.keep_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.keep_odd
+
+/-- info: 'BranchReturn.keep_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.keep_even
+
+/-- info: 'BranchReturn.blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.blind
+
+/-- info: 'BranchReturn.second_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BranchReturn.second_blind
+
+-- TwoSides: the same loop with two different programs, one for each parity (UNIV-P4-FEEDBACK §127)
+#audit_clean
+  TwoSides.Back
+  TwoSides.Ret
+  TwoSides.half_down
+  TwoSides.round_any
+  TwoSides.rounds
+  TwoSides.endless_any
+  TwoSides.not_hits
+  TwoSides.pick
+  TwoSides.E2
+  TwoSides.open2
+  TwoSides.odd_P
+  TwoSides.even_Q
+  TwoSides.back_odd
+  TwoSides.back_even
+  TwoSides.round_odd
+  TwoSides.round_even
+  TwoSides.P_called
+  TwoSides.Q_waits
+  TwoSides.Q_called
+  TwoSides.P_waits
+  TwoSides.ret_v
+  TwoSides.ret_T
+  TwoSides.sideQ
+  TwoSides.two_closed
+
+/-- info: 'TwoSides.round_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.round_any
+
+/-- info: 'TwoSides.odd_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.odd_P
+
+/-- info: 'TwoSides.even_Q' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.even_Q
+
+/-- info: 'TwoSides.round_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.round_odd
+
+/-- info: 'TwoSides.round_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.round_even
+
+/-- info: 'TwoSides.P_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.P_called
+
+/-- info: 'TwoSides.Q_waits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.Q_waits
+
+/-- info: 'TwoSides.Q_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.Q_called
+
+/-- info: 'TwoSides.P_waits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.P_waits
+
+/-- info: 'TwoSides.two_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoSides.two_closed
+
+-- OwnRacer: a number writes its own racer; a comparison that keeps the number; a letter with two modes (UNIV-P4-FEEDBACK §129, §130)
+#audit_clean
+  OwnRacer.wl
+  OwnRacer.word
+  OwnRacer.wrote
+  OwnRacer.write1
+  OwnRacer.write
+  OwnRacer.Rac
+  OwnRacer.Rac.wrote
+  OwnRacer.tau
+  OwnRacer.bs
+  OwnRacer.bs_rule
+  OwnRacer.first
+  OwnRacer.later
+  OwnRacer.later_le
+  OwnRacer.later_gt
+  OwnRacer.base_le
+  OwnRacer.base_gt
+  OwnRacer.En
+  OwnRacer.compare_lt
+  OwnRacer.compare_ge
+  OwnRacer.keeps
+  OwnRacer.compare_zero
+  OwnRacer.compare_none
+  OwnRacer.G
+  OwnRacer.G_rule
+  OwnRacer.gk
+  OwnRacer.rounds
+  OwnRacer.runs_out
+  OwnRacer.stops_at
+  OwnRacer.back
+  OwnRacer.back_zero
+  OwnRacer.race_round
+  OwnRacer.race_exit
+  OwnRacer.race_endless
+  OwnRacer.Cmp
+  OwnRacer.cmp_yes
+  OwnRacer.cmp_no
+  OwnRacer.cmp_hits
+  OwnRacer.cmp_stops
+  OwnRacer.pure_g
+  OwnRacer.sk_ls
+  OwnRacer.sk_En
+  OwnRacer.cmp_SK
+  OwnRacer.nK_ls
+  OwnRacer.nK_En
+  OwnRacer.cmp_oneK
+  OwnRacer.sz_ls
+  OwnRacer.sz_En
+  OwnRacer.cmp_size
+  OwnRacer.lam
+  OwnRacer.pass
+  OwnRacer.pass_self
+  OwnRacer.lam_write1
+  OwnRacer.lam_write
+  OwnRacer.lam_rac
+  OwnRacer.lam_le
+  OwnRacer.lam_gt
+  OwnRacer.two
+  OwnRacer.two_pass
+  OwnRacer.two_race
+  OwnRacer.Ln
+  OwnRacer.Ln_start
+  OwnRacer.Ln_lt
+  OwnRacer.Ln_ge
+  OwnRacer.Old
+  OwnRacer.old_iff
+
+/-- info: 'OwnRacer.write1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OwnRacer.write1
+
+/-- info: 'OwnRacer.write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.write
+
+/-- info: 'OwnRacer.base_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.base_le
+
+/-- info: 'OwnRacer.base_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.base_gt
+
+/-- info: 'OwnRacer.compare_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.compare_lt
+
+/-- info: 'OwnRacer.compare_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.compare_ge
+
+/-- info: 'OwnRacer.keeps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.keeps
+
+/-- info: 'OwnRacer.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.rounds
+
+/-- info: 'OwnRacer.runs_out' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.runs_out
+
+/-- info: 'OwnRacer.stops_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.stops_at
+
+/-- info: 'OwnRacer.race_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.race_round
+
+/-- info: 'OwnRacer.race_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.race_exit
+
+/-- info: 'OwnRacer.cmp_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.cmp_hits
+
+/-- info: 'OwnRacer.cmp_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.cmp_stops
+
+/-- info: 'OwnRacer.cmp_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.cmp_size
+
+/-- info: 'OwnRacer.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.pass
+
+/-- info: 'OwnRacer.lam_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.lam_write
+
+/-- info: 'OwnRacer.lam_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.lam_le
+
+/-- info: 'OwnRacer.lam_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.lam_gt
+
+/-- info: 'OwnRacer.two_pass' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OwnRacer.two_pass
+
+/-- info: 'OwnRacer.two_race' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OwnRacer.two_race
+
+/-- info: 'OwnRacer.Ln_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.Ln_lt
+
+/-- info: 'OwnRacer.Ln_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.Ln_ge
+
+/-- info: 'OwnRacer.old_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OwnRacer.old_iff
+
+-- OneUnknown: what a program can make from one unknown: the order law (UNIV-P4-FEEDBACK §131, §132)
+#audit_clean
+  OneUnknown.Ord
+  OneUnknown.mark_app
+  OneUnknown.part_app
+  OneUnknown.Ord.red
+  OneUnknown.part_red
+  OneUnknown.part_st
+  OneUnknown.part_st'
+  OneUnknown.Ord.st
+  OneUnknown.Ord.hd
+  OneUnknown.Ord.free
+  OneUnknown.Ord.part
+  OneUnknown.order
+  OneUnknown.Apt
+  OneUnknown.Apt.st
+  OneUnknown.Apt.hd
+  OneUnknown.Apt.free
+  OneUnknown.Apt.on
+  OneUnknown.Apt.part
+  OneUnknown.no_twice
+  OneUnknown.no_lam
+
+/-- info: 'OneUnknown.Ord.st' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.Ord.st
+
+/-- info: 'OneUnknown.order' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.order
+
+/-- info: 'OneUnknown.no_twice' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.no_twice
+
+/-- info: 'OneUnknown.no_lam' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneUnknown.no_lam
+
+-- SelfStop: a growing number selects the next program from a list that stays whole; a loop that counts up and leaves by itself (UNIV-P4-FEEDBACK §132)
+#audit_clean
+  SelfStop.TT
+  SelfStop.bot
+  SelfStop.Dp
+  SelfStop.Cp
+  SelfStop.nx
+  SelfStop.start_y
+  SelfStop.start
+  SelfStop.later'
+  SelfStop.laterP
+  SelfStop.baseP
+  SelfStop.ret
+  SelfStop.leave
+  SelfStop.hd_same
+  SelfStop.hd_le
+  SelfStop.Num
+  SelfStop.Num.zero
+  SelfStop.Rac.up
+  SelfStop.write1'
+  SelfStop.acts
+  SelfStop.Num.next
+  SelfStop.num_inj
+  SelfStop.to_end
+  SelfStop.round_nx
+  SelfStop.round
+  SelfStop.last
+  SelfStop.decide_exit
+  SelfStop.decide_zero
+  SelfStop.leaves
+  SelfStop.decides
+  SelfStop.lit_not_num
+  SelfStop.sq
+  SelfStop.loop
+  SelfStop.stops
+  SelfStop.again
+  SelfStop.to_base
+  SelfStop.stops_zero
+  SelfStop.stops_one
+  SelfStop.stops_two
+  SelfStop.pure_Cp
+  SelfStop.size
+  SelfStop.sz_ls
+  SelfStop.start_size
+  SelfStop.pure_ls
+  SelfStop.pure_start
+  SelfStop.Fam
+  SelfStop.sk_ls
+  SelfStop.fam_SK
+  SelfStop.oneK_ls
+  SelfStop.fam_oneK
+  SelfStop.at'
+  SelfStop.exits
+  SelfStop.fam_at
+  SelfStop.fam_stops
+  SelfStop.unl
+  SelfStop.unl_on
+  SelfStop.hdK_S
+  SelfStop.Run
+  SelfStop.Run.snoc
+  SelfStop.Run.next
+  SelfStop.Run.le
+  SelfStop.Run.stuck
+  SelfStop.lab
+  SelfStop.called_at
+  SelfStop.all_calls
+  SelfStop.calls_only
+  SelfStop.call_times
+  SelfStop.er
+  SelfStop.er_unl
+  SelfStop.er_hdS
+  SelfStop.er_step
+  SelfStop.er_hd
+  SelfStop.er_pure
+  SelfStop.Run.er
+  SelfStop.er_ls
+  SelfStop.er_lab
+  SelfStop.lsL
+  SelfStop.bsL
+  SelfStop.lsL_rep
+  SelfStop.bsL_rep
+  SelfStop.laterL
+  SelfStop.baseL
+  SelfStop.retL
+  SelfStop.to_endL
+  SelfStop.roundL
+  SelfStop.lastL
+  SelfStop.rowL
+  SelfStop.listed
+  SelfStop.outL
+  SelfStop.idle
+  SelfStop.one
+  SelfStop.one_call
+  SelfStop.one_only
+
+/-- info: 'SelfStop.start' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfStop.start
+
+/-- info: 'SelfStop.Num.next' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.Num.next
+
+/-- info: 'SelfStop.num_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.num_inj
+
+/-- info: 'SelfStop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.round
+
+/-- info: 'SelfStop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.loop
+
+/-- info: 'SelfStop.stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.stops
+
+/-- info: 'SelfStop.again' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.again
+
+/-- info: 'SelfStop.exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.exits
+
+/-- info: 'SelfStop.start_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.start_size
+
+/-- info: 'SelfStop.pure_start' does not depend on any axioms -/
+#guard_msgs in #print axioms SelfStop.pure_start
+
+/-- info: 'SelfStop.fam_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.fam_at
+
+/-- info: 'SelfStop.fam_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.fam_stops
+
+/-- info: 'SelfStop.called_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.called_at
+
+/-- info: 'SelfStop.calls_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.calls_only
+
+/-- info: 'SelfStop.call_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.call_times
+
+/-- info: 'SelfStop.Run.er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelfStop.Run.er
+
+/-- info: 'SelfStop.er_lab' does not depend on any axioms -/
+#guard_msgs in #print axioms SelfStop.er_lab
+
+/-- info: 'SelfStop.round_nx' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.round_nx
+
+/-- info: 'SelfStop.decides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.decides
+
+/-- info: 'SelfStop.lit_not_num' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.lit_not_num
+
+/-- info: 'SelfStop.fam_oneK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.fam_oneK
+
+/-- info: 'SelfStop.roundL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.roundL
+
+/-- info: 'SelfStop.listed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.listed
+
+/-- info: 'SelfStop.idle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.idle
+
+/-- info: 'SelfStop.one_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.one_call
+
+/-- info: 'SelfStop.one_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelfStop.one_only
+
+-- NoGrowth: in the machine S + O the literal numbers S^k(O) stay bounded (UNIV-P4-FEEDBACK §128)
+#audit_clean
+  NoGrowth.rd
+  NoGrowth.rd_on
+  NoGrowth.rd_T
+  NoGrowth.rd_bare
+  NoGrowth.Arg
+  NoGrowth.Arg.part
+  NoGrowth.bare_stuck
+  NoGrowth.bare_em
+  NoGrowth.lit_cap
+  NoGrowth.Cap.of_on
+  NoGrowth.St.apps
+  NoGrowth.keeps
+  NoGrowth.no_growth
+  NoGrowth.no_count
+  NoGrowth.pure_run
+
+/-- info: 'NoGrowth.keeps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.keeps
+
+/-- info: 'NoGrowth.no_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.no_growth
+
+/-- info: 'NoGrowth.no_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.no_count
+
+/-- info: 'NoGrowth.pure_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoGrowth.pure_run
+
+-- Halve: a walk with stride j along a list of programs that stays whole; the exit tells the input modulo j (UNIV-P4-FEEDBACK §133)
+#audit_clean
+  Halve.base_len
+  CodedLetter.Nm.letter
+  CodedLetter.Nm.word
+  Halve.wrap
+  CodedLetter.Nm.wrap
+  Halve.Cj
+  Halve.Cj_one
+  Halve.Cj_succ
+  Halve.C2_rule
+  Halve.word_in
+  Halve.start_y'
+  Halve.start
+  Halve.to_end
+  Halve.round_wrap
+  Halve.round
+  Halve.Et
+  Halve.Et_succ
+  Halve.Et_two
+  Halve.inp
+  Halve.cost
+  Halve.cost'
+  Halve.drops
+  Halve.again
+  Halve.loop
+  Halve.out
+  Halve.divide
+  Halve.one
+  Halve.none
+  Halve.cut
+  Halve.serve
+  Halve.called_letter
+  Halve.half_letter
+  Halve.Half
+  Halve.half_even
+  Halve.half_odd
+  Halve.half_one
+  Halve.half_zero
+  Halve.size_Cj
+  Halve.size_lsL
+  Halve.half_size
+  Halve.sk_Cj
+  Halve.pure_lsL
+  Halve.half_pure
+  Halve.split
+  Halve.exits
+  Halve.lp
+  Halve.hit
+  Halve.endless
+  Halve.verdict
+  Halve.sk_lsL
+  Halve.half_SK
+  Halve.nK_half
+  Halve.half_oneK
+  Halve.even_stops
+  Halve.odd_stops
+  Halve.one_stops
+  Halve.even_is_divide
+  Halve.odd_is_evenodd
+  Halve.lab
+  Halve.called_at
+  Halve.all_calls
+  Halve.calls_only
+  Halve.call_times
+  Halve.half_calls
+  Halve.er_lsL
+  Halve.er_lab
+  Halve.seg
+  Halve.one_call
+  Halve.blind
+  Halve.sp
+  Halve.sp_on
+  Halve.exit_inj
+  Halve.half_inj
+  Halve.forced
+
+/-- info: 'CodedLetter.Nm.word' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.Nm.word
+/-- info: 'Halve.C2_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Halve.C2_rule
+/-- info: 'Halve.round_wrap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.round_wrap
+/-- info: 'Halve.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.round
+/-- info: 'Halve.divide' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.divide
+/-- info: 'Halve.one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.one
+/-- info: 'Halve.none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.none
+/-- info: 'Halve.called_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.called_letter
+/-- info: 'Halve.half_letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_letter
+/-- info: 'Halve.half_even' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_even
+/-- info: 'Halve.half_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_odd
+/-- info: 'Halve.half_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_one
+/-- info: 'Halve.half_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_zero
+/-- info: 'Halve.half_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_size
+/-- info: 'Halve.half_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Halve.half_pure
+/-- info: 'Halve.half_SK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Halve.half_SK
+/-- info: 'Halve.half_oneK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_oneK
+/-- info: 'Halve.even_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.even_stops
+/-- info: 'Halve.odd_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.odd_stops
+/-- info: 'Halve.one_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.one_stops
+/-- info: 'Halve.even_is_divide' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.even_is_divide
+/-- info: 'Halve.odd_is_evenodd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.odd_is_evenodd
+/-- info: 'Halve.calls_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.calls_only
+/-- info: 'Halve.call_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.call_times
+/-- info: 'Halve.half_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_calls
+/-- info: 'Halve.one_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.one_call
+/-- info: 'Halve.blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.blind
+/-- info: 'Halve.exit_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.exit_inj
+/-- info: 'Halve.half_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.half_inj
+/-- info: 'Halve.forced' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Halve.forced
+
+-- CodedLetter: letters with a chosen code; a word that carries programs as a list for the growing number (UNIV-P4-FEEDBACK §134)
+#audit_clean
+  CodedLetter.th
+  CodedLetter.wc
+  CodedLetter.call
+  CodedLetter.skip
+  CodedLetter.write_c
+  CodedLetter.wd
+  CodedLetter.un
+  CodedLetter.wd_append
+  CodedLetter.rac_wd
+  CodedLetter.wd_lsL
+  CodedLetter.cw
+  CodedLetter.codes
+  CodedLetter.codes_length
+  CodedLetter.codes_th
+  CodedLetter.write_cs
+  CodedLetter.put
+  CodedLetter.put_rule
+  CodedLetter.Cc
+  CodedLetter.size_Cc
+  CodedLetter.pure_Cc
+  CodedLetter.start_c
+  CodedLetter.Nm
+  CodedLetter.Nm.zero
+  CodedLetter.Nm.of_num
+  CodedLetter.nc
+  CodedLetter.next_writes
+  CodedLetter.Nm.next
+  CodedLetter.round_c
+  CodedLetter.round_41
+  CodedLetter.bw
+  CodedLetter.split_at
+  CodedLetter.Rac.split
+  CodedLetter.wd_tail
+  CodedLetter.two
+  CodedLetter.laterW
+  CodedLetter.baseW
+  CodedLetter.word_le
+  CodedLetter.word_gt
+  CodedLetter.retW
+  CodedLetter.roundW
+  CodedLetter.called
+  CodedLetter.Cc_called
+  CodedLetter.drives
+  CodedLetter.drives_out
+  CodedLetter.written_drives
+
+/-- info: 'CodedLetter.call' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.call
+
+/-- info: 'CodedLetter.skip' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.skip
+
+/-- info: 'CodedLetter.write_c' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.write_c
+
+/-- info: 'CodedLetter.write_cs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.write_cs
+
+/-- info: 'CodedLetter.codes_th' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.codes_th
+
+/-- info: 'CodedLetter.put_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.put_rule
+
+/-- info: 'CodedLetter.round_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.round_c
+
+/-- info: 'CodedLetter.round_41' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.round_41
+
+/-- info: 'CodedLetter.next_writes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CodedLetter.next_writes
+
+/-- info: 'CodedLetter.word_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.word_le
+
+/-- info: 'CodedLetter.word_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.word_gt
+
+/-- info: 'CodedLetter.roundW' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.roundW
+
+/-- info: 'CodedLetter.called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.called
+
+/-- info: 'CodedLetter.Cc_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.Cc_called
+
+/-- info: 'CodedLetter.drives' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.drives
+
+/-- info: 'CodedLetter.drives_out' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.drives_out
+
+/-- info: 'CodedLetter.written_drives' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CodedLetter.written_drives
+
+-- SameCopy: one written copy of a program, called in every round while the number grows (UNIV-P4-FEEDBACK §135)
+#audit_clean
+  SameCopy.over
+  SameCopy.xl
+  SameCopy.gw
+  SameCopy.x_rule
+  SameCopy.ba
+  SameCopy.nn
+  SameCopy.base_rule
+  SameCopy.Falls
+  SameCopy.Falls.refl
+  SameCopy.Falls.trans
+  SameCopy.fall_rule
+  SameCopy.fall
+  SameCopy.fall_wrap
+  SameCopy.bt
+  SameCopy.rs
+  SameCopy.pk
+  SameCopy.bot_rule
+  SameCopy.Nx
+  SameCopy.Nx.zero
+  SameCopy.rest_rule
+  SameCopy.Nx.next
+  SameCopy.reach
+  SameCopy.reach_lit
+  SameCopy.index
+  SameCopy.pr
+  SameCopy.vs
+  SameCopy.fall_vs
+  SameCopy.pr_rule
+  SameCopy.round
+  SameCopy.round_lit
+  SameCopy.first
+  SameCopy.first_lit
+  SameCopy.data
+  SameCopy.tc
+  SameCopy.tc_succ
+  SameCopy.tc_ge
+  SameCopy.loop
+  SameCopy.st
+  SameCopy.closed
+  SameCopy.back
+  SameCopy.front
+  SameCopy.back_at
+  SameCopy.back_times
+  SameCopy.front_at
+  SameCopy.front_once
+  SameCopy.pure_pr
+  SameCopy.back_er
+  SameCopy.front_er
+
+/-- info: 'SameCopy.x_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.x_rule
+
+/-- info: 'SameCopy.base_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.base_rule
+
+/-- info: 'SameCopy.fall' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.fall
+
+/-- info: 'SameCopy.bot_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.bot_rule
+
+/-- info: 'SameCopy.Nx.next' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.Nx.next
+
+/-- info: 'SameCopy.reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.reach
+
+/-- info: 'SameCopy.index' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.index
+
+/-- info: 'SameCopy.pr_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.pr_rule
+
+/-- info: 'SameCopy.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.round
+
+/-- info: 'SameCopy.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.first
+
+/-- info: 'SameCopy.data' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.data
+
+/-- info: 'SameCopy.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.loop
+
+/-- info: 'SameCopy.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.closed
+
+/-- info: 'SameCopy.back_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.back_at
+
+/-- info: 'SameCopy.back_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.back_times
+
+/-- info: 'SameCopy.front_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.front_at
+
+/-- info: 'SameCopy.front_once' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.front_once
+
+/-- info: 'SameCopy.back_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.back_er
+
+/-- info: 'SameCopy.front_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SameCopy.front_er
+-- Handover: the written word becomes the next base in one run; what stands in the place of tau; the base that comes back through the word (UNIV-P4-FEEDBACK §134, §136)
+#audit_clean
+  Handover.hb
+  Handover.hand
+  Handover.first_call
+  Handover.drives_mid
+  Handover.mem_front
+  Handover.selects
+  Handover.cw_append
+  Handover.codes_append
+  Handover.codes_rep
+  Handover.not_last
+  Handover.one_run
+  Handover.drives_end
+  Handover.one_exit
+  Handover.serves
+  Handover.to_base
+  Handover.seat
+  Handover.unt
+  Handover.unt_on
+  Handover.Log
+  Handover.lb
+  Handover.lb_unt
+  Handover.lb_hdS
+  Handover.lb_step
+  Handover.lb_hd
+  Handover.Log.er
+  Handover.tail1
+  Handover.ats
+  Handover.one_tau
+  Handover.mk
+  Handover.Ok
+  Handover.mk_red
+  Handover.mk_st
+  Handover.Ok.st
+  Handover.Ok.hd
+  Handover.ok_free
+  Handover.Ok.part
+  Handover.no_bare
+  Handover.ff
+  Handover.Wr
+  Handover.Db
+  Handover.write_D
+  Handover.layer
+  Handover.reach
+  Handover.supply
+  Handover.be
+  Handover.be_rule
+  Handover.cycle
+  Handover.cycles
+  Handover.closed
+  Handover.bts
+  Handover.one_be
+  Handover.be_er
+  Handover.calls_base
+
+/-- info: 'Handover.hand' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.hand
+
+/-- info: 'Handover.first_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.first_call
+
+/-- info: 'Handover.drives_mid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.drives_mid
+
+/-- info: 'Handover.selects' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.selects
+
+/-- info: 'Handover.one_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_run
+
+/-- info: 'Handover.one_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_exit
+
+/-- info: 'Handover.serves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.serves
+
+/-- info: 'Handover.seat' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.seat
+
+/-- info: 'Handover.Log.er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.Log.er
+
+/-- info: 'Handover.one_tau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_tau
+
+/-- info: 'Handover.no_bare' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.no_bare
+
+/-- info: 'Handover.supply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.supply
+
+/-- info: 'Handover.cycles' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.cycles
+
+/-- info: 'Handover.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.closed
+
+/-- info: 'Handover.one_be' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.one_be
+
+/-- info: 'Handover.be_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Handover.be_er
+
+/-- info: 'Handover.calls_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Handover.calls_base
+
+/-! ## PushPop: push and read a symbol, cover it by a dummy; a program that reads the innermost symbol -/
+
+#audit_clean
+  PushPop.ly
+  PushPop.ly_rule
+  PushPop.fall_ly
+  PushPop.xc
+  PushPop.sl
+  PushPop.sym_rule
+  PushPop.hold
+  PushPop.dl
+  PushPop.dummy_rule
+  PushPop.Nu
+  PushPop.Ln
+  PushPop.Nu.zero
+  PushPop.Nu.ln
+  PushPop.Nu.of_nx
+  PushPop.Ln.sym
+  PushPop.Ln.dummy
+  PushPop.rest_ly
+  PushPop.Nu.rest
+  PushPop.syms
+  PushPop.nu_syms
+  PushPop.reach'
+  PushPop.reach
+  PushPop.push
+  PushPop.push_rule
+  PushPop.arrive
+  PushPop.rd
+  PushPop.rd_rule
+  PushPop.second
+  PushPop.read
+  PushPop.read_syms
+  PushPop.read_zero
+  PushPop.pop
+  PushPop.pop_rule
+  PushPop.pop_run'
+  PushPop.pop_run
+  PushPop.Cr
+  PushPop.Cs
+  PushPop.half
+  PushPop.half'
+  PushPop.round
+  PushPop.first
+  PushPop.tp
+  PushPop.ts
+  PushPop.tp_succ
+  PushPop.tp_ge
+  PushPop.ts_succ
+  PushPop.Nk
+  PushPop.loop
+  PushPop.loop_sym
+  PushPop.st
+  PushPop.closed
+  PushPop.call_K
+  PushPop.call_K2
+  PushPop.once
+  PushPop.progB
+  PushPop.progF
+  PushPop.popB
+  PushPop.popF
+  PushPop.prog_at
+  PushPop.prog_times
+  PushPop.pop_at
+  PushPop.pop_times
+  PushPop.goes_on
+  PushPop.prog_first
+  PushPop.prog_once
+  PushPop.pop_first
+  PushPop.pop_once
+  PushPop.pure_Cs
+  PushPop.pure_pop
+  PushPop.progB_er
+  PushPop.progF_er
+  PushPop.popB_er
+  PushPop.popF_er
+  PushPop.nn_nt
+  PushPop.only_top
+  PushPop.hidden
+  PushPop.hidden_packet
+  PushPop.shown
+  PushPop.shown_n
+  PushPop.hold_rule
+  PushPop.hold_rest
+  PushPop.hold_hidden
+  PushPop.reread
+  PushPop.C0
+  PushPop.C0_ok
+  PushPop.in_start
+  PushPop.in_read
+  PushPop.inner
+  PushPop.syms_last
+  PushPop.reads_inner
+  PushPop.reads_after_pop
+  PushPop.kp
+  PushPop.repair_write
+  PushPop.repair_read
+
+/-- info: 'PushPop.sym_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.sym_rule
+
+/-- info: 'PushPop.Ln.sym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.Ln.sym
+
+/-- info: 'PushPop.Ln.dummy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.Ln.dummy
+
+/-- info: 'PushPop.Nu.rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.Nu.rest
+
+/-- info: 'PushPop.reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.reach
+
+/-- info: 'PushPop.push_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.push_rule
+
+/-- info: 'PushPop.arrive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.arrive
+
+/-- info: 'PushPop.read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.read
+
+/-- info: 'PushPop.read_syms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.read_syms
+
+/-- info: 'PushPop.read_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.read_zero
+
+/-- info: 'PushPop.pop_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_rule
+
+/-- info: 'PushPop.pop_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_run
+
+/-- info: 'PushPop.half' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.half
+
+/-- info: 'PushPop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.round
+
+/-- info: 'PushPop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.loop
+
+/-- info: 'PushPop.loop_sym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.loop_sym
+
+/-- info: 'PushPop.closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.closed
+
+/-- info: 'PushPop.prog_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.prog_at
+
+/-- info: 'PushPop.prog_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.prog_times
+
+/-- info: 'PushPop.prog_once' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.prog_once
+
+/-- info: 'PushPop.pop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_at
+
+/-- info: 'PushPop.pop_times' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_times
+
+/-- info: 'PushPop.pop_once' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.pop_once
+
+/-- info: 'PushPop.progB_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PushPop.progB_er
+
+/-- info: 'PushPop.popB_er' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PushPop.popB_er
+
+/-- info: 'PushPop.hidden' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.hidden
+
+/-- info: 'PushPop.hidden_packet' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.hidden_packet
+
+/-- info: 'PushPop.shown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.shown
+
+/-- info: 'PushPop.only_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.only_top
+
+/-- info: 'PushPop.shown_n' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.shown_n
+
+/-- info: 'PushPop.hold_hidden' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.hold_hidden
+
+/-- info: 'PushPop.reread' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PushPop.reread
+
+/-- info: 'PushPop.inner' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.inner
+
+/-- info: 'PushPop.reads_inner' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.reads_inner
+
+/-- info: 'PushPop.reads_after_pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.reads_after_pop
+
+/-- info: 'PushPop.repair_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.repair_write
+
+/-- info: 'PushPop.repair_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PushPop.repair_read
+
+
+/-- info: 'SameCopy.reach_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.reach_lit
+
+/-- info: 'SameCopy.round_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.round_lit
+
+/-- info: 'SameCopy.first_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SameCopy.first_lit
+
+-- OldestFirst: a program that reads the oldest letter of its number (UNIV-P4-FEEDBACK §139)
+#audit_clean
+  OldestFirst.jl
+  OldestFirst.Sy
+  OldestFirst.Sy.code
+  OldestFirst.Sy.lay
+  OldestFirst.Sy.fl
+  OldestFirst.Sy.hd
+  OldestFirst.Ly
+  OldestFirst.Ly.snoc
+  OldestFirst.fall_j
+  OldestFirst.fall_lay
+  OldestFirst.Qu
+  OldestFirst.jl_rest
+  OldestFirst.Qu.run
+  OldestFirst.Qu.down
+  OldestFirst.vr
+  OldestFirst.read_layer
+  OldestFirst.Pass
+  OldestFirst.PassL
+  OldestFirst.Ly.through
+  OldestFirst.qr
+  OldestFirst.Wk
+  OldestFirst.size
+  OldestFirst.foot
+  OldestFirst.sends
+  OldestFirst.turns
+  OldestFirst.leaves
+  OldestFirst.enter
+  OldestFirst.reads
+  OldestFirst.reads_end
+  OldestFirst.o
+  OldestFirst.pass_o
+  OldestFirst.pass_x
+  OldestFirst.Qu.start
+  OldestFirst.start_reads
+  OldestFirst.start_end
+  OldestFirst.lw
+  OldestFirst.lw_qu
+  OldestFirst.lw_word
+  OldestFirst.pass_os
+  OldestFirst.go
+  OldestFirst.line_reads
+  OldestFirst.line_end
+  OldestFirst.mk
+  OldestFirst.split
+  OldestFirst.not_hits
+  OldestFirst.verdict
+  OldestFirst.Line
+  OldestFirst.line_stops
+  OldestFirst.lw_SK
+  OldestFirst.line_SK
+  OldestFirst.second_lost
+
+/-- info: 'OldestFirst.Qu.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.Qu.run
+
+/-- info: 'OldestFirst.read_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.read_layer
+
+/-- info: 'OldestFirst.Ly.through' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.Ly.through
+
+/-- info: 'OldestFirst.enter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.enter
+
+/-- info: 'OldestFirst.reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.reads
+
+/-- info: 'OldestFirst.reads_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.reads_end
+
+/-- info: 'OldestFirst.pass_o' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OldestFirst.pass_o
+
+/-- info: 'OldestFirst.pass_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.pass_x
+
+/-- info: 'OldestFirst.Qu.start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.Qu.start
+
+/-- info: 'OldestFirst.start_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.start_reads
+
+/-- info: 'OldestFirst.start_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.start_end
+
+/-- info: 'OldestFirst.line_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_reads
+
+/-- info: 'OldestFirst.line_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_end
+
+/-- info: 'OldestFirst.verdict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.verdict
+
+/-- info: 'OldestFirst.line_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_stops
+
+/-- info: 'OldestFirst.line_SK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.line_SK
+
+/-- info: 'OldestFirst.second_lost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OldestFirst.second_lost
+
+-- ReadReturn: the oldest symbol sends its program to the whole number; a decision by the oldest symbol; letters jl cannot be put on an unknown (UNIV-P4-FEEDBACK §140)
+#audit_clean
+  ReadReturn.Bp
+  ReadReturn.Bp_rule
+  ReadReturn.bu
+  ReadReturn.star_rule
+  ReadReturn.Rn
+  ReadReturn.Rn_rule
+  ReadReturn.layer_in
+  ReadReturn.layer_out
+  ReadReturn.layer
+  ReadReturn.trans
+  ReadReturn.one
+  ReadReturn.one_rest
+  ReadReturn.read
+  ReadReturn.rest_walk
+  ReadReturn.layer_rest
+  ReadReturn.read_rest
+  ReadReturn.syms_old
+  ReadReturn.read_syms
+  ReadReturn.ret
+  ReadReturn.ret_size
+  ReadReturn.ms
+  ReadReturn.ret_rule
+  ReadReturn.turn
+  ReadReturn.back
+  ReadReturn.read_back
+  ReadReturn.read_back_rest
+  ReadReturn.back_syms
+  ReadReturn.sy
+  ReadReturn.Old
+  ReadReturn.old_stops
+  ReadReturn.sy_SK
+  ReadReturn.syms_SK
+  ReadReturn.old_SK
+  ReadReturn.no_jl
+  ReadReturn.walk_j
+  ReadReturn.walk_ly
+  ReadReturn.nt_app
+  ReadReturn.behind_j
+  ReadReturn.behind_ly
+
+/-- info: 'ReadReturn.Bp_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.Bp_rule
+
+/-- info: 'ReadReturn.star_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.star_rule
+
+/-- info: 'ReadReturn.layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.layer
+
+/-- info: 'ReadReturn.read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read
+
+/-- info: 'ReadReturn.layer_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.layer_rest
+
+/-- info: 'ReadReturn.read_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_rest
+
+/-- info: 'ReadReturn.read_syms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_syms
+
+/-- info: 'ReadReturn.back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.back
+
+/-- info: 'ReadReturn.read_back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_back
+
+/-- info: 'ReadReturn.read_back_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.read_back_rest
+
+/-- info: 'ReadReturn.back_syms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.back_syms
+
+/-- info: 'ReadReturn.old_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.old_stops
+
+/-- info: 'ReadReturn.old_SK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.old_SK
+
+/-- info: 'ReadReturn.no_jl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReadReturn.no_jl
+
+/-- info: 'ReadReturn.walk_j' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReadReturn.walk_j
+
+/-- info: 'ReadReturn.behind_j' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.behind_j
+
+/-- info: 'ReadReturn.behind_ly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadReturn.behind_ly
+
+-- Launch: the program starts its number on a packet from which the top symbol is read; the answer returns to the program; a decision by the top symbol; given words with a true rest (UNIV-P4-FEEDBACK §143)
+#audit_clean
+  Launch.T3
+  Launch.F1
+  Launch.F1_pure
+  Launch.Z1
+  Launch.L1_launch
+  Launch.L1_good
+  Launch.L1_free
+  Launch.bt2
+  Launch.pk2
+  Launch.F2
+  Launch.F2_pure
+  Launch.start
+  Launch.bottom
+  Launch.launch
+  Launch.visit
+  Launch.read_sym
+  Launch.hh
+  Launch.tx
+  Launch.xi
+  Launch.gx
+  Launch.xi_rule
+  Launch.xi_fall
+  Launch.xi_falls
+  Launch.nu_xi
+  Launch.px
+  Launch.push_rule
+  Launch.xi_read
+  Launch.read_top
+  Launch.c0
+  Launch.c1
+  Launch.codes_size
+  Launch.a0
+  Launch.a1
+  Launch.ret0
+  Launch.ret1
+  Launch.code
+  Launch.ans
+  Launch.answer
+  Launch.dec
+  Launch.dec1
+  Launch.dec0_in
+  Launch.dec0_out
+  Launch.decide1
+  Launch.decide0
+  Launch.wd
+  Launch.nu_wd
+  Launch.launch_wd
+  Launch.decides
+  Launch.Top
+  Launch.top_stops
+  Launch.wd_SK
+  Launch.top_SK
+  Launch.lq
+  Launch.pi
+  Launch.pi_rule
+  Launch.pi_falls
+  Launch.nu_pi
+  Launch.er
+  Launch.rest_free
+  Launch.pi_call
+  Launch.pi_read
+  Launch.skip
+  Launch.skip_size
+  Launch.skip_rule
+  Launch.nu_skips
+  Launch.skips
+
+/-- info: 'Launch.F1_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Launch.F1_pure
+
+/-- info: 'Launch.L1_launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.L1_launch
+
+/-- info: 'Launch.L1_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.L1_good
+
+/-- info: 'Launch.launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.launch
+
+/-- info: 'Launch.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.visit
+
+/-- info: 'Launch.read_sym' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.read_sym
+
+/-- info: 'Launch.push_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.push_rule
+
+/-- info: 'Launch.read_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.read_top
+
+/-- info: 'Launch.answer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.answer
+
+/-- info: 'Launch.decide0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.decide0
+
+/-- info: 'Launch.decide1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.decide1
+
+/-- info: 'Launch.launch_wd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.launch_wd
+
+/-- info: 'Launch.decides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.decides
+
+/-- info: 'Launch.top_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.top_stops
+
+/-- info: 'Launch.top_SK' does not depend on any axioms -/
+#guard_msgs in #print axioms Launch.top_SK
+
+/-- info: 'Launch.rest_free' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.rest_free
+
+/-- info: 'Launch.pi_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.pi_read
+
+/-- info: 'Launch.skips' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Launch.skips
+
+/-! ## TruePop: a stack written, read and popped by programs (§144) -/
+
+#audit_clean
+  TruePop.ph
+  TruePop.lam
+  TruePop.zl
+  TruePop.lam_size
+  TruePop.lam_rule
+  TruePop.lam_read
+  TruePop.rest_rule
+  TruePop.ln_lam
+  TruePop.nu_lam
+  TruePop.pw
+  TruePop.push_rule
+  TruePop.push_any
+  TruePop.hq
+  TruePop.pk_hq
+  TruePop.Kd
+  TruePop.hq_nn
+  TruePop.hq_ly
+  TruePop.hq_bt
+  TruePop.Stk
+  TruePop.Stk.visit
+  TruePop.Stk.ln
+  TruePop.Stk.count
+  TruePop.st
+  TruePop.stk_st
+  TruePop.Stk.top
+  TruePop.launchS
+  TruePop.Rr
+  TruePop.rr_rule
+  TruePop.rdt
+  TruePop.rdt_rule
+  TruePop.read_top
+  TruePop.Stk.bare
+  TruePop.empty_rule
+  TruePop.read_empty
+  TruePop.d0
+  TruePop.pop_run
+  TruePop.sizes
+  TruePop.round1
+  TruePop.tm
+  TruePop.lo
+  TruePop.tm_one
+  TruePop.pops
+  TruePop.first1
+  TruePop.t1
+  TruePop.m1_reaches
+  TruePop.m1_calls
+  TruePop.m1_empty
+  TruePop.gop
+  TruePop.round2
+  TruePop.tq
+  TruePop.gap2
+  TruePop.tq_closed
+  TruePop.tq_ge
+  TruePop.loop2
+  TruePop.still_there
+  TruePop.st2
+  TruePop.closed2
+  TruePop.pure_gop
+  TruePop.calls2
+  TruePop.times2
+  TruePop.er2
+  TruePop.m1_reaches.join
+
+/-- info: 'TruePop.lam_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.lam_rule
+
+/-- info: 'TruePop.lam_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.lam_read
+
+/-- info: 'TruePop.rest_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TruePop.rest_rule
+
+/-- info: 'TruePop.push_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.push_rule
+
+/-- info: 'TruePop.Stk.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.Stk.visit
+
+/-- info: 'TruePop.Stk.top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.Stk.top
+
+/-- info: 'TruePop.launchS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.launchS
+
+/-- info: 'TruePop.read_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.read_top
+
+/-- info: 'TruePop.pop_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.pop_run
+
+/-- info: 'TruePop.read_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.read_empty
+
+/-- info: 'TruePop.pops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.pops
+
+/-- info: 'TruePop.m1_reaches' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.m1_reaches
+
+/-- info: 'TruePop.m1_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.m1_calls
+
+/-- info: 'TruePop.m1_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.m1_empty
+
+/-- info: 'TruePop.round2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.round2
+
+/-- info: 'TruePop.loop2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.loop2
+
+/-- info: 'TruePop.still_there' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.still_there
+
+/-- info: 'TruePop.closed2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.closed2
+
+/-- info: 'TruePop.calls2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.calls2
+
+/-- info: 'TruePop.times2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TruePop.times2
+
+/-- info: 'TruePop.er2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TruePop.er2
+
+-- StackStop: a countdown on the stack of TruePop that stops; the popped letter is gone; what Stk says; other readers (UNIV-P4-FEEDBACK §144, review)
+#audit_clean
+  StackStop.rx
+  StackStop.rx_size
+  StackStop.rx_packet
+  StackStop.rx_empty
+  StackStop.roundx
+  StackStop.emptyx
+  StackStop.tx
+  StackStop.tx_closed
+  StackStop.stx
+  StackStop.stx_closed
+  StackStop.down
+  StackStop.stops
+  StackStop.plain
+  StackStop.exits
+  StackStop.Down
+  StackStop.down_stops
+  StackStop.down_at
+  StackStop.st_SK
+  StackStop.down_SK
+  StackStop.down_oneK
+  StackStop.nt_app
+  StackStop.nt_two
+  StackStop.visit_nt
+  StackStop.below
+  StackStop.rest_blind
+  StackStop.Stk_det
+  StackStop.Stk_two
+  StackStop.tl
+  StackStop.n1
+  StackStop.n2
+  StackStop.same_codes
+  StackStop.hdI
+  StackStop.hdI_not
+  StackStop.any_hd
+  StackStop.run1
+  StackStop.run2
+  StackStop.told_apart
+  StackStop.rp
+  StackStop.replace_run
+  StackStop.mo
+  StackStop.mo_in
+  StackStop.wk
+  StackStop.mo_out
+  StackStop.oldest
+  StackStop.nu_st
+  StackStop.oldest_st
+  StackStop.eps_S
+  StackStop.eps_call
+  StackStop.eps_reads
+
+/-- info: 'StackStop.rx_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.rx_empty
+
+/-- info: 'StackStop.stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.stops
+
+/-- info: 'StackStop.exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.exits
+
+/-- info: 'StackStop.down_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.down_at
+
+/-- info: 'StackStop.down_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.down_stops
+
+/-- info: 'StackStop.below' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.below
+
+/-- info: 'StackStop.rest_blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.rest_blind
+
+/-- info: 'StackStop.Stk_det' does not depend on any axioms -/
+#guard_msgs in #print axioms StackStop.Stk_det
+
+/-- info: 'StackStop.Stk_two' does not depend on any axioms -/
+#guard_msgs in #print axioms StackStop.Stk_two
+
+/-- info: 'StackStop.same_codes' does not depend on any axioms -/
+#guard_msgs in #print axioms StackStop.same_codes
+
+/-- info: 'StackStop.told_apart' depends on axioms: [propext] -/
+#guard_msgs in #print axioms StackStop.told_apart
+
+/-- info: 'StackStop.replace_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.replace_run
+
+/-- info: 'StackStop.oldest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.oldest
+
+/-- info: 'StackStop.oldest_st' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.oldest_st
+
+/-- info: 'StackStop.eps_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackStop.eps_reads
+
+-- Nesting: of two terms that a program makes from one unknown and puts side by side, the right one contains the left one (UNIV-P4-FEEDBACK §142)
+#audit_clean
+  Nesting.Part.tr
+  Nesting.part_or
+  Nesting.Hol
+  Nesting.Hol.free
+  Nesting.Fit
+  Nesting.Fit.of_part
+  Nesting.Fit.one
+  Nesting.Good
+  Nesting.Good.sub
+  Nesting.part_cases
+  Nesting.Good.app
+  Nesting.Good.free
+  Nesting.Safe
+  Nesting.Inv
+  Nesting.decomp
+  Nesting.part_on
+  Nesting.part_mem
+  Nesting.step_on
+  Nesting.hdS_on
+  Nesting.hnf
+  Nesting.st_big
+  Nesting.open_up
+  Nesting.inv_step
+  Nesting.inv_run
+  Nesting.good_mark
+  Nesting.nest
+  Nesting.letter
+  Nesting.letter_U
+  Nesting.no_lam_again
+  Nesting.sz_part
+  Nesting.no_lamJ
+  Nesting.lamJ_pass
+  Nesting.lamJ_write
+  Nesting.device
+  Nesting.sharp
+  Nesting.beside
+
+/-- info: 'Nesting.nest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.nest
+
+/-- info: 'Nesting.letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.letter
+
+/-- info: 'Nesting.letter_U' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.letter_U
+
+/-- info: 'Nesting.no_lam_again' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.no_lam_again
+
+/-- info: 'Nesting.no_lamJ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Nesting.no_lamJ
+
+/-- info: 'Nesting.lamJ_pass' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.lamJ_pass
+
+/-- info: 'Nesting.lamJ_write' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.lamJ_write
+
+/-- info: 'Nesting.sharp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.sharp
+
+/-- info: 'Nesting.beside' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Nesting.beside
+
+-- StackTable: for every stack table with two symbols and one state, a program in the base that runs it; exact: the exit is called iff the table halts (UNIV-P4-FEEDBACK §145, §147)
+#audit_clean
+  StackTable.B1
+  StackTable.FB
+  StackTable.d1
+  StackTable.bt1
+  StackTable.kz
+  StackTable.wp
+  StackTable.d1_pure
+  StackTable.start1
+  StackTable.bottom1
+  StackTable.hq_bt1
+  StackTable.act
+  StackTable.de
+  StackTable.tb
+  StackTable.tb_size
+  StackTable.on_empty
+  StackTable.on_one
+  StackTable.qu
+  StackTable.ask
+  StackTable.hq_qu
+  StackTable.reply
+  StackTable.cd
+  StackTable.pkt
+  StackTable.round_trip
+  StackTable.to_base
+  StackTable.from_base
+  StackTable.to_base_empty
+  StackTable.step_at
+  StackTable.St
+  StackTable.St.push
+  StackTable.step
+  StackTable.step_empty
+  StackTable.put
+  StackTable.put_eq
+  StackTable.Go
+  StackTable.Halts
+  StackTable.goes
+  StackTable.Go.det
+  StackTable.pr
+  StackTable.pr_run
+  StackTable.pg
+  StackTable.simulates
+  StackTable.halts
+  StackTable.Mach
+  StackTable.St.lit
+  StackTable.mach_exits
+  StackTable.mach_runs
+  StackTable.table_stops
+  StackTable.table_hits
+  StackTable.table_endless
+  StackTable.cd_pure
+  StackTable.pr_pure
+  StackTable.pg_pure
+  StackTable.st_pure
+  StackTable.mach_pure
+  StackTable.sk_of_pure
+  StackTable.mach_SK
+  StackTable.nK_pure
+  StackTable.mach_oneK
+  StackTable.wt
+  StackTable.cd_size
+  StackTable.pr_size
+  StackTable.mach_size
+  StackTable.pre
+  StackTable.calls
+  StackTable.halts_calls
+  StackTable.er_mach
+  StackTable.fm
+  StackTable.mu
+  StackTable.hm
+  StackTable.mu_size
+  StackTable.mu_read
+  StackTable.mu_write
+  StackTable.pmu
+  StackTable.mu_push
+  StackTable.nu_mu
+  StackTable.mu_top
+  StackTable.hm_nn
+  StackTable.hm_ly
+  StackTable.hm_bt
+  StackTable.hm_bt1
+
+/-- info: 'StackTable.bottom1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.bottom1
+
+/-- info: 'StackTable.on_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.on_one
+
+/-- info: 'StackTable.reply' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.reply
+
+/-- info: 'StackTable.to_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.to_base
+
+/-- info: 'StackTable.from_base' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.from_base
+
+/-- info: 'StackTable.step_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.step_at
+
+/-- info: 'StackTable.step_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.step_empty
+
+/-- info: 'StackTable.simulates' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.simulates
+
+/-- info: 'StackTable.halts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.halts
+
+/-- info: 'StackTable.table_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.table_stops
+
+/-- info: 'StackTable.table_hits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.table_hits
+
+/-- info: 'StackTable.table_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.table_endless
+
+/-- info: 'StackTable.mach_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.mach_size
+
+/-- info: 'StackTable.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.calls
+
+/-- info: 'StackTable.halts_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.halts_calls
+
+/-- info: 'StackTable.mu_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.mu_read
+
+/-- info: 'StackTable.mu_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.mu_top
+
+/-- info: 'StackTable.hm_ly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.hm_ly
+
+/-- info: 'StackTable.hm_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.hm_bt
+
+/-- info: 'StackTable.mach_SK' does not depend on any axioms -/
+#guard_msgs in #print axioms StackTable.mach_SK
+
+/-- info: 'StackTable.er_mach' does not depend on any axioms -/
+#guard_msgs in #print axioms StackTable.er_mach
+
+/-- info: 'StackTable.hm_bt1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StackTable.hm_bt1
+
+-- TableStrength: how weak the stopping sets of these tables are; a binary number that is halved or lowered by one; a second exit; the calls in the machine itself (UNIV-P4-FEEDBACK §147, review)
+#audit_clean
+  TableStrength.put_app
+  TableStrength.go_below
+  TableStrength.go_trans
+  TableStrength.go_split
+  TableStrength.halts_app
+  TableStrength.halts_all
+  TableStrength.rule
+  TableStrength.halts_one
+  TableStrength.go_mem
+  TableStrength.less
+  TableStrength.no_self
+  TableStrength.no_two
+  TableStrength.crit
+  TableStrength.decH
+  TableStrength.four
+  TableStrength.halts_supp
+  TableStrength.pow
+  TableStrength.mem_pow
+  TableStrength.unary
+  TableStrength.three
+  TableStrength.no_parity
+  TableStrength.val
+  TableStrength.val_app
+  TableStrength.step_val
+  TableStrength.halve_table
+  TableStrength.halve_run
+  TableStrength.halve_stops
+  TableStrength.halve_round'
+  TableStrength.halve_round
+  TableStrength.er_on
+  TableStrength.er_unlD
+  TableStrength.run_erD
+  TableStrength.er_pg
+  TableStrength.mach_run
+  TableStrength.mach_calls
+  TableStrength.er_rx
+  TableStrength.er_down
+  TableStrength.down_run
+  TableStrength.down_calls
+  TableStrength.two_exits
+  TableStrength.none_left
+
+/-- info: 'TableStrength.go_split' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.go_split
+
+/-- info: 'TableStrength.halts_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halts_all
+
+/-- info: 'TableStrength.crit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.crit
+
+/-- info: 'TableStrength.decH' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.decH
+
+/-- info: 'TableStrength.four' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.four
+
+/-- info: 'TableStrength.halts_supp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halts_supp
+
+/-- info: 'TableStrength.unary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.unary
+
+/-- info: 'TableStrength.three' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.three
+
+/-- info: 'TableStrength.no_parity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.no_parity
+
+/-- info: 'TableStrength.step_val' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.step_val
+
+/-- info: 'TableStrength.halve_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_table
+
+/-- info: 'TableStrength.halve_round'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_round'
+
+/-- info: 'TableStrength.halve_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_round
+
+/-- info: 'TableStrength.halve_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_run
+
+/-- info: 'TableStrength.halve_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.halve_stops
+
+/-- info: 'TableStrength.two_exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.two_exits
+
+/-- info: 'TableStrength.none_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.none_left
+
+/-- info: 'TableStrength.run_erD' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TableStrength.run_erD
+
+/-- info: 'TableStrength.mach_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TableStrength.mach_run
+
+/-- info: 'TableStrength.mach_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.mach_calls
+
+/-- info: 'TableStrength.down_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TableStrength.down_run
+
+/-- info: 'TableStrength.down_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TableStrength.down_calls
+
+-- StateRead: a program carried through a read, with a rest that serves every visitor; stacks of one letter; one decision by a symbol and a state, not shown to chain (UNIV-P4-FEEDBACK §148)
+#audit_clean
+  StateRead.vq
+  StateRead.rq
+  StateRead.rq_rule
+  StateRead.f2
+  StateRead.m2
+  StateRead.e2
+  StateRead.m2_size
+  StateRead.pm2
+  StateRead.m2_push
+  StateRead.m2_write
+  StateRead.m2_read
+  StateRead.e2_free
+  StateRead.Un
+  StateRead.Un.nu
+  StateRead.ms
+  StateRead.un_ms
+  StateRead.Un.top
+  StateRead.pop
+  StateRead.pop_ms
+  StateRead.Each
+  StateRead.chain
+  StateRead.rs
+  StateRead.reads
+  StateRead.empty_read
+  StateRead.pop_empty
+  StateRead.short
+  StateRead.Th
+  StateRead.enough
+  StateRead.fs
+  StateRead.sg
+  StateRead.es
+  StateRead.sg_write
+  StateRead.sg_read
+  StateRead.L0
+  StateRead.ds
+  StateRead.state0
+  StateRead.state1
+  StateRead.sg_top
+  StateRead.decide0
+  StateRead.decide1
+  StateRead.left_nn
+  StateRead.left_ly
+  StateRead.left_bt
+  StateRead.old_code
+  StateRead.passes
+  StateRead.pures
+
+/-- info: 'StateRead.rq_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.rq_rule
+
+/-- info: 'StateRead.m2_push' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.m2_push
+
+/-- info: 'StateRead.m2_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.m2_write
+
+/-- info: 'StateRead.m2_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.m2_read
+
+/-- info: 'StateRead.e2_free' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.e2_free
+
+/-- info: 'StateRead.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.pop
+
+/-- info: 'StateRead.pop_ms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.pop_ms
+
+/-- info: 'StateRead.chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.chain
+
+/-- info: 'StateRead.reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.reads
+
+/-- info: 'StateRead.pop_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.pop_empty
+
+/-- info: 'StateRead.short' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.short
+
+/-- info: 'StateRead.enough' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.enough
+
+/-- info: 'StateRead.state0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.state0
+
+/-- info: 'StateRead.state1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.state1
+
+/-- info: 'StateRead.decide0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.decide0
+
+/-- info: 'StateRead.decide1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.decide1
+
+/-- info: 'StateRead.left_nn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.left_nn
+
+/-- info: 'StateRead.left_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.left_bt
+
+/-- info: 'StateRead.old_code' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.old_code
+
+/-- info: 'StateRead.passes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateRead.passes
+
+-- OneStackCollatz: a deterministic machine with finitely many states and one stack does not write, for every number, the parities of the Collatz map up to 1; binary digits in either order, and unary (UNIV-P4-FEEDBACK §151, review)
+#audit_clean
+  OneStackCollatz.T
+  OneStackCollatz.it
+  OneStackCollatz.od
+  OneStackCollatz.T_add
+  OneStackCollatz.it_add
+  OneStackCollatz.od_add
+  OneStackCollatz.affine
+  OneStackCollatz.three_odd
+  OneStackCollatz.affine_top
+  OneStackCollatz.od_low
+  OneStackCollatz.odd_mul
+  OneStackCollatz.mod_two_mul
+  OneStackCollatz.plt
+  OneStackCollatz.par_beq
+  OneStackCollatz.mod_of_par
+  OneStackCollatz.par_inj
+  OneStackCollatz.T_half
+  OneStackCollatz.it_big
+  OneStackCollatz.not_one
+  OneStackCollatz.it_zero
+  OneStackCollatz.od_zero
+  OneStackCollatz.some_od
+  OneStackCollatz.three_inj
+  OneStackCollatz.pow_split
+  OneStackCollatz.vl
+  OneStackCollatz.bit_val
+  OneStackCollatz.low
+  OneStackCollatz.vl_low
+  OneStackCollatz.Dig
+  OneStackCollatz.dig_pos
+  OneStackCollatz.digits
+  OneStackCollatz.Mac
+  OneStackCollatz.Mac.run
+  OneStackCollatz.Mac.Tells
+  OneStackCollatz.Mac.run_add
+  OneStackCollatz.Mac.keeps
+  OneStackCollatz.Mac.split
+  OneStackCollatz.Mac.Early
+  OneStackCollatz.Mac.Until
+  OneStackCollatz.Mac.Until.early
+  OneStackCollatz.R
+  OneStackCollatz.R_val
+  OneStackCollatz.dig_app
+  OneStackCollatz.Mac.Does
+  OneStackCollatz.Mac.At
+  OneStackCollatz.falls
+  OneStackCollatz.after
+  OneStackCollatz.lin
+  OneStackCollatz.same
+  OneStackCollatz.pigeon
+  OneStackCollatz.pick
+  OneStackCollatz.no_early
+  OneStackCollatz.no_until_one
+  OneStackCollatz.no_one_stack
+  OneStackCollatz.no_one_stack'
+  OneStackCollatz.late
+  OneStackCollatz.rep
+  OneStackCollatz.no_unary
+  OneStackCollatz.no_high
+  OneStackCollatz.tab
+  OneStackCollatz.tab_go
+  OneStackCollatz.no_table
+
+/-- info: 'OneStackCollatz.affine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.affine
+
+/-- info: 'OneStackCollatz.par_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.par_inj
+
+/-- info: 'OneStackCollatz.some_od' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.some_od
+
+/-- info: 'OneStackCollatz.Mac.split' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStackCollatz.Mac.split
+
+/-- info: 'OneStackCollatz.falls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.falls
+
+/-- info: 'OneStackCollatz.same' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.same
+
+/-- info: 'OneStackCollatz.pigeon' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.pigeon
+
+/-- info: 'OneStackCollatz.it_big' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.it_big
+
+/-- info: 'OneStackCollatz.not_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.not_one
+
+/-- info: 'OneStackCollatz.no_early' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_early
+
+/-- info: 'OneStackCollatz.no_until_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_until_one
+
+/-- info: 'OneStackCollatz.no_one_stack' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_one_stack
+
+/-- info: 'OneStackCollatz.no_one_stack'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_one_stack'
+
+/-- info: 'OneStackCollatz.late' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.late
+
+/-- info: 'OneStackCollatz.no_unary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_unary
+
+/-- info: 'OneStackCollatz.no_high' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_high
+
+/-- info: 'OneStackCollatz.tab_go' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStackCollatz.tab_go
+
+/-- info: 'OneStackCollatz.no_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.no_table
+
+/-- info: 'OneStackCollatz.digits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStackCollatz.digits
+
+-- MuPair: the rest of a read of mu is a pair, sorted by the kind of the visitor: the stack less one letter, and any store that the visitor brought (UNIV-P4-FEEDBACK §151, §152)
+#audit_clean
+  MuPair.pr
+  MuPair.first
+  MuPair.first_ly
+  MuPair.first_bt
+  MuPair.first_bt1
+  MuPair.second
+  MuPair.second_vq
+  MuPair.brought
+  MuPair.pair_top
+  MuPair.pair_run
+  MuPair.both
+  MuPair.mus
+  MuPair.nu_mus
+  MuPair.two_stores
+  MuPair.po
+  MuPair.older
+
+/-- info: 'MuPair.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first
+
+/-- info: 'MuPair.first_ly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first_ly
+
+/-- info: 'MuPair.first_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first_bt
+
+/-- info: 'MuPair.first_bt1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.first_bt1
+
+/-- info: 'MuPair.second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.second
+
+/-- info: 'MuPair.second_vq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.second_vq
+
+/-- info: 'MuPair.brought' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.brought
+
+/-- info: 'MuPair.pair_top' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.pair_top
+
+/-- info: 'MuPair.pair_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.pair_run
+
+/-- info: 'MuPair.both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.both
+
+/-- info: 'MuPair.nu_mus' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.nu_mus
+
+/-- info: 'MuPair.two_stores' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.two_stores
+
+/-- info: 'MuPair.older' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MuPair.older
+
+-- FirstReader: a launched reader that calls its first argument; automata with two states on a stack, with a verdict; either store of a pair is popped and the other kept (UNIV-P4-FEEDBACK §155)
+#audit_clean
+  FirstReader.vb
+  FirstReader.v0
+  FirstReader.fin
+  FirstReader.l0
+  FirstReader.PQ
+  FirstReader.LQ
+  FirstReader.LQ_size
+  FirstReader.hl
+  FirstReader.re
+  FirstReader.launch0
+  FirstReader.read0
+  FirstReader.empty0
+  FirstReader.rest
+  FirstReader.Pk
+  FirstReader.pk_nn
+  FirstReader.pk_ly
+  FirstReader.pk_bt
+  FirstReader.pk_bt1
+  FirstReader.pk_qu
+  FirstReader.pk_vb
+  FirstReader.picks0
+  FirstReader.Pk.kd
+  FirstReader.Pk.hold
+  FirstReader.Ms
+  FirstReader.ms_mus
+  FirstReader.Ms.count
+  FirstReader.Ms.visit
+  FirstReader.Ms.bare
+  FirstReader.Ms.trip
+  FirstReader.Ms.top
+  FirstReader.pop
+  FirstReader.pop_empty
+  FirstReader.Fs
+  FirstReader.report
+  FirstReader.answer
+  FirstReader.cl
+  FirstReader.call
+  FirstReader.ta
+  FirstReader.ta_act
+  FirstReader.go
+  FirstReader.round
+  FirstReader.rounds
+  FirstReader.tm
+  FirstReader.runs_to
+  FirstReader.g0
+  FirstReader.machine
+  FirstReader.machine_steps
+  FirstReader.calls
+  FirstReader.calls_all
+  FirstReader.wr
+  FirstReader.lw
+  FirstReader.wr_rule
+  FirstReader.lw_rule
+  FirstReader.fall_lw
+  FirstReader.nu_wr
+  FirstReader.jp
+  FirstReader.jp_size
+  FirstReader.jump
+  FirstReader.ends
+  FirstReader.ends_run
+  FirstReader.gv
+  FirstReader.Aut
+  FirstReader.told
+  FirstReader.told_steps
+  FirstReader.stops_if
+  FirstReader.go_not
+  FirstReader.Par
+  FirstReader.par_stops
+  FirstReader.par_closed
+  FirstReader.wd
+  FirstReader.goes
+  FirstReader.wd_run
+  FirstReader.word_stops
+  FirstReader.vk
+  FirstReader.lk
+  FirstReader.v2
+  FirstReader.l2
+  FirstReader.pair_sizes
+  FirstReader.zD
+  FirstReader.launchk
+  FirstReader.readk
+  FirstReader.keptD
+  FirstReader.readD
+  FirstReader.launch2
+  FirstReader.read2
+  FirstReader.pair2
+  FirstReader.keptY
+  FirstReader.rest1
+  FirstReader.at_letter
+  FirstReader.pop_first
+  FirstReader.pop_second
+
+/-- info: 'FirstReader.launch0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.launch0
+
+/-- info: 'FirstReader.picks0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.picks0
+
+/-- info: 'FirstReader.read0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.read0
+
+/-- info: 'FirstReader.rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.rest
+
+/-- info: 'FirstReader.Pk.kd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.Pk.kd
+
+/-- info: 'FirstReader.Pk.hold' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstReader.Pk.hold
+
+/-- info: 'FirstReader.Ms.visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.Ms.visit
+
+/-- info: 'FirstReader.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop
+
+/-- info: 'FirstReader.pop_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop_empty
+
+/-- info: 'FirstReader.call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.call
+
+/-- info: 'FirstReader.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.round
+
+/-- info: 'FirstReader.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.rounds
+
+/-- info: 'FirstReader.runs_to' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.runs_to
+
+/-- info: 'FirstReader.machine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.machine
+
+/-- info: 'FirstReader.machine_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms FirstReader.machine_steps
+
+/-- info: 'FirstReader.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.calls
+
+/-- info: 'FirstReader.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.calls_all
+
+/-- info: 'FirstReader.jump' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.jump
+
+/-- info: 'FirstReader.told' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.told
+
+/-- info: 'FirstReader.told_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms FirstReader.told_steps
+
+/-- info: 'FirstReader.par_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.par_stops
+
+/-- info: 'FirstReader.par_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.par_closed
+
+/-- info: 'FirstReader.word_stops' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.word_stops
+
+/-- info: 'FirstReader.keptD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.keptD
+
+/-- info: 'FirstReader.readD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.readD
+
+/-- info: 'FirstReader.keptY' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.keptY
+
+/-- info: 'FirstReader.rest1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.rest1
+
+/-- info: 'FirstReader.pop_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop_first
+
+/-- info: 'FirstReader.pop_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstReader.pop_second
+
+-- LastingPair: a pair of stores that lasts over any number of pops of the first, for a nonempty second store (UNIV-P4-FEEDBACK §156)
+#audit_clean
+  LastingPair.cv
+  LastingPair.wk
+  LastingPair.ck
+  LastingPair.pre
+  LastingPair.Qr
+  LastingPair.qq
+  LastingPair.rebuild
+  LastingPair.ck_launch
+  LastingPair.ck_read
+  LastingPair.cv_picks
+  LastingPair.pre_launch
+  LastingPair.first_all
+  LastingPair.second_a
+  LastingPair.second_b
+  LastingPair.hl_second
+  LastingPair.Pair
+  LastingPair.Pair.hl
+  LastingPair.Pair.qa
+  LastingPair.Pair.qb
+  LastingPair.r1
+  LastingPair.r2
+  LastingPair.rs
+  LastingPair.r1_size
+  LastingPair.rounds_size
+  LastingPair.taken
+  LastingPair.after
+  LastingPair.round1
+  LastingPair.round2
+  LastingPair.ln_all
+  LastingPair.later
+  LastingPair.rounds
+  LastingPair.mus_add
+  LastingPair.rounds_lit
+  LastingPair.packet_loses
+  LastingPair.packet_gives
+  LastingPair.packet_real
+  LastingPair.empty_second
+
+/-- info: 'LastingPair.rebuild' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rebuild
+
+/-- info: 'LastingPair.ck_launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.ck_launch
+
+/-- info: 'LastingPair.ck_read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.ck_read
+
+/-- info: 'LastingPair.pre_launch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.pre_launch
+
+/-- info: 'LastingPair.first_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.first_all
+
+/-- info: 'LastingPair.second_a' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.second_a
+
+/-- info: 'LastingPair.second_b' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.second_b
+
+/-- info: 'LastingPair.Pair.qa' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.Pair.qa
+
+/-- info: 'LastingPair.Pair.qb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.Pair.qb
+
+/-- info: 'LastingPair.round1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.round1
+
+/-- info: 'LastingPair.round2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.round2
+
+/-- info: 'LastingPair.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rounds
+
+/-- info: 'LastingPair.rounds_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rounds_lit
+
+/-- info: 'LastingPair.rounds_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.rounds_size
+
+/-- info: 'LastingPair.packet_loses' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.packet_loses
+
+/-- info: 'LastingPair.empty_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.empty_second
+
+/-- info: 'LastingPair.packet_real' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LastingPair.packet_real
+
+-- StateCounter: one counter with two states that also writes, one program in the base, with its calls (UNIV-P4-FEEDBACK §155)
+#audit_clean
+  StateCounter.pus
+  StateCounter.pus_run
+  StateCounter.nx
+  StateCounter.tw
+  StateCounter.tw_act
+  StateCounter.tw_zero
+  StateCounter.round_w
+  StateCounter.Goes
+  StateCounter.runs
+  StateCounter.exits
+  StateCounter.calls
+  StateCounter.pus_pure
+  StateCounter.nx_pure
+  StateCounter.er_tw
+  StateCounter.er_start
+  StateCounter.exit_calls
+  StateCounter.goes_down
+  StateCounter.machine_calls
+
+/-- info: 'StateCounter.round_w' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.round_w
+
+/-- info: 'StateCounter.runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.runs
+
+/-- info: 'StateCounter.exits' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.exits
+
+/-- info: 'StateCounter.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.calls
+
+/-- info: 'StateCounter.exit_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.exit_calls
+
+/-- info: 'StateCounter.machine_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StateCounter.machine_calls
+
+-- EndOfPass: the end of a pass when the first store is empty, the exchange of the stores, cells on the second side (UNIV-P4-FEEDBACK §158, §160)
+#audit_clean
+  EndOfPass.ce
+  EndOfPass.ce_size
+  EndOfPass.at_base
+  EndOfPass.enter
+  EndOfPass.back_a
+  EndOfPass.back_b
+  EndOfPass.end_pass
+  EndOfPass.end_pair
+  EndOfPass.end_pair2
+  EndOfPass.end_read
+  EndOfPass.end_empty
+  EndOfPass.rs_last
+  EndOfPass.pass
+  EndOfPass.rs_add
+  EndOfPass.pass_upto
+  EndOfPass.swap_second
+  EndOfPass.Pair.swap
+  EndOfPass.ex
+  EndOfPass.exchange
+  EndOfPass.cell
+  EndOfPass.put
+  EndOfPass.cz
+  EndOfPass.put_rule
+  EndOfPass.cell_first
+  EndOfPass.cell_second
+  EndOfPass.cell_hides
+  EndOfPass.cz_first
+  EndOfPass.cz_second
+  EndOfPass.cz_rest
+
+/-- info: 'EndOfPass.end_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_pass
+
+/-- info: 'EndOfPass.end_pair' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_pair
+
+/-- info: 'EndOfPass.end_pair2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_pair2
+
+/-- info: 'EndOfPass.end_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.end_empty
+
+/-- info: 'EndOfPass.pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.pass
+
+/-- info: 'EndOfPass.exchange' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.exchange
+
+/-- info: 'EndOfPass.cell_hides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.cell_hides
+
+/-- info: 'EndOfPass.cz_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.cz_second
+
+/-- info: 'EndOfPass.cz_rest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.cz_rest
+
+/-- info: 'EndOfPass.pass_upto' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EndOfPass.pass_upto
+
+-- CarriedNumber: a visitor that carries the number of counting shells (UNIV-P4-FEEDBACK §162)
+#audit_clean
+  CarriedNumber.vn
+  CarriedNumber.pn
+  CarriedNumber.rv
+  CarriedNumber.gl
+  CarriedNumber.jo
+  CarriedNumber.Q3
+  CarriedNumber.sh1
+  CarriedNumber.sh0
+  CarriedNumber.uz
+  CarriedNumber.ul
+  CarriedNumber.ul_closed
+  CarriedNumber.pn_launch
+  CarriedNumber.gl_launch
+  CarriedNumber.made
+  CarriedNumber.vn_read
+  CarriedNumber.sh1_first
+  CarriedNumber.sh0_first
+  CarriedNumber.sh1_rule
+  CarriedNumber.sh0_rule
+  CarriedNumber.hl_rv
+  CarriedNumber.up
+  CarriedNumber.ul_rule
+  CarriedNumber.Num
+  CarriedNumber.Num.is_zero
+  CarriedNumber.Num.pop
+  CarriedNumber.Shells
+  CarriedNumber.ones
+  CarriedNumber.steps
+  CarriedNumber.carry
+  CarriedNumber.carried
+  CarriedNumber.popped
+  CarriedNumber.num_size
+  CarriedNumber.num_unique
+
+/-- info: 'CarriedNumber.sh1_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.sh1_rule
+
+/-- info: 'CarriedNumber.sh0_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.sh0_rule
+
+/-- info: 'CarriedNumber.Num.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.Num.pop
+
+/-- info: 'CarriedNumber.carried' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.carried
+
+/-- info: 'CarriedNumber.popped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.popped
+
+/-- info: 'CarriedNumber.num_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CarriedNumber.num_unique
+
+-- ReusedLoop: one written program takes the letters off the first store and keeps the second (UNIV-P4-FEEDBACK §163)
+#audit_clean
+  ReusedLoop.zv
+  ReusedLoop.qf
+  ReusedLoop.rd
+  ReusedLoop.cl
+  ReusedLoop.cl_closed
+  ReusedLoop.oo
+  ReusedLoop.nw
+  ReusedLoop.Lp
+  ReusedLoop.start
+  ReusedLoop.call
+  ReusedLoop.go_hl
+  ReusedLoop.go_nw
+  ReusedLoop.holder
+  ReusedLoop.back
+  ReusedLoop.nw_second
+  ReusedLoop.again
+  ReusedLoop.leave
+  ReusedLoop.gx
+  ReusedLoop.fx
+  ReusedLoop.Lp.go
+  ReusedLoop.Lp.first
+  ReusedLoop.Lp.second
+  ReusedLoop.Lp.down
+  ReusedLoop.round
+  ReusedLoop.finish
+  ReusedLoop.deliver
+  ReusedLoop.cy
+  ReusedLoop.tl
+  ReusedLoop.tl_later
+  ReusedLoop.tl_start
+  ReusedLoop.sd
+  ReusedLoop.in_front
+  ReusedLoop.runs
+  ReusedLoop.Start
+  ReusedLoop.loop
+  ReusedLoop.runs_lab
+  ReusedLoop.loop_calls
+  ReusedLoop.calls_all
+  ReusedLoop.mus_size
+  ReusedLoop.mus_pure
+  ReusedLoop.start_closed
+  ReusedLoop.called
+  ReusedLoop.called_start
+  ReusedLoop.called_lit
+  ReusedLoop.Lp.pair
+  ReusedLoop.mus_inj
+  ReusedLoop.same_end
+  ReusedLoop.two
+  ReusedLoop.two_on
+  ReusedLoop.two_K
+  ReusedLoop.reads_letter
+  ReusedLoop.reads_base
+  ReusedLoop.pair_unique
+  ReusedLoop.ms_notSX
+  ReusedLoop.ms_unique2
+  ReusedLoop.ms_unique
+  ReusedLoop.then_table
+  ReusedLoop.bare_runs
+  ReusedLoop.bare_loop
+
+/-- info: 'ReusedLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.round
+
+/-- info: 'ReusedLoop.finish' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.finish
+
+/-- info: 'ReusedLoop.leave' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.leave
+
+/-- info: 'ReusedLoop.runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.runs
+
+/-- info: 'ReusedLoop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.loop
+
+/-- info: 'ReusedLoop.loop_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.loop_calls
+
+/-- info: 'ReusedLoop.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.calls_all
+
+/-- info: 'ReusedLoop.start_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.start_closed
+
+/-- info: 'ReusedLoop.called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.called
+
+/-- info: 'ReusedLoop.called_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.called_start
+
+/-- info: 'ReusedLoop.called_lit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.called_lit
+
+/-- info: 'ReusedLoop.pair_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.pair_unique
+
+/-- info: 'ReusedLoop.ms_unique2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReusedLoop.ms_unique2
+
+/-- info: 'ReusedLoop.ms_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReusedLoop.ms_unique
+
+/-- info: 'ReusedLoop.then_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.then_table
+
+/-- info: 'ReusedLoop.bare_loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReusedLoop.bare_loop
+
+-- TwoStateLoop: the loop with one written program and two states in turn (UNIV-P4-FEEDBACK §165)
+#audit_clean
+  TwoStateLoop.cq
+  TwoStateLoop.q0
+  TwoStateLoop.p1
+  TwoStateLoop.prog
+  TwoStateLoop.prog_closed
+  TwoStateLoop.vw
+  TwoStateLoop.vis
+  TwoStateLoop.state0
+  TwoStateLoop.state1
+  TwoStateLoop.leave
+  TwoStateLoop.Sh
+  TwoStateLoop.Sh.hl
+  TwoStateLoop.sh
+  TwoStateLoop.Thru
+  TwoStateLoop.thru_ck
+  TwoStateLoop.thru_F1
+  TwoStateLoop.Sh.sh
+  TwoStateLoop.held0
+  TwoStateLoop.pre_second
+  TwoStateLoop.taken
+  TwoStateLoop.pop0
+  TwoStateLoop.sh1
+  TwoStateLoop.pop1
+  TwoStateLoop.empty0
+  TwoStateLoop.empty1
+  TwoStateLoop.run_trans
+  TwoStateLoop.Lab
+  TwoStateLoop.Lab.call
+  TwoStateLoop.cnt
+  TwoStateLoop.round
+  TwoStateLoop.empty
+  TwoStateLoop.front
+  TwoStateLoop.nth
+  TwoStateLoop.tot
+  TwoStateLoop.rounds
+  TwoStateLoop.finish
+  TwoStateLoop.Start
+  TwoStateLoop.first_call
+  TwoStateLoop.whole
+  TwoStateLoop.nth_mod
+  TwoStateLoop.tot_zero
+  TwoStateLoop.tot_eq
+  TwoStateLoop.Lab.self
+  TwoStateLoop.Lab.lab
+  TwoStateLoop.after_rounds
+  TwoStateLoop.loop
+  TwoStateLoop.calls
+  TwoStateLoop.calls0
+  TwoStateLoop.calls1
+  TwoStateLoop.calls_all
+  TwoStateLoop.called
+  TwoStateLoop.vis_ne
+  TwoStateLoop.one_state
+  TwoStateLoop.er_mus
+  TwoStateLoop.er_start
+  TwoStateLoop.exit_one
+  TwoStateLoop.exit_all
+  TwoStateLoop.start_closed
+
+/-- info: 'TwoStateLoop.leave' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.leave
+
+/-- info: 'TwoStateLoop.thru_ck' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.thru_ck
+
+/-- info: 'TwoStateLoop.thru_F1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.thru_F1
+
+/-- info: 'TwoStateLoop.pop0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.pop0
+
+/-- info: 'TwoStateLoop.pop1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.pop1
+
+/-- info: 'TwoStateLoop.empty0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.empty0
+
+/-- info: 'TwoStateLoop.empty1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.empty1
+
+/-- info: 'TwoStateLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.round
+
+/-- info: 'TwoStateLoop.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.rounds
+
+/-- info: 'TwoStateLoop.finish' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.finish
+
+/-- info: 'TwoStateLoop.after_rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.after_rounds
+
+/-- info: 'TwoStateLoop.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.loop
+
+/-- info: 'TwoStateLoop.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls
+
+/-- info: 'TwoStateLoop.calls0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls0
+
+/-- info: 'TwoStateLoop.calls1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls1
+
+/-- info: 'TwoStateLoop.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.calls_all
+
+/-- info: 'TwoStateLoop.called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.called
+
+/-- info: 'TwoStateLoop.one_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.one_state
+
+/-- info: 'TwoStateLoop.exit_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStateLoop.exit_one
+
+/-- info: 'TwoStateLoop.exit_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.exit_all
+
+/-- info: 'TwoStateLoop.start_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStateLoop.start_closed
+
+-- Subtract: one number is a program that runs on the other; subtraction and comparison in one run (UNIV-P4-FEEDBACK §172)
+#audit_clean
+  Subtract.rho
+  Subtract.nu
+  Subtract.nu_size
+  Subtract.nus
+  Subtract.read
+  Subtract.letter
+  Subtract.nu_pop
+  Subtract.put
+  Subtract.put_rule
+  Subtract.put_closed
+  Subtract.nus_closed
+  Subtract.put_nus
+  Subtract.nu_inj
+  Subtract.nus_unique
+  Subtract.nus_inj
+  Subtract.puts
+  Subtract.puts_rule
+  Subtract.subs
+  Subtract.subs1
+  Subtract.st
+  Subtract.se
+  Subtract.subs0
+  Subtract.nus_add
+  Subtract.compare
+  Subtract.compare_ms
+  Subtract.lit
+  Subtract.shape
+  Subtract.handed
+  Subtract.apart
+  Subtract.verdict
+  Subtract.sb
+  Subtract.sb_hdS
+  Subtract.sb_step
+  Subtract.sb_hd
+  Subtract.sb_nus
+  Subtract.sb_mus
+  Subtract.first
+  Subtract.both
+  Subtract.st_values
+  Subtract.se_values
+
+/-- info: 'Subtract.read' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.read
+
+/-- info: 'Subtract.letter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.letter
+
+/-- info: 'Subtract.nu_pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.nu_pop
+
+/-- info: 'Subtract.put_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.put_rule
+
+/-- info: 'Subtract.nus_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Subtract.nus_unique
+
+/-- info: 'Subtract.nus_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Subtract.nus_inj
+
+/-- info: 'Subtract.subs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.subs
+
+/-- info: 'Subtract.subs1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.subs1
+
+/-- info: 'Subtract.compare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.compare
+
+/-- info: 'Subtract.verdict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.verdict
+
+/-- info: 'Subtract.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.first
+
+/-- info: 'Subtract.compare_ms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.compare_ms
+
+/-- info: 'Subtract.handed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.handed
+
+/-- info: 'Subtract.both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.both
+
+/-- info: 'Subtract.puts_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Subtract.puts_rule
+
+-- CounterTransfer: the transfer loop, with the calls in their order and the exact count (UNIV-P4-FEEDBACK §174, §175)
+#audit_clean
+  CounterTransfer.bt
+  CounterTransfer.en
+  CounterTransfer.m1
+  CounterTransfer.bv
+  CounterTransfer.b1
+  CounterTransfer.pq
+  CounterTransfer.pgm
+  CounterTransfer.op
+  CounterTransfer.qf
+  CounterTransfer.rnd
+  CounterTransfer.lu
+  CounterTransfer.cb
+  CounterTransfer.dt
+  CounterTransfer.pt
+  CounterTransfer.vw
+  CounterTransfer.ut
+  CounterTransfer.closed
+  CounterTransfer.load0
+  CounterTransfer.pk_bv
+  CounterTransfer.pk_b1
+  CounterTransfer.again1
+  CounterTransfer.report1
+  CounterTransfer.open_all
+  CounterTransfer.answer
+  CounterTransfer.led_hl
+  CounterTransfer.led_ut
+  CounterTransfer.en_rule
+  CounterTransfer.put_unit
+  CounterTransfer.Passes
+  CounterTransfer.passes_lu
+  CounterTransfer.passes_bt
+  CounterTransfer.at_unit
+  CounterTransfer.Side
+  CounterTransfer.Pr
+  CounterTransfer.ld
+  CounterTransfer.pf
+  CounterTransfer.side_hl
+  CounterTransfer.side_ut
+  CounterTransfer.Pr.side
+  CounterTransfer.there
+  CounterTransfer.fetch
+  CounterTransfer.opens
+  CounterTransfer.down
+  CounterTransfer.off
+  CounterTransfer.round
+  CounterTransfer.finish
+  CounterTransfer.Sys
+  CounterTransfer.Sys.to
+  CounterTransfer.Sys.pre
+  CounterTransfer.Sys.unit
+  CounterTransfer.Sys.walk
+  CounterTransfer.A
+  CounterTransfer.nu_A
+  CounterTransfer.B
+  CounterTransfer.Sys.walkB
+  CounterTransfer.Start
+  CounterTransfer.te
+  CounterTransfer.te_later
+  CounterTransfer.Sys.transfer
+  CounterTransfer.Sys.to_call
+  CounterTransfer.word
+  CounterTransfer.steps
+  CounterTransfer.rep_true
+  CounterTransfer.Sys.run
+  CounterTransfer.sys_pure
+  CounterTransfer.loop
+  CounterTransfer.Tr
+  CounterTransfer.Tr.pre
+  CounterTransfer.Tr.trans
+  CounterTransfer.sys_marks
+  CounterTransfer.calls
+  CounterTransfer.at_call
+  CounterTransfer.at_empty
+  CounterTransfer.units
+  CounterTransfer.hdm
+  CounterTransfer.hdm_on
+  CounterTransfer.hdm_S
+  CounterTransfer.on_inj
+  CounterTransfer.Tr.only
+  CounterTransfer.before
+  CounterTransfer.calls_before
+  CounterTransfer.B_en
+  CounterTransfer.more
+  CounterTransfer.er_on
+  CounterTransfer.cb_pure
+  CounterTransfer.pt_pure
+  CounterTransfer.erase
+  CounterTransfer.er_A
+  CounterTransfer.er_B
+  CounterTransfer.er_start
+  CounterTransfer.same_run
+  CounterTransfer.count_word
+  CounterTransfer.Run.then
+  CounterTransfer.one
+  CounterTransfer.sys_C
+  CounterTransfer.sys_P
+  CounterTransfer.calls_C
+  CounterTransfer.calls_P
+  CounterTransfer.calls_all
+  CounterTransfer.pr_unique
+  CounterTransfer.units_unique
+  CounterTransfer.cn
+  CounterTransfer.Pn
+  CounterTransfer.Pn.side
+  CounterTransfer.Pn.walk
+  CounterTransfer.no_units
+  CounterTransfer.control
+  CounterTransfer.B_pure
+  CounterTransfer.start_pure
+  CounterTransfer.B_size
+  CounterTransfer.start_size
+
+/-- info: 'CounterTransfer.open_all' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.open_all
+
+/-- info: 'CounterTransfer.opens' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.opens
+
+/-- info: 'CounterTransfer.fetch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.fetch
+
+/-- info: 'CounterTransfer.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.round
+
+/-- info: 'CounterTransfer.finish' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.finish
+
+/-- info: 'CounterTransfer.passes_lu' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.passes_lu
+
+/-- info: 'CounterTransfer.passes_bt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.passes_bt
+
+/-- info: 'CounterTransfer.at_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.at_unit
+
+/-- info: 'CounterTransfer.put_unit' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.put_unit
+
+/-- info: 'CounterTransfer.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.loop
+
+/-- info: 'CounterTransfer.calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls
+
+/-- info: 'CounterTransfer.at_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.at_empty
+
+/-- info: 'CounterTransfer.units' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.units
+
+/-- info: 'CounterTransfer.Tr.only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.Tr.only
+
+/-- info: 'CounterTransfer.units_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.units_unique
+
+/-- info: 'CounterTransfer.calls_C' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_C
+
+/-- info: 'CounterTransfer.calls_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_P
+
+/-- info: 'CounterTransfer.calls_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_all
+
+/-- info: 'CounterTransfer.control' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.control
+
+/-- info: 'CounterTransfer.at_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.at_call
+
+/-- info: 'CounterTransfer.same_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.same_run
+
+/-- info: 'CounterTransfer.calls_before' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.calls_before
+
+/-- info: 'CounterTransfer.more' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.more
+
+/-- info: 'CounterTransfer.pr_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.pr_unique
+
+/-- info: 'CounterTransfer.closed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CounterTransfer.closed
+
+/-- info: 'CounterTransfer.start_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms CounterTransfer.start_pure
+
+/-- info: 'CounterTransfer.start_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CounterTransfer.start_size
+
+-- TakeUnits: units taken one by one from a given store, each time with a new visitor (UNIV-P4-FEEDBACK §175)
+#audit_clean
+  TakeUnits.vt
+  TakeUnits.bb
+  TakeUnits.tk
+  TakeUnits.kc
+  TakeUnits.tp
+  TakeUnits.read
+  TakeUnits.pop
+  TakeUnits.first
+  TakeUnits.take
+  TakeUnits.take_once
+  TakeUnits.take_call
+  TakeUnits.take_kc
+  TakeUnits.Un
+  TakeUnits.tps
+  TakeUnits.takes
+  TakeUnits.un_more
+  TakeUnits.put_kc
+  TakeUnits.sizes
+  TakeUnits.tps_size
+  TakeUnits.un_unique
+
+/-- info: 'TakeUnits.pop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.pop
+
+/-- info: 'TakeUnits.first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.first
+
+/-- info: 'TakeUnits.take' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.take
+
+/-- info: 'TakeUnits.take_kc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.take_kc
+
+/-- info: 'TakeUnits.takes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.takes
+
+/-- info: 'TakeUnits.take_once' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TakeUnits.take_once
+
+/-- info: 'TakeUnits.un_more' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.un_more
+
+/-- info: 'TakeUnits.un_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.un_unique
+
+/-- info: 'TakeUnits.put_kc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.put_kc
+
+/-- info: 'TakeUnits.sizes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TakeUnits.sizes
+
+-- PausedCounter: a unit that hands its paused rest to the visitor; towers cancel; a program of layers walks a tower; take and add in any order; the walk on en with a state; the loop with the program at the bottom; the countdown (UNIV-P4-FEEDBACK §179, §180, §181, §183, §192, §208)
+#audit_clean
+  PausedCounter.un
+  PausedCounter.tw
+  PausedCounter.st
+  PausedCounter.sg
+  PausedCounter.fire
+  PausedCounter.resume
+  PausedCounter.cancel_in
+  PausedCounter.cancel_step
+  PausedCounter.cancel_out
+  PausedCounter.walk_first
+  PausedCounter.walk_next
+  PausedCounter.sg_rule
+  PausedCounter.cancel_run
+  PausedCounter.cancel
+  PausedCounter.first_at
+  PausedCounter.cancel_first
+  PausedCounter.er_tw
+  PausedCounter.cancel_image
+  PausedCounter.run_apps
+  PausedCounter.Sy
+  PausedCounter.Sy.to
+  PausedCounter.Sy.over
+  PausedCounter.Sy.start
+  PausedCounter.Sy.step
+  PausedCounter.Sy.run
+  PausedCounter.Sy.walk
+  PausedCounter.Sy.at_call
+  PausedCounter.sy_marks
+  PausedCounter.sy_pure
+  PausedCounter.walk
+  PausedCounter.walk_pure
+  PausedCounter.walk_all
+  PausedCounter.at_call
+  PausedCounter.at_call_pure
+  PausedCounter.closed
+  PausedCounter.sizes
+  PausedCounter.Num
+  PausedCounter.fire_zero_run
+  PausedCounter.fire_succ_run
+  PausedCounter.fire_zero
+  PausedCounter.fire_succ
+  PausedCounter.Op
+  PausedCounter.prog
+  PausedCounter.add_rule
+  PausedCounter.take_zero
+  PausedCounter.take_succ
+  PausedCounter.out
+  PausedCounter.Ends
+  PausedCounter.Ends.pre
+  PausedCounter.any_order_run
+  PausedCounter.any_order
+  PausedCounter.any_order_first
+  PausedCounter.er_prog
+  PausedCounter.Num.er
+  PausedCounter.any_order_image
+  PausedCounter.jk
+  PausedCounter.en_state_run
+  PausedCounter.cv_run
+  PausedCounter.en_state
+  PausedCounter.cv_resumes
+  PausedCounter.B_add
+  PausedCounter.Sy.unit
+  PausedCounter.Sy.baked
+  PausedCounter.Sy.baked_at
+  PausedCounter.baked
+  PausedCounter.baked_pure
+  PausedCounter.baked_at
+  PausedCounter.Num.inv
+  PausedCounter.Num.sz_le
+  PausedCounter.un_hand
+  PausedCounter.Num.not_sss
+  PausedCounter.Num.unique
+  PausedCounter.Num.two_counts
+  PausedCounter.walk_all_lt
+  PausedCounter.baked_all
+  PausedCounter.cancel_image_pure
+  PausedCounter.any_order_image_pure
+  PausedCounter.wv
+  PausedCounter.zt
+  PausedCounter.ct
+  PausedCounter.vt
+  PausedCounter.ct_succ
+  PausedCounter.wv_rule
+  PausedCounter.wrap_rule
+  PausedCounter.ct_fire_run
+  PausedCounter.ct_fire
+  PausedCounter.round_rule
+  PausedCounter.round_run
+  PausedCounter.round
+  PausedCounter.lst
+  PausedCounter.lst_eq
+  PausedCounter.Sy.loop
+  PausedCounter.loop
+  PausedCounter.loop_pure
+  PausedCounter.loop_endless
+  PausedCounter.loop_never
+  PausedCounter.wv_pure
+  PausedCounter.zt_pure
+  PausedCounter.loop_same
+  PausedCounter.loop_closed
+  PausedCounter.round_parts
+  PausedCounter.loop_at
+  PausedCounter.ct_size
+  PausedCounter.ct_marks
+  PausedCounter.uz
+  PausedCounter.tz
+  PausedCounter.zc
+  PausedCounter.vz
+  PausedCounter.uz_rule
+  PausedCounter.uz_calls_gen
+  PausedCounter.ssw_applies
+  PausedCounter.uz_calls
+  PausedCounter.zc_rule
+  PausedCounter.tz_handle
+  PausedCounter.cd_first
+  PausedCounter.cd_step
+  PausedCounter.cd_last
+  PausedCounter.Sy.cd_at
+  PausedCounter.Sy.cd
+  PausedCounter.countdown
+  PausedCounter.countdown_at
+  PausedCounter.countdown_all
+  PausedCounter.countdown_pure
+  PausedCounter.zc_pure
+  PausedCounter.er_tz
+  PausedCounter.countdown_same
+  PausedCounter.tz_marks
+  PausedCounter.countdown_closed
+  PausedCounter.countdown_at_all
+  PausedCounter.countdown_all_gen
+  PausedCounter.countdown_no_more
+  PausedCounter.countdown_at_pure
+
+/-- info: 'PausedCounter.fire' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.fire
+
+/-- info: 'PausedCounter.resume' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.resume
+
+/-- info: 'PausedCounter.cancel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.cancel
+
+/-- info: 'PausedCounter.cancel_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.cancel_first
+
+/-- info: 'PausedCounter.cancel_image' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.cancel_image
+
+/-- info: 'PausedCounter.walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk
+
+/-- info: 'PausedCounter.walk_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk_pure
+
+/-- info: 'PausedCounter.walk_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk_all
+
+/-- info: 'PausedCounter.at_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.at_call
+
+/-- info: 'PausedCounter.at_call_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.at_call_pure
+
+/-- info: 'PausedCounter.closed' does not depend on any axioms -/
+#guard_msgs in #print axioms PausedCounter.closed
+
+/-- info: 'PausedCounter.sizes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.sizes
+
+/-- info: 'PausedCounter.fire_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.fire_zero
+
+/-- info: 'PausedCounter.fire_succ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.fire_succ
+
+/-- info: 'PausedCounter.add_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.add_rule
+
+/-- info: 'PausedCounter.any_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.any_order
+
+/-- info: 'PausedCounter.any_order_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.any_order_first
+
+/-- info: 'PausedCounter.any_order_image' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.any_order_image
+
+/-- info: 'PausedCounter.en_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.en_state
+
+/-- info: 'PausedCounter.cv_resumes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.cv_resumes
+
+/-- info: 'PausedCounter.baked' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked
+
+/-- info: 'PausedCounter.baked_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked_pure
+
+/-- info: 'PausedCounter.baked_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked_at
+
+/-- info: 'PausedCounter.Num.unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.Num.unique
+
+/-- info: 'PausedCounter.walk_all_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.walk_all_lt
+
+/-- info: 'PausedCounter.baked_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.baked_all
+
+/-- info: 'PausedCounter.cancel_image_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.cancel_image_pure
+
+/-- info: 'PausedCounter.any_order_image_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.any_order_image_pure
+
+/-- info: 'PausedCounter.ct_fire' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.ct_fire
+
+/-- info: 'PausedCounter.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.round
+
+/-- info: 'PausedCounter.lst_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.lst_eq
+
+/-- info: 'PausedCounter.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop
+
+/-- info: 'PausedCounter.loop_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_pure
+
+/-- info: 'PausedCounter.loop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_endless
+
+/-- info: 'PausedCounter.loop_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_never
+
+/-- info: 'PausedCounter.loop_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.loop_same
+
+/-- info: 'PausedCounter.loop_closed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.loop_closed
+
+/-- info: 'PausedCounter.round_parts' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.round_parts
+
+/-- info: 'PausedCounter.loop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.loop_at
+
+/-- info: 'PausedCounter.ct_size' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.ct_size
+
+/-- info: 'PausedCounter.ct_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.ct_marks
+
+/-- info: 'PausedCounter.uz_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.uz_rule
+
+/-- info: 'PausedCounter.uz_calls_gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.uz_calls_gen
+
+/-- info: 'PausedCounter.uz_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.uz_calls
+
+/-- info: 'PausedCounter.tz_handle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.tz_handle
+
+/-- info: 'PausedCounter.countdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown
+
+/-- info: 'PausedCounter.countdown_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_at
+
+/-- info: 'PausedCounter.countdown_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_all
+
+/-- info: 'PausedCounter.countdown_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_pure
+
+/-- info: 'PausedCounter.countdown_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PausedCounter.countdown_same
+
+/-- info: 'PausedCounter.countdown_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_closed
+
+/-- info: 'PausedCounter.countdown_at_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_at_all
+
+/-- info: 'PausedCounter.countdown_all_gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_all_gen
+
+/-- info: 'PausedCounter.countdown_no_more' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_no_more
+
+/-- info: 'PausedCounter.countdown_at_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PausedCounter.countdown_at_pure
+
+-- NoFlip: nothing that contains the second mark is applied to the first (UNIV-P4-FEEDBACK §202, §207)
+#audit_clean
+  NoFlip.nI
+  NoFlip.Inv
+  NoFlip.nK_app
+  NoFlip.inv_of_nK
+  NoFlip.inv_step
+  NoFlip.inv_run
+  NoFlip.inv_front
+  NoFlip.inv_on
+  NoFlip.inv_start
+  NoFlip.NoKI
+  NoFlip.noKI_run
+  NoFlip.no_flip_inv
+  NoFlip.no_flip
+  NoFlip.no_flip_S
+  NoFlip.no_flip_pure
+  NoFlip.flips
+  NoFlip.flips_x
+  NoFlip.Arr
+  NoFlip.arr_run
+  NoFlip.arr_of_nI
+  NoFlip.arrival_gen
+  NoFlip.arrival
+  NoFlip.Built
+  NoFlip.ArrB
+  NoFlip.arrB_run
+  NoFlip.arrival_built
+  NoFlip.not_built_nil
+  NoFlip.arrival_nil
+
+/-- info: 'NoFlip.inv_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.inv_run
+
+/-- info: 'NoFlip.noKI_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.noKI_run
+
+/-- info: 'NoFlip.no_flip_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip_inv
+
+/-- info: 'NoFlip.no_flip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip
+
+/-- info: 'NoFlip.no_flip_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip_S
+
+/-- info: 'NoFlip.no_flip_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.no_flip_pure
+
+/-- info: 'NoFlip.flips' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoFlip.flips
+
+/-- info: 'NoFlip.flips_x' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoFlip.flips_x
+
+/-- info: 'NoFlip.arrival_gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival_gen
+
+/-- info: 'NoFlip.arrival' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival
+
+/-- info: 'NoFlip.arrival_built' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival_built
+
+/-- info: 'NoFlip.arrival_nil' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoFlip.arrival_nil
+
+-- MonoRank: the order of the rightmost leaves is kept by head steps; the rule would_grow (UNIV-P4-FEEDBACK §203, §207)
+#audit_clean
+  MonoRank.rl
+  MonoRank.rk
+  MonoRank.Mono
+  MonoRank.step_mono
+  MonoRank.hd_mono
+  MonoRank.pure_mono
+  MonoRank.start_mono
+  MonoRank.mono_front
+  MonoRank.Occ
+  MonoRank.mono_occ
+  MonoRank.rl_leaf
+  MonoRank.rank_order
+  MonoRank.no_swap
+  MonoRank.no_gadget
+  MonoRank.pass
+  MonoRank.pc
+  MonoRank.pc_pass
+  MonoRank.would_grow
+  MonoRank.would_grow_num
+
+/-- info: 'MonoRank.step_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MonoRank.step_mono
+
+/-- info: 'MonoRank.hd_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MonoRank.hd_mono
+
+/-- info: 'MonoRank.start_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.start_mono
+
+/-- info: 'MonoRank.rank_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.rank_order
+
+/-- info: 'MonoRank.no_swap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.no_swap
+
+/-- info: 'MonoRank.no_gadget' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.no_gadget
+
+/-- info: 'MonoRank.pc_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.pc_pass
+
+/-- info: 'MonoRank.would_grow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MonoRank.would_grow
+
+/-- info: 'MonoRank.would_grow_num' does not depend on any axioms -/
+#guard_msgs in #print axioms MonoRank.would_grow_num
+
+-- GrowthWall: term shapes that the run of X K I never has (UNIV-P4-FEEDBACK §205, §207)
+#audit_clean
+  GrowthWall.mono_pure
+  GrowthWall.pure_noK
+  GrowthWall.hd
+  GrowthWall.args
+  GrowthWall.hd_app
+  GrowthWall.args_app
+  GrowthWall.hd_on
+  GrowthWall.args_on
+  GrowthWall.on_hd_args
+  GrowthWall.hd_pure
+  GrowthWall.args_pure
+  GrowthWall.args_le
+  GrowthWall.hd_le
+  GrowthWall.args_mono
+  GrowthWall.Srt
+  GrowthWall.mono_on
+  GrowthWall.rk_hd_leaf
+  GrowthWall.mono_srt
+  GrowthWall.srt_mem
+  GrowthWall.srt_append
+  GrowthWall.spine_order
+  GrowthWall.rank2
+  GrowthWall.hdS_hd
+  GrowthWall.step_on
+  GrowthWall.step_S
+  GrowthWall.rl_app
+  GrowthWall.Ab
+  GrowthWall.Bb
+  GrowthWall.Ab_nil
+  GrowthWall.Bb_nil
+  GrowthWall.Ab_cons
+  GrowthWall.Bb_cons
+  GrowthWall.Ab_append
+  GrowthWall.Bb_append
+  GrowthWall.mem_Ab
+  GrowthWall.mem_Bb
+  GrowthWall.ab_nil_of
+  GrowthWall.bb_nil_of
+  GrowthWall.ab_pure
+  GrowthWall.bb_pure
+  GrowthWall.bb_aend
+  GrowthWall.mem_r_I
+  GrowthWall.ab_srt2
+  GrowthWall.ab_args_ne
+  GrowthWall.hd_ne_I
+  GrowthWall.G
+  GrowthWall.BG
+  GrowthWall.PoB
+  GrowthWall.ABlk
+  GrowthWall.INVS
+  GrowthWall.INV
+  GrowthWall.ablk_single
+  GrowthWall.ablk_pair
+  GrowthWall.ablk_Krest
+  GrowthWall.ablk_long
+  GrowthWall.g_app
+  GrowthWall.g_inv_S
+  GrowthWall.bg_inv_S
+  GrowthWall.bg_inv_I
+  GrowthWall.bg_app
+  GrowthWall.bg_pure_app
+  GrowthWall.not_pob
+  GrowthWall.inv_start
+  GrowthWall.inv_step
+  GrowthWall.inv_run
+  GrowthWall.inv_of_start
+  GrowthWall.occ_args
+  GrowthWall.hd_start
+  GrowthWall.prefix_step
+  GrowthWall.prefix_by_x
+  GrowthWall.single_first
+  GrowthWall.every_I
+  GrowthWall.buried
+  GrowthWall.stays_buried
+  GrowthWall.buried_for_good
+  GrowthWall.prefix_buries
+  GrowthWall.args_un
+  GrowthWall.hd_un
+  GrowthWall.num_occ
+  GrowthWall.num_rl_ne_S
+  GrowthWall.num_ne_K
+  GrowthWall.num_hd
+  GrowthWall.num_not_bg
+  GrowthWall.num_not_G
+  GrowthWall.no_grown_head
+  GrowthWall.no_would_grow
+  GrowthWall.b_args_bg
+  GrowthWall.b_never_gets_counter
+  GrowthWall.mono_of_run
+  GrowthWall.KF
+  GrowthWall.Gr
+  GrowthWall.Loc
+  GrowthWall.CL
+  GrowthWall.occ_trans
+  GrowthWall.kf_app
+  GrowthWall.kf_on
+  GrowthWall.occ_base
+  GrowthWall.occ_mem
+  GrowthWall.occ_prefix
+  GrowthWall.occ_on
+  GrowthWall.pure_occ
+  GrowthWall.pure_not_gr
+  GrowthWall.gr_app
+  GrowthWall.cl_start
+  GrowthWall.cl_step
+  GrowthWall.cl_run
+  GrowthWall.cl_of_start
+  GrowthWall.left_of_growth
+  GrowthWall.k_never_gets_free_growth
+  GrowthWall.num_I_rl
+  GrowthWall.num_I_gr
+  GrowthWall.k_never_gets_free_counter
+
+/-- info: 'GrowthWall.inv_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.inv_step
+
+/-- info: 'GrowthWall.inv_of_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.inv_of_start
+
+/-- info: 'GrowthWall.spine_order' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.spine_order
+
+/-- info: 'GrowthWall.prefix_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.prefix_step
+
+/-- info: 'GrowthWall.prefix_by_x' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GrowthWall.prefix_by_x
+
+/-- info: 'GrowthWall.single_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.single_first
+
+/-- info: 'GrowthWall.buried' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.buried
+
+/-- info: 'GrowthWall.stays_buried' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.stays_buried
+
+/-- info: 'GrowthWall.buried_for_good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.buried_for_good
+
+/-- info: 'GrowthWall.prefix_buries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.prefix_buries
+
+/-- info: 'GrowthWall.no_grown_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.no_grown_head
+
+/-- info: 'GrowthWall.no_would_grow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.no_would_grow
+
+/-- info: 'GrowthWall.b_args_bg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.b_args_bg
+
+/-- info: 'GrowthWall.b_never_gets_counter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.b_never_gets_counter
+
+/-- info: 'GrowthWall.cl_of_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.cl_of_start
+
+/-- info: 'GrowthWall.left_of_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.left_of_growth
+
+/-- info: 'GrowthWall.k_never_gets_free_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.k_never_gets_free_growth
+
+/-- info: 'GrowthWall.k_never_gets_free_counter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GrowthWall.k_never_gets_free_counter
+
+-- EntryCalc: a pure program in front of a list of entries; the tail is kept until a call (UNIV-P4-FEEDBACK §214, §215, §217)
+#audit_clean
+  EntryCalc.on_app
+  EntryCalc.pure_step
+  EntryCalc.step_entries
+  EntryCalc.stops
+  EntryCalc.tail_kept
+  EntryCalc.third_needs_call
+  EntryCalc.applied_at_head
+
+/-- info: 'EntryCalc.step_entries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EntryCalc.step_entries
+
+/-- info: 'EntryCalc.stops' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EntryCalc.stops
+
+/-- info: 'EntryCalc.tail_kept' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EntryCalc.tail_kept
+
+/-- info: 'EntryCalc.third_needs_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms EntryCalc.third_needs_call
+
+/-- info: 'EntryCalc.applied_at_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms EntryCalc.applied_at_head
+
+-- UnitShapes: which units that carry the way back the run of X K I can hold; the candidate N* (UNIV-P4-FEEDBACK §212, §215)
+#audit_clean
+  UnitShapes.rk_le_rl
+  UnitShapes.rl_occ
+  UnitShapes.rl_K_occ
+  UnitShapes.rl_I_occ
+  UnitShapes.holder_arg
+  UnitShapes.no_unit
+  UnitShapes.no_naive_unit
+  UnitShapes.holder_arg_rev
+  UnitShapes.no_unit_rev
+  UnitShapes.no_naive_unit_rev
+  UnitShapes.mixed_arrival
+  UnitShapes.sss_hands
+  UnitShapes.x1
+  UnitShapes.w1
+  UnitShapes.ns
+  UnitShapes.x1_rule
+  UnitShapes.w1_rule
+  UnitShapes.ns_rule
+  UnitShapes.ns_calls
+  UnitShapes.w1_handle
+  UnitShapes.Cnt
+  UnitShapes.on_cons
+  UnitShapes.cnt_tz
+  UnitShapes.cnt_w1
+  UnitShapes.cnt_ns
+  UnitShapes.nsT
+  UnitShapes.cnt_nsT
+  UnitShapes.cnt_not_unique
+  UnitShapes.not_bg_x1
+  UnitShapes.not_bg_sx1
+  UnitShapes.not_bg_t3
+  UnitShapes.ns_never_head
+  UnitShapes.ns_never_entry
+  UnitShapes.ns_rev_never
+
+/-- info: 'UnitShapes.rk_le_rl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.rk_le_rl
+
+/-- info: 'UnitShapes.holder_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.holder_arg
+
+/-- info: 'UnitShapes.no_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_unit
+
+/-- info: 'UnitShapes.no_naive_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_naive_unit
+
+/-- info: 'UnitShapes.holder_arg_rev' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.holder_arg_rev
+
+/-- info: 'UnitShapes.no_unit_rev' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_unit_rev
+
+/-- info: 'UnitShapes.no_naive_unit_rev' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.no_naive_unit_rev
+
+/-- info: 'UnitShapes.mixed_arrival' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.mixed_arrival
+
+/-- info: 'UnitShapes.sss_hands' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.sss_hands
+
+/-- info: 'UnitShapes.x1_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.x1_rule
+
+/-- info: 'UnitShapes.w1_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.w1_rule
+
+/-- info: 'UnitShapes.ns_rule' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.ns_rule
+
+/-- info: 'UnitShapes.ns_calls' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_calls
+
+/-- info: 'UnitShapes.w1_handle' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.w1_handle
+
+/-- info: 'UnitShapes.ns_never_head' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_never_head
+
+/-- info: 'UnitShapes.ns_never_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_never_entry
+
+/-- info: 'UnitShapes.ns_rev_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.ns_rev_never
+
+/-- info: 'UnitShapes.cnt_tz' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.cnt_tz
+
+/-- info: 'UnitShapes.cnt_w1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.cnt_w1
+
+/-- info: 'UnitShapes.cnt_ns' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.cnt_ns
+
+/-- info: 'UnitShapes.cnt_nsT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitShapes.cnt_nsT
+
+/-- info: 'UnitShapes.cnt_not_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitShapes.cnt_not_unique
+
+-- UnitMaker: a text that builds and fires a fresh unit in every round (UNIV-P4-FEEDBACK §216, §217)
+#audit_clean
+  UnitMaker.q10
+  UnitMaker.q9
+  UnitMaker.q8
+  UnitMaker.q7
+  UnitMaker.q6
+  UnitMaker.q5
+  UnitMaker.q4
+  UnitMaker.q3
+  UnitMaker.q2
+  UnitMaker.pb
+  UnitMaker.tx
+  UnitMaker.gw
+  UnitMaker.nu
+  UnitMaker.hw
+  UnitMaker.build_run
+  UnitMaker.text_run
+  UnitMaker.start_run
+  UnitMaker.WB
+  UnitMaker.wb_base
+  UnitMaker.wb_step
+  UnitMaker.build
+  UnitMaker.Ws
+  UnitMaker.wb_ws
+  UnitMaker.stp
+  UnitMaker.addloop_gen
+  UnitMaker.addloop
+  UnitMaker.addloop_pure
+  UnitMaker.stp_eq
+  UnitMaker.addloop_at
+  UnitMaker.nK_occ
+  UnitMaker.pb_pure
+  UnitMaker.tx_pure
+  UnitMaker.nK_nu
+  UnitMaker.nK_ws
+  UnitMaker.addloop_fresh
+  UnitMaker.nu_shape
+  UnitMaker.sizes
+  UnitMaker.build_fires
+  UnitMaker.addloop_back
+  UnitMaker.nK_back
+  UnitMaker.addloop_never
+  UnitMaker.rest_never
+  UnitMaker.stp_gt
+  UnitMaker.pure_endless
+  UnitMaker.addloop_endless
+  UnitMaker.unit_stored
+
+/-- info: 'UnitMaker.build_fires' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.build_fires
+
+/-- info: 'UnitMaker.build_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.build_run
+
+/-- info: 'UnitMaker.text_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.text_run
+
+/-- info: 'UnitMaker.start_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.start_run
+
+/-- info: 'UnitMaker.build' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.build
+
+/-- info: 'UnitMaker.wb_ws' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.wb_ws
+
+/-- info: 'UnitMaker.addloop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop
+
+/-- info: 'UnitMaker.addloop_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_pure
+
+/-- info: 'UnitMaker.stp_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.stp_eq
+
+/-- info: 'UnitMaker.addloop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_at
+
+/-- info: 'UnitMaker.addloop_fresh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_fresh
+
+/-- info: 'UnitMaker.addloop_back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_back
+
+/-- info: 'UnitMaker.nK_back' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UnitMaker.nK_back
+
+/-- info: 'UnitMaker.addloop_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_never
+
+/-- info: 'UnitMaker.rest_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.rest_never
+
+/-- info: 'UnitMaker.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.pure_endless
+
+/-- info: 'UnitMaker.nu_shape' does not depend on any axioms -/
+#guard_msgs in #print axioms UnitMaker.nu_shape
+
+/-- info: 'UnitMaker.sizes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.sizes
+
+/-- info: 'UnitMaker.addloop_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UnitMaker.addloop_endless
+
+/-- info: 'UnitMaker.unit_stored' does not depend on any axioms -/
+#guard_msgs in #print axioms UnitMaker.unit_stored
+
+-- NoUnitSharp: the hypothesis "Q free of the way back" of UnitShapes.no_unit cannot be dropped (UNIV-P4-FEEDBACK §212, §216)
+#audit_clean
+  NoUnitSharp.no_unit_sharp
+  NoUnitSharp.sharp_arrival
+  NoUnitSharp.unit_no_I
+
+/-- info: 'NoUnitSharp.no_unit_sharp' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoUnitSharp.no_unit_sharp
+
+/-- info: 'NoUnitSharp.sharp_arrival' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoUnitSharp.sharp_arrival
+
+/-- info: 'NoUnitSharp.unit_no_I' does not depend on any axioms -/
+#guard_msgs in #print axioms NoUnitSharp.unit_no_I
+
+-- UpDown: a tower that gains one layer per round and is walked down in every round (UNIV-P4-FEEDBACK §223)
+#audit_clean
+  UpDown.hh
+  UpDown.lay
+  UpDown.dd
+  UpDown.ar
+  UpDown.nc
+  UpDown.sc
+  UpDown.hh_eq
+  UpDown.ar_forms
+  UpDown.nc_eq
+  UpDown.sc_eq
+  UpDown.first_run
+  UpDown.top_run
+  UpDown.down_run
+  UpDown.turn_run
+  UpDown.first_rule
+  UpDown.top_rule
+  UpDown.down_rule
+  UpDown.turn_rule
+  UpDown.ud_down
+  UpDown.ud_top
+  UpDown.ud_all
+  UpDown.updown
+  UpDown.updown_pure
+  UpDown.nc_cover
+  UpDown.nc_jump
+  UpDown.nc_unique
+  UpDown.updown_round
+  UpDown.updown_endless
+  UpDown.updown_never
+  UpDown.updown_at
+  UpDown.updown_same
+  UpDown.hh_size
+  UpDown.hh_marks
+  UpDown.occ_app_inv
+  UpDown.hh_not_start
+  UpDown.updown_closed
+
+/-- info: 'UpDown.first_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.first_rule
+
+/-- info: 'UpDown.top_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.top_rule
+
+/-- info: 'UpDown.down_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.down_rule
+
+/-- info: 'UpDown.turn_rule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.turn_rule
+
+/-- info: 'UpDown.ar_forms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.ar_forms
+
+/-- info: 'UpDown.nc_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.nc_eq
+
+/-- info: 'UpDown.sc_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.sc_eq
+
+/-- info: 'UpDown.updown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown
+
+/-- info: 'UpDown.updown_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_pure
+
+/-- info: 'UpDown.updown_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_at
+
+/-- info: 'UpDown.updown_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_endless
+
+/-- info: 'UpDown.updown_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_never
+
+/-- info: 'UpDown.updown_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms UpDown.updown_same
+
+/-- info: 'UpDown.updown_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_closed
+
+/-- info: 'UpDown.nc_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.nc_unique
+
+/-- info: 'UpDown.updown_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpDown.updown_round
+
+-- WalkExit: a tower of walk layers over any bottom is walked down to it (UNIV-P4-FEEDBACK §230)
+#audit_clean
+  WalkExit.we
+  WalkExit.le
+  WalkExit.dw
+  WalkExit.we_eq
+  WalkExit.wd_down
+  WalkExit.wd_at
+  WalkExit.wd_exit
+  WalkExit.walkdown
+  WalkExit.walkdown_at
+  WalkExit.walkdown_pure
+  WalkExit.walkdown_all
+
+/-- info: 'WalkExit.walkdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown
+
+/-- info: 'WalkExit.walkdown_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown_at
+
+/-- info: 'WalkExit.walkdown_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown_pure
+
+/-- info: 'WalkExit.walkdown_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkExit.walkdown_all
+
+-- UpThenDown: n layers made while the input is used up, then walked down to the exit (UNIV-P4-FEEDBACK §231)
+#audit_clean
+  UpThenDown.uu
+  UpThenDown.eb
+  UpThenDown.inp
+  UpThenDown.mt
+  UpThenDown.dv
+  UpThenDown.up_run
+  UpThenDown.turn_run
+  UpThenDown.zero_run
+  UpThenDown.walk_run
+  UpThenDown.bottom_run
+  UpThenDown.ud_up
+  UpThenDown.ud_walk1
+  UpThenDown.ud_walk
+  UpThenDown.ud_exit
+  UpThenDown.exit
+  UpThenDown.exit_at_up
+  UpThenDown.exit_at_down
+  UpThenDown.exit_pure
+  UpThenDown.exit_all
+  UpThenDown.exit_at_all
+  UpThenDown.sg_pure
+  UpThenDown.mt_pure
+  UpThenDown.inp_marks
+  UpThenDown.inp_size
+  UpThenDown.mt_size
+  UpThenDown.start_marks
+  UpThenDown.start_size
+  UpThenDown.nI
+  UpThenDown.nI_occ
+  UpThenDown.nI_pure
+  UpThenDown.inp_nI
+  UpThenDown.mt_nI
+  UpThenDown.mt_not_start
+
+/-- info: 'UpThenDown.exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit
+
+/-- info: 'UpThenDown.exit_at_up' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_at_up
+
+/-- info: 'UpThenDown.exit_at_down' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_at_down
+
+/-- info: 'UpThenDown.exit_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_pure
+
+/-- info: 'UpThenDown.exit_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_all
+
+/-- info: 'UpThenDown.exit_at_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.exit_at_all
+
+/-- info: 'UpThenDown.start_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.start_marks
+
+/-- info: 'UpThenDown.mt_not_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms UpThenDown.mt_not_start
+
+-- ReRead: the mark-free countdown from two marks; the re-read loop (UNIV-P4-FEEDBACK §234)
+#audit_clean
+  ReRead.mt_add
+  ReRead.cd_at
+  ReRead.cd_end
+  ReRead.countdown2
+  ReRead.countdown2_at
+  ReRead.countdown2_pure
+  ReRead.countdown2_pure_at
+  ReRead.countdown2_all
+  ReRead.countdown2_at_all
+  ReRead.mt_nK
+  ReRead.countdown2_marks
+  ReRead.vs
+  ReRead.vs_zero
+  ReRead.unwrap
+  ReRead.step_run
+  ReRead.reread_run
+  ReRead.st
+  ReRead.st_step
+  ReRead.st_eq
+  ReRead.rr_walk
+  ReRead.rr_pass
+  ReRead.rr_top
+  ReRead.rr_at
+  ReRead.reread
+  ReRead.reread_pass
+  ReRead.reread_pure
+  ReRead.reread_zero
+  ReRead.rr_cover
+  ReRead.rr_unique
+  ReRead.reread_endless
+  ReRead.reread_never
+  ReRead.reread_all
+  ReRead.vs_nK
+  ReRead.reread_marks
+
+/-- info: 'ReRead.countdown2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2
+
+/-- info: 'ReRead.countdown2_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_at
+
+/-- info: 'ReRead.countdown2_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_pure
+
+/-- info: 'ReRead.countdown2_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_all
+
+/-- info: 'ReRead.countdown2_at_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.countdown2_at_all
+
+/-- info: 'ReRead.countdown2_marks' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReRead.countdown2_marks
+
+/-- info: 'ReRead.reread' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread
+
+/-- info: 'ReRead.reread_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_pass
+
+/-- info: 'ReRead.reread_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_pure
+
+/-- info: 'ReRead.reread_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_zero
+
+/-- info: 'ReRead.reread_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_all
+
+/-- info: 'ReRead.reread_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_endless
+
+/-- info: 'ReRead.reread_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.reread_never
+
+/-- info: 'ReRead.reread_marks' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReRead.reread_marks
+
+/-- info: 'ReRead.st_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead.st_eq
+
+-- ReRead2: an increment bottom with one mark (marked added layers; not the asked mark-free design)
+#audit_clean
+  ReRead2.ib
+  ReRead2.cc
+  ReRead2.qq
+  ReRead2.pp
+  ReRead2.qq_eq
+  ReRead2.pp_eq
+  ReRead2.qq_ge
+  ReRead2.vf_run
+  ReRead2.ml_run
+  ReRead2.ib_run
+  ReRead2.desc
+  ReRead2.walk_bottom
+  ReRead2.i_top
+  ReRead2.i_visit
+  ReRead2.i_layer
+  ReRead2.i_walk
+  ReRead2.increment
+  ReRead2.increment_visit
+  ReRead2.increment_layer
+  ReRead2.increment_walk
+  ReRead2.increment_walk0
+  ReRead2.increment_pure
+  ReRead2.increment_never
+  ReRead2.mt_nK1
+  ReRead2.cc_nK
+  ReRead2.increment_marks
+
+/-- info: 'ReRead2.increment' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment
+
+/-- info: 'ReRead2.increment_visit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_visit
+
+/-- info: 'ReRead2.increment_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_layer
+
+/-- info: 'ReRead2.increment_walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_walk
+
+/-- info: 'ReRead2.increment_walk0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_walk0
+
+/-- info: 'ReRead2.increment_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_pure
+
+/-- info: 'ReRead2.increment_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_never
+
+/-- info: 'ReRead2.increment_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.increment_marks
+
+/-- info: 'ReRead2.qq_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.qq_eq
+
+/-- info: 'ReRead2.pp_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReRead2.pp_eq
+
+-- ReReadText: the text need not be the layer head; one hypothesis Txt C; text tx = S S (S S); counts (UNIV-P4-FEEDBACK §236)
+#audit_clean
+  ReReadText.tx
+  ReReadText.Txt
+  ReReadText.txt_sg
+  ReReadText.txt_tx
+  ReReadText.walk_run
+  ReReadText.bottom_run
+  ReReadText.step_run
+  ReReadText.reread_run
+  ReReadText.g_walk
+  ReReadText.g_cd_at
+  ReReadText.g_cd_end
+  ReReadText.g_rr_walk
+  ReReadText.g_rr_pass
+  ReReadText.g_rr_top
+  ReReadText.g_rr_at
+  ReReadText.countdown2_gen
+  ReReadText.countdown2_at_gen
+  ReReadText.countdown2_pure_gen
+  ReReadText.countdown2_pure_at_gen
+  ReReadText.countdown2_all_gen
+  ReReadText.countdown2_at_all_gen
+  ReReadText.reread_gen
+  ReReadText.reread_pass_gen
+  ReReadText.reread_pure_gen
+  ReReadText.reread_endless_gen
+  ReReadText.reread_never_gen
+  ReReadText.reread_all_gen
+  ReReadText.reread_zero_gen
+  ReReadText.countdown2_sg
+  ReReadText.reread_sg
+  ReReadText.countdown2'
+  ReReadText.countdown2_at'
+  ReReadText.countdown2_pure'
+  ReReadText.countdown2_pure_at'
+  ReReadText.countdown2_all'
+  ReReadText.countdown2_at_all'
+  ReReadText.reread'
+  ReReadText.reread_pass'
+  ReReadText.reread_pure'
+  ReReadText.reread_endless'
+  ReReadText.reread_never'
+  ReReadText.reread_all'
+  ReReadText.reread_zero'
+  ReReadText.nO
+  ReReadText.nO_app_ne
+  ReReadText.ne_l
+  ReReadText.ne_r
+  ReReadText.occ_pos
+  ReReadText.nO_zero
+  ReReadText.nO_eq_zero_iff
+  ReReadText.nO_tx_mt
+  ReReadText.tx_not_mt
+  ReReadText.tx_not_mt_sg
+  ReReadText.nO_start
+  ReReadText.counts'
+  ReReadText.reread_counts'
+  ReReadText.nO_sg_mt
+  ReReadText.old_counts
+  ReReadText.old_counts_I
+
+/-- info: 'ReReadText.countdown2'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.countdown2'
+
+/-- info: 'ReReadText.countdown2_at_all'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.countdown2_at_all'
+
+/-- info: 'ReReadText.countdown2_pure'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.countdown2_pure'
+
+/-- info: 'ReReadText.reread'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread'
+
+/-- info: 'ReReadText.reread_all'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_all'
+
+/-- info: 'ReReadText.reread_endless'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_endless'
+
+/-- info: 'ReReadText.reread_never'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_never'
+
+/-- info: 'ReReadText.reread_pure'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_pure'
+
+/-- info: 'ReReadText.counts'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.counts'
+
+/-- info: 'ReReadText.reread_counts'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.reread_counts'
+
+/-- info: 'ReReadText.tx_not_mt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.tx_not_mt
+
+/-- info: 'ReReadText.old_counts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReReadText.old_counts
+
+/-- info: 'ReReadText.txt_tx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReReadText.txt_tx
+
+-- WriteLaw: a made two-argument S head holds its first part in its second (UNIV-P4-FEEDBACK §236, Part 2 (i))
+#audit_clean
+  WriteLaw.step_app
+  WriteLaw.step_not_S1
+  WriteLaw.step_spine
+  WriteLaw.made_spine
+  WriteLaw.uu_not_made
+  WriteLaw.layer_spine
+
+/-- info: 'WriteLaw.made_spine' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteLaw.made_spine
+
+/-- info: 'WriteLaw.uu_not_made' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteLaw.uu_not_made
+
+-- GateLaw: a register gated in the start (first/second argument of S only) is never written (UNIV-P4-FEEDBACK §240)
+#audit_clean
+  GateLaw.SArg
+  GateLaw.Gate
+  GateLaw.Closed
+  GateLaw.Gated
+  GateLaw.occ_app
+  GateLaw.occ_atom
+  GateLaw.gate_iff
+  GateLaw.sarg_no_step
+  GateLaw.not_sarg3
+  GateLaw.step_gate
+  GateLaw.step_occ
+  GateLaw.step_gated
+  GateLaw.hd_gate
+  GateLaw.hd_occ
+  GateLaw.sarg_unl
+  GateLaw.unl_gate
+  GateLaw.unl_occ
+  GateLaw.run_gate
+  GateLaw.run_occ
+  GateLaw.RSuf
+  GateLaw.rsuf_closed
+  GateLaw.rsuf_sz
+  GateLaw.rsuf_big
+  GateLaw.rsuf_cons
+  GateLaw.rsuf_M
+  GateLaw.rsuf_mt
+  GateLaw.rsuf_mt_inv
+  GateLaw.occ_sz
+  GateLaw.sz_mt
+  GateLaw.mt_inj
+  GateLaw.gate_sg
+  GateLaw.gate_tx
+  GateLaw.gate_mt
+  GateLaw.gate_sub
+  GateLaw.gate_on
+  GateLaw.gate_front
+  GateLaw.args_not
+  GateLaw.head_S_args
+  GateLaw.gate_M
+  GateLaw.start_gate
+  GateLaw.occ_S
+  GateLaw.occ_K
+  GateLaw.rsuf_app_inv
+  GateLaw.rsuf_atom
+  GateLaw.mt_ne_S
+  GateLaw.mt_ne_SS
+  GateLaw.not_in_SS
+  GateLaw.sg_nodes
+  GateLaw.tx_nodes
+  GateLaw.occ_layer
+  GateLaw.start_nodes
+  GateLaw.Bot
+  GateLaw.Fit
+  GateLaw.bot_I
+  GateLaw.bot_sg
+  GateLaw.fit_I_S
+  GateLaw.fit_sg_SS
+  GateLaw.cd_gate
+  GateLaw.cd_occ
+  GateLaw.cd_nodes
+  GateLaw.cd_no_new_layer
+  GateLaw.cd_no_new_visitor
+  GateLaw.cd_no_suffix_entry
+  GateLaw.cd_head_S
+  GateLaw.pure_nodes
+  GateLaw.pure_no_new_layer
+  GateLaw.pure_no_suffix_entry
+  GateLaw.countdown_gated
+  GateLaw.reread_gated
+  GateLaw.reread_nodes
+  GateLaw.reread_no_new_layer
+  GateLaw.reread_no_new_visitor
+  GateLaw.reread_no_suffix_entry
+  GateLaw.reread_fit
+  GateLaw.countdown_fit
+  GateLaw.not_gated_of_new
+  GateLaw.upthendown_ungated
+  GateLaw.upthendown_writes
+  GateLaw.upthendown_no_gate
+  GateLaw.mt_ib_not_sarg
+  GateLaw.increment_ungated
+  GateLaw.increment_writes
+  GateLaw.increment_no_gate
+  GateLaw.e0
+  GateLaw.U0
+  GateLaw.B0
+  GateLaw.escape_run
+  GateLaw.escape_writes
+  GateLaw.escape_no_gate
+  GateLaw.escape_places
+  GateLaw.S1
+  GateLaw.step_gated_S1
+  GateLaw.reread_not_S1
+
+/-- info: 'GateLaw.step_gate' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.step_gate
+
+/-- info: 'GateLaw.step_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.step_occ
+
+/-- info: 'GateLaw.hd_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.hd_occ
+
+/-- info: 'GateLaw.run_occ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.run_occ
+
+/-- info: 'GateLaw.step_gated_S1' depends on axioms: [propext] -/
+#guard_msgs in #print axioms GateLaw.step_gated_S1
+
+/-- info: 'GateLaw.countdown_gated' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.countdown_gated
+
+/-- info: 'GateLaw.reread_gated' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_gated
+
+/-- info: 'GateLaw.cd_occ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_occ
+
+/-- info: 'GateLaw.cd_nodes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_nodes
+
+/-- info: 'GateLaw.cd_no_new_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_no_new_layer
+
+/-- info: 'GateLaw.cd_no_new_visitor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_no_new_visitor
+
+/-- info: 'GateLaw.cd_no_suffix_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_no_suffix_entry
+
+/-- info: 'GateLaw.cd_head_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.cd_head_S
+
+/-- info: 'GateLaw.pure_nodes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.pure_nodes
+
+/-- info: 'GateLaw.pure_no_new_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.pure_no_new_layer
+
+/-- info: 'GateLaw.pure_no_suffix_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.pure_no_suffix_entry
+
+/-- info: 'GateLaw.reread_nodes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_nodes
+
+/-- info: 'GateLaw.reread_no_new_layer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_no_new_layer
+
+/-- info: 'GateLaw.reread_no_new_visitor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_no_new_visitor
+
+/-- info: 'GateLaw.reread_no_suffix_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.reread_no_suffix_entry
+
+/-- info: 'GateLaw.upthendown_no_gate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.upthendown_no_gate
+
+/-- info: 'GateLaw.increment_no_gate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.increment_no_gate
+
+/-- info: 'GateLaw.escape_no_gate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms GateLaw.escape_no_gate
+
+-- KeepWalk: the keeper walk (a register read while a second is handed on unchanged) and the hand-over (UNIV-P4-FEEDBACK §241, write round)
+#audit_clean
+  KeepWalk.cc
+  KeepWalk.kt
+  KeepWalk.keep_run
+  KeepWalk.keep_bottom
+  KeepWalk.kw_at
+  KeepWalk.kw_end
+  KeepWalk.keep_at
+  KeepWalk.keep
+  KeepWalk.keep_pure
+  KeepWalk.keep_pure_at
+  KeepWalk.keep_all
+  KeepWalk.keep_at_all
+  KeepWalk.kt_nK
+  KeepWalk.kt_size
+  KeepWalk.keep_marks
+  KeepWalk.turn_run
+  KeepWalk.first_read
+  KeepWalk.two_end
+  KeepWalk.two_phase
+  KeepWalk.two_turn
+
+/-- info: 'KeepWalk.two_phase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KeepWalk.two_phase
+
+-- OrderLaw: the order law (a tower behind every mark-holder is never handed to the mark again); route 1 does not close (UNIV-P4-FEEDBACK §246)
+#audit_clean
+  OrderLaw.Ord
+  OrderLaw.nK_app
+  OrderLaw.ord_free
+  OrderLaw.ord_mfree
+  OrderLaw.step_nK0
+  OrderLaw.step_ord
+  OrderLaw.hd_ord
+  OrderLaw.unl_free
+  OrderLaw.unl_ord
+  OrderLaw.run_ord
+  OrderLaw.ord_occ
+  OrderLaw.ord_node
+  OrderLaw.ord_on
+  OrderLaw.ord_on_head
+  OrderLaw.on_free
+  OrderLaw.Tw
+  OrderLaw.rsuf_app_inv
+  OrderLaw.tw_closed
+  OrderLaw.rsuf_occ
+  OrderLaw.occ_nK
+  OrderLaw.rsuf_K
+  OrderLaw.tw_K
+  OrderLaw.tw_h0
+  OrderLaw.tw_mt
+  OrderLaw.wt
+  OrderLaw.tw_wt
+  OrderLaw.wt_sg
+  OrderLaw.gu
+  OrderLaw.gu_use
+  OrderLaw.after_write
+  OrderLaw.never_called
+  OrderLaw.never_fed
+  OrderLaw.sz_occ
+  OrderLaw.sz_app
+  OrderLaw.gu_fits
+  OrderLaw.round_never_called
+  OrderLaw.round_never_fed
+  OrderLaw.escape_ahead
+  OrderLaw.escape_packet
+  OrderLaw.rsuf_I
+  OrderLaw.mt_I_nK
+  OrderLaw.mt_I_no_wrap
+  OrderLaw.mt_mt
+  OrderLaw.mt_round
+  OrderLaw.bare_h0
+  OrderLaw.bare_closed
+  OrderLaw.bare_never_doubled
+  OrderLaw.bare_no_KK
+
+/-- info: 'OrderLaw.run_ord' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.run_ord
+
+/-- info: 'OrderLaw.after_write' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.after_write
+
+/-- info: 'OrderLaw.never_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.never_called
+
+/-- info: 'OrderLaw.mt_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.mt_round
+
+/-- info: 'OrderLaw.round_never_called' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.round_never_called
+
+/-- info: 'OrderLaw.bare_never_doubled' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OrderLaw.bare_never_doubled
+
+
+-- WalkWrite: a loop that adds one mark-free layer to a literal tower every round; the mark at the tower's bottom (after UNIV-P4-FEEDBACK §249)
+#audit_clean
+  WalkWrite.dz
+  WalkWrite.tw
+  WalkWrite.bt
+  WalkWrite.write_run
+  WalkWrite.layer_run
+  WalkWrite.walk
+  WalkWrite.st
+  WalkWrite.st_eq
+  WalkWrite.loop_gen
+  WalkWrite.st_eq'
+  WalkWrite.round
+  WalkWrite.loop
+  WalkWrite.loop_pure
+  WalkWrite.loop_at
+  WalkWrite.loop_never
+  WalkWrite.loop_endless
+  WalkWrite.st_gt
+  WalkWrite.pure_endless
+  WalkWrite.dz_pure
+  WalkWrite.marks
+  WalkWrite.tw_size
+  WalkWrite.tw_not_start
+
+/-- info: 'WalkWrite.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.round
+
+/-- info: 'WalkWrite.loop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.loop
+
+/-- info: 'WalkWrite.loop_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.loop_at
+
+/-- info: 'WalkWrite.loop_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.loop_never
+
+/-- info: 'WalkWrite.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.pure_endless
+
+/-- info: 'WalkWrite.tw_not_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WalkWrite.tw_not_start
+
+
+-- JoinLoop: round k writes one layer and reads the tower of k layers with one call per layer (text S; the bottom holds the mark once) (UNIV-P4-FEEDBACK §252)
+#audit_clean
+  JoinLoop.rd
+  JoinLoop.wr
+  JoinLoop.bo
+  JoinLoop.tw
+  JoinLoop.vi
+  JoinLoop.write_run
+  JoinLoop.layer_run
+  JoinLoop.text_run
+  JoinLoop.bottom_run
+  JoinLoop.nc
+  JoinLoop.st
+  JoinLoop.layer_gen
+  JoinLoop.walk_gen
+  JoinLoop.arrive_gen
+  JoinLoop.round_gen
+  JoinLoop.lp_gen
+  JoinLoop.at_gen
+  JoinLoop.nc_eq
+  JoinLoop.st_eq
+  JoinLoop.nc_cover
+  JoinLoop.nc_jump
+  JoinLoop.nc_unique
+  JoinLoop.round
+  JoinLoop.join_round
+  JoinLoop.join
+  JoinLoop.join_pure
+  JoinLoop.join_round_pure
+  JoinLoop.join_at
+  JoinLoop.join_endless
+  JoinLoop.join_never
+  JoinLoop.st_gt
+  JoinLoop.pure_endless
+  JoinLoop.join_same
+  JoinLoop.cc_pure
+  JoinLoop.tw_nK
+  JoinLoop.tw_size
+  JoinLoop.marks
+  JoinLoop.tw_not_start
+
+/-- info: 'JoinLoop.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.round
+
+/-- info: 'JoinLoop.join_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join_round
+
+/-- info: 'JoinLoop.join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join
+
+/-- info: 'JoinLoop.join_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join_at
+
+/-- info: 'JoinLoop.join_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.join_never
+
+/-- info: 'JoinLoop.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.pure_endless
+
+/-- info: 'JoinLoop.join_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinLoop.join_same
+
+/-- info: 'JoinLoop.marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.marks
+
+/-- info: 'JoinLoop.tw_not_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinLoop.tw_not_start
+
+-- JoinText: the join loop for every text C with C A B Y ⇒ A Y in n steps (Txt3); JoinLoop re-derived at S; run_det; the term at every arrival; the idle mark (UNIV-P4-FEEDBACK §254, §255)
+#audit_clean
+  JoinText.Txt3
+  JoinText.txt3_S
+  JoinText.st
+  JoinText.st_eq
+  JoinText.st_one
+  JoinText.st_gt
+  JoinText.run_det
+  JoinText.run_det'
+  JoinText.layer_gen
+  JoinText.walk_gen
+  JoinText.arrive_gen
+  JoinText.round_gen
+  JoinText.first_round
+  JoinText.lp_gen
+  JoinText.lp0_gen
+  JoinText.at_gen
+  JoinText.round
+  JoinText.join_round
+  JoinText.join
+  JoinText.join_pure
+  JoinText.join_round_pure
+  JoinText.join_at
+  JoinText.join_endless
+  JoinText.join_never
+  JoinText.pure_endless
+  JoinText.join_same
+  JoinText.idle_first
+  JoinText.idle_round
+  JoinText.idle_join
+  JoinText.idle_at
+  JoinText.idle_endless
+  JoinText.idle_never
+  JoinText.idle_same
+  JoinText.nK_pure
+  JoinText.nK_wr
+  JoinText.idle_marks
+  JoinText.round_S
+  JoinText.join_round_S
+  JoinText.join_S
+  JoinText.join_pure_S
+  JoinText.join_round_pure_S
+  JoinText.join_at_S
+  JoinText.join_endless_S
+  JoinText.join_never_S
+  JoinText.pure_endless_S
+  JoinText.join_same_S
+  JoinText.join_at_form_S
+
+/-- info: 'JoinText.run_det' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.run_det
+
+/-- info: 'JoinText.join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join
+
+/-- info: 'JoinText.join_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_at
+
+/-- info: 'JoinText.idle_join' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_join
+
+/-- info: 'JoinText.idle_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_at
+
+/-- info: 'JoinText.idle_marks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_marks
+
+/-- info: 'JoinText.join_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_never
+
+/-- info: 'JoinText.pure_endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.pure_endless
+
+/-- info: 'JoinText.join_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_S
+
+/-- info: 'JoinText.join_at_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_at_S
+
+/-- info: 'JoinText.join_at_form_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.join_at_form_S
+
+/-- info: 'JoinText.idle_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JoinText.idle_first
+
+/-- info: 'JoinText.join_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinText.join_same
+
+/-- info: 'JoinText.idle_same' depends on axioms: [propext] -/
+#guard_msgs in #print axioms JoinText.idle_same
+
+-- ReaderCompare: the reader is the unbaked unit (rfl); the compare of a reader tower with a unit tower, exact handles and steps; the kept entry drifts 4 places per layer (UNIV-P4-FEEDBACK §258)
+#audit_clean
+  ReaderCompare.rd_eq_un
+  ReaderCompare.rt
+  ReaderCompare.rt_eq
+  ReaderCompare.hh
+  ReaderCompare.r1_take
+  ReaderCompare.r1_unit
+  ReaderCompare.r1_handle
+  ReaderCompare.r1_bottom
+  ReaderCompare.r1_bottom_handle
+  ReaderCompare.walk
+  ReaderCompare.compare_le
+  ReaderCompare.compare_gt
+  ReaderCompare.tw_num
+  ReaderCompare.hh_num
+  ReaderCompare.gt_num
+  ReaderCompare.rd_not_made
+  ReaderCompare.r1_unit_full
+  ReaderCompare.r1_handle_full
+  ReaderCompare.walk_keep
+  ReaderCompare.compare_keep
+
+/-- info: 'ReaderCompare.rd_eq_un' does not depend on any axioms -/
+#guard_msgs in #print axioms ReaderCompare.rd_eq_un
+
+/-- info: 'ReaderCompare.walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.walk
+
+/-- info: 'ReaderCompare.compare_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.compare_le
+
+/-- info: 'ReaderCompare.compare_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.compare_gt
+
+/-- info: 'ReaderCompare.walk_keep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.walk_keep
+
+/-- info: 'ReaderCompare.compare_keep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReaderCompare.compare_keep
+
+/-- info: 'ReaderCompare.rd_not_made' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReaderCompare.rd_not_made
+
+-- WriteCompare: lead (A): sg cc (S T) z writes un T and fires the old tower T on z with un T z waiting; one round of the
+-- count-up compare (E after 10k + 5 steps with the waiting term at place 4k - 2; M after 10n + 10); E's first two entries hold
+-- no copy of the made tower (UNIV-P4-FEEDBACK §259)
+#audit_clean
+  WriteCompare.jA
+  WriteCompare.leadA
+  WriteCompare.rs
+  WriteCompare.wait_eq
+  WriteCompare.round_zero
+  WriteCompare.round_le
+  WriteCompare.round_gt
+  WriteCompare.Occ
+  WriteCompare.Occ.refl
+  WriteCompare.Occ.left
+  WriteCompare.Occ.right
+  WriteCompare.Occ.trans
+  WriteCompare.Occ.sz_le
+  WriteCompare.Occ.app_inv
+  WriteCompare.Occ.atom_inv
+  WriteCompare.noK_twI
+  WriteCompare.K_twK
+  WriteCompare.twK_not_twI
+  WriteCompare.tw_sz
+  WriteCompare.twK_lt
+  WriteCompare.cc_ne_tw
+  WriteCompare.not_in_hh
+  WriteCompare.first_two
+  WriteCompare.wait_has
+  WriteCompare.first_two_wait
+
+/-- info: 'WriteCompare.leadA' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteCompare.leadA
+
+/-- info: 'WriteCompare.round_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WriteCompare.round_zero
+
+/-- info: 'WriteCompare.round_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.round_le
+
+/-- info: 'WriteCompare.round_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.round_gt
+
+/-- info: 'WriteCompare.not_in_hh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.not_in_hh
+
+/-- info: 'WriteCompare.first_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.first_two
+
+/-- info: 'WriteCompare.first_two_wait' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WriteCompare.first_two_wait
+
+-- MoveParts: the take; the join walk with the remainder in the visitor; two failed designs of the move (UNIV-P4-FEEDBACK §262)
+#audit_clean
+  MoveParts.nh
+  MoveParts.tj
+  MoveParts.take_unit
+  MoveParts.take_empty
+  MoveParts.last_layer
+  MoveParts.walk_rem
+  MoveParts.junk_unit
+  MoveParts.junk_empty
+  MoveParts.ss_drain
+  MoveParts.sh_visitor
+
+/-- info: 'MoveParts.walk_rem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveParts.walk_rem
+
+/-- info: 'MoveParts.junk_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveParts.junk_unit
+
+/-- info: 'MoveParts.ss_drain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveParts.ss_drain
+
+-- MoveLoop: the move with units that carry the writer; the un-format input NOT reached (UNIV-P4-FEEDBACK §265)
+#audit_clean
+  MoveLoop.wu
+  MoveLoop.wu_eq_U
+  MoveLoop.wt
+  MoveLoop.mt
+  MoveLoop.round
+  MoveLoop.move_from
+  MoveLoop.move
+  MoveLoop.wt_add
+  MoveLoop.move_at
+  MoveLoop.mt_kt
+  MoveLoop.uu
+  MoveLoop.ut
+  MoveLoop.round_un
+  MoveLoop.move_un_from
+  MoveLoop.move_un
+  MoveLoop.relay
+
+/-- info: 'MoveLoop.move' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveLoop.move
+
+/-- info: 'MoveLoop.move_at' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveLoop.move_at
+
+/-- info: 'MoveLoop.move_un' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveLoop.move_un
+
+-- StallLaw: the stall of the move design as a law (head runs uniform in the entries), with its escapes (UNIV-P4-FEEDBACK §268)
+#audit_clean
+  StallLaw.Tm
+  StallLaw.cl
+  StallLaw.inst
+  StallLaw.tstep
+  StallLaw.thdS
+  StallLaw.trun
+  StallLaw.ton
+  StallLaw.inst_cl
+  StallLaw.inst_ton
+  StallLaw.hdS_inst
+  StallLaw.step_inst
+  StallLaw.lift
+  StallLaw.xs
+  StallLaw.gen
+  StallLaw.ent
+  StallLaw.map_xs
+  StallLaw.inst_gen
+  StallLaw.uniform
+  StallLaw.arrive
+  StallLaw.thd
+  StallLaw.targs
+  StallLaw.thd_ton
+  StallLaw.targs_ton
+  StallLaw.thdS_ton_x
+  StallLaw.ton_x_inj
+  StallLaw.stop_unique
+  StallLaw.arrival_unique
+  StallLaw.v2
+  StallLaw.junk_v2
+  StallLaw.w3
+  StallLaw.w2
+  StallLaw.w2_take
+  StallLaw.w1
+  StallLaw.w45
+  StallLaw.ss_gen
+  StallLaw.ss_between
+  StallLaw.ss_drain_law
+
+/-- info: 'StallLaw.uniform' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.uniform
+
+/-- info: 'StallLaw.w3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.w3
+
+/-- info: 'StallLaw.w2_take' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.w2_take
+
+/-- info: 'StallLaw.ss_drain_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StallLaw.ss_drain_law
+
+-- FirstArrival: the generic first arrival is the first or second argument; StallLaw.w45 is vacuous (UNIV-P4-FEEDBACK §271)
+#audit_clean
+  FirstArrival.vfree
+  FirstArrival.Hk
+  FirstArrival.Sm
+  FirstArrival.ip
+  FirstArrival.two
+  FirstArrival.gd
+  FirstArrival.rb
+  FirstArrival.cmb
+  FirstArrival.sm
+  FirstArrival.invb
+  FirstArrival.hc
+  FirstArrival.F
+  FirstArrival.qs
+  FirstArrival.and_l
+  FirstArrival.and_r
+  FirstArrival.sm_c
+  FirstArrival.sm_h
+  FirstArrival.sm_closed
+  FirstArrival.cmb_cl
+  FirstArrival.cmb_nc
+  FirstArrival.sm_ton
+  FirstArrival.fold_h
+  FirstArrival.fold_ps
+  FirstArrival.isEmpty_snoc
+  FirstArrival.fold_ok
+  FirstArrival.fold_bad
+  FirstArrival.invF
+  FirstArrival.ip_snoc
+  FirstArrival.two_snoc
+  FirstArrival.ip_C0
+  FirstArrival.ip_C1
+  FirstArrival.ip_C2
+  FirstArrival.gd_cmb
+  FirstArrival.rb_cmb
+  FirstArrival.gd_cmb_cl
+  FirstArrival.sS
+  FirstArrival.transfer
+  FirstArrival.no_bad
+  FirstArrival.ip1
+  FirstArrival.ip12
+  FirstArrival.inv_triv
+  FirstArrival.core
+  FirstArrival.thd_S
+  FirstArrival.ton_snoc
+  FirstArrival.ton_thd_targs
+  FirstArrival.tstep_ton
+  FirstArrival.inv_step
+  FirstArrival.inv_run
+  FirstArrival.lo_of_inv
+  FirstArrival.fold_xs_ok
+  FirstArrival.gd_x
+  FirstArrival.ip_xs
+  FirstArrival.inv_init
+  FirstArrival.first_arrival
+  FirstArrival.vfree_cl
+  FirstArrival.gen_first
+  FirstArrival.gen_ge4
+  FirstArrival.w45_vacuous
+  FirstArrival.w3_witness
+
+-- MoveStep: the move NOT reached; the junk of a take is the next take; three failed rounds pinned (UNIV-P4-FEEDBACK §274)
+#audit_clean
+  MoveStep.junk_take
+  MoveStep.layer_probe
+  MoveStep.relay_take
+  MoveStep.D
+  MoveStep.d_call
+  MoveStep.self_copy
+  MoveStep.bottom_cc
+
+/-- info: 'FirstArrival.inv_run' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.inv_run
+
+/-- info: 'FirstArrival.first_arrival' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.first_arrival
+
+/-- info: 'FirstArrival.gen_first' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.gen_first
+
+/-- info: 'FirstArrival.w45_vacuous' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstArrival.w45_vacuous
+
+/-- info: 'MoveStep.junk_take' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveStep.junk_take
+
+/-- info: 'MoveStep.self_copy' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveStep.self_copy
+
+/-- info: 'MoveStep.bottom_cc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveStep.bottom_cc
+
+-- MoveData: program with a data entry; the move NOT reached; the late law; two failed designs pinned (UNIV-P4-FEEDBACK §277)
+#audit_clean
+  MoveData.mv
+  MoveData.req
+  MoveData.Late
+  MoveData.occ
+  MoveData.Lch
+  MoveData.req_le
+  MoveData.late_ton
+  MoveData.lch_le
+  MoveData.late_step
+  MoveData.late_run
+  MoveData.late_closed
+  MoveData.lch_xs
+  MoveData.late_init
+  MoveData.occ_of_mv
+  MoveData.late_args
+  MoveData.ev
+  MoveData.data_take
+  MoveData.data_first
+  MoveData.ct
+  MoveData.cc_layer
+  MoveData.cc_walk
+  MoveData.relay_data
+
+/-- info: 'MoveData.late_args' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveData.late_args
+
+/-- info: 'MoveData.data_take' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveData.data_take
+
+/-- info: 'MoveData.cc_walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms MoveData.cc_walk
+
+/-- info: 'MoveData.relay_data' depends on axioms: [propext] -/
+#guard_msgs in #print axioms MoveData.relay_data
+
+-- TriDec: triangular decrement NOT reached; round 1 in full, the handle tower over the input, one failed design (UNIV-P4-FEEDBACK §280)
+#audit_clean
+  TriDec.lt
+  TriDec.items
+  TriDec.write_layer
+  TriDec.unroll
+  TriDec.round_one_full
+  TriDec.sg_item
+
+/-- info: 'TriDec.unroll' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TriDec.unroll
+
+/-- info: 'TriDec.round_one_full' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TriDec.round_one_full
+
+/-- info: 'TriDec.sg_item' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TriDec.sg_item
+
+-- FetchLoop: the E = S fetch in the library; the fetch law for every round; the loop NOT reached; two designs pinned (UNIV-P4-FEEDBACK §283)
+#audit_clean
+  FetchLoop.fetch_any
+  FetchLoop.fetch_any_last
+  FetchLoop.fetch_one
+  FetchLoop.fetch_last
+  FetchLoop.s_unit
+  FetchLoop.s_exit
+  FetchLoop.third_entry
+  FetchLoop.fetch_le
+  FetchLoop.fetch_eq
+  FetchLoop.round_fetch
+  FetchLoop.round_fetch_eq
+  FetchLoop.qh
+  FetchLoop.vv
+  FetchLoop.x1
+  FetchLoop.two_fetch
+  FetchLoop.round_two
+  FetchLoop.two_exit
+  FetchLoop.round_two_exit
+  FetchLoop.wb
+  FetchLoop.d2_back
+  FetchLoop.d2_next
+
+/-- info: 'FetchLoop.fetch_any' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FetchLoop.fetch_any
+
+/-- info: 'FetchLoop.fetch_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FetchLoop.fetch_one
+
+/-- info: 'FetchLoop.fetch_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FetchLoop.fetch_le
+
+/-- info: 'FetchLoop.round_fetch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FetchLoop.round_fetch
+
+/-- info: 'FetchLoop.two_fetch' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FetchLoop.two_fetch
+
+/-- info: 'FetchLoop.d2_back' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FetchLoop.d2_back
+
+-- Adjacency: the adjacency calculus (entry list after a step, pairs, births, drift) (UNIV-P4-FEEDBACK §289, §290)
+#audit_clean
+  Adjacency.step_entries
+  Adjacency.step_of
+  Adjacency.hd1
+  Adjacency.Nb
+  Adjacency.Nb.here
+  Adjacency.Nb.there
+  Adjacency.nb_append
+  Adjacency.nb_step
+  Adjacency.occ_self_on
+  Adjacency.occ_prefix
+  Adjacency.occ_mem
+  Adjacency.occ_on
+  Adjacency.Adj
+  Adjacency.adj_of_on
+  Adjacency.adj_sub
+  Adjacency.adj_step
+  Adjacency.Good
+  Adjacency.adj_run
+  Adjacency.AOcc
+  Adjacency.aocc_of_occ
+  Adjacency.aocc_mem
+  Adjacency.aocc_step
+  Adjacency.back
+  Adjacency.born
+  Adjacency.occ_step
+  Adjacency.made
+  Adjacency.step_spine'
+  Adjacency.made_spine'
+  Adjacency.args_onS
+  Adjacency.step_suffix
+  Adjacency.kept_run
+  Adjacency.drift_run
+  Adjacency.bare_step
+  Adjacency.on_spine
+  Adjacency.fire_drift
+  Adjacency.fire_handle
+  Adjacency.layer_drift
+  Adjacency.layer_drift_unit
+  Adjacency.join_drift0
+  Adjacency.sg_pass
+  Adjacency.join_layer_steps
+
+/-- info: 'Adjacency.step_entries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.step_entries
+
+/-- info: 'Adjacency.adj_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.adj_run
+
+/-- info: 'Adjacency.born' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.born
+
+/-- info: 'Adjacency.made' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.made
+
+/-- info: 'Adjacency.made_spine'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.made_spine'
+
+/-- info: 'Adjacency.drift_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.drift_run
+
+/-- info: 'Adjacency.fire_drift' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.fire_drift
+
+/-- info: 'Adjacency.layer_drift_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.layer_drift_unit
+
+/-- info: 'Adjacency.join_drift0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Adjacency.join_drift0
+
+/-- info: 'Adjacency.join_layer_steps' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Adjacency.join_layer_steps
+
+
+-- ReturnLaw: RETURN-N NOT reached; the shape of a return (all E, M); the inert bottom (UNIV-P4-FEEDBACK §289, §290)
+#audit_clean
+  ReturnLaw.occ_of_aocc
+  ReturnLaw.return_shape
+  ReturnLaw.tw_succ_ne_cc
+  ReturnLaw.sz_S
+  ReturnLaw.not_in_rs
+  ReturnLaw.round_shape
+  ReturnLaw.hd_prefix
+  ReturnLaw.hd_pos
+  ReturnLaw.hdS_on_false
+  ReturnLaw.return_inert
+  ReturnLaw.I_not_T3
+  ReturnLaw.I_tw
+  ReturnLaw.I_in_twI
+  ReturnLaw.big_twI
+  ReturnLaw.noN_twI
+  ReturnLaw.round_shape_I
+
+/-- info: 'ReturnLaw.return_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.return_shape
+
+/-- info: 'ReturnLaw.round_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.round_shape
+
+/-- info: 'ReturnLaw.round_shape_I' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.round_shape_I
+
+/-- info: 'ReturnLaw.return_inert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReturnLaw.return_inert
+
+
+-- ArrNotRegular: the arrival set is not recognised by a finite bottom-up tree automaton, also over S and K only (UNIV-P4-FEEDBACK §291, §292)
+#audit_clean
+  ArrNotRegular.Arr
+  ArrNotRegular.hdK_on
+  ArrNotRegular.hdS_on
+  ArrNotRegular.hdS_of_hdK
+  ArrNotRegular.Hd.drop
+  ArrNotRegular.not_arr_stuck
+  ArrNotRegular.not_arr_of
+  ArrNotRegular.Sink
+  ArrNotRegular.fam
+  ArrNotRegular.arr_le
+  ArrNotRegular.not_arr_gt
+  ArrNotRegular.arr_iff
+  ArrNotRegular.FinAlg
+  ArrNotRegular.FinAlg.eval
+  ArrNotRegular.FinAlg.Rec
+  ArrNotRegular.scan
+  ArrNotRegular.php
+  ArrNotRegular.same_state
+  ArrNotRegular.not_rec_of_sink
+  ArrNotRegular.sink_I
+  ArrNotRegular.arr_not_regular
+  ArrNotRegular.NoI
+  ArrNotRegular.pure_noI
+  ArrNotRegular.pure_hdS
+  ArrNotRegular.om
+  ArrNotRegular.om_pure
+  ArrNotRegular.om_no_hnf
+  ArrNotRegular.endless
+  ArrNotRegular.sink_of_no_hnf
+  ArrNotRegular.sink_om
+  ArrNotRegular.tw_noI
+  ArrNotRegular.fam_noI
+  ArrNotRegular.arr_not_regular_SK
+  ArrNotRegular.arr_not_regular'
+  ArrNotRegular.F
+  ArrNotRegular.om_eq
+
+/-- info: 'ArrNotRegular.arr_not_regular' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.arr_not_regular
+
+/-- info: 'ArrNotRegular.arr_not_regular_SK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.arr_not_regular_SK
+
+/-- info: 'ArrNotRegular.arr_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.arr_iff
+
+/-- info: 'ArrNotRegular.sink_om' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrNotRegular.sink_om
+
+
+-- Rebase: a made counter over the input is "if k < n then e else M" for every e; the natural lead is a dead end (UNIV-P4-FEEDBACK §297)
+#audit_clean
+  Rebase.al
+  Rebase.at_
+  Rebase.pw
+  Rebase.jl
+  Rebase.al_step
+  Rebase.iter
+  Rebase.write_al
+  Rebase.self_al
+  Rebase.lead_mu
+  Rebase.ul
+  Rebase.ut
+  Rebase.uj
+  Rebase.ul_step
+  Rebase.tw_un
+  Rebase.rebase
+  Rebase.cmp_gt'
+  Rebase.cmp_le'
+  Rebase.ct
+  Rebase.cond_lt
+  Rebase.cond_ge
+  Rebase.cond_zero
+  Rebase.hd_
+  Rebase.write_test
+  Rebase.dead_end
+
+/-- info: 'Rebase.iter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.iter
+
+/-- info: 'Rebase.rebase' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.rebase
+
+/-- info: 'Rebase.cond_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.cond_lt
+
+/-- info: 'Rebase.cond_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.cond_ge
+
+/-- info: 'Rebase.cond_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.cond_zero
+
+/-- info: 'Rebase.dead_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Rebase.dead_end
+
+
+-- SlotLaw: the input as a handle S U a; the compare's junk unwinds to the free slot a (k < n), exit to M (n ≤ k) (UNIV-P4-FEEDBACK §298)
+#audit_clean
+  SlotLaw.xv
+  SlotLaw.hc
+  SlotLaw.vs
+  SlotLaw.hc_eq
+  SlotLaw.lay
+  SlotLaw.bot
+  SlotLaw.bot_exit
+  SlotLaw.lay_exit
+  SlotLaw.up24
+  SlotLaw.up21
+  SlotLaw.walk
+  SlotLaw.up24x
+  SlotLaw.up21x
+  SlotLaw.chain
+  SlotLaw.unwind_one
+  SlotLaw.unwind_succ
+  SlotLaw.exit_eq
+  SlotLaw.exit_lt
+  SlotLaw.slot_law
+  SlotLaw.exit_law
+  SlotLaw.start
+  SlotLaw.push
+
+/-- info: 'SlotLaw.slot_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotLaw.slot_law
+
+/-- info: 'SlotLaw.exit_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotLaw.exit_law
+
+/-- info: 'SlotLaw.start' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SlotLaw.start
+
+
+-- SlotRound: a round with a free continuation (every k, n), the exit, a PREPAID loop (not a loop by a fixed program) (UNIV-P4-FEEDBACK §299)
+#audit_clean
+  SlotRound.T3
+  SlotRound.Yw
+  SlotRound.Zl
+  SlotRound.Vis
+  SlotRound.lead_start
+  SlotRound.fire_vis
+  SlotRound.fall
+  SlotRound.round
+  SlotRound.exit
+  SlotRound.Zn
+  SlotRound.st
+  SlotRound.rounds
+  SlotRound.search
+  SlotRound.search_r
+  SlotRound.peel
+  SlotRound.peel_on
+  SlotRound.view
+  SlotRound.round1
+  SlotRound.round2
+  SlotRound.round3
+  SlotRound.exit1_eq
+  SlotRound.exit1_lt
+  SlotRound.exit2_eq
+  SlotRound.exit2_lt
+  SlotRound.three_rounds
+  SlotRound.exit3_eq_aux
+
+/-- info: 'SlotRound.round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.round
+
+/-- info: 'SlotRound.exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.exit
+
+/-- info: 'SlotRound.rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.rounds
+
+/-- info: 'SlotRound.search' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.search
+
+/-- info: 'SlotRound.three_rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotRound.three_rounds
+
+
+-- SlotParts: parts and pinned dead ends (UNIV-P4-FEEDBACK §296)
+#audit_clean
+  SlotParts.pile_resume
+  SlotParts.kt_refire
+  SlotParts.α
+  SlotParts.finish
+  SlotParts.finish5
+
+/-- info: 'SlotParts.finish5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SlotParts.finish5
+
+
+-- Predecessor: the backward calculus of head steps, the self-order law, two regress lemmas (UNIV-P4-FEEDBACK §305, §309)
+#audit_clean
+  Predecessor.on_append
+  Predecessor.pred_iff
+  Predecessor.zl_pred
+  Predecessor.Lsp
+  Predecessor.Bad
+  Predecessor.lsp_occ
+  Predecessor.lsp_on
+  Predecessor.lsp_on_of_mem
+  Predecessor.lsp_of_occ_head
+  Predecessor.bad_step
+  Predecessor.bad_run
+  Predecessor.self_app_needs_reassembly
+  Predecessor.reassembly_example
+  Predecessor.reassemble
+  Predecessor.gadget
+  Predecessor.skel
+  Predecessor.fn_not_entry
+  Predecessor.prefix_was_arg
+  Predecessor.alpha_open
+  Predecessor.alpha_birth
+
+/-- info: 'Predecessor.pred_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.pred_iff
+
+/-- info: 'Predecessor.bad_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.bad_run
+
+/-- info: 'Predecessor.self_app_needs_reassembly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.self_app_needs_reassembly
+
+/-- info: 'Predecessor.reassembly_example' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Predecessor.reassembly_example
+
+/-- info: 'Predecessor.fn_not_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.fn_not_entry
+
+/-- info: 'Predecessor.prefix_was_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Predecessor.prefix_was_arg
+
+
+-- Taint: a taint-order invariant of head runs; no writer of ul over an opaque right-nested atom (UNIV-P4-FEEDBACK §304)
+#audit_clean
+  Taint.Good
+  Taint.Has
+  Taint.good_head
+  Taint.good_swap
+  Taint.good_step
+  Taint.good_hd
+  Taint.good_sub
+  Taint.no_inverted
+  Taint.no_al
+  Taint.no_ul
+  Taint.good_on
+  Taint.tb
+  Taint.tb_app
+  Taint.good_clean
+  Taint.good_code_data
+  Taint.no_writer
+  Taint.no_writer_FX
+  Taint.no_writer_FGX
+  Taint.zl_not_good
+  Taint.vis_good
+  Taint.spine_birth
+  Taint.chain
+  Taint.chain_ul
+  Taint.two_behind
+  Taint.sb
+  Taint.sb_on
+  Taint.sb_hd
+  Taint.front_copy_fired
+
+/-- info: 'Taint.good_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.good_step
+
+/-- info: 'Taint.no_inverted' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.no_inverted
+
+/-- info: 'Taint.no_ul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.no_ul
+
+/-- info: 'Taint.no_writer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.no_writer
+
+/-- info: 'Taint.sb_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Taint.sb_hd
+
+
+-- NoWriter: the made count as a unit tower over a fixed e; where its pieces stand after the test; NOT a loop (UNIV-P4-FEEDBACK §304, §307, §308)
+#audit_clean
+  NoWriter.incr
+  NoWriter.incr_lt
+  NoWriter.incr_ge
+  NoWriter.chain_bottom
+  NoWriter.chain_link
+  NoWriter.take
+  NoWriter.keep_lt
+  NoWriter.CR
+  NoWriter.build
+  NoWriter.e_first
+  NoWriter.e_second
+  NoWriter.fired_new
+  NoWriter.rests_meet
+  NoWriter.g_fires
+  NoWriter.g_fires_T3
+  NoWriter.peel
+  NoWriter.hh_unwind
+  NoWriter.inner_fires
+  NoWriter.top_calls_e
+  NoWriter.hh_top
+
+/-- info: 'NoWriter.incr_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.incr_lt
+
+/-- info: 'NoWriter.incr_ge' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.incr_ge
+
+/-- info: 'NoWriter.keep_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.keep_lt
+
+/-- info: 'NoWriter.build' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoWriter.build
+
+/-- info: 'NoWriter.rests_meet' depends on axioms: [propext] -/
+#guard_msgs in #print axioms NoWriter.rests_meet
+
+/-- info: 'NoWriter.hh_unwind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoWriter.hh_unwind
+
+
+-- FreeRound: the round for any slot; CONDITIONAL loop theorems (hypotheses not constructed); marked-copy model; cc-nest; SelfWrite rows (UNIV-P4-FEEDBACK §306, §310, §311)
+#audit_clean
+  FreeRound.hasK
+  FreeRound.hasK_app
+  FreeRound.NoMeet
+  FreeRound.Has
+  FreeRound.nm_head
+  FreeRound.not_true_false
+  FreeRound.nm_swap
+  FreeRound.nm_step
+  FreeRound.nm_hd
+  FreeRound.nm_sub
+  FreeRound.never_meets
+  FreeRound.never_KK
+  FreeRound.nm_clean
+  FreeRound.nm_on
+  FreeRound.clean_ne_K
+  FreeRound.dd_never
+  FreeRound.wrapped_start
+  FreeRound.front_step
+  FreeRound.front_two
+  FreeRound.free_round
+  FreeRound.free_exit
+  FreeRound.loop_of_piece
+  FreeRound.g5
+  FreeRound.gv1
+  FreeRound.gH
+  FreeRound.gH1
+  FreeRound.gH2
+  FreeRound.reassemble
+  FreeRound.reassemble3
+  FreeRound.skeleton
+  FreeRound.loop_of_L
+  FreeRound.fire_any
+  FreeRound.skeleton_gen
+  FreeRound.call3
+  FreeRound.dead_wrapper
+  FreeRound.dead_dd
+  FreeRound.nest
+  FreeRound.pass2
+  FreeRound.nest_pass
+  FreeRound.front_fired
+  FreeRound.bottomA
+  FreeRound.test_of_nest
+  FreeRound.top_open
+  FreeRound.inc_junk
+  FreeRound.mode1
+  FreeRound.B4
+  FreeRound.B3
+  FreeRound.B2
+  FreeRound.c_eq
+  FreeRound.G
+  FreeRound.H
+  FreeRound.A2
+  FreeRound.D
+  FreeRound.E
+  FreeRound.F
+  FreeRound.Z
+  FreeRound.new_eq
+  FreeRound.r1
+  FreeRound.r3
+  FreeRound.r9
+  FreeRound.r12
+  FreeRound.r15
+  FreeRound.r19
+  FreeRound.r22
+  FreeRound.r23
+  FreeRound.w6
+  FreeRound.w7
+  FreeRound.test_then_walk
+
+/-- info: 'FreeRound.free_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.free_round
+
+/-- info: 'FreeRound.free_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.free_exit
+
+/-- info: 'FreeRound.loop_of_piece' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.loop_of_piece
+
+/-- info: 'FreeRound.loop_of_L' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.loop_of_L
+
+/-- info: 'FreeRound.dd_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.dd_never
+
+/-- info: 'FreeRound.nest_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.nest_pass
+
+/-- info: 'FreeRound.test_of_nest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.test_of_nest
+
+/-- info: 'FreeRound.inc_junk' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FreeRound.inc_junk
+
+/-- info: 'FreeRound.test_then_walk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FreeRound.test_then_walk
+
+-- NoQuine: a pure-S program run on opaque arguments is never re-born as an argument (UNIV-P4-FEEDBACK §313)
+#audit_clean
+  NoQuine.lift
+  NoQuine.occ_sub
+  NoQuine.wstep_on
+  NoQuine.plus
+  NoQuine.tb_or
+  NoQuine.tb_on
+  NoQuine.tb_occ
+  NoQuine.pure_of_tb
+  NoQuine.tb_of_pure
+  NoQuine.Der
+  NoQuine.redex_clean
+  NoQuine.one
+  NoQuine.run
+  NoQuine.never_arg
+  NoQuine.occ_S
+  NoQuine.not_occ_app
+  NoQuine.no_open_piece
+  NoQuine.hW_const
+  NoQuine.no_pure_birth
+  NoQuine.no_step7
+  NoQuine.good_occ
+  NoQuine.opaqueArgs
+  NoQuine.opaque_needed
+  NoQuine.pure_parts_needed
+  NoQuine.prefix_needed
+
+/-- info: 'NoQuine.never_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.never_arg
+
+/-- info: 'NoQuine.no_open_piece' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.no_open_piece
+
+/-- info: 'NoQuine.hW_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.hW_const
+
+/-- info: 'NoQuine.no_step7' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.no_step7
+
+/-- info: 'NoQuine.opaqueArgs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoQuine.opaqueArgs
+
+-- FirstTouch: the first touch of an untouched entry (fusion / carry); the holder left of the counter; ASCENT for ranks of leaf occurrences (UNIV-P4-FEEDBACK §319, §320)
+#audit_clean
+  FirstTouch.rsuf_app
+  FirstTouch.FT
+  FirstTouch.Fusion
+  FirstTouch.Carry
+  FirstTouch.ft_start
+  FirstTouch.fusion_ft
+  FirstTouch.carry_ft
+  FirstTouch.fusion_next
+  FirstTouch.carry_next
+  FirstTouch.ft_cases
+  FirstTouch.ft_step
+  FirstTouch.hd_succ_inv
+  FirstTouch.until_run
+  FirstTouch.first_touch
+  FirstTouch.rsuf_tn
+  FirstTouch.tn_on_head
+  FirstTouch.tn_on_mem
+  FirstTouch.tn_on_elim
+  FirstTouch.FTp
+  FirstTouch.FT0
+  FirstTouch.FusionT
+  FirstTouch.ftp_step
+  FirstTouch.ft0_step
+  FirstTouch.ft_of_left
+  FirstTouch.run_left
+  FirstTouch.touch_left
+  FirstTouch.LT
+  FirstTouch.er
+  FirstTouch.lrm
+  FirstTouch.LMono
+  FirstTouch.lon
+  FirstTouch.LStep
+  FirstTouch.LHd
+  FirstTouch.LOcc
+  FirstTouch.er_lon
+  FirstTouch.lt_inv
+  FirstTouch.lmono_head
+  FirstTouch.lmono_swap
+  FirstTouch.lift_step
+  FirstTouch.ascent
+  FirstTouch.lmono_occ
+  FirstTouch.lmono_spine
+  FirstTouch.ascent_args
+  FirstTouch.cst
+  FirstTouch.er_cst
+  FirstTouch.lrm_cst
+  FirstTouch.lmono_cst
+  FirstTouch.start3
+  FirstTouch.er_start3
+  FirstTouch.lmono_tail3
+  FirstTouch.lmono_start3
+  FirstTouch.ascent3
+  FirstTouch.no_descent
+  FirstTouch.HasR
+  FirstTouch.hasr_lon_head
+  FirstTouch.hasr_lon_mem
+  FirstTouch.hasr_lon_elim
+  FirstTouch.lstep_ranks
+  FirstTouch.lhd_ranks
+  FirstTouch.lstep_er
+  FirstTouch.lhd_er
+  FirstTouch.round_no_descent
+  FirstTouch.touch_carry
+  FirstTouch.touch_fusion
+  FirstTouch.touch_tainted
+  FirstTouch.wrap_called
+  FirstTouch.HasGe
+  FirstTouch.hasge_lrm
+  FirstTouch.no_descent_strong
+  FirstTouch.lead_after_fusion
+  FirstTouch.q_gets_both
+  FirstTouch.post_fusion
+
+/-- info: 'FirstTouch.first_touch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.first_touch
+
+/-- info: 'FirstTouch.touch_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.touch_left
+
+/-- info: 'FirstTouch.ascent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.ascent
+
+/-- info: 'FirstTouch.no_descent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.no_descent
+
+/-- info: 'FirstTouch.round_no_descent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.round_no_descent
+
+/-- info: 'FirstTouch.no_descent_strong' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstTouch.no_descent_strong
+
+-- PassiveNoGo: with the holder an inert atom K, nothing containing K is applied to a unit S τ (both orders); the test state with slot f σ⁺ is not reached (UNIV-P4-FEEDBACK §323)
+#audit_clean
+  PassiveNoGo.Inv
+  PassiveNoGo.inv_head
+  PassiveNoGo.inv_swap
+  PassiveNoGo.inv_step
+  PassiveNoGo.inv_hd
+  PassiveNoGo.inv_sub
+  PassiveNoGo.no_node
+  PassiveNoGo.inv_clean
+  PassiveNoGo.inv_on
+  PassiveNoGo.has_on_head
+  PassiveNoGo.has_on_mem
+  PassiveNoGo.good_of_clean
+  PassiveNoGo.Pre
+  PassiveNoGo.pre_inv
+  PassiveNoGo.not_pre_unit
+  PassiveNoGo.Cl
+  PassiveNoGo.cl_left
+  PassiveNoGo.sz
+  PassiveNoGo.ne_unit
+  PassiveNoGo.passive_entries
+  PassiveNoGo.passive_left
+  PassiveNoGo.passive_right
+  PassiveNoGo.tK
+  PassiveNoGo.tK_app
+  PassiveNoGo.not_tK
+  PassiveNoGo.no_unit_arg
+  PassiveNoGo.passive_no_go
+  PassiveNoGo.no_test_state
+  PassiveNoGo.no_spine_state
+  PassiveNoGo.unit_front_clean
+  PassiveNoGo.counter_built
+  PassiveNoGo.t3_born
+  PassiveNoGo.sharp_S
+  PassiveNoGo.clean_entry_behind
+  PassiveNoGo.fire_keeps
+  PassiveNoGo.FR
+  PassiveNoGo.fr_inv
+  PassiveNoGo.left_with_firing
+  PassiveNoGo.cc_unfold
+  PassiveNoGo.carry_lazy
+  PassiveNoGo.sg_fires
+  PassiveNoGo.self_release
+  PassiveNoGo.fusion_node
+
+/-- info: 'PassiveNoGo.no_node' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_node
+
+/-- info: 'PassiveNoGo.passive_left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.passive_left
+
+/-- info: 'PassiveNoGo.passive_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.passive_right
+
+/-- info: 'PassiveNoGo.no_unit_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_unit_arg
+
+/-- info: 'PassiveNoGo.passive_no_go' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.passive_no_go
+
+/-- info: 'PassiveNoGo.no_test_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_test_state
+
+/-- info: 'PassiveNoGo.no_spine_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.no_spine_state
+
+/-- info: 'PassiveNoGo.left_with_firing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PassiveNoGo.left_with_firing
+-- CopyRegress: stored copies (the atom K) as arguments across firings: argument birth, never_meets, the class law, packages, descent and no rebirth of the text in the right order; the general regress slogan is false (dup) (UNIV-P4-FEEDBACK §327)
+#audit_clean
+  CopyRegress.thas_refl
+  CopyRegress.thas_of_occ
+  CopyRegress.fhas_refl
+  CopyRegress.fhas_of_occ
+  CopyRegress.hasK_occ
+  CopyRegress.hasK_on
+  CopyRegress.clean_of_not
+  CopyRegress.hasK_of_tb
+  CopyRegress.aocc_app
+  CopyRegress.aocc_S
+  CopyRegress.aocc_K
+  CopyRegress.aocc_I
+  CopyRegress.aocc_on
+  CopyRegress.occ_entry
+  CopyRegress.pre_dec
+  CopyRegress.hd_arg
+  CopyRegress.fire_arg
+  CopyRegress.arg_birth
+  CopyRegress.no_K_arg
+  CopyRegress.no_slot
+  CopyRegress.callback
+  CopyRegress.callback_no_arg
+  CopyRegress.slot_regress
+  CopyRegress.after_callback
+  CopyRegress.fire_nm
+  CopyRegress.fr_nm
+  CopyRegress.never_meets_fr
+  CopyRegress.never_KK_fr
+  CopyRegress.no_bare_entry
+  CopyRegress.no_self_release
+  CopyRegress.left_nomeet
+  CopyRegress.right_nomeet
+  CopyRegress.class_law
+  CopyRegress.start_inv
+  CopyRegress.left_start
+  CopyRegress.class_left
+  CopyRegress.entries_law
+  CopyRegress.no_slot_shape
+  CopyRegress.fr_good
+  CopyRegress.class_right
+  CopyRegress.right_start
+  CopyRegress.entries_right
+  CopyRegress.dup
+  CopyRegress.isK
+  CopyRegress.nArg
+  CopyRegress.dup_count
+  CopyRegress.package_law
+  CopyRegress.clean_birth
+  CopyRegress.left_descent_fails
+  CopyRegress.rebirth_false
+  CopyRegress.left_descent_bare
+  CopyRegress.FW
+  CopyRegress.fw_fr
+  CopyRegress.hd_never_arg
+  CopyRegress.fw_inv
+  CopyRegress.descent
+  CopyRegress.text_never_arg
+  CopyRegress.program_never_arg
+  CopyRegress.class_nonempty
+
+/-- info: 'CopyRegress.arg_birth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.arg_birth
+
+/-- info: 'CopyRegress.slot_regress' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.slot_regress
+
+/-- info: 'CopyRegress.never_meets_fr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.never_meets_fr
+
+/-- info: 'CopyRegress.no_bare_entry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.no_bare_entry
+
+/-- info: 'CopyRegress.class_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.class_law
+
+/-- info: 'CopyRegress.entries_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.entries_law
+
+/-- info: 'CopyRegress.class_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.class_right
+
+/-- info: 'CopyRegress.package_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.package_law
+
+/-- info: 'CopyRegress.clean_birth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.clean_birth
+
+/-- info: 'CopyRegress.descent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.descent
+
+/-- info: 'CopyRegress.text_never_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.text_never_arg
+
+/-- info: 'CopyRegress.program_never_arg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.program_never_arg
+
+/-- info: 'CopyRegress.dup_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CopyRegress.dup_count
+
+-- Koopman: one-step predecessors preserve recognisability (pre1_recognisable: any position; pre1_recognisable_head: head step of an S-headed term); the backward chain (pre_stable, pre_limit, stage_rec); the normal-form chain and the head chain to Arr are strictly increasing and stage n needs more than n states of a deterministic FinAlg (nf_chain, stages_and_arr) (UNIV-P4-FEEDBACK §330, §332). Reviewed
+#audit_clean
+  Koopman.Enc
+  Koopman.Enc.fin
+  Koopman.Enc.bool
+  Koopman.prod_lt
+  Koopman.pos_of_lt_mul
+  Koopman.Enc.prod
+  Koopman.Enc.option
+  Koopman.Enc.map
+  Koopman.Enc.set
+  Koopman.Alg
+  Koopman.Alg.eval
+  Koopman.Alg.toFin
+  Koopman.Alg.eval_toFin
+  Koopman.Alg.acc_toFin
+  Koopman.anyFin
+  Koopman.anyFin_iff
+  Koopman.Shape
+  Koopman.shApp
+  Koopman.shapeOf
+  Koopman.shApp2_ne
+  Koopman.shape_s2_inv
+  Koopman.shape_k1_inv
+  Koopman.shape_i_inv
+  Koopman.Shape.code
+  Koopman.Shape.uncode
+  Koopman.Enc.shape
+  Koopman.StW
+  Koopman.imgL
+  Koopman.imgR
+  Koopman.rootW
+  Koopman.imgL_iff
+  Koopman.imgR_iff
+  Koopman.preW
+  Koopman.preW_eval
+  Koopman.preW_acc
+  Koopman.encW
+  Koopman.pre1_recognisable
+  Koopman.set_M
+  Koopman.encW_M
+  Koopman.HStep
+  Koopman.StH
+  Koopman.rootH
+  Koopman.preH
+  Koopman.hr
+  Koopman.hr_app
+  Koopman.preH_eval
+  Koopman.hr_acc
+  Koopman.preH_acc
+  Koopman.encH
+  Koopman.pre1_recognisable_head
+  Koopman.encH_M
+  Koopman.Pre
+  Koopman.Path
+  Koopman.pre_base
+  Koopman.pre_mono
+  Koopman.pre_add
+  Koopman.pre_le
+  Koopman.pre_succ_iff
+  Koopman.pre_iff
+  Koopman.pre_stable
+  Koopman.pre_limit
+  Koopman.pre_congr
+  Koopman.stage_rec
+  Koopman.path_wsteps
+  Koopman.wsteps_path
+  Koopman.path_hd
+  Koopman.hd_path
+  Koopman.collide
+  Koopman.isS0
+  Koopman.isS1
+  Koopman.isS2
+  Koopman.rc
+  Koopman.isS1_step
+  Koopman.isS2_step
+  Koopman.isS2_inv
+  Koopman.rc_app_ge
+  Koopman.rc_step
+  Koopman.rc_path
+  Koopman.rc_normal
+  Koopman.rc_le_of_stage
+  Koopman.normal_S
+  Koopman.normal_S1
+  Koopman.normal_S2
+  Koopman.tn
+  Koopman.nn
+  Koopman.tn_pure
+  Koopman.nn_normal
+  Koopman.rc_tn
+  Koopman.path_right
+  Koopman.tn_path
+  Koopman.tn_stage
+  Koopman.tn_stage_iff
+  Koopman.nf_chain_strict
+  Koopman.tn_shift
+  Koopman.nf_stage_index
+  Koopman.HK
+  Koopman.pre_head_iff
+  Koopman.arr_iff_stage
+  Koopman.arrival_exact
+  Koopman.kAlg
+  Koopman.kAlg_eval
+  Koopman.kFin
+  Koopman.kFin_rec
+  Koopman.head_stage_rec
+  Koopman.dl
+  Koopman.dl_run
+  Koopman.dl_stage_iff
+  Koopman.head_chain_strict
+  Koopman.dl_shift
+  Koopman.head_stage_index
+  Koopman.fam_stage_iff
+  Koopman.fam_never
+  Koopman.s36_stage_index
+  Koopman.stages_and_arr
+  Koopman.dl_noI
+  Koopman.Q4
+  Koopman.Q4.ok
+  Koopman.app4
+  Koopman.nfAlg
+  Koopman.Inv
+  Koopman.inv_ok
+  Koopman.nf_inv
+  Koopman.encQ4
+  Koopman.nfFin
+  Koopman.nfFin_N
+  Koopman.nfFin_rec
+  Koopman.nf_stage_rec
+  Koopman.nf_chain
+  Koopman.head_stage_index_SK
+
+/-- info: 'Koopman.pre1_recognisable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.pre1_recognisable
+
+/-- info: 'Koopman.pre1_recognisable_head' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Koopman.pre1_recognisable_head
+
+/-- info: 'Koopman.pre_limit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.pre_limit
+
+/-- info: 'Koopman.nf_chain' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.nf_chain
+
+/-- info: 'Koopman.head_stage_index' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.head_stage_index
+
+/-- info: 'Koopman.stages_and_arr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Koopman.stages_and_arr
+
+-- Eden: backward head steps (predecessors, Garden of Eden terms, chain_bound: a head S-run into t has fewer than |t|^|t| steps); births (born_or, freeze, two_front, lead_assembly, possibly vacuous); the round start (target_eden, lead_two_front; target_in_FR: the class law of CopyRegress does not exclude it); the anchor (anchor_opens, anchor_two). Reviewed
+#audit_clean
+  Eden.HasPred
+  Eden.hasPred_iff
+  Eden.pred_at
+  Eden.pred_first
+  Eden.pred_unique
+  Eden.two_preds
+  Eden.EdenL
+  Eden.eden_onS
+  Eden.eden_atoms
+  Eden.eden_SSSS
+  Eden.pred_front
+  Eden.sz_on_shift
+  Eden.sz_step
+  Eden.sz_step_le
+  Eden.sz_hd
+  Eden.key
+  Eden.key_lt
+  Eden.key_on
+  Eden.len_le_sz
+  Eden.key_step
+  Eden.key_run
+  Eden.chain_bound
+  Eden.no_cycle
+  Eden.pure_back
+  Eden.ancestors
+  Eden.first_entry_arg
+  Eden.born_or
+  Eden.hd_last
+  Eden.freeze
+  Eden.born_app
+  Eden.aocc_in
+  Eden.pred2
+  Eden.two_front
+  Eden.lazy_birth
+  Eden.Aw
+  Eden.zl_eq
+  Eden.tw_ne_T3
+  Eden.lead_front
+  Eden.lead_eden
+  Eden.target_eden
+  Eden.target_pred
+  Eden.lead_depth2
+  Eden.lead_from_tower
+  Eden.lead_assembly
+  Eden.lead_two_front
+  Eden.target_in_FR
+  Eden.Zs
+  Eden.anchor7
+  Eden.anchor6
+  Eden.anchor5
+  Eden.anchor4
+  Eden.anchor3
+  Eden.anchor2
+  Eden.anchor1
+  Eden.anchor_chain
+  Eden.anchor_opens
+  Eden.anchor_two
+
+/-- info: 'Eden.hasPred_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.hasPred_iff
+
+/-- info: 'Eden.pred_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Eden.pred_unique
+
+/-- info: 'Eden.chain_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.chain_bound
+
+/-- info: 'Eden.no_cycle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.no_cycle
+
+/-- info: 'Eden.target_eden' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.target_eden
+
+/-- info: 'Eden.freeze' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.freeze
+
+/-- info: 'Eden.two_front' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.two_front
+
+/-- info: 'Eden.lead_assembly' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.lead_assembly
+
+/-- info: 'Eden.lead_two_front' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.lead_two_front
+
+/-- info: 'Eden.anchor_opens' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Eden.anchor_opens
+
+/-- info: 'Eden.anchor_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Eden.anchor_two
+
+/-- info: 'Eden.target_in_FR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Eden.target_in_FR
+
+-- PackageBody: the term in front of a bare stored copy (a body) is a Desc-descendant of the program text B alone (bodies_from_program, package_der; σ and fired text contribute no subterm, selection not excluded); FK strictly inside FR tK (fk_strict); loose_false (clean-part form) and arg_side (K-containing-part form); normal_program_bodies; chain3; last-entry wrapper laws (no_unit_handoff, no_two_units, ntu_instance). Reviewed
+#audit_clean
+  PackageBody.BStep
+  PackageBody.Desc
+  PackageBody.Desc.trans
+  PackageBody.body_step
+  PackageBody.body_hd
+  PackageBody.body_fire
+  PackageBody.FK
+  PackageBody.fk_fr
+  PackageBody.fw_fk
+  PackageBody.body_law
+  PackageBody.body_clean
+  PackageBody.start_bodies
+  PackageBody.bodies_from_start
+  PackageBody.bodies_from_program
+  PackageBody.desc_der
+  PackageBody.package_der
+  PackageBody.content_der
+  PackageBody.package_content
+  PackageBody.sub_lt
+  PackageBody.no_self_desc
+  PackageBody.no_self_package
+  PackageBody.clean_ac
+  PackageBody.hasK_on_false
+  PackageBody.clean_spine
+  PackageBody.Normal
+  PackageBody.normal_occ
+  PackageBody.normal_steps
+  PackageBody.nB
+  PackageBody.nσ
+  PackageBody.der_normal
+  PackageBody.normal_program_bodies
+  PackageBody.loose_run
+  PackageBody.loose_run_sym
+  PackageBody.loose_false
+  PackageBody.arg_side
+  PackageBody.open_dup
+  PackageBody.open_fuse
+  PackageBody.open_fire
+  PackageBody.t3_open
+  PackageBody.f0
+  PackageBody.f1
+  PackageBody.f2
+  PackageBody.f3
+  PackageBody.j0
+  PackageBody.j1
+  PackageBody.j2
+  PackageBody.chain_a
+  PackageBody.chain_b
+  PackageBody.chain_c
+  PackageBody.chain3
+  PackageBody.chain3_direct
+  PackageBody.t3_desc
+  PackageBody.chain_desc
+  PackageBody.chain_grows
+  PackageBody.chain_not_contained
+  PackageBody.incr_stop
+  PackageBody.desc_S
+  PackageBody.fr_liberal_breaks
+  PackageBody.fk_strict
+  PackageBody.step_on
+  PackageBody.step_of_step?
+  PackageBody.hd_steps
+  PackageBody.steps_pure
+  PackageBody.own_run_wrap
+  PackageBody.wrap_inv
+  PackageBody.wrap_linear
+  PackageBody.wrap_small
+  PackageBody.no_unit_wrap
+  PackageBody.no_unit_handoff
+  PackageBody.no_unit_package
+  PackageBody.dup_after_run
+  PackageBody.wrap_trans
+  PackageBody.first_wrapper
+  PackageBody.second_wrapper
+  PackageBody.no_two_units
+  PackageBody.no_two_units_size
+  PackageBody.pS
+  PackageBody.ntu_instance
+
+/-- info: 'PackageBody.body_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.body_law
+
+/-- info: 'PackageBody.bodies_from_program' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.bodies_from_program
+
+/-- info: 'PackageBody.package_der' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.package_der
+
+/-- info: 'PackageBody.normal_program_bodies' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.normal_program_bodies
+
+/-- info: 'PackageBody.fk_strict' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.fk_strict
+
+/-- info: 'PackageBody.arg_side' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.arg_side
+
+/-- info: 'PackageBody.loose_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PackageBody.loose_false
+
+/-- info: 'PackageBody.no_self_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.no_self_package
+
+/-- info: 'PackageBody.chain3' depends on axioms: [propext] -/
+#guard_msgs in #print axioms PackageBody.chain3
+
+/-- info: 'PackageBody.no_unit_handoff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.no_unit_handoff
+
+/-- info: 'PackageBody.no_two_units' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PackageBody.no_two_units
+
+-- SpineQueue: positions of entries along head runs (position map nx/step_get/trk, queue among original entries, far_trk), the potential ex and its exact balance (ex_run, far_exact; far_cost with the - ex a' term, coord_counter), potential 0 = right comb, right spine (rl_hd), marked model (tainted_gains, bound attained: tainted_tight). Reviewed
+#audit_clean
+  SpineQueue.tot
+  SpineQueue.zeros
+  SpineQueue.Run
+  SpineQueue.Run.hd
+  SpineQueue.step_inv
+  SpineQueue.run_of_hd
+  SpineQueue.nx
+  SpineQueue.trk
+  SpineQueue.get_app
+  SpineQueue.step_get
+  SpineQueue.step_new
+  SpineQueue.trk_entry
+  SpineQueue.nx_lt
+  SpineQueue.nx_front
+  SpineQueue.nx_gap
+  SpineQueue.trk_order
+  SpineQueue.trk_behind
+  SpineQueue.queue
+  SpineQueue.Far
+  SpineQueue.far_trk
+  SpineQueue.no_free_return
+  SpineQueue.len_run
+  SpineQueue.next_wide
+  SpineQueue.next_call
+  SpineQueue.ex
+  SpineQueue.args_ne
+  SpineQueue.ex_atom
+  SpineQueue.ex_first
+  SpineQueue.sumex
+  SpineQueue.gains
+  SpineQueue.gains_le
+  SpineQueue.ex_run
+  SpineQueue.return_cost
+  SpineQueue.far_cost
+  SpineQueue.far_exact
+  SpineQueue.Comb
+  SpineQueue.comb_of_ex
+  SpineQueue.ex_of_comb
+  SpineQueue.rc
+  SpineQueue.ex_rc
+  SpineQueue.pure_gain
+  SpineQueue.ex_table
+  SpineQueue.Run.apps
+  SpineQueue.hd_step
+  SpineQueue.call_is_S
+  SpineQueue.stack_return
+  SpineQueue.coord_counter
+  SpineQueue.gl
+  SpineQueue.last_step
+  SpineQueue.rl
+  SpineQueue.rl_on
+  SpineQueue.rl_last
+  SpineQueue.rl_step
+  SpineQueue.rl_hd
+  SpineQueue.last_index
+  SpineQueue.hasK_rc
+  SpineQueue.rc_not_pre
+  SpineQueue.clean_third
+  SpineQueue.run_inv
+  SpineQueue.tainted_calls
+  SpineQueue.comb_call_clean
+  SpineQueue.run_hdS
+  SpineQueue.kcomb_no_call
+  SpineQueue.pre_ex
+  SpineQueue.tainted_gains
+  SpineQueue.tainted_far
+  SpineQueue.tainted_tight
+  SpineQueue.clockB
+  SpineQueue.clockW
+  SpineQueue.clock_law
+
+/-- info: 'SpineQueue.ex_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.ex_run
+
+/-- info: 'SpineQueue.far_cost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.far_cost
+
+/-- info: 'SpineQueue.far_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.far_exact
+
+/-- info: 'SpineQueue.queue' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.queue
+
+/-- info: 'SpineQueue.rl_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.rl_hd
+
+/-- info: 'SpineQueue.tainted_gains' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineQueue.tainted_gains
+
+/-- info: 'SpineQueue.tainted_tight' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SpineQueue.tainted_tight
+
+-- ForLoop: counted loop over W-numerals with any body (forloop, exact n (k+2)); bodies and counts; the passenger law at the inert bottom Z := K (passenger_law, no_W_body, no_reentry; uniform in the bottom, nothing about a fixed pure bottom); pure_to_marked. Reviewed
+#audit_clean
+  ForLoop.b
+  ForLoop.W
+  ForLoop.P
+  ForLoop.Nm
+  ForLoop.b_run_s
+  ForLoop.w_run_s
+  ForLoop.u_rule
+  ForLoop.level_S
+  ForLoop.b_level_S
+  ForLoop.hdS_on
+  ForLoop.forloopQ
+  ForLoop.forloop
+  ForLoop.body_SS
+  ForLoop.body_clock
+  ForLoop.body_wrap
+  ForLoop.body_num
+  ForLoop.inner
+  ForLoop.inner_walk
+  ForLoop.inner_bottom
+  ForLoop.body_rounds
+  ForLoop.count_SS
+  ForLoop.count_clock
+  ForLoop.rounds
+  ForLoop.count_wrap
+  ForLoop.exit_stops
+  ForLoop.num_zero_exit
+  ForLoop.num_not_persist
+  ForLoop.no_step_to_S
+  ForLoop.no_step_to_SA
+  ForLoop.stop_shape
+  ForLoop.stop_shape_run
+  ForLoop.stop_SZ
+  ForLoop.zplus_run
+  ForLoop.no_reentry
+  ForLoop.swap
+  ForLoop.node
+  ForLoop.clean
+  ForLoop.cl_app
+  ForLoop.Nm_clean
+  ForLoop.start_inv
+  ForLoop.not_pre_inc
+  ForLoop.no_inc
+  ForLoop.no_inc_call
+  ForLoop.start_not_inv
+  ForLoop.hdS_pure
+  ForLoop.hasK_pure
+  ForLoop.er_step_none
+  ForLoop.hdK_on
+  ForLoop.spineK
+  ForLoop.er_on
+  ForLoop.head_cases
+  ForLoop.pure_to_marked
+  ForLoop.passenger_law
+  ForLoop.body_passenger
+  ForLoop.no_const_inc
+  ForLoop.no_W_inc
+  ForLoop.no_W_body
+
+/-- info: 'ForLoop.forloop' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.forloop
+
+/-- info: 'ForLoop.num_not_persist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.num_not_persist
+
+/-- info: 'ForLoop.no_reentry' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.no_reentry
+
+/-- info: 'ForLoop.pure_to_marked' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.pure_to_marked
+
+/-- info: 'ForLoop.passenger_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.passenger_law
+
+/-- info: 'ForLoop.body_passenger' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.body_passenger
+
+/-- info: 'ForLoop.no_W_body' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ForLoop.no_W_body
+
+-- WordReader: a fixed encoding of words over three letters read to the bottom by the visitor S S with a state bit (run); decides/decides_iff/decides_any (K iff no c, I iff some c); excl; flip question open (S_kind0, S_one_first, one_T). Reviewed
+#audit_clean
+  WordReader.v
+  WordReader.jl
+  WordReader.fire
+  WordReader.Sym
+  WordReader.code
+  WordReader.wd
+  WordReader.one
+  WordReader.step_b
+  WordReader.step_c
+  WordReader.step_a
+  WordReader.step_a0
+  WordReader.step_a1
+  WordReader.Bot
+  WordReader.exit0
+  WordReader.exit1
+  WordReader.St
+  WordReader.fin
+  WordReader.cost
+  WordReader.run
+  WordReader.hasC
+  WordReader.fin_false
+  WordReader.fin_spec
+  WordReader.decides
+  WordReader.excl
+  WordReader.decides_iff
+  WordReader.decides_any
+  WordReader.code_pure
+  WordReader.become
+  WordReader.push_thunk
+  WordReader.push_end
+  WordReader.push_state
+  WordReader.fresh0
+  WordReader.fresh_J
+  WordReader.fresh_S
+  WordReader.fresh_rot
+  WordReader.S_kind0
+  WordReader.S_one_first
+  WordReader.a_S_one
+  WordReader.bot_S_one
+  WordReader.one_T
+
+/-- info: 'WordReader.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.run
+
+/-- info: 'WordReader.decides' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.decides
+
+/-- info: 'WordReader.decides_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.decides_iff
+
+/-- info: 'WordReader.decides_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.decides_any
+
+/-- info: 'WordReader.excl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordReader.excl
+
+-- SelectorReader: words as nests of one-hole contexts (keep, reset, set, the flip S (S □) S with one copy of the rest, tests that continue); probe law for all depths; run with exact cost; every two-state automaton with a mark exit (dfa_reads, dfa_iff), with outcome sinks via tests (dfa4_reads); the applicative flip's 2^m ends (ends_flips). Reviewed
+#audit_clean
+  SelectorReader.flp
+  SelectorReader.flp_step
+  SelectorReader.flp_marked
+  SelectorReader.Sel
+  SelectorReader.sel
+  SelectorReader.odd
+  SelectorReader.sel_Sel
+  SelectorReader.Sel_sel
+  SelectorReader.Sel_iff
+  SelectorReader.sel_inj
+  SelectorReader.Sel_fun
+  SelectorReader.jk
+  SelectorReader.pk
+  SelectorReader.pa
+  SelectorReader.wrap_step
+  SelectorReader.base_step
+  SelectorReader.probe
+  SelectorReader.probe_Sel
+  SelectorReader.odd_mod
+  SelectorReader.jk_len
+  SelectorReader.R0
+  SelectorReader.G1
+  SelectorReader.Tx
+  SelectorReader.Kp
+  SelectorReader.kp_step
+  SelectorReader.rst_step
+  SelectorReader.set_step
+  SelectorReader.ite_call
+  SelectorReader.ite_sel
+  SelectorReader.Prog
+  SelectorReader.enc
+  SelectorReader.fin
+  SelectorReader.cost
+  SelectorReader.run
+  SelectorReader.run_Sel
+  SelectorReader.run_rst
+  SelectorReader.run_set
+  SelectorReader.fin_par
+  SelectorReader.PureP
+  SelectorReader.enc_pure
+  SelectorReader.lv
+  SelectorReader.ends
+  SelectorReader.mk
+  SelectorReader.Mp
+  SelectorReader.Mp.ap
+  SelectorReader.Mp.of
+  SelectorReader.Mp.of_ap
+  SelectorReader.Act
+  SelectorReader.cact
+  SelectorReader.comp
+  SelectorReader.fnl
+  SelectorReader.sem
+  SelectorReader.fin_comp
+  SelectorReader.reads
+  SelectorReader.reads0
+  SelectorReader.reads1
+  SelectorReader.asz
+  SelectorReader.csz
+  SelectorReader.lv_mk
+  SelectorReader.lv_Kp
+  SelectorReader.lv_R0
+  SelectorReader.lv_G1
+  SelectorReader.lv_cact
+  SelectorReader.size_word
+  SelectorReader.asz_le
+  SelectorReader.csz_le
+  SelectorReader.size_le
+  SelectorReader.ends_maps
+  SelectorReader.cost_fnl
+  SelectorReader.cost_maps
+  SelectorReader.arith
+  SelectorReader.cost_le
+  SelectorReader.fin_flips
+  SelectorReader.cost_flips
+  SelectorReader.sem_flips
+  SelectorReader.parity_flips
+  SelectorReader.csz_flips
+  SelectorReader.parity_size
+  SelectorReader.FT
+  SelectorReader.ftA
+  SelectorReader.hit
+  SelectorReader.sem_ft
+  SelectorReader.ft_reads
+  SelectorReader.hit_flips
+  SelectorReader.hit_first
+  SelectorReader.runD
+  SelectorReader.dW
+  SelectorReader.dfa
+  SelectorReader.sem_dfa
+  SelectorReader.dfa_reads
+  SelectorReader.dfa_iff
+  SelectorReader.dW_maps
+  SelectorReader.dfa_size
+  SelectorReader.dfa_cost
+  SelectorReader.sk
+  SelectorReader.wordE
+  SelectorReader.runE
+  SelectorReader.sem_tst
+  SelectorReader.sem_mp
+  SelectorReader.sk_sem
+  SelectorReader.sem_wordE
+  SelectorReader.dfa4_reads
+  SelectorReader.flp_not_inv
+  SelectorReader.set_keeps_old
+  SelectorReader.flip2
+  SelectorReader.flips2
+  SelectorReader.fin_flip2
+  SelectorReader.ends_flips
+  SelectorReader.one_le_lv
+  SelectorReader.ends_le_lv
+  SelectorReader.flips_size
+  SelectorReader.cse
+  SelectorReader.relay_set
+  SelectorReader.applied_one
+  SelectorReader.applied_zero
+  SelectorReader.lazy_sel
+  SelectorReader.sel_second
+
+/-- info: 'SelectorReader.flp_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelectorReader.flp_step
+
+/-- info: 'SelectorReader.probe' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.probe
+
+/-- info: 'SelectorReader.run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.run
+
+/-- info: 'SelectorReader.reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.reads
+
+/-- info: 'SelectorReader.cost_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.cost_le
+
+/-- info: 'SelectorReader.dfa_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.dfa_reads
+
+/-- info: 'SelectorReader.dfa_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.dfa_iff
+
+/-- info: 'SelectorReader.dfa4_reads' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SelectorReader.dfa4_reads
+
+/-- info: 'SelectorReader.flp_not_inv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelectorReader.flp_not_inv
+
+/-- info: 'SelectorReader.ends_flips' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SelectorReader.ends_flips
+
+-- WordLoop: a fixed 8-leaf restart M over words (blank, mark with its writer, stop): search for the first non-blank letter, write, restart, one format for all words and generations (gen, gens, halt_run, grow_gens, tc_closed, no_exit); the dynamics settle along last letters (look_nx, lst_lt, settles); end terms with seal_law (covers rests independent of the passenger only); pre-fired units and a two-generation machine (grun, twogen, twogen_iff). Reviewed
+#audit_clean
+  WordLoop.ub
+  WordLoop.ql
+  WordLoop.M
+  WordLoop.blank_step
+  WordLoop.mark_step
+  WordLoop.ql_push
+  WordLoop.M_step
+  WordLoop.W
+  WordLoop.prog
+  WordLoop.tw
+  WordLoop.push
+  WordLoop.len
+  WordLoop.rapp
+  WordLoop.push_tw
+  WordLoop.write
+  WordLoop.Look
+  WordLoop.look
+  WordLoop.depth
+  WordLoop.search_fire
+  WordLoop.search_stop
+  WordLoop.search_bot
+  WordLoop.nx
+  WordLoop.gen
+  WordLoop.Gens
+  WordLoop.Gens.cast
+  WordLoop.gens
+  WordLoop.halt_run
+  WordLoop.bottom_run
+  WordLoop.look_rapp
+  WordLoop.never_bottom
+  WordLoop.bl
+  WordLoop.bl_blank
+  WordLoop.bl_add
+  WordLoop.look_bl
+  WordLoop.len_bl
+  WordLoop.rapp_bl
+  WordLoop.nx_bl
+  WordLoop.tc
+  WordLoop.grow_gens
+  WordLoop.tc_closed
+  WordLoop.ub_pure
+  WordLoop.M_pure
+  WordLoop.M_size
+  WordLoop.NoStop
+  WordLoop.prog_pure
+  WordLoop.tw_pure
+  WordLoop.pure_on_head
+  WordLoop.pure_hd
+  WordLoop.pure_no_exit
+  WordLoop.no_exit
+  WordLoop.sel
+  WordLoop.lst
+  WordLoop.sel_bot
+  WordLoop.look_rapp_eq
+  WordLoop.look_nx
+  WordLoop.ht
+  WordLoop.lst_lt
+  WordLoop.lst_bottom_blanks
+  WordLoop.settles
+  WordLoop.next_halts
+  WordLoop.next_same
+  WordLoop.chain
+  WordLoop.ht_chain
+  WordLoop.last_not_first
+  WordLoop.seal_end
+  WordLoop.restart_ptr
+  WordLoop.report_end
+  WordLoop.keep2_end
+  WordLoop.half_layer_end
+  WordLoop.seal_law
+  WordLoop.gu
+  WordLoop.twT
+  WordLoop.gw
+  WordLoop.gb_step
+  WordLoop.gc_step
+  WordLoop.ga0_step
+  WordLoop.ga1_step
+  WordLoop.gcost
+  WordLoop.grun
+  WordLoop.progT
+  WordLoop.pushT
+  WordLoop.writeT
+  WordLoop.twT_snoc
+  WordLoop.pushT_tw
+  WordLoop.G1
+  WordLoop.set_step
+  WordLoop.End3
+  WordLoop.end3_step
+  WordLoop.g1prog
+  WordLoop.g1_writes
+  WordLoop.g1_len
+  WordLoop.twogen
+  WordLoop.twogen_iff
+  WordLoop.twT_wd
+  WordLoop.writes_G2_word
+  WordLoop.g2_handover_end
+  WordLoop.g2_code_S
+
+/-- info: 'WordLoop.gen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.gen
+
+/-- info: 'WordLoop.gens' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.gens
+
+/-- info: 'WordLoop.halt_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.halt_run
+
+/-- info: 'WordLoop.bottom_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.bottom_run
+
+/-- info: 'WordLoop.grow_gens' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.grow_gens
+
+/-- info: 'WordLoop.tc_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.tc_closed
+
+/-- info: 'WordLoop.no_exit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.no_exit
+
+/-- info: 'WordLoop.settles' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.settles
+
+/-- info: 'WordLoop.look_nx' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WordLoop.look_nx
+
+/-- info: 'WordLoop.lst_lt' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WordLoop.lst_lt
+
+/-- info: 'WordLoop.seal_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.seal_law
+
+/-- info: 'WordLoop.twogen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.twogen
+
+/-- info: 'WordLoop.twogen_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordLoop.twogen_iff
+
+/-- info: 'WordLoop.M_size' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WordLoop.M_size
+
+-- Token: a token machine for S-terms with K, I inert (the lambda-IAM rules with the S leaf compiled into one label-checking table): it halts at the origin of the head occurrence of the end of the head run with the argument count on its tape (simulation, arrival, stuck, halt_shape, halts_iff, halts_iff_end), or runs for ever exactly when the head run does (divergence); sound for every reduct; orig_leaf; the label-blind table takes the same steps and runs (blind_agrees, blind_runs); hand-derived pins T1-T3. Reviewed
+#audit_clean
+  Token.Pos
+  Token.Ad
+  Token.Sym
+  Token.St
+  Token.child
+  Token.node
+  Token.sLeaf
+  Token.sLeafB
+  Token.stepG
+  Token.step
+  Token.stepB
+  Token.stepN
+  Token.init
+  Token.sl1
+  Token.sl4
+  Token.sl2
+  Token.sl7
+  Token.sl3
+  Token.sl6
+  Token.sl5
+  Token.sl8
+  Token.mapA
+  Token.mapS
+  Token.sLeaf_map
+  Token.sLeaf_sub
+  Token.map_rep
+  Token.stepG_D
+  Token.stepG_S
+  Token.stepG_Sn
+  Token.stepG_K
+  Token.stepG_I
+  Token.stepG_none
+  Token.step_D
+  Token.step_S
+  Token.step_Sn
+  Token.step_K
+  Token.step_I
+  Token.step_none
+  Token.up_p
+  Token.up_in
+  Token.up_out
+  Token.stepN_cons
+  Token.stepN_add
+  Token.none_ne
+  Token.halt_max
+  Token.halt_det
+  Token.run_or_halt
+  Token.base
+  Token.node_append
+  Token.node_on_base
+  Token.node_on_spine
+  Token.node_on_rest
+  Token.desc
+  Token.origF
+  Token.orig
+  Token.origF_base
+  Token.origF_rest
+  Token.rev_base
+  Token.Rx
+  Token.rx_on
+  Token.boxes
+  Token.sO
+  Token.fA
+  Token.fT
+  Token.fL
+  Token.Reg
+  Token.R
+  Token.orig_reg
+  Token.rx_n2
+  Token.rx_n1
+  Token.rx_nS
+  Token.rx_k1
+  Token.rx_k2
+  Token.reg_node
+  Token.sim1
+  Token.simN
+  Token.Leaf
+  Token.R_leaf
+  Token.HdO
+  Token.HdO.hd
+  Token.HdO.of_hd
+  Token.args_leaf
+  Token.hd_leaf
+  Token.sLeaf_short
+  Token.leaf_final
+  Token.desc_on
+  Token.sound
+  Token.complete_aux
+  Token.complete
+  Token.simulation
+  Token.arrival
+  Token.stuck
+  Token.halt_shape
+  Token.hd_stop
+  Token.leaf_stop
+  Token.divergence
+  Token.subAt
+  Token.subAt_snoc
+  Token.node_eq_sub
+  Token.Red
+  Token.red_on
+  Token.orig_sub
+  Token.orig_leaf
+  Token.step_sub
+  Token.sLeafB_short
+  Token.blind_agrees
+  Token.stepNB
+  Token.blind_runs_from
+  Token.blind_runs
+  Token.halts_iff
+  Token.halts_iff_end
+  Token.run
+  Token.run_stepN
+  Token.Pins.at'
+  Token.Pins.f
+  Token.Pins.r
+  Token.Pins.ps
+  Token.Pins.T1
+  Token.Pins.T1a
+  Token.Pins.T1b
+  Token.Pins.U1
+  Token.Pins.hd1
+  Token.Pins.tok1
+  Token.Pins.T2
+  Token.Pins.T2a
+  Token.Pins.U2
+  Token.Pins.hd2
+  Token.Pins.tok2
+  Token.Pins.T3
+  Token.Pins.T3a
+  Token.Pins.T3b
+  Token.Pins.T3c
+  Token.Pins.U3
+  Token.Pins.hd3
+  Token.Pins.tok3
+  Token.Pins.tok3_not_other
+  Token.Pins.isZ2
+  Token.Pins.z2_in_log
+  Token.Pins.z2_not_in_log_T1
+  Token.Pins.Loop.tm
+  Token.Pins.Loop.S1
+  Token.Pins.Loop.S2
+  Token.Pins.Loop.S1'
+  Token.Pins.Loop.S2'
+  Token.Pins.Loop.S3
+  Token.Pins.Loop.S4
+  Token.Pins.Loop.body
+  Token.Pins.Loop.arrive
+  Token.Pins.Loop.head
+  Token.Pins.Flip.t1
+  Token.Pins.Flip.flip1
+  Token.Pins.Sel.Tx
+  Token.Pins.Sel.k1
+  Token.Pins.Sel.tt
+  Token.Pins.Sel.S1
+  Token.Pins.Sel.S2
+  Token.Pins.Sel.S3
+  Token.Pins.Sel.S4
+  Token.Pins.Sel.S5
+  Token.Pins.Sel.S6
+  Token.Pins.Sel.ite1
+
+/-- info: 'Token.simulation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.simulation
+
+/-- info: 'Token.arrival' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.arrival
+
+/-- info: 'Token.stuck' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.stuck
+
+/-- info: 'Token.halt_shape' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.halt_shape
+
+/-- info: 'Token.divergence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.divergence
+
+/-- info: 'Token.sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.sound
+
+/-- info: 'Token.complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.complete
+
+/-- info: 'Token.orig_leaf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.orig_leaf
+
+/-- info: 'Token.blind_agrees' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.blind_agrees
+
+/-- info: 'Token.blind_runs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.blind_runs
+
+/-- info: 'Token.halts_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.halts_iff
+
+/-- info: 'Token.halts_iff_end' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.halts_iff_end
+
+-- ArrivalTime: arrival time is not bounded by a constant times the size. Head arrival at the K-headed terms of hT n (4n+11 leaves, one K) is exactly n times the size (head_tau); every reduction of the pure term nT n m (2n+2m+3 leaves) to normal form, at any positions, has at least n(m+1) steps (nf_tau, nf_tau_diag; right-depth law rd_step, pure terms only; unique normal form nf_is), and a path of exactly 2n(m+1) steps exists (nT_path, nf_stage, nf_bounds); the n = m = 1 path of 4 steps (nT_one_one). Reviewed
+#audit_clean
+  ArrivalTime.hT
+  ArrivalTime.sz_NmK
+  ArrivalTime.sz_P
+  ArrivalTime.sz_hT
+  ArrivalTime.head_tau
+  ArrivalTime.rdepth
+  ArrivalTime.pure_step
+  ArrivalTime.rd_step
+  ArrivalTime.rd_path
+  ArrivalTime.nm_law
+  ArrivalTime.Phi
+  ArrivalTime.inner
+  ArrivalTime.iter_steps
+  ArrivalTime.nT
+  ArrivalTime.nV
+  ArrivalTime.nT_steps
+  ArrivalTime.normal_Nm
+  ArrivalTime.normal_wrap
+  ArrivalTime.normal_Phi
+  ArrivalTime.normal_nV
+  ArrivalTime.rd_wrap
+  ArrivalTime.rd_Phi
+  ArrivalTime.rd_nV
+  ArrivalTime.pure_Nm
+  ArrivalTime.pure_nT
+  ArrivalTime.sz_NmS
+  ArrivalTime.sz_nT
+  ArrivalTime.normal_stuck
+  ArrivalTime.nf_is
+  ArrivalTime.nf_tau
+  ArrivalTime.nf_tau_diag
+  ArrivalTime.path_trans
+  ArrivalTime.path_cast
+  ArrivalTime.nm_path
+  ArrivalTime.iter_path
+  ArrivalTime.nT_path
+  ArrivalTime.nf_stage
+  ArrivalTime.nf_bounds
+  ArrivalTime.nT_one_one
+
+/-- info: 'ArrivalTime.head_tau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.head_tau
+
+/-- info: 'ArrivalTime.rd_step' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ArrivalTime.rd_step
+
+/-- info: 'ArrivalTime.nf_tau' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nf_tau
+
+/-- info: 'ArrivalTime.nf_tau_diag' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nf_tau_diag
+
+/-- info: 'ArrivalTime.nT_path' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nT_path
+
+/-- info: 'ArrivalTime.nf_bounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ArrivalTime.nf_bounds
+
+/-- info: 'ArrivalTime.nT_one_one' does not depend on any axioms -/
+#guard_msgs in #print axioms ArrivalTime.nT_one_one
+
+-- SweepTypes: a write-and-continue unit on a run-time rest (sw = S (S S) S, sw_step: the rest called on the written passenger T (S T) a, one junk entry behind); one full pass over all words of writes and blanks on any bottom with the junk explicit (pass_junk, pass); uniqueness of the sweep unit for the inert atom rest alone with nothing behind (sweep_unique; scope: behind_trivial, behind_sw, pure_rest_other, written_not_ctx, no_clean_return, kappa_wall); returns over the bottom S S (sw_A_B, kappa_A), the restart-plus-blank loop W2_round (nothing tested: W2_uniform, W2_round_len), three writes endless (W3_endless, W3_no_return); an eight-state automaton for the return behaviour of words over S S (automaton, ty_F_iff, returns, falls, excl, tn_le), tests of the type alone settle by round 3 (exit_round, sharp), the junk count of top blanks carried untested (blank_tower). Reviewed
+#audit_clean
+  SweepTypes.sw
+  SweepTypes.sw_pure
+  SweepTypes.sweep3
+  SweepTypes.sw_ctx
+  SweepTypes.sw_step
+  SweepTypes.rc
+  SweepTypes.fib
+  SweepTypes.fib_shift
+  SweepTypes.comb_step
+  SweepTypes.comb_run
+  SweepTypes.fam
+  SweepTypes.Lt
+  SweepTypes.unit
+  SweepTypes.tw
+  SweepTypes.wr
+  SweepTypes.cost
+  SweepTypes.junk
+  SweepTypes.junk_len
+  SweepTypes.pass_junk
+  SweepTypes.pass
+  SweepTypes.junk_wb
+  SweepTypes.tw_snoc
+  SweepTypes.wr_snoc_w
+  SweepTypes.append_step
+  SweepTypes.spl
+  SweepTypes.spine_step
+  SweepTypes.progA
+  SweepTypes.spine
+  SweepTypes.spine_write
+  SweepTypes.spine_headed
+  SweepTypes.tower_is_ctx
+  SweepTypes.hd0
+  SweepTypes.hd_last
+  SweepTypes.KE
+  SweepTypes.ke_step
+  SweepTypes.head_law
+  SweepTypes.nf_head
+  SweepTypes.split2
+  SweepTypes.split3
+  SweepTypes.tail_split
+  SweepTypes.fam_unreach
+  SweepTypes.sweep_unique
+  SweepTypes.no_spine_unit
+  SweepTypes.behind_trivial
+  SweepTypes.behind_sw
+  SweepTypes.pure_rest_other
+  SweepTypes.pure_rest_other_ne
+  SweepTypes.written_not_ctx
+  SweepTypes.two_entries
+  SweepTypes.no_clean_return
+  SweepTypes.kappa_wall
+  SweepTypes.kappa_wall_c
+  SweepTypes.u
+  SweepTypes.u_pure
+  SweepTypes.u_step
+  SweepTypes.u_written
+  SweepTypes.W1
+  SweepTypes.W2
+  SweepTypes.W3
+  SweepTypes.T1
+  SweepTypes.W2_pure
+  SweepTypes.bot_E
+  SweepTypes.ret1
+  SweepTypes.ret_b
+  SweepTypes.ret2
+  SweepTypes.wr_W2
+  SweepTypes.RetA
+  SweepTypes.RetB
+  SweepTypes.W1_A
+  SweepTypes.sw_A_B
+  SweepTypes.blank_A_B
+  SweepTypes.kappa_A
+  SweepTypes.Restart
+  SweepTypes.Blank
+  SweepTypes.Tr
+  SweepTypes.Tr.self
+  SweepTypes.RetB.restart
+  SweepTypes.blank_u
+  SweepTypes.pw
+  SweepTypes.walk
+  SweepTypes.round
+  SweepTypes.tcost
+  SweepTypes.rounds
+  SweepTypes.tcost_ge
+  SweepTypes.W2_B
+  SweepTypes.W2_restart
+  SweepTypes.W2_round
+  SweepTypes.W2_uniform
+  SweepTypes.walk_len
+  SweepTypes.W2_round_len
+  SweepTypes.Q
+  SweepTypes.Q_step
+  SweepTypes.Q_restart
+  SweepTypes.kappa2_falls
+  SweepTypes.W3_falls
+  SweepTypes.W3_rounds
+  SweepTypes.W3_endless
+  SweepTypes.W3_no_return
+  SweepTypes.above_W3_no_return
+  SweepTypes.S1
+  SweepTypes.bot2
+  SweepTypes.cD
+  SweepTypes.R2
+  SweepTypes.R2.blank
+  SweepTypes.TyBw
+  SweepTypes.TyBb
+  SweepTypes.TyWW
+  SweepTypes.TyD
+  SweepTypes.bw_Bw
+  SweepTypes.bb_Bb
+  SweepTypes.ww_WW
+  SweepTypes.wb_D
+  SweepTypes.Rch
+  SweepTypes.Rch1
+  SweepTypes.Rch.refl
+  SweepTypes.Rch.trans
+  SweepTypes.Rch.step
+  SweepTypes.Rch1.mk
+  SweepTypes.E_step
+  SweepTypes.E_step1
+  SweepTypes.endless_of_unbounded
+  SweepTypes.endless_of_inv
+  SweepTypes.Thru
+  SweepTypes.Thru.refl
+  SweepTypes.Thru.pre
+  SweepTypes.restart_fall
+  SweepTypes.thru_u
+  SweepTypes.Fall
+  SweepTypes.Fall.blank
+  SweepTypes.Fall.write
+  SweepTypes.Fall.no_return
+  SweepTypes.jBw_thru
+  SweepTypes.sw_Bw_fall
+  SweepTypes.QT
+  SweepTypes.QT_step
+  SweepTypes.jWW_falls
+  SweepTypes.sw_WW_fall
+  SweepTypes.sw_Bb_fall
+  SweepTypes.sw_D_fall
+  SweepTypes.Ty
+  SweepTypes.δ
+  SweepTypes.ty
+  SweepTypes.δn
+  SweepTypes.tn
+  SweepTypes.Has
+  SweepTypes.has_step
+  SweepTypes.automaton
+  SweepTypes.lvl
+  SweepTypes.δ_F
+  SweepTypes.w_deep
+  SweepTypes.δ_absorb
+  SweepTypes.two_deep
+  SweepTypes.len_deep
+  SweepTypes.deep_len
+  SweepTypes.ty_absorb
+  SweepTypes.ty_F_iff
+  SweepTypes.δ_ne_E
+  SweepTypes.returns
+  SweepTypes.falls
+  SweepTypes.no_return
+  SweepTypes.excl
+  SweepTypes.tn_le
+  SweepTypes.run
+  SweepTypes.run_append
+  SweepTypes.ty_run
+  SweepTypes.δ_mono
+  SweepTypes.run_mono
+  SweepTypes.lvl_le
+  SweepTypes.fix3
+  SweepTypes.pwr
+  SweepTypes.run_pwr3
+  SweepTypes.run_pwr_stable
+  SweepTypes.ty_stable
+  SweepTypes.exit_round
+  SweepTypes.loop_type
+  SweepTypes.w_rounds
+  SweepTypes.sharp
+  SweepTypes.www_falls
+  SweepTypes.wbw_falls
+  SweepTypes.wwb_falls
+  SweepTypes.wbb_falls
+  SweepTypes.bww_WW
+  SweepTypes.bbw_Bw
+  SweepTypes.bwb_D
+  SweepTypes.bbb_Bb
+  SweepTypes.bt
+  SweepTypes.bj
+  SweepTypes.bj_len
+  SweepTypes.blank_tower
+  SweepTypes.bj_call
+
+/-- info: 'SweepTypes.pass_junk' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.pass_junk
+
+/-- info: 'SweepTypes.sweep_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.sweep_unique
+
+/-- info: 'SweepTypes.W2_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.W2_round
+
+/-- info: 'SweepTypes.W3_no_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.W3_no_return
+
+/-- info: 'SweepTypes.automaton' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.automaton
+
+/-- info: 'SweepTypes.returns' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.returns
+
+/-- info: 'SweepTypes.excl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.excl
+
+/-- info: 'SweepTypes.exit_round' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SweepTypes.exit_round
+
+/-- info: 'SweepTypes.blank_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SweepTypes.blank_tower
+
+/-- info: 'SweepTypes.ty_F_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms SweepTypes.ty_F_iff
+
+-- TokenLaws: conservation laws of the token machine. Weight law: Phi = w(tape) + w(log) - depth is preserved by every transition on every state, no reachability or label condition (weight_step; w(p) = w(X) = 1, w(Y[l]) = w(l), w(Z1[l]) = w(l) - 1, w(Z2[l,l']) = w(l) + w(l') - 1); log law (log_step, log_init); count law: |tape| - lefts - #Z1(tape) - #Z1(log) preserved on every state (count_step), hence |tape| = lefts(o) + #Z1(tape) + #Z1(log) from the start (count_law), lefts = function edges on the path from the root; at every reached (o, d, p^k, L): k = lefts o + #Z1(L) (arrival_count, arrival_weight), at the head visits of sound (head_count); any two of the three laws give the third; the exits of an S leaf on p p ? (exit_p, exit_Z1, exit_Z2, exit_none); the count law on pins T1-T3 (law1-law3). Reviewed
+#audit_clean
+  Token.Tr
+  Token.step_tr
+  Token.wA
+  Token.wS
+  Token.wT
+  Token.wL
+  Token.Phi
+  Token.sLeaf_w
+  Token.weight_step
+  Token.weight_run
+  Token.weight_init
+  Token.lefts
+  Token.lefts_boxes
+  Token.log_step
+  Token.log_run
+  Token.log_init
+  Token.z1
+  Token.z2
+  Token.xs
+  Token.xs_z2
+  Token.wA_z1
+  Token.wA_counts
+  Token.zS
+  Token.zT
+  Token.zL
+  Token.wT_z
+  Token.wL_z
+  Token.zT_rep
+  Token.count_step
+  Token.count_law
+  Token.arrival_count
+  Token.arrival_weight
+  Token.head_count
+  Token.exit_p
+  Token.exit_Z1
+  Token.exit_Z2
+  Token.exit_none
+  Token.Pins.law1
+  Token.Pins.law2
+  Token.Pins.law3
+
+/-- info: 'Token.weight_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.weight_step
+
+/-- info: 'Token.weight_init' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.weight_init
+
+/-- info: 'Token.log_init' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.log_init
+
+/-- info: 'Token.count_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.count_step
+
+/-- info: 'Token.count_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.count_law
+
+/-- info: 'Token.arrival_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.arrival_count
+
+/-- info: 'Token.arrival_weight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.arrival_weight
+
+/-- info: 'Token.head_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Token.head_count
+
+/-- info: 'Token.exit_Z2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Token.exit_Z2
+
+-- BorrowCounter: a self-decrementing count under the fixed pure-S caller Y = S (S (S (S S S))) S with Q = S Y (S (S Y)): borrow rounds Y (Q (pd j W)) => Y (Q (full j W)) in 14 + 2j steps (borrow, borrow_cnt, val_borrow on any place list), the zero dispatch Y (Q W) => W in 11 steps (call), any list in val ds rounds (chain_any, machine), a per-round hook over any bottom (round_calls, borrow_g, countdown_g), the endless reload from the 9-leaf term S S S (S (S (S S S))) S (orbit_time, endless, up_round), the non-periodic reloading base (again_*), nested loops, and the unread unary passenger (ticks_unread). Reviewed
+#audit_clean
+  BorrowCounter.C
+  BorrowCounter.B
+  BorrowCounter.A
+  BorrowCounter.T0
+  BorrowCounter.Y
+  BorrowCounter.P
+  BorrowCounter.Q
+  BorrowCounter.R
+  BorrowCounter.a1
+  BorrowCounter.a2
+  BorrowCounter.a3
+  BorrowCounter.T0_leaves
+  BorrowCounter.S_step
+  BorrowCounter.A_rule
+  BorrowCounter.Y_rule
+  BorrowCounter.Q_rule
+  BorrowCounter.R_rule
+  BorrowCounter.call
+  BorrowCounter.two
+  BorrowCounter.To
+  BorrowCounter.To.refl
+  BorrowCounter.To.trans
+  BorrowCounter.To.cast
+  BorrowCounter.To.under
+  BorrowCounter.zero_calls
+  BorrowCounter.round_of
+  BorrowCounter.Eg
+  BorrowCounter.pdg
+  BorrowCounter.fullg
+  BorrowCounter.descend_g
+  BorrowCounter.round_calls
+  BorrowCounter.borrow_g
+  BorrowCounter.ruler
+  BorrowCounter.ChainG
+  BorrowCounter.ChainG.append
+  BorrowCounter.chain_ruler_g
+  BorrowCounter.costg
+  BorrowCounter.junkg
+  BorrowCounter.chain_run_g
+  BorrowCounter.countdown_g
+  BorrowCounter.costg_append
+  BorrowCounter.ruler_costg
+  BorrowCounter.E
+  BorrowCounter.pd
+  BorrowCounter.full
+  BorrowCounter.O
+  BorrowCounter.E_zero
+  BorrowCounter.E_succ
+  BorrowCounter.pd_eq
+  BorrowCounter.full_succ
+  BorrowCounter.a2_E
+  BorrowCounter.a1_O
+  BorrowCounter.descend
+  BorrowCounter.borrow
+  BorrowCounter.reloadE
+  BorrowCounter.O_step
+  BorrowCounter.reloadO
+  BorrowCounter.Cnt
+  BorrowCounter.below
+  BorrowCounter.Cnt_append
+  BorrowCounter.full_eq
+  BorrowCounter.borrow_cnt
+  BorrowCounter.val
+  BorrowCounter.val_append
+  BorrowCounter.val_below
+  BorrowCounter.val_borrow
+  BorrowCounter.val_zero
+  BorrowCounter.Chain
+  BorrowCounter.Chain.append
+  BorrowCounter.chain_ruler
+  BorrowCounter.cost
+  BorrowCounter.junk
+  BorrowCounter.chain_run
+  BorrowCounter.countdown
+  BorrowCounter.cost_append
+  BorrowCounter.junk_append
+  BorrowCounter.ruler_length
+  BorrowCounter.ruler_cost
+  BorrowCounter.ruler_junk
+  BorrowCounter.ruler_mem
+  BorrowCounter.chain_any
+  BorrowCounter.count_any
+  BorrowCounter.unary_count
+  BorrowCounter.exit_full
+  BorrowCounter.exit_full_steps
+  BorrowCounter.exit_K
+  BorrowCounter.machine
+  BorrowCounter.machine_at0
+  BorrowCounter.seq
+  BorrowCounter.b4_rule
+  BorrowCounter.b5_rule
+  BorrowCounter.place_E
+  BorrowCounter.wrap_layer
+  BorrowCounter.reload_g
+  BorrowCounter.again
+  BorrowCounter.again0_rule
+  BorrowCounter.again_head
+  BorrowCounter.again_reload
+  BorrowCounter.again_round
+  BorrowCounter.again_runs
+  BorrowCounter.again_leaves
+  BorrowCounter.cycleE
+  BorrowCounter.cycleO
+  BorrowCounter.up_round
+  BorrowCounter.start
+  BorrowCounter.orbit_time
+  BorrowCounter.endless
+  BorrowCounter.strip
+  BorrowCounter.at_
+  BorrowCounter.runH_of_Hd
+  BorrowCounter.strip_add
+  BorrowCounter.strip_on
+  BorrowCounter.at_of_To
+  BorrowCounter.bnd46
+  BorrowCounter.bnd61
+  BorrowCounter.bnd75
+  BorrowCounter.bnd152
+  BorrowCounter.bnd184
+  BorrowCounter.pin32
+  BorrowCounter.pin46
+  BorrowCounter.pin47_off
+  BorrowCounter.machine_pin
+  BorrowCounter.machine_pin_26
+  BorrowCounter.machine_pin_16
+  BorrowCounter.E_leaves
+  BorrowCounter.leaves_fixed
+  BorrowCounter.pd0_leaves
+  BorrowCounter.E_ne_layer
+  BorrowCounter.O_ne_layer
+  BorrowCounter.body_inner
+  BorrowCounter.nested
+  BorrowCounter.nested_steps
+  BorrowCounter.lay
+  BorrowCounter.tick
+  BorrowCounter.layN
+  BorrowCounter.ticks
+  BorrowCounter.ticks_unread
+  BorrowCounter.finish
+  BorrowCounter.unary_out
+
+/-- info: 'BorrowCounter.borrow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.borrow
+
+/-- info: 'BorrowCounter.borrow_cnt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.borrow_cnt
+
+/-- info: 'BorrowCounter.val_borrow' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.val_borrow
+
+/-- info: 'BorrowCounter.chain_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.chain_any
+
+/-- info: 'BorrowCounter.machine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.machine
+
+/-- info: 'BorrowCounter.orbit_time' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.orbit_time
+
+/-- info: 'BorrowCounter.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.endless
+
+/-- info: 'BorrowCounter.up_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.up_round
+
+/-- info: 'BorrowCounter.call' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BorrowCounter.call
+
+/-- info: 'BorrowCounter.countdown_g' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BorrowCounter.countdown_g
+
+/-- info: 'BorrowCounter.pin32' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BorrowCounter.pin32
+
+/-- info: 'BorrowCounter.machine_pin' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BorrowCounter.machine_pin
+
+-- CompactCounter: places of linear size for the borrow counter under the caller Y (Q X) of BorrowCounter: the doubling part M = V V with V = S (S S) (M_rule, dbl_rule), places Kc (j+1) = S (M (Kc j)) of 27 + 7j leaves with borrow rounds in 14 + 7j steps (borrow_c, chain_c, machine_c on any place list), the full count of value 2^j - 1 in leaves W + 7j^2 + 50j leaves (headline_full), and a closed 65-leaf pure-S start Y (Q (M X0)) whose endless head run loads one more place at every reload with bases Xo i of 35 + 7i leaves (reload_x, orbit_x, endless_x, pure_start). Reviewed
+#audit_clean
+  CompactCounter.V
+  CompactCounter.M
+  CompactCounter.V_rule
+  CompactCounter.M_rule
+  CompactCounter.dbl_rule
+  CompactCounter.Kd
+  CompactCounter.pl
+  CompactCounter.fulld
+  CompactCounter.descend_d
+  CompactCounter.Cd
+  CompactCounter.Cd_append
+  CompactCounter.fulld_eq
+  CompactCounter.ChainD
+  CompactCounter.ChainD.append
+  CompactCounter.chain_ruler_d
+  CompactCounter.rds
+  CompactCounter.chain_rds
+  CompactCounter.rds_length
+  CompactCounter.costd
+  CompactCounter.junkd
+  CompactCounter.costd_append
+  CompactCounter.junkd_append
+  CompactCounter.ruler_costd
+  CompactCounter.ruler_junkd
+  CompactCounter.rds_cost
+  CompactCounter.rds_junk
+  CompactCounter.chain_run_d
+  CompactCounter.Kc
+  CompactCounter.pc
+  CompactCounter.fullc
+  CompactCounter.Cc
+  CompactCounter.Kc_zero
+  CompactCounter.Kc_succ
+  CompactCounter.pc_eq
+  CompactCounter.pc_zero_ne
+  CompactCounter.land
+  CompactCounter.descend_c
+  CompactCounter.borrow_c
+  CompactCounter.place_c
+  CompactCounter.fullc_eq
+  CompactCounter.borrow_cc
+  CompactCounter.chain_c
+  CompactCounter.machine_c
+  CompactCounter.round_calls_c
+  CompactCounter.zero_x
+  CompactCounter.reload_c
+  CompactCounter.Kd_leaves
+  CompactCounter.Kc_leaves
+  CompactCounter.pc_leaves
+  CompactCounter.pd_leaves
+  CompactCounter.size
+  CompactCounter.Cc_leaves
+  CompactCounter.tri
+  CompactCounter.tri_sq
+  CompactCounter.fullc_leaves
+  CompactCounter.X0
+  CompactCounter.Xo
+  CompactCounter.px
+  CompactCounter.fullx
+  CompactCounter.Cx
+  CompactCounter.Xo_succ
+  CompactCounter.land_x
+  CompactCounter.descend_x
+  CompactCounter.borrow_x
+  CompactCounter.reload_x
+  CompactCounter.chain_x
+  CompactCounter.machine_x
+  CompactCounter.cycle_x
+  CompactCounter.orbit_x
+  CompactCounter.endless_x
+  CompactCounter.Xo_leaves
+  CompactCounter.start_leaves
+  CompactCounter.headline_full
+  CompactCounter.headline_single
+  CompactCounter.pure_start
+  CompactCounter.pure_Xo
+  CompactCounter.pure_Kc
+  CompactCounter.Xo_ne_layer
+  CompactCounter.pin_borrow_c1
+  CompactCounter.pin_borrow_c1_off
+  CompactCounter.pin_reload_x0
+  CompactCounter.pin_reload_x0_off
+  CompactCounter.pin_reload_x0_early
+  CompactCounter.redirect
+  CompactCounter.calls_first
+  CompactCounter.calls_second
+  CompactCounter.ChainD.nil
+  CompactCounter.ChainD.borrow
+
+/-- info: 'CompactCounter.borrow_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.borrow_c
+
+/-- info: 'CompactCounter.chain_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.chain_c
+
+/-- info: 'CompactCounter.machine_c' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.machine_c
+
+/-- info: 'CompactCounter.headline_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.headline_full
+
+/-- info: 'CompactCounter.headline_single' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.headline_single
+
+/-- info: 'CompactCounter.reload_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.reload_x
+
+/-- info: 'CompactCounter.orbit_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.orbit_x
+
+/-- info: 'CompactCounter.endless_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.endless_x
+
+/-- info: 'CompactCounter.machine_x' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CompactCounter.machine_x
+
+/-- info: 'CompactCounter.pure_start' does not depend on any axioms -/
+#guard_msgs in #print axioms CompactCounter.pure_start
+
+/-- info: 'CompactCounter.pin_reload_x0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CompactCounter.pin_reload_x0
+
+-- FirstCall: what a token receives when it first comes to the head: any head run from the image σ_t m (σ_t = SelfStop.er t I, K ↦ t) is the image of the marked run until K is at the head (lockstep, lockstep_excl); at the first call the argument's pre-image contains the mark or is e-headed, for the start u t e with u, e K-free and ANY token t (first_call_law, no_bare_first_call, first_call_total_u); with nothing behind, it contains the token (first_call_last); the same at every arrival of a never-fired copy (every_call_law); where it stops: pre_S, occ_S, bare_when_e_headed, refuted_tainted_unit, refuted_entry_behind_S (unit S), part_call; compound units with a second entry open (compound_1..4). Reviewed
+#audit_clean
+  FirstCall.or_false_split
+  FirstCall.sg_clean
+  FirstCall.occ_sg
+  FirstCall.pre_sg
+  FirstCall.hdK_clean
+  FirstCall.hdS_sg
+  FirstCall.hd_det
+  FirstCall.lockstep
+  FirstCall.hd_mid
+  FirstCall.lockstep_excl
+  FirstCall.on_cons_app
+  FirstCall.hd_app_of_pos
+  FirstCall.arrive
+  FirstCall.sg_arrive
+  FirstCall.arrival_class
+  FirstCall.first_call_inv
+  FirstCall.first_call_total
+  FirstCall.start_inv
+  FirstCall.sg_start
+  FirstCall.first_call_law
+  FirstCall.first_call_clean
+  FirstCall.no_bare_first_call
+  FirstCall.first_call_total_u
+  FirstCall.pre_hasK
+  FirstCall.first_call_last
+  FirstCall.first_call_last_real
+  FirstCall.MR
+  FirstCall.MR.refl
+  FirstCall.MR.hd
+  FirstCall.MR.fire
+  FirstCall.mr_fr
+  FirstCall.sg_fire
+  FirstCall.mr_image
+  FirstCall.mr_complete
+  FirstCall.every_call_inv
+  FirstCall.every_call_law
+  FirstCall.branch_first
+  FirstCall.branch_first_only
+  FirstCall.branch_second
+  FirstCall.real_first
+  FirstCall.real_second
+  FirstCall.pre_S
+  FirstCall.occ_S
+  FirstCall.bare_when_e_headed_marked
+  FirstCall.bare_when_e_headed
+  FirstCall.unit_holds_token
+  FirstCall.refuted_tainted_unit
+  FirstCall.behind_two_S
+  FirstCall.refuted_entry_behind_S
+  FirstCall.part_call
+  FirstCall.part_call_marked
+  FirstCall.compound_1
+  FirstCall.compound_2
+  FirstCall.compound_3
+  FirstCall.compound_4
+
+/-- info: 'FirstCall.lockstep' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.lockstep
+
+/-- info: 'FirstCall.lockstep_excl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.lockstep_excl
+
+/-- info: 'FirstCall.first_call_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_law
+
+/-- info: 'FirstCall.no_bare_first_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.no_bare_first_call
+
+/-- info: 'FirstCall.first_call_total_u' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_total_u
+
+/-- info: 'FirstCall.first_call_last' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_last
+
+/-- info: 'FirstCall.first_call_last_real' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.first_call_last_real
+
+/-- info: 'FirstCall.mr_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.mr_complete
+
+/-- info: 'FirstCall.every_call_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FirstCall.every_call_law
+
+/-- info: 'FirstCall.bare_when_e_headed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.bare_when_e_headed
+
+/-- info: 'FirstCall.refuted_tainted_unit' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.refuted_tainted_unit
+
+/-- info: 'FirstCall.refuted_entry_behind_S' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FirstCall.refuted_entry_behind_S
+
+-- Routes: a ladder for an applied stack (n units S S x on a bare rest hand the base n arguments in 2n steps, exact residues; ladder, resume, ladder_call), a two-count zip under the idle caller Y (PausedCounter.cancel in a closed state: a destructive subtraction with a sign exit; zip), the slot pins inside the first-call law (slot_token is the second branch of FirstCall.first_call_inv; slot_in_law), and where handles and sealed pairs are born (born_atomic, handle_born, seal_born; scope pins handle_delivered, seal_sigma; the originals law originals_never_sealed_run; the live invariant live_inv, seal_unit_clean). Reviewed; the slot laws and the fourth section come from the review and have had no second reading
+#audit_clean
+  Routes.Lad
+  Routes.rungs
+  Routes.rungs_length
+  Routes.ladder
+  Routes.ladder_to
+  Routes.resume
+  Routes.ladder_call
+  Routes.rung_skip
+  Routes.cu
+  Routes.Zs
+  Routes.cu_rule
+  Routes.zip_round
+  Routes.zip_exit
+  Routes.two_rounds
+  Routes.zip_le
+  Routes.zip_gt
+  Routes.zip
+  Routes.cu_leaves
+  Routes.Zs_leaves
+  Routes.slot_token
+  Routes.both_bare
+  Routes.peel
+  Routes.hasK_YQ
+  Routes.slot_inv
+  Routes.slot_token_marked
+  Routes.slot_in_law
+  Routes.occ_inv
+  Routes.occ_on
+  Routes.on_app_is_app
+  Routes.Atom
+  Routes.atom_S
+  Routes.atom_K
+  Routes.born_atomic_step
+  Routes.born_atomic
+  Routes.handle_born
+  Routes.seal_born
+  Routes.handle_at_head
+  Routes.handle_behind
+  Routes.handle_delivered
+  Routes.handle_delivered_marked
+  Routes.seal_sigma
+  Routes.seal_adjacent
+  Routes.seal_called
+  Routes.refresh
+  Routes.trace
+  Routes.wrap_V
+  Routes.wrap_VS
+  Routes.wrap_T3
+  Routes.two_calls_2
+  Routes.a2_handle
+  Routes.originals_apart
+  Routes.originals_never_sealed
+  Routes.originals_never_sealed_run
+  Routes.hasI
+  Routes.tI
+  Routes.tI_app
+  Routes.Free
+  Routes.live_inv
+  Routes.seal_unit_clean
+
+/-- info: 'Routes.ladder' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.ladder
+
+/-- info: 'Routes.zip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.zip
+
+/-- info: 'Routes.peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.peel
+
+/-- info: 'Routes.slot_in_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.slot_in_law
+
+/-- info: 'Routes.born_atomic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.born_atomic
+
+/-- info: 'Routes.handle_born' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.handle_born
+
+/-- info: 'Routes.seal_born' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.seal_born
+
+/-- info: 'Routes.handle_delivered' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Routes.handle_delivered
+
+/-- info: 'Routes.originals_never_sealed_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.originals_never_sealed_run
+
+/-- info: 'Routes.live_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.live_inv
+
+/-- info: 'Routes.seal_unit_clean' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Routes.seal_unit_clean
+
+-- Seal: when a rest can be sealed with a live entry across one entry (marks K and I; unit and middle entry free of both): a reduction to the head run of the unit (clear_of_not_danger: no K ⬝ I when F K σ is not dangerous; danger_iff, danger_iff_desc), families settled (family_one, family_reach, delivered_gate_clear), the refuting class (refute_of_dangerA), the gate and a bridge to the zip (zip_round_gives_seal; no_zip_one), and an applied stack under Y (self_count, a cheaper variant of BorrowCounter.unary_count). Open: the shape S a b. Reviewed; the descent form, the family corollaries and the bridge corollaries come from the review and have had no second reading
+#audit_clean
+  Seal.Danger
+  Seal.Clear
+  Seal.occ_on'
+  Seal.occ_in
+  Seal.clear_step
+  Seal.clear_hd
+  Seal.no_I_node
+  Seal.clear_of_not_danger
+  Seal.danger_step
+  Seal.danger_hd
+  Seal.danger_hdS
+  Seal.danger_aocc
+  Seal.safe_of_reach
+  Seal.step_on
+  Seal.danger_iff
+  Seal.Desc
+  Seal.danger_of_desc
+  Seal.desc_back
+  Seal.desc_of_danger
+  Seal.danger_iff_desc
+  Seal.family_one
+  Seal.not_danger_one
+  Seal.no_I_three
+  Seal.family_reach
+  Seal.delivered_gate_clear
+  Seal.DangerA
+  Seal.dangerA_danger
+  Seal.refute_of_dangerA
+  Seal.atomS_dangerous
+  Seal.atomS_dangerA
+  Seal.near_miss_danger
+  Seal.near_miss_dangerA
+  Seal.near_miss_run
+  Seal.Gt
+  Seal.gate
+  Seal.gate_K
+  Seal.gap_zip
+  Seal.delivered_gate_K
+  Seal.delivered_cu
+  Seal.sacrifice
+  Seal.occ_on_head
+  Seal.zip_round_gives_seal
+  Seal.zip_inst_needs_danger
+  Seal.no_zip_one
+  Seal.no_zip_one_uniform
+  Seal.header_needs_I_free
+  Seal.Uc
+  Seal.Uc_leaves
+  Seal.Ap
+  Seal.Jt
+  Seal.Ys
+  Seal.self_round
+  Seal.self_round_to
+  Seal.self_count
+  Seal.self_exit
+  Seal.self_machine
+
+/-- info: 'Seal.clear_of_not_danger' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.clear_of_not_danger
+
+/-- info: 'Seal.danger_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.danger_iff
+
+/-- info: 'Seal.danger_iff_desc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.danger_iff_desc
+
+/-- info: 'Seal.family_reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.family_reach
+
+/-- info: 'Seal.delivered_gate_clear' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.delivered_gate_clear
+
+/-- info: 'Seal.refute_of_dangerA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.refute_of_dangerA
+
+/-- info: 'Seal.zip_round_gives_seal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Seal.zip_round_gives_seal
+
+/-- info: 'Seal.no_zip_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.no_zip_one
+
+/-- info: 'Seal.no_zip_one_uniform' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.no_zip_one_uniform
+
+/-- info: 'Seal.header_needs_I_free' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Seal.header_needs_I_free
+
+/-- info: 'Seal.self_count' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Seal.self_count
+
+-- SealClosed: the copies question answered no (copies_no, copies_no_pure: for F, σ pure S-terms, F not the atom S, no term of the head run from F K σ I contains K ⬝ I), via two counts on the entry list and the invariant Q (q_step, q_hd, q_end, q_start; no_danger_open, no_danger_unit with the lift lift_or_short); the atom S is needed (hF_needed); consequence with Seal.zip_round_gives_seal: no pure term performs the zip round uniformly in h, J, v (no_zip_round, no_zip_inst, atomS_no_zip_inst). Reviewed; pure_iff, copies_no_pure, hF_needed, near_not_Q and the zip corollaries come from the review and have had no second reading
+#audit_clean
+  SealClosed.bn
+  SealClosed.cK
+  SealClosed.cH
+  SealClosed.cK_append
+  SealClosed.cH_append
+  SealClosed.cK_pos
+  SealClosed.cH_pos
+  SealClosed.hasK_of_hdK
+  SealClosed.hdS_false_of_hdK
+  SealClosed.hdK_false_of_noK
+  SealClosed.cK_zero
+  SealClosed.cH_zero
+  SealClosed.hasK_on_iff
+  SealClosed.hdS_on
+  SealClosed.argK_of_hdS
+  SealClosed.args_noK
+  SealClosed.last_append
+  SealClosed.last_snoc
+  SealClosed.Doom
+  SealClosed.Norm
+  SealClosed.R
+  SealClosed.Q
+  SealClosed.on_ne_K
+  SealClosed.q_step
+  SealClosed.q_hd
+  SealClosed.q_end
+  SealClosed.q_start
+  SealClosed.no_danger_open
+  SealClosed.no_dangerA_open
+  SealClosed.open_shape_no
+  SealClosed.family_reach2
+  SealClosed.tI_on_iff
+  SealClosed.pure_hdS
+  SealClosed.pure_step
+  SealClosed.pure_hd
+  SealClosed.len_after
+  SealClosed.never_S
+  SealClosed.lift_or_short
+  SealClosed.no_danger_unit
+  SealClosed.copies_no
+  SealClosed.pure_iff
+  SealClosed.copies_no_pure
+  SealClosed.hF_needed
+  SealClosed.near_not_Q
+  SealClosed.atomS_no_zip_inst
+  SealClosed.no_zip_round
+  SealClosed.no_zip_inst
+
+/-- info: 'SealClosed.copies_no' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.copies_no
+
+/-- info: 'SealClosed.copies_no_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.copies_no_pure
+
+/-- info: 'SealClosed.no_danger_unit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_danger_unit
+
+/-- info: 'SealClosed.no_danger_open' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_danger_open
+
+/-- info: 'SealClosed.hF_needed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealClosed.hF_needed
+
+/-- info: 'SealClosed.no_zip_round' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_zip_round
+
+/-- info: 'SealClosed.no_zip_inst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealClosed.no_zip_inst
+
+/-- info: 'SealClosed.atomS_no_zip_inst' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealClosed.atomS_no_zip_inst
+
+-- SealLayouts: the rest is not sealed with the live entry in the other pure layouts (layout_between: k ≥ 1 entries free of K and I between, F ≠ S or k ≥ 2; layout_behind: entries free of I behind the live entry; layout_prefix: entries free of K and I between the unit and the rest; layout_pure; layout_ext: for F ≠ S, entries free of K after the rest that may contain or be I, then entries free of I), via SealClosed.Q at the start a K (b K) σ₁ … σ_k (q_start_gen, no_danger_layout) and Seal.clear_step at any place of the live entry (clear_start, clear_behind); the hypotheses are necessary (Between, between_holds, ctrl_a, ctrl_b, ctrl_c_trivial, k0_fails, atom_k1_fails, atom_k2_run, ext_first_needed). Reviewed; danger_hasK, clear_of_noK, clear_seg, layout_ext and ext_first_needed come from the review and have had no second reading
+#audit_clean
+  SealLayouts.mem_of_last
+  SealLayouts.noA_of_noK
+  SealLayouts.noA_app
+  SealLayouts.noA_on
+  SealLayouts.noA_Kapp
+  SealLayouts.cK_list_zero
+  SealLayouts.cH_list_zero
+  SealLayouts.q_start_gen
+  SealLayouts.no_danger_open_gen
+  SealLayouts.not_danger_one_gen
+  SealLayouts.not_danger_atom2
+  SealLayouts.no_danger_layout
+  SealLayouts.tI_layout
+  SealLayouts.layout_between
+  SealLayouts.clear_app
+  SealLayouts.clear_on
+  SealLayouts.clear_of_noI
+  SealLayouts.clear_start
+  SealLayouts.clear_behind
+  SealLayouts.layout_behind
+  SealLayouts.copies_behind
+  SealLayouts.layout_prefix
+  SealLayouts.layout_pure
+  SealLayouts.k0_fails
+  SealLayouts.atom_k1_fails
+  SealLayouts.atom_k2_run
+  SealLayouts.Between
+  SealLayouts.between_holds
+  SealLayouts.ctrl_a
+  SealLayouts.ctrl_b
+  SealLayouts.ctrl_c_trivial
+  SealLayouts.danger_hasK
+  SealLayouts.clear_of_noK
+  SealLayouts.clear_seg
+  SealLayouts.layout_ext
+  SealLayouts.ext_first_needed
+
+/-- info: 'SealLayouts.layout_between' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_between
+
+/-- info: 'SealLayouts.layout_behind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_behind
+
+/-- info: 'SealLayouts.layout_prefix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_prefix
+
+/-- info: 'SealLayouts.layout_pure' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_pure
+
+/-- info: 'SealLayouts.layout_ext' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.layout_ext
+
+/-- info: 'SealLayouts.no_danger_layout' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.no_danger_layout
+
+/-- info: 'SealLayouts.ctrl_a' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SealLayouts.ctrl_a
+
+/-- info: 'SealLayouts.ctrl_b' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealLayouts.ctrl_b
+
+/-- info: 'SealLayouts.ext_first_needed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SealLayouts.ext_first_needed
+
+-- TwoStones: two unary counts firing on each other with the bottom S S (fire7, two_firings, two_firings', three_firings, third_bottom; orbit: the second count is fired from its original value every round, a for-loop over the first count); the two-stone law in the head run with K and I inert (stones: K-headed entries in front of the first I-carrier; stones_mono: with two stones the count never falls; two_stones: I is not called before a stone is called; no_skip; no_skip_bottom: no pure bottom reaches the fresh partner uniformly for all terms U, s, f, which does not cover a bottom built for the actual counts; one_stone_sharp, one_not_enough: one stone is not enough); relation to SealClosed (two_stones_still_seal). Reviewed; stones_mono, one_not_enough and two_stones_still_seal come from the review and have had no second reading
+#audit_clean
+  TwoStones.ρ
+  TwoStones.p
+  TwoStones.H
+  TwoStones.J
+  TwoStones.p_eq
+  TwoStones.fire7
+  TwoStones.two_firings
+  TwoStones.two_firings'
+  TwoStones.three_firings
+  TwoStones.third_bottom
+  TwoStones.pw
+  TwoStones.orbit
+  TwoStones.stones
+  TwoStones.stones_append_free
+  TwoStones.hasI_app
+  TwoStones.args_noI
+  TwoStones.hdK_of_free
+  TwoStones.Stn
+  TwoStones.stn_step
+  TwoStones.stones_mono
+  TwoStones.stn_hd
+  TwoStones.stn_not_I
+  TwoStones.two_stones
+  TwoStones.no_skip
+  TwoStones.no_skip_bottom
+  TwoStones.one_stone_sharp
+  TwoStones.one_not_enough
+  TwoStones.two_stones_still_seal
+
+/-- info: 'TwoStones.two_stones' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.two_stones
+
+/-- info: 'TwoStones.stones_mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.stones_mono
+
+/-- info: 'TwoStones.no_skip' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.no_skip
+
+/-- info: 'TwoStones.no_skip_bottom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.no_skip_bottom
+
+/-- info: 'TwoStones.one_not_enough' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStones.one_not_enough
+
+/-- info: 'TwoStones.orbit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoStones.orbit
+
+/-- info: 'TwoStones.two_stones_still_seal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStones.two_stones_still_seal
+
+-- TwoMark: a two-mark simulation of the real run by the marked run (Img: S kept, each K position filled by a P-term, each I position by a Q-term, independently); lockstep2: the real run stays related until the marked run first has a non-S head, and nothing is called before; real_two_stones; positionally, from ρ U H s f r with ρ S-headed and ρ, H I-free in marked form, for ANY U, s, f and tail: no fresh or tail position reaches the head before a position filled by U or s does (fresh_after_call, count_fresh_after_call, handle_fresh_after_call); positional, not spelling (positional_f_S); fresh_after_call_real keeps the marked side and its second disjunct is trivial at U = S (real_right_trivial); at the third firing of two unary counts the first call is the stale partner at time 7 (third_firing_fresh, third_firing_calls_stale, marked7, third_B_is_stale). Nothing after the first call. Reviewed; marked7, imgL_len, on_inj, args_onK, third_B_is_stale, positional_f_S and real_right_trivial come from the review and have had no second reading
+#audit_clean
+  TwoMark.Img
+  TwoMark.img_step
+  TwoMark.img_step_none
+  TwoMark.lockstep2
+  TwoMark.on_snoc
+  TwoMark.img_hdK
+  TwoMark.img_pure
+  TwoMark.img_on_I
+  TwoMark.stn_cases
+  TwoMark.ImgL
+  TwoMark.img_spine
+  TwoMark.real_two_stones
+  TwoMark.mstart
+  TwoMark.mstart_stones
+  TwoMark.PU
+  TwoMark.QF
+  TwoMark.img_start
+  TwoMark.fresh_after_call
+  TwoMark.img_hdS_on
+  TwoMark.fresh_after_call_real
+  TwoMark.cstart
+  TwoMark.cstart_stones
+  TwoMark.pure_pdg
+  TwoMark.count_fresh_after_call
+  TwoMark.handle_fresh_after_call
+  TwoMark.positional_f_S
+  TwoMark.real_right_trivial
+  TwoMark.round_start
+  TwoMark.X3
+  TwoMark.R3
+  TwoMark.pure_ρ
+  TwoMark.third_firing_fresh
+  TwoMark.third_firing_calls_stale
+  TwoMark.called_count_fires
+  TwoMark.marked7
+  TwoMark.imgL_len
+  TwoMark.on_inj
+  TwoMark.args_onK
+  TwoMark.third_B_is_stale
+
+/-- info: 'TwoMark.lockstep2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoMark.lockstep2
+
+/-- info: 'TwoMark.real_two_stones' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.real_two_stones
+
+/-- info: 'TwoMark.fresh_after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.fresh_after_call
+
+/-- info: 'TwoMark.fresh_after_call_real' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.fresh_after_call_real
+
+/-- info: 'TwoMark.count_fresh_after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.count_fresh_after_call
+
+/-- info: 'TwoMark.handle_fresh_after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.handle_fresh_after_call
+
+/-- info: 'TwoMark.third_firing_fresh' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TwoMark.third_firing_fresh
+
+/-- info: 'TwoMark.third_B_is_stale' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoMark.third_B_is_stale
+
+-- OneStone: places that fire on the partner first (Fires: L K I hands the partner I a hand-over o before the rest is called); the baked-state law for every pure place (baked_law, positional; no_return_marked; rest_first); what the hand-over head decides (handover_has_partner, no_bare_rest, head_cases; K I: reflector, the stale-replay law; I: replay; S: handle_escape, zip_handover outside the class); a conditional comparison of towers, vacuous if no pure place fires with the hand-over S K I (half, cmp_le, cmp_gt); a prepaid ping-pong, the protocol of PausedCounter.cancel with a one-argument unit (Prepaid.ping, 8 steps a pair); last-mile states, sufficient not necessary (LastMile); the wrap hand-over law conditional on no Armed state before the hand-over (no_bad_handover_of_unarmed, no_wrap_handover_of_unarmed, not_fires_SKI_of_unarmed), the exception real (LastMile.armed_gives, armed_example_inv), reachability of an Armed state open (zE pins). Reviewed; the narrowing of Armed, not_fires_SKI_of_unarmed, not_armed_Ihead, not_armed_Khead, gamma_not_armed, xiFront and the beta_front/gamma_front pins come from the integration of the reviews and have had no second reading
+#audit_clean
+  OneStone.fill
+  OneStone.img_fill
+  OneStone.img_fill_eq
+  OneStone.img_hd
+  OneStone.fill_hd
+  OneStone.fill_pure
+  OneStone.fill_on
+  OneStone.on_append
+  OneStone.on_on_cons
+  OneStone.hasK_fill_IK
+  OneStone.bstart
+  OneStone.stones_rep
+  OneStone.bstart_stones
+  OneStone.PW
+  OneStone.img_on
+  OneStone.imgL_append
+  OneStone.imgL_rep
+  OneStone.imgL_tail
+  OneStone.img_bstart
+  OneStone.baked_law
+  OneStone.no_return_marked
+  OneStone.rest_first
+  OneStone.Fires
+  OneStone.fires_real
+  OneStone.handover_has_partner
+  OneStone.no_bare_rest
+  OneStone.two_firings
+  OneStone.third_call
+  OneStone.tower
+  OneStone.reflector
+  OneStone.replay
+  OneStone.head_cases
+  OneStone.p_fires
+  OneStone.pure_p
+  OneStone.orbit_again
+  OneStone.handle_escape
+  OneStone.zip_handover
+  OneStone.half
+  OneStone.cmp_le
+  OneStone.cmp_gt
+  OneStone.Prepaid.unit
+  OneStone.Prepaid.ptower
+  OneStone.Prepaid.unit_leaves
+  OneStone.Prepaid.fire3
+  OneStone.Prepaid.round
+  OneStone.Prepaid.round_to
+  OneStone.Prepaid.two_rounds
+  OneStone.Prepaid.ping_le
+  OneStone.Prepaid.ping_gt
+  OneStone.Prepaid.ping
+  OneStone.Prepaid.marked_no_stone
+  OneStone.Prepaid.marked_round
+  OneStone.LastMile.wrap
+  OneStone.LastMile.stateA
+  OneStone.LastMile.stateB
+  OneStone.LastMile.stateC
+  OneStone.LastMile.lastmile_marked
+  OneStone.LastMile.delivered_wrap
+  OneStone.LastMile.birth_gives
+  OneStone.LastMile.armed_gives
+  OneStone.Bad
+  OneStone.St
+  OneStone.rk
+  OneStone.addB
+  OneStone.stpI
+  OneStone.stp
+  OneStone.run
+  OneStone.Xi
+  OneStone.Inv
+  OneStone.Armed
+  OneStone.addB_mono
+  OneStone.stpI_mono
+  OneStone.stp_mono
+  OneStone.run_mono
+  OneStone.run_cons
+  OneStone.run_append
+  OneStone.run_fail
+  OneStone.ne_fail_of_rk
+  OneStone.rk_of_ne_fail
+  OneStone.stp_I
+  OneStone.stp_ne
+  OneStone.hasK_app'
+  OneStone.hdK_app'
+  OneStone.args_run
+  OneStone.bad_args
+  OneStone.abs_step
+  OneStone.stp_gen
+  OneStone.bits_I
+  OneStone.hk_hs
+  OneStone.inv_step
+  OneStone.inv_hd
+  OneStone.not_bad_of_noK
+  OneStone.run_clean
+  OneStone.inv_start
+  OneStone.bad_SKI
+  OneStone.not_inv_bad
+  OneStone.no_bad_handover_of_unarmed
+  OneStone.no_wrap_handover_of_unarmed
+  OneStone.not_fires_SKI_of_unarmed
+  OneStone.sk_born_step
+  OneStone.sk_born
+  OneStone.birth_not_inv
+  OneStone.armed_example
+  OneStone.armed_example_inv
+  OneStone.not_armed_Ihead
+  OneStone.not_armed_Khead
+  OneStone.xiFront
+  OneStone.beta_step
+  OneStone.beta_front_before
+  OneStone.beta_front_after
+  OneStone.beta_bad
+  OneStone.beta_not_inv
+  OneStone.gamma_step
+  OneStone.gamma_front_before
+  OneStone.gamma_front_after
+  OneStone.gamma_xi_before
+  OneStone.gamma_xi_after
+  OneStone.gamma_not_armed
+  OneStone.okL
+  OneStone.spineOK
+  OneStone.Z
+  OneStone.z_armed_example
+  OneStone.zE
+  OneStone.zE_Z
+  OneStone.zE_armed
+  OneStone.zE_inv
+  OneStone.zE_run
+  OneStone.z_step_before
+  OneStone.z_step
+  OneStone.z_step_after
+
+/-- info: 'OneStone.baked_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.baked_law
+
+/-- info: 'OneStone.reflector' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.reflector
+
+/-- info: 'OneStone.cmp_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.cmp_le
+
+/-- info: 'OneStone.cmp_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.cmp_gt
+
+/-- info: 'OneStone.Prepaid.ping' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.Prepaid.ping
+
+/-- info: 'OneStone.inv_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.inv_step
+
+/-- info: 'OneStone.no_wrap_handover_of_unarmed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.no_wrap_handover_of_unarmed
+
+/-- info: 'OneStone.not_fires_SKI_of_unarmed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OneStone.not_fires_SKI_of_unarmed
+
+/-- info: 'OneStone.LastMile.armed_gives' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStone.LastMile.armed_gives
+
+/-- info: 'OneStone.armed_example_inv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStone.armed_example_inv
+
+/-- info: 'OneStone.zE_inv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OneStone.zE_inv
+
+-- CcHalve: no fixed pure-S caller reads the parity of a compact count (format 1, Cc ds W) whose base W it does not control (T0 or K is enough; the quotient plays no part): the law (sealed: under NoReturn every I-headed outcome is reached before the count first comes to the head; blind: the same marked term at the same time for any other count; NoReturn necessary, sealed_needs_noReturn), NoReturn for the bases K and T0 (noReturn_K, noReturn_T0; the base I breaks it), the refutation (core, no_parity_branch, no_halve_branch, no_branch_rep). Not covered: a base chosen by the design, pure-S-only continuations (weak_target_S), format 2, doubling. Reviewed; state_is_fill, pure_Y, pure_Q, no_branch_any_lists, no_branch_rep, noReturn_ne_S, sealed_needs_noReturn, not_noReturn_SI, not_noReturn_base_I and weak_target_S come from the review and have had no second reading
+#audit_clean
+  CcHalve.Ctx
+  CcHalve.fill
+  CcHalve.er_fill
+  CcHalve.emb
+  CcHalve.fill_emb
+  CcHalve.state_is_fill
+  CcHalve.isPure
+  CcHalve.pure_of
+  CcHalve.pure_Y
+  CcHalve.pure_Q
+  CcHalve.hd
+  CcHalve.hd_on
+  CcHalve.hdS_on
+  CcHalve.hdS_of_hd
+  CcHalve.hdK_on
+  CcHalve.hdS_er
+  CcHalve.hd_split
+  CcHalve.hd_cmp
+  CcHalve.fired_to_base
+  CcHalve.NoReturn
+  CcHalve.noReturn_K
+  CcHalve.T0_endless
+  CcHalve.noReturn_T0
+  CcHalve.noReturn_ne_S
+  CcHalve.not_noReturn_base_I
+  CcHalve.not_noReturn_SI
+  CcHalve.sealed
+  CcHalve.sealed_needs_noReturn
+  CcHalve.blind
+  CcHalve.fa
+  CcHalve.fa_on
+  CcHalve.fa_er
+  CcHalve.F0
+  CcHalve.F1
+  CcHalve.core
+  CcHalve.Cc_hdS
+  CcHalve.no_branch_K
+  CcHalve.no_branch_pure
+  CcHalve.no_parity_branch
+  CcHalve.no_halve_branch
+  CcHalve.no_branch_any_lists
+  CcHalve.no_branch_rep
+  CcHalve.weak_target_S
+
+/-- info: 'CcHalve.sealed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.sealed
+
+/-- info: 'CcHalve.blind' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.blind
+
+/-- info: 'CcHalve.core' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.core
+
+/-- info: 'CcHalve.no_parity_branch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.no_parity_branch
+
+/-- info: 'CcHalve.no_halve_branch' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.no_halve_branch
+
+/-- info: 'CcHalve.no_branch_rep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CcHalve.no_branch_rep
+
+-- ValueLaw: time is conserved for the compact counter (format 1, Cc ds W, base K marking the copies): the law (conserve: time at which a state Y (Q (Cc ds' K)) is reached plus its exact remaining time work ds' + 11 equals the time of the first firing plus the count's exact time work ds; exact times state_to_base, fired_to_base_exact, closed runH pins), the value bound (bound), the refutations for a fixed one-hole pure-S caller and a base it does not control (no_growth, no_double, no_triple and variants; no_growth_rep for a design's own lists, 2 f n - 3 n unbounded), sharpness (shift_uniform, growth_one). Not covered: a base chosen by the design, pure bases, starting terms with run-time trailing arguments, nested targets, format 2. Reviewed; shift_uniform, growth_one, state_is_fill1, on_fill and the closed pins come from the review and have had no second reading
+#audit_clean
+  ValueLaw.hdS_of_hdK
+  ValueLaw.hdS_of_hdK'
+  ValueLaw.hd_er
+  ValueLaw.work
+  ValueLaw.work_eq
+  ValueLaw.length_le_val
+  ValueLaw.work_ge
+  ValueLaw.below_length
+  ValueLaw.state_to_base
+  ValueLaw.fired_to_base_exact
+  ValueLaw.pin_fired0
+  ValueLaw.pin_fired0_stop
+  ValueLaw.pin_state0
+  ValueLaw.pin_state0_stop
+  ValueLaw.pin_fired1
+  ValueLaw.pin_fired1_stop
+  ValueLaw.pin_state1
+  ValueLaw.pin_state1_stop
+  ValueLaw.pin_fired00
+  ValueLaw.conserve
+  ValueLaw.marked_time_unique
+  ValueLaw.bound
+  ValueLaw.Ctx1
+  ValueLaw.fill
+  ValueLaw.er_fill
+  ValueLaw.val_rep
+  ValueLaw.no_growth
+  ValueLaw.no_double
+  ValueLaw.no_double1
+  ValueLaw.no_triple
+  ValueLaw.no_triple1
+  ValueLaw.no_triple2
+  ValueLaw.no_growth_rep
+  ValueLaw.no_double_rep
+  ValueLaw.no_triple_rep
+  ValueLaw.emb
+  ValueLaw.fill_emb
+  ValueLaw.pure_pc
+  ValueLaw.top
+  ValueLaw.fill_top
+  ValueLaw.shift_uniform
+  ValueLaw.shift_reached
+  ValueLaw.growth_one
+  ValueLaw.on_fill
+  ValueLaw.state_is_fill1
+
+/-- info: 'ValueLaw.conserve' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.conserve
+
+/-- info: 'ValueLaw.no_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_growth
+
+/-- info: 'ValueLaw.no_double' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_double
+
+/-- info: 'ValueLaw.no_triple' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_triple
+
+/-- info: 'ValueLaw.no_growth_rep' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.no_growth_rep
+
+/-- info: 'ValueLaw.shift_uniform' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.shift_uniform
+
+/-- info: 'ValueLaw.growth_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ValueLaw.growth_one
+
+-- Firing: one law behind several no-go results (head run Hd, K marking the copies of a datum t, σ_t = er t I): a run of σ_t m is the image of the marked run until the mark is first called, then t's own run on the image of the residue (firing, an equivalence, no hypothesis; the branches overlap only at d = 0: branches_overlap, excl_pos); the call is unique (call_unique); the two phases as equivalences (before_call, after_call); readings of phase 2 (same_call, stop_law); no_return and blind for any outcome class the datum never reaches; positional form with two marks, one direction (firing_img; not an iff: img_converse_fails); the six corollaries sealed, core, no_parity_branch, conserve, first_call_law, fresh_after_call stand beside the library ones with the same types. Scope: Hd fires S-redexes only; the real context is built from S and I. Reviewed; branches_overlap, excl_pos, er_K_id, img_converse_fails, I_datum_stops come from the review and have had no second reading
+#audit_clean
+  Firing.sg_call
+  Firing.hdS_onK
+  Firing.call_unique
+  Firing.not_past_call
+  Firing.firing
+  Firing.after_call
+  Firing.before_call
+  Firing.no_return
+  Firing.blind
+  Firing.sealed
+  Firing.core
+  Firing.no_parity_branch
+  Firing.conserve
+  Firing.first_call_law
+  Firing.spine_mark
+  Firing.firing_img
+  Firing.fresh_after_call
+  Firing.same_call
+  Firing.stop_law
+  Firing.before_call_needs_hyp
+  Firing.branches_overlap
+  Firing.excl_pos
+  Firing.er_K_id
+  Firing.img_converse_fails
+  Firing.I_datum_stops
+
+/-- info: 'Firing.firing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.firing
+
+/-- info: 'Firing.call_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Firing.call_unique
+
+/-- info: 'Firing.after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.after_call
+
+/-- info: 'Firing.before_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.before_call
+
+/-- info: 'Firing.no_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.no_return
+
+/-- info: 'Firing.firing_img' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.firing_img
+
+/-- info: 'Firing.stop_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.stop_law
