@@ -13,7 +13,7 @@ control.  The base `K` is enough; a design that fixes its own place list for eac
 The law behind this (`conserve`): with `K` marking the copies of the count, the time at which a state is reached plus
 that state's exact remaining running time equals the time at which the context first fires a copy plus the count's
 exact running time; since a count runs at least 14 steps per unit of value and a unary count of value `n` runs
-exactly `14 n`, the values a fixed context can reach are at most `n + P`, with `P` fixed by the context, and every
+exactly `14 n`, the values a fixed context can reach from the unary count of value `n` are at most `n + P`, with `P` fixed by the context (from a general place list the proved bound is `1.5 n + P`), and every
 constant shift `n ↦ n + P` is reached.  The hypothesis a design must break is the uncontrolled base: the law needs
 the run to end at a stuck base, so the caller must choose a base that gives control back.
 

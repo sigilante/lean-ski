@@ -58,8 +58,8 @@ all for uncontrolled bases.  The case of firing one copy and keeping another is 
 analysed.  Only format 1 (`Y (Q X)`, places over `S R`) is covered.  The continuations range over all terms.  For
 pure-S continuations the reached-at-some-time target is degenerate (with `E0 = E1 = S` it holds at time 0), and the
 transfer to a labelled-hole specification is by hand.  `sealed` says nothing about doubling, whose target is
-`S`-headed.  A value bound (reachable doubled values at most n + P for a fixed P, uncontrolled base) is a hand
-sketch that relies on the by-inspection claim that no other `Y (Q _)` term is at the head inside a chain segment.
+`S`-headed.  The value bound (for the base `K`) is proved in `ValueLaw` (`conserve`, `bound`, `no_growth`), without the
+by-inspection claim.
 `state_is_fill`, `pure_Y`, `pure_Q`, `no_branch_any_lists`, `no_branch_rep`, `noReturn_ne_S`,
 `sealed_needs_noReturn`, `not_noReturn_SI`, `not_noReturn_base_I` and `weak_target_S` were contributed by the review
 and have had no second reading.

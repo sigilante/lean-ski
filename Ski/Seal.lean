@@ -4,7 +4,7 @@ open SteeredLoop (on)
 
 /-!
 # Seal: when a rest can be sealed with a live entry across one entry: a reduction to the head run of the unit,
-# families settled, a bridge to the zip, and the one open shape
+# families settled, a bridge to the zip, and the shape `S a b` (closed in `SealClosed`)
 
 Head reduction only (`ParityStack.Hd`).  Two inert marks: `K` stands for a rest, `I` for a live entry.  Every fixed
 part is a pure S-term.  Every run below was derived by hand from `S a b c r → a c (b c) r` and is pinned by
@@ -88,7 +88,7 @@ reaches a one-argument `S x`; the question is thereby reduced to `F = S a b`.  T
 assumes the round for ALL `h`, `J`, `v` (it uses the single instance `K`, `σ`, `I`); a round that needs the structure
 of the handle `h`, of `J`, or of the visitor is not covered.  The applied-stack count under `Y` is a cheaper variant
 of `BorrowCounter.unary_count` (13-leaf unit, 10 steps and 6 arguments per round, against 55 leaves, 14 and 9 under
-`Y∘Q`): one count, no comparison.  The open statement requires `F` and `σ` free of BOTH marks: with `σ = I` the
+`Y∘Q`): one count, no comparison.  The question requires `F` and `σ` free of BOTH marks: with `σ = I` the
 answer is yes at once (`S S K I I → S I (K I) I`).  The results `Desc`, `danger_iff_desc`, `not_danger_one`,
 `family_reach`, `delivered_gate_clear`, `zip_inst_needs_danger`, `no_zip_one`, `no_zip_one_uniform` and
 `header_needs_I_free` were contributed by the review itself: they are kernel-checked and gated, but have had no second

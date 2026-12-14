@@ -5,7 +5,7 @@ open SteeredLoop (on)
 set_option autoImplicit false
 
 /-!
-# Firing: one law behind the no-go results
+# Firing: one law behind several no-go results
 
 A run is the image of the marked run until the datum is first called, then the datum's own run on the residue.
 
@@ -38,8 +38,9 @@ COROLLARIES (the same statements as the library; each one is checked against the
 ascription at the end of this file, at default and at reducible transparency).  `sealed`, `core`,
 `no_parity_branch` (`CcHalve`), `conserve` (`ValueLaw`), `first_call_law` (`FirstCall`; with the marked class
 invariant `FirstCall.arrival_class`), `fresh_after_call` (`TwoMark`; with the marked stone invariant
-`TwoStones.stn_hd`).  They are derived without the library headlines and stand beside them; the library proofs are
-unchanged.
+`TwoStones.stn_hd`).  They are derived from `firing` and `firing_img`, which reuse the library's simulations (`FirstCall.lockstep`,
+`TwoMark.lockstep2`) and helper lemmas but not the theorems they reprove; they stand beside them, and the library
+proofs are unchanged.
 
 WHAT ANY CONSTRUCTION MUST BREAK (readings of the law; each item says what is proved).
 1. The datum is seen only when called: up to the first time a mark reaches the head, the real run is the
@@ -72,8 +73,8 @@ overlap exactly when `d = 0` (`branches_overlap`: `t = S`, `m = K`, `c = 0`), an
 (`excl_pos`).  The six corollaries have the library types, checked at reducible transparency; `first_call_law` also
 needs `FirstCall.arrival_class`, and `fresh_after_call` also needs `TwoStones.stn_hd`.  `firing_img` is one
 direction only (`img_converse_fails`, `m = S S S K`).  Item 4 of the list above is not proved; item 5 is a scope
-note.  The account of which ingredients each no-go result uses was checked on `SealClosed.copies_no`,
-`TwoStones.two_stones` and `TwoStones.no_skip_bottom` only.  `excl_pos`, `branches_overlap`, `img_converse_fails`,
+note.  The other no-go results (`SealClosed.copies_no`, `SealLayouts`, `TwoStones.two_stones`,
+`TwoStones.no_skip_bottom`, `OneStone`) are not derived from `firing` here.  `excl_pos`, `branches_overlap`, `img_converse_fails`,
 `er_K_id`, `I_datum_stops` and the reducible-transparency fidelity checks were contributed by the review and have had
 no second reading.
 -/
