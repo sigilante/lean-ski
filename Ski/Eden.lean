@@ -57,7 +57,7 @@ WHAT THIS IS NOT.
 * The class law of `CopyRegress` does not exclude the round start (`target_in_FR`).
 * No claim of universality.
 
-AFTER REVIEW.  Every theorem here elaborates with axioms within {propext, Quot.sound}; no sorry.  Statements match
+AFTER REVIEW.  Every theorem here elaborates with axioms within {propext, Quot.sound}; no `sorry`.  Statements match
 their docstrings, with these corrections.  (1) `chain_bound` is about head S-steps (`Hd`) only; it gives no bound for
 K- or I-steps or for steps below the head.  (2) `pred_unique` says that the predecessor at a split of `args u` (the
 form given by `Predecessor.pred_iff`) depends only on the split index; "one predecessor per split index" is that

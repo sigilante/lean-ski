@@ -94,7 +94,7 @@ WHAT IS NOT COVERED.  Other bottoms than `S S` (for the automaton and the return
 count.  The junk count handed over by `blank_tower` (exactly `i` entries for `i` top blanks, each a handle `bj_call`
 that calls the passenger) is untested, and no law here limits a test of it.  Nothing here concerns universality.
 
-AFTER REVIEW.  All results elaborate with no sorry, under propext / Quot.sound only.  Statements were restated from
+AFTER REVIEW.  All results elaborate with no `sorry`, under propext / Quot.sound only.  Statements were restated from
 the Lean and the load-bearing runs re-derived by hand or by separate pins: `sw_step` (4 steps); the pass on `[w, b]` (6 steps, junk
 `[S S B X, α X]`, `X = ub B (S (ub B)) α`) and on `[b, w]` (junk: the entry of the letter next to the bottom
 first); `ret1` (6 steps); `bw_Bw` (8 steps, every step); `wb_D` (25 = 4 + 6 + 6 + 1 + 6 + 2 steps, 6 junk entries);

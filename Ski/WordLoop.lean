@@ -61,7 +61,7 @@ made of itself and brings `K` to the head if the word has no `c`, `I` if it has 
 (by `WordReader.excl`).  `writes_G2_word`: writer letters with the wrappers `S (S S e)` write a `WordReader` word.
 `g2_handover_end`: a letter on a visitor `S S D` made of the datum; the code is not called within the 5 pinned steps.
 
-AFTER REVIEW.  All results elaborate with no sorry, under propext / Quot.sound only.  Re-derived by hand: the step
+AFTER REVIEW.  All results elaborate with no `sorry`, under propext / Quot.sound only.  Re-derived by hand: the step
 counts of `blank_step`, `mark_step`, `M_step`, `seal_end`, `restart_ptr` and `report_end`; `gen` on the word
 [mark [blank]] (6 steps); `tc_closed` at k = 1, 2.  Three closed instances (8, 12 and 6 steps) were checked
 independently as instances of `gen`, `gen` and `halt_run`.  Words are a nested inductive type (a mark carries a

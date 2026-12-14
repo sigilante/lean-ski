@@ -60,7 +60,7 @@ sink and a rejecting sink when tests are used (`dfa4_reads`).
 * `OpenLetter.search`: "contains c" by early exit.
 
 ## After review
-All results elaborate with no sorry and with axioms propext / Quot.sound only.  The probe law was re-derived by hand
+All results elaborate with no `sorry` and with axioms propext / Quot.sound only.  The probe law was re-derived by hand
 for depths 0 to 3; the head, first entry and junk agree with `pk`, `pa` and `jk`.  `run` was checked independently on
 closed programs (flp (flp K) at 4 steps; rst (flp test) at 15; a test that exits, 15; a test that reads on, 33), with
 every step count equal to `cost`.  `dfa_iff` was checked on "odd number of a's" (aba: I at 24; ab: K at 21; start 1,

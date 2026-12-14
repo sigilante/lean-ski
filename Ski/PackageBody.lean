@@ -78,7 +78,7 @@ WHAT THIS IS NOT.
   gives an infinite chain); this is not proved here.
 * No claim of universality.
 
-AFTER REVIEW.  The Lean statements hold as stated; the file elaborates with no sorry, axioms within propext and
+AFTER REVIEW.  The Lean statements hold as stated; the file elaborates with no `sorry`, axioms within propext and
 Quot.sound.  The draft's prose was corrected as follows (the text above reads so):
 * Headline: every body `f` has `Desc B f`: every body ever belongs to the set of `Desc`-descendants of `B`, which
   depends on `B` alone and lies within the subterms of weak reducts of `B` (`package_der`).  `σ` and fired text
