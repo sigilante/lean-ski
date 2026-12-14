@@ -17,7 +17,7 @@ The head reduction is the library's `Step` (normal order); the terms need not be
   Church–Rosser (`Ncfp.wsteps_to_normal`) a head reduct of `t` reduces to the same normal form, and a weak
   reduct of `S x`, `S x y` or `K x` keeps its head and arity, with reducts of the arguments in place
   (`wsteps_S1`, `wsteps_S2`, `wsteps_K1`).
-* `not_normalizing_endless`: a term whose head run is endless (`Race.Endless`) has no normal form (a normal
+* `not_normalizing_endless`: a term whose head run is endless through `S`-headed terms (`Race.Endless`) has no normal form (a normal
   term is a weak head normal form; `eval_back`, then determinism of the head run).
 * `lift`: if `Below t v` and `Race.Endless v`, then `t` has no normal form.  `no_normal_reduct`: the same,
   as "no weak reduct of `t` is normal", i.e. no reduction sequence from `t`, in any order, ends in a
@@ -168,7 +168,7 @@ theorem normal_whnf {n : Term} (h : Normal n) : Whnf n := by
     obtain ⟨u, s⟩ := hs
     exact absurd s.weak (h u)
 
-/-- **An endless head run means no normal form.** -/
+/-- **An endless head run through `S`-headed terms means no normal form.** -/
 theorem not_normalizing_endless {t : Term} (h : Endless t) : ¬ Normalizing t := by
   intro ⟨n, hn, nf⟩
   obtain ⟨v, ⟨hs, hv⟩, _⟩ := eval_back hn ⟨.refl n, normal_whnf nf⟩
@@ -176,7 +176,7 @@ theorem not_normalizing_endless {t : Term} (h : Endless t) : ¬ Normalizing t :=
 
 /-! ## The lift -/
 
-/-- **The lift.**  An endless head run at a node below head normal forms: the whole term has no normal form. -/
+/-- **The lift.**  An endless head run through `S`-headed terms at a node below head normal forms: the whole term has no normal form. -/
 theorem lift {t v : Term} (h : Below t v) (hv : Endless v) : ¬ Normalizing t :=
   fun ht => not_normalizing_endless hv (normalizing_below h ht)
 
