@@ -493,6 +493,7 @@ import Ski.OneStone
 import Ski.CcHalve
 import Ski.ValueLaw
 import Ski.Firing
+import Ski.RoundCert
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14668,3 +14669,60 @@ open Ski.Audit
 
 /-- info: 'Firing.stop_law' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Firing.stop_law
+
+-- RoundCert: a certificate checker for counter-pumped rounds (a counter of ctx-layers over a base, pumped down by a fixed open block, a fixed open frame between rounds); four decidable checks (block and frame open runs by trun, frame length positive, the transient by runH and peel); generic block, loop, frame, round (the old rest never read), run and endless proved once; the instance S(S(S(S(SS)S))S)SS (check_ex by decide +kernel; round r in 32 + 6r steps, round_ex; steps_ex = 83 + r(3r + 29); endless_ex)
+#audit_clean
+  RoundCert.subst
+  RoundCert.inst_subst
+  RoundCert.fill
+  RoundCert.inst_fill
+  RoundCert.inst_x
+  RoundCert.env3
+  RoundCert.sub3
+  RoundCert.env_sub3
+  RoundCert.env3_hi
+  RoundCert.Cert
+  RoundCert.Cert.topI
+  RoundCert.Cert.itr
+  RoundCert.Cert.X
+  RoundCert.Cert.R
+  RoundCert.Cert.blockStart
+  RoundCert.Cert.blockEnd
+  RoundCert.Cert.frameStart
+  RoundCert.Cert.frameEnd
+  RoundCert.peel
+  RoundCert.peel_atom
+  RoundCert.peel_sound
+  RoundCert.check
+  RoundCert.Cert.on_append
+  RoundCert.Cert.block
+  RoundCert.Cert.lo
+  RoundCert.Cert.loop
+  RoundCert.Cert.frame
+  RoundCert.Cert.roundOut
+  RoundCert.Cert.round
+  RoundCert.Cert.rs0
+  RoundCert.Cert.stateAt
+  RoundCert.Cert.steps
+  RoundCert.Cert.transient
+  RoundCert.run
+  RoundCert.steps_ge
+  RoundCert.endless
+  RoundCert.Ex.s
+  RoundCert.Ex.D
+  RoundCert.Ex.T1
+  RoundCert.Ex.A
+  RoundCert.Ex.ex
+  RoundCert.Ex.ap
+  RoundCert.Ex.vg
+  RoundCert.Ex.vY
+  RoundCert.Ex.vZ
+  RoundCert.Ex.cex
+  RoundCert.Ex.check_ex
+  RoundCert.Ex.X_ex
+  RoundCert.Ex.R_ex
+  RoundCert.Ex.round_ex
+  RoundCert.Ex.run_ex
+  RoundCert.Ex.steps_succ_ex
+  RoundCert.Ex.steps_ex
+  RoundCert.Ex.endless_ex
