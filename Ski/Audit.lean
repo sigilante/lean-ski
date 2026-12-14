@@ -15605,7 +15605,7 @@ open Ski.Audit
   PassengerTouch.dec_unreached
   PassengerTouch.dprime_unreached
 
--- MultiCounter: round certificates with several counter slots, blocks that read and write back layers of every slot, affine per-phase counter updates (n -> A n + b over Nat); check_ofMulti embeds MultiCert; instance: P1 LINEAR sample 15 (S(S(SSS))(S(SS))(SS)), also as a one-counter MultiCert
+-- MultiCounter: round certificates with several counter slots, blocks that read and write back layers of every slot, affine per-phase counter updates (n -> A n + b over Nat); check_ofMulti embeds MultiCert; instances: P1 LINEAR samples 15, 39 (blocks reading one layer of Y) and 21 (two-phase one-counter MultiCert)
 #audit_clean
   MultiCounter.subst_subst
   MultiCounter.subst_cl
@@ -15718,4 +15718,27 @@ open Ski.Audit
   MultiCounter.Ex15.c15m
   MultiCounter.Ex15.check15m
   MultiCounter.Ex15.spine15m
+  MultiCounter.Ex39.ap
+  MultiCounter.Ex39.A
+  MultiCounter.Ex39.T0
+  MultiCounter.Ex39.t39
+  MultiCounter.Ex39.Q
+  MultiCounter.Ex39.P1
+  MultiCounter.Ex39.push39
+  MultiCounter.Ex39.fpush39
+  MultiCounter.Ex39.c39
+  MultiCounter.Ex39.check39
+  MultiCounter.Ex39.spine39
+  MultiCounter.Ex39.nxt39
+  MultiCounter.Ex21.ap
+  MultiCounter.Ex21.E
+  MultiCounter.Ex21.t21
+  MultiCounter.Ex21.Wt
+  MultiCounter.Ex21.Vt
+  MultiCounter.Ex21.Yb
+  MultiCounter.Ex21.c21
+  MultiCounter.Ex21.check21
+  MultiCounter.Ex21.spine21
+  MultiCounter.Ex21.drift21
+  MultiCounter.Ex21.check21K
   MultiCounter.KCert.instDecidablePhaseOk

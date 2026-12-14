@@ -43,17 +43,25 @@ PROVED (generic, once):
   slot 1 the counter `Y`; `rd = [1,0]`, `wr = [0,0]`, `cr = [0,cY]`, `src = [1,1]`, `ex = [ga,yb]`): the
   one-counter shape is the uncoupled two-slot case.  Proved via `trun_subst` (the open head run commutes with
   substitution).
-INSTANCE.  Sample 15 of the P1 LINEAR sample, `S(S(SSS))(S(SS))(SS)` at the root (path `[]`), which
-`derive_multi.py` did not certify ("no block template"): `c15` (two slots, both `SS[·]` over
-`B = S(SS)(SS)`; template `g Y W`, `W = S B (SS B)`; block 12 steps reading ONE layer of `Y` and writing it
-back; frame 1 step `B Y W → (SS Y)(SS Y) W`; transient 66 steps).  `check15` by `decide +kernel`; `spine15`.
-The block of `c15` reads but does not grow `Y` (`wr = rd`), so no coupling is used.  The same finding also has
-a one-counter `MultiCert` certificate `c15m`, with the template `g (SS Y') W` (the Y slot shifted by one
-layer) and `ga = 2`, `yb = 1`: `check15m`, `spine15m`.
+INSTANCES.  Three findings of the P1 LINEAR sample (`notes/checks/p1/phase/linear_sample.json`) that
+`derive_multi.py` did not certify; each certificate was read by hand from the trace of that one node and is
+checked by `decide +kernel` through `SpineLift.checkPath`.
+* Sample 15, `S(S(SSS))(S(SS))(SS)`, path `[]` (P1: "no block template"): `c15` (two slots, both `SS[·]` over
+  `B = S(SS)(SS)`; template `g Y W`, `W = S B (SS B)`; block 12 steps reading ONE layer of `Y` and writing it
+  back; frame 1 step `B Y W → (SS Y)(SS Y) W`; transient 66 steps): `check15`, `spine15`.  Also a one-counter
+  `MultiCert` certificate `c15m` with the template `g (SS Y') W` (`ga = 2`, `yb = 1`): `check15m`, `spine15m`.
+* Sample 39, `SS(SSS(S(S(SS))))(SS)`, path `[(1,1),(5,1),(1,0),(4,1)]` (P1: "no block template"): `c39`, the same
+  shape (block 10 steps reading one layer of `Y`; frame 7 steps): `check39`, `spine39`.
+* Sample 21, `S(SSS)S(S(SSS))S`, path `[]` (P1: "no cycle"): `c21`, a two-phase one-counter `MultiCert`
+  (context `E[·]`, `E = S(S(SSS))`, base `E E`; phase B's template carries `Y' (E Y')` in the `Y` slot):
+  `check21`, `spine21`; and as a two-slot certificate through `check_ofMulti` (`check21K`).
+None of the three uses coupling: every block has `wr = rd` off its driver, and each counter grows by one per
+phase (`nxt15`, `nxt39`, `drift21`).
 
 NOT CLAIMED.  Nothing about universality, about any census class (LINEAR or otherwise) as a whole, or about the
 decidability of anything (in particular of which phase fires next): `check` is a sufficient test on given
-finite data, not a decision procedure for divergence.  Nothing about any term other than `t15`.  A failed or
+finite data, not a decision procedure for divergence.  Nothing about any term other than `t15`, `t39`, `t21`.
+No instance here exercises coupling (`wr > rd`); the coupled case is proved generically only.  A failed or
 missing certificate says nothing.  The theorems are about the head run `Hd` of the end node of the path.
 -/
 
@@ -899,4 +907,108 @@ theorem check15m : checkPath (fun v => MultiCert.check c15m v) [] t15 = true := 
 theorem spine15m : ¬ Ncfp.Normalizing t15 ∧ MultiCert.RoundLaw c15m [] t15 := MultiCert.sound check15m
 
 end Ex15
+
+/-! ## Instance: sample 39 of the P1 LINEAR sample
+
+`SS(SSS(S(S(SS))))(SS)`, census path `[1, 1, 0, 1]` (Lean path `[(1, 1), (5, 1), (1, 0), (4, 1)]`), also stopped at
+"no block template" in P1.  Read by hand from the trace of that node: the live part is `g Y T0` with `g`, `Y`
+counters of `SS[·]`-layers over `A = S(S(S(SS)))(SS)` and the constant `T0 = (SS(SS A)) (SS A (SS(SS A)))`; one
+block of 10 steps takes `(SS g') (SS Y') T0` to `g' (SS Y') T0` applied to four new entries (opening `Y` by one
+layer); the frame of 7 steps takes `A Y T0` to `Y (SS Y) T0` applied to two entries; at step 74 the state is
+`A (SS)^4[A] T0` applied to a rest. -/
+namespace Ex39
+open StallLaw (Tm cl)
+
+abbrev ap (f a : Tm) : Tm := .app f a
+
+def A : Term := S ⬝ (S ⬝ (S ⬝ (S ⬝ S))) ⬝ (S ⬝ S)
+def T0 : Term := S ⬝ S ⬝ (S ⬝ S ⬝ A) ⬝ (S ⬝ S ⬝ A ⬝ (S ⬝ S ⬝ (S ⬝ S ⬝ A)))
+/-- `SS(SSS(S(S(SS))))(SS)`. -/
+def t39 : Term := S ⬝ S ⬝ (S ⬝ S ⬝ S ⬝ (S ⬝ (S ⬝ (S ⬝ S)))) ⬝ (S ⬝ S)
+
+/-- `Q = g (SS Y') T0` in the block's end variables. -/
+def Q : Tm := ap (ap (.x 0) (ap (cl (S ⬝ S)) (.x 1))) (cl T0)
+def P1 : Tm := ap (ap (cl A) (cl (S ⬝ S ⬝ (S ⬝ S ⬝ A)))) Q
+def push39 : List Tm :=
+  [P1, ap (ap (cl (S ⬝ S ⬝ A)) Q) P1, ap (cl (S ⬝ S ⬝ A ⬝ (S ⬝ S ⬝ A ⬝ (S ⬝ S ⬝ (S ⬝ S ⬝ A))))) Q,
+   ap (ap (.x 1) (cl T0)) Q]
+/-- The frame's two entries, in `x 1 = Y`. -/
+def fpush39 : List Tm :=
+  [ap (ap (.x 1) (ap (.x 1) (ap (cl (S ⬝ S)) (.x 1)))) (cl T0),
+   ap (ap (ap (.x 1) (ap (cl (S ⬝ S)) (.x 1))) (ap (ap (cl (S ⬝ S)) (.x 1)) (ap (.x 1) (ap (cl (S ⬝ S)) (.x 1)))))
+     (cl T0)]
+
+def c39 : KCert where
+  ctxs := [Ex15.D, Ex15.D]
+  bases := [A, A]
+  phases := [{ top := ap (ap (.x 0) (.x 1)) (cl T0), drv := 0, blockLen := 10, rd := [1, 1], wr := [0, 1],
+               zn := .S, push := push39, frameLen := 7, cr := [0, 0], src := [1, 1], ex := [0, 1],
+               fz := .S, fpush := fpush39 }]
+  trLen := 74
+  n0 := [0, 4]
+  z0 := .S
+
+theorem check39 : checkPath (fun v => check c39 v) [(1, 1), (5, 1), (1, 0), (4, 1)] t39 = true := by decide +kernel
+
+/-- Sample 39 of the P1 LINEAR sample: `SS(SSS(S(S(SS))))(SS)` has no normal form, and the node at path
+`[(1, 1), (5, 1), (1, 0), (4, 1)]` has the two-slot round law of `c39`. -/
+theorem spine39 : ¬ Ncfp.Normalizing t39 ∧ RoundLaw c39 [(1, 1), (5, 1), (1, 0), (4, 1)] t39 := sound check39
+
+/-- The counter `Y` grows by one per phase, and phase `n` takes `7 + 10 n` head steps. -/
+theorem nxt39 (n : Nat → Nat) : c39.nxt 0 n 1 = n 1 + 1 ∧ c39.phaseLen 0 n = 7 + 10 * n 1 := ⟨rfl, rfl⟩
+
+end Ex39
+
+/-! ## Instance: sample 21 of the P1 LINEAR sample
+
+`S(SSS)S(S(SSS))S` at the root, which stopped at "no cycle" in P1.  Read by hand from its trace: with
+`E = S(S(SSS))` and the context `E[·]`, the block `E g Y Z → g Y (Y (g Y))` (4 steps, pushing
+`S (g Y) (Y (g Y))` above `Z`) is generic in `g`, `Y`, `Z`.  The run alternates two passes: phase A with
+template `g Y Z`, and phase B with template `g (Y' (E Y')) Z`.  Taking the base to be `E E` (one layer above `E`)
+folds the last block of each pass into the frame (8 steps each), so a frame never has to read `Z`.  This is a
+one-counter `MultiCert` (two phases, `drift = 1`); no second counter is needed. -/
+namespace Ex21
+open StallLaw (Tm cl)
+
+abbrev ap (f a : Tm) : Tm := .app f a
+
+def E : Term := S ⬝ (S ⬝ (S ⬝ S ⬝ S))
+/-- `S(SSS)S(S(SSS))S`. -/
+def t21 : Term := S ⬝ (S ⬝ S ⬝ S) ⬝ S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ S
+
+/-- `W = x0 (E x0)`, `V = W (E W)` (frame variables). -/
+def Wt : Tm := ap (.x 0) (ap (cl E) (.x 0))
+def Vt : Tm := ap Wt (ap (cl E) Wt)
+/-- Phase B's `Y` slot: `Y' (E Y')`. -/
+def Yb : Tm := ap (.x 1) (ap (cl E) (.x 1))
+
+def c21 : MultiCert.MCert where
+  ctx := ap (cl E) (.x 0)
+  base := E ⬝ E
+  phases := [
+    { top := ap (ap (.x 0) (.x 1)) (.x 2), blockLen := 4, zn := ap (.x 1) (ap (.x 0) (.x 1)),
+      push := [ap (ap .S (ap (.x 0) (.x 1))) (ap (.x 1) (ap (.x 0) (.x 1))), .x 2],
+      frameLen := 8, cY := 0, ga := 0, yb := 0, fz := ap Wt (ap (.x 0) Wt),
+      fpush := [ap (ap .S (ap (.x 0) Wt)) (ap Wt (ap (.x 0) Wt)), ap (ap .S (ap (cl E) (.x 0))) Wt, .x 2] },
+    { top := ap (ap (.x 0) Yb) (.x 2), blockLen := 4, zn := ap Yb (ap (.x 0) Yb),
+      push := [ap (ap .S (ap (.x 0) Yb)) (ap Yb (ap (.x 0) Yb)), .x 2],
+      frameLen := 8, cY := 0, ga := 0, yb := 1, fz := Vt,
+      fpush := [ap Vt (ap Wt Vt), ap (ap .S (ap Wt Vt)) (ap Vt (ap Wt Vt)), ap (ap .S (ap (cl E) Wt)) Vt, .x 2] }]
+  trLen := 30
+  n0 := 2
+  z0 := S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S))))) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S))) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S)) ⬝ (S ⬝ (S ⬝ (S ⬝ S ⬝ S)))))))
+
+theorem check21 : checkPath (fun v => MultiCert.check c21 v) [] t21 = true := by decide +kernel
+
+/-- Sample 21 of the P1 LINEAR sample: `S(SSS)S(S(SSS))S` has no normal form, and its root has the two-phase
+one-counter round law of `c21`. -/
+theorem spine21 : ¬ Ncfp.Normalizing t21 ∧ MultiCert.RoundLaw c21 [] t21 := MultiCert.sound check21
+
+/-- One counter, growing by one per cycle; the same certificate as an uncoupled two-slot `KCert`. -/
+theorem drift21 : c21.drift = 1 := rfl
+
+theorem check21K : checkPath (fun v => check (ofMulti c21) v) [] t21 = true :=
+  check_ofMulti (t := t21) check21
+
+end Ex21
 end MultiCounter
