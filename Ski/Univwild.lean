@@ -20,7 +20,7 @@ enumerable and every sound certificate system for it misses some pure-S term", a
 * **Observer.**  A package's observer is RATIONAL: a deterministic bottom-up tree automaton `TreeAut α` (finitely
   many states `Fin N`, a state for each leaf `S`, `K`, `I`, a binary transition for application, and an output map
   `Fin N → α`); `ω v = out (eval v)`, so the preimage of each letter is a rational tree language.  The alphabet is
-  the image of `out`, finite since `Fin N` is.  `a : α` is the designated letter.  The class is REQUIRED: with an
+  the image of `out`, finite since `Fin N` is.  On the runs of pure-`S` terms the leaf states for `K` and `I` are never read.  `a : α` is the designated letter.  The class is REQUIRED: with an
   unrestricted observer `∃ p, p.Witnesses` is trivial (embed the instance injectively into normal forms and let the
   observer decide `Halts`).  The theorems below about a fixed `ω` (`Fire`, `Eternal`, `SoundCert`) hold for every
   function `ω`; for packages they are stated with the rational observer `p.ω`.  The class is not used in the
