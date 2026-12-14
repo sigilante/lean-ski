@@ -513,7 +513,7 @@ theorem periodic_of_check {c : Cert} {t : Term} {k R M : Nat} (h : check c t = t
         List.getElem?_append_left h3, List.getElem?_append_right (by omega)]
 
 /-- **A round certificate alone does not make the truncated stream periodic**: `S(S(S(S(SS)S))S)SS` has a checked
-certificate, and its depth-5 stream is not eventually periodic (`SpineStream.Ex.not_periodic5`). -/
+certificate, and its depth-5 stream is not eventually periodic (`SpineStream.Ex.not_periodic5`; that `tooth cex ex` is the stream of the term is `SpineStream.Ex.stream_ex`). -/
 theorem check_not_sufficient : ∃ (c : Cert) (t : Term), check c t = true ∧ ¬ SpineStream.PeriodicAt (SpineStream.Cert.tooth c t) 5 :=
   ⟨RoundCert.Ex.cex, RoundCert.Ex.ex, RoundCert.Ex.check_ex, SpineStream.Ex.not_periodic5⟩
 
