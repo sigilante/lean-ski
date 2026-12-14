@@ -5,7 +5,7 @@ open Term
 # RoundCert: a certificate checker for counter-pumped rounds; the round law of `S(S(S(S(SS)S))S)SS`
 
 A head run whose rounds grow by one fixed block each time (a "bouncer") is certified by finite open runs.
-The shape covered is: **a counter of `c`-layers over a base `A`, pumped down by a fixed open block, with a fixed
+The shape covered is: **a counter of `ctx`-layers over a base `A`, pumped down by a fixed open block, with a fixed
 open frame between rounds that builds the next counter.**
 
 DATA (`Cert`).  Open terms are `StallLaw.Tm`.  The live part of a state is one open template `top` in three
@@ -39,7 +39,7 @@ NOT CLAIMED.  Nothing about the census class PERIODIC as a whole: the classifier
 statement links `check` to it.  Nothing about any other term until its certificate is given and checked.  `check`
 is sufficient, not necessary: bouncers of another shape (several counters, a block that opens `Y` or `Z`, a
 frame that rewrites the rest) are not covered.  The theorems are about the head run `Hd` (S-redexes at the head
-only).  For the example, `¬ HasHnf ex` is a separate, independent route: `HnfS.no_hnf_of_bot` with `HnfS.fold`.
+only).  For the example, `¬ HasHnf ex` follows separately from `HnfS.no_hnf_of_bot`, since `HnfS.fold ex = 36` (not stated as a theorem here).
 -/
 
 namespace RoundCert
