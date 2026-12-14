@@ -523,6 +523,7 @@ import Ski.LinearCerts
 import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitArith
+import Ski.NoDec
 
 /-!
 # The audit manifest — build-enforced
@@ -15702,3 +15703,67 @@ open Ski.Audit
   OrbitArith.arith09
   OrbitArith.not_affine_instances
   OrbitArith.no_progression_instances
+
+-- NoDec: Z-absorption; a decrement needs a Z-wrap; no Z-wrap is reachable from t Z e (t closed); no_dec (atom model, no trailing argument, up to the first non-S head)
+#audit_clean
+  NoDec.gB
+  NoDec.thd_app
+  NoDec.gB_app_nonZ
+  NoDec.gB_app_Zh
+  NoDec.gB_ton_nonZ
+  NoDec.gB_ton_Zh
+  NoDec.gB_first
+  NoDec.step_eq
+  NoDec.eq_tonS
+  NoDec.gB_items
+  NoDec.gB_step
+  NoDec.gB_run
+  NoDec.absorbed_no_dec
+  NoDec.occ_item
+  NoDec.occ_x2
+  NoDec.occ_x0
+  NoDec.gB_noZ
+  NoDec.Inv2
+  NoDec.J
+  NoDec.Wrap
+  NoDec.mem_idx
+  NoDec.whole_good
+  NoDec.J_step
+  NoDec.J_final
+  NoDec.main
+  NoDec.start_J
+  NoDec.thd_vfree
+  NoDec.dec_needs_wrap
+  NoDec.gB_Zh_free
+  NoDec.orig_touch_no_wrap
+  NoDec.ChS
+  NoDec.Q
+  NoDec.Rr
+  NoDec.occ_app_l
+  NoDec.occ_app_r
+  NoDec.occ_app_of_r
+  NoDec.rr_noZ
+  NoDec.rr_Zh
+  NoDec.rr_ch
+  NoDec.rr_SS
+  NoDec.Inv'
+  NoDec.inv_step'
+  NoDec.NZ
+  NoDec.ZN
+  NoDec.Sp
+  NoDec.Prot
+  NoDec.St
+  NoDec.Full
+  NoDec.WrapN
+  NoDec.gB_of_items
+  NoDec.noWrapN
+  NoDec.wrap_wrapN
+  NoDec.prot_fresh
+  NoDec.full_step
+  NoDec.reach
+  NoDec.start_full
+  NoDec.no_wrap_reach
+  NoDec.no_dec
+  NoDec.main'
+  NoDec.dec_needs_wrapN
+  NoDec.wrap_to_dec
