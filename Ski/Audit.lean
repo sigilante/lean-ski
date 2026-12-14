@@ -510,6 +510,7 @@ import Ski.Opaque
 import Ski.FinBT
 import Ski.SimGroup
 import Ski.SimFront
+import Ski.Univwild
 
 /-!
 # The audit manifest — build-enforced
@@ -14668,3 +14669,19 @@ open Ski.Audit
 
 /-- info: 'Firing.stop_law' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Firing.stop_law
+
+-- Univwild: universality forces uncertifiable terms, at fixed conventions (head run Hd, any observer ω : Term → α,
+-- computability and r.e. = SKI-definable on quoteT codes, H = halting to whnf).  No hypotheses beyond the definitions;
+-- Fire_ω ∈ Σ⁰₁ is not formalised and not used.  Both directions of the universality question remain open.
+#audit_clean
+  Univwild.whnf_wsteps
+  Univwild.halts_iff
+  Univwild.diag
+  Univwild.halts_semidec
+  Univwild.co_halts_not_semidec
+  Univwild.compose_wsteps
+  Univwild.semidec_comp
+  Univwild.fire_hard
+  Univwild.uncertifiable
+  Univwild.eternal_not_semidec
+  Univwild.not_universal_of_certifiable
