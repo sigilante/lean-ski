@@ -57,7 +57,8 @@ enumerable and every sound certificate system for it misses some pure-S term", a
 
 * That `Fire_ω` is `Σ⁰₁` (run and watch), hence `Σ⁰₁`-complete, and that eternity is `Π⁰₁`-complete: this needs an SKI
   interpreter for the head run and for `ω`, and a rational observer.  Only hardness is proved, and only hardness is
-  used: the consequences for certificates do not depend on the upper bound.
+  used: the consequences for certificates do not depend on the upper bound.  (The upper bound is proved in
+  `Ski/FireSemidec.lean`: `fire_semidec`, `fire_complete`, `eternal_complete`.)
 * That `H` is `Σ⁰₁`-complete, or any comparison with other models of computation.
 * Anything about the Karp-Miller certifier beyond its being, by hypothesis, a sound certificate system.
 -/
