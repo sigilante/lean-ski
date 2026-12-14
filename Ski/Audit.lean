@@ -522,6 +522,7 @@ import Ski.MultiCert
 import Ski.LinearCerts
 import Ski.TwinLaw
 import Ski.PassengerTouch
+import Ski.OrbitArith
 
 /-!
 # The audit manifest — build-enforced
@@ -15603,3 +15604,82 @@ open Ski.Audit
   PassengerTouch.sz_config_unreached
   PassengerTouch.dec_unreached
   PassengerTouch.dprime_unreached
+
+-- OrbitArith: arithmetic of certified orbits (per MCert): counter value affine in the cycle number with period-len offsets (nAt_closed), head steps quadratic on each residue class (steps_closed, two_stepsAt), degree one / no superlinear counter growth in rounds, graph and range by linear arithmetic with residues, step times not affine (steps_second_diff, steps_not_affine); instances c21, c32, c36, LinearCerts.c09
+#audit_clean
+  OrbitArith.sum
+  OrbitArith.tri
+  OrbitArith.two_tri
+  OrbitArith.sum_congr
+  OrbitArith.sum_shift
+  OrbitArith.sum_add
+  OrbitArith.sum_mul
+  OrbitArith.sum_mono
+  OrbitArith.term_le_sum
+  OrbitArith.periodic_mul
+  OrbitArith.sum_periodic
+  OrbitArith.sum_rotate
+  OrbitArith.inc
+  OrbitArith.off
+  OrbitArith.blk
+  OrbitArith.cost
+  OrbitArith.base
+  OrbitArith.stepsAt
+  OrbitArith.ph_succ_add_len
+  OrbitArith.ph_mul_add
+  OrbitArith.inc_add_len
+  OrbitArith.R_mod
+  OrbitArith.R_mul_add
+  OrbitArith.off_closed
+  OrbitArith.off_mono
+  OrbitArith.blk_len
+  OrbitArith.cY_le
+  OrbitArith.nxt_eq
+  OrbitArith.nAt_eq
+  OrbitArith.cnt_snoc
+  OrbitArith.cnt_eq
+  OrbitArith.drift_eq
+  OrbitArith.nAt_closed
+  OrbitArith.nAt_cycle
+  OrbitArith.nAt_divmod
+  OrbitArith.steps_sum
+  OrbitArith.steps_cost
+  OrbitArith.cost_add
+  OrbitArith.cost_shift
+  OrbitArith.sum_cost
+  OrbitArith.sum_cost_cut
+  OrbitArith.sum_cost_cycles
+  OrbitArith.steps_closed
+  OrbitArith.steps_divmod
+  OrbitArith.two_stepsAt
+  OrbitArith.lenK_snoc
+  OrbitArith.lenK_closed
+  OrbitArith.degree_one
+  OrbitArith.nAt_succ
+  OrbitArith.nAt_le_linear
+  OrbitArith.ybTot
+  OrbitArith.yb_le
+  OrbitArith.nAt_le_ybTot
+  OrbitArith.no_superlinear
+  OrbitArith.nAt_graph_qf
+  OrbitArith.nAt_graph
+  OrbitArith.nAt_range
+  OrbitArith.phase_rounds
+  OrbitArith.steps_graph
+  OrbitArith.steps_image
+  OrbitArith.stepsAt_second_diff
+  OrbitArith.steps_second_diff
+  OrbitArith.steps_not_affine
+  OrbitArith.ok_of_check
+  OrbitArith.ok_of_checkPath
+  OrbitArith.orbit_closed
+  OrbitArith.ofRound_arith
+  OrbitArith.coeff21
+  OrbitArith.arith21
+  OrbitArith.coeff32
+  OrbitArith.arith32
+  OrbitArith.coeff36
+  OrbitArith.arith36
+  OrbitArith.coeff09
+  OrbitArith.arith09
+  OrbitArith.not_affine_instances
