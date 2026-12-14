@@ -18,7 +18,8 @@ PER SPINE (`spineNN`): `¬ Ncfp.Normalizing tNN ∧ RoundLaw cNN p tNN`.  The ce
 base, live template, block, frame, transient) is specific to each term and enters
 only through `checkNN`.
 
-NOT CLAIMED.  Nothing about any term other than the `tNN` below.
+NOT CLAIMED.  Nothing about any term other than the `tNN` below, and nothing about the census class PERIODIC as
+a whole (the census label is not formalised here).
 `RoundLaw` describes the head run of the end node only; `tNN` itself may have a weak head normal form when the
 path is not empty.  No statement here says that a term without a `spineNN` lacks a certificate.
 
