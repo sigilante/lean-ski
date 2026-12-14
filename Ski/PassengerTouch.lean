@@ -15,10 +15,12 @@ Variables: `Z = x 0`; the passenger `e = L c N = S (J c N)` (`TwinLaw.e`).
   a tower `T n` built over `X₀` forces `X₀` to be `S`-headed).
 * `passenger_first_touch`: the ORIGINAL passenger `e` of `t Z e` (index `|targs t| + 1`, tracked by `Trk`, so along
   every head run, frozen-node unfoldings included) obeys the law. Formally for `|targs t| ≥ 2`; for
-  `|targs t| ≤ 1` the conclusion's shape fails (e.g. `t = S S`), though the node formed is then `Z e`.
+  `|targs t| = 1` the conclusion's shape fails (e.g. `t = S S`), though the node formed is then `Z e`; for
+  `|targs t| = 0` nothing is tracked.
 * `lstar_config_unreached`: `S [S, S Z, S, e, …]` is never reached with the original `e` at index 3.
   `sz_config_unreached`: `S [p, S Z, e, …]` with `p` `S`-headed is never reached with the original `e` at index 2;
-  instances `dec_unreached` (`DEC Z e …`) and `dprime_unreached` (`D'(Z) e …`).
+  instances `dec_unreached` (`DEC Z e …`) and `dprime_unreached` (`D'(Z) e …`). All four carry
+  `|targs t| ≥ 2` as a hypothesis.
 
 `t` need not be closed for these statements. NOT claimed: anything about COPIES of `e` (a copy spilled when
 `|targs x₁| = 1` is consumed at once and its successor's left neighbour is not controlled by `Inv`), or after `e` is
@@ -214,7 +216,7 @@ theorem lstar_config_unreached {t u : Tm} {j' : Nat} {r : List Tm} (h2 : 2 ≤ (
   rcases this with h | h <;> cases h
 
 /-- The top-level `D'(Z) e` and `DEC Z e` configurations are not reached with the original passenger at index 2
-(compare `Twin.frozen_run`, which covers every occurrence of `e`). -/
+(compare `TwinLaw.frozen_run`, which covers every occurrence of `e`). -/
 theorem sz_config_unreached {t u p : Tm} {r : List Tm} (h2 : 2 ≤ (targs t).length)
     (k : Trk (ton t [Z, e]) ((targs t).length + 1) u 2) (hs : thdS u = true) (hp : thd p = .S)
     (hu : targs u = p :: (.S ⋆ Z) :: e :: r) : False := by
