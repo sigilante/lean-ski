@@ -2,7 +2,8 @@ import Ski.PassengerTouch
 open StallLaw FirstArrival TwinLaw
 
 /-!
-# NoDec: no closed pure-`S` loop body decrements a race letter (atom model)
+# NoDec: for closed pure-`S` `t`, `Z` never reaches the head of `t Z e` with an `N`-headed first argument
+(atom model, no trailing argument, `S`-only head run)
 
 The closed-`s` DEC-BODY question: is there a closed `t` with `t Z e →Hd Z (N A) …`, where `e = L c N =
 S (S (S S c) N)` is one race letter on the rest `N`? Here `Z = x 0`, `c = x 1`, `N = x 2` are ATOMS, and the run
@@ -12,8 +13,9 @@ is `StallLaw`'s `S`-only head run (`K`, `I` inert).
   `N`-headed (arguments of a `Z`-spine are frozen until `Z` reaches the head). `gB_step`: preserved by every
   head step; `absorbed_no_dec`.
 * `dec_needs_wrap`, `dec_needs_wrapN`: for closed `t`, a decrement is preceded by a Z-wrap (`Wrap`, `WrapN`:
-  a step `S [a, b, c, …]` with `a`, `b` passenger-free, `a` not `Z`-headed, `b ≠ Z` not absorbed, `c` carrying
-  the passenger). `orig_touch_no_wrap`: the original passenger never Z-wraps.
+  a step `S [a, b, c, …]` with `a`, `b` passenger-free, `a` not `Z`-headed, `gB (b ⋆ c) = false` (`WrapN`
+  refines this to `b ≠ Z ∧ gB b = false`), `c` carrying the passenger). `orig_touch_no_wrap`: the original passenger
+  never Z-wraps (for `2 ≤ |targs t|`, as in `PassengerTouch`).
 * `no_wrap_reach`: no term reachable from `t Z e` (`t` closed) is a Z-wrap. Proof: one whole-term invariant
   `Full = J ∧ ordOK ∧ St`, `St = gB ∨ NZ ∨ ZN ∨ Sp ∨ Prot`, with `PassengerTouch.Inv` strengthened by chain and
   `Rr` records on the spilled item (`start_full`, `full_step`, `reach`, `noWrapN`).
