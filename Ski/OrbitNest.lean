@@ -22,7 +22,9 @@ PROVED (generic).
 * Growth.  `roundLen_closed`: `roundLen m p = ofr + (m * ifr + ib * (m * p) + ib * 1 * tri m)`;
   `pAt_closed : 2 * pAt r + r = 2 * p0 + 2 * r * m0 + r * r`; `roundLen_cubic`:
   `ib * r³ ≤ 2 * roundLen (mAt r) (pAt r) + ib * r²` (round length at least cubic in the round number when
-  `ib ≥ 1`; the step count is then at least quartic).
+  `ib ≥ 1`; that the total step count is then at least quartic follows by summation but is NOT formalized).
+  Caveat: `check` does not require the counter contexts to be non-degenerate; if `ictx` or `octx` is a variable or
+  closed context, the counters are bookkeeping indices of the certificate, not distinct terms of the run.
 * Clock transfer.  `pAt_succ`: the inner counter grows each round by the outer counter `mAt r`, which is the
   number of outer blocks of that round; `pAt_eq_blocks : pAt r = p0 + blocks r` (the inner counter counts the
   outer blocks run so far).
