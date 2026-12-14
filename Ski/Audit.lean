@@ -521,6 +521,7 @@ import Ski.FireSemidec
 import Ski.MultiCert
 import Ski.LinearCerts
 import Ski.TwinLaw
+import Ski.PassengerTouch
 
 /-!
 # The audit manifest — build-enforced
@@ -15579,3 +15580,26 @@ open Ski.Audit
   TwinLaw.sigma_stroke1
   TwinLaw.sigma_stroke2
   TwinLaw.sigma_call
+
+-- PassengerTouch: the first-touch law for the passenger (an item after a Z-headed item is first consumed in a Z-headed node); the original passenger never stands in the DEC Z e, D'(Z) e or L* test configurations
+#audit_clean
+  PassengerTouch.T
+  PassengerTouch.Zh
+  PassengerTouch.Zh_app
+  PassengerTouch.RB_T
+  PassengerTouch.thdS_of
+  PassengerTouch.thd_of_thdS
+  PassengerTouch.Inv
+  PassengerTouch.inv_start
+  PassengerTouch.gm
+  PassengerTouch.gm1
+  PassengerTouch.gmR
+  PassengerTouch.inv_step
+  PassengerTouch.inv_trk
+  PassengerTouch.first_touch
+  PassengerTouch.first_touch_next
+  PassengerTouch.passenger_first_touch
+  PassengerTouch.lstar_config_unreached
+  PassengerTouch.sz_config_unreached
+  PassengerTouch.dec_unreached
+  PassengerTouch.dprime_unreached

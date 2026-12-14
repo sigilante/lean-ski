@@ -358,6 +358,7 @@ import Ski.PeriodicCerts
 import Ski.MultiCert
 import Ski.LinearCerts
 import Ski.TwinLaw
+import Ski.PassengerTouch
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
