@@ -524,6 +524,7 @@ import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitArith
 import Ski.NoDec
+import Ski.NoDec2
 
 /-!
 # The audit manifest — build-enforced
@@ -15767,3 +15768,35 @@ open Ski.Audit
   NoDec.main'
   NoDec.dec_needs_wrapN
   NoDec.wrap_to_dec
+
+-- NoDec2: trailing arguments (Z-free, non-N-headed); an N-head before Z from closed tW (atom model) and the marker with real numbers (c = S, l = 0, 1, 2); V-push law
+#audit_clean
+  NoDec2.Adm
+  NoDec2.ord_noZ
+  NoDec2.ord_ton_noZ
+  NoDec2.ord_init_r
+  NoDec2.start_J_r
+  NoDec2.start_full_r
+  NoDec2.no_dec_trail
+  NoDec2.adm_closed
+  NoDec2.adm_atom
+  NoDec2.no_dec_closed_trail
+  NoDec2.no_dec_atom_trail
+  NoDec2.trun_mid
+  NoDec2.tW
+  NoDec2.A0
+  NoDec2.nhead_witness
+  NoDec2.nhead_before_Z
+  NoDec2.Pb
+  NoDec2.numT
+  NoDec2.marker_l0
+  NoDec2.marker_l1
+  NoDec2.marker_l2
+  NoDec2.vpush
+  NoDec2.vpush_step
+  NoDec2.vpush_run
+  NoDec2.vpush_vfree
+  NoDec2.allV
+  NoDec2.vpush_init
+  NoDec2.vpush_reach
+  NoDec2.vpush_trail_fails
