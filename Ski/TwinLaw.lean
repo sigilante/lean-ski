@@ -15,15 +15,17 @@ in the σ runs `x 1` is the loop rest and the passenger's code is `x 3`.
 * `trk_right`: the item right after an unconsumed item never changes. `trk_left`: the item before it is
   built over (`RB`) the one there at the start.
 * `twin` / `twin_nest`: an item `b c` born in a step has its twin `c` before it; while `b c` is unconsumed, the
-  item before it is a `Nest` over `c` (same rightmost leaf). Corollary `born_SZ_unwrapped`: a born `S Z` is
-  never wrapped into the node `S M (S Z)` with `M ≠ Z` (this excludes the NODE route to `DEC Z`, `D'(Z)`).
+  item before it is a `Nest` over `c` (same rightmost leaf). Corollary `born_SZ_unwrapped`: a born `S Z`, while
+  unconsumed since its birth, is never wrapped into the node `S M (S Z)` with `M ≠ Z` (this excludes the NODE
+  route to `DEC Z`, `D'(Z)` from such an `S Z`; an `S Z` that was copied or unfolded from a stored node is not
+  covered).
 * `frozen_run`: for closed `t`, a head run of `t Z e` reaches `S p (S q₂) e …` at the top level (`q₂` open,
   `q₂ ≠ p`) only in a step that unfolds a stored item whose first two items already are `p, S q₂`.
   Instances `dec_frozen`, `dprime_frozen`, `inc_frozen`. (This, not the nested law, excludes the TOP-LEVEL
-  route; the proof uses `step_items` only.)
+  route; the proof uses no tracking lemma.)
 * `order_law`: along every head run of `t Z e` (`t` closed), an item containing `Z` and no passenger variable
-  is never preceded by an item containing a passenger variable. Corollary `call_mixed`: at the passenger's
-  call every argument containing `Z` also contains `c` or `N`.
+  (`x i`, i ≥ 1) is never preceded by an item containing a passenger variable. Corollary `call_mixed`: at the passenger's
+  call every argument containing `Z` also contains a passenger variable.
 * Exact runs (`rfl`): `dprime_run` (`D'(Z) = S (S (S (S S)) Z) (S Z)`: `D'(Z) e` reaches `Z (N A) …` in 10
   steps); `sigma_stroke1`, `sigma_stroke2`, `sigma_call` (the loop body with continuation `S S c X S`:
   the `rfl` facts are the endpoints; that the passenger is not called in between is checked by hand).
