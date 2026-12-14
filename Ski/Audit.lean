@@ -523,6 +523,7 @@ import Ski.LinearCerts
 import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitAlg
+import Ski.OrbitNest
 
 /-!
 # The audit manifest — build-enforced
@@ -15748,3 +15749,56 @@ open Ski.Audit
   OrbitAlg.check_conj21'
   OrbitAlg.roundGen_ex
   OrbitAlg.split00
+
+-- OrbitNest: parametric pumps (pump_iter, pumpLen_closed); nested certificates NCert (outer counter, each outer block one inner round; open-template inner loop law generic in the outer counter under lift); round, run, endless; roundLen_closed, roundLen_cubic (round length at least cubic in rounds); clock transfer (inner counter grows by the outer block count: pAt_succ, pAt_eq_blocks); MultiCert has constant increments (mcert_const_increment, mcert_no_transfer)
+#audit_clean
+  OrbitNest.on_append
+  OrbitNest.pumpLen
+  OrbitNest.pumpOut
+  OrbitNest.pump_iter
+  OrbitNest.pumpLen_ge
+  OrbitNest.tri
+  OrbitNest.two_tri
+  OrbitNest.pumpLen_closed
+  OrbitNest.env4
+  OrbitNest.sub4
+  OrbitNest.env_sub4
+  OrbitNest.env4_hi
+  OrbitNest.itr
+  OrbitNest.NCert
+  OrbitNest.check
+  OrbitNest.run
+  OrbitNest.steps_ge
+  OrbitNest.endless
+  OrbitNest.mcert_const_increment
+  OrbitNest.mcert_no_transfer
+  OrbitNest.NCert.T
+  OrbitNest.NCert.Xo
+  OrbitNest.NCert.Xi
+  OrbitNest.NCert.R
+  OrbitNest.NCert.ibStart
+  OrbitNest.NCert.ibEnd
+  OrbitNest.NCert.ifStart
+  OrbitNest.NCert.ifEnd
+  OrbitNest.NCert.ofStart
+  OrbitNest.NCert.ofEnd
+  OrbitNest.NCert.iblock
+  OrbitNest.NCert.ilo
+  OrbitNest.NCert.iloop
+  OrbitNest.NCert.oPush
+  OrbitNest.NCert.oblock
+  OrbitNest.NCert.roundOut
+  OrbitNest.NCert.roundLen
+  OrbitNest.NCert.round
+  OrbitNest.NCert.mAt
+  OrbitNest.NCert.pAt
+  OrbitNest.NCert.rs0
+  OrbitNest.NCert.rsAt
+  OrbitNest.NCert.steps
+  OrbitNest.NCert.transient
+  OrbitNest.NCert.roundLen_closed
+  OrbitNest.NCert.pAt_closed
+  OrbitNest.NCert.roundLen_cubic
+  OrbitNest.NCert.pAt_succ
+  OrbitNest.NCert.blocks
+  OrbitNest.NCert.pAt_eq_blocks
