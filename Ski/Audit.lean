@@ -516,6 +516,7 @@ import Ski.SimGroup
 import Ski.SimFront
 import Ski.Univwild
 import Ski.FireSemidec
+import Ski.MultiCert
 
 /-!
 # The audit manifest — build-enforced
@@ -15135,3 +15136,72 @@ open Ski.Audit
   SpineStream.Ex.tau_gaps
   SpineStream.Ex.not_periodic5
   SpineStream.Ex.periodicAt_iff
+
+-- MultiCert: round certificates with a cyclic list of phases (per-phase template, block, frame); generic phase law, k-phase and cycle law, run, endless; one-phase case consistent with RoundCert (check_ofRound, steps_ofRound); two-phase certificates for listed PERIODIC spines 21, 32, 36
+#audit_clean
+  MultiCert.itrT
+  MultiCert.Phase
+  MultiCert.Phase.topI
+  MultiCert.MCert
+  MultiCert.MCert.len
+  MultiCert.MCert.ph
+  MultiCert.MCert.rc
+  MultiCert.MCert.itr
+  MultiCert.MCert.X
+  MultiCert.MCert.R
+  MultiCert.MCert.frameStart
+  MultiCert.MCert.frameEnd
+  MultiCert.MCert.phaseOk
+  MultiCert.check
+  MultiCert.MCert.ph_mod
+  MultiCert.MCert.ph_succ_mod
+  MultiCert.MCert.ph_add_len
+  MultiCert.MCert.phaseOk_mod
+  MultiCert.MCert.phaseOk_all
+  MultiCert.MCert.inst_itrT
+  MultiCert.MCert.itr_add
+  MultiCert.MCert.rc_itr
+  MultiCert.MCert.on_append
+  MultiCert.MCert.frame
+  MultiCert.MCert.nxt
+  MultiCert.MCert.phaseLen
+  MultiCert.MCert.phaseOut
+  MultiCert.MCert.phase
+  MultiCert.MCert.cnt
+  MultiCert.MCert.lenK
+  MultiCert.MCert.outK
+  MultiCert.MCert.multi
+  MultiCert.MCert.R_period
+  MultiCert.MCert.drift
+  MultiCert.MCert.cnt_add
+  MultiCert.MCert.cycle
+  MultiCert.MCert.rs0
+  MultiCert.MCert.nAt
+  MultiCert.MCert.stateAt
+  MultiCert.MCert.steps
+  MultiCert.MCert.transient
+  MultiCert.run
+  MultiCert.steps_ge
+  MultiCert.endless
+  MultiCert.ofRound
+  MultiCert.ofRound_ph
+  MultiCert.ofRound_itr
+  MultiCert.check_ofRound
+  MultiCert.steps_ofRound
+  MultiCert.RoundLaw
+  MultiCert.sound
+  MultiCert.ap
+  MultiCert.t21
+  MultiCert.c21
+  MultiCert.check21
+  MultiCert.spine21
+  MultiCert.t32
+  MultiCert.c32
+  MultiCert.check32
+  MultiCert.spine32
+  MultiCert.t36
+  MultiCert.c36
+  MultiCert.check36
+  MultiCert.spine36
+  MultiCert.drift_21_32_36
+  MultiCert.cycleLen_21_32_36
