@@ -14670,7 +14670,7 @@ open Ski.Audit
 /-- info: 'Firing.stop_law' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Firing.stop_law
 
--- Univwild: universality forces uncertifiable terms, at fixed conventions (head run Hd, any observer ω : Term → α,
+-- Univwild: universality forces uncertifiable terms, at fixed conventions (head run Hd, rational observer = TreeAut,
 -- computability and r.e. = SKI-definable on quoteT codes, H = halting to whnf).  No hypotheses beyond the definitions;
 -- Fire_ω ∈ Σ⁰₁ is not formalised and not used.  Both directions of the universality question remain open.
 #audit_clean
@@ -14684,4 +14684,5 @@ open Ski.Audit
   Univwild.fire_hard
   Univwild.uncertifiable
   Univwild.eternal_not_semidec
+  Univwild.pure_eternal_not_semidec
   Univwild.not_universal_of_certifiable

@@ -17,18 +17,24 @@ enumerable and every sound certificate system for it misses some pure-S term", a
   the run stops exactly at weak head normal forms (`S`, `S a`, `S a b`; by `whnf_iff_step?_none`, not restated here), and `Hd n t v` says `v` is the `n`-th term
   of the run.  Reading the run as the iterate `Fⁿ t` of a head step `F` that is the identity on normal forms, "a
   letter occurs in `ω (Fⁿ t)` for some `n`" is `Fire ω a t` below.
-* **Observer.**  `ω : Term → α` with a designated letter `a : α`.  Every theorem here holds for EVERY function `ω`;
-  the intended class (rational observers: deterministic bottom-up tree automata into a finite alphabet) is not
-  formalised and not needed for what is proved.  The class matters for the half not proved here (`Fire` is `Σ⁰₁`).
+* **Observer.**  A package's observer is RATIONAL: a deterministic bottom-up tree automaton `TreeAut α` (finitely
+  many states `Fin N`, a state for each leaf `S`, `K`, `I`, a binary transition for application, and an output map
+  `Fin N → α`); `ω v = out (eval v)`, so the preimage of each letter is a rational tree language.  The alphabet is
+  the image of `out`, finite since `Fin N` is.  `a : α` is the designated letter.  The class is REQUIRED: with an
+  unrestricted observer `∃ p, p.Witnesses` is trivial (embed the instance injectively into normal forms and let the
+  observer decide `Halts`).  The theorems below about a fixed `ω` (`Fire`, `Eternal`, `SoundCert`) hold for every
+  function `ω`; for packages they are stated with the rational observer `p.ω`.  The class is not used in the
+  proofs; it matters for the half not proved here (`Fire` is `Σ⁰₁`) and for what `∃ p, p.Witnesses` means.
 * **Computability is the library's own model.**  Terms are coded by `quoteT` (the data encoding over `S | K | I |
   App`).  `f : Term → Term` is `Computable` when one SKI term `E` satisfies `E ⟨t⟩ ↠ ⟨f t⟩` for all `t`
   (weak reduction).  A set `A` of terms is `SemiDec` (r.e.) when one SKI term `P` satisfies: `t ∈ A` iff `P ⟨t⟩`
   reaches a weak head normal form.  Identifying these with Turing computability and recursive enumerability is the
   Church-Turing convention; it is a reading of the definitions, not a theorem of this file.
 * **The halting problem.**  `H = Halts`: instances are SKI terms, `I ∈ H` iff `I` reaches a weak head normal form.
-  It is `SemiDec` (`halts_semidec`); its `Σ⁰₁`-completeness is the classical theorem and is NOT formalised (it is not
-  used: only `co_halts_not_semidec` is).
-* **Package.**  A total `Computable` encoder `e` from instances to closed pure-S terms, an observer `ω` and a letter
+  It is `SemiDec` (`halts_semidec`); its `Σ⁰₁`-completeness is the classical theorem and is NOT formalised: not
+  used by these theorems (only `co_halts_not_semidec` is); carrying the contrapositive to packages over another
+  `Σ⁰₁`-complete `H′` needs a `Computable` many-one reduction from `Halts` to `H′`, which is not formalised.
+* **Package.**  A total `Computable` encoder `e` from instances to closed pure-S terms, a rational observer `ω` and a letter
   `a`.  It *witnesses universality* when `I ∈ H ↔ Fire ω a (e I)` for every `I`, i.e. `e` many-one reduces `H` to
   `Fire_ω`.  A term is *eternal* (for `ω`, `a`) if it does not fire.  A *sound certificate system* is a `SemiDec` set
   of terms each of which is eternal.
@@ -40,7 +46,8 @@ enumerable and every sound certificate system for it misses some pure-S term", a
   fixed point `Ifix.fixQ` applied to a would-be semi-decider: the diagonal is constructive).
 * `semidec_comp`: `SemiDec` is closed under preimage by `Computable` maps (composition `S (K P) E`).
 * `fire_hard`: a witnessing package makes `Fire_ω` many-one hard for `H`.
-* `eternal_not_semidec`: a witnessing package makes the eternal terms not `SemiDec`.
+* `eternal_not_semidec`: a witnessing package makes the eternal terms (ALL terms, `K` and `I` included) not `SemiDec`.
+* `pure_eternal_not_semidec`: the same for the eternal pure-S terms.
 * `uncertifiable`: a witnessing package and a sound certificate system give an explicit pure-S term `e d` that is
   eternal and not certified (`d = fixQ (S (K P) E)`).
 * `not_universal_of_certifiable`: the contrapositive: if some sound certificate system certifies every eternal pure-S
@@ -126,13 +133,36 @@ def Fire {α : Type} (ω : Term → α) (a : α) (t : Term) : Prop := ∃ n v, H
 /-- `t` never fires. -/
 def Eternal {α : Type} (ω : Term → α) (a : α) (t : Term) : Prop := ¬ Fire ω a t
 
-/-- A package: a total computable encoder into closed pure-S terms, an observer, a designated letter. -/
+/-- A deterministic bottom-up tree automaton over `S`, `K`, `I` and application, with output in `α`. -/
+structure TreeAut (α : Type) where
+  N : Nat
+  qS : Fin N
+  qK : Fin N
+  qI : Fin N
+  app : Fin N → Fin N → Fin N
+  out : Fin N → α
+
+/-- The state of a term. -/
+def TreeAut.eval {α : Type} (A : TreeAut α) : Term → Fin A.N
+  | .S => A.qS
+  | .K => A.qK
+  | .I => A.qI
+  | .app f x => A.app (A.eval f) (A.eval x)
+
+/-- The rational observer computed by `A`. -/
+def TreeAut.obs {α : Type} (A : TreeAut α) (v : Term) : α := A.out (A.eval v)
+
+/-- A package: a total computable encoder into closed pure-S terms, a rational observer (a tree automaton), a
+    designated letter. -/
 structure Package (α : Type) where
   e : Term → Term
   enc : Computable e
   pure : ∀ i, PureS (e i)
-  ω : Term → α
+  aut : TreeAut α
   a : α
+
+/-- The package's observer. -/
+def Package.ω {α : Type} (p : Package α) : Term → α := p.aut.obs
 
 /-- The package witnesses universality: `e` many-one reduces `H` to `Fire_ω`. -/
 def Package.Witnesses {α : Type} (p : Package α) : Prop := ∀ i, Halts i ↔ Fire p.ω p.a (p.e i)
@@ -157,6 +187,12 @@ theorem uncertifiable {α : Type} {p : Package α} (hw : p.Witnesses) {C : Term 
 theorem eternal_not_semidec {α : Type} {p : Package α} (hw : p.Witnesses) : ¬ SemiDec (Eternal p.ω p.a) :=
   fun h => match uncertifiable hw ⟨h, fun _ ht => ht⟩ with
     | ⟨_, _, h1, h2⟩ => h2 h1
+
+/-- A witnessing package makes the eternal pure-S terms not semi-decidable. -/
+theorem pure_eternal_not_semidec {α : Type} {p : Package α} (hw : p.Witnesses) :
+    ¬ SemiDec (fun t => PureS t ∧ Eternal p.ω p.a t) := fun h =>
+  match uncertifiable hw ⟨h, fun _ ht => ht.2⟩ with
+  | ⟨_, hp, he, hn⟩ => hn ⟨hp, he⟩
 
 /-- **Contrapositive.**  If a sound certificate system certifies every eternal pure-S term, then no package with
     observer `ω` and letter `a` witnesses universality. -/
