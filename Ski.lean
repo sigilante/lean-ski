@@ -355,3 +355,4 @@ import Ski.Examples
 import Ski.PeriodicCerts
 import Ski.Audit
 import Ski.Univwild
+import Ski.FireSemidec
