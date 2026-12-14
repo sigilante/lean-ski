@@ -264,6 +264,7 @@ import Ski.FetchLoop
 import Ski.Adjacency
 import Ski.ReturnLaw
 import Ski.ArrNotRegular
+import Ski.SpineLift
 import Ski.Rebase
 import Ski.SlotLaw
 import Ski.SlotRound

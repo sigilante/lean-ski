@@ -456,6 +456,7 @@ import Ski.FetchLoop
 import Ski.Adjacency
 import Ski.ReturnLaw
 import Ski.ArrNotRegular
+import Ski.SpineLift
 import Ski.Rebase
 import Ski.SlotLaw
 import Ski.SlotRound
@@ -14670,6 +14671,39 @@ open Ski.Audit
 /-- info: 'Firing.stop_law' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Firing.stop_law
 
+-- SpineLift: an endless head run at a node below weak head normal forms means the whole term has no normal form
+#audit_clean
+  SpineLift.wstep_S1
+  SpineLift.wstep_K1
+  SpineLift.wstep_S2
+  SpineLift.wsteps_S1
+  SpineLift.wsteps_K1
+  SpineLift.wsteps_S2
+  SpineLift.normal_left
+  SpineLift.normal_right
+  SpineLift.Child
+  SpineLift.Below
+  SpineLift.Child.normalizing
+  SpineLift.normalizing_steps
+  SpineLift.normalizing_below
+  SpineLift.endless_step
+  SpineLift.endless_not_whnf
+  SpineLift.endless_not_steps
+  SpineLift.normal_whnf
+  SpineLift.not_normalizing_endless
+  SpineLift.lift
+  SpineLift.no_normal_reduct
+  SpineLift.child?
+  SpineLift.child?_sound
+  SpineLift.follow
+  SpineLift.follow_sound
+  SpineLift.checkPath
+  SpineLift.checkPath_sound
+  SpineLift.botB
+  SpineLift.botB_endless
+  SpineLift.census
+  SpineLift.census_check
+  SpineLift.census_no_nf
 -- RoundCert: a certificate checker for counter-pumped rounds (a counter of ctx-layers over a base, pumped down by a fixed open block, a fixed open frame between rounds); four decidable checks (block and frame open runs by trun, frame length positive, the transient by runH and peel); generic block, loop, frame, round (the old rest never read), run and endless proved once; the instance S(S(S(S(SS)S))S)SS (check_ex by decide +kernel; round r in 32 + 6r steps, round_ex; steps_ex = 83 + r(3r + 29); endless_ex)
 #audit_clean
   RoundCert.subst
