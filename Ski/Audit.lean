@@ -523,6 +523,7 @@ import Ski.LinearCerts
 import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitArith
+import Ski.DupCert
 
 /-!
 # The audit manifest — build-enforced
@@ -15702,3 +15703,29 @@ open Ski.Audit
   OrbitArith.arith09
   OrbitArith.not_affine_instances
   OrbitArith.no_progression_instances
+
+-- DupCert: a certified orbit whose counter context duplicates its hole (LINEAR samples 11, 22): size law for every MCert (leaves_fill, leaves_X_succ, leaves_X_one linear for one hole, pow_le_leaves_X exponential for several), instance c11 (4 phases, ctx with 3 holes, drift 1, cycle 36 + 12 n, counter leaves 7 (3^(n+1) - 1) / 2)
+#audit_clean
+  DupCert.leaves
+  DupCert.holes
+  DupCert.consts
+  DupCert.leaves_pos
+  DupCert.leaves_fill
+  DupCert.leaves_X_succ
+  DupCert.leaves_X_one
+  DupCert.pow_le_leaves_X
+  DupCert.leaves_on_ge
+  DupCert.t11
+  DupCert.t22
+  DupCert.Q
+  DupCert.c11
+  DupCert.check11
+  DupCert.spine11
+  DupCert.check22
+  DupCert.spine22
+  DupCert.holes11
+  DupCert.size11
+  DupCert.R11_X
+  DupCert.R11_size
+  DupCert.coeff11
+  DupCert.arith11

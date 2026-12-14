@@ -360,6 +360,7 @@ import Ski.LinearCerts
 import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitArith
+import Ski.DupCert
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
