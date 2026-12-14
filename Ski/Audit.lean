@@ -492,6 +492,7 @@ import Ski.TwoMark
 import Ski.OneStone
 import Ski.CcHalve
 import Ski.ValueLaw
+import Ski.Firing
 import Ski.StateCounter
 import Ski.Halve
 import Ski.Handover
@@ -14618,3 +14619,52 @@ open Ski.Audit
 
 /-- info: 'ValueLaw.growth_one' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ValueLaw.growth_one
+
+-- Firing: one law behind the no-go results (head run Hd, K marking the copies of a datum t, σ_t = er t I): a run of σ_t m is the image of the marked run until the mark is first called, then t's own run on the image of the residue (firing, an equivalence, no hypothesis; the branches overlap only at d = 0: branches_overlap, excl_pos); the call is unique (call_unique); the two phases as equivalences (before_call, after_call); readings of phase 2 (same_call, stop_law); no_return and blind for any outcome class the datum never reaches; positional form with two marks, one direction (firing_img; not an iff: img_converse_fails); the six corollaries sealed, core, no_parity_branch, conserve, first_call_law, fresh_after_call stand beside the library ones with the same types. Scope: Hd fires S-redexes only; the real context is built from S and I. Reviewed; branches_overlap, excl_pos, er_K_id, img_converse_fails, I_datum_stops come from the review and have had no second reading
+#audit_clean
+  Firing.sg_call
+  Firing.hdS_onK
+  Firing.call_unique
+  Firing.not_past_call
+  Firing.firing
+  Firing.after_call
+  Firing.before_call
+  Firing.no_return
+  Firing.blind
+  Firing.sealed
+  Firing.core
+  Firing.no_parity_branch
+  Firing.conserve
+  Firing.first_call_law
+  Firing.spine_mark
+  Firing.firing_img
+  Firing.fresh_after_call
+  Firing.same_call
+  Firing.stop_law
+  Firing.before_call_needs_hyp
+  Firing.branches_overlap
+  Firing.excl_pos
+  Firing.er_K_id
+  Firing.img_converse_fails
+  Firing.I_datum_stops
+
+/-- info: 'Firing.firing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.firing
+
+/-- info: 'Firing.call_unique' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Firing.call_unique
+
+/-- info: 'Firing.after_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.after_call
+
+/-- info: 'Firing.before_call' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.before_call
+
+/-- info: 'Firing.no_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.no_return
+
+/-- info: 'Firing.firing_img' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.firing_img
+
+/-- info: 'Firing.stop_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Firing.stop_law
