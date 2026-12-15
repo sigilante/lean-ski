@@ -549,6 +549,7 @@ import Ski.SpecBound
 import Ski.RoutingQ
 import Ski.RoutingLaw
 import Ski.FifthArg
+import Ski.FifthGoal
 
 /-!
 # The audit manifest — build-enforced
@@ -17249,3 +17250,9 @@ open Ski.Audit
   FifthArg.first_ne_rest
   FifthArg.closed_first_ne_rest
   FifthArg.no_spec_at
+
+-- Goal F in its own words: FifthGoal (order_law: B at none of the indices 0, 1, 2 of an S-headed reached term; goal_L; control_K)
+#audit_clean
+  FifthArg.order_law
+  FifthArg.goal_L
+  FifthArg.control_K
