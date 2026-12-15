@@ -16739,8 +16739,6 @@ open Ski.Audit
   OrbitImage.OrbitNestS.reentryM_law
   OrbitImage.OrbitNestS.reentryE_law
   OrbitImage.OrbitNestS.mc21_ctx
-  OrbitImage.OrbitNestS.ex21_ctx
-  OrbitImage.OrbitNestS.step1_no_frame
   OrbitImage.OrbitNestS.Inv
   OrbitImage.OrbitNestS.inv_app_inv
   OrbitImage.OrbitNestS.closed_app_inv
@@ -16779,7 +16777,35 @@ open Ski.Audit
   OrbitImage.OrbitNestS.noPeel_frame
   OrbitImage.OrbitNestS.try_no_frame
   OrbitImage.OrbitNestS.try_no_frame'
+  OrbitImage.OrbitNestS.ex21_ctx
+  OrbitImage.OrbitNestS.step1_no_frame
   OrbitImage.OrbitNestS.W1t
   OrbitImage.OrbitNestS.cRestart
   OrbitImage.OrbitNestS.restart_block
   OrbitImage.OrbitNestS.restart_frame
+  OrbitImage.OrbitNestS.step1E_no_frame
+  OrbitImage.OrbitNestS.step3_no_frame
+  OrbitImage.OrbitNestS.ibSub_var
+  OrbitImage.OrbitNestS.thdS_subst_false
+  OrbitImage.OrbitNestS.nargs_subst
+  OrbitImage.OrbitNestS.nargs_ton
+  OrbitImage.OrbitNestS.sz_subst_ge
+  OrbitImage.OrbitNestS.sz_subst_gt
+  OrbitImage.OrbitNestS.head_of_block
+  OrbitImage.OrbitNestS.genuine_head
+  OrbitImage.OrbitNestS.arg0
+  OrbitImage.OrbitNestS.arg0_app
+  OrbitImage.OrbitNestS.arg0_inv
+  OrbitImage.OrbitNestS.arg0_mk
+  OrbitImage.OrbitNestS.occ_of_arg0
+  OrbitImage.OrbitNestS.arg0_false_of_occ
+  OrbitImage.OrbitNestS.arg0_tstep
+  OrbitImage.OrbitNestS.arg0_trun
+  OrbitImage.OrbitNestS.subst_ne_x0
+  OrbitImage.OrbitNestS.arg0_subst
+  OrbitImage.OrbitNestS.arg0_app_left
+  OrbitImage.OrbitNestS.arg0_ton
+  OrbitImage.OrbitNestS.bareg_law
+  OrbitImage.OrbitNestS.bareg_no_frame
+  OrbitImage.OrbitNestS.bareg_no_frame'
+  OrbitImage.OrbitNestS.restart_no_frame

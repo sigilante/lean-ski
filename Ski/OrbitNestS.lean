@@ -28,29 +28,48 @@ hence `check c t = false` for every `t`, `not_checked_of_no_frame`, `not_genuine
   (`Good 0 U top`), `g` occurs, `h` heads the template, the fired unit `N = U[g := octx[g'], h := ibase]` has no
   `g'` in function position while `U[h := P, P := ictx[P]]` has one, and `NoReturn N` (from `N l…` no open head
   run reaches a term with head `P`), then the inner frame fails.  `ga_law`: the same for units `U = g a`.
-* `baton_law` (plan step 2, for EVERY closed `y`: no search needed).  Outer context `S y [·]`, unit `g a` with
-  `a` variable-headed and free of `g`, `h`, `P` (e.g. `a = Y`): after the layer fires, `S y g' a l… → y a (g' a)
-  l…`, two variable-headed items stand in front of every `P` (`OrbitCouple.two_items`), so `P` never reaches the
-  head (`noReturn_baton`).  Instances: `try_no_frame` (template `h P (g Y)`), `try_no_frame'` (`h (g Y) P`).
-* `reentryM_law` (plan step 3: same alphabet, outer context `M [·]`, unit `g a`, any `a` free of `g`, `P`):
-  `M g' a r →³ g' a r (a (g' a) r)`: the unit re-enters the driver, `g'` is at the head (`noReturn_M`).
-* Plan step 1 ("two clocks from c21", zero holes).  The context `S (S(SSS)) [·]` of `MultiCounter.Ex21.c21`
-  (base `E E`) is of the form `S y [·]` and falls under `baton_law`: `ex21_ctx`, `step1_no_frame`.  The other
-  certificate of that name, `MultiCert.c21`, has the context `E [·]` with `E = M (M (S S M))` (`mc21_ctx`);
-  for it `reentryE_law` (unit `g a`): `E g' a →⁸ g' a (M g' a) …`, the layer rebuilds c21's own block and
-  re-enters the driver (`noReturn_E`).
-* `bare_law` (any head, not only `h`).  Outer context `S y [·]`, unit `g w` with `y`, `w` closed: along the
+* `baton_law` (`h` heads the template: `thd c.top = x 2`).  Outer context `S y [·]`, EVERY closed `y`, unit
+  `g a` with `a` variable-headed and free of `g`, `h`, `P` (e.g. `a = Y`): after the layer fires, `S y g' a l… →
+  y a (g' a) l…`, two variable-headed items stand in front of every `P` (`OrbitCouple.two_items`), so `P` never
+  reaches the head (`noReturn_baton`).  Plan step 2 for every closed `y`, templates `h P (g Y)` and `h (g Y) P`:
+  `try_no_frame`, `try_no_frame'` (no search needed).
+* `reentryM_law` (`h` heads the template: `thd c.top = x 2`).  Outer context `M [·]`, unit `g a`, any `a` free
+  of `g`, `P`: `M g' a r →³ g' a r (a (g' a) r)`, the unit re-enters the driver, `g'` is at the head
+  (`noReturn_M`).  Plan step 3 ("same alphabet", `K = g w`, `w` closed) for the templates `h P (g w)` and
+  `h (g w) P`, every closed `w`: `step3_no_frame`.
+* Plan step 1 ("two clocks from c21", zero holes; templates `h P (g Y)` and `h (g Y) P`, so `h` heads the
+  template: `thd c.top = x 2`).  The context `S (S(SSS)) [·]` of `MultiCounter.Ex21.c21` (base `E E`) is of the
+  form `S y [·]` and falls under `baton_law`: `ex21_ctx`, `step1_no_frame`.  The other certificate of that
+  name, `MultiCert.c21`, has the context `E [·]` with `E = M (M (S S M))` (`mc21_ctx`); for it `reentryE_law`
+  (`h` heads the template; unit `g a`): `E g' a →⁸ g' a (M g' a) …`, the layer rebuilds c21's own block and
+  re-enters the driver (`noReturn_E`); packaged as `step1E_no_frame`.
+* `bare_law` (NO head condition).  Outer context `S y [·]`, unit `g w` with `y`, `w` closed: along the
   whole frame run the peeled unit `g' w` is an argument only of CLOSED functions (`Inv`, `inv_trun`,
   `bad_of_inv`); so a template in which `g w` is an argument of a variable-carrying function (`bad w`), such as
   `h P (g w)` or `h (g w) P`, has no inner frame.  `bare_law_top` states the hypothesis on `c.top`.
+* `bareg_law` (NO head condition, no condition on how `g` occurs).  Outer context `S y [·]`, `y` closed: the
+  frame start has every `g'` inside `S y g'`, and no head step makes `g'` the argument of another function
+  (`arg0`, `arg0_tstep`); so a template with a bare `g` (an argument of a function other than `S y`) has no
+  inner frame.  Instances `bareg_no_frame` (`h P g Y`), `bareg_no_frame'` (`h g P Y`).
+* Only `bare_law` and `bareg_law` need no head.  `unit_law`, `ga_law`, `baton_law`, `reentryM_law`,
+  `reentryE_law` and the step instances assume `thd c.top = x 2`.  `head_of_block`, `genuine_head`: for a
+  genuinely nested certificate the head of the template is `h` or `S` (under any other head the block is stuck);
+  so that hypothesis excludes closed (`S`-headed) templates only.
+* The near miss has no frame: `restart_no_frame : ∀ ifr, trun ifr cRestart.ifStart ≠ some cRestart.ifEnd` (by
+  computation on this one exhibit).  Its outer context `S S [·]` is in the family `S y [·]` of `baton_law`, but
+  its template has a closed head and the unit `g w (E' P)`: NO general law here covers that shape.
 * Idea 6: `lastOcc_tstep`, `lastOcc_trun`: the list of variables in order of last occurrence is invariant along
   open head runs (a necessary filter; it does not by itself exclude the templates above).
 
+SCOPE.  Each law shows that `check` fails, so no class here has a checked member: this is outcome (iii) for the
+plan's named templates, not outcome (i).
+
 NOT PROVED / OPEN.  Units in which `g w` is wrapped by a closed function (`c (g w)`) or extended (`g w a`, `a`
-closed), outer contexts other than `S y [·]`, `M [·]` and c21's, and templates with a closed head and the outer
-counter first, are not covered.  The hand analysis in `notes/P3-B-image.md` (Goal D) argues that the same order
-conflict persists there ([H], not mechanized).  No claim that no pure-S term has a `GenuineNested` certificate;
-nothing about universality.
+closed or not), `S`-headed (closed-head) templates other than through `bare_law` / `bareg_law`, outer contexts
+other than `S y [·]`, `M [·]` and c21's, bare-`g` templates under an outer context not of the form `S y [·]`,
+and templates mixing unit shapes, are not covered.  The hand analysis in `notes/P3-B-image.md` (Goal D) argues
+that the same order conflict persists there ([H], not mechanized).  No claim that no pure-S term has a
+`GenuineNested` certificate; nothing about universality.
 -/
 
 namespace OrbitImage.OrbitNestS
@@ -926,5 +945,331 @@ theorem restart_frame :
            (.app (.app .S (.app W1t .S))
              (.app (.app (.app (.app .S .S) (.x 0)) (.app (.app .S .S) .S)) (.app Et (.x 3))))]) := by
   decide
+
+/-! ## Packaged instances for the plan's templates (Wizard fix 2) -/
+
+/-- **Plan step 1 with `MultiCert.c21`'s context**: templates `h P (g Y)` and `h (g Y) P`; no inner frame. -/
+theorem step1E_no_frame (c : NCert) (hctx : fill c.octx (.x 0) = fill MultiCert.c21.ctx (.x 0))
+    (htop : c.top = cTry.top ∨ c.top = cTry'.top) : trun c.ifr c.ifStart ≠ some c.ifEnd := by
+  rw [mc21_ctx] at hctx
+  rcases htop with h | h
+  · refine reentryE_law c (.x 1) hctx rfl rfl ?_ ?_ ?_
+    · rw [h]; exact .app (.free rfl) .node
+    · rw [h]; rfl
+    · rw [h]; rfl
+  · refine reentryE_law c (.x 1) hctx rfl rfl ?_ ?_ ?_
+    · rw [h]; exact .app (.app (.free rfl) .node) (.free rfl)
+    · rw [h]; rfl
+    · rw [h]; rfl
+
+/-- **Plan step 3** ("same alphabet": outer context `M [·]`, `K = g w`, `w` closed): templates `h P (g w)` and
+`h (g w) P`, every closed `w`; no inner frame, whatever the inner context and the other data. -/
+theorem step3_no_frame (c : NCert) (w : Tm) (hw : hasVar w = false)
+    (hctx : fill c.octx (.x 0) = .app Mt (.x 0))
+    (htop : c.top = .app (.app (.x 2) (.x 3)) (.app (.x 0) w) ∨
+      c.top = .app (.app (.x 2) (.app (.x 0) w)) (.x 3)) :
+    trun c.ifr c.ifStart ≠ some c.ifEnd := by
+  rcases htop with h | h
+  · refine reentryM_law c w hctx (occ_of_closed 0 hw) (occ_of_closed 3 hw) ?_ ?_ ?_
+    · rw [h]; exact .app (.free rfl) .node
+    · rw [h]; rfl
+    · rw [h]; rfl
+  · refine reentryM_law c w hctx (occ_of_closed 0 hw) (occ_of_closed 3 hw) ?_ ?_ ?_
+    · rw [h]; exact .app (.app (.free rfl) .node) (.free rfl)
+    · rw [h]; rfl
+    · rw [h]; rfl
+
+/-! ## Head classification (Wizard fix 3): a checked block forces head `h` or head `S` -/
+
+theorem ibSub_var (c : NCert) : ∀ i, i ≠ 2 → sub4 (.x 0) (.x 1) (fill c.ictx (.x 2)) (.x 3) i = .x i
+  | 0, _ => rfl
+  | 1, _ => rfl
+  | 2, h => absurd rfl h
+  | 3, _ => rfl
+  | _ + 4, _ => rfl
+
+theorem thdS_subst_false (s : Nat → Tm) : ∀ {t : Tm}, thdS t = false →
+    (∀ i, thd t = .x i → thdS (s i) = false) → thdS (subst s t) = false
+  | .x i, _, h => h i rfl
+  | .app f _, h0, h => thdS_subst_false s (t := f) h0 h
+  | .K, _, _ | .I, _, _ => rfl
+  | .S, h0, _ => by cases h0
+
+theorem nargs_subst (s : Nat → Tm) : ∀ {t : Tm}, (∀ i, thd t = .x i → OrbitCouple.nargs (s i) = 0) →
+    OrbitCouple.nargs (subst s t) = OrbitCouple.nargs t
+  | .x i, h => h i rfl
+  | .app f _, h => by
+    show OrbitCouple.nargs (subst s f) + 1 = OrbitCouple.nargs f + 1
+    rw [nargs_subst s (t := f) h]
+  | .S, _ | .K, _ | .I, _ => rfl
+
+theorem nargs_ton : ∀ (l : List Tm) (t : Tm), OrbitCouple.nargs (ton t l) = OrbitCouple.nargs t + l.length
+  | [], _ => rfl
+  | a :: l, t => by
+    show OrbitCouple.nargs (ton (.app t a) l) = OrbitCouple.nargs t + (l.length + 1)
+    rw [nargs_ton l (.app t a)]
+    show OrbitCouple.nargs t + 1 + l.length = _
+    omega
+
+theorem sz_subst_ge (s : Nat → Tm) : ∀ t : Tm, OrbitCouple.sz t ≤ OrbitCouple.sz (subst s t)
+  | .x i => OrbitCouple.sz_pos (s i)
+  | .app f a => by
+    show OrbitCouple.sz f + OrbitCouple.sz a ≤ OrbitCouple.sz (subst s f) + OrbitCouple.sz (subst s a)
+    have := sz_subst_ge s f; have := sz_subst_ge s a; omega
+  | .S | .K | .I => Nat.le_refl 1
+
+theorem sz_subst_gt (s : Nat → Tm) {j : Nat} (hj : 1 < OrbitCouple.sz (s j)) :
+    ∀ t : Tm, occ j t = true → OrbitCouple.sz t < OrbitCouple.sz (subst s t)
+  | .x i, h => by
+    have e : i = j := of_decide_eq_true h
+    show 1 < OrbitCouple.sz (s i)
+    rw [e]; exact hj
+  | .app f a, h => by
+    show OrbitCouple.sz f + OrbitCouple.sz a < OrbitCouple.sz (subst s f) + OrbitCouple.sz (subst s a)
+    have := sz_subst_ge s f; have := sz_subst_ge s a
+    rcases occ_app.1 h with h1 | h1
+    · have := sz_subst_gt s hj f h1; omega
+    · have := sz_subst_gt s hj a h1; omega
+  | .S, h | .K, h | .I, h => by cases h
+
+/-- **Head classification.**  If the inner block of an `NCert` checks, the inner context is non-degenerate and
+`h` occurs in the template, then the template's head is `h` or `S`: under any other head (`g`, `Y`, `P`, a
+further variable, `K`, `I`) the block start is stuck, so `ib = 0`, `ipush = []` and `top[h := ictx[h]] = top`,
+which the size forbids. -/
+theorem head_of_block (c : NCert) (hb : trun c.ib c.ibStart = some c.ibEnd) (hn : NonDeg c.ictx)
+    (h2 : occ 2 c.top = true) : thd c.top = .x 2 ∨ thdS c.top = true := by
+  cases hs : thdS c.top with
+  | true => exact Or.inr rfl
+  | false =>
+    by_cases hh : thd c.top = .x 2
+    · exact Or.inl hh
+    · exfalso
+      have hv : ∀ i, thd c.top = .x i → sub4 (.x 0) (.x 1) (fill c.ictx (.x 2)) (.x 3) i = .x i :=
+        fun i hi => ibSub_var c i (fun e => hh (e ▸ hi))
+      have hs' : thdS c.ibStart = false :=
+        thdS_subst_false _ hs (fun i hi => by rw [hv i hi]; rfl)
+      have e : c.ibStart = c.ibEnd := by
+        cases hib : c.ib with
+        | zero =>
+          rw [hib] at hb
+          simp only [trun, Option.some.injEq] at hb
+          exact hb
+        | succ k =>
+          rw [hib] at hb
+          simp [trun, hs'] at hb
+      have h1 : OrbitCouple.nargs c.ibStart = OrbitCouple.nargs c.top :=
+        nargs_subst _ (fun i hi => by rw [hv i hi]; rfl)
+      have h3 : OrbitCouple.nargs c.ibEnd = OrbitCouple.nargs c.top + c.ipush.length := nargs_ton _ _
+      rw [e] at h1
+      have h4 : c.ipush.length = 0 := by omega
+      have hl : ∀ l : List Tm, l.length = 0 → l = [] := fun l h => by
+        cases l with
+        | nil => rfl
+        | cons a l => exact absurd h (Nat.succ_ne_zero _)
+      have e2 : c.ibEnd = c.top := by
+        show ton c.top c.ipush = c.top
+        rw [hl _ h4]; rfl
+      have h5 : OrbitCouple.sz c.top < OrbitCouple.sz c.ibStart :=
+        sz_subst_gt (sub4 (.x 0) (.x 1) (fill c.ictx (.x 2)) (.x 3)) (j := 2)
+          (OrbitCouple.sz_fill_gt (.x 2) c.ictx hn) c.top h2
+      rw [e, e2] at h5
+      exact Nat.lt_irrefl _ h5
+
+/-- For a genuinely nested certificate the template's head is `h` or `S`: the hypothesis `thd c.top = x 2` of
+`unit_law` and its instances excludes closed (`S`-headed) templates only. -/
+theorem genuine_head (c : NCert) (t : Term) (h : Genuine.GenuineNested c t) :
+    thd c.top = .x 2 ∨ thdS c.top = true := by
+  obtain ⟨⟨hc, hi, _⟩, _, h2, _⟩ := h
+  simp only [check, Bool.and_eq_true, decide_eq_true_eq] at hc
+  exact head_of_block c hc.1.1.1.1 hi h2
+
+/-! ## The bare-counter law (Wizard fix 5): `g` as an argument, context `S y [·]` -/
+
+/-- `x 0` occurs as the argument of a function other than `S y` (that is, outside an unfired unit `S y g'`). -/
+def arg0 (y : Tm) : Tm → Bool
+  | .app f a => (decide (a = .x 0) && !decide (f = .app .S y)) || arg0 y f || arg0 y a
+  | _ => false
+
+theorem arg0_app (y f a : Tm) :
+    arg0 y (.app f a) = ((decide (a = .x 0) && !decide (f = .app .S y)) || arg0 y f || arg0 y a) := rfl
+
+theorem arg0_inv {y f a : Tm} (h : arg0 y (.app f a) = false) :
+    (a = .x 0 → f = .app .S y) ∧ arg0 y f = false ∧ arg0 y a = false := by
+  refine ⟨fun ea => ?_, ?_, ?_⟩
+  · by_cases ef : f = .app .S y
+    · exact ef
+    · exfalso
+      rw [arg0_app, decide_eq_true ea, decide_eq_false ef] at h
+      exact Bool.noConfusion (show true = false from h)
+  · cases h1 : arg0 y f with
+    | false => rfl
+    | true => rw [arg0_app, h1, Bool.or_true, Bool.true_or] at h; cases h
+  · cases h2 : arg0 y a with
+    | false => rfl
+    | true => rw [arg0_app, h2, Bool.or_true] at h; cases h
+
+theorem arg0_mk {y f a : Tm} (h0 : a = .x 0 → f = .app .S y) (h1 : arg0 y f = false)
+    (h2 : arg0 y a = false) : arg0 y (.app f a) = false := by
+  rw [arg0_app, h1, h2]
+  by_cases ea : a = .x 0
+  · rw [decide_eq_true ea, decide_eq_true (h0 ea)]; rfl
+  · rw [decide_eq_false ea]; rfl
+
+theorem occ_of_arg0 (y : Tm) : ∀ {t : Tm}, arg0 y t = true → occ 0 t = true
+  | .app f a, h => by
+    rw [arg0_app] at h
+    simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+    show (occ 0 f || occ 0 a) = true
+    rcases h with (⟨e, _⟩ | h1) | h2
+    · have : occ 0 a = true := by rw [e]; rfl
+      rw [this, Bool.or_true]
+    · rw [occ_of_arg0 y h1]; rfl
+    · rw [occ_of_arg0 y h2, Bool.or_true]
+  | .S, h | .K, h | .I, h | .x _, h => by cases h
+
+theorem arg0_false_of_occ (y : Tm) {t : Tm} (h : occ 0 t = false) : arg0 y t = false := by
+  cases hb : arg0 y t with
+  | false => rfl
+  | true => rw [occ_of_arg0 y hb] at h; cases h
+
+/-- **One head step keeps `arg0 = false`**: a step `S A B Z → A Z (B Z)` makes no `x 0` an argument, and an
+unfired unit `S y g'` that fires puts `g'` in function position. -/
+theorem arg0_tstep {y : Tm} : ∀ {t t' : Tm}, tstep t = some t' → arg0 y t = false → arg0 y t' = false
+  | .app f a, t', h, hi => by
+    rw [MultiCounter.tstep_app] at h
+    obtain ⟨h0, h1, h2⟩ := arg0_inv hi
+    cases hf : tstep f with
+    | some f' =>
+      rw [hf] at h; simp only [Option.some.injEq] at h; subst h
+      refine arg0_mk (fun ea => ?_) (arg0_tstep hf h1) h2
+      exfalso
+      rw [h0 ea] at hf
+      have hf' : (none : Option Tm) = some f' := hf
+      cases hf'
+    | none =>
+      rw [hf] at h
+      match f, h, h0, h1 with
+      | .app (.app .S A) B, h, h0, h1 =>
+        simp only [Option.some.injEq] at h; subst h
+        obtain ⟨_, k1, k2⟩ := arg0_inv h1
+        obtain ⟨_, _, k3⟩ := arg0_inv k1
+        have hz : a ≠ .x 0 := fun ea => by
+          have e := h0 ea
+          injection e with e1 _
+          cases e1
+        exact arg0_mk (fun e => by cases e) (arg0_mk (fun ea => absurd ea hz) k3 h2)
+          (arg0_mk (fun ea => absurd ea hz) k2 h2)
+      | .S, h, _, _ | .K, h, _, _ | .I, h, _, _ | .x _, h, _, _ => simp at h
+      | .app .S _, h, _, _ | .app .K _, h, _, _ | .app .I _, h, _, _ | .app (.x _) _, h, _, _ => simp at h
+      | .app (.app .K _) _, h, _, _ | .app (.app .I _) _, h, _, _ | .app (.app (.x _) _) _, h, _, _ =>
+        simp at h
+      | .app (.app (.app _ _) _) _, h, _, _ => simp at h
+  | .S, _, h, _ | .K, _, h, _ | .I, _, h, _ | .x _, _, h, _ => by simp [tstep] at h
+
+theorem arg0_trun {y : Tm} : ∀ {n : Nat} {t v : Tm}, trun n t = some v → arg0 y t = false → arg0 y v = false
+  | 0, t, v, h, hi => by simp only [trun, Option.some.injEq] at h; subst h; exact hi
+  | n + 1, t, v, h, hi => by
+    cases hs : thdS t with
+    | false => simp [trun, hs] at h
+    | true =>
+      cases h1 : tstep t with
+      | none => simp [trun, hs, h1] at h
+      | some t₁ =>
+        simp only [trun, hs, h1, if_true, Option.bind_some] at h
+        exact arg0_trun h (arg0_tstep h1 hi)
+
+theorem subst_ne_x0 (s : Nat → Tm) (hne : ∀ i, s i ≠ .x 0) : ∀ t : Tm, subst s t ≠ .x 0
+  | .x i => hne i
+  | .app _ _ => fun e => by cases e
+  | .S | .K | .I => fun e => by cases e
+
+theorem arg0_subst {y : Tm} (s : Nat → Tm) (hne : ∀ i, s i ≠ .x 0) (hs : ∀ i, arg0 y (s i) = false) :
+    ∀ t : Tm, arg0 y (subst s t) = false
+  | .x i => hs i
+  | .app f a => arg0_mk (fun e => absurd e (subst_ne_x0 s hne a)) (arg0_subst s hne hs f) (arg0_subst s hne hs a)
+  | .S | .K | .I => rfl
+
+theorem arg0_app_left {y f : Tm} (a : Tm) (h : arg0 y f = true) : arg0 y (.app f a) = true := by
+  rw [arg0_app, h, Bool.or_true, Bool.true_or]
+
+theorem arg0_ton {y : Tm} : ∀ (l : List Tm) {t : Tm}, arg0 y t = true → arg0 y (ton t l) = true
+  | [], _, h => h
+  | a :: l, t, h => arg0_ton l (t := .app t a) (arg0_app_left a h)
+
+/-- **Bare-counter law.**  Outer context `S y [·]`, `y` closed; NO condition on how `g` occurs in the
+template, on its head, or on the inner context.  If in the frame end's template some `g` is the argument of a
+function other than `S y` (a bare `g`, e.g. in `h P g Y`), the inner frame fails: the frame start has every
+`g'` inside `S y g'`, and no head step makes `g'` an argument elsewhere. -/
+theorem bareg_law (c : NCert) (y : Tm) (hy : hasVar y = false)
+    (hctx : fill c.octx (.x 0) = .app (.app .S y) (.x 0))
+    (hb : arg0 y (subst (endSub c) c.top) = true) :
+    trun c.ifr c.ifStart ≠ some c.ifEnd := by
+  intro h
+  have hne : ∀ i, frameSub c i ≠ .x 0 := by
+    intro i
+    cases i with
+    | zero =>
+      show fill c.octx (.x 0) ≠ .x 0
+      rw [hctx]; intro e; cases e
+    | succ k =>
+      intro e
+      have := frameSub_free c (k + 1) (Nat.succ_ne_zero k)
+      rw [e] at this
+      exact Bool.noConfusion (show true = false from this)
+  have hs : ∀ i, arg0 y (frameSub c i) = false := by
+    intro i
+    cases i with
+    | zero =>
+      show arg0 y (fill c.octx (.x 0)) = false
+      rw [hctx]
+      refine arg0_mk (fun _ => rfl) (arg0_mk (fun e => ?_) rfl (arg0_false_of_occ y (occ_of_closed 0 hy))) rfl
+      rw [e] at hy; exact Bool.noConfusion (show true = false from hy)
+    | succ k => exact arg0_false_of_occ y (frameSub_free c (k + 1) (Nat.succ_ne_zero k))
+  have b1 : arg0 y c.ifEnd = false := arg0_trun h (arg0_subst (frameSub c) hne hs c.top)
+  have b2 : arg0 y c.ifEnd = true := arg0_ton c.ifpush hb
+  rw [b2] at b1; cases b1
+
+/-- Instance: the template `h P g Y` (bare outer counter), every closed `y`, every inner context. -/
+theorem bareg_no_frame (c : NCert) (y : Tm) (hy : hasVar y = false)
+    (hctx : fill c.octx (.x 0) = .app (.app .S y) (.x 0))
+    (htop : c.top = .app (.app (.app (.x 2) (.x 3)) (.x 0)) (.x 1)) :
+    trun c.ifr c.ifStart ≠ some c.ifEnd := by
+  refine bareg_law c y hy hctx ?_
+  rw [htop]
+  refine arg0_app_left _ ?_
+  show arg0 y (Tm.app (.app (.x 3) (fill c.ictx (.x 3))) (.x 0)) = true
+  rw [arg0_app, decide_eq_true rfl, decide_eq_false (fun e => by injection e with e1 _; cases e1)]
+  rfl
+
+/-- Instance: the template `h g P Y`. -/
+theorem bareg_no_frame' (c : NCert) (y : Tm) (hy : hasVar y = false)
+    (hctx : fill c.octx (.x 0) = .app (.app .S y) (.x 0))
+    (htop : c.top = .app (.app (.app (.x 2) (.x 0)) (.x 3)) (.x 1)) :
+    trun c.ifr c.ifStart ≠ some c.ifEnd := by
+  refine bareg_law c y hy hctx ?_
+  rw [htop]
+  refine arg0_app_left _ (arg0_app_left _ ?_)
+  show arg0 y (Tm.app (.x 3) (.x 0)) = true
+  rw [arg0_app, decide_eq_true rfl, decide_eq_false (fun e => by cases e)]
+  rfl
+
+/-! ## The near miss has no inner frame (Wizard fix 6) -/
+
+/-- The exhibit `cRestart` has no inner frame of any length: the run from its frame start is stuck after 15
+steps (10 to `top[h := P] …`, 5 more to a term with head `P`), and none of the 16 states is `ifEnd`. -/
+theorem restart_no_frame : ∀ ifr, trun ifr cRestart.ifStart ≠ some cRestart.ifEnd := by
+  intro n
+  by_cases hn : n < 16
+  · exact (by decide : ∀ n, n < 16 → trun n cRestart.ifStart ≠ some cRestart.ifEnd) n hn
+  · obtain ⟨k, rfl⟩ : ∃ k, n = 15 + (k + 1) := ⟨n - 16, by omega⟩
+    rw [OrbitCouple.trun_add]
+    have h15 : (trun 15 cRestart.ifStart).map thdS = some false := by decide
+    cases h : trun 15 cRestart.ifStart with
+    | none => intro e; cases e
+    | some v0 =>
+      have hs : thdS v0 = false := by rw [h] at h15; exact Option.some.inj h15
+      show trun (k + 1) v0 ≠ some _
+      intro e
+      simp [trun, hs] at e
 
 end OrbitImage.OrbitNestS
