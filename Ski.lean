@@ -379,6 +379,7 @@ import Ski.KControl
 import Ski.EndlessBridge
 import Ski.ProtectedTower
 import Ski.RaceForget
+import Ski.FreeInput
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec

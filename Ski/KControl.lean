@@ -22,8 +22,9 @@ THE EIGHT LAWS.
 2. `NoDec.no_dec` (S40): FAILS.  `no_dec_fails_K`, exact run `dec_run_K`: for the closed
    `tDec = S (K (S (S I (K S)))) K`, `krun 10 (tDec Z e) = Z (N (K Z e)) (c (K Z e) (N (K Z e))) (K S e (K Z e))`:
    `Z` at the head with an `N`-headed first argument, after 10 steps.
-3. `OrbitNestS.baton_law`: THE PREDICTED WITNESS DOES NOT EXIST; the law as stated fails only through a degenerate
-   inner context.
+3. `OrbitNestS.baton_law`: THE PREDICTED WITNESS DOES NOT EXIST; the law as stated fails; the one witness
+   found uses the degenerate (identity) inner context and `ibase = I`; whether it fails with a non-degenerate
+   inner context is open (see SCOPE).
    * SURVIVES for the named templates.  `try_no_frame_K` (`h P (g Y)`), `try_no_frame'_K` (`h (g Y) P`): outer
      context `S y [·]`, every closed `y` (with `K`, `I`), every inner context, bases, `ifr`, `ifpush`: no `krun`
      frame.  They are instances of `flip_law_K`: unit `g a` with `a` free of `g`, `h`, `P`; if in the frame end's

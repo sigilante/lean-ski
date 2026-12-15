@@ -28,7 +28,11 @@ PROVED.
   `≥ made + 3`; so the literal instance shifts the parameter (`p` is the made count minus one, hence
   `(A, B, D) = (71, 34, 1)`) and carries the slack of the input in the data (`n = p + j + 3 + d`).
   An unguarded instance with `(37, 34, 1)` would need the round at made count `0`, which no theorem covers.
-* THE OUTER FRAME, two forms, both for the prepaid state `SM M w N r = Zn (tw M N) w (N - 2) ⬝ S (tw S 1)` on `r`:
+* THE OUTER FRAME, two forms: `FrameM` for the prepaid state `SM M w N r = Zn (tw M N) w (N - 2) ⬝ S (tw S 1)` on
+  `r` (`N - 2` leads); `FrameW` for the budget state `RS P w N (N - 3) 1 r` (`N - 3` leads).  At `j = 0` the start
+  of `FrameW` is `W 0 ⬝ S (tw S 1)` on the rest: it holds no copy of the input and no comparison is made, so
+  there the restart must build `tw P 4` from `W 0` and the rest alone; likewise `runW` starts from a state with
+  no input.
   - `FrameM M W c` (exit form; the restart program is the input's base `M`): for every `j` and `r` there is `r'`
     with `c j` head steps from `M` on `sL M (W j) j ++ r` (the state `search_x` ends in: the last comparison has
     taken the exit) to `SM M (W (j + 1)) (j + 4) r'`.

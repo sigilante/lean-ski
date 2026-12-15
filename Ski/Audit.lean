@@ -542,6 +542,7 @@ import Ski.KControl
 import Ski.EndlessBridge
 import Ski.ProtectedTower
 import Ski.RaceForget
+import Ski.FreeInput
 
 /-!
 # The audit manifest — build-enforced
@@ -17092,6 +17093,7 @@ open Ski.Audit
   ProtectedTower.sub_RS
   ProtectedTower.no_frameW_at
   ProtectedTower.no_frameW
+  ProtectedTower.no_restart_iter
 
 -- Goal E, Design B law: RaceForget (after the last race the run is uniform in the list; designB_parallel for every restart program; fails with the rule of K: exit_K)
 #audit_clean
@@ -17107,3 +17109,12 @@ open Ski.Audit
   RaceForget.iter_on
   RaceForget.exit_K
   RaceForget.exit_parallel_fails_K
+
+-- Goal E, Design A, the opening: FreeInput (a comparison round with the input as a free item: free_round, free_exit, grow; the near miss swapped; no loop)
+#audit_clean
+  FreeInput.start3
+  FreeInput.swapped
+  FreeInput.free_round
+  FreeInput.free_exit
+  FreeInput.grow
+  FreeInput.free_not_jok

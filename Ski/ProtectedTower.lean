@@ -6,30 +6,38 @@ open Term HnfS
 
 Design A of Goal E: the driver is the tower of leads `Zn (tw P n) w j` of `SlotRound` (one lead per round, each
 carrying the round's text and a copy of the input), and the base `w` of that tower is the restart program, the
-HOLE.  The restart lemma would be `EndlessBridge.FrameW P W c`.  This module proves that no value of the hole
-gives it when the base `P` of the input is the inert atom `K`, and names the invariant.
+HOLE.  The restart lemma would be `EndlessBridge.FrameW P W c`.  This module proves that no `K`-free value
+of the hole (in particular no pure-S value) gives it when the base `P` of the input is the inert atom `K`, and
+names the invariant.
 
 THE INVARIANT.  `wr t`: `t` is a WRAPPED TOWER over `K`: `K`, or `S t'`, or `T3 t'` with `t'` wrapped
 (`T3 = S (S (S S))`; the unit of `PausedCounter` is `un P = T3 (S P)`, so `tw K n` is wrapped).  `jok t`: every
 wrapped tower that occurs in `t` in ARGUMENT position is the argument of the bare `S` or of the bare `T3`.
 In the formats of `SlotLaw` / `SlotRound` the input occurs only as `S (tw P m)` inside a handle `S (tw P m) a`,
-inside a lead (`S (S (S U))`), or at the head; so every start of `SlotRound` is `jok`.
+inside a lead (`S (S (S U))`), or at the head.  `rs_ok` proves `jok` for the round states `RS K w n j p r` with
+`w`, `r` free of `K`; other `SlotLaw` / `SlotRound` formats are not checked.
 
-PROVED (`Fuel.step?`, the head contraction with the rules of `S`, `K` AND `I`; so the law is at once the
-`S`-only law for `Hd` and its control with `K` and `I` switched on).
+PROVED.  `step_inv`, `iter_inv`, `no_restart_iter` are about `Fuel.step?` / `Fuel.iter`, the head contraction
+with the rules of `S`, `K` AND `I` (the control).  `hd_inv`, `no_taller`, `no_restart`, `no_frameW*` are stated
+along `Hd`, which steps only `S`-headed terms (there `K` is inert).
 * `step_inv`: one step from a `jok` term gives a `jok` term, and every wrapped tower that occurs in the result
   occurred before the step.  (A step `S y z x → y x (z x)` makes `x` the argument of `y` and of `z`, so `x` is
   not wrapped: `S y z` is neither `S` nor `T3`; and the new nodes `y x`, `z x`, `y x (z x)` are wrapped only if
   `x` is.)  `iter_inv`, `hd_inv`: the same along `Fuel.iter` and along `Hd`.
 * `no_taller`: from a `jok` start in which the wrapped tower `u` does not occur, no term of the head run
   contains `u`.  NO wrapped tower is ever born: not a taller one, not a shorter one.
-* `rs_jok`, `rs_no_tall`: the round state `RS K w n j p r` is `jok` and does not contain `tw K (n + 1)`, when `w`
-  and `r` are free of `K`.
+* `rs_ok`: the round state `RS K w n j p r` is `jok` and does not contain `tw K (n + 1)`, when `w` and `r` are
+  free of `K`.
 * `no_restart`: for every `K`-free `w` (in particular every pure-S `w`), every `K`-free rest, every `n`, `j`,
-  `p`: no term reachable from `RS K w n j p r` by `Hd` contains `tw K (n + 1)`.
-* **`no_frameW`**: for every family `W` of `K`-free terms and every `c`, `¬ FrameW K W c`.  No restart program at
-  the base of the lead tower takes the search on an input over the marker `K` to the search on the input with
-  one more unit; indeed (`no_frameW_at`) the frame fails in every single cycle `j`.
+  `p`: no term reachable from `RS K w n j p r` by `Hd` contains `tw K (n + 1)`.  `no_restart_iter`: the same
+  along `Fuel.iter` (rules of `S`, `K`, `I`).
+* **`no_frameW_at`**: for every `K`-free `w` and every cycle `j`, the frame of that cycle fails, whatever the next
+  continuation, lead count, made count, step count and rest.  The content is in the cycles `j ≥ 1`: there the
+  proof goes from the round state (which holds the input in its leads) through `rounds_pump` and `no_restart`.
+  At `j = 0` the frame start is `w ⬝ S (tw S 1)`, with no copy of the input, and the claim follows from
+  `K`-freeness alone.
+* **`no_frameW`**: for every family `W` of `K`-free terms and every `c`, `¬ FrameW K W c`; proved from cycle
+  `j = 1` (a cycle with the input in the start).
 
 WHERE THE LAW STOPS (the opening it leaves).
 * The made count is NOT protected: it travels as the item `σ = S T`, an argument of the lead and of the
@@ -414,11 +422,22 @@ theorem no_frameW_at (w w' : Term) (hw : noK w = true) (j j' p' c : Nat) (r' : L
   rw [sub_RS K w' (j + 4) j' p' r'] at h2
   cases h2
 
-/-- **No value of the hole gives the restart lemma** (input base the marker `K`): `FrameW K W c` fails for every
+/-- **No `K`-free value of the hole gives the restart lemma** (input base the marker `K`; proved from cycle
+`j = 1`, whose start holds the input): `FrameW K W c` fails for every
 family `W` of `K`-free terms and every `c`. -/
 theorem no_frameW (W : Nat → Term) (c : Nat → Nat) (hW : ∀ j, noK (W j) = true) : ¬ FrameW K W c := by
   intro hF
-  obtain ⟨r', h⟩ := hF 0 []
-  exact no_frameW_at (W 0) (W 1) (hW 0) 0 0 1 (c 0) r' h
+  obtain ⟨r', h⟩ := hF 1 []
+  exact no_frameW_at (W 1) (W 2) (hW 1) 1 1 1 (c 1) r' h
+
+/-- `no_restart` along the head run with the rules of `S`, `K` and `I` (`Fuel.iter`): the control. -/
+theorem no_restart_iter (w : Term) (n j p : Nat) (r : List Term) (hw : noK w = true) (hr : ∀ x ∈ r, noK x = true)
+    {m : Nat} {t' : Term} (h : iter m (RS K w n j p r) = some t') : sub (tw K (n + 1)) t' = false := by
+  cases hs : sub (tw K (n + 1)) t' with
+  | false => rfl
+  | true =>
+    have h0 := (rs_ok w n j p r hw hr).2.2
+    rw [(iter_inv m h (rs_ok w n j p r hw hr).1).2 _ (wr_tw (n + 1)) hs] at h0
+    cases h0
 
 end ProtectedTower
