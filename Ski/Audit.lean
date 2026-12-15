@@ -16811,7 +16811,7 @@ open Ski.Audit
   OrbitImage.OrbitNestS.bareg_no_frame'
   OrbitImage.OrbitNestS.restart_no_frame
 
--- OrbitClosed (Goal E): closed-head templates. Outcome (i), route (a): class UnitSy (driver in a unit (S y)^J g a1, any head; frozen_unit, unitSy_not_genuine) with the checked closed-head member K09 (census sample 9, live driver). Route (b): purity (unit purity, any head), stall_no_block, sentinel_law, arg_law, armed_no_block; plan steps 2 and 3 empty for every value of the holes (step2_empty, delayed_no_frame, armed_head_no_block); exhibits poet_frame, peel_block, peel_frame (no Y, no outer frame), coupled_block
+-- OrbitClosed (Goal E): closed-head templates. Outcome (i), route (a): frozen_unit (any head), class UnitSy (any head) and the closed-head class Prog (prog_not_genuine) with checked member KProg (sample 9 re-templated, live at every phase); disclosure cHd / headSy_Hd (same node, driver-headed, in HeadSy). Route (b): purity, stall_no_block, sentinel_law, arg_law, armed_no_block, step2_empty, delayed_no_frame, armed_head_no_block, no_outer_frame; exhibits poet_frame, peel_block, peel_frame, coupled_block, cb_block; coupled_no_cert
 #audit_clean
   OrbitImage.OrbitClosed.cPoet
   OrbitImage.OrbitClosed.poet_frame
@@ -16887,3 +16887,30 @@ open Ski.Audit
   OrbitImage.OrbitClosed.K09_checked
   OrbitImage.OrbitClosed.live_K09
   OrbitImage.OrbitClosed.unitSy_closed_head
+  OrbitImage.OrbitClosed.progAt
+  OrbitImage.OrbitClosed.prog_unit
+  OrbitImage.OrbitClosed.not_genuineAt_of_progAt
+  OrbitImage.OrbitClosed.Prog
+  OrbitImage.OrbitClosed.prog_not_genuine
+  OrbitImage.OrbitClosed.prog1
+  OrbitImage.OrbitClosed.A0
+  OrbitImage.OrbitClosed.B0
+  OrbitImage.OrbitClosed.cProg
+  OrbitImage.OrbitClosed.checkProg
+  OrbitImage.OrbitClosed.KProg
+  OrbitImage.OrbitClosed.prog_all
+  OrbitImage.OrbitClosed.KProg_checked
+  OrbitImage.OrbitClosed.live_KProg
+  OrbitImage.OrbitClosed.prog_closed_head
+  OrbitImage.OrbitClosed.Cc
+  OrbitImage.OrbitClosed.push2
+  OrbitImage.OrbitClosed.Ax
+  OrbitImage.OrbitClosed.cHd
+  OrbitImage.OrbitClosed.checkHd
+  OrbitImage.OrbitClosed.headSy_Hd
+  OrbitImage.OrbitClosed.open_head_Hd
+  OrbitImage.OrbitClosed.no_outer_frame
+  OrbitImage.OrbitClosed.peel_no_outer_frame
+  OrbitImage.OrbitClosed.cCb
+  OrbitImage.OrbitClosed.cb_block
+  OrbitImage.OrbitClosed.coupled_no_cert

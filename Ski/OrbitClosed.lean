@@ -9,58 +9,77 @@ Target of Goal E: a checked certificate on a pure-S term whose template has a cl
 and that is (a) a `KCert` with `GenuineCoupled`, or (b) an `NCert` with `GenuineNested`.  NOT reached: no such
 certificate is built here.
 
-OUTCOME (i), route (a), for the class `UnitSy`.
+OUTCOME (i), route (a).  THE LAW HOLDS FOR ANY HEAD (class `UnitSy`); the CLOSED-HEAD class is `Prog`.
 * `frozen_unit` (unit purity, general form; NO condition on the head): if every occurrence of `x d` in `top`
-  lies in a unit `(S y)^J (x d) a` (`y` closed, `x d` not in `a`) and `x d` occurs, then a head run from
-  `top[σ]` (`σ` puts one more layer `S y [·]` on `x d`) to `top[τ]` applied to further arguments (`τ` keeps
-  `x d`) has `a[τ] = a[σ]`.  Invariant `GoodT` (every `x d` in a unit `(S y)^j (x d) A` with the same `A`),
-  `goodT_tstep`: a unit that fires, `S y X A → y A (X A)`, hands its argument down.
-* `unitSyAt c i`: every driver occurrence of phase `i`'s template in a unit `(S y)^J g a1`, driver context
-  `S y [·]`, every other slot the template mentions occurs in `a1`.  `unitSyAt_wr_eq_rd` (`wr = rd` for every
-  mentioned non-driver slot with a non-degenerate context), `not_genuineAt_of_unitSyAt` (per phase),
-  `unitSy_not_genuine : UnitSy c → ¬ GenuineCoupled c t`.
-* Member with a closed head in EVERY phase and a live driver: `K09` (census sample 9, `LinearCerts.c09`
-  through `ofMulti`; templates `S y g (Y (S y Y))`, `y Z (g Y)`, `S y g (S S S y Y)` with `y = S(SSS)`):
-  `K09_checked`, `unitSy_K09`, `closed_head_K09`, `live_K09`; bundle `unitSy_closed_head`.
-  In the second template the driver is the function of the second argument of the closed head `y`; in the other
-  two the head `S` is the first symbol of the driver's own layer `S y g`.
-* The class is not all closed-head templates: `coupled_block` below is a closed-head block with `wr > rd`; its
-  driver context is not of the form `S y [·]`.
+  lies in a unit `(S y)^J (x d) a` (`hasVar y = false`, `x d` not in `a`) and `x d` occurs, then a head run from
+  `top[σ]` to `top[τ]` applied to further arguments has `a[τ] = a[σ]`, where `σ d = S y (x d)` (exactly ONE
+  layer `S y [·]`), `σ` creates no `x d` in a term free of it (`hσ`), and `τ d = x d`.  Invariant `GoodT`
+  (every `x d` in a unit `(S y)^j (x d) A` with the same `A`), `goodT_tstep`: a unit that fires,
+  `S y X A → y A (X A)`, hands its argument down.
+* In every law of this module the driver (or outer) CONTEXT is exactly one layer `S y [·]`; the towers
+  `(S y)^J` are allowed only in the TEMPLATE (a template may keep `J` layers of the driver armed).
+* `unitSyAt c i` (ANY head): every driver occurrence of phase `i`'s template in a unit `(S y)^J g a1`, driver
+  context `S y [·]`, every other slot the template mentions occurs in `a1`.  `unitSyAt_wr_eq_rd` (`wr = rd` for
+  every mentioned non-driver slot with a non-degenerate context), `not_genuineAt_of_unitSyAt` (per phase),
+  `unitSy_not_genuine : UnitSy c → ¬ GenuineCoupled c t`.  `UnitSy` is NOT a class of closed-head templates:
+  it contains the driver-headed certificate `cHd` (`open_head_Hd`).
+* `progAt c i` (CLOSED head): `thdS top = true`, every driver occurrence in a BARE unit `g a1` (`J = 0`), the
+  same context and slot conditions.  `prog_unit : progAt c i → unitSyAt c i`, `not_genuineAt_of_progAt`,
+  `Prog c := ∀ i, progAt c i`, `prog_not_genuine : Prog c → ¬ GenuineCoupled c t`.
+* Checked member of `Prog`: `KProg = ofMulti cProg` (census sample 9 re-templated by the Wizard; templates
+  `y A (g A)`, `y Z (g Y)`, `y B (g B)` with `y = S(SSS)`, frame lengths 3, 7, 12, transient 6): `checkProg`,
+  `KProg_checked`, `prog_all`, `live_KProg` (driver live at EVERY phase); bundle `prog_closed_head`.
+* `K09 = ofMulti LinearCerts.c09` (templates `S y g (Y (S y Y))`, `y Z (g Y)`, `S y g (S S S y Y)`) is in
+  `UnitSy` with head `S` in every phase (`unitSy_K09`, `closed_head_K09`, `live_K09` at every phase), but only
+  its phase 1 has the `Prog` shape (`prog1`): in phases 0 and 2 the head `S` is the first symbol of the driver's
+  own layer `S y g`.
+* DISCLOSURE.  The closed head is NOT intrinsic to sample 9: the SAME node (`t09`, path `[(5, 1)]`) has the
+  driver-headed certificate `cHd` (templates `g A`, `g Y`, `g B`; `checkHd`), which lies in the class
+  `OrbitCouple.HeadSy` of Goal C (`headSy_Hd`).  So the exhibited run was already covered; the new content is
+  the law for any head, not a new kind of machine.  Sample 9 does not leave the earlier core.
+* The class is not all closed-head templates: `coupled_block` / `cb_block` is a closed-head block with
+  `wr > rd`; its driver context is not of the form `S y [·]`.
 
-ROUTE (b), nesting: laws for `NCert` (each refutes the block or the frame test, so none has a checked member:
-this part is outcome (iii)).
-* `purity` (any head): outer context `S y [·]`, every `g` in a unit `(S y)^J g a`: a checked inner frame
-  forces `a[h := P, P := ictx[P]] = a[g := octx[g], h := ibase]`.  `purity_P` (`a` mentions `P`, not `h`,
+ROUTE (b), nesting: laws for `NCert`.  `purity` gives an EQUATION only; every other law below refutes the
+block or the frame test, so none has a checked member (this part is outcome (iii)).
+* `purity` (any head): outer context exactly `S y [·]`, every `g` in a unit `(S y)^J g a`: a checked inner
+  frame forces `a[h := P, P := ictx[P]] = a[g := octx[g], h := ibase]`.  `purity_P` (`a` mentions `P`, not `h`,
   non-degenerate inner context: no inner frame), `purity_h` (`a` mentions `h`, not `P`: no inner frame).  The
   case where `a` mentions both is covered by `purity` only as the displayed equation.
-* `stall_no_block`: a template whose own head run reaches a variable head other than `h` has no inner block.
-  `poet_no_block`: the Poet's template `S (S g) P (h P) Y`.
+* `stall_no_block`: a template whose own head run reaches a variable head other than `h` has no inner block
+  (non-degenerate inner context, `h` occurs).  `poet_no_block`: the Poet's template `S (S g) P (h P) Y`.
 * `sentinel_law` (bare-`S` entry; invariant `sent`): no head step makes `g'` or `S g'` the argument of a
   function other than the bare `S`.  `poetH_no_frame`: template `H (S g) P (h P) Y`, `H` closed, `H ≠ S`,
-  outer context `S [·]`.  `step2_empty`: PLAN STEP 2 IS EMPTY FOR EVERY CLOSED `H` (no bound, no search).
+  outer context `S [·]`.  `step2_empty`: PLAN STEP 2 IS EMPTY FOR EVERY CLOSED `H` (no bound, no search;
+  non-degenerate inner context).
 * `arg_law` (`bareg_law` for any outer context), `delayed_no_frame`: plan step 3 with the template
   `H (S g) P (h P) Y`, any `H`, delayed unit `octx[g'] = S y (S z g')`, every closed `y`, `z`.
-  `armed_no_block`, `armed_head_no_block`: plan step 3 with the armed unit at the head, template
-  `S z g w P (h P) Y`, every closed `z`, `w`.
+  `armed_no_block` (closed head, non-degenerate inner context, `h` occurs), `armed_head_no_block`: plan step 3
+  with the armed unit at the head, template `S z g w P (h P) Y`, every closed `z`, `w`, every NON-DEGENERATE
+  inner context.
 
 THE CONSTRUCTION AS FAR AS IT GOES (kernel-checked open runs; nothing here is a certificate on a term).
 * `poet_frame`: the Poet's one-step inner frame (template `S (S g) P (h P) Y`, outer context `S [·]`, inner
   context `S S [·]`, inner base `S S`), under `NCert`'s contract `ifStart → ifEnd`.
 * `cPeel` (template `S S (g P) (h (g P)) (S P (g P))`, `Y` ABSENT; outer context `S (S (S (S S S) [·])) M`,
   inner context `M [·]`, inner base `S`): `peel_block` (3 steps) and `peel_frame` (9 steps: one outer layer
-  opened, the inner counter restarted at `P`, `P` grown by one layer).  No outer frame; `Y` does not occur.
+  opened, the inner counter restarted at `P`, `P` grown by one layer).  `no_outer_frame`,
+  `peel_no_outer_frame`: a template that mentions `g` and not `Y` has no outer frame, for any outer data.
+  This says nothing about templates obtained from `cPeel`'s by ADDING `Y`.
 * `coupled_block`: template `S S P (g P) Z`, driver context `S (S (M [·])) M`, fed context `M [·]`: 5 steps
-  from `top[g := ctx g]` to `top[P := M P, Z := P (M P)]` applied to two pushed terms.  It is a block only:
-  no frame, no transient, no certificate.
+  from `top[g := ctx g]` to `top[P := M P, Z := P (M P)]` applied to two pushed terms; `cb_block` states it
+  under `KCert`'s block contract (`rd = [1, 0]`, `wr = [0, 1]`).  It is a block only.  `coupled_no_cert`: no
+  checked TWO-slot certificate has this template with these two contexts (the live driver has no twin,
+  `OrbitLaw.twin`).
 * Both use the mixed layer `S (S (S y g')) z`, which evades unit purity:
   `S (S (S y g')) z u →³ y (z u) (g' (z u)) (u (z u))`, so the unit `g P` gets the FRESH argument `z P`.
 
-NOT PROVED / OPEN.  No law here covers driver or outer contexts other than `S y [·]` towers, `S [·]` and the
-delayed unit.  In `cPeel` and `coupled_block` there is no place for a second counter of the driver's own
-context (the `Y` of `NCert`, the refill slot of `KCert`): by hand analysis (`notes/P3-B-image.md`, Goal E, [H])
-every template item is rebuilt from the three outputs of the peel, and an item behind them is never read; that
-analysis is not mechanized.  No claim that no closed-head pure-S template has a `GenuineCoupled` or
-`GenuineNested` certificate; nothing about universality.
+NOT PROVED / OPEN.  No law here covers driver or outer contexts other than one layer `S y [·]`, `S [·]` and the
+delayed unit.  Whether `cPeel`'s template can be extended by a `Y`, or `coupled_block`'s by a third slot of the
+driver's context, is open: the hand analysis in `notes/P3-B-image.md` (Goal E, [H]) argues that every template
+item is rebuilt from the three outputs of the peel and that an item behind them is never read; it is not
+mechanized.  No claim that no closed-head pure-S template has a `GenuineCoupled` or `GenuineNested`
+certificate; nothing about universality.
 -/
 
 namespace OrbitImage.OrbitClosed
@@ -338,9 +357,10 @@ theorem goodT_subst {d : Nat} {y a : Tm} {J : Nat} (s : Nat → Tm) (hs0 : s d =
   | app _ _ ihf iha => exact .app ihf iha
 
 /-- **Frozen unit (unit purity), general form.**  Let every `x d` of `top` lie in a unit `(S y)^J (x d) a`
-(`x d` not in `y`, `a`), and let `x d` occur.  If a head run leads from `top[σ]`, where `σ` puts one more layer
-`S y [·]` on `x d`, to `top[τ]` applied to further arguments, where `τ` keeps `x d`, then `a[τ] = a[σ]`: the
-unit's argument is handed down unchanged, whatever stands at the head. -/
+with `y` CLOSED (`hasVar y = false`) and `x d` not in `a`, and let `x d` occur.  Let `σ d = S y (x d)` (exactly
+one more layer `S y [·]` on `x d`), let `σ` create no `x d` in a term free of it (`hσ`), and let `τ d = x d`.
+If a head run leads from `top[σ]` to `top[τ]` applied to further arguments, then `a[τ] = a[σ]`: the unit's
+argument is handed down unchanged, whatever stands at the head. -/
 theorem frozen_unit {d : Nat} {y a top : Tm} {J n : Nat} (σ τ : Nat → Tm) (push : List Tm)
     (hy : hasVar y = false) (hG : Good d (tw d y J ◦ a) top) (ho : occ d top = true) (ha : occ d a = false)
     (hσ0 : σ d = .S ◦ y ◦ .x d) (hσ : ∀ u, occ d u = false → occ d (subst σ u) = false) (hτ0 : τ d = .x d)
@@ -748,8 +768,9 @@ theorem occ0_fill2 : ∀ ctx : Tm, occ 0 (fill ctx (.x 2)) = false
     rw [occ0_fill2 f, occ0_fill2 a]; rfl
   | .S | .K | .I => rfl
 
-/-- **Armed-head law.**  If the template's first head step leaves no `g` that is an argument of a function
-other than `S y`, while the template has one, the inner block fails: the block never rebuilds it. -/
+/-- **Armed-head law.**  Template with a CLOSED head (`thdS c.top = true`), non-degenerate inner context, `h`
+occurs in the template, `y` closed.  If the template's first head step leaves no `g` that is an argument of a
+function other than `S y`, while the template has one, the inner block fails: the block never rebuilds it. -/
 theorem armed_no_block (c : NCert) (y : Tm) (hy : hasVar y = false) {t1 : Tm} (hS : thdS c.top = true)
     (h1 : tstep c.top = some t1) (ha1 : arg0 y t1 = false) (ha : arg0 y c.top = true) (hn : NonDeg c.ictx)
     (h2 : occ 2 c.top = true) : trun c.ib c.ibStart ≠ some c.ibEnd := by
@@ -818,7 +839,7 @@ theorem armed_head_no_block (c : NCert) (z w : Tm) (hz : hasVar z = false) (hw :
     have : occ 2 (.S ◦ z ◦ .x 0 ◦ w ◦ .x 3 ◦ (.x 2 ◦ .x 3)) = true := occ_app.2 (Or.inr rfl)
     rw [this]; rfl
 
-/-! ## Route (a), outcome (i): the class `UnitSy` (driver in a unit, any head) -/
+/-! ## Route (a): the class `UnitSy` (driver in a unit, ANY head; the closed-head class is `Prog` below) -/
 
 /-- **Frozen unit, for a block.**  Every driver occurrence of the template in a unit `(S y)^J g a1`, the driver
 context `S y [·]` (`y` closed), the driver occurs and is not in `a1`: a passing block test forces the read and
@@ -869,7 +890,7 @@ theorem not_genuineAt_of_unitSyAt (c : KCert) {t : Term} (hc : MultiCounter.chec
 /-- The class `UnitSy`: every phase has the `UnitSy` shape. -/
 def UnitSy (c : KCert) : Prop := ∀ i, unitSyAt c i
 
-/-- **Outcome (i), class `UnitSy`**: no `UnitSy` certificate, on any term, is genuinely coupled. -/
+/-- **The law for any head, class `UnitSy`**: no `UnitSy` certificate, on any term, is genuinely coupled. -/
 theorem unitSy_not_genuine (c : KCert) (t : Term) (hH : UnitSy c) : ¬ GenuineCoupled c t := by
   intro ⟨hc, i, j, hj, hg⟩
   exact not_genuineAt_of_unitSyAt c hc i j hj (hH (i + 1)) hg
@@ -928,15 +949,200 @@ theorem K09_checked :
   | none => rw [hv] at h; cases h
   | some v => rw [hv] at h; exact ⟨v, rfl, MultiCounter.check_ofMulti h⟩
 
-theorem live_K09 : Live K09 0 (K09.ph 0).drv := ⟨by decide, rfl, rfl⟩
+/-- The driver of sample 9's certificate is live at EVERY phase (in particular at phase 1, template
+`y Z (g Y)`, the one phase of `K09` whose head is a closed program rather than the driver's own layer). -/
+theorem live_K09 (i : Nat) : Live K09 i (K09.ph i).drv := by
+  rcases ph_three K09 rfl i with e | e | e <;> unfold Live <;> rw [e] <;> exact ⟨by decide, rfl, rfl⟩
 
-/-- **Outcome (i) for closed-head templates, route (a).**  Sample 9's certificate is checked, lies in `UnitSy`,
-has a closed head in every phase and a live driver; and no `UnitSy` certificate, on any term, is genuinely
-coupled. -/
+/-- `UnitSy` contains sample 9's certificate, whose templates all have head `S`.  `UnitSy` is the law for ANY
+head: it is not a class of closed-head templates (see `open_head_Hd`); the closed-head class is `Prog`. -/
 theorem unitSy_closed_head :
     (∃ v, SpineLift.follow [(5, 1)] LinearCerts.t09 = some v ∧ MultiCounter.check K09 v = true) ∧
-    UnitSy K09 ∧ (∀ i, thdS (K09.ph i).top = true) ∧ Live K09 0 (K09.ph 0).drv ∧
+    UnitSy K09 ∧ (∀ i, thdS (K09.ph i).top = true) ∧ (∀ i, Live K09 i (K09.ph i).drv) ∧
     ∀ (c : KCert) (t : Term), UnitSy c → ¬ GenuineCoupled c t :=
   ⟨K09_checked, unitSy_K09, closed_head_K09, live_K09, unitSy_not_genuine⟩
+
+/-! ## The closed-head class `Prog` (Wizard fix 1) -/
+
+/-- Phase `i` has the `Prog` shape: the template has a CLOSED head (`thdS`), every occurrence of the driver
+lies in a bare unit `g a1` (`J = 0`: the driver is in function position, under no layer of its own), the
+driver's context acts as `u ↦ S y u` with `y` closed, the driver is not in `a1`, and every other slot the
+template mentions occurs in `a1`. -/
+def progAt (c : KCert) (i : Nat) : Prop :=
+  thdS (c.ph i).top = true ∧ ∃ y a1 : Tm, Good (c.ph i).drv (.x (c.ph i).drv ◦ a1) (c.ph i).top ∧
+    (∀ u, fill (c.cx (c.ph i).drv) u = .S ◦ y ◦ u) ∧ hasVar y = false ∧ occ (c.ph i).drv a1 = false ∧
+    ∀ j, j < c.k → j ≠ (c.ph i).drv → occ j (c.ph i).top = true → occ j a1 = true
+
+theorem prog_unit (c : KCert) (i : Nat) (h : progAt c i) : unitSyAt c i := by
+  obtain ⟨_, y, a1, r⟩ := h
+  exact ⟨y, a1, 0, r⟩
+
+/-- **Per phase**: if phase `i + 1` of a checked certificate has the `Prog` shape (closed head, driver in a
+bare unit), no slot is genuinely coupled at phase `i`. -/
+theorem not_genuineAt_of_progAt (c : KCert) {t : Term} (hc : MultiCounter.check c t = true) (i j : Nat)
+    (hj : j < c.k) (hH : progAt c (i + 1)) : ¬ GenuineCoupledAt c i j :=
+  not_genuineAt_of_unitSyAt c hc i j hj (prog_unit c (i + 1) hH)
+
+/-- The class `Prog`: every phase has a closed head and the driver in a bare unit. -/
+def Prog (c : KCert) : Prop := ∀ i, progAt c i
+
+/-- **Outcome (i), class `Prog`** (closed-head templates): no `Prog` certificate is genuinely coupled. -/
+theorem prog_not_genuine (c : KCert) (t : Term) (hH : Prog c) : ¬ GenuineCoupled c t :=
+  unitSy_not_genuine c t (fun i => prog_unit c i (hH i))
+
+/-- Phase 1 of `K09` (template `y Z (g Y)`) has the `Prog` shape; phases 0 and 2 do not (`J = 1` there). -/
+theorem prog1 : progAt K09 1 :=
+  ⟨rfl, yT, .x 1, .app (.app (.free rfl) (.free rfl)) .node, fun _ => rfl, rfl, rfl, slot09 _ _ rfl⟩
+
+/-- `Y (S y Y)`: the driver's argument in the first template of `cProg`. -/
+def A0 : Tm := .x 1 ◦ (.S ◦ yT ◦ .x 1)
+/-- `S S S y Y`: the driver's argument in the third template of `cProg`. -/
+def B0 : Tm := .S ◦ .S ◦ .S ◦ yT ◦ .x 1
+
+/-- Sample 9 re-templated one head step later in phases 0 and 2 (due to the Wizard): templates `y A (g A)`,
+`y Z (g Y)`, `y B (g B)`, a closed program `y = S(SSS)` at the head in every phase. -/
+def cProg : MultiCert.MCert := { LinearCerts.c09 with
+  phases := [{ LinearCerts.c09.ph 0 with top := yT ◦ A0 ◦ (.x 0 ◦ A0), frameLen := 3 },
+             { LinearCerts.c09.ph 1 with frameLen := 7 },
+             { LinearCerts.c09.ph 2 with top := yT ◦ B0 ◦ (.x 0 ◦ B0), frameLen := 12 }]
+  trLen := 6 }
+
+theorem checkProg : SpineLift.checkPath (fun v => MultiCert.check cProg v) [(5, 1)] LinearCerts.t09 = true := by
+  decide +kernel
+
+/-- `cProg` as a two-slot `KCert`. -/
+def KProg : KCert := MultiCounter.ofMulti cProg
+
+theorem prog_all : Prog KProg := by
+  intro i
+  unfold progAt
+  rcases ph_three KProg rfl i with e | e | e <;> rw [e]
+  · exact ⟨rfl, yT, A0, .app (.app (.free rfl) (.free rfl)) .node, fun _ => rfl, rfl, rfl, slot09 _ _ rfl⟩
+  · exact ⟨rfl, yT, .x 1, .app (.app (.free rfl) (.free rfl)) .node, fun _ => rfl, rfl, rfl, slot09 _ _ rfl⟩
+  · exact ⟨rfl, yT, B0, .app (.app (.free rfl) (.free rfl)) .node, fun _ => rfl, rfl, rfl, slot09 _ _ rfl⟩
+
+theorem KProg_checked :
+    ∃ v, SpineLift.follow [(5, 1)] LinearCerts.t09 = some v ∧ MultiCounter.check KProg v = true := by
+  have h := checkProg
+  unfold SpineLift.checkPath at h
+  cases hv : SpineLift.follow [(5, 1)] LinearCerts.t09 with
+  | none => rw [hv] at h; cases h
+  | some v => rw [hv] at h; exact ⟨v, rfl, MultiCounter.check_ofMulti h⟩
+
+theorem live_KProg (i : Nat) : Live KProg i (KProg.ph i).drv := by
+  rcases ph_three KProg rfl i with e | e | e <;> unfold Live <;> rw [e] <;> exact ⟨by decide, rfl, rfl⟩
+
+/-- **Outcome (i) for closed-head templates, route (a).**  `KProg` is checked (at the end node of the path
+`[(5, 1)]` from `t09`), lies in `Prog` (closed program at the head and driver in a bare unit, in every
+phase), and its driver is live at every phase; and no `Prog` certificate, on any term, is genuinely coupled.
+The same node has a driver-headed certificate in `OrbitCouple.HeadSy` (`headSy_Hd`): the closed head is a
+choice of template, not a property of the run. -/
+theorem prog_closed_head :
+    (∃ v, SpineLift.follow [(5, 1)] LinearCerts.t09 = some v ∧ MultiCounter.check KProg v = true) ∧
+    Prog KProg ∧ (∀ i, Live KProg i (KProg.ph i).drv) ∧
+    ∀ (c : KCert) (t : Term), Prog c → ¬ GenuineCoupled c t :=
+  ⟨KProg_checked, prog_all, live_KProg, prog_not_genuine⟩
+
+/-! ## Disclosure (Wizard fix 3): the same node has a driver-headed certificate in `HeadSy` -/
+
+/-- `S S S y`. -/
+def Cc : Tm := .S ◦ .S ◦ .S ◦ yT
+/-- The two terms a block pushes. -/
+def push2 (X Z : Tm) : List Tm := [Z ◦ X, .S ◦ X ◦ (Z ◦ X)]
+/-- `g (S y g)`. -/
+def Ax : Tm := .x 0 ◦ (.S ◦ yT ◦ .x 0)
+
+/-- Sample 9 once more (due to the Wizard), with DRIVER-HEADED templates `g A`, `g Y`, `g B`. -/
+def cHd : MultiCert.MCert := { LinearCerts.c09 with
+  phases := [{ top := .x 0 ◦ A0, blockLen := 4, zn := .x 2, push := push2 (.x 0 ◦ A0) A0,
+               frameLen := 3, cY := 0, ga := 0, yb := 1, fz := .x 2, fpush := push2 Ax Cc },
+             { top := .x 0 ◦ .x 1, blockLen := 4, zn := .x 2, push := push2 (.x 0 ◦ .x 1) (.x 1),
+               frameLen := 3, cY := 0, ga := 0, yb := 0, fz := .x 2, fpush := [.S ◦ .x 0 ◦ (Cc ◦ .x 0)] },
+             { top := .x 0 ◦ B0, blockLen := 4, zn := .x 2, push := push2 (.x 0 ◦ B0) B0,
+               frameLen := 8, cY := 0, ga := 1, yb := 0, fz := .x 2,
+               fpush := [.S ◦ (.S ◦ yT ◦ .x 0) ◦ Ax] ++ push2 (Cc ◦ .x 0) Cc }]
+  trLen := 9 }
+
+theorem checkHd : SpineLift.checkPath (fun v => MultiCert.check cHd v) [(5, 1)] LinearCerts.t09 = true := by
+  decide +kernel
+
+/-- The driver-headed certificate of the same node lies in the class `OrbitCouple.HeadSy` of Goal C. -/
+theorem headSy_Hd : OrbitCouple.HeadSy (MultiCounter.ofMulti cHd) := by
+  intro i
+  unfold OrbitCouple.headSyAt
+  rcases ph_three (MultiCounter.ofMulti cHd) rfl i with e | e | e <;> rw [e]
+  · exact ⟨yT, A0, [], rfl, fun _ => rfl, rfl, rfl, fun _ h => by cases h⟩
+  · exact ⟨yT, .x 1, [], rfl, fun _ => rfl, rfl, rfl, fun _ h => by cases h⟩
+  · exact ⟨yT, B0, [], rfl, fun _ => rfl, rfl, rfl, fun _ h => by cases h⟩
+
+/-- `UnitSy` is not a class of closed-head templates: it contains `cHd`, all of whose templates are
+driver-headed. -/
+theorem open_head_Hd : UnitSy (MultiCounter.ofMulti cHd) ∧
+    ∀ i, thdS ((MultiCounter.ofMulti cHd).ph i).top = false := by
+  constructor
+  · intro i
+    unfold unitSyAt
+    rcases ph_three (MultiCounter.ofMulti cHd) rfl i with e | e | e <;> rw [e]
+    · exact ⟨yT, A0, 0, .node, fun _ => rfl, rfl, rfl, slot09 _ _ rfl⟩
+    · exact ⟨yT, .x 1, 0, .node, fun _ => rfl, rfl, rfl, slot09 _ _ rfl⟩
+    · exact ⟨yT, B0, 0, .node, fun _ => rfl, rfl, rfl, slot09 _ _ rfl⟩
+  · intro i
+    rcases ph_three (MultiCounter.ofMulti cHd) rfl i with e | e | e <;> rw [e] <;> rfl
+
+/-! ## What `cPeel` and `coupled_block` lack (Wizard fixes 4 and 5) -/
+
+/-- **No outer frame without `Y`.**  If the template mentions `g` and not `Y`, the outer frame test fails for
+every `ofr`, `ofpush`, bases and contexts: its end mentions `x 0` (at `g`), its start does not. -/
+theorem no_outer_frame (c : NCert) (h0 : occ 0 c.top = true) (h1 : occ 1 c.top = false) :
+    trun c.ofr c.ofStart ≠ some c.ofEnd := by
+  intro h
+  have b : occ 0 c.ofEnd = true :=
+    OrbitImage.VarLaw.occ_ton 0 c.ofpush _ (occ_subst_of 0 _ c.top 0 h0 rfl)
+  have a := OrbitImage.VarLaw.occ_trun 0 h b
+  obtain ⟨l, hl, hs⟩ := occ_subst 0 _ c.top a
+  match l, hl, hs with
+  | 0, _, hs =>
+    rw [show sub4 (cl c.obase) (.x 0) (cl c.ibase) (.x 3) 0 = cl c.obase from rfl, occ_cl] at hs; cases hs
+  | 1, hl, _ => rw [h1] at hl; cases hl
+  | 2, _, hs =>
+    rw [show sub4 (cl c.obase) (.x 0) (cl c.ibase) (.x 3) 2 = cl c.ibase from rfl, occ_cl] at hs; cases hs
+  | 3, _, hs => cases hs
+  | k + 4, _, hs => exact absurd (of_decide_eq_true hs) (Nat.succ_ne_zero _)
+
+/-- `cPeel`'s template has no outer frame, whatever the outer frame data, bases and contexts: `Y` is absent.
+This is a statement about THIS template; it does not show that `Y` cannot be added by changing the template. -/
+theorem peel_no_outer_frame (c : NCert) (htop : c.top = cPeel.top) : trun c.ofr c.ofStart ≠ some c.ofEnd :=
+  no_outer_frame c (by rw [htop]; rfl) (by rw [htop]; rfl)
+
+/-- The block of `coupled_block` as a `KCert` phase: slots `g` (context `Ot [·]`) and `P` (context `M [·]`),
+`rd = [1, 0]`, `wr = [0, 1]`.  Bases, frame and transient data are dummies. -/
+def cCb : KCert where
+  ctxs := [Ot (.x 0), Mt ◦ .x 0]
+  bases := [S, S]
+  phases := [{ top := .S ◦ .S ◦ .x 1 ◦ (.x 0 ◦ .x 1) ◦ .x 2, drv := 0, blockLen := 5, rd := [1, 0], wr := [0, 1],
+               zn := .x 1 ◦ (Mt ◦ .x 1), push := [.x 2, .x 1 ◦ (Ot (.x 0) ◦ .x 1) ◦ .x 2],
+               frameLen := 0, cr := [], src := [], ex := [], fz := .S, fpush := [] }]
+  trLen := 0
+  n0 := []
+  z0 := S
+
+/-- **The coupled block under `KCert`'s block contract** (`blockStart → blockEnd`, `wr 1 = 1 > rd 1 = 0`). -/
+theorem cb_block : trun (cCb.ph 0).blockLen (cCb.blockStart (cCb.ph 0)) = some (cCb.blockEnd (cCb.ph 0)) := by
+  decide
+
+/-- **`coupled_block`'s template is in no checked two-slot certificate** with driver context `Ot [·]` and fed
+context `M [·]`: the live driver would need a twin slot with its own context (`OrbitLaw.twin`), and the only
+other slot has a different one.  (More slots, or other contexts, are not covered.) -/
+theorem coupled_no_cert (c : KCert) (t : Term) (hc : MultiCounter.check c t = true) (i : Nat)
+    (hd : (c.ph i).drv = 0) (htop : (c.ph i).top = .S ◦ .S ◦ .x 1 ◦ (.x 0 ◦ .x 1) ◦ .x 2) (hk : c.k = 2)
+    (h0 : c.cx 0 = Ot (.x 0)) (h1 : c.cx 1 = Mt ◦ .x 0) : False := by
+  have hl : Live c i 0 := ⟨by rw [hk]; decide, by rw [htop]; rfl, by rw [h0]; rfl⟩
+  obtain ⟨j, hl', hj, e, _⟩ := OrbitImage.OrbitLaw.twin c hc i 0 hl
+  rw [hd] at hj
+  have hj2 := hl'.1
+  rw [hk] at hj2
+  have : j = 1 := by omega
+  rw [this, h0, h1] at e
+  exact absurd e (by intro h; cases h)
 
 end OrbitImage.OrbitClosed
