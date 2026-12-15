@@ -16009,3 +16009,19 @@ open Ski.Audit
   OrbitImage.VarLaw.not_occ_frameStart
   OrbitImage.VarLaw.src_ne_drv
   OrbitImage.VarLaw.coupledAt_iff
+  OrbitImage.Genuine.GenuineCoupledAt
+  OrbitImage.Genuine.GenuineCoupled
+  OrbitImage.Genuine.genuine_coupled
+  OrbitImage.Genuine.genuineCoupledAt_iff
+  OrbitImage.Genuine.p15
+  OrbitImage.Genuine.c15p
+  OrbitImage.Genuine.check15p
+  OrbitImage.Genuine.c15p_ph
+  OrbitImage.Genuine.phantom15
+  OrbitImage.Genuine.phantom15_not_genuine
+  OrbitImage.Genuine.Sub
+  OrbitImage.Genuine.sub_inst
+  OrbitImage.Genuine.sub_on
+  OrbitImage.Genuine.GenuineNested
+  OrbitImage.Genuine.genuine_nested
+  MultiCounter.KCert.instDecCoupledAt

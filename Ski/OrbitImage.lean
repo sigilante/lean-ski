@@ -9,7 +9,9 @@ Goal (B) of the orbit-algebra program: do certified pure-S orbits ever leave deg
 This module makes "coupled" and "nested" proved properties of checked certificates, proves that degree-one
 certificates are affine in rounds and that coupled-with-feed and non-degenerate nested certificates are not,
 exhibits a kernel-checked coupled BLOCK on pure-S terms, and proves a law about frames.  It does NOT exhibit a
-pure-S term with a checked Coupled or non-degenerate Nested certificate (outcome (iii); see the residual below).
+pure-S term with a checked GENUINELY coupled or genuinely nested certificate (outcome (iii); see the residual
+below).  Bare `Coupled` and bare `Nested` are properties of the bookkeeping: `Genuine.phantom15` is a checked,
+`Coupled` certificate on sample 15 that is not genuinely coupled.
 
 DEFINITIONS.
 * `OrbitImage.Degree1 f := ∃ A B, ∀ r, f r ≤ A + B * r` (degree at most one).
@@ -20,6 +22,9 @@ DEFINITIONS.
   `w = wr' j - rd' j`.
 * `OrbitImage.NonDeg ctx := hasVar ctx ∧ ctx is an application`; `OrbitImage.Nested c t := check c t ∧
   NonDeg c.ictx ∧ NonDeg c.octx` (for `OrbitNest.NCert`).
+* `Genuine.GenuineCoupledAt c i j := CoupledAt i j ∧ occ j top' ∧ NonDeg (cx j) ∧ occ drv' top' ∧ NonDeg (cx drv')`
+  (`top'` = the template of phase `i + 1`); `Genuine.GenuineCoupled c t := check c t = true ∧ ∃ i j, j < k ∧
+  GenuineCoupledAt c i j`.  `Genuine.GenuineNested c t := Nested c t ∧ occ 1 c.top ∧ occ 2 c.top ∧ occ 3 c.top`.
 
 PROVED (axioms `propext`, `Quot.sound` only).
 * Degree one: `mcert_cycles_affine` (`MultiCert`: `nAt (k * len) = n0 + k * drift`), `mcert_degree1`;
@@ -31,23 +36,32 @@ PROVED (axioms `propext`, `Quot.sound` only).
   `≥ r` at phase `r`: not degree one), `KCert.not_degree1_of_self` (self-feeding: doubles).
 * Nesting: `itr_inj` (non-degenerate contexts give injective counters, by size), `Xi_inj`, `Xo_inj`,
   `pAt_not_degree1` (every `NCert`), `nested_not_degree1` (non-degenerate: the inner counter TERM's size is not of
-  degree one in rounds, counters injective, and the run reaches those terms).
+  degree one in rounds; counters injective; the round states are reached).  `Genuine.genuine_nested`: for a
+  GENUINELY nested certificate the reached round state at round `r` contains `Xi (pAt r)` and `Xo (mAt r)` as
+  subterms (`Sub`).
 * Coupled block (`OrbitImage.CBlock`): contexts `S (S [·]) S` (driver) and `S [·]` (second slot), template
   `g Y Z`; `block_ok` (kernel-checked open run, 2 steps: `S (S g') S Y Z → g' (S Y) (Y (S Y)) Z`, `rd = [1,0]`,
-  `wr = [0,1]`), `loop_coupled` (`J` blocks: `2 J` head steps, `Y` gains `J` layers, for every closed `Y`, `Z`,
-  rest).  So an open pure-S block CAN write back more layers of a non-driver slot than it reads.
+  `wr = [0,1]`), `loop_coupled` (`J` blocks: `2 J` head steps, `Y` gains `J` layers, for every driver value `J`,
+  every counter value `y` of `Y` (`Y = X 1 y`), every closed `Z` and rest).  So an open pure-S block CAN write back more layers of a non-driver slot than it reads.
 * Frame law (`OrbitImage.VarLaw`): `occ_trun` (an open head run creates no variable), `not_occ_frameStart`,
   `src_ne_drv` (a slot that the next template mentions, with a hole-keeping context, is never copied from the
   consumed driver), `coupledAt_iff` (for slots the next template mentions: `CoupledAt i j ↔ j ≠ drv' ∧ wr' j >
-  rd' j`; coupling never hides in `bvec`).
+  rd' j`, under the hypotheses that the next template mentions `j` and `drv'` and their contexts keep the hole;
+  coupling never hides in `bvec`).
+* Genuineness (`OrbitImage.Genuine`): `genuine_coupled` (genuine ⇒ `Coupled`), `genuineCoupledAt_iff`,
+  `phantom15` (checked and `Coupled`), `phantom15_not_genuine`, `genuine_nested`.
 
-RESIDUAL (open).  A checked `KCert` on a pure-S term whose cycle contains a block with `wr > rd` off the driver
-and whose next driver is refilled from a live slot of the driver's context; equivalently (by `coupledAt_iff`) any
-checked `Coupled` certificate on a pure-S term.  In `CBlock` the written slot's context (`S [·]`) differs from
-the driver's (`S (S [·]) S`), so it cannot refill the driver; a third slot of the driver's context would have to
-survive the block in the template (see `notes/P3-B-image.md`, [H]).  Likewise no non-degenerate `NCert` instance.
+RESIDUAL (open, exact).  EITHER a checked `KCert` `c` on a pure-S term with some phase `i` and slot `j < k` such
+that `j` occurs in `top(i+1)` with `NonDeg (cx j)`, `drv'` occurs in `top(i+1)` with `NonDeg (cx drv')`,
+`j ≠ drv'` and `wr' j > rd' j` (by `genuineCoupledAt_iff` this is exactly `GenuineCoupled c t`); OR a checked
+`NCert` on a pure-S term with `NonDeg ictx`, `NonDeg octx` and `x 1`, `x 2`, `x 3` occurring in `top`
+(`GenuineNested`).  In `CBlock` the written slot's context (`S [·]`) differs from the driver's (`S (S [·]) S`),
+so it cannot refill the driver; a third slot of the driver's context would have to survive the block in the
+template (see `notes/P3-B-image.md`, [H]).  `cb` is not a checked certificate (it refutes "wr ≤ rd" only for
+open blocks in isolation).
 
-NOT CLAIMED.  No pure-S term is shown to have a checked `Coupled` or `Nested` certificate.  Nothing about
+NOT CLAIMED.  No pure-S term is shown to have a `GenuineCoupled` or `GenuineNested` certificate (`phantom15` is
+Coupled only as bookkeeping).  Nothing about
 universality, about any census class, or about the decidability of normalization.  `loop_coupled` is a law about
 finite head runs of the closed terms it names (it is not a divergence result).  A missing certificate says
 nothing.
@@ -165,7 +179,8 @@ def CoupledAt (i j : Nat) : Prop :=
   j ≠ (c.ph (i + 1)).drv ∧ (c.ph i).srcAt (c.ph (i + 1)).drv ≠ (c.ph i).drv ∧ 1 ≤ c.wgt i j ∧
   ((c.ph i).srcAt j ≠ (c.ph i).drv ∨ 2 ≤ c.wgt i j)
 
-instance (i j : Nat) : Decidable (c.CoupledAt i j) := by unfold CoupledAt; exact inferInstance
+instance instDecCoupledAt (i j : Nat) : Decidable (c.CoupledAt i j) := by
+  unfold CoupledAt; exact inferInstance
 
 /-- A certificate is COUPLED when some phase's update of some slot is not a copy plus a constant. -/
 def Coupled : Prop := ∃ i j, j < c.k ∧ ¬ c.CopyConst i j
@@ -489,7 +504,7 @@ theorem pAt_not_degree1 (c : NCert) : ¬ Degree1 c.pAt :=
   not_degree1_of_incr (fun r => by show c.pAt r + r ≤ c.pAt r + (c.m0 + r); omega)
 
 /-- **Nested certificates leave degree one, as terms**: for a non-degenerate nested certificate the inner
-counter TERM at round `r` (`Xi (pAt r)`, which the run reaches by `OrbitNest.run`) has size not of degree one in
+counter TERM at round `r` (`Xi (pAt r)`; that the reached state contains it needs `GenuineNested`) has size not of degree one in
 `r`, and the counter terms of distinct values are distinct. -/
 theorem nested_not_degree1 {c : NCert} {t : Term} (h : Nested c t) :
     ¬ Degree1 (fun r => tsz (c.Xi (c.pAt r))) ∧ (∀ p q, c.Xi p = c.Xi q → p = q) ∧
@@ -723,3 +738,125 @@ theorem coupledAt_iff (c : KCert) (h : ∀ i, c.PhaseOk i) (i j : Nat) (hj : j <
   · intro ⟨a, b⟩; exact ⟨a, s2, b, Or.inl s1⟩
 
 end OrbitImage.VarLaw
+
+/-! ## Genuine coupling and genuine nesting (Wizard M1–M3)
+
+Bare `Coupled` is a property of the certificate's bookkeeping: a slot that no template mentions can be declared
+to grow by the driver's value (`phantom15`).  `GenuineCoupledAt` asks in addition that the next template mention
+the coupled slot and the next driver, with non-degenerate contexts. -/
+namespace OrbitImage.Genuine
+open StallLaw (Tm cl)
+open MultiCounter
+open OrbitImage.VarLaw (occ)
+
+/-- Coupling at phase `i`, slot `j`, on slots the next template actually mentions, with non-degenerate contexts. -/
+def GenuineCoupledAt (c : KCert) (i j : Nat) : Prop :=
+  c.CoupledAt i j ∧ occ j (c.ph (i + 1)).top = true ∧ NonDeg (c.cx j) ∧
+    occ (c.ph (i + 1)).drv (c.ph (i + 1)).top = true ∧ NonDeg (c.cx (c.ph (i + 1)).drv)
+
+/-- A checked certificate on `t` with a genuinely coupled phase. -/
+def GenuineCoupled (c : KCert) (t : Term) : Prop :=
+  check c t = true ∧ ∃ i j, j < c.k ∧ GenuineCoupledAt c i j
+
+/-- Genuine coupling is coupling. -/
+theorem genuine_coupled (c : KCert) (t : Term) (h : GenuineCoupled c t) : c.Coupled := by
+  obtain ⟨hc, i, j, hj, hg, _⟩ := h
+  exact ⟨i, j, hj, (c.not_copyConst_iff (c.phaseOk_all hc) i j hj).2 hg⟩
+
+/-- **Genuine coupling is `wr > rd` on mentioned, non-degenerate slots** (`VarLaw.coupledAt_iff`). -/
+theorem genuineCoupledAt_iff (c : KCert) {t : Term} (hc : check c t = true) (i j : Nat) (hj : j < c.k) :
+    GenuineCoupledAt c i j ↔
+      j ≠ (c.ph (i + 1)).drv ∧ 1 ≤ (c.ph (i + 1)).wrAt j - (c.ph (i + 1)).rdAt j ∧
+      occ j (c.ph (i + 1)).top = true ∧ NonDeg (c.cx j) ∧
+      occ (c.ph (i + 1)).drv (c.ph (i + 1)).top = true ∧ NonDeg (c.cx (c.ph (i + 1)).drv) := by
+  have h := c.phaseOk_all hc
+  constructor
+  · intro ⟨hca, ho, hn, hod, hnd⟩
+    have e := (OrbitImage.VarLaw.coupledAt_iff c h i j hj ho hod hn.1 hnd.1).1 hca
+    exact ⟨e.1, e.2, ho, hn, hod, hnd⟩
+  · intro ⟨a, b, ho, hn, hod, hnd⟩
+    exact ⟨(OrbitImage.VarLaw.coupledAt_iff c h i j hj ho hod hn.1 hnd.1).2 ⟨a, b⟩, ho, hn, hod, hnd⟩
+
+/-! ### The phantom certificate: sample 15 with an unmentioned third slot -/
+
+/-- `Ex15.c15`'s phase with a third slot that no template mentions, declared to gain one layer per block. -/
+def p15 : Phase :=
+  { top := Ex15.ap (Ex15.ap (.x 0) (.x 1)) (cl Ex15.W), drv := 0, blockLen := 12, rd := [1, 1, 0],
+    wr := [0, 1, 1], zn := .S, push := Ex15.push15, frameLen := 1, cr := [0, 0, 0], src := [1, 1, 2],
+    ex := [1, 1, 0], fz := .S, fpush := [] }
+
+def c15p : KCert where
+  ctxs := [Ex15.D, Ex15.D, Ex15.D]
+  bases := [Ex15.B, Ex15.B, Ex15.B]
+  phases := [p15]
+  trLen := 66
+  n0 := [0, 3, 0]
+  z0 := .S
+
+theorem check15p : check c15p Ex15.t15 = true := by decide +kernel
+
+theorem c15p_ph (i : Nat) : c15p.ph i = p15 := by
+  simp only [KCert.ph, KCert.len, c15p, List.length_cons, List.length_nil, Nat.zero_add, Nat.mod_one]; rfl
+
+/-- **Bare `Coupled` is cheap**: the phantom certificate passes `check` on `t15` (by `c15`'s own computation) and is
+`Coupled` (phase 0, slot 2). -/
+theorem phantom15 : check c15p Ex15.t15 = true ∧ c15p.Coupled := by
+  refine ⟨check15p, ?_⟩
+  have h := c15p.phaseOk_all check15p
+  refine ⟨0, 2, by decide, (c15p.not_copyConst_iff h 0 2 (by decide)).2 ?_⟩
+  decide
+
+/-- **…but not genuinely coupled**: no phase and slot pass `GenuineCoupledAt` (slot 0 is the driver, slot 1 is
+written back as read, slot 2 is mentioned by no template). -/
+theorem phantom15_not_genuine : ¬ GenuineCoupled c15p Ex15.t15 := by
+  intro ⟨_, i, j, hj, hg⟩
+  simp only [GenuineCoupledAt, KCert.CoupledAt, KCert.wgt, c15p_ph] at hg
+  have hk : c15p.k = 3 := rfl
+  rw [hk] at hj
+  match j, hj with
+  | 0, _ => exact hg.1.1 rfl
+  | 1, _ => exact absurd hg.1.2.2.1 (by decide)
+  | 2, _ => exact absurd hg.2.1 (by decide)
+
+/-! ### Genuine nesting: the counters occur in the template, so the run reaches the counter terms -/
+
+/-- `u` is a subterm of `t`. -/
+inductive Sub (u : Term) : Term → Prop
+  | refl : Sub u u
+  | left {f a : Term} : Sub u f → Sub u (f ⬝ a)
+  | right {f a : Term} : Sub u a → Sub u (f ⬝ a)
+
+theorem sub_inst (e : Nat → Term) (i : Nat) : ∀ t : Tm, occ i t = true → Sub (e i) (StallLaw.inst e t)
+  | .x j, h => by simp only [occ, decide_eq_true_eq] at h; subst h; exact Sub.refl
+  | .app f a, h => by
+    rcases OrbitImage.VarLaw.occ_app.1 h with h1 | h1
+    · exact Sub.left (sub_inst e i f h1)
+    · exact Sub.right (sub_inst e i a h1)
+  | .S, h | .K, h | .I, h => by simp [occ] at h
+
+theorem sub_on {u : Term} : ∀ (rs : List Term) (t : Term), Sub u t → Sub u (SteeredLoop.on t rs)
+  | [], _, h => h
+  | a :: rs, t, h => sub_on rs (t ⬝ a) (Sub.left h)
+
+open OrbitNest
+
+/-- A non-degenerate nested certificate whose template mentions `Y` (`x 1`), `h` (`x 2`) and `P` (`x 3`). -/
+def GenuineNested (c : NCert) (t : Term) : Prop :=
+  Nested c t ∧ occ 1 c.top = true ∧ occ 2 c.top = true ∧ occ 3 c.top = true
+
+/-- **The run reaches the counter terms**: for a genuinely nested certificate, at round `r` the run reaches a
+state containing the inner counter term `Xi (pAt r)` and the outer counter term `Xo (mAt r)` as subterms; the
+former has size not of degree one in `r`, and distinct values give distinct terms. -/
+theorem genuine_nested (c : NCert) {t : Term} (h : GenuineNested c t) :
+    (∀ r, ParityStack.Hd (c.steps r) t (c.R (c.mAt r) (c.pAt r) (c.rsAt t r)) ∧
+      Sub (c.Xi (c.pAt r)) (c.R (c.mAt r) (c.pAt r) (c.rsAt t r)) ∧
+      Sub (c.Xo (c.mAt r)) (c.R (c.mAt r) (c.pAt r) (c.rsAt t r))) ∧
+    ¬ Degree1 (fun r => tsz (c.Xi (c.pAt r))) ∧ (∀ p q, c.Xi p = c.Xi q → p = q) ∧
+    (∀ p q, c.Xo p = c.Xo q → p = q) := by
+  obtain ⟨hn, h1, _, h3⟩ := h
+  obtain ⟨d, i1, i2, _⟩ := nested_not_degree1 hn
+  refine ⟨fun r => ⟨OrbitNest.run hn.1 r, ?_, ?_⟩, d, i1, i2⟩
+  · exact sub_on _ _ (sub_inst (env4 c.obase (c.Xo (c.mAt r)) c.ibase (c.Xi (c.pAt r))) 3 c.top h3)
+  · exact sub_on _ _ (sub_inst (env4 c.obase (c.Xo (c.mAt r)) c.ibase (c.Xi (c.pAt r))) 1 c.top h1)
+
+end OrbitImage.Genuine
