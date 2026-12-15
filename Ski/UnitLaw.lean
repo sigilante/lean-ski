@@ -26,8 +26,10 @@ PROVED.
   never one of the redex's `a`, `b`, `c`), the item just before it is built over `σ` on the right
   (`b_n (… (b_1 σ))`).  By hand (from `slot_rb` and `TwinLaw.trk_deep`, not proved here): whatever the first step
   that uses `su` wraps around it is built over the OLD count.
-* `neighbour_fails_K`: the left-neighbour law fails with the rule of `K`:
-  `S (K A) S c → K A c (S c) → A (S c)`: the born item `S c` has lost its twin `c`.
+* `neighbour_fails_K`: a `K` step can separate a born item from its twin:
+  `S (K A) S c → K A c (S c) → A (S c)`: the born item `S c` has lost its twin `c`.  This is NOT a failure of
+  `TwinLaw.trk_left`: there `S c` stands at index 2, outside the law's hypothesis (index ≥ 3, `TwinLaw.Trk`).
+  Whether the left-neighbour law survives the rules of `K` and `I` is not decided here.
 * `twin_pair` (pure `S`): after ANY head step two adjacent items are a twin pair `c`, `b c`.  `tg_no_step`: the
   exact target with the single-wrap carrier, `Tg = S (S σ') (x σ') su` with `σ' = S (T3 σ)`, is the result of no
   `S` step (its items `S σ'`, `x σ'`, `su` hold no twin pair); `tg_no_run`: no run of positive length ends there.
@@ -95,7 +97,8 @@ theorem slot_rb (t : Tm) {u : Tm} {j' : Nat}
   show (targs t ++ [sg] ++ [su])[(targs t).length + 1 - 1]? = some sg
   simp
 
-/-- **The left-neighbour law fails with the rule of `K`**: the born item `S c` loses its twin. -/
+/-- A `K` step separates the born item `S c` from its twin `c`.  (Not a failure of `TwinLaw.trk_left`: the item
+is at index 2, outside that law's hypothesis.) -/
 theorem neighbour_fails_K (A c : Tm) : krun 2 (.S ⋆ (.K ⋆ A) ⋆ .S ⋆ c) = some (A ⋆ (.S ⋆ c)) := rfl
 
 
