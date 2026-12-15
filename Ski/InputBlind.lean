@@ -1,4 +1,5 @@
 import Ski.FifthGoal
+import Ski.UnitProtocol
 open Term
 
 /-!
@@ -8,11 +9,13 @@ Setting as in `Ski/FifthArg.lean`: pure `S` head steps, a *chain* is `S`, `S S`,
 A unit is run as `b σ su r…` (`σ` the count item, `su` the input item, `r` whatever stands behind).  Write the
 body as `b = g y`.
 
-PROVED.  Let none of `g`, `y`, `σ` be a chain (`Start g y σ su`).
+PROVED.  Let none of `g`, `y`, `σ` be a chain and, if `su` is an atom, let it occur in none of them
+(`Start g y σ su`; for a compound `su` the second condition is empty, `start_app`).
 * `input_unused`: a head run of `g y σ su r…` is the run of `g y σ` alone, with `su` and `r` standing behind it
   untouched (`run_last`: under the invariant of `FifthArg` the last argument can be taken off, because an
   `S`-headed term then has at least three items before it; `FifthArg.run_rest` for `r`).
-  So such a unit computes nothing from its input.
+  The converse needs no hypothesis (`run_app`).  So under `S`-only head steps (`trun`, `Hd`) such a unit
+  computes nothing from its input: the run, its length and its stopping point are those of `g y σ`.
 * `front_blind`: if an atom `z` occurs in none of `g`, `y`, `σ`, then in every `S`-headed reached term the first
   three items do not hold `z` (`lf_step`: a head step creates no atom).
 * `no_rebuild`: so if `z` occurs in `su`, no `S`-headed reached term has `g y σ su` as its second item.
@@ -20,6 +23,8 @@ PROVED.  Let none of `g`, `y`, `σ` be a chain (`Start g y σ su`).
   holds `K`, there is no `Hd` run from `g y σ su r…` to `S T0 (g y σ su) x l…`, for any `T0`, `x`, `l`, `r`.
   This is the shape needed at the first pair in the proof of `UnitProtocol.round_of_spec`
   (`A = S T0 a`, `B = su a`, `a = b σ su`): the unit cannot REBUILD `a` in front when the input holds a mark.
+* `no_first_pair`: so `UnitProtocol.Spec (g y) (S (tw S (k+1))) (S (tw P (m+3))) ν` is FALSE for all `g`, `y`
+  without `K` that are not chains and every `P` that holds `K` (the first use of `spec` in `round_of_spec`).
 
 WHICH BODIES ARE COVERED.  `b = g y` with `g` and `y` not chains.  For a pure-S `b = S y₁ … y_k` this is:
 `k ≥ 3` with `y_k` not a chain (`g = S y₁ … y_{k-1}` has two or more arguments and is never a chain);
@@ -28,10 +33,13 @@ every `b` whose last argument is a chain.
 
 WHAT THIS DOES NOT SAY.
 * Nothing for an input `su` all of whose atoms occur in `g`, `y`, `σ` (a pure-S input under a pure-S unit):
-  `input_unused` still holds there (the unit does not use `su`), but a term EQUAL to `b σ su` could be built
+  `input_unused` still holds there for every compound `su` (the unit does not use it), but a term EQUAL to
+  `b σ su` could be built
   from the unit's own leaves; `no_rebuild` needs an atom of `su` that the unit lacks.
 * Nothing for the uncovered bodies above.
+* `no_unit` and `no_first_pair` need the base `P` of the input to hold `K`; for a pure-S `P` they say nothing.
 * Only the first pair of `round_of_spec` is treated; no statement that no unit of any form exists.
+* The setting is `S`-only head runs; with a rule of `K` a `K`-headed reduct would use the input.
 -/
 
 namespace InputBlind
@@ -143,7 +151,8 @@ theorem run_last {m : Tm} : ∀ {n : Nat} {t₀ u : Tm}, Inv m (t₀ ⋆ m) → 
       obtain ⟨u₀, h2, h3⟩ := run_last (step_inv hs' h1' hp) h
       exact ⟨u₀, by simp only [trun, hs, h1, if_true, Option.bind_some]; exact h2, h3⟩
 
-/-- **The input is never used.**  Let none of `g`, `y`, `σ` be a chain.  Then a head run of `g y σ su r…` is the
+/-- **The input is never used.**  Under `Start g y σ su` (none of `g`, `y`, `σ` a chain; an atom `su` occurs in
+none of them) a head run of `g y σ su r…` is the
 run of `g y σ`, with `su` and `r` standing behind it untouched. -/
 theorem input_unused {g y σ su : Tm} (hst : Start g y σ su) (r : List Tm) {n : Nat} {u : Tm}
     (h : trun n (ton (g ⋆ y ⋆ σ ⋆ su) r) = some u) :
@@ -168,7 +177,8 @@ theorem front_blind {g y σ su z : Tm} (hst : Start g y σ su) (hz : lf z (g ⋆
   exact hfree x (List.mem_of_getElem? hx)
 
 /-- **No rebuilding of a term that holds the input's atom**: if `z` occurs in `su` and in none of `g`, `y`, `σ`,
-no `S`-headed reached term has `g y σ su` as its second item. -/
+no `S`-headed reached term has `g y σ su` as its second item.  (`z` is an atom: for an application `z` the
+hypothesis `hsu` cannot hold.) -/
 theorem no_rebuild {g y σ su z : Tm} (hst : Start g y σ su) (hz : lf z (g ⋆ y ⋆ σ) = false)
     (hsu : lf z su = true) (r : List Tm) {n : Nat} {u : Tm}
     (h : trun n (ton (g ⋆ y ⋆ σ ⋆ su) r) = some u) (hu : thd u = .S) (T0 : Tm) (rest : List Tm) :
@@ -191,5 +201,54 @@ theorem no_unit {g y σ su : Term} (hst : Start (cl g) (cl y) (cl σ) (cl su))
   refine no_rebuild hst hz hsu (r.map cl) h1 ?_ (cl T0) (cl x :: l.map cl) ?_
   · rw [StallLaw.thd_ton]; rfl
   · rw [StallLaw.targs_ton]; rfl
+
+/-- The converse of `run_last`, with no hypothesis: a run goes on unchanged under one more argument. -/
+theorem run_app (m : Tm) : ∀ {n : Nat} {t u : Tm}, trun n t = some u → trun n (t ⋆ m) = some (u ⋆ m)
+  | 0, t, u, h => by simp only [trun, Option.some.injEq] at h ⊢; rw [h]
+  | n + 1, t, u, h => by
+    cases hs : thdS t with
+    | false => simp [trun, hs] at h
+    | true =>
+      cases h1 : tstep t with
+      | none => simp [trun, hs, h1] at h
+      | some t₁ =>
+        simp only [trun, hs, h1, if_true, Option.bind_some] at h
+        have hs' : thdS (t ⋆ m) = true := hs
+        have h1' : tstep (t ⋆ m) = some (t₁ ⋆ m) := by simp only [tstep, h1]
+        simp only [trun, hs', h1', if_true, Option.bind_some]
+        exact run_app m h
+
+theorem lfK_tw {P : Term} (hP : lf .K (cl P) = false) : ∀ n, lf .K (cl (PausedCounter.tw P n)) = false
+  | 0 => hP
+  | n + 1 => by
+    show (lf .K (cl Launch.T3) || (lf .K Tm.S || lf .K (cl (PausedCounter.tw P n)))) = false
+    rw [lfK_tw hP n]; rfl
+
+theorem lfK_tw_true {P : Term} (hP : lf .K (cl P) = true) : ∀ n, lf .K (cl (PausedCounter.tw P n)) = true
+  | 0 => hP
+  | n + 1 => by
+    show (lf .K (cl Launch.T3) || (lf .K Tm.S || lf .K (cl (PausedCounter.tw P n)))) = true
+    rw [lfK_tw_true hP n]; simp
+
+/-- **The first pair of `round_of_spec` has no unit `b = g y`** when `g`, `y` are not chains and hold no `K`,
+and the input base `P` holds `K`: `Spec` fails at the very instance the proof of `round_of_spec` uses first. -/
+theorem no_first_pair (g y P ν : Term) (k m : Nat) (cg : chain (cl g) = false) (cy : chain (cl y) = false)
+    (hg : lf .K (cl g) = false) (hy : lf .K (cl y) = false) (hP : lf .K (cl P) = true) :
+    ¬ UnitProtocol.Spec (g ⬝ y) (S ⬝ PausedCounter.tw S (k + 1)) (S ⬝ PausedCounter.tw P (m + 3)) ν := by
+  intro spec
+  have hst : Start (cl g) (cl y) (cl (S ⬝ PausedCounter.tw S (k + 1))) (cl (S ⬝ PausedCounter.tw P (m + 3))) :=
+    start_app (p := .S) (q := cl (PausedCounter.tw P (m + 3))) cg cy rfl
+  have hz : lf .K (cl (g ⬝ y ⬝ (S ⬝ PausedCounter.tw S (k + 1)))) = false := by
+    show ((lf .K (cl g) || lf .K (cl y)) || (lf .K Tm.S || lf .K (cl (PausedCounter.tw S (k + 1))))) = false
+    rw [hg, hy, lfK_tw (P := S) rfl (k + 1)]; rfl
+  have hsu : lf .K (cl (S ⬝ PausedCounter.tw P (m + 3))) = true := by
+    show (lf .K Tm.S || lf .K (cl (PausedCounter.tw P (m + 3)))) = true
+    rw [lfK_tw_true hP (m + 3), Bool.or_true]
+  let σ := S ⬝ PausedCounter.tw S (k + 1)
+  let su := S ⬝ PausedCounter.tw P (m + 3)
+  let a := (g ⬝ y) ⬝ σ ⬝ su
+  obtain ⟨c2, l2, h2⟩ := spec (S ⬝ PausedCounter.tw S k ⬝ a) (su ⬝ a) [K]
+  exact no_unit hst hz hsu [S ⬝ PausedCounter.tw S k ⬝ a, su ⬝ a, K] (ν :: (l2 ++ [K])) (PausedCounter.tw S k)
+    (su ⬝ a) c2 h2
 
 end InputBlind

@@ -17259,7 +17259,7 @@ open Ski.Audit
   FifthArg.order_needs_S
   FifthArg.control_K
 
--- After Goal F: InputBlind (a unit b = g y with g, y, sigma not chains never uses its input: input_unused; front_blind, no_rebuild; closed form no_unit)
+-- After Goal F: InputBlind (a unit b = g y with g, y, sigma not chains never uses its input: input_unused, run_app; front_blind, no_rebuild; closed form no_unit, no_first_pair)
 #audit_clean
   InputBlind.lf_app_false
   InputBlind.start_app
@@ -17273,3 +17273,7 @@ open Ski.Audit
   InputBlind.front_blind
   InputBlind.no_rebuild
   InputBlind.no_unit
+  InputBlind.run_app
+  InputBlind.lfK_tw
+  InputBlind.lfK_tw_true
+  InputBlind.no_first_pair
