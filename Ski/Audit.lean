@@ -16050,7 +16050,7 @@ open Ski.Audit
   OrbitImage.OrbitLaw.two_slot_not_genuine
   OrbitImage.OrbitLaw.cblock_ctxs_not_genuine
 
--- OrbitCouple (Goal C): frozen arguments under an SS[·] driver (Good, frozen_args, frozen_block); outcome (i) for the class HeadSS with live members c15, c39 (headSS_not_genuine, c15_class); count law and spectator tail (nvs_tstep, nvs_trun, trun_inside, spectator, deep_slot_inert, cblock_third_slot); the three-slot breed (two_items, breed_third_slot) and outcome (i) for the class Breed3 with the checked member c3 (breed3_not_genuine, c3_class)
+-- OrbitCouple (Goal C): frozen arguments (Good, frozen_arg1 for any driver context S y [·], frozen_args for SS[·]); outcome (i), per phase and per class, for HeadSy (members c15, c39, c21: headSy_census), HeadSS and Breed3 (member c3); count law and spectator tail (nvs_tstep, nvs_trun, trun_inside, spectator, deep_slot_inert, two_items, breed_third_slot, cblock_third_slot)
 #audit_clean
   OrbitImage.OrbitCouple.ton_append
   OrbitImage.OrbitCouple.thdS_ton
@@ -16079,11 +16079,23 @@ open Ski.Audit
   OrbitImage.OrbitCouple.occ_subK_free
   OrbitImage.OrbitCouple.occ_xk
   OrbitImage.OrbitCouple.occ_ton_inv
+  OrbitImage.OrbitCouple.frozen_arg1
+  OrbitImage.OrbitCouple.frozen_block1
   OrbitImage.OrbitCouple.frozen_block
+  OrbitImage.OrbitCouple.no_gain
+  OrbitImage.OrbitCouple.headSyAt
+  OrbitImage.OrbitCouple.headSyAt_wr_eq_rd
+  OrbitImage.OrbitCouple.not_genuineAt_of_headSyAt
+  OrbitImage.OrbitCouple.HeadSy
+  OrbitImage.OrbitCouple.headSy_not_genuine
+  OrbitImage.OrbitCouple.headSSAt
+  OrbitImage.OrbitCouple.headSSAt_wr_eq_rd
+  OrbitImage.OrbitCouple.not_genuineAt_of_headSSAt
   OrbitImage.OrbitCouple.HeadSS
   OrbitImage.OrbitCouple.headSS_wr_eq_rd
   OrbitImage.OrbitCouple.headSS_not_genuine
   OrbitImage.OrbitCouple.ph_one
+  OrbitImage.OrbitCouple.ph_two
   OrbitImage.OrbitCouple.headSS_c15
   OrbitImage.OrbitCouple.c15_checked
   OrbitImage.OrbitCouple.live_c15
@@ -16091,6 +16103,12 @@ open Ski.Audit
   OrbitImage.OrbitCouple.headSS_c39
   OrbitImage.OrbitCouple.live_c39
   OrbitImage.OrbitCouple.c39_checked
+  OrbitImage.OrbitCouple.headSy_c15
+  OrbitImage.OrbitCouple.headSy_c39
+  OrbitImage.OrbitCouple.headSy_c21
+  OrbitImage.OrbitCouple.c21_checked
+  OrbitImage.OrbitCouple.live_c21
+  OrbitImage.OrbitCouple.headSy_census
   OrbitImage.OrbitCouple.b1
   OrbitImage.OrbitCouple.nvs
   OrbitImage.OrbitCouple.b1_le
@@ -16107,7 +16125,6 @@ open Ski.Audit
   OrbitImage.OrbitCouple.targs_free
   OrbitImage.OrbitCouple.split_marker
   OrbitImage.OrbitCouple.deep_slot_inert
-  OrbitImage.OrbitCouple.cblock_third_slot
   OrbitImage.OrbitCouple.tvh
   OrbitImage.OrbitCouple.thdS_of_tvh
   OrbitImage.OrbitCouple.hasVar_of_tvh
@@ -16120,6 +16137,8 @@ open Ski.Audit
   OrbitImage.OrbitCouple.breed_prefix
   OrbitImage.OrbitCouple.breed_prefix4
   OrbitImage.OrbitCouple.breed_third_slot
+  OrbitImage.OrbitCouple.breed3At
+  OrbitImage.OrbitCouple.not_genuineAt_of_breed3At
   OrbitImage.OrbitCouple.Breed3
   OrbitImage.OrbitCouple.breed3_not_genuine
   OrbitImage.OrbitCouple.c3
@@ -16127,4 +16146,7 @@ open Ski.Audit
   OrbitImage.OrbitCouple.check3
   OrbitImage.OrbitCouple.breed3_c3
   OrbitImage.OrbitCouple.live_c3
+  OrbitImage.OrbitCouple.c3_slot2
   OrbitImage.OrbitCouple.c3_class
+  OrbitImage.OrbitCouple.hasVar_of_occ
+  OrbitImage.OrbitCouple.cblock_third_slot

@@ -5,32 +5,39 @@ open Term
 # OrbitCouple: where coupling cannot sit (frozen arguments, spectator tails)
 
 Goal C of the orbit-image program ("coupling in pure S: build it or bound it").  NO genuinely coupled checked
-certificate is constructed here.  This module proves two laws about the open head run that explain why the three
-planned designs fail, and from them outcome-(i) results for two explicit, inhabited classes (`HeadSS`, `Breed3`).
+certificate is constructed here.  This module proves two laws about the open head run.  The laws prove that
+design 1 fails, that design 1′ fails when `Y` is read one layer deep, and that the `CBlock` instance of design 3
+fails; designs 2 and 3 in general are [H] plus bounded searches.  From the laws come outcome-(i) results for three
+explicit, inhabited classes (`HeadSy`, `HeadSS`, `Breed3`), each also in a per-phase form.
 
 SETTING.  `KCert`, `check`, `PhaseOk` are those of `Ski/MultiCounter.lean`; `GenuineCoupled`, `GenuineCoupledAt`,
 `NonDeg`, `occ`, `hasVar` those of `Ski/OrbitImage.lean`; `Live` that of `Ski/OrbitLaw.lean`.  The open head run
-is `StallLaw.trun` (S rule only).
+is `StallLaw.trun` (S rule only).  Context conditions are stated by the action of the context
+(`∀ u, fill (cx d) u = …`), not by syntactic equality with a named context.
 
-LAW 1 (frozen arguments; driver context `SS[·]`).
+LAW 1 (frozen arguments).
 * `Good d N t`: every occurrence of `x d` in `t` lies inside a copy of `N`.  `good_tstep`, `good_trun`: if the
   head of `N` is not `S`, an open head run from a `Good` term stays `Good`.
-* `frozen_args`: an open head run from `S S (x d) A1 A2 more…` (with `x d` not in `A1`, `A2`, `more`) that ends at
-  `x d A1' A2' more'…` has `A1' = A1` and `A2' = A2`.  (After two steps the term is `A1 A2 (x d A1 A2) more…`, and
-  from then on `x d` occurs only inside copies of the node `x d A1 A2`.)
-* `frozen_block`: for a phase whose template is the driver variable applied to `a1`, `a2` and further arguments,
-  with driver context `SS[·]` and the driver variable occurring only at the head, a passing block test forces the
-  read and write substitutions to agree on `a1` and `a2`.
-* `headSS_wr_eq_rd`: in a checked certificate of the class `HeadSS`, every non-driver slot that a template
-  mentions, with a non-degenerate context, has `wr = rd` in that phase.
-* OUTCOME (i): `headSS_not_genuine : HeadSS c → ¬ GenuineCoupled c t` (any `t`).  The class `HeadSS c`: at every
-  phase the template is `x drv a1 a2 rest…` (the driver variable at the head, at least two arguments), the
-  driver's context is `SS[·]` (`Ex15.D`), the driver variable does not occur in `a1`, `a2`, and no slot variable
-  (`x j`, `j < k`) occurs in `rest`.  Members with a LIVE driver: `headSS_c15` with `c15_checked`, `live_c15`
-  (sample 15) and `headSS_c39` with `c39_checked`, `live_c39` (sample 39).  The class constrains neither the
-  bases, nor the constants in the template (the `W` of `c15` is arbitrary), nor the number of slots or phases,
-  nor the block and frame data.  Unlike `OrbitLaw.loneDriver_not_genuine`, this law uses the coupling condition
-  (`wr > rd`) and its class has checked members whose driver is live.
+* `frozen_arg1` (any driver context `S y [·]`): an open head run from `S y (x d) A1 more…` (with `x d` not in `y`,
+  `A1`, `more`) that ends at `x d A1' more'…` has `A1' = A1`.  (After one step the term is `y A1 (x d A1) more…`,
+  and from then on `x d` occurs only inside copies of the node `x d A1`.)  `frozen_block1`: the phase form.
+* `frozen_args` (driver context `SS[·]`): an open head run from `S S (x d) A1 A2 more…` that ends at
+  `x d A1' A2' more'…` has `A1' = A1` and `A2' = A2`.  `frozen_block`: the phase form.
+* OUTCOME (i), class `HeadSy`.  `headSyAt c i`: the template of phase `i` is `x drv a1 rest…`; the driver's context
+  acts as `u ↦ S y u` for some `y` free of the driver variable; the driver variable does not occur in `a1`; no
+  slot variable (`x j`, `j < k`) occurs in `rest`.  `headSyAt_wr_eq_rd`; `not_genuineAt_of_headSyAt`: in a checked
+  certificate, `headSyAt c (i + 1) → ¬ GenuineCoupledAt c i j` (only phase `i + 1` is constrained).
+  `HeadSy c := ∀ i, headSyAt c i`; `headSy_not_genuine : HeadSy c → ¬ GenuineCoupled c t` (any `t`).
+  Members with a LIVE driver, one law for the three census instances of `MultiCounter` (`headSy_census`):
+  sample 15 (`headSy_c15`, `c15_checked`, `live_c15`), sample 39 (`headSy_c39`, `c39_checked` at the end node of
+  its path, `live_c39`), sample 21 as a two-slot certificate (`headSy_c21`, `c21_checked`, `live_c21`; context
+  `S (S(SSS)) [·]`, templates `x0 x1 Z` and `x0 (x1 (E x1)) Z`).
+* OUTCOME (i), class `HeadSS` (context `SS[·]`, slots allowed in the first TWO arguments): `headSSAt`,
+  `headSSAt_wr_eq_rd`, `not_genuineAt_of_headSSAt`, `HeadSS c := ∀ i, headSSAt c i`, `headSS_wr_eq_rd`,
+  `headSS_not_genuine`; members `headSS_c15`, `headSS_c39`; `c15_class`.
+  The classes constrain neither the bases, nor the constants in the template, nor the number of slots or phases,
+  nor the block and frame data.  Unlike `OrbitLaw.loneDriver_not_genuine`, these laws use the coupling condition
+  (`wr > rd`) and their classes have checked members whose driver is live.
 
 LAW 2 (count law and spectator tail; any contexts).
 * `nvs t`: the number of spine arguments of `t` that contain a variable.  `nvs_tstep`: one open head step never
@@ -39,37 +46,43 @@ LAW 2 (count law and spectator tail; any contexts).
   reached from `u`.
 * `spectator`: if the prefix `U` of `U H l…` reaches, within the run, a term with at least three
   variable-carrying spine arguments, then the run ends at `u' H l…` with `U` running to `u'` and `2 ≤ nvs u'`.
-* `deep_slot_inert`: for a phase whose template is `u0 h post…` (`u0` not mentioning `Z`), a slot `j` (non-degenerate context) that occurs
-  in `h` and not in `u0`, and a block start whose prefix reaches `nvs ≥ 3` within the block: a passing block test
-  forces `wr j = rd j`, and the template prefix `u0` at the block end has at least two variable-carrying
-  arguments.
-* `cblock_third_slot`: with `CBlock`'s driver context `S (S [·]) S` on slot 0 (`rd 0 = 1`, `wr 0 = 0`), a template `g Y H post…` (slot 2 directly
-  after the written slot `Y`, `Y` unopened) never passes the block test, whatever the other data.
+* `deep_slot_inert`: for a phase whose template is `u0 h post…` (`u0` not mentioning `Z`), a slot `j`
+  (non-degenerate context) that occurs in `h` and not in `u0`, and a block start whose prefix reaches `nvs ≥ 3`
+  within the block: a passing block test forces `wr j = rd j`, and the template prefix `u0` at the block end has
+  at least two variable-carrying arguments.
+* `cblock_third_slot`: with slot 0 the driver (`rd 0 = 1`, `wr 0 = 0`) of a context acting as `u ↦ S (S u) S`
+  (`CBlock`'s), and a template `g Y H post…` (slot 2 directly after the written slot `Y`; `Y` unopened, or of a
+  hole-keeping context), the block test fails for every block length and all other data.
 * `two_items`: an open head run from `C i1 i2 H l…`, with `C` closed and `i1`, `i2` variable-headed and free of
   `x j`, ends at `pre H l'…` with `pre` free of `x j` (either the closed part only merges the two items, or it
   inserts a third variable-carrying argument and `trun_inside` applies).
-* `breed_third_slot`: slots 0 (driver) and 1 of context `SS[·]`, template `g Y W H post…` with ANY closed constant
-  `W`, `Y` read one layer deep: a passing block test forces `wr 2 = rd 2`.
-* OUTCOME (i), second class: `breed3_not_genuine : Breed3 c → ¬ GenuineCoupled c t` (any `t`).  `Breed3 c`: at
-  least three slots, slots 0 and 1 of context `SS[·]`, and at every phase the driver is slot 0, the template is
-  `g Y W H post…` (any closed `W`, no slot variable in `post`) and `rd 1 = 1`.  Member: `c3` on `t3 = B B S B`
-  (`check3`, kernel-checked; `breed3_c3`), with the driver and the third slot live (`live_c3`); `c3_class`.
+* `breed_third_slot`: slots 0 (driver) and 1 of contexts acting as `u ↦ S S u`, template `g Y W H post…` with ANY
+  closed constant `W`, `Y` read one layer deep: a passing block test forces `wr 2 = rd 2`.
+* OUTCOME (i), class `Breed3`.  `breed3At c i`: at least three slots, slots 0 and 1 of contexts acting as
+  `u ↦ S S u`, the driver of phase `i` is slot 0, its template is `g Y W H post…` (any closed `W`, no slot variable
+  in `post`) and `rd 1 = 1`.  `not_genuineAt_of_breed3At`: in a checked certificate,
+  `breed3At c (i + 1) → ¬ GenuineCoupledAt c i j`.  `Breed3 c := ∀ i, breed3At c i`; `breed3_not_genuine`.
+  Member: `c3` on `t3 = B B S B` (`check3`, kernel-checked; `breed3_c3`), with a live driver; its slot 2 is live
+  but constant (value `0` throughout: `live_c3`, `c3_slot2`); `c3_class`.
 
 WHAT THE LAWS SAY ABOUT THE THREE DESIGNS (see `notes/P3-B-image.md`, Goal C; [L] = proved here, [H] = hand
 argument, not proved in Lean).
 1. Breed from `c15` (contexts `[D, D]`, template `g Y W`, hole `W`): [L] impossible for every `W`
-   (`headSS_not_genuine`); the failing step is the first one, `S S g' Y W → S Y (g' Y) W`, which freezes `g' Y`.
-   With a third slot behind `W` (template `g Y W H post…`) and `Y` read one layer deep: [L] impossible for every
-   `W` (`breed3_not_genuine`); the failing step is `S i1 i2 H → i1 H (i2 H)`, the only way `H` is ever read, which
-   hands `H` over unchanged to a variable-headed item.  Not proved: the same template with `Y` read two or more
-   layers deep (a search over `W` of at most 12 atoms found nothing there).
+   (`headSy_not_genuine`, `headSS_not_genuine`); the failing step is the first one,
+   `S S g' Y W → S Y (g' Y) W`, which freezes `g' Y`.
+   1′. With a third slot behind `W` (template `g Y W H post…`) and `Y` read one layer deep: [L] impossible for
+   every `W` (`breed3_not_genuine`); the failing step is `S i1 i2 H → i1 H (i2 H)`, the only way `H` is ever read,
+   which hands `H` over unchanged to a variable-headed item.  Not proved: the same template with `Y` read two or
+   more layers deep (a search over `W` of at most 12 atoms found nothing there).
 2. Mold `M` in the template and 3. shared context `Δ`: [H] plus bounded searches (0 hits); only the `CBlock`
    instance of design 3 is [L] (`cblock_third_slot`).
 
-NOT CLAIMED.  No impossibility for `KCert` certificates in general: a driver with another context, a driver that
-is not at the head of its template, a slot at argument three or later of a `HeadSS`-like template outside
-`Breed3`, and multi-phase mixtures of the two classes are not covered.  Nothing orbit-level, nothing about
-universality, census classes or decidability.  The searches are evidence, not proofs.
+NOT CLAIMED.  No impossibility for `KCert` certificates in general.  Not covered: a driver whose context is not of
+the form `S y [·]` (other than the `CBlock` instance), a driver that is not at the head of its template, a slot
+at argument two or later of a `HeadSy` template outside `HeadSS` and `Breed3`.  Multi-phase mixtures ARE covered
+phase by phase: a slot can be genuinely coupled at phase `i` only if phase `i + 1` has none of the three shapes
+(`not_genuineAt_of_headSyAt`, `not_genuineAt_of_headSSAt`, `not_genuineAt_of_breed3At`).  Nothing orbit-level,
+nothing about universality, census classes or decidability.  The searches are evidence, not proofs.
 -/
 
 namespace OrbitImage.OrbitCouple
@@ -372,17 +385,79 @@ theorem occ_ton_inv (j : Nat) : ∀ (l : List Tm) (t : Tm), occ j (ton t l) = tr
       · exact Or.inr ⟨a, .head _, h3⟩
     · exact Or.inr ⟨b, .tail _ hb, h2⟩
 
+/-- **Frozen first argument, any driver context `S y [·]`.**  An open head run from `S y (x d) A1 more…`, where
+`x d` occurs in none of `y`, `A1`, `more`, that ends with `x d` at the head has kept the first argument: the end
+is `x d A1 more'…`.  (After one step the term is `y A1 (x d A1) more…`, and from then on `x d` occurs only inside
+copies of the node `x d A1`.) -/
+theorem frozen_arg1 {d : Nat} {y A1 A1' : Tm} {more more' : List Tm} {L : Nat}
+    (hy : occ d y = false) (h1 : occ d A1 = false) (hm : ∀ a ∈ more, occ d a = false)
+    (hr : trun L (ton (.app (.app (.app .S y) (.x d)) A1) more) = some (ton (.app (.x d) A1') more')) :
+    A1' = A1 := by
+  have hE : thdS (ton (.app (.x d) A1') more') = false := by rw [thdS_ton]; rfl
+  have hs0 : thdS (ton (.app (.app (.app .S y) (.x d)) A1) more) = true := by rw [thdS_ton]; rfl
+  have s1 : tstep (ton (.app (.app (.app .S y) (.x d)) A1) more) =
+      some (ton (.app (.app y A1) (.app (.x d) A1)) more) := tstep_ton rfl more
+  match L, hr with
+  | 0, hr =>
+    simp only [trun, Option.some.injEq] at hr
+    rw [hr, hE] at hs0; cases hs0
+  | n + 1, hr =>
+    simp only [trun, hs0, s1, if_true, Option.bind_some] at hr
+    have g2 : Good d (.app (.x d) A1) (ton (.app (.app y A1) (.app (.x d) A1)) more) :=
+      good_ton more _ (.app (.app (.free hy) (.free h1)) .node) (fun a ha => .free (hm a ha))
+    have gE := good_trun (d := d) (N := .app (.x d) A1) rfl hr g2
+    have g3 := good_strip (N := .app (.x d) A1) more' (.app (.x d) A1') (Nat.le_refl 1) gE
+    rcases good_app_inv g3 _ _ rfl with e | ⟨g0, _⟩
+    · injection e with _ e2
+    · have e := good_var g0
+      cases e
+
+/-- **Frozen first argument, for a block.**  If a phase's template is the driver variable applied to `a1` and
+further arguments, the driver's context acts as `u ↦ S y u` with `y` free of the driver variable, and the driver
+variable occurs in none of the arguments, then a passing block test forces the read and the write substitution to
+agree on `a1`. -/
+theorem frozen_block1 (c : KCert) (p : Phase) {y a1 : Tm} {rest : List Tm}
+    (htop : p.top = ton (.app (.x p.drv) a1) rest)
+    (hd : p.drv < c.k) (hcx : ∀ u, fill (c.cx p.drv) u = .app (.app .S y) u) (hy : occ p.drv y = false)
+    (hr1 : p.rdAt p.drv = 1) (hw0 : p.wrAt p.drv = 0)
+    (ho1 : occ p.drv a1 = false) (hor : ∀ a ∈ rest, occ p.drv a = false)
+    (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p)) :
+    subst (sw c p) a1 = subst (sr c p) a1 := by
+  have d1 : sr c p p.drv = .app (.app .S y) (.x p.drv) := by
+    simp only [sr, subK, if_pos hd, hr1]; exact hcx _
+  have d2 : sw c p p.drv = .x p.drv := by
+    simp only [sw, subK, if_pos hd, hw0]; rfl
+  have e1 : c.blockStart p = ton (.app (.app (.app .S y) (.x p.drv)) (subst (sr c p) a1))
+      (rest.map (subst (sr c p))) := by
+    show subst (sr c p) p.top = _
+    rw [htop, MultiCounter.subst_ton]
+    show ton (.app (sr c p p.drv) (subst (sr c p) a1)) _ = _
+    rw [d1]
+  have e2 : c.blockEnd p = ton (.app (.x p.drv) (subst (sw c p) a1)) (rest.map (subst (sw c p)) ++ p.push) := by
+    show ton (subst (sw c p) p.top) p.push = _
+    rw [htop, MultiCounter.subst_ton, ton_append]
+    show ton (.app (sw c p p.drv) (subst (sw c p) a1)) _ = _
+    rw [d2]
+  rw [e1, e2] at hb
+  have fr : ∀ a, occ p.drv a = false → occ p.drv (subst (sr c p) a) = false := fun a ha =>
+    occ_subK_free c.k _ _ _ p.drv hd a ha (Or.inl (occ_xk c.k p.drv hd))
+  refine frozen_arg1 hy (fr a1 ho1) ?_ hb
+  intro a ha
+  obtain ⟨a', ha', rfl⟩ := List.mem_map.1 ha
+  exact fr a' (hor a' ha')
+
 /-- **Frozen arguments, for a block.**  If a phase's template is the driver variable applied to `a1`, `a2` and
-further arguments, the driver's context is `SS[·]`, and the driver variable occurs in none of the arguments, then
-a passing block test forces the read and the write substitution to agree on `a1` and on `a2`. -/
+further arguments, the driver's context acts as `u ↦ S S u`, and the driver variable occurs in none of the
+arguments, then a passing block test forces the read and the write substitution to agree on `a1` and on `a2`. -/
 theorem frozen_block (c : KCert) (p : Phase) {a1 a2 : Tm} {rest : List Tm}
     (htop : p.top = ton (.app (.app (.x p.drv) a1) a2) rest)
-    (hd : p.drv < c.k) (hcx : c.cx p.drv = Ex15.D) (hr1 : p.rdAt p.drv = 1) (hw0 : p.wrAt p.drv = 0)
+    (hd : p.drv < c.k) (hcx : ∀ u, fill (c.cx p.drv) u = .app (.app .S .S) u)
+    (hr1 : p.rdAt p.drv = 1) (hw0 : p.wrAt p.drv = 0)
     (ho1 : occ p.drv a1 = false) (ho2 : occ p.drv a2 = false) (hor : ∀ a ∈ rest, occ p.drv a = false)
     (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p)) :
     subst (sw c p) a1 = subst (sr c p) a1 ∧ subst (sw c p) a2 = subst (sr c p) a2 := by
   have d1 : sr c p p.drv = .app (.app .S .S) (.x p.drv) := by
-    simp only [sr, subK, if_pos hd, hr1, hcx]; rfl
+    simp only [sr, subK, if_pos hd, hr1]; exact hcx _
   have d2 : sw c p p.drv = .x p.drv := by
     simp only [sw, subK, if_pos hd, hw0]; rfl
   have e1 : c.blockStart p = ton (.app (.app (.app (.app .S .S) (.x p.drv)) (subst (sr c p) a1))
@@ -405,23 +480,72 @@ theorem frozen_block (c : KCert) (p : Phase) {a1 a2 : Tm} {rest : List Tm}
   obtain ⟨a', ha', rfl⟩ := List.mem_map.1 ha
   exact fr a' (hor a' ha')
 
-/-! ## Outcome (i): the class `HeadSS` -/
+theorem no_gain {w r : Nat} (e : w = r) (h : 1 ≤ w - r) : False := by
+  rw [e, Nat.sub_self] at h
+  exact absurd h (Nat.not_succ_le_zero 0)
 
-/-- The class `HeadSS`: at every phase the template is the driver variable applied to at least two arguments
-`a1`, `a2` (and further arguments `rest`), the driver's context is `SS[·]`, the driver variable does not occur in
-`a1`, `a2`, and no slot variable occurs in `rest`. -/
-def HeadSS (c : KCert) : Prop :=
-  ∀ i, ∃ a1 a2 rest, (c.ph i).top = ton (.app (.app (.x (c.ph i).drv) a1) a2) rest ∧
-    c.cx (c.ph i).drv = Ex15.D ∧ occ (c.ph i).drv a1 = false ∧ occ (c.ph i).drv a2 = false ∧
-    ∀ a ∈ rest, ∀ j, j < c.k → occ j a = false
+/-! ## Outcome (i): the class `HeadSy` (driver at the head, context `S y [·]`, slots in the first argument) -/
 
-/-- **No block of a checked `HeadSS` certificate changes a slot it mentions**: every non-driver slot that the
-template of phase `i` mentions, with a non-degenerate context, is written back exactly as read. -/
-theorem headSS_wr_eq_rd (c : KCert) {t : Term} (hc : check c t = true) (hH : HeadSS c) (i j : Nat) (hj : j < c.k)
+/-- Phase `i` has the `HeadSy` shape: its template is the driver variable applied to `a1` and further arguments
+`rest`; the driver's context acts as `u ↦ S y u` for some `y` free of the driver variable; the driver variable
+does not occur in `a1`; and no slot variable occurs in `rest`. -/
+def headSyAt (c : KCert) (i : Nat) : Prop :=
+  ∃ y a1 rest, (c.ph i).top = ton (.app (.x (c.ph i).drv) a1) rest ∧
+    (∀ u, fill (c.cx (c.ph i).drv) u = .app (.app .S y) u) ∧ occ (c.ph i).drv y = false ∧
+    occ (c.ph i).drv a1 = false ∧ ∀ a ∈ rest, ∀ j, j < c.k → occ j a = false
+
+/-- In a phase of `HeadSy` shape that passes its tests, every non-driver slot the template mentions, with a
+non-degenerate context, is written back exactly as read. -/
+theorem headSyAt_wr_eq_rd (c : KCert) (i : Nat) (hP : c.PhaseOk i) (hH : headSyAt c i) (j : Nat) (hj : j < c.k)
     (hjd : j ≠ (c.ph i).drv) (ho : occ j (c.ph i).top = true) (hn : NonDeg (c.cx j)) :
     (c.ph i).wrAt j = (c.ph i).rdAt j := by
-  obtain ⟨a1, a2, rest, htop, hcx, ho1, ho2, hor⟩ := hH i
-  obtain ⟨hd, hb, hr1, hw0, _⟩ := c.phaseOk_all hc i
+  obtain ⟨y, a1, rest, htop, hcx, hy, ho1, hor⟩ := hH
+  obtain ⟨hd, hb, hr1, hw0, _⟩ := hP
+  have f1 := frozen_block1 c (c.ph i) htop hd hcx hy hr1 hw0 ho1 (fun a ha => hor a ha _ hd) hb
+  have key : sw c (c.ph i) j = sr c (c.ph i) j := by
+    rw [htop] at ho
+    rcases occ_ton_inv j rest _ ho with h1 | ⟨a, ha, h2⟩
+    · rcases occ_app.1 h1 with h4 | h4
+      · simp only [occ, decide_eq_true_eq] at h4
+        exact absurd h4.symm hjd
+      · exact subst_eq_occ a1 f1 h4
+    · rw [hor a ha j hj] at h2; cases h2
+  simp only [sw, sr, subK, if_pos hj] at key
+  exact itrT_inj hn _ _ _ key
+
+/-- **Per phase**: if phase `i + 1` of a checked certificate has the `HeadSy` shape, no slot is genuinely coupled
+at phase `i`.  Only phase `i + 1` is constrained. -/
+theorem not_genuineAt_of_headSyAt (c : KCert) {t : Term} (hc : check c t = true) (i j : Nat) (hj : j < c.k)
+    (hH : headSyAt c (i + 1)) : ¬ GenuineCoupledAt c i j := by
+  intro hg
+  obtain ⟨hjd, hw, ho, hn, _, _⟩ := (genuineCoupledAt_iff c hc i j hj).1 hg
+  exact no_gain (headSyAt_wr_eq_rd c (i + 1) (c.phaseOk_all hc (i + 1)) hH j hj hjd ho hn) hw
+
+/-- The class `HeadSy`: every phase has the `HeadSy` shape. -/
+def HeadSy (c : KCert) : Prop := ∀ i, headSyAt c i
+
+/-- **Outcome (i), class `HeadSy`**: no `HeadSy` certificate, on any term, is genuinely coupled. -/
+theorem headSy_not_genuine (c : KCert) (t : Term) (hH : HeadSy c) : ¬ GenuineCoupled c t := by
+  intro ⟨hc, i, j, hj, hg⟩
+  exact not_genuineAt_of_headSyAt c hc i j hj (hH (i + 1)) hg
+
+/-! ## Outcome (i): the class `HeadSS` (driver context `SS[·]`, slots in the first two arguments) -/
+
+/-- Phase `i` has the `HeadSS` shape: its template is the driver variable applied to at least two arguments `a1`,
+`a2` (and further arguments `rest`), the driver's context acts as `u ↦ S S u`, the driver variable does not occur
+in `a1`, `a2`, and no slot variable occurs in `rest`. -/
+def headSSAt (c : KCert) (i : Nat) : Prop :=
+  ∃ a1 a2 rest, (c.ph i).top = ton (.app (.app (.x (c.ph i).drv) a1) a2) rest ∧
+    (∀ u, fill (c.cx (c.ph i).drv) u = .app (.app .S .S) u) ∧ occ (c.ph i).drv a1 = false ∧
+    occ (c.ph i).drv a2 = false ∧ ∀ a ∈ rest, ∀ j, j < c.k → occ j a = false
+
+/-- In a phase of `HeadSS` shape that passes its tests, every non-driver slot the template mentions, with a
+non-degenerate context, is written back exactly as read. -/
+theorem headSSAt_wr_eq_rd (c : KCert) (i : Nat) (hP : c.PhaseOk i) (hH : headSSAt c i) (j : Nat) (hj : j < c.k)
+    (hjd : j ≠ (c.ph i).drv) (ho : occ j (c.ph i).top = true) (hn : NonDeg (c.cx j)) :
+    (c.ph i).wrAt j = (c.ph i).rdAt j := by
+  obtain ⟨a1, a2, rest, htop, hcx, ho1, ho2, hor⟩ := hH
+  obtain ⟨hd, hb, hr1, hw0, _⟩ := hP
   obtain ⟨f1, f2⟩ := frozen_block c (c.ph i) htop hd hcx hr1 hw0 ho1 ho2 (fun a ha => hor a ha _ hd) hb
   have key : sw c (c.ph i) j = sr c (c.ph i) j := by
     rw [htop] at ho
@@ -436,22 +560,50 @@ theorem headSS_wr_eq_rd (c : KCert) {t : Term} (hc : check c t = true) (hH : Hea
   simp only [sw, sr, subK, if_pos hj] at key
   exact itrT_inj hn _ _ _ key
 
+/-- **Per phase**: if phase `i + 1` of a checked certificate has the `HeadSS` shape, no slot is genuinely coupled
+at phase `i`.  Only phase `i + 1` is constrained. -/
+theorem not_genuineAt_of_headSSAt (c : KCert) {t : Term} (hc : check c t = true) (i j : Nat) (hj : j < c.k)
+    (hH : headSSAt c (i + 1)) : ¬ GenuineCoupledAt c i j := by
+  intro hg
+  obtain ⟨hjd, hw, ho, hn, _, _⟩ := (genuineCoupledAt_iff c hc i j hj).1 hg
+  exact no_gain (headSSAt_wr_eq_rd c (i + 1) (c.phaseOk_all hc (i + 1)) hH j hj hjd ho hn) hw
+
+/-- The class `HeadSS`: every phase has the `HeadSS` shape. -/
+def HeadSS (c : KCert) : Prop := ∀ i, headSSAt c i
+
+/-- **No block of a checked `HeadSS` certificate changes a slot it mentions.** -/
+theorem headSS_wr_eq_rd (c : KCert) {t : Term} (hc : check c t = true) (hH : HeadSS c) (i j : Nat) (hj : j < c.k)
+    (hjd : j ≠ (c.ph i).drv) (ho : occ j (c.ph i).top = true) (hn : NonDeg (c.cx j)) :
+    (c.ph i).wrAt j = (c.ph i).rdAt j :=
+  headSSAt_wr_eq_rd c i (c.phaseOk_all hc i) (hH i) j hj hjd ho hn
+
 /-- **Outcome (i), class `HeadSS`**: no `HeadSS` certificate, on any term, is genuinely coupled. -/
 theorem headSS_not_genuine (c : KCert) (t : Term) (hH : HeadSS c) : ¬ GenuineCoupled c t := by
   intro ⟨hc, i, j, hj, hg⟩
-  obtain ⟨hjd, hw, ho, hn, _, _⟩ := (genuineCoupledAt_iff c hc i j hj).1 hg
-  have e := headSS_wr_eq_rd c hc hH (i + 1) j hj hjd ho hn
-  rw [e, Nat.sub_self] at hw
-  exact absurd hw (Nat.not_succ_le_zero 0)
+  exact not_genuineAt_of_headSSAt c hc i j hj (hH (i + 1)) hg
+
+/-! ## Members: the three census instances of `MultiCounter` -/
 
 theorem ph_one (c : KCert) (h : c.len = 1) (i : Nat) : c.ph i = c.ph 0 := by
   simp only [KCert.ph, h, Nat.mod_one]
 
-/-- Sample 15's certificate is in the class … -/
+theorem ph_two (c : KCert) (h : c.len = 2) (i : Nat) : c.ph i = c.ph 0 ∨ c.ph i = c.ph 1 := by
+  rcases Nat.mod_two_eq_zero_or_one i with e | e
+  · left
+    have e' : i % c.len = 0 % c.len := by rw [h]; exact e
+    show c.phases.getD (i % c.len) default = c.phases.getD (0 % c.len) default
+    rw [e']
+  · right
+    have e' : i % c.len = 1 % c.len := by rw [h]; exact e
+    show c.phases.getD (i % c.len) default = c.phases.getD (1 % c.len) default
+    rw [e']
+
+/-- Sample 15's certificate is in the class `HeadSS` … -/
 theorem headSS_c15 : HeadSS Ex15.c15 := by
   intro i
+  unfold headSSAt
   rw [ph_one _ rfl i]
-  exact ⟨.x 1, cl Ex15.W, [], rfl, rfl, rfl, occ_cl 0 Ex15.W, fun a ha => by cases ha⟩
+  exact ⟨.x 1, cl Ex15.W, [], rfl, fun _ => rfl, rfl, occ_cl 0 Ex15.W, fun a ha => by cases ha⟩
 
 /-- … it is a checked certificate on `t15` … -/
 theorem c15_checked : check Ex15.c15 Ex15.t15 = true := Ex15.check15
@@ -468,15 +620,73 @@ theorem c15_class : check Ex15.c15 Ex15.t15 = true ∧ HeadSS Ex15.c15 ∧ Live 
 
 theorem headSS_c39 : HeadSS Ex39.c39 := by
   intro i
+  unfold headSSAt
   rw [ph_one _ rfl i]
-  exact ⟨.x 1, cl Ex39.T0, [], rfl, rfl, rfl, occ_cl 0 Ex39.T0, fun a ha => by cases ha⟩
+  exact ⟨.x 1, cl Ex39.T0, [], rfl, fun _ => rfl, rfl, occ_cl 0 Ex39.T0, fun a ha => by cases ha⟩
 
 theorem live_c39 : Live Ex39.c39 0 (Ex39.c39.ph 0).drv := ⟨by decide, rfl, rfl⟩
 
-/-- Sample 39's certificate is checked at the end node of its path. -/
+/-- Sample 39's certificate is checked at the end node `v` of the path `[(1, 1), (5, 1), (1, 0), (4, 1)]` from
+`t39` (not at `t39` itself). -/
 theorem c39_checked :
-    SpineLift.checkPath (fun v => check Ex39.c39 v) [(1, 1), (5, 1), (1, 0), (4, 1)] Ex39.t39 = true :=
-  Ex39.check39
+    ∃ v, SpineLift.follow [(1, 1), (5, 1), (1, 0), (4, 1)] Ex39.t39 = some v ∧ check Ex39.c39 v = true := by
+  have h := Ex39.check39
+  unfold SpineLift.checkPath at h
+  cases hv : SpineLift.follow [(1, 1), (5, 1), (1, 0), (4, 1)] Ex39.t39 with
+  | none => rw [hv] at h; cases h
+  | some v => rw [hv] at h; exact ⟨v, rfl, h⟩
+
+theorem headSy_c15 : HeadSy Ex15.c15 := by
+  intro i
+  unfold headSyAt
+  rw [ph_one _ rfl i]
+  exact ⟨.S, .x 1, [cl Ex15.W], rfl, fun _ => rfl, rfl, rfl, fun a ha j _ => by
+    cases ha with
+    | head => exact occ_cl j Ex15.W
+    | tail _ h => cases h⟩
+
+theorem headSy_c39 : HeadSy Ex39.c39 := by
+  intro i
+  unfold headSyAt
+  rw [ph_one _ rfl i]
+  exact ⟨.S, .x 1, [cl Ex39.T0], rfl, fun _ => rfl, rfl, rfl, fun a ha j _ => by
+    cases ha with
+    | head => exact occ_cl j Ex39.T0
+    | tail _ h => cases h⟩
+
+/-- Sample 21's two-phase certificate (as a two-slot `KCert` through `ofMulti`) is in `HeadSy`: its context is
+`E[·] = S (S(SSS)) [·]`, and its templates are `x0 x1 Z` and `x0 (x1 (E x1)) Z`. -/
+theorem headSy_c21 : HeadSy (ofMulti Ex21.c21) := by
+  intro i
+  unfold headSyAt
+  have hz : ∀ a ∈ [Tm.x 2], ∀ j, j < (ofMulti Ex21.c21).k → occ j a = false := by
+    intro a ha j hj
+    cases ha with
+    | head =>
+      have hj2 : j < 2 := hj
+      exact decide_eq_false (Nat.ne_of_gt hj2)
+    | tail _ h => cases h
+  rcases ph_two (ofMulti Ex21.c21) rfl i with e | e
+  · rw [e]
+    exact ⟨cl (S ⬝ (S ⬝ S ⬝ S)), .x 1, [.x 2], rfl, fun _ => rfl, occ_cl 0 _, rfl, hz⟩
+  · rw [e]
+    exact ⟨cl (S ⬝ (S ⬝ S ⬝ S)), Ex21.Yb, [.x 2], rfl, fun _ => rfl, occ_cl 0 _, rfl, hz⟩
+
+theorem c21_checked : check (ofMulti Ex21.c21) Ex21.t21 = true := Ex21.check21K
+
+theorem live_c21 : Live (ofMulti Ex21.c21) 0 ((ofMulti Ex21.c21).ph 0).drv := ⟨by decide, rfl, rfl⟩
+
+/-- **One law for the three census instances.**  The certificates of samples 15, 39 and 21 are checked, lie in
+`HeadSy`, and have a live driver; and no `HeadSy` certificate, on any term, is genuinely coupled. -/
+theorem headSy_census :
+    (check Ex15.c15 Ex15.t15 = true ∧ HeadSy Ex15.c15 ∧ Live Ex15.c15 0 (Ex15.c15.ph 0).drv) ∧
+    ((∃ v, SpineLift.follow [(1, 1), (5, 1), (1, 0), (4, 1)] Ex39.t39 = some v ∧ check Ex39.c39 v = true) ∧
+      HeadSy Ex39.c39 ∧ Live Ex39.c39 0 (Ex39.c39.ph 0).drv) ∧
+    (check (ofMulti Ex21.c21) Ex21.t21 = true ∧ HeadSy (ofMulti Ex21.c21) ∧
+      Live (ofMulti Ex21.c21) 0 ((ofMulti Ex21.c21).ph 0).drv) ∧
+    ∀ (c : KCert) (t : Term), HeadSy c → ¬ GenuineCoupled c t :=
+  ⟨⟨c15_checked, headSy_c15, live_c15⟩, ⟨c39_checked, headSy_c39, live_c39⟩,
+    ⟨c21_checked, headSy_c21, live_c21⟩, headSy_not_genuine⟩
 
 /-! ## Law 2: the count law and the spectator tail -/
 
@@ -733,41 +943,6 @@ theorem deep_slot_inert (c : KCert) (p : Phase) {u0 h : Tm} {post : List Tm} {m 
   refine ⟨itrT_inj hn _ _ _ key, ?_⟩
   rw [nvs_targs, e3, ← nvs_targs]; exact hc2
 
-/-- **`CBlock`'s driver context admits no slot directly behind the written one.**  With the driver (slot 0) of
-context `S (S [·]) S` and the template `g Y H post…` (slots 0, 1, 2 as bare variables, `Y` unopened at the block
-start), the block test fails for every block length `≥ 1`, every write depth, and every `zn`, `push`: after the
-first step the prefix `S g' Y (S Y)` has three variable-carrying arguments, so `H` is a spectator and the prefix
-would have to end as `g' Y⁺` with a single argument. -/
-theorem cblock_third_slot (c : KCert) (p : Phase) {post : List Tm}
-    (htop : p.top = ton (.app (.x 0) (.x 1)) (.x 2 :: post)) (hk : 2 < c.k)
-    (hcx : c.cx 0 = .app (.app .S (.app .S (.x 0))) .S) (hn : NonDeg (c.cx 2))
-    (hr0 : p.rdAt 0 = 1) (hw0 : p.wrAt 0 = 0) (hr1 : p.rdAt 1 = 0) (hbl : 1 ≤ p.blockLen) :
-    trun p.blockLen (c.blockStart p) ≠ some (c.blockEnd p) := by
-  intro hb
-  have hk0 : 0 < c.k := by omega
-  have hk1 : 1 < c.k := by omega
-  have s0 : subst (sr c p) (.app (.x 0) (.x 1)) =
-      .app (.app (.app .S (.app .S (.x 0))) .S) (.x 1) := by
-    show Tm.app (sr c p 0) (sr c p 1) = _
-    have a0 : sr c p 0 = .app (.app .S (.app .S (.x 0))) .S := by
-      simp only [sr, subK, if_pos hk0, hr0, hcx]; rfl
-    have a1 : sr c p 1 = .x 1 := by
-      simp only [sr, subK, if_pos hk1, hr1]; rfl
-    rw [a0, a1]
-  have hm : trun 1 (subst (sr c p) (.app (.x 0) (.x 1))) =
-      some (.app (.app (.app .S (.x 0)) (.x 1)) (.app .S (.x 1))) := by rw [s0]; rfl
-  have hok : occ c.k (.app (.x 0) (.x 1)) = false := by
-    show (decide (0 = c.k) || decide (1 = c.k)) = false
-    rw [decide_eq_false (Nat.ne_of_lt hk0), decide_eq_false (Nat.ne_of_lt hk1)]; rfl
-  obtain ⟨_, h2⟩ := deep_slot_inert c p htop 2 hk hn rfl hok (by simp [occ]) hm hbl (by decide) hb
-  have h3 : nvs (subst (sw c p) (.app (.x 0) (.x 1))) ≤ 1 := by
-    have a0 : sw c p 0 = .x 0 := by simp only [sw, subK, if_pos hk0, hw0]; rfl
-    show nvs (Tm.app (sw c p 0) (sw c p 1)) ≤ 1
-    rw [a0]
-    show 0 + b1 (hasVar (sw c p 1)) ≤ 1
-    have := b1_le (hasVar (sw c p 1)); omega
-  omega
-
 
 /-! ## The breed of `c15` with a third slot behind the constant (template `g Y W H …`)
 
@@ -964,21 +1139,21 @@ theorem breed_prefix4 (W : Tm) :
       some (.app (.app W (.app (.app (.x 0) (.app (.app .S .S) (.x 1))) W))
         (.app (.app (.x 1) W) (.app (.app (.x 0) (.app (.app .S .S) (.x 1))) W))) := rfl
 
-/-- **The breed of `c15` with a third slot behind the constant.**  For slots 0 (driver) and 1 of context `SS[·]`,
+/-- **The breed of `c15` with a third slot behind the constant.**  For slots 0 (driver) and 1 of contexts acting as `u ↦ S S u`,
 a template `g Y W H post…` with ANY closed constant `W`, and `Y` read one layer deep: a passing block test forces
 `wr 2 = rd 2`. -/
 theorem breed_third_slot (c : KCert) (p : Phase) (W : Term) {post : List Tm}
     (htop : p.top = ton (.app (.app (.app (.x 0) (.x 1)) (cl W)) (.x 2)) post) (hk : 2 < c.k)
-    (hc0 : c.cx 0 = Ex15.D) (hc1 : c.cx 1 = Ex15.D) (hn : NonDeg (c.cx 2))
+    (hc0 : ∀ u, fill (c.cx 0) u = .app (.app .S .S) u) (hc1 : ∀ u, fill (c.cx 1) u = .app (.app .S .S) u) (hn : NonDeg (c.cx 2))
     (hr0 : p.rdAt 0 = 1) (hw0 : p.wrAt 0 = 0) (hr1 : p.rdAt 1 = 1)
     (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p)) : p.wrAt 2 = p.rdAt 2 := by
   have hk0 : 0 < c.k := by omega
   have hk1 : 1 < c.k := by omega
   have htop' : p.top = ton (.app (.app (.x 0) (.x 1)) (cl W)) (.x 2 :: post) := htop
   have a0 : sr c p 0 = .app (.app .S .S) (.x 0) := by
-    simp only [sr, subK, if_pos hk0, hr0, hc0]; rfl
+    simp only [sr, subK, if_pos hk0, hr0]; exact hc0 _
   have a1 : sr c p 1 = .app (.app .S .S) (.x 1) := by
-    simp only [sr, subK, if_pos hk1, hr1, hc1]; rfl
+    simp only [sr, subK, if_pos hk1, hr1]; exact hc1 _
   have e1 : c.blockStart p = ton (.app (.app (.app (.app .S .S) (.x 0)) (.app (.app .S .S) (.x 1))) (cl W))
       (subst (sr c p) (.x 2) :: post.map (subst (sr c p))) := by
     show subst (sr c p) p.top = _
@@ -1022,23 +1197,24 @@ theorem breed_third_slot (c : KCert) (p : Phase) (W : Term) {post : List Tm}
 
 /-! ## Outcome (i) for the three-slot breed -/
 
-/-- The class `Breed3`: slots 0 and 1 have context `SS[·]`; at every phase the driver is slot 0, the template is
-`g Y W H post…` (some closed constant `W`; slots 0, 1, 2 bare; no slot variable in `post`), and the block reads `Y`
-one layer deep. -/
-def Breed3 (c : KCert) : Prop :=
-  2 < c.k ∧ c.cx 0 = Ex15.D ∧ c.cx 1 = Ex15.D ∧
-  ∀ i, (c.ph i).drv = 0 ∧ (c.ph i).rdAt 1 = 1 ∧
+/-- Phase `i` has the `Breed3` shape: at least three slots; the contexts of slots 0 and 1 act as `u ↦ S S u`; the
+driver is slot 0; the template is `g Y W H post…` (some closed constant `W`; slots 0, 1, 2 bare; no slot variable
+in `post`); and the block reads `Y` one layer deep. -/
+def breed3At (c : KCert) (i : Nat) : Prop :=
+  2 < c.k ∧ (∀ u, fill (c.cx 0) u = .app (.app .S .S) u) ∧ (∀ u, fill (c.cx 1) u = .app (.app .S .S) u) ∧
+  (c.ph i).drv = 0 ∧ (c.ph i).rdAt 1 = 1 ∧
     ∃ (W : Term) (post : List Tm),
       (c.ph i).top = ton (.app (.app (.app (.x 0) (.x 1)) (cl W)) (.x 2)) post ∧
       ∀ a ∈ post, ∀ j, j < c.k → occ j a = false
 
-/-- **Outcome (i), class `Breed3`**: no `Breed3` certificate, on any term, is genuinely coupled: slot 1 is frozen
-(`frozen_block`) and slot 2 is inert (`breed_third_slot`), for every constant `W`. -/
-theorem breed3_not_genuine (c : KCert) (t : Term) (hB : Breed3 c) : ¬ GenuineCoupled c t := by
-  intro ⟨hc, i, j, hj, hg⟩
-  obtain ⟨hk, hc0, hc1, hall⟩ := hB
+/-- **Per phase**: if phase `i + 1` of a checked certificate has the `Breed3` shape, no slot is genuinely coupled
+at phase `i`: slot 1 is frozen (`frozen_block`) and slot 2 is inert (`breed_third_slot`), for every constant `W`.
+Only phase `i + 1` is constrained. -/
+theorem not_genuineAt_of_breed3At (c : KCert) {t : Term} (hc : check c t = true) (i j : Nat) (hj : j < c.k)
+    (hB : breed3At c (i + 1)) : ¬ GenuineCoupledAt c i j := by
+  intro hg
+  obtain ⟨hk, hc0, hc1, hdrv, hr1, W, post, htop, hpost⟩ := hB
   obtain ⟨hjd, hw, ho, hn, _, _⟩ := (genuineCoupledAt_iff c hc i j hj).1 hg
-  obtain ⟨hdrv, hr1, W, post, htop, hpost⟩ := hall (i + 1)
   obtain ⟨hd, hb, hrd, hwd, _⟩ := c.phaseOk_all hc (i + 1)
   have hrd0 := hrd
   have hwd0 := hwd
@@ -1067,8 +1243,15 @@ theorem breed3_not_genuine (c : KCert) (t : Term) (hB : Breed3 c) : ¬ GenuineCo
         subst h2j
         exact breed_third_slot c _ W htop hk hc0 hc1 hn hrd0 hwd0 hr1 hb
     · rw [hpost a ha j hj] at h2; cases h2
-  rw [e, Nat.sub_self] at hw
-  exact absurd hw (Nat.not_succ_le_zero 0)
+  exact no_gain e hw
+
+/-- The class `Breed3`: every phase has the `Breed3` shape. -/
+def Breed3 (c : KCert) : Prop := ∀ i, breed3At c i
+
+/-- **Outcome (i), class `Breed3`**: no `Breed3` certificate, on any term, is genuinely coupled. -/
+theorem breed3_not_genuine (c : KCert) (t : Term) (hB : Breed3 c) : ¬ GenuineCoupled c t := by
+  intro ⟨hc, i, j, hj, hg⟩
+  exact not_genuineAt_of_breed3At c hc i j hj (hB (i + 1)) hg
 
 /-- A checked member of `Breed3`: `c15`'s shape with the constant `W = S` and a third slot behind it.  The block
 is `S S g' (S S Y') S H → g' (S S Y') S H (Y' S (g' (S S Y') S) H)` (5 steps, `H` unchanged); the frame is the
@@ -1089,17 +1272,95 @@ def t3 : Term := Ex15.B ⬝ Ex15.B ⬝ S ⬝ Ex15.B
 
 theorem check3 : check c3 t3 = true := by decide +kernel
 
-theorem breed3_c3 : Breed3 c3 :=
-  ⟨by decide, rfl, rfl, fun i => by
-    rw [ph_one _ rfl i]
-    exact ⟨rfl, rfl, S, [], rfl, fun a ha => by cases ha⟩⟩
+theorem breed3_c3 : Breed3 c3 := by
+  intro i
+  unfold breed3At
+  rw [ph_one _ rfl i]
+  exact ⟨by decide, fun _ => rfl, fun _ => rfl, rfl, rfl, S, [], rfl, fun a ha => by cases ha⟩
 
-/-- In `c3` the driver and the third slot are live. -/
+/-- In `c3` the driver is live, and slot 2 is live in the sense of `Live` (mentioned, hole-keeping context) but
+constant: its value is `0` throughout the run (`c3_slot2`). -/
 theorem live_c3 : Live c3 0 (c3.ph 0).drv ∧ Live c3 0 2 := ⟨⟨by decide, rfl, rfl⟩, ⟨by decide, rfl, rfl⟩⟩
 
-/-- `Breed3` has a checked member with a live driver and a live third slot, and no member is genuinely coupled. -/
+/-- Slot 2 of `c3` is constant: its value is `0` at every phase of the run. -/
+theorem c3_slot2 : ∀ r, c3.nAt r 2 = 0
+  | 0 => rfl
+  | r + 1 => by
+    have e : ∀ n : Nat → Nat, c3.nxt r n 2 = n 2 := by
+      intro n
+      simp only [KCert.nxt, KCert.slotIn, KCert.hat, ph_one c3 rfl (r + 1), ph_one c3 rfl r]
+      rfl
+    show c3.nxt r (c3.nAt r) 2 = 0
+    rw [e, c3_slot2 r]
+
+/-- `Breed3` has a checked member with a live driver, and no member is genuinely coupled.  Slot 2 of the member is
+live but constant (value `0` throughout). -/
 theorem c3_class : check c3 t3 = true ∧ Breed3 c3 ∧ Live c3 0 (c3.ph 0).drv ∧ Live c3 0 2 ∧
-    ∀ (c : KCert) (t : Term), Breed3 c → ¬ GenuineCoupled c t :=
-  ⟨check3, breed3_c3, live_c3.1, live_c3.2, breed3_not_genuine⟩
+    (∀ r, c3.nAt r 2 = 0) ∧ ∀ (c : KCert) (t : Term), Breed3 c → ¬ GenuineCoupled c t :=
+  ⟨check3, breed3_c3, live_c3.1, live_c3.2, c3_slot2, breed3_not_genuine⟩
+
+/-! ## `CBlock`'s driver context with a slot behind the written one -/
+
+theorem hasVar_of_occ (j : Nat) {t : Tm} (h : occ j t = true) : hasVar t = true := by
+  cases hv : hasVar t with
+  | true => rfl
+  | false => rw [occ_of_closed j hv] at h; cases h
+
+/-- **`CBlock`'s driver context admits no slot directly behind the written one.**  With the driver (slot 0) of a
+context acting as `u ↦ S (S u) S`, and the template `g Y H post…` (slots 0, 1, 2 as bare variables; `Y` either
+unopened at the block start or of a hole-keeping context), the block test fails for every block length, every
+write depth, and every `zn`, `push`: after the first step the prefix `S g' Y (S Y)` has three variable-carrying
+arguments, so `H` is a spectator and the prefix would have to end as `g' Y⁺` with a single argument. -/
+theorem cblock_third_slot (c : KCert) (p : Phase) {post : List Tm}
+    (htop : p.top = ton (.app (.x 0) (.x 1)) (.x 2 :: post)) (hk : 2 < c.k)
+    (hcx : ∀ u, fill (c.cx 0) u = .app (.app .S (.app .S u)) .S) (hn : NonDeg (c.cx 2))
+    (hr0 : p.rdAt 0 = 1) (hw0 : p.wrAt 0 = 0) (hv : hasVar (c.cx 1) = true ∨ p.rdAt 1 = 0) :
+    trun p.blockLen (c.blockStart p) ≠ some (c.blockEnd p) := by
+  intro hb
+  have hk0 : 0 < c.k := by omega
+  have hk1 : 1 < c.k := by omega
+  have a0 : sr c p 0 = .app (.app .S (.app .S (.x 0))) .S := by
+    simp only [sr, subK, if_pos hk0, hr0]; exact hcx _
+  have b0 : sw c p 0 = .x 0 := by simp only [sw, subK, if_pos hk0, hw0]; rfl
+  have hY : hasVar (sr c p 1) = true := by
+    apply hasVar_of_occ 1
+    simp only [sr, subK, if_pos hk1]
+    rcases hv with hv | hv
+    · exact occ_itrT 1 _ _ hv (by simp [occ]) _
+    · rw [hv]; rfl
+  have s0 : subst (sr c p) (.app (.x 0) (.x 1)) = .app (.app (.app .S (.app .S (.x 0))) .S) (sr c p 1) := by
+    show Tm.app (sr c p 0) (sr c p 1) = _
+    rw [a0]
+  cases hL : p.blockLen with
+  | zero =>
+    rw [hL] at hb
+    simp only [trun, Option.some.injEq] at hb
+    have h1 : thdS (c.blockStart p) = true := by
+      show thdS (subst (sr c p) p.top) = true
+      rw [htop, MultiCounter.subst_ton, thdS_ton, s0]; rfl
+    have h2 : thdS (c.blockEnd p) = false := by
+      show thdS (ton (subst (sw c p) p.top) p.push) = false
+      rw [htop, MultiCounter.subst_ton, thdS_ton, thdS_ton]
+      show thdS (sw c p 0) = false
+      rw [b0]; rfl
+    rw [hb, h2] at h1; cases h1
+  | succ n =>
+    have hm : trun 1 (subst (sr c p) (.app (.x 0) (.x 1))) =
+        some (.app (.app (.app .S (.x 0)) (sr c p 1)) (.app .S (sr c p 1))) := by rw [s0]; rfl
+    have hc3 : 3 ≤ nvs (.app (.app (.app .S (.x 0)) (sr c p 1)) (.app .S (sr c p 1))) := by
+      have e : nvs (.app (.app (.app .S (.x 0)) (sr c p 1)) (.app .S (sr c p 1))) =
+          0 + b1 true + b1 (hasVar (sr c p 1)) + b1 (false || hasVar (sr c p 1)) := rfl
+      rw [e, hY]; decide
+    have hok : occ c.k (.app (.x 0) (.x 1)) = false := by
+      show (decide (0 = c.k) || decide (1 = c.k)) = false
+      rw [decide_eq_false (Nat.ne_of_lt hk0), decide_eq_false (Nat.ne_of_lt hk1)]; rfl
+    obtain ⟨_, h2⟩ := deep_slot_inert c p htop 2 hk hn rfl hok (by simp [occ]) hm
+      (by rw [hL]; exact Nat.succ_le_succ (Nat.zero_le n)) hc3 hb
+    have h3 : nvs (subst (sw c p) (.app (.x 0) (.x 1))) ≤ 1 := by
+      show nvs (Tm.app (sw c p 0) (sw c p 1)) ≤ 1
+      rw [b0]
+      show 0 + b1 (hasVar (sw c p 1)) ≤ 1
+      have := b1_le (hasVar (sw c p 1)); omega
+    omega
 
 end OrbitImage.OrbitCouple
