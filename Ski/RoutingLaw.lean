@@ -22,7 +22,8 @@ by the variable `su`.  The law is false for `f = S S` (`RoutingQ.ce_SS`: there `
 closed term `S S`) and for a closed prefix followed directly by `A` (`RoutingQ.ce_closed`).
 
 Not covered: prefixes holding `σ` other than as the last argument, e.g. `S σ`, `S (S S σ)` (there the horizon
-argument fails: `Horizon.third_after_open`); for those, target (L) is neither proved nor refuted.
+argument fails: `Horizon.third_after_open`); for those, "`A` never reaches the head" is open, and target (L)
+("`A` at the head with first argument `B`") is proved in `Ski/FifthArg.lean` (`law_L`).
 
 CONTROL (step 3).  With the rules of `K` and `I` the law FAILS: the closed SKI term `K (K (S S S))` routes
 outright (`routing_fails_K`: `K (K (S S S)) σ su A B` reaches `A B (S A B)` in 4 steps).  So the law is about

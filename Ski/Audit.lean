@@ -17214,20 +17214,31 @@ open Ski.Audit
   RoutingLaw.routing_law_trun
   RoutingLaw.routing_fails_K
 
--- Goal F, target (L) for an input with rightmost leaf other than S: FifthArg (the last argument is never used unless the prefix is a chain S, S S, S (S S), ...; last_kept, first_ne_B, no_route, law_L; the leaf hypothesis is needed: ce_leaf)
+-- Goal F, target (L): FifthArg (the last argument is never used unless the prefix or the input is a chain S, S S, S (S S), ...; last_kept, first_ne, no_route, law_L; ce_leaf; closed form: trun_cl, closed_first_ne, no_spec, no_round_spec)
 #audit_clean
   FifthArg.chain
-  FifthArg.chain_rl
+  FifthArg.chain_arg
   FifthArg.chain_closed
+  FifthArg.lf
+  FifthArg.lf_targs
   FifthArg.Front
   FifthArg.Inv
   FifthArg.front_of
-  FifthArg.not_chain_of_rl
+  FifthArg.not_chain_app
   FifthArg.step_inv
   FifthArg.run_inv
+  FifthArg.Start
   FifthArg.start_inv
   FifthArg.last_kept
-  FifthArg.first_ne_B
+  FifthArg.first_ne
   FifthArg.no_route
   FifthArg.law_L
   FifthArg.ce_leaf
+  FifthArg.thdS_cl
+  FifthArg.tstep_cl
+  FifthArg.trun_cl
+  FifthArg.cl_on
+  FifthArg.closed_first_ne
+  FifthArg.no_spec
+  FifthArg.lf_tw
+  FifthArg.no_round_spec
