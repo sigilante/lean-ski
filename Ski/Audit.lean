@@ -537,6 +537,7 @@ import Ski.NoDec3
 import Ski.NoDec4
 import Ski.OrbitCouple
 import Ski.OrbitNestS
+import Ski.OrbitClosed
 
 /-!
 # The audit manifest — build-enforced
@@ -16809,3 +16810,80 @@ open Ski.Audit
   OrbitImage.OrbitNestS.bareg_no_frame
   OrbitImage.OrbitNestS.bareg_no_frame'
   OrbitImage.OrbitNestS.restart_no_frame
+
+-- OrbitClosed (Goal E): closed-head templates. Outcome (i), route (a): class UnitSy (driver in a unit (S y)^J g a1, any head; frozen_unit, unitSy_not_genuine) with the checked closed-head member K09 (census sample 9, live driver). Route (b): purity (unit purity, any head), stall_no_block, sentinel_law, arg_law, armed_no_block; plan steps 2 and 3 empty for every value of the holes (step2_empty, delayed_no_frame, armed_head_no_block); exhibits poet_frame, peel_block, peel_frame (no Y, no outer frame), coupled_block
+#audit_clean
+  OrbitImage.OrbitClosed.cPoet
+  OrbitImage.OrbitClosed.poet_frame
+  OrbitImage.OrbitClosed.Gt
+  OrbitImage.OrbitClosed.cPeel
+  OrbitImage.OrbitClosed.peel_block
+  OrbitImage.OrbitClosed.peel_frame
+  OrbitImage.OrbitClosed.Ot
+  OrbitImage.OrbitClosed.coupled_block
+  OrbitImage.OrbitClosed.tw
+  OrbitImage.OrbitClosed.GoodT
+  OrbitImage.OrbitClosed.goodT_app_inv
+  OrbitImage.OrbitClosed.tw_ne_S
+  OrbitImage.OrbitClosed.tw_ne_Sy
+  OrbitImage.OrbitClosed.occ_tw
+  OrbitImage.OrbitClosed.tw_inj
+  OrbitImage.OrbitClosed.goodT_tstep
+  OrbitImage.OrbitClosed.goodT_trun
+  OrbitImage.OrbitClosed.not_goodT_tw
+  OrbitImage.OrbitClosed.frz
+  OrbitImage.OrbitClosed.frz_free
+  OrbitImage.OrbitClosed.frz_tw
+  OrbitImage.OrbitClosed.goodT_frz
+  OrbitImage.OrbitClosed.frz_ton
+  OrbitImage.OrbitClosed.frz_extract
+  OrbitImage.OrbitClosed.subst_tw_fire
+  OrbitImage.OrbitClosed.subst_tw_keep
+  OrbitImage.OrbitClosed.goodT_subst
+  OrbitImage.OrbitClosed.frozen_unit
+  OrbitImage.OrbitClosed.purity
+  OrbitImage.OrbitClosed.subst_id
+  OrbitImage.OrbitClosed.purity_P
+  OrbitImage.OrbitClosed.purity_h
+  OrbitImage.OrbitClosed.thdS_false_of_thd
+  OrbitImage.OrbitClosed.len_zero
+  OrbitImage.OrbitClosed.blockSub
+  OrbitImage.OrbitClosed.ib0_absurd
+  OrbitImage.OrbitClosed.stall_no_block
+  OrbitImage.OrbitClosed.not_checked_of_no_block
+  OrbitImage.OrbitClosed.poet_no_block
+  OrbitImage.OrbitClosed.sent
+  OrbitImage.OrbitClosed.sent_app
+  OrbitImage.OrbitClosed.sent_inv
+  OrbitImage.OrbitClosed.sent_mk
+  OrbitImage.OrbitClosed.sent_tstep
+  OrbitImage.OrbitClosed.sent_trun
+  OrbitImage.OrbitClosed.sent_ton
+  OrbitImage.OrbitClosed.occ_of_sent
+  OrbitImage.OrbitClosed.sent_false_of_occ
+  OrbitImage.OrbitClosed.sentinel_law
+  OrbitImage.OrbitClosed.poetH_no_frame
+  OrbitImage.OrbitClosed.step2_empty
+  OrbitImage.OrbitClosed.arg_law
+  OrbitImage.OrbitClosed.ne_x_of_closed
+  OrbitImage.OrbitClosed.delayed_no_frame
+  OrbitImage.OrbitClosed.arg0_subst_keep
+  OrbitImage.OrbitClosed.occ0_fill2
+  OrbitImage.OrbitClosed.armed_no_block
+  OrbitImage.OrbitClosed.ne_app_self
+  OrbitImage.OrbitClosed.armed_head_no_block
+  OrbitImage.OrbitClosed.frozen_unit_block
+  OrbitImage.OrbitClosed.unitSyAt
+  OrbitImage.OrbitClosed.unitSyAt_wr_eq_rd
+  OrbitImage.OrbitClosed.not_genuineAt_of_unitSyAt
+  OrbitImage.OrbitClosed.UnitSy
+  OrbitImage.OrbitClosed.unitSy_not_genuine
+  OrbitImage.OrbitClosed.K09
+  OrbitImage.OrbitClosed.yT
+  OrbitImage.OrbitClosed.ph_three
+  OrbitImage.OrbitClosed.slot09
+  OrbitImage.OrbitClosed.unitSy_K09
+  OrbitImage.OrbitClosed.closed_head_K09
+  OrbitImage.OrbitClosed.K09_checked
+  OrbitImage.OrbitClosed.live_K09
+  OrbitImage.OrbitClosed.unitSy_closed_head
