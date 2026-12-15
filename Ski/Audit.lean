@@ -548,6 +548,7 @@ import Ski.UnitProtocol
 import Ski.SpecBound
 import Ski.RoutingQ
 import Ski.RoutingLaw
+import Ski.FifthArg
 
 /-!
 # The audit manifest — build-enforced
@@ -17212,3 +17213,21 @@ open Ski.Audit
   RoutingLaw.thd_emb
   RoutingLaw.routing_law_trun
   RoutingLaw.routing_fails_K
+
+-- Goal F, target (L) for an input with rightmost leaf other than S: FifthArg (the last argument is never used unless the prefix is a chain S, S S, S (S S), ...; last_kept, first_ne_B, no_route, law_L; the leaf hypothesis is needed: ce_leaf)
+#audit_clean
+  FifthArg.chain
+  FifthArg.chain_rl
+  FifthArg.chain_closed
+  FifthArg.Front
+  FifthArg.Inv
+  FifthArg.front_of
+  FifthArg.not_chain_of_rl
+  FifthArg.step_inv
+  FifthArg.run_inv
+  FifthArg.start_inv
+  FifthArg.last_kept
+  FifthArg.first_ne_B
+  FifthArg.no_route
+  FifthArg.law_L
+  FifthArg.ce_leaf
