@@ -526,6 +526,7 @@ import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitNest
 import Ski.OrbitArith
+import Ski.DupCert
 import Ski.NoDec
 
 /-!
@@ -16041,6 +16042,59 @@ open Ski.Audit
   OrbitArith.arith09
   OrbitArith.not_affine_instances
   OrbitArith.no_progression_instances
+
+-- DupCert: certified orbits whose counter context duplicates its hole (LINEAR samples 11, 22, 23, 52, 53): size law for every MCert (leaves_fill, leaves_X_succ, leaves_X_one linear for one hole, pow_le_leaves_X exponential for several, leaves_X_three closed form), arith4; instances c11, c23, c53 (4 phases, ctx with 3 holes, drift 1, cycles 36/40/52 + 12 n)
+#audit_clean
+  DupCert.leaves
+  DupCert.holes
+  DupCert.consts
+  DupCert.leaves_pos
+  DupCert.leaves_fill
+  DupCert.leaves_X_succ
+  DupCert.leaves_X_one
+  DupCert.pow_le_leaves_X
+  DupCert.leaves_on_ge
+  DupCert.leaves_X_three
+  DupCert.arith4
+  DupCert.t11
+  DupCert.Q11
+  DupCert.c11
+  DupCert.check11
+  DupCert.spine11
+  DupCert.holes11
+  DupCert.size11
+  DupCert.R11_X
+  DupCert.R11_size
+  DupCert.coeff11
+  DupCert.arith11
+  DupCert.t23
+  DupCert.Q23
+  DupCert.c23
+  DupCert.check23
+  DupCert.spine23
+  DupCert.holes23
+  DupCert.size23
+  DupCert.R23_X
+  DupCert.R23_size
+  DupCert.coeff23
+  DupCert.arith23
+  DupCert.t53
+  DupCert.Q53
+  DupCert.c53
+  DupCert.check53
+  DupCert.spine53
+  DupCert.holes53
+  DupCert.size53
+  DupCert.R53_X
+  DupCert.R53_size
+  DupCert.coeff53
+  DupCert.arith53
+  DupCert.t22
+  DupCert.t52
+  DupCert.check22
+  DupCert.check52
+  DupCert.spine22
+  DupCert.spine52
 
 -- NoDec: Z-absorption; a decrement needs a Z-wrap; no Z-wrap is reachable from t Z e (t closed); no_dec (atom model, no trailing argument, up to the first non-S head)
 #audit_clean
