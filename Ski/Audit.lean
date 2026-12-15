@@ -17169,3 +17169,8 @@ open Ski.Audit
   SpecBound.run_inv
   SpecBound.needs_copy
   SpecBound.start_P0
+  SpecBound.Q
+  SpecBound.q_step
+  SpecBound.q_run
+  SpecBound.start_Q
+  SpecBound.no_SSLAB

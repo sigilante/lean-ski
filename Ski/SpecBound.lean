@@ -15,6 +15,10 @@ PROVED (pure `S` head steps).  Three shapes of the argument list:
 **`needs_copy`**: if a run from a `P0` term reaches a term with `A` at the head and first argument `B`, then
 that term's last item is an application: `A B …` is never reached while the original `B` is still the last item.
 So in `Spec` the fifth argument must be COPIED (used as a third argument) before it can stand behind the fourth.
+* `Q`, `q_step`, `q_run`, `start_Q`: the rightmost leaf of the item before `A, B` never changes (it is `x 2`, the
+  input atom, from the start `f ⋆ x 2 ⋆ A ⋆ B`).  **`no_SSLAB`**: after at least one step the argument list is
+  never `S, L, A, B`: by `UnitLaw.twin_pair` such an `L` would be `β S`, with rightmost leaf `S`.  So the route
+  `S S L A B → S A (L A) B → A B (L A B)` with the ORIGINAL `A` and `B` is closed, for every `f`.
 
 NOT PROVED.  That `A B …` is not reached after `B` has been copied.  That case is the whole difficulty: the
 hand sketch in `notes/P3-E-endless-search.md` (twin pair on `S S q A B`) handles one route there and leaves
@@ -216,4 +220,91 @@ theorem start_P0 (f su : Tm) (hf3 : occ 3 f = false) (hf4 : occ 4 f = false) (hs
   · show thd f ≠ A
     exact thd_ne_A hf3
 
+
+/-! ## The original `A` never comes to the front (rightmost leaf + twin pair) -/
+
+/-- Whenever the argument list ends in `L, A, B`, the rightmost leaf of `L` is `ℓ`. -/
+def Q (ℓ : Tm) (t : Tm) : Prop := ∀ pre L, targs t = pre ++ [L, A, B] → TwinLaw.rl L = ℓ
+
+/-- One head step keeps `Q`: the item before `A, B` is the old one or a wrap `b c` of it. -/
+theorem q_step {ℓ t t' : Tm} (hs : thdS t = true) (h : tstep t = some t') (hq : Q ℓ t) : Q ℓ t' := by
+  obtain ⟨a, b, c, R, ht⟩ := UnitLaw.three_items hs h
+  obtain ⟨_, hst⟩ := TwinLaw.step_items hs ht h
+  intro pre L e
+  rw [hst] at e
+  have er := congrArg List.reverse e
+  simp only [List.reverse_append, List.reverse_cons, List.reverse_nil, List.nil_append, List.append_assoc,
+    List.cons_append] at er
+  match hr : R.reverse, er with
+  | [], er =>
+    simp only [List.nil_append, List.cons.injEq] at er
+    exact absurd er.1 (by intro e'; cases e')
+  | [y1], er =>
+    simp only [List.cons_append, List.nil_append, List.cons.injEq] at er
+    exact absurd er.2.1 (by intro e'; cases e')
+  | [y1, y2], er =>
+    simp only [List.cons_append, List.nil_append, List.cons.injEq] at er
+    obtain ⟨e1, e2, e3, _⟩ := er
+    have hR : R = [A, B] := by
+      have := congrArg List.reverse hr
+      rw [List.reverse_reverse] at this
+      rw [this, e1, e2]; rfl
+    have h0 := hq [a, b] c (by rw [ht, hR]; rfl)
+    rw [← e3]; exact h0
+  | y1 :: y2 :: y3 :: ys, er =>
+    simp only [List.cons_append, List.cons.injEq] at er
+    obtain ⟨e1, e2, e3, _⟩ := er
+    have hR : R = ys.reverse ++ [L, A, B] := by
+      have := congrArg List.reverse hr
+      rw [List.reverse_reverse] at this
+      rw [this, e1, e2, e3]
+      simp [List.reverse_cons]
+    exact hq (a :: b :: c :: ys.reverse) L (by rw [ht, hR]; rfl)
+
+theorem q_run {ℓ : Tm} : ∀ {n : Nat} {t u : Tm}, trun n t = some u → Q ℓ t → Q ℓ u
+  | 0, t, u, h, hq => by simp only [trun, Option.some.injEq] at h; subst h; exact hq
+  | n + 1, t, u, h, hq => by
+    cases hs : thdS t with
+    | false => simp [trun, hs] at h
+    | true =>
+      cases h1 : tstep t with
+      | none => simp [trun, hs, h1] at h
+      | some t₁ =>
+        simp only [trun, hs, h1, if_true, Option.bind_some] at h
+        exact q_run h (q_step hs h1 hq)
+
+/-- The start `f ⋆ x 2 ⋆ A ⋆ B` satisfies `Q` for the leaf `x 2`. -/
+theorem start_Q (f : Tm) : Q (.x 2) (f ⋆ .x 2 ⋆ A ⋆ B) := by
+  intro pre L e
+  have e' : targs f ++ [Tm.x 2] ++ [A] ++ [B] = pre ++ [L, A, B] := e
+  have er := congrArg List.reverse e'
+  simp only [List.reverse_append, List.reverse_cons, List.reverse_nil, List.nil_append, List.append_assoc,
+    List.cons_append, List.cons.injEq] at er
+  rw [← er.2.2.1]; rfl
+
+/-- **The original `A` never comes to the front through `S S L A B`**: after at least one step from
+`f ⋆ x 2 ⋆ A ⋆ B`, the argument list is never `S, L, A, B`.  (By `twin_pair` such an `L` would be `β S`, with
+rightmost leaf `S`; by `q_run` its rightmost leaf is `x 2`.) -/
+theorem no_SSLAB (f : Tm) (n : Nat) {u : Tm} (h : trun (n + 1) (f ⋆ .x 2 ⋆ A ⋆ B) = some u) (L : Tm) :
+    targs u ≠ [.S, L, A, B] := by
+  intro e
+  have hq := q_run h (start_Q f) [.S] L e
+  obtain ⟨v, _, hs, hv⟩ := TwinLaw.trun_last n h
+  obtain ⟨pre, c, b, R, et⟩ := UnitLaw.twin_pair hs hv
+  rw [e] at et
+  match pre, et with
+  | [], et =>
+    simp only [List.nil_append, List.cons.injEq] at et
+    rw [et.2.1, ← et.1] at hq
+    cases hq
+  | [p], et =>
+    simp only [List.cons_append, List.nil_append, List.cons.injEq] at et
+    exact absurd et.2.2.1 (by intro e'; cases e')
+  | [p, q], et =>
+    simp only [List.cons_append, List.nil_append, List.cons.injEq] at et
+    exact absurd et.2.2.2.1 (by intro e'; cases e')
+  | p :: q :: r :: s, et =>
+    have := congrArg List.length et
+    simp at this
+    omega
 end SpecBound
