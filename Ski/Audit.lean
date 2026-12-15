@@ -544,6 +544,7 @@ import Ski.ProtectedTower
 import Ski.RaceForget
 import Ski.FreeInput
 import Ski.UnitLaw
+import Ski.UnitProtocol
 
 /-!
 # The audit manifest — build-enforced
@@ -17143,3 +17144,11 @@ open Ski.Audit
   UnitLaw.Tg
   UnitLaw.tg_no_step
   UnitLaw.tg_step_K
+
+-- Goal E, the unit reduced to a routing spec: UnitProtocol (entry1, fire1, entry2, Spec, round_of_spec: conditional; no b satisfying Spec is given)
+#audit_clean
+  UnitProtocol.entry1
+  UnitProtocol.fire1
+  UnitProtocol.entry2
+  UnitProtocol.Spec
+  UnitProtocol.round_of_spec

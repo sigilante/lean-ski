@@ -381,6 +381,7 @@ import Ski.ProtectedTower
 import Ski.RaceForget
 import Ski.FreeInput
 import Ski.UnitLaw
+import Ski.UnitProtocol
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
