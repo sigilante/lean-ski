@@ -546,7 +546,7 @@ import Ski.FreeInput
 import Ski.UnitLaw
 import Ski.UnitProtocol
 import Ski.SpecBound
-import Ski.Routing
+import Ski.RoutingQ
 
 /-!
 # The audit manifest — build-enforced
@@ -17176,20 +17176,20 @@ open Ski.Audit
   SpecBound.start_Q
   SpecBound.no_SSLAB
 
--- Goal F, step 0: Routing (counterexamples ce_SS, ce_closed; linear invariants c0, c1, c2 of the dual-number model; prefix_not_SSM)
+-- Goal F, step 0: RoutingQ (counterexamples ce_SS, ce_closed; linear invariants c0, c1, c2 of the dual-number model; prefix_not_SSM)
 #audit_clean
-  Routing.sg
-  Routing.su
-  Routing.A
-  Routing.B
-  Routing.ce_SS
-  Routing.ce_closed
-  Routing.c0
-  Routing.dl
-  Routing.c1
-  Routing.c2
-  Routing.inv_step
-  Routing.inv_run
-  Routing.dl_nonneg
-  Routing.c1_nonneg
-  Routing.prefix_not_SSM
+  RoutingQ.sg
+  RoutingQ.su
+  RoutingQ.A
+  RoutingQ.B
+  RoutingQ.ce_SS
+  RoutingQ.ce_closed
+  RoutingQ.c0
+  RoutingQ.dl
+  RoutingQ.c1
+  RoutingQ.c2
+  RoutingQ.inv_step
+  RoutingQ.inv_run
+  RoutingQ.dl_nonneg
+  RoutingQ.c1_nonneg
+  RoutingQ.prefix_not_SSM
