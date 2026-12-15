@@ -363,6 +363,8 @@ import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitNest
 import Ski.OrbitArith
+import Ski.OrbitPrim
+import Ski.OrbitHeis
 import Ski.DupCert
 import Ski.NoDec
 import Ski.NoDec2
