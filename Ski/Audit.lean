@@ -17138,3 +17138,8 @@ open Ski.Audit
   UnitLaw.unit_K
   UnitLaw.slot_rb
   UnitLaw.neighbour_fails_K
+  UnitLaw.three_items
+  UnitLaw.twin_pair
+  UnitLaw.Tg
+  UnitLaw.tg_no_step
+  UnitLaw.tg_step_K

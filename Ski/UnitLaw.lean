@@ -25,6 +25,10 @@ PROVED.
   (`b_n (… (b_1 σ))`).  So whatever the first step that uses `su` wraps around it is built over the OLD count.
 * `neighbour_fails_K`: the left-neighbour law fails with the rule of `K`:
   `S (K A) S c → K A c (S c) → A (S c)`: the born item `S c` has lost its twin `c`.
+* `twin_pair` (pure `S`): after ANY head step two adjacent items are a twin pair `c`, `b c`.  `tg_no_step`: the
+  exact target with the single-wrap carrier, `Tg = S (S σ') (x σ') su` with `σ' = S (T3 σ)`, is the result of no
+  `S` step (its items `S σ'`, `x σ'`, `su` hold no twin pair), so no run of positive length ends exactly there.
+  `tg_step_K`: with `K` it is (`K Tg y → Tg`).  This refutes one exact format, not `UnitSpec`.
 
 NOT PROVED: THE UNIT LAW FOR `S`.  The statement
     `∀ t, pure-S t → ¬ UnitSpec trun t`
@@ -91,4 +95,58 @@ theorem slot_rb (t : Tm) {u : Tm} {j' : Nat}
 /-- **The left-neighbour law fails with the rule of `K`**: the born item `S c` loses its twin. -/
 theorem neighbour_fails_K (A c : Tm) : krun 2 (.S ⋆ (.K ⋆ A) ⋆ .S ⋆ c) = some (A ⋆ (.S ⋆ c)) := rfl
 
+
+/-! ## The twin-pair law: what every `S` step leaves, and the exact target -/
+
+/-- A head step needs three items. -/
+theorem three_items {t u : Tm} (hs : thdS t = true) (h : tstep t = some u) :
+    ∃ a b c R, targs t = a :: b :: c :: R := by
+  have e0 : t = ton .S (targs t) := by
+    have := TwinLaw.eq_ton t
+    rw [FirstArrival.thd_S hs] at this; exact this
+  match hl : targs t with
+  | [] => rw [e0, hl] at h; cases h
+  | [a] => rw [e0, hl] at h; cases h
+  | [a, b] => rw [e0, hl] at h; cases h
+  | a :: b :: c :: R => exact ⟨a, b, c, R, rfl⟩
+
+/-- **Twin-pair law** (pure `S` step): after any head step, two adjacent items are a twin pair `c`, `b c`. -/
+theorem twin_pair {t u : Tm} (hs : thdS t = true) (h : tstep t = some u) :
+    ∃ pre c b R, targs u = pre ++ c :: (b ⋆ c) :: R := by
+  obtain ⟨a, b, c, R, ht⟩ := three_items hs h
+  exact ⟨targs a, c, b, R, (TwinLaw.step_items hs ht h).2⟩
+
+/-- The exact target of the unit with the single-wrap carrier: `S (S σ') (x σ') su`, `σ' = S (T3 σ)`
+(`FreeInput.start3` fires `T3 σ` on the handle `su (x σ' su)` from here). -/
+def Tg : Tm := .S ⋆ (.S ⋆ (.S ⋆ (T3 ⋆ sg))) ⋆ (xr ⋆ (.S ⋆ (T3 ⋆ sg))) ⋆ su
+
+/-- **The exact target is the result of no `S` step**: its items `S σ'`, `x σ'`, `su` hold no twin pair. -/
+theorem tg_no_step {t : Tm} (hs : thdS t = true) : tstep t ≠ some Tg := by
+  intro h
+  obtain ⟨pre, c, b, R, e⟩ := twin_pair hs h
+  have e' : [Tm.S ⋆ (.S ⋆ (T3 ⋆ sg)), xr ⋆ (.S ⋆ (T3 ⋆ sg)), su] = pre ++ c :: (b ⋆ c) :: R := e
+  match pre, e' with
+  | [], e' =>
+    injection e' with e1 e2
+    injection e2 with e3 _
+    rw [← e1] at e3
+    cases e3
+  | [p], e' =>
+    injection e' with _ e2
+    injection e2 with e3 e4
+    injection e4 with e5 _
+    cases e5
+  | [p, q], e' =>
+    injection e' with _ e2
+    injection e2 with _ e4
+    injection e4 with _ e6
+    cases e6
+  | p :: q :: r :: s, e' =>
+    injection e' with _ e2
+    injection e2 with _ e4
+    injection e4 with _ e6
+    exact absurd (congrArg List.length e6) (by simp)
+
+/-- With the rule of `K` the exact target is the result of a step. -/
+theorem tg_step_K (y : Tm) : krun 1 (.K ⋆ Tg ⋆ y) = some Tg := rfl
 end UnitLaw
