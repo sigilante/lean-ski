@@ -7,9 +7,12 @@ open Term
 `MultiCert` threads ONE counter `ctx^n[A]` through a cyclic list of phases; its blocks may not open the
 read-only counter `Y`.  Here a certificate carries `k` COUNTER SLOTS, each with its own context and base, and a
 block may read (open) a fixed number of layers of every slot and write back at least as many.  The per-phase
-update of the counter vector is then an affine map `n ↦ A n + b` with natural-number coefficients, and
-`A` is not in general a permutation matrix: a block that writes back `w > r` layers of slot `j` while the
-driver is consumed adds `(w - r)` times the driver's value to slot `j` (coupling).
+update of the counter vector is then an affine map `n ↦ A n + b` with natural-number coefficients.  `A` is
+never a permutation matrix (the row of the next phase's driver is zero), and `src` need not be injective (for
+`c15` and every `ofMulti` certificate, `A = [[0,0],[0,1]]`).  A block that writes back `w > r` layers of slot
+`j` adds `(w - r)` times the number of blocks run to slot `j`; when that number is a constant (for instance
+when the next driver is copied from the driver just consumed), the addition lands in `b`, and otherwise it
+is coupling.  The uncoupled case is `nxt_uncoupled` below: each row of `A` copies at most one slot.
 
 DATA (`KCert`).  Slots `0 … k-1` (`k = ctxs.length`); slot `j` has context `cx j` (every variable is the hole)
 and base `bs j`, and its value `m` stands for the term `X j m = cx j ^ m [bs j]`.  Open terms use `x j` for
@@ -55,8 +58,8 @@ checked by `decide +kernel` through `SpineLift.checkPath`.
 * Sample 21, `S(SSS)S(S(SSS))S`, path `[]` (P1: "no cycle"): `c21`, a two-phase one-counter `MultiCert`
   (context `E[·]`, `E = S(S(SSS))`, base `E E`; phase B's template carries `Y' (E Y')` in the `Y` slot):
   `check21`, `spine21`; and as a two-slot certificate through `check_ofMulti` (`check21K`).
-None of the three uses coupling: every block has `wr = rd` off its driver, and each counter grows by one per
-phase (`nxt15`, `nxt39`, `drift21`).
+None of the three uses coupling: every block has `wr = rd` off its driver.  The counter grows by one per phase
+in samples 15 and 39 (`nxt15`, `nxt39`) and by one per two-phase cycle in sample 21 (`drift21`).
 
 NOT CLAIMED.  Nothing about universality, about any census class (LINEAR or otherwise) as a whole, or about the
 decidability of anything (in particular of which phase fires next): `check` is a sufficient test on given
