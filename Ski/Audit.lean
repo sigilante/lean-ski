@@ -525,6 +525,7 @@ import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitNest
+import Ski.OrbitImage
 
 /-!
 # The audit manifest — build-enforced
@@ -15940,3 +15941,71 @@ open Ski.Audit
   OrbitNest.NCert.pAt_succ
   OrbitNest.NCert.blocks
   OrbitNest.NCert.pAt_eq_blocks
+
+-- OrbitImage: Degree1; semantic coupling for KCert (CopyConst, Coupled, CoupledAt, not_copyConst_iff, coupled_iff), uncoupled certificates of degree one, coupled-with-feed and self-feeding not degree one; non-degenerate nesting (itr_inj, nested_not_degree1); a kernel-checked coupled pure-S block (CBlock.block_ok, loop_coupled); frame law (VarLaw.src_ne_drv, coupledAt_iff)
+#audit_clean
+  OrbitImage.Degree1
+  OrbitImage.sq_le_of_incr
+  OrbitImage.not_degree1_of_sq
+  OrbitImage.not_degree1_of_incr
+  OrbitImage.not_degree1_of_double
+  OrbitImage.getD_le_sum
+  OrbitImage.getD_map_le_sum
+  OrbitImage.mcert_cycles_affine
+  OrbitImage.mcert_degree1
+  MultiCounter.KCert.CopyConst
+  MultiCounter.KCert.wgt
+  MultiCounter.KCert.CoupledAt
+  MultiCounter.KCert.Coupled
+  MultiCounter.KCert.kst
+  MultiCounter.KCert.nxt_form
+  MultiCounter.KCert.nxt_ge
+  MultiCounter.KCert.hat_zero
+  MultiCounter.KCert.ev
+  MultiCounter.KCert.hat_ev
+  MultiCounter.KCert.not_copyConst_iff
+  MultiCounter.KCert.copyConst_of_not_coupledAt
+  MultiCounter.KCert.coupled_iff
+  MultiCounter.KCert.exB
+  MultiCounter.KCert.wrB
+  MultiCounter.KCert.n0B
+  MultiCounter.KCert.exAt_le
+  MultiCounter.KCert.wgt_le
+  MultiCounter.KCert.degree1_of_uncoupled
+  MultiCounter.KCert.not_degree1_of_feed
+  MultiCounter.KCert.not_degree1_of_self
+  OrbitImage.hasVar
+  OrbitImage.NonDeg
+  OrbitImage.tsz
+  OrbitImage.tsz_pos
+  OrbitImage.tsz_inst_ge
+  OrbitImage.tsz_inst_gt
+  OrbitImage.itr_size_step
+  OrbitImage.itr_size_lt
+  OrbitImage.itr_size_ge
+  OrbitImage.itr_inj
+  OrbitImage.Nested
+  OrbitImage.Xi_inj
+  OrbitImage.Xo_inj
+  OrbitImage.pAt_not_degree1
+  OrbitImage.nested_not_degree1
+  OrbitImage.CBlock.ap
+  OrbitImage.CBlock.phA
+  OrbitImage.CBlock.cb
+  OrbitImage.CBlock.block_ok
+  OrbitImage.CBlock.coupled_weight
+  OrbitImage.CBlock.loop_coupled
+  OrbitImage.VarLaw.occ
+  OrbitImage.VarLaw.occ_app
+  OrbitImage.VarLaw.occ_tstep
+  OrbitImage.VarLaw.occ_trun
+  OrbitImage.VarLaw.occ_subst
+  OrbitImage.VarLaw.occ_subst_of
+  OrbitImage.VarLaw.occ_cl
+  OrbitImage.VarLaw.occ_ton
+  OrbitImage.VarLaw.occ_fill
+  OrbitImage.VarLaw.occ_itrT
+  OrbitImage.VarLaw.occ_itrT_inv
+  OrbitImage.VarLaw.not_occ_frameStart
+  OrbitImage.VarLaw.src_ne_drv
+  OrbitImage.VarLaw.coupledAt_iff

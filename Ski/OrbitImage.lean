@@ -5,7 +5,52 @@ open Term
 /-!
 # OrbitImage: leaving the translations (coupling and nesting), as proved properties
 
-HEADER PLACEHOLDER (rewritten at the end).
+Goal (B) of the orbit-algebra program: do certified pure-S orbits ever leave degree one ("the translations")?
+This module makes "coupled" and "nested" proved properties of checked certificates, proves that degree-one
+certificates are affine in rounds and that coupled-with-feed and non-degenerate nested certificates are not,
+exhibits a kernel-checked coupled BLOCK on pure-S terms, and proves a law about frames.  It does NOT exhibit a
+pure-S term with a checked Coupled or non-degenerate Nested certificate (outcome (iii); see the residual below).
+
+DEFINITIONS.
+* `OrbitImage.Degree1 f := ∃ A B, ∀ r, f r ≤ A + B * r` (degree at most one).
+* `KCert.CopyConst c i j := ∃ s b, s < k ∧ ∀ n, c.nxt i n j = c.hat i n s + b` (phase `i` updates slot `j` by a
+  copy of one slot plus a constant; the driver reads as `0`, so a constant update is included);
+  `KCert.Coupled c := ∃ i j, j < k ∧ ¬ c.CopyConst i j` (semantic: the update is not of the form `n_s + b`).
+  `KCert.CoupledAt c i j` is the structural test `j ≠ drv' ∧ src drv' ≠ drv ∧ 1 ≤ w ∧ (src j ≠ drv ∨ 2 ≤ w)`,
+  `w = wr' j - rd' j`.
+* `OrbitImage.NonDeg ctx := hasVar ctx ∧ ctx is an application`; `OrbitImage.Nested c t := check c t ∧
+  NonDeg c.ictx ∧ NonDeg c.octx` (for `OrbitNest.NCert`).
+
+PROVED (axioms `propext`, `Quot.sound` only).
+* Degree one: `mcert_cycles_affine` (`MultiCert`: `nAt (k * len) = n0 + k * drift`), `mcert_degree1`;
+  `KCert.degree1_of_uncoupled` (a checked `KCert` with `¬ Coupled` has every slot of degree one; strengthens
+  `nAt_le_linear` from `wr = rd` to the semantic condition).
+* Coupling: `KCert.nxt_form` (`nxt i n j = hat σ + hat s* · w + kst`), `KCert.not_copyConst_iff`
+  (`¬ CopyConst i j ↔ CoupledAt i j`), `KCert.coupled_iff` (decidable from the data), `KCert.nxt_ge` (lower
+  bound), `KCert.not_degree1_of_feed` (coupled slot copied into itself with `w ≥ 1` and a feed slot `s*` holding
+  `≥ r` at phase `r`: not degree one), `KCert.not_degree1_of_self` (self-feeding: doubles).
+* Nesting: `itr_inj` (non-degenerate contexts give injective counters, by size), `Xi_inj`, `Xo_inj`,
+  `pAt_not_degree1` (every `NCert`), `nested_not_degree1` (non-degenerate: the inner counter TERM's size is not of
+  degree one in rounds, counters injective, and the run reaches those terms).
+* Coupled block (`OrbitImage.CBlock`): contexts `S (S [·]) S` (driver) and `S [·]` (second slot), template
+  `g Y Z`; `block_ok` (kernel-checked open run, 2 steps: `S (S g') S Y Z → g' (S Y) (Y (S Y)) Z`, `rd = [1,0]`,
+  `wr = [0,1]`), `loop_coupled` (`J` blocks: `2 J` head steps, `Y` gains `J` layers, for every closed `Y`, `Z`,
+  rest).  So an open pure-S block CAN write back more layers of a non-driver slot than it reads.
+* Frame law (`OrbitImage.VarLaw`): `occ_trun` (an open head run creates no variable), `not_occ_frameStart`,
+  `src_ne_drv` (a slot that the next template mentions, with a hole-keeping context, is never copied from the
+  consumed driver), `coupledAt_iff` (for slots the next template mentions: `CoupledAt i j ↔ j ≠ drv' ∧ wr' j >
+  rd' j`; coupling never hides in `bvec`).
+
+RESIDUAL (open).  A checked `KCert` on a pure-S term whose cycle contains a block with `wr > rd` off the driver
+and whose next driver is refilled from a live slot of the driver's context; equivalently (by `coupledAt_iff`) any
+checked `Coupled` certificate on a pure-S term.  In `CBlock` the written slot's context (`S [·]`) differs from
+the driver's (`S (S [·]) S`), so it cannot refill the driver; a third slot of the driver's context would have to
+survive the block in the template (see `notes/P3-B-image.md`, [H]).  Likewise no non-degenerate `NCert` instance.
+
+NOT CLAIMED.  No pure-S term is shown to have a checked `Coupled` or `Nested` certificate.  Nothing about
+universality, about any census class, or about the decidability of normalization.  `loop_coupled` is a law about
+finite head runs of the closed terms it names (it is not a divergence result).  A missing certificate says
+nothing.
 -/
 
 namespace OrbitImage
@@ -226,6 +271,32 @@ theorem not_copyConst_iff (h : ∀ i, c.PhaseOk i) (i j : Nat) (hj : j < c.k) :
             rw [if_neg hs3] at e2; omega
           · rw [if_neg hs2] at e1; omega
 
+/-- Constructive converse: if the structural test fails, the update is a copy plus a constant (witnesses given). -/
+theorem copyConst_of_not_coupledAt (h : ∀ i, c.PhaseOk i) (i j : Nat) (hj : j < c.k) (hn : ¬ c.CoupledAt i j) :
+    c.CopyConst i j := by
+  have hdi : (c.ph i).drv < c.k := (h i).1
+  have hd1 : (c.ph (i + 1)).drv < c.k := (h (i + 1)).1
+  have hs := (h i).2.2.2.2.2.2.2.1
+  by_cases hd : j = (c.ph (i + 1)).drv
+  · exact ⟨(c.ph i).drv, 0, hdi, fun n => by simp only [nxt, if_pos hd, hat, if_true]⟩
+  by_cases h2 : (c.ph i).srcAt (c.ph (i + 1)).drv = (c.ph i).drv
+  · refine ⟨(c.ph i).srcAt j, c.kst i j, (hs j hj).1, fun n => ?_⟩
+    rw [c.nxt_form h i n j hj hd, h2]; simp only [hat, if_true, Nat.zero_mul, Nat.add_zero]
+  by_cases h3 : 1 ≤ c.wgt i j
+  · have h5 : (c.ph i).srcAt j = (c.ph i).drv := by
+      by_cases h6 : (c.ph i).srcAt j = (c.ph i).drv
+      · exact h6
+      · exact absurd ⟨hd, h2, h3, Or.inl h6⟩ hn
+    have h7 : c.wgt i j = 1 := by
+      by_cases h8 : 2 ≤ c.wgt i j
+      · exact absurd ⟨hd, h2, h3, Or.inr h8⟩ hn
+      · omega
+    refine ⟨(c.ph i).srcAt (c.ph (i + 1)).drv, c.kst i j, (hs _ hd1).1, fun n => ?_⟩
+    rw [c.nxt_form h i n j hj hd, h5, h7]; simp only [hat, if_true, Nat.zero_add, Nat.mul_one]
+  · have h7 : c.wgt i j = 0 := by omega
+    refine ⟨(c.ph i).srcAt j, c.kst i j, (hs j hj).1, fun n => ?_⟩
+    rw [c.nxt_form h i n j hj hd, h7, Nat.mul_zero, Nat.add_zero]
+
 /-- **Coupling is decidable from the data**: for a certificate whose phases pass their tests, `Coupled` holds
 iff some phase `i < len` and slot `j < k` pass the structural test `CoupledAt`. -/
 theorem coupled_iff (h : ∀ i, c.PhaseOk i) (hlen : 0 < c.len) :
@@ -263,9 +334,7 @@ theorem degree1_of_uncoupled {t : Term} (hc : check c t = true) (hu : ¬ c.Coupl
     simp only [check, Bool.and_eq_true, decide_eq_true_eq] at hc; exact hc.1.1
   have hcc : ∀ i j, j < c.k → c.CopyConst i j := by
     intro i j hj
-    by_cases hx : c.CopyConst i j
-    · exact hx
-    · exact absurd ⟨i, j, hj, hx⟩ hu
+    exact c.copyConst_of_not_coupledAt h i j hj (fun hc => hu ⟨i, j, hj, (c.not_copyConst_iff h i j hj).2 hc⟩)
   let Bm := (0 + c.exB) * (1 + c.wrB)
   have hb : ∀ i j, j < c.k → c.nxt i (fun _ => 0) j ≤ Bm := fun i j hj =>
     c.nxt_le h i (fun _ _ => Nat.le_refl 0) (fun j _ => c.exAt_le hlen i j)
@@ -439,7 +508,7 @@ One block is two head steps, generic in `g'`, `Y`, `Z`:
 `S (S g') S Y Z → S g' Y (S Y) Z → g' (S Y) (Y (S Y)) Z`,
 so it consumes one layer of the driver and writes back ONE MORE layer of `Y` than it reads (`rd = [1, 0]`,
 `wr = [0, 1]`). -/
-namespace CBlock
+namespace OrbitImage.CBlock
 open StallLaw (Tm cl trun)
 open MultiCounter
 
@@ -491,4 +560,166 @@ theorem loop_coupled (J y : Nat) (Z : Term) (rs : List Term) :
   rw [e] at h
   exact h
 
-end CBlock
+end OrbitImage.CBlock
+
+/-! ## Law: a frame never refills a slot from the consumed driver
+
+The frame's open run starts from a term in which the driver's variable does not occur (its hole is the closed
+base), and an open head run creates no variables.  So a slot that the next template mentions, with a context that
+keeps its hole, is copied from a slot other than the driver.  In particular the next driver is refilled from a
+live slot (`src drv' ≠ drv`), and coupling cannot hide in the constant `bvec` (Wizard note G1). -/
+namespace OrbitImage.VarLaw
+open StallLaw (Tm cl trun tstep thdS ton)
+open RoundCert (subst fill)
+open MultiCounter
+
+/-- The variable `x i` occurs in `t`. -/
+def occ (i : Nat) : Tm → Bool
+  | .x j => decide (j = i)
+  | .app f a => occ i f || occ i a
+  | _ => false
+
+theorem occ_app {i : Nat} {f a : Tm} : occ i (.app f a) = true ↔ occ i f = true ∨ occ i a = true := by
+  simp only [occ, Bool.or_eq_true]
+
+/-- One head step creates no variable. -/
+theorem occ_tstep (i : Nat) : ∀ {t t' : Tm}, tstep t = some t' → occ i t' = true → occ i t = true
+  | .app f a, t', h, ho => by
+    rw [MultiCounter.tstep_app] at h
+    cases hf : tstep f with
+    | some f' =>
+      rw [hf] at h; simp only [Option.some.injEq] at h; subst h
+      rcases occ_app.1 ho with h1 | h1
+      · exact occ_app.2 (Or.inl (occ_tstep i hf h1))
+      · exact occ_app.2 (Or.inr h1)
+    | none =>
+      rw [hf] at h
+      match f, h with
+      | .app (.app .S y) z, h =>
+        simp only [Option.some.injEq] at h; subst h
+        simp only [occ, Bool.or_eq_true] at ho ⊢
+        rcases ho with (h1 | h1) | (h1 | h1)
+        · exact Or.inl (Or.inl (Or.inr h1))
+        · exact Or.inr h1
+        · exact Or.inl (Or.inr h1)
+        · exact Or.inr h1
+      | .S, h | .K, h | .I, h | .x _, h => simp at h
+      | .app .S _, h | .app .K _, h | .app .I _, h | .app (.x _) _, h => simp at h
+      | .app (.app .K _) _, h | .app (.app .I _) _, h | .app (.app (.x _) _) _, h => simp at h
+      | .app (.app (.app _ _) _) _, h => simp at h
+  | .S, _, h, _ | .K, _, h, _ | .I, _, h, _ | .x _, _, h, _ => by simp [tstep] at h
+
+/-- **An open head run creates no variable.** -/
+theorem occ_trun (i : Nat) : ∀ {m : Nat} {t v : Tm}, trun m t = some v → occ i v = true → occ i t = true
+  | 0, t, v, h, ho => by simp only [trun, Option.some.injEq] at h; subst h; exact ho
+  | m + 1, t, v, h, ho => by
+    cases hs : thdS t with
+    | false => simp [trun, hs] at h
+    | true =>
+      cases h1 : tstep t with
+      | none => simp [trun, hs, h1] at h
+      | some t₁ =>
+        simp only [trun, hs, h1, if_true, Option.bind_some] at h
+        exact occ_tstep i h1 (occ_trun i h ho)
+
+theorem occ_subst (i : Nat) (σ : Nat → Tm) : ∀ t : Tm, occ i (subst σ t) = true → ∃ l, occ l t = true ∧ occ i (σ l) = true
+  | .x l, h => ⟨l, by simp [occ], h⟩
+  | .app f a, h => by
+    rcases occ_app.1 h with h1 | h1
+    · obtain ⟨l, h2, h3⟩ := occ_subst i σ f h1; exact ⟨l, occ_app.2 (Or.inl h2), h3⟩
+    · obtain ⟨l, h2, h3⟩ := occ_subst i σ a h1; exact ⟨l, occ_app.2 (Or.inr h2), h3⟩
+  | .S, h | .K, h | .I, h => by simp [subst, occ] at h
+
+theorem occ_subst_of (i : Nat) (σ : Nat → Tm) : ∀ (t : Tm) (l : Nat), occ l t = true → occ i (σ l) = true →
+    occ i (subst σ t) = true
+  | .x l', l, h1, h2 => by simp only [occ, decide_eq_true_eq] at h1; subst h1; exact h2
+  | .app f a, l, h1, h2 => by
+    rcases occ_app.1 h1 with h3 | h3
+    · exact occ_app.2 (Or.inl (occ_subst_of i σ f l h3 h2))
+    · exact occ_app.2 (Or.inr (occ_subst_of i σ a l h3 h2))
+  | .S, _, h1, _ | .K, _, h1, _ | .I, _, h1, _ => by simp [occ] at h1
+
+theorem occ_cl (i : Nat) : ∀ t : Term, occ i (cl t) = false
+  | .S | .K | .I => rfl
+  | .app f a => by simp only [cl, occ, occ_cl i f, occ_cl i a, Bool.or_false]
+
+theorem occ_ton (i : Nat) : ∀ (l : List Tm) (t : Tm), occ i t = true → occ i (ton t l) = true
+  | [], _, h => h
+  | a :: l, t, h => occ_ton i l (.app t a) (occ_app.2 (Or.inl h))
+
+theorem occ_fill (i : Nat) (u : Tm) (hu : occ i u = true) : ∀ c : Tm, OrbitImage.hasVar c = true →
+    occ i (subst (fun _ => u) c) = true
+  | .x _, _ => hu
+  | .app f a, h => by
+    cases hf : OrbitImage.hasVar f with
+    | true => exact occ_app.2 (Or.inl (occ_fill i u hu f hf))
+    | false =>
+      have ha : OrbitImage.hasVar a = true := by simp only [OrbitImage.hasVar, hf, Bool.false_or] at h; exact h
+      exact occ_app.2 (Or.inr (occ_fill i u hu a ha))
+  | .S, h | .K, h | .I, h => by simp [OrbitImage.hasVar] at h
+
+/-- A context that keeps its hole: iterating it keeps the variables of what it is applied to. -/
+theorem occ_itrT (i : Nat) (c t : Tm) (hc : OrbitImage.hasVar c = true) (ht : occ i t = true) :
+    ∀ m, occ i (MultiCert.itrT c t m) = true
+  | 0 => ht
+  | m + 1 => occ_fill i _ (occ_itrT i c t hc ht m) c hc
+
+/-- Every variable of `itrT c t m` comes from `t` (all variables of a context are its hole). -/
+theorem occ_itrT_inv (i : Nat) (c t : Tm) : ∀ m, occ i (MultiCert.itrT c t m) = true → occ i t = true
+  | 0, h => h
+  | m + 1, h => by
+    obtain ⟨_, _, h2⟩ := occ_subst i _ c h
+    exact occ_itrT_inv i c t m h2
+
+/-- **The driver's variable does not occur in the frame start.** -/
+theorem not_occ_frameStart (c : KCert) (p : Phase) (hd : p.drv < c.k) : occ p.drv (c.frameStart p) = false := by
+  cases h : occ p.drv (c.frameStart p) with
+  | false => rfl
+  | true =>
+    exfalso
+    obtain ⟨l, _, h2⟩ := occ_subst p.drv _ p.top h
+    simp only [subK] at h2
+    by_cases hl : l < c.k
+    · rw [if_pos hl] at h2
+      have h3 := occ_itrT_inv p.drv _ _ _ h2
+      by_cases hld : l = p.drv
+      · rw [if_pos hld, occ_cl] at h3; exact Bool.false_ne_true h3
+      · rw [if_neg hld] at h3; simp only [occ, decide_eq_true_eq] at h3; exact hld h3
+    · rw [if_neg hl] at h2
+      by_cases hk : l = c.k
+      · rw [if_pos hk] at h2; simp only [occ, decide_eq_true_eq] at h2; omega
+      · rw [if_neg hk] at h2; simp only [occ, decide_eq_true_eq] at h2; omega
+
+/-- **Law (no refill from the consumed driver).**  In a phase that passes its tests, a slot `j` that the next
+template mentions, and whose context keeps its hole (or gets no new layer), is copied from a slot other than the
+consumed driver: `src j ≠ drv`. -/
+theorem src_ne_drv (c : KCert) (i : Nat) (h : c.PhaseOk i) (j : Nat) (hj : j < c.k)
+    (hocc : occ j (c.ph (i + 1)).top = true)
+    (hv : OrbitImage.hasVar (c.cx j) = true ∨ (c.ph i).exAt j = 0) : (c.ph i).srcAt j ≠ (c.ph i).drv := by
+  intro he
+  have hf := h.2.2.2.2.2.1
+  have h1 : occ ((c.ph i).srcAt j) (c.frameEnd (c.ph i) (c.ph (i + 1))) = true := by
+    apply occ_ton
+    apply occ_subst_of _ _ _ j hocc
+    simp only [subK, if_pos hj]
+    rcases hv with hv | hv
+    · exact occ_itrT _ _ _ hv (by simp [occ]) _
+    · rw [hv]; simp [MultiCert.itrT, occ]
+  have h2 := occ_trun _ hf h1
+  rw [he, not_occ_frameStart c (c.ph i) h.1] at h2
+  exact Bool.false_ne_true h2
+
+/-- **Coupling is exactly `wr > rd`** for slots the next template mentions: if the next template mentions slot
+`j` and the next driver, and their contexts keep the hole, then phase `i`'s update of `j` is not a copy plus a
+constant iff `j` is not the next driver and the next block writes back more layers of `j` than it reads. -/
+theorem coupledAt_iff (c : KCert) (h : ∀ i, c.PhaseOk i) (i j : Nat) (hj : j < c.k)
+    (hoj : occ j (c.ph (i + 1)).top = true) (hod : occ (c.ph (i + 1)).drv (c.ph (i + 1)).top = true)
+    (hvj : OrbitImage.hasVar (c.cx j) = true) (hvd : OrbitImage.hasVar (c.cx (c.ph (i + 1)).drv) = true) :
+    c.CoupledAt i j ↔ j ≠ (c.ph (i + 1)).drv ∧ 1 ≤ (c.ph (i + 1)).wrAt j - (c.ph (i + 1)).rdAt j := by
+  have s1 := src_ne_drv c i (h i) j hj hoj (Or.inl hvj)
+  have s2 := src_ne_drv c i (h i) _ (h (i + 1)).1 hod (Or.inl hvd)
+  constructor
+  · intro ⟨a, _, b, _⟩; exact ⟨a, b⟩
+  · intro ⟨a, b⟩; exact ⟨a, s2, b, Or.inl s1⟩
+
+end OrbitImage.VarLaw
