@@ -525,6 +525,7 @@ import Ski.PassengerTouch
 import Ski.OrbitArith
 import Ski.NoDec
 import Ski.NoDec2
+import Ski.NoDec3
 
 /-!
 # The audit manifest — build-enforced
@@ -15800,3 +15801,54 @@ open Ski.Audit
   NoDec2.vpush_init
   NoDec2.vpush_reach
   NoDec2.vpush_trail_fails
+
+-- NoDec3: real model (code S, numbers on the marker atom P): no closed t brings Z to the head of t Z e_{l+1} with first argument e_l or e_l A, any l, through c-heads and letter calls, up to the first non-S head
+#audit_clean
+  NoDec3.gBp
+  NoDec3.gBp_app_nonZ
+  NoDec3.gBp_app_Zh
+  NoDec3.gBp_ton_nonZ
+  NoDec3.gBp_ton_Zh
+  NoDec3.gBp_first
+  NoDec3.gBp_items
+  NoDec3.gBp_step
+  NoDec3.gBp_noZ
+  NoDec3.sub
+  NoDec3.thdS_sub
+  NoDec3.tstep_sub
+  NoDec3.sub_ton
+  NoDec3.sub_vfree
+  NoDec3.thd_sub
+  NoDec3.thd_not_app
+  NoDec3.thdS_iff
+  NoDec3.occ_numT
+  NoDec3.numT_inj
+  NoDec3.numT_app
+  NoDec3.sub_eq_app
+  NoDec3.sub_jt
+  NoDec3.sub_ne_lt
+  NoDec3.sub_ne_num
+  NoDec3.bad
+  NoDec3.bad_false
+  NoDec3.notbad
+  NoDec3.sub_ne_x0
+  NoDec3.thd_sub_x0
+  NoDec3.thd_sub_ne
+  NoDec3.gB_sub
+  NoDec3.Good
+  NoDec3.Sim
+  NoDec3.occ_thd
+  NoDec3.sub_Zh
+  NoDec3.stop_of_thd
+  NoDec3.sim_step
+  NoDec3.sim_run
+  NoDec3.sim_good
+  NoDec3.thd_vfree'
+  NoDec3.sim_start
+  NoDec3.sub_start
+  NoDec3.real_no_dec_trail
+  NoDec3.real_no_dec
+  NoDec3.real_no_dec_closed_trail
+  NoDec3.real_no_dec_atom_trail
+  NoDec3.real_wrap_l1
+  NoDec3.real_wrap_l2
