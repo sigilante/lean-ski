@@ -527,6 +527,7 @@ import Ski.OrbitAlg
 import Ski.OrbitNest
 import Ski.OrbitImage
 import Ski.OrbitLaw
+import Ski.OrbitCouple
 
 /-!
 # The audit manifest — build-enforced
@@ -16048,3 +16049,62 @@ open Ski.Audit
   OrbitImage.OrbitLaw.two_slot_genuine
   OrbitImage.OrbitLaw.two_slot_not_genuine
   OrbitImage.OrbitLaw.cblock_ctxs_not_genuine
+
+-- OrbitCouple (Goal C): frozen arguments under an SS[·] driver (Good, frozen_args, frozen_block); outcome (i) for the class HeadSS with live members c15, c39 (headSS_not_genuine, c15_class); count law and spectator tail (nvs_tstep, nvs_trun, trun_inside, spectator, deep_slot_inert, cblock_third_slot)
+#audit_clean
+  OrbitImage.OrbitCouple.ton_append
+  OrbitImage.OrbitCouple.thdS_ton
+  OrbitImage.OrbitCouple.tstep_ton
+  OrbitImage.OrbitCouple.trun_ton
+  OrbitImage.OrbitCouple.trun_add
+  OrbitImage.OrbitCouple.nargs
+  OrbitImage.OrbitCouple.Good
+  OrbitImage.OrbitCouple.good_app_inv
+  OrbitImage.OrbitCouple.good_var
+  OrbitImage.OrbitCouple.good_ton
+  OrbitImage.OrbitCouple.good_tstep
+  OrbitImage.OrbitCouple.good_trun
+  OrbitImage.OrbitCouple.good_strip
+  OrbitImage.OrbitCouple.good_head2
+  OrbitImage.OrbitCouple.frozen_args
+  OrbitImage.OrbitCouple.sz
+  OrbitImage.OrbitCouple.sz_pos
+  OrbitImage.OrbitCouple.sz_fill_ge
+  OrbitImage.OrbitCouple.sz_fill_gt
+  OrbitImage.OrbitCouple.itrT_sz_lt
+  OrbitImage.OrbitCouple.itrT_inj
+  OrbitImage.OrbitCouple.sr
+  OrbitImage.OrbitCouple.sw
+  OrbitImage.OrbitCouple.subst_eq_occ
+  OrbitImage.OrbitCouple.occ_subK_free
+  OrbitImage.OrbitCouple.occ_xk
+  OrbitImage.OrbitCouple.occ_ton_inv
+  OrbitImage.OrbitCouple.frozen_block
+  OrbitImage.OrbitCouple.HeadSS
+  OrbitImage.OrbitCouple.headSS_wr_eq_rd
+  OrbitImage.OrbitCouple.headSS_not_genuine
+  OrbitImage.OrbitCouple.ph_one
+  OrbitImage.OrbitCouple.headSS_c15
+  OrbitImage.OrbitCouple.c15_checked
+  OrbitImage.OrbitCouple.live_c15
+  OrbitImage.OrbitCouple.c15_class
+  OrbitImage.OrbitCouple.headSS_c39
+  OrbitImage.OrbitCouple.live_c39
+  OrbitImage.OrbitCouple.c39_checked
+  OrbitImage.OrbitCouple.b1
+  OrbitImage.OrbitCouple.nvs
+  OrbitImage.OrbitCouple.b1_le
+  OrbitImage.OrbitCouple.nvs_le_nargs
+  OrbitImage.OrbitCouple.nvs_pos
+  OrbitImage.OrbitCouple.nvs_tstep
+  OrbitImage.OrbitCouple.nvs_trun
+  OrbitImage.OrbitCouple.tstep_of_nargs
+  OrbitImage.OrbitCouple.trun_inside
+  OrbitImage.OrbitCouple.spectator
+  OrbitImage.OrbitCouple.cnt
+  OrbitImage.OrbitCouple.cnt_snoc
+  OrbitImage.OrbitCouple.nvs_targs
+  OrbitImage.OrbitCouple.targs_free
+  OrbitImage.OrbitCouple.split_marker
+  OrbitImage.OrbitCouple.deep_slot_inert
+  OrbitImage.OrbitCouple.cblock_third_slot
