@@ -41,8 +41,17 @@ CERTIFICATES.  `prim c := { c with phases := root c.phases }`, `expo c := wexpo 
   and `k = k'`; `prim_unique`: if `pow p k = c` with `p.phases` primitive and `0 < k`, then `p = prim c` and
   `k = expo c`; `prim_pow_eq`: `prim (pow p k) = p` and `expo (pow p k) = k` for primitive `p.phases`, `0 < k`.
 * Drift and cycle length: `drift_prim`: if every phase passes, `c.drift = expo c * (prim c).drift`;
-  `cycLen_prim`: one cycle of `c` is `expo c` cycles of `prim c`,
-  `c.lenK 0 c.len n = (prim c).lenK 0 (expo c * (prim c).len) n`.
+  `cycLen_prim`: one cycle of `c` is `expo c` CONSECUTIVE cycles of `prim c`,
+  `c.lenK 0 c.len n = (prim c).lenK 0 (expo c * (prim c).len) n`; `cycLen_sum` (every phase passes): the
+  sub-cycles start at parameters `n, n + d, …, n + (k - 1) d` (`d = (prim c).drift`, `k = expo c`),
+  `c.lenK 0 c.len n = cycSum (prim c) n (expo c)`, the sum over `j < k` of `(prim c).lenK 0 (prim c).len (n + j d)`.
+  WARNING: "the cycle length of `c` at `n` is `k` times the cycle length of `prim c` at `n`" is FALSE read
+  literally (the sub-cycles run at growing parameters); counterexample `cycLen_pow21`, `not_times21`: for
+  `c = pow c21 2` (`k = 2`, `d = 1`) one cycle takes `(37 + 16 n) + (37 + 16 (n + 1)) = 90 + 32 n`
+  head steps, against `2 (37 + 16 n) = 74 + 32 n`.
+  What holds literally with the factor `k`: the number of phases (`len_prim`) and the drift (`drift_prim`).
+* Bundled: `passing_factor`: a passing `c` has a primitive passing `p` with the same `ctx`, `base`, `trLen`,
+  `n0`, `z0` and `k ≥ 1` with `pow p k = c`, and every such factorization is this one.
 * Conjugation: `conj_phases`: `(conj c j).phases = c.phases.rotateLeft j`; `prim_conj`: the root phases of
   `conj c j` are those of `prim c` rotated by `j`, with the same exponent; `prim_conj_comm`:
   `prim (conj c j) = conj (prim c) j` (all six fields; the transients agree because `prim c` has the same run).
@@ -50,7 +59,8 @@ CERTIFICATES.  `prim c := { c with phases := root c.phases }`, `expo c := wexpo 
 INSTANCES.  `primitive21`: `c21.phases` is primitive (`decide +kernel`, through `primitive_iff`);
 `prim_pow21`: `prim (pow c21 2)` has the phases of `c21` and `expo (pow c21 2) = 2` (`decide +kernel`), and
 `prim_pow21'` (the same, from `prim_pow_eq`); `prim_conj21`: the root phases of `conj c21 1` are `c21.phases`
-rotated by one.
+rotated by one.  `cycLen_pow21`: one cycle of `pow c21 2` takes `90 + 32 n` head
+steps; `not_times21`: that is not `2 * (c21` cycle at `n)`.
 
 NOT CLAIMED.  Uniqueness is about certificate data only.  Different certificates (other `ctx` or `base`, other
 transient `trLen`/`n0`/`z0`, other phase data, `conj c j` for other `j`) can certify the same term and the same
@@ -624,6 +634,24 @@ theorem drift_prim (h : ∀ i, c.phaseOk i = true) : c.drift = expo c * (prim c)
 theorem cycLen_prim (n : Nat) : c.lenK 0 c.len n = (prim c).lenK 0 (expo c * (prim c).len) n := by
   rw [lenK_prim, ← len_prim]
 
+/-- `cycSum p n k`: the lengths of `k` consecutive cycles of `p` from parameter `n`, the `j`-th at `n + j * drift`. -/
+def cycSum (p : MCert) (n : Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => cycSum p n k + p.lenK 0 p.len (n + k * p.drift)
+
+theorem lenK_cycSum {p : MCert} (hp : ∀ i, p.phaseOk i = true) (n : Nat) :
+    ∀ k, p.lenK 0 (k * p.len) n = cycSum p n k
+  | 0 => by rw [Nat.zero_mul]; rfl
+  | k + 1 => by
+    rw [OrbitAlg.lenK_cycles p hp k n, lenK_cycSum hp n k]; rfl
+
+/-- **Cycle length as a sum**: one cycle of a passing `c` is `expo c` cycles of `prim c` at the parameters
+`n, n + d, …` (`d = (prim c).drift`); NOT `expo c` times one cycle at `n` (see `not_times21`). -/
+theorem cycLen_sum (h : ∀ i, c.phaseOk i = true) (n : Nat) :
+    c.lenK 0 c.len n = cycSum (prim c) n (expo c) := by
+  have hp : ∀ i, (prim c).phaseOk i = true := by rw [phaseOk_prim]; exact h
+  rw [cycLen_prim, lenK_cycSum hp n]
+
 end cert
 
 /-! ### Uniqueness -/
@@ -693,6 +721,21 @@ theorem prim_conj_comm : prim (conj c j) = conj (prim c) j := by
 
 end conj
 
+/-! ### Bundled factorization of a passing certificate -/
+
+/-- **Primitive factorization of a passing certificate**: a primitive passing root with the same non-phase data,
+an exponent `k ≥ 1`, and uniqueness among all such factorizations (equality of certificate data). -/
+theorem passing_factor {c : MCert} {t : Term} (h : check c t = true) :
+    ∃ p k, 0 < k ∧ Primitive p.phases ∧ check p t = true ∧
+      p.ctx = c.ctx ∧ p.base = c.base ∧ p.trLen = c.trLen ∧ p.n0 = c.n0 ∧ p.z0 = c.z0 ∧
+      pow p k = c ∧ ∀ p' k', 0 < k' → Primitive p'.phases → pow p' k' = c → p' = p ∧ k' = k := by
+  have hL : 0 < c.len := by
+    have h' := h
+    simp only [check, Bool.and_eq_true, decide_eq_true_eq] at h'
+    exact h'.1.1
+  refine ⟨prim c, expo c, expo_pos c hL, prim_primitive c hL, by rw [check_prim]; exact h,
+    rfl, rfl, rfl, rfl, rfl, pow_prim c, fun p' k' hk' hp' hpow => prim_unique hk' hp' hpow⟩
+
 /-! ## Instances -/
 
 section inst
@@ -712,6 +755,24 @@ theorem prim_pow21' : prim (OrbitAlg.pow c21 2) = c21 ∧ expo (OrbitAlg.pow c21
 /-- The root phases of `conj c21 1` are `c21`'s phases rotated by one. -/
 theorem prim_conj21 : (prim (conj c21 1)).phases = c21.phases.rotateLeft 1 := by
   rw [(prim_conj c21 1).1, phases_prim, ((primitive_iff _).1 primitive21).2]
+
+/-- The counterexample to the literal "k times" reading: one cycle of `pow c21 2` takes `90 + 32 n` steps. -/
+theorem cycLen_pow21 (n : Nat) : (OrbitAlg.pow c21 2).lenK 0 (OrbitAlg.pow c21 2).len n = 90 + 32 * n := by
+  have h21 : ∀ i, c21.phaseOk i = true := MultiCert.MCert.phaseOk_all c21 OrbitAlg.check_c21
+  have h2 : 0 < 2 := by decide
+  have hp : ∀ i, (OrbitAlg.pow c21 2).phaseOk i = true := by rw [OrbitAlg.phaseOk_pow c21 h2]; exact h21
+  rw [cycLen_sum _ hp, (prim_pow_eq h2 primitive21).1, (prim_pow_eq h2 primitive21).2]
+  show cycSum c21 n 0 + c21.lenK 0 c21.len (n + 0 * c21.drift) + c21.lenK 0 c21.len (n + 1 * c21.drift) = _
+  rw [MultiCert.drift_21_32_36.1, (MultiCert.cycleLen_21_32_36 _).1, (MultiCert.cycleLen_21_32_36 _).1]
+  show 0 + (37 + 16 * (n + 0 * 1)) + (37 + 16 * (n + 1 * 1)) = 90 + 32 * n
+  omega
+
+/-- ... and that is not twice one cycle of `c21` at `n` (`74 + 32 n`). -/
+theorem not_times21 : ¬ ∀ n, (OrbitAlg.pow c21 2).lenK 0 (OrbitAlg.pow c21 2).len n = 2 * c21.lenK 0 c21.len n := by
+  intro h
+  have := h 0
+  rw [cycLen_pow21, (MultiCert.cycleLen_21_32_36 0).1] at this
+  exact absurd this (by decide)
 
 end inst
 

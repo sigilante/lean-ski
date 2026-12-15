@@ -15940,3 +15940,9 @@ open Ski.Audit
   OrbitPrim.prim_conj21
   OrbitPrim.instDecidablePrimitive
   OrbitPrim.instDecidableEqPhase
+  OrbitPrim.cycSum
+  OrbitPrim.lenK_cycSum
+  OrbitPrim.cycLen_sum
+  OrbitPrim.passing_factor
+  OrbitPrim.cycLen_pow21
+  OrbitPrim.not_times21
