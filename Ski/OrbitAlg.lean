@@ -34,7 +34,8 @@ PROVED (generic, all certificates, all terms).
   first entry is `c`'s; then `seq c d` passes for `t`.  `drift_seq` (drift is additive), `cycLen_seq` (cycle
   length is `c`'s cycle from `n` plus `d`'s from `cnt 0 len n`), `cycle_seq` (the head-run law: `c`'s cycle
   then `d`'s, on the common round state).
-* Renormalisation.  `ph_pow`: every phase index reads the same phase; hence `check_pow` (`pow c k` passes iff
+* Period multiplication ("renormalisation" only in the weak sense: the run is unchanged, only the cycle
+  boundaries are relabelled).  `ph_pow`: every phase index reads the same phase; hence `check_pow` (`pow c k` passes iff
   `c` does, `k ≥ 1`), `nAt_pow`, `steps_pow`, `stateAt_pow` (the same run), `drift_pow` (drift times `k`),
   `cycLen_pow` (one cycle is `k` cycles of `c`), `nAt_pow_cycles`, `steps_pow_cycles` (cycle `j` of `pow c k`
   is cycle `k * j` of `c`, at parameter `n0 + j * (k * drift)`).
@@ -291,7 +292,8 @@ theorem check_iff (t : Term) :
 /-- The generators of a certificate: phase `i` exiting into the entry of phase `i + 1` (cyclically). -/
 def gensOf : List Gen := gens c.phases (entry (c.ph 0))
 
-/-- **Factorization**: every certificate is the cyclic composition of its generators. -/
+/-- **Factorization** (syntactic round trip: recovering the phases from the generator word is lossless; the
+    content is `check_iff` and `check_comp`). -/
 theorem factor : comp (ctrOf c) (gensOf c) c.trLen c.n0 c.z0 = c := by
   simp only [comp, gensOf, map_gens]; rfl
 
@@ -582,7 +584,8 @@ theorem cycLen_seq (hc : 0 < c.len) (hd0 : 0 < d.len) (he : entry (d.ph 0) = ent
   rw [len_seq, lenK_split, lenK_congr (window_seq_c hd0 he), cnt_congr (window_seq_c hd0 he),
     Nat.zero_add, lenK_congr (window_seq_d hc he)]
 
-/-- **Semantic sequencing**: the cycle of `c` followed by the cycle of `d`, on the common round state. -/
+/-- **The two cycles in succession**: the cycle of `c` followed by the cycle of `d`, on the common round state
+    (not stated as an identity with the cycle law of `seq c d`). -/
 theorem cycle_seq (hc : ∀ i, c.phaseOk i = true) (hd : ∀ i, d.phaseOk i = true) (h1 : d.ctx = c.ctx)
     (h2 : d.base = c.base) (he : entry (d.ph 0) = entry (c.ph 0)) (n : Nat) (Z : Term) (rs : List Term) :
     Hd (c.lenK 0 c.len n + d.lenK 0 d.len (n + c.drift)) (c.R 0 n Z rs)
@@ -596,7 +599,7 @@ theorem cycle_seq (hc : ∀ i, c.phaseOk i = true) (hd : ∀ i, d.phaseOk i = tr
 
 end seq
 
-/-! ## Renormalisation: `k` cycles as one cycle -/
+/-! ## Period multiplication: `k` cycles as one cycle (the run itself is unchanged) -/
 
 /-- `pow c k`: the phase list of `c` repeated `k` times (one cycle of `pow c k` is `k` cycles of `c`). -/
 def pow (c : MCert) (k : Nat) : MCert := { c with phases := rep k c.phases }
