@@ -57,7 +57,8 @@ that `j` occurs in `top(i+1)` with `NonDeg (cx j)`, `drv'` occurs in `top(i+1)` 
 `NCert` on a pure-S term with `NonDeg ictx`, `NonDeg octx` and `x 1`, `x 2`, `x 3` occurring in `top`
 (`GenuineNested`).  In `CBlock` the written slot's context (`S [·]`) differs from the driver's (`S (S [·]) S`),
 so it cannot refill the driver; a third slot of the driver's context would have to survive the block in the
-template (see `notes/P3-B-image.md`, [H]).  `cb` is not a checked certificate (it refutes "wr ≤ rd" only for
+template (see `notes/P3-B-image.md`, [H]; this is now proved in `Ski/OrbitLaw.lean`: `genuine_twin`,
+`genuine_third_slot`, and no lone-driver or two-slot-with-distinct-contexts certificate is `GenuineCoupled`).  `cb` is not a checked certificate (it refutes "wr ≤ rd" only for
 open blocks in isolation).
 
 NOT CLAIMED.  No pure-S term is shown to have a `GenuineCoupled` or `GenuineNested` certificate (`phantom15` is

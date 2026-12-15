@@ -526,6 +526,7 @@ import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitNest
 import Ski.OrbitImage
+import Ski.OrbitLaw
 
 /-!
 # The audit manifest — build-enforced
@@ -16025,3 +16026,25 @@ open Ski.Audit
   OrbitImage.Genuine.GenuineNested
   OrbitImage.Genuine.genuine_nested
   MultiCounter.KCert.instDecCoupledAt
+
+-- OrbitLaw: the driver always has a twin (src_live, carried_const, twin); outcome (i) for lone-driver and two-slot certificates (loneDriver_not_genuine, two_slot_not_genuine, cblock_ctxs_not_genuine)
+#audit_clean
+  OrbitImage.OrbitLaw.occ_frameStart_inv
+  OrbitImage.OrbitLaw.Live
+  OrbitImage.OrbitLaw.src_live
+  OrbitImage.OrbitLaw.live_back
+  OrbitImage.OrbitLaw.ph_period
+  OrbitImage.OrbitLaw.live_period
+  OrbitImage.OrbitLaw.len_pos
+  OrbitImage.OrbitLaw.twin
+  OrbitImage.OrbitLaw.Carried
+  OrbitImage.OrbitLaw.carried_back
+  OrbitImage.OrbitLaw.carried_const
+  OrbitImage.OrbitLaw.genuine_twin
+  OrbitImage.OrbitLaw.genuine_third_slot
+  OrbitImage.OrbitLaw.LoneDriver
+  OrbitImage.OrbitLaw.loneDriver_not_live
+  OrbitImage.OrbitLaw.loneDriver_not_genuine
+  OrbitImage.OrbitLaw.two_slot_genuine
+  OrbitImage.OrbitLaw.two_slot_not_genuine
+  OrbitImage.OrbitLaw.cblock_ctxs_not_genuine
