@@ -357,6 +357,7 @@ import Ski.Examples
 import Ski.PeriodicCerts
 import Ski.MultiCert
 import Ski.LinearCerts
+import Ski.MultiCounter
 import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitAlg
