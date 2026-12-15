@@ -523,6 +523,7 @@ import Ski.LinearCerts
 import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitAlg
+import Ski.OrbitNest
 import Ski.OrbitArith
 import Ski.NoDec
 
@@ -15750,6 +15751,60 @@ open Ski.Audit
   OrbitAlg.check_conj21'
   OrbitAlg.roundGen_ex
   OrbitAlg.split00
+
+-- OrbitNest: parametric pumps (pump_iter, pumpLen_closed); nested certificates NCert (outer counter, each outer block one inner round; open-template inner loop law generic in the outer counter under lift); round, run, endless; roundLen_closed, roundLen_cubic (round length at least cubic in rounds); clock transfer (inner counter grows by the outer block count: pAt_succ, pAt_eq_blocks); MultiCert has constant increments (mcert_const_increment, mcert_no_transfer)
+#audit_clean
+  OrbitNest.on_append
+  OrbitNest.pumpLen
+  OrbitNest.pumpOut
+  OrbitNest.pump_iter
+  OrbitNest.pumpLen_ge
+  OrbitNest.tri
+  OrbitNest.two_tri
+  OrbitNest.pumpLen_closed
+  OrbitNest.env4
+  OrbitNest.sub4
+  OrbitNest.env_sub4
+  OrbitNest.env4_hi
+  OrbitNest.itr
+  OrbitNest.NCert
+  OrbitNest.check
+  OrbitNest.run
+  OrbitNest.steps_ge
+  OrbitNest.endless
+  OrbitNest.mcert_const_increment
+  OrbitNest.mcert_no_transfer
+  OrbitNest.NCert.T
+  OrbitNest.NCert.Xo
+  OrbitNest.NCert.Xi
+  OrbitNest.NCert.R
+  OrbitNest.NCert.ibStart
+  OrbitNest.NCert.ibEnd
+  OrbitNest.NCert.ifStart
+  OrbitNest.NCert.ifEnd
+  OrbitNest.NCert.ofStart
+  OrbitNest.NCert.ofEnd
+  OrbitNest.NCert.iblock
+  OrbitNest.NCert.ilo
+  OrbitNest.NCert.iloop
+  OrbitNest.NCert.oPush
+  OrbitNest.NCert.oblock
+  OrbitNest.NCert.roundOut
+  OrbitNest.NCert.roundLen
+  OrbitNest.NCert.round
+  OrbitNest.NCert.mAt
+  OrbitNest.NCert.pAt
+  OrbitNest.NCert.rs0
+  OrbitNest.NCert.rsAt
+  OrbitNest.NCert.steps
+  OrbitNest.NCert.transient
+  OrbitNest.NCert.roundLen_closed
+  OrbitNest.NCert.pAt_closed
+  OrbitNest.NCert.roundLen_cubic
+  OrbitNest.NCert.pAt_succ
+  OrbitNest.NCert.blocks
+  OrbitNest.NCert.pAt_eq_blocks
+
 -- OrbitArith: arithmetic of certified orbits (per MCert): counter value affine in the cycle number with period-len offsets (nAt_closed), head steps quadratic on each residue class (steps_closed, two_stepsAt), degree one / no superlinear counter growth in rounds, graph and range by linear arithmetic with residues, step times not affine (steps_second_diff, steps_not_affine); polarization (ret_add, mul_def, sq_def: multiplication from return times and addition, observer-level); step-time set has no infinite arithmetic progression and is not ultimately periodic (no_progression, not_ultimately_periodic); instances c21, c32, c36, LinearCerts.c09
 #audit_clean
   OrbitArith.sum
