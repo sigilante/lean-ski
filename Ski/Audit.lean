@@ -547,6 +547,7 @@ import Ski.UnitLaw
 import Ski.UnitProtocol
 import Ski.SpecBound
 import Ski.RoutingQ
+import Ski.RoutingLaw
 
 /-!
 # The audit manifest — build-enforced
@@ -17193,3 +17194,21 @@ open Ski.Audit
   RoutingQ.dl_nonneg
   RoutingQ.c1_nonneg
   RoutingQ.prefix_not_SSM
+
+-- Goal F, target (L): RoutingLaw (the routing law in the open form, from Horizon.horizon_ne; routing_law, routing_law_trun; fails with K: routing_fails_K)
+#audit_clean
+  RoutingLaw.only0
+  RoutingLaw.sub0
+  RoutingLaw.vc_sub0
+  RoutingLaw.hstep_sub
+  RoutingLaw.hsteps_sub
+  RoutingLaw.hv_sub
+  RoutingLaw.sub0_apps
+  RoutingLaw.routing_law
+  RoutingLaw.emb
+  RoutingLaw.emb_S
+  RoutingLaw.tstep_emb
+  RoutingLaw.trun_emb
+  RoutingLaw.thd_emb
+  RoutingLaw.routing_law_trun
+  RoutingLaw.routing_fails_K
