@@ -536,6 +536,7 @@ import Ski.NoDec2
 import Ski.NoDec3
 import Ski.NoDec4
 import Ski.OrbitCouple
+import Ski.OrbitNestS
 
 /-!
 # The audit manifest — build-enforced
@@ -16696,3 +16697,89 @@ open Ski.Audit
   OrbitImage.OrbitCouple.c3_class
   OrbitImage.OrbitCouple.hasVar_of_occ
   OrbitImage.OrbitCouple.cblock_third_slot
+-- OrbitNestS (Goal D, outcome (iii)): peel-order obstruction for nested certificates in pure S. unit_law / ga_law (every g in a unit whose fired form never returns P to the head), baton_law (context S y [·], unit g a with a variable-headed: plan step 2 for every closed y), reentryM_law, reentryE_law (contexts M [·] and c21's: plan steps 3 and 1), bare_law (context S y [·], unit g w closed: the peeled unit is an argument of closed functions only), lastOcc_trun (idea 6), exhibits try_block, noPeel_frame, restart_block, restart_frame
+#audit_clean
+  OrbitImage.OrbitNestS.thd_of_thdS
+  OrbitImage.OrbitNestS.occ_of_thd
+  OrbitImage.OrbitNestS.thd_subst
+  OrbitImage.OrbitNestS.fn0
+  OrbitImage.OrbitNestS.fn0_app
+  OrbitImage.OrbitNestS.occ_of_fn0
+  OrbitImage.OrbitNestS.fn0_false_of_occ
+  OrbitImage.OrbitNestS.fn0_app_false
+  OrbitImage.OrbitNestS.fn0_app_left
+  OrbitImage.OrbitNestS.fn0_app_right
+  OrbitImage.OrbitNestS.fn0_ton
+  OrbitImage.OrbitNestS.fn0_of_good
+  OrbitImage.OrbitNestS.occ0_subst
+  OrbitImage.OrbitNestS.good_subst
+  OrbitImage.OrbitNestS.fn0_subst_of_good
+  OrbitImage.OrbitNestS.good_or_fire
+  OrbitImage.OrbitNestS.run_good_or_fire
+  OrbitImage.OrbitNestS.NoReturn
+  OrbitImage.OrbitNestS.frameSub
+  OrbitImage.OrbitNestS.endSub
+  OrbitImage.OrbitNestS.frameSub_free
+  OrbitImage.OrbitNestS.unit_law
+  OrbitImage.OrbitNestS.ga_law
+  OrbitImage.OrbitNestS.not_checked_of_no_frame
+  OrbitImage.OrbitNestS.not_genuine_of_no_frame
+  OrbitImage.OrbitNestS.noReturn_baton
+  OrbitImage.OrbitNestS.tvh_subst_frame
+  OrbitImage.OrbitNestS.occ3_subst_frame
+  OrbitImage.OrbitNestS.baton_law
+  OrbitImage.OrbitNestS.stuck_prefix
+  OrbitImage.OrbitNestS.noReturn_reentry
+  OrbitImage.OrbitNestS.Mt
+  OrbitImage.OrbitNestS.Et
+  OrbitImage.OrbitNestS.x0_ne_x3
+  OrbitImage.OrbitNestS.noReturn_M
+  OrbitImage.OrbitNestS.runE
+  OrbitImage.OrbitNestS.noReturn_E
+  OrbitImage.OrbitNestS.reentryM_law
+  OrbitImage.OrbitNestS.reentryE_law
+  OrbitImage.OrbitNestS.mc21_ctx
+  OrbitImage.OrbitNestS.ex21_ctx
+  OrbitImage.OrbitNestS.step1_no_frame
+  OrbitImage.OrbitNestS.Inv
+  OrbitImage.OrbitNestS.inv_app_inv
+  OrbitImage.OrbitNestS.closed_app_inv
+  OrbitImage.OrbitNestS.inv_tstep
+  OrbitImage.OrbitNestS.inv_trun
+  OrbitImage.OrbitNestS.inv_of_good
+  OrbitImage.OrbitNestS.not_inv_K
+  OrbitImage.OrbitNestS.bad
+  OrbitImage.OrbitNestS.bad_app
+  OrbitImage.OrbitNestS.occ_of_bad
+  OrbitImage.OrbitNestS.bad_closed
+  OrbitImage.OrbitNestS.ne_K_of_closed
+  OrbitImage.OrbitNestS.bad_K
+  OrbitImage.OrbitNestS.bad_of_inv
+  OrbitImage.OrbitNestS.bad_app_left
+  OrbitImage.OrbitNestS.bad_app_right
+  OrbitImage.OrbitNestS.bad_ton
+  OrbitImage.OrbitNestS.subst_closed
+  OrbitImage.OrbitNestS.bare_law
+  OrbitImage.OrbitNestS.hasVar_endSub
+  OrbitImage.OrbitNestS.bad_endSub
+  OrbitImage.OrbitNestS.bare_law_top
+  OrbitImage.OrbitNestS.leaves
+  OrbitImage.OrbitNestS.keepLast
+  OrbitImage.OrbitNestS.lastOcc
+  OrbitImage.OrbitNestS.keepLast_drop
+  OrbitImage.OrbitNestS.keepLast_congr
+  OrbitImage.OrbitNestS.keepLast_tstep
+  OrbitImage.OrbitNestS.lastOcc_tstep
+  OrbitImage.OrbitNestS.lastOcc_trun
+  OrbitImage.OrbitNestS.lastOcc_check
+  OrbitImage.OrbitNestS.cTry
+  OrbitImage.OrbitNestS.cTry'
+  OrbitImage.OrbitNestS.try_block
+  OrbitImage.OrbitNestS.try_block'
+  OrbitImage.OrbitNestS.noPeel_frame
+  OrbitImage.OrbitNestS.try_no_frame
+  OrbitImage.OrbitNestS.try_no_frame'
+  OrbitImage.OrbitNestS.W1t
+  OrbitImage.OrbitNestS.cRestart
+  OrbitImage.OrbitNestS.restart_block
+  OrbitImage.OrbitNestS.restart_frame
