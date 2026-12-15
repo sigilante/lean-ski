@@ -550,6 +550,7 @@ import Ski.RoutingQ
 import Ski.RoutingLaw
 import Ski.FifthArg
 import Ski.FifthGoal
+import Ski.InputBlind
 
 /-!
 # The audit manifest — build-enforced
@@ -17257,3 +17258,18 @@ open Ski.Audit
   FifthArg.goal_L
   FifthArg.order_needs_S
   FifthArg.control_K
+
+-- After Goal F: InputBlind (a unit b = g y with g, y, sigma not chains never uses its input: input_unused; front_blind, no_rebuild; closed form no_unit)
+#audit_clean
+  InputBlind.lf_app_false
+  InputBlind.start_app
+  InputBlind.lf_ton
+  InputBlind.lf_parts
+  InputBlind.lf_step
+  InputBlind.lf_run
+  InputBlind.three_before
+  InputBlind.run_last
+  InputBlind.input_unused
+  InputBlind.front_blind
+  InputBlind.no_rebuild
+  InputBlind.no_unit

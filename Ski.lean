@@ -387,6 +387,7 @@ import Ski.RoutingQ
 import Ski.RoutingLaw
 import Ski.FifthArg
 import Ski.FifthGoal
+import Ski.InputBlind
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
