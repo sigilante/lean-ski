@@ -525,6 +525,7 @@ import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitArith
 import Ski.OrbitPrim
+import Ski.OrbitHeis
 
 /-!
 # The audit manifest — build-enforced
@@ -15946,3 +15947,101 @@ open Ski.Audit
   OrbitPrim.passing_factor
   OrbitPrim.cycLen_pow21
   OrbitPrim.not_times21
+
+-- OrbitHeis: sequencing of certified cycles as multiplication in the Heisenberg monoid of Nat triples (mul_assoc, pow_formula, len_mul, mul_comm_iff, pow_add_z); Phi on generator words (wPhi_append, gensOf_seq, gensOf_pow, Phi_seq, Phi_pow); meaning for passing certificates (drift_phi, cycLen_phi, cycSum_phi, ret_closed, run_invariants); determinism (run_det, frame_det, det_common, det_prim; gauge21, split21 show the freedom left); instances on c21
+#audit_clean
+  OrbitHeis.Heis
+  OrbitHeis.Heis.mul
+  OrbitHeis.Heis.npow
+  OrbitHeis.Heis.ext'
+  OrbitHeis.Heis.mul_x
+  OrbitHeis.Heis.mul_y
+  OrbitHeis.Heis.mul_z
+  OrbitHeis.Heis.mul_assoc
+  OrbitHeis.Heis.one_mul
+  OrbitHeis.Heis.mul_one
+  OrbitHeis.Heis.pow_zero
+  OrbitHeis.Heis.pow_succ
+  OrbitHeis.Heis.pow_one
+  OrbitHeis.Heis.pow_add
+  OrbitHeis.Heis.pow_formula
+  OrbitHeis.Heis.pow_x
+  OrbitHeis.Heis.pow_y
+  OrbitHeis.Heis.pow_z
+  OrbitHeis.Heis.pow_two_z
+  OrbitHeis.Heis.pow_add_z
+  OrbitHeis.Heis.len
+  OrbitHeis.Heis.len_one
+  OrbitHeis.Heis.len_mul
+  OrbitHeis.Heis.eq_of_len
+  OrbitHeis.Heis.mul_comm_iff
+  OrbitHeis.Heis.pow_len
+  OrbitHeis.gPhi
+  OrbitHeis.phi
+  OrbitHeis.wPhi
+  OrbitHeis.wPhi_append
+  OrbitHeis.wPhi_rep
+  OrbitHeis.Phi
+  OrbitHeis.segPhi
+  OrbitHeis.nxt_phi
+  OrbitHeis.phaseLen_phi
+  OrbitHeis.cnt_seg
+  OrbitHeis.lenK_seg
+  OrbitHeis.drop_getD
+  OrbitHeis.wPhi_drop
+  OrbitHeis.Phi_seg
+  OrbitHeis.drift_phi
+  OrbitHeis.cnt_phi
+  OrbitHeis.cycLen_phi
+  OrbitHeis.gens_append
+  OrbitHeis.entryOr_self
+  OrbitHeis.gensOf_seq
+  OrbitHeis.Phi_seq
+  OrbitHeis.entryOr_rep
+  OrbitHeis.gens_rep
+  OrbitHeis.gensOf_pow
+  OrbitHeis.Phi_pow
+  OrbitHeis.cycSum_phi
+  OrbitHeis.cycSum_closed
+  OrbitHeis.ret_closed
+  OrbitHeis.run_invariants
+  OrbitHeis.hd_det
+  OrbitHeis.run_det
+  OrbitHeis.frame_det
+  OrbitHeis.Walk
+  OrbitHeis.walk_of_linked
+  OrbitHeis.walk_gensOf
+  OrbitHeis.Det
+  OrbitHeis.walk_prefix
+  OrbitHeis.det_common
+  OrbitHeis.map_rep
+  OrbitHeis.root_common
+  OrbitHeis.det_prim
+  OrbitHeis.det_prim_eq
+  OrbitHeis.up
+  OrbitHeis.cutA
+  OrbitHeis.cutMid
+  OrbitHeis.entry_cutA
+  OrbitHeis.phi_cut
+  OrbitHeis.ok21
+  OrbitHeis.phi_c21
+  OrbitHeis.phi_gens21
+  OrbitHeis.phi_pow21
+  OrbitHeis.phi_pow21'
+  OrbitHeis.cycLen_pow21_heis
+  OrbitHeis.noncomm21
+  OrbitHeis.phi_conj21
+  OrbitHeis.p0g
+  OrbitHeis.gauge21
+  OrbitHeis.c21s
+  OrbitHeis.split21
+  OrbitHeis.phi_split21
+  OrbitHeis.split21_len
+  OrbitHeis.split21_ret
+  OrbitHeis.det21
+  OrbitHeis.cyclic21
+  OrbitHeis.instDecidableEqHeis
+  OrbitHeis.Heis.instMul
+  OrbitHeis.Heis.instOne
+  OrbitHeis.Heis.instPowNat
+  OrbitHeis.instDecidableEqGen
