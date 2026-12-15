@@ -8,40 +8,50 @@ open Term
 Start `f ⋆ su ⋆ a ⋆ m`, pure `S` head steps (`StallLaw.trun`; `K`, `I` and the variables are inert atoms).
 A *chain* is one of `S`, `S S`, `S (S S)`, `S (S (S S))`, … (`chain`).
 
-PROVED.  Let `m` be a leaf that occurs in none of `f`, `su`, `a`, and let none of `f`, `su`, `a` be a chain
-(`Start`).  Then every term reached from `f ⋆ su ⋆ a ⋆ m` has the argument list `F ++ [N, m]`, and `m` occurs
-in neither `F` nor `N` (`Inv`, `run_inv`, `last_kept`).  So the last argument is never the third argument of a
-step: it is never copied and never moved.  Hence
+PROVED.  Let none of `f`, `su`, `a` be a chain.  Then every term reached from `f ⋆ su ⋆ a ⋆ m` has the argument
+list `F ++ [N, m]` (`Inv`, `run_inv`, `last_kept`): the last argument is never the third argument of a step, so
+it is never copied and never moved.  This holds for any term `m`.  If moreover `m` is a leaf that occurs in none
+of `f`, `su`, `a` (`Start`; `lf m` is the occurrence of an atom `m`, and is always false for an application `m`),
+then `m` occurs in neither `F` nor `N`, and
 * `first_ne`: the first argument of a reached term is never `m`;
 * `no_route` (`a = A = x 3`, `m = B = x 4`): no reached term has `A` at the head and first argument `B`;
-* `law_L`: the same for every `f` in which some variable occurs and the input `x 2`.  This is target (L) of
-  Goal F for atoms, for every such prefix (`σ` anywhere in it).
+* `law_L`: the same for every `f` in which some variable occurs and `B` does not, and the input `x 2`.  This is
+  target (L) of Goal F for atoms, for every such prefix (`σ` anywhere in it).
+* `run_rest`, `first_ne_rest`: arguments behind `m` change nothing.  Under the invariant an `S`-headed term has
+  at least four items, so the run of `f su a m` applied to a list `r` is the run of `f su a m`, applied to `r`.
 
 The invariant behind it.  Suppose the head is `S`.  A step needs three items, so `m` is used exactly when `F`
 has one item.  With head `S`, `F` has one item after a step only if the step's first item was `S`.  `Front`
 says: if `F` has two items `p, q`, then `p` is not a chain; if it has three or more, its last item is not a
-chain.  A step on three items of `F` puts the old last item first, or leaves a wrap `q x` of it last; a step on
-two items `p, q` leaves `targs p ++ [N]`, and `p = S u` gives `[u, N]` with `u` not a chain because `p` is not.
-A wrap `q x` is a chain only if `x` is (`chain_arg`), so `N` (first `a`, then wraps of it) is never a chain.
+chain.  A step on `F` with exactly three items puts the old last item first or leaves a wrap `q x` of it last;
+with more items the last item is untouched; a step on two items `p, q` leaves `targs p ++ [N]`, and `p = S u`
+gives `[u, N]` with `u` not a chain because `p` is not.  A wrap `q x` is a chain only if `x` is (`chain_arg`),
+so `N` (first `a`, then wraps of it) is never a chain.
 
-THE HYPOTHESES ARE NEEDED:
+THE THREE HYPOTHESES ARE NEEDED:
 * `f` a chain: `RoutingQ.ce_SS` (`S S su A B` reaches `A B (su A B)`);
-* `su` a chain: `ce_leaf` (`f = S S S`, not a chain, `su = S`: `S S S S A B` reaches `A B (S S A B)`, 3 steps).
+* `su` a chain: `ce_leaf` (`f = S S S`, not a chain, `su = S`: `S S S S A B` reaches `A B (S S A B)`, 3 steps);
+* `a` a chain: `ce_a` (`S (S S x1) (S x1) S B` reaches `x1 B (S B) …` in 5 steps: `B` is used and stands first).
 Not mechanized (by hand, reviewer's induction): for an atom `su ≠ A` the only chain `f` that routes is `S S`.
 For other inputs chains do route: `S A A B` reaches `A B (A B)`.
 
-CLOSED TERMS.  `trun_cl`: a head run `Hd` of closed terms is a `trun` run of the same terms.  `K` and `I` are
-inert in `Hd`, so they serve as `a` and `m`:
-* `closed_first_ne`: for closed `f`, `su` without `I`, not chains, no `Hd` run of `f su K I` reaches `K I ν …`;
+CLOSED TERMS.  `trun_cl`: a head run `Hd` of closed terms is a `trun` run of the same terms (one direction).
+`K` and `I` are inert in `Hd`, so they serve as `a` and `m`:
+* `closed_first_ne`, `closed_first_ne_rest`: for closed `f`, `su`, `a` without `I`, not chains, no `Hd` run of
+  `f su a I r…` reaches `h I ν …` with `h` an atom;
 * `no_spec`: `UnitProtocol.Spec b σ su ν` is FALSE whenever `b σ` and `su` hold no `I` and are not chains;
+  `no_spec_at`: it fails at `A = K`, `B = I` for EVERY rest `r`, not only the empty one;
 * `no_round_spec`: the instance in the hypothesis of `UnitProtocol.round_of_spec` is false for every `b`, `P`
   without `I`, every `ν`, `k`, and every input tower of height at least 1.  So that theorem is vacuous there.
+The restriction "without `I`" comes from the instance chosen (`B = I`), not from the method: with `A = I`,
+`B = K` the same proof would cover terms without `K` (not mechanized).
 
-WHAT THIS DOES NOT SAY.  `Spec` is refuted at ONE instance: `A = K`, `B = I`, rest `r = []`.
-* With a further argument behind (`f su a m j`, as `UnitProtocol.entry1` in fact produces) the law says only
-  that `j` is never used; `m` may then be used, and routing with something behind is not excluded.
-* For the two closed pairs `A`, `B` that the proof of `round_of_spec` uses (`B = su a` is not a fresh leaf, and
-  both may fire) nothing is proved.
+WHAT THIS DOES NOT SAY.  `Spec` asks for ALL `A`, `B`; it is refuted at the inert pair `A = K`, `B = I`.
+* For the two closed pairs `A`, `B` that the proof of `round_of_spec` uses nothing is proved about routing.
+  There `B` is a compound term (`su a`) that also occurs inside `A`, so a term equal to `B` could be REBUILT in
+  front without the original `B` being used.  By `last_kept` and `run_rest` (which hold for any `m`) the
+  original `B` and everything behind it stay where they are.  A unit that works only at those two pairs is
+  therefore not excluded; it could not move `B`, it would have to rebuild it.
 * `RoutingLaw.routing_law_trun` is incomparable: it covers fewer prefixes and concludes more (`A` never at the head).
 
 Control: with the rule of `K` the law fails (`RoutingLaw.routing_fails_K`: the prefix `K (K (S S S)) (x 1)`
@@ -77,7 +87,7 @@ theorem chain_closed (j : Nat) : ∀ {t : Tm}, chain t = true → occ j t = fals
   | .app (.app _ _) _, h | .app .K _, h | .app .I _, h | .app (.x _) _, h => by cases h
   | .K, h | .I, h | .x _, h => by cases h
 
-/-- The leaf `m` occurs in the term. -/
+/-- The atom `m` occurs in the term (always false when `m` is an application). -/
 def lf (m : Tm) : Tm → Bool
   | .app f a => lf m f || lf m a
   | t => decide (t = m)
@@ -259,6 +269,11 @@ theorem law_L {f : Tm} (j : Nat) (hj : occ j f = true) (hf : lf B f = false) {n 
 theorem ce_leaf : chain (.S ⋆ .S ⋆ .S) = false ∧
     trun 3 (.S ⋆ .S ⋆ .S ⋆ .S ⋆ A ⋆ B) = some (A ⋆ B ⋆ (.S ⋆ .S ⋆ A ⋆ B)) := ⟨rfl, rfl⟩
 
+/-- The hypothesis on `a` is needed: `f = S (S S x1)` and `su = S x1` are not chains, `a = S` is, and the last
+argument is used and stands first after 5 steps. -/
+theorem ce_a : trun 5 (.S ⋆ (.S ⋆ .S ⋆ .x 1) ⋆ (.S ⋆ .x 1) ⋆ .S ⋆ .x 4) =
+    some (Tm.x 1 ⋆ .x 4 ⋆ (.S ⋆ .x 4) ⋆ (.x 1 ⋆ .S ⋆ (.S ⋆ .x 1 ⋆ .S) ⋆ .x 4)) := rfl
+
 /-! ## Closed terms -/
 
 theorem thdS_cl : ∀ {a : Term}, hdS a = true → thdS (cl a) = true
@@ -339,5 +354,83 @@ theorem no_round_spec {b P ν : Term} (hb : lf .I (cl b) = false) (hP : lf .I (c
     rw [lf_tw hP (n + 1)]; rfl
   · exact not_chain_app (not_chain_app rfl)
   · exact not_chain_app rfl
+
+/-! ## Arguments behind the last one -/
+
+theorem thdS_ton' : ∀ (r : List Tm) (t : Tm), thdS (ton t r) = thdS t
+  | [], _ => rfl
+  | x :: r, t => thdS_ton' r (t ⋆ x)
+
+theorem tstep_ton' {t t₁ : Tm} (h : tstep t = some t₁) : ∀ (r : List Tm), tstep (ton t r) = some (ton t₁ r) := by
+  intro r
+  induction r generalizing t t₁ with
+  | nil => exact h
+  | cons x r ih => exact ih (t := t ⋆ x) (t₁ := t₁ ⋆ x) (by simp only [tstep, h])
+
+/-- With the invariant and head `S` there is always a step: the list has at least four items. -/
+theorem inv_step {m t : Tm} (hp : Inv m t) (hs : thdS t = true) : ∃ t₁, tstep t = some t₁ := by
+  obtain ⟨F, N, e, _, _, _, hfr⟩ := hp
+  have e0 : t = ton .S (targs t) := by
+    have := TwinLaw.eq_ton t
+    rw [FirstArrival.thd_S hs] at this; exact this
+  rcases hfr (FirstArrival.thd_S hs) with ⟨p, q, rfl, _⟩ | ⟨pre, L, rfl, hlen, _⟩
+  · rw [e0, e]
+    exact ⟨_, FirstArrival.tstep_ton [m] (f := .S ⋆ p ⋆ q ⋆ N) rfl⟩
+  · match pre, hlen with
+    | p :: q :: s, _ =>
+      rw [e0, e]
+      match s with
+      | [] => exact ⟨_, FirstArrival.tstep_ton [N, m] (f := .S ⋆ p ⋆ q ⋆ L) rfl⟩
+      | x :: s' => exact ⟨_, FirstArrival.tstep_ton (s' ++ [L] ++ [N, m]) (f := .S ⋆ p ⋆ q ⋆ x) rfl⟩
+
+/-- **Arguments behind change nothing**: under the invariant, a run of `t` applied to a list `r` is the run of
+`t`, applied to `r`. -/
+theorem run_rest {m : Tm} (r : List Tm) : ∀ {n : Nat} {t u : Tm}, Inv m t → trun n (ton t r) = some u →
+    ∃ u₀, trun n t = some u₀ ∧ u = ton u₀ r
+  | 0, t, u, _, h => by
+    simp only [trun, Option.some.injEq] at h
+    exact ⟨t, rfl, h.symm⟩
+  | n + 1, t, u, hp, h => by
+    cases hs : thdS t with
+    | false => simp [trun, thdS_ton', hs] at h
+    | true =>
+      obtain ⟨t₁, h1⟩ := inv_step hp hs
+      simp only [trun, thdS_ton', hs, FirstArrival.tstep_ton r h1, if_true, Option.bind_some] at h
+      obtain ⟨u₀, h2, h3⟩ := run_rest r (step_inv hs h1 hp) h
+      exact ⟨u₀, by simp only [trun, hs, h1, if_true, Option.bind_some]; exact h2, h3⟩
+
+/-- The first argument is never `m`, whatever stands behind. -/
+theorem first_ne_rest {f su a m : Tm} (hst : Start f su a m) (hm : lf m m = true) (r : List Tm) {n : Nat}
+    {u : Tm} (h : trun n (ton (f ⋆ su ⋆ a ⋆ m) r) = some u) (rest : List Tm) : targs u ≠ m :: rest := by
+  intro e
+  obtain ⟨u₀, h0, rfl⟩ := run_rest r (start_inv hst) h
+  obtain ⟨F, N, e', hF, hN⟩ := last_kept hst h0
+  rw [StallLaw.targs_ton, e'] at e
+  match F, e, hF with
+  | [], e, _ =>
+    simp only [List.nil_append, List.cons_append, List.cons.injEq] at e
+    rw [e.1, hm] at hN; cases hN
+  | p :: s, e, hF =>
+    simp only [List.cons_append, List.cons.injEq] at e
+    have := hF p (List.mem_cons_self ..)
+    rw [e.1, hm] at this; cases this
+
+/-- The closed form with a rest. -/
+theorem closed_first_ne_rest {f su a : Term} (hst : Start (cl f) (cl su) (cl a) .I) (r : List Term) {n : Nat}
+    {h ν : Term} (hh : targs (cl h) = []) {l : List Term} :
+    ¬ Hd n (on (f ⬝ su ⬝ a ⬝ I) r) (on (h ⬝ I ⬝ ν) l) := by
+  intro hd
+  have h1 := trun_cl hd
+  rw [cl_on, cl_on] at h1
+  refine first_ne_rest hst rfl (r.map cl) h1 (cl ν :: l.map cl) ?_
+  rw [StallLaw.targs_ton]
+  show targs (cl h) ++ [Tm.I] ++ [cl ν] ++ l.map cl = _
+  rw [hh]; rfl
+
+/-- `Spec` fails at `A = K`, `B = I` for EVERY rest `r`. -/
+theorem no_spec_at {b σ su ν : Term} (hf : lf .I (cl (b ⬝ σ)) = false) (hsu : lf .I (cl su) = false)
+    (cf : chain (cl (b ⬝ σ)) = false) (csu : chain (cl su) = false) (r : List Term) (c : Nat) (l : List Term) :
+    ¬ Hd c (on (b ⬝ σ ⬝ su ⬝ K ⬝ I) r) (on (K ⬝ I ⬝ ν) (l ++ r)) :=
+  closed_first_ne_rest (f := b ⬝ σ) (su := su) (a := K) ⟨hf, hsu, rfl, cf, csu, rfl⟩ r (h := K) rfl
 
 end FifthArg

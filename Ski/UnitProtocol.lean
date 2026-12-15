@@ -26,7 +26,9 @@ NOT PROVED.  No `b` satisfying `Spec` is given: not for `ν = x (S (tw S (k + 2)
 (`notes/P3-E-endless-search.md`, third pass; NOT proved) the state `S S M A B` of the natural route
 `S S M A B → S A (M A) B → A B (M A B)` is a step result only if `M = β S` (`UnitLaw.twin_pair`, given that `B` is
 last), and the regress from there is a hand argument.  `SpecBound.needs_copy` proves only that `B` must be copied
-first.  If `Spec` has no pure-S solution (a conjecture), `round_of_spec` is vacuous for pure-S `b`; it uses `Spec`
+first.  LATER (`Ski/FifthArg.lean`): `no_spec`: `Spec` is FALSE whenever `b σ` and `su` hold no `I` and are not
+chains (it fails at `A = K`, `B = I`); `no_round_spec`: so `round_of_spec` is vacuous for `b`, `P` without `I`.
+A unit that routes only at the two pairs `A`, `B` used below is not excluded by that.  `round_of_spec` uses `Spec`
 at two instances only.
 With `K` a `b` is easy (`K` drops and reorders); that is not proved here either.  Nothing about universality.
 -/

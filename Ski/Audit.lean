@@ -17214,7 +17214,7 @@ open Ski.Audit
   RoutingLaw.routing_law_trun
   RoutingLaw.routing_fails_K
 
--- Goal F, target (L): FifthArg (the last argument is never used unless the prefix or the input is a chain S, S S, S (S S), ...; last_kept, first_ne, no_route, law_L; ce_leaf; closed form: trun_cl, closed_first_ne, no_spec, no_round_spec)
+-- Goal F, target (L): FifthArg (the last argument is never used unless the prefix, the input or the fourth argument is a chain S, S S, S (S S), ...; last_kept, first_ne, no_route, law_L; ce_leaf, ce_a; closed form: trun_cl, closed_first_ne, no_spec, no_round_spec; arguments behind: run_rest, first_ne_rest, no_spec_at)
 #audit_clean
   FifthArg.chain
   FifthArg.chain_arg
@@ -17234,6 +17234,7 @@ open Ski.Audit
   FifthArg.no_route
   FifthArg.law_L
   FifthArg.ce_leaf
+  FifthArg.ce_a
   FifthArg.thdS_cl
   FifthArg.tstep_cl
   FifthArg.trun_cl
@@ -17242,3 +17243,10 @@ open Ski.Audit
   FifthArg.no_spec
   FifthArg.lf_tw
   FifthArg.no_round_spec
+  FifthArg.thdS_ton'
+  FifthArg.tstep_ton'
+  FifthArg.inv_step
+  FifthArg.run_rest
+  FifthArg.first_ne_rest
+  FifthArg.closed_first_ne_rest
+  FifthArg.no_spec_at
