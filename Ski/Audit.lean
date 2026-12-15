@@ -525,6 +525,8 @@ import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitNest
+import Ski.OrbitImage
+import Ski.OrbitLaw
 import Ski.OrbitArith
 import Ski.OrbitPrim
 import Ski.OrbitHeis
@@ -15949,6 +15951,112 @@ open Ski.Audit
   OrbitNest.NCert.pAt_succ
   OrbitNest.NCert.blocks
   OrbitNest.NCert.pAt_eq_blocks
+
+-- OrbitImage: Degree1; semantic coupling for KCert (CopyConst, Coupled, CoupledAt, not_copyConst_iff, coupled_iff), uncoupled certificates of degree one, coupled-with-feed and self-feeding not degree one; non-degenerate nesting (itr_inj, nested_not_degree1); a kernel-checked coupled pure-S block (CBlock.block_ok, loop_coupled); frame law (VarLaw.src_ne_drv, coupledAt_iff)
+#audit_clean
+  OrbitImage.Degree1
+  OrbitImage.sq_le_of_incr
+  OrbitImage.not_degree1_of_sq
+  OrbitImage.not_degree1_of_incr
+  OrbitImage.not_degree1_of_double
+  OrbitImage.getD_le_sum
+  OrbitImage.getD_map_le_sum
+  OrbitImage.mcert_cycles_affine
+  OrbitImage.mcert_degree1
+  MultiCounter.KCert.CopyConst
+  MultiCounter.KCert.wgt
+  MultiCounter.KCert.CoupledAt
+  MultiCounter.KCert.Coupled
+  MultiCounter.KCert.kst
+  MultiCounter.KCert.nxt_form
+  MultiCounter.KCert.nxt_ge
+  MultiCounter.KCert.hat_zero
+  MultiCounter.KCert.ev
+  MultiCounter.KCert.hat_ev
+  MultiCounter.KCert.not_copyConst_iff
+  MultiCounter.KCert.copyConst_of_not_coupledAt
+  MultiCounter.KCert.coupled_iff
+  MultiCounter.KCert.exB
+  MultiCounter.KCert.wrB
+  MultiCounter.KCert.n0B
+  MultiCounter.KCert.exAt_le
+  MultiCounter.KCert.wgt_le
+  MultiCounter.KCert.degree1_of_uncoupled
+  MultiCounter.KCert.not_degree1_of_feed
+  MultiCounter.KCert.not_degree1_of_self
+  OrbitImage.hasVar
+  OrbitImage.NonDeg
+  OrbitImage.tsz
+  OrbitImage.tsz_pos
+  OrbitImage.tsz_inst_ge
+  OrbitImage.tsz_inst_gt
+  OrbitImage.itr_size_step
+  OrbitImage.itr_size_lt
+  OrbitImage.itr_size_ge
+  OrbitImage.itr_inj
+  OrbitImage.Nested
+  OrbitImage.Xi_inj
+  OrbitImage.Xo_inj
+  OrbitImage.pAt_not_degree1
+  OrbitImage.nested_not_degree1
+  OrbitImage.CBlock.ap
+  OrbitImage.CBlock.phA
+  OrbitImage.CBlock.cb
+  OrbitImage.CBlock.block_ok
+  OrbitImage.CBlock.coupled_weight
+  OrbitImage.CBlock.loop_coupled
+  OrbitImage.VarLaw.occ
+  OrbitImage.VarLaw.occ_app
+  OrbitImage.VarLaw.occ_tstep
+  OrbitImage.VarLaw.occ_trun
+  OrbitImage.VarLaw.occ_subst
+  OrbitImage.VarLaw.occ_subst_of
+  OrbitImage.VarLaw.occ_cl
+  OrbitImage.VarLaw.occ_ton
+  OrbitImage.VarLaw.occ_fill
+  OrbitImage.VarLaw.occ_itrT
+  OrbitImage.VarLaw.occ_itrT_inv
+  OrbitImage.VarLaw.not_occ_frameStart
+  OrbitImage.VarLaw.src_ne_drv
+  OrbitImage.VarLaw.coupledAt_iff
+  OrbitImage.Genuine.GenuineCoupledAt
+  OrbitImage.Genuine.GenuineCoupled
+  OrbitImage.Genuine.genuine_coupled
+  OrbitImage.Genuine.genuineCoupledAt_iff
+  OrbitImage.Genuine.p15
+  OrbitImage.Genuine.c15p
+  OrbitImage.Genuine.check15p
+  OrbitImage.Genuine.c15p_ph
+  OrbitImage.Genuine.phantom15
+  OrbitImage.Genuine.phantom15_not_genuine
+  OrbitImage.Genuine.Sub
+  OrbitImage.Genuine.sub_inst
+  OrbitImage.Genuine.sub_on
+  OrbitImage.Genuine.GenuineNested
+  OrbitImage.Genuine.genuine_nested
+  MultiCounter.KCert.instDecCoupledAt
+
+-- OrbitLaw: the driver always has a twin (src_live, carried_const, twin); outcome (i) for lone-driver and two-slot certificates (loneDriver_not_genuine, two_slot_not_genuine, cblock_ctxs_not_genuine)
+#audit_clean
+  OrbitImage.OrbitLaw.occ_frameStart_inv
+  OrbitImage.OrbitLaw.Live
+  OrbitImage.OrbitLaw.src_live
+  OrbitImage.OrbitLaw.live_back
+  OrbitImage.OrbitLaw.ph_period
+  OrbitImage.OrbitLaw.live_period
+  OrbitImage.OrbitLaw.len_pos
+  OrbitImage.OrbitLaw.twin
+  OrbitImage.OrbitLaw.Carried
+  OrbitImage.OrbitLaw.carried_back
+  OrbitImage.OrbitLaw.carried_const
+  OrbitImage.OrbitLaw.genuine_twin
+  OrbitImage.OrbitLaw.genuine_third_slot
+  OrbitImage.OrbitLaw.LoneDriver
+  OrbitImage.OrbitLaw.loneDriver_not_live
+  OrbitImage.OrbitLaw.loneDriver_not_genuine
+  OrbitImage.OrbitLaw.two_slot_genuine
+  OrbitImage.OrbitLaw.two_slot_not_genuine
+  OrbitImage.OrbitLaw.cblock_ctxs_not_genuine
 
 -- OrbitArith: arithmetic of certified orbits (per MCert): counter value affine in the cycle number with period-len offsets (nAt_closed), head steps quadratic on each residue class (steps_closed, two_stepsAt), degree one / no superlinear counter growth in rounds, graph and range by linear arithmetic with residues, step times not affine (steps_second_diff, steps_not_affine); polarization (ret_add, mul_def, sq_def: multiplication from return times and addition, observer-level); step-time set has no infinite arithmetic progression and is not ultimately periodic (no_progression, not_ultimately_periodic); instances c21, c32, c36, LinearCerts.c09
 #audit_clean

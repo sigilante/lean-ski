@@ -362,6 +362,8 @@ import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitNest
+import Ski.OrbitImage
+import Ski.OrbitLaw
 import Ski.OrbitArith
 import Ski.OrbitPrim
 import Ski.OrbitHeis
