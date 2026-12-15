@@ -9,8 +9,8 @@ travels as the plain item `σ = S T`, the input as the item `su = S U`.
 
 PROVED (`S`-only head steps `Hd`).
 * `entry1` (7 steps): `S S b σ su` with `σ = S (un T0)` comes to `b` at the head on
-  `[σ, su, S T0 a, su a, …]`, `a = b σ su`: the count fires the slot `a` on the handle `S T0 a` (the made tower
-  after one unit) and on `su a` (a handle on the input with slot `a`).
+  `[σ, su, S T0 a, su a, …]`, `a = b σ su`: the count fires the slot `a` on the handle `S T0 a` (a handle on `T0`,
+  the count tower with its outer unit unwrapped) and on `su a` (a handle on the input with slot `a`).
 * `fire1` (1 step): `S T0 a z ν` comes to `T0 z (a z)` on `ν`: `SlotLaw`'s start when `z` is the input handle.
 * `entry2` (7 steps): `xv Q ⬝ (S (un P0) s) ⬝ ν` comes to `ν` at the head: the transparent junk term hands the
   input rest to `ν`, which is fired as its visitor.
@@ -23,8 +23,11 @@ PROVED (`S`-only head steps `Hd`).
   Step counts are NOT exported (the spec's are existential).
 
 NOT PROVED.  No `b` satisfying `Spec` is given: not for `ν = x (S (tw S (k + 2))) su`, not for any `ν`.  By hand
-(`notes/P3-E-endless-search.md`, third pass) the natural route `S S M A B → S A (M A) B → A B (M A B)` is the
-result of no step (`UnitLaw.twin_pair`), and its wrapped forms need a second text wrap of a computed item.
+(`notes/P3-E-endless-search.md`, third pass; NOT proved) the state `S S M A B` of the natural route
+`S S M A B → S A (M A) B → A B (M A B)` is a step result only if `M = β S` (`UnitLaw.twin_pair`, given that `B` is
+last), and the regress from there is a hand argument.  `SpecBound.needs_copy` proves only that `B` must be copied
+first.  If `Spec` has no pure-S solution (a conjecture), `round_of_spec` is vacuous for pure-S `b`; it uses `Spec`
+at two instances only.
 With `K` a `b` is easy (`K` drops and reorders); that is not proved here either.  Nothing about universality.
 -/
 

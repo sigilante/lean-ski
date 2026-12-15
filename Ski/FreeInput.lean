@@ -16,9 +16,10 @@ PROVED (`S`-only head steps `Hd`; `T`, `x`, `su`, `P` any terms unless a hypothe
   continuation `x` receives the input item `S (tw P n)` again, whole, and then the junk term.
 * `free_exit` (hypotheses `1 ≤ k`, `n ≤ k`): from the same start the exit `M` is at the head after
   `3 + (if n = k then 10 k + 2 else 10 n + 5)` steps.
-* `free_not_jok`: the start of `free_round` over the marker `K` is NOT `jok` (`n ≥ 1`): the input item is the
-  argument of `S (S (S T)) x`.  So `ProtectedTower.no_taller` does not apply to this format, and one more unit can
-  be put on the item: `grow` (1 step): `S a T3 (S U)` comes to `a (S U) (un U)`.
+* `free_not_jok`: the start of `free_round` over the marker `K` is NOT `jok`: the input item is the
+  argument of `S (S (S T)) x`.  So `ProtectedTower.no_taller` does not apply to this format.
+  `grow` (1 step): `S a T3 (S U)` comes to `a (S U) (un U)`, the tower one unit taller next to the item; that this
+  state arises in the format is not proved (see THE RESTART).
 
 NOT BUILT (the two holes that remain; no law is proved about them).
 * THE UNIT: a closed context `u[·]` with `u[x] ⬝ c ⬝ su` reaching `S (S (S T')) (x c') su`, where `c`, `c'` carry

@@ -545,6 +545,7 @@ import Ski.RaceForget
 import Ski.FreeInput
 import Ski.UnitLaw
 import Ski.UnitProtocol
+import Ski.SpecBound
 
 /-!
 # The audit manifest — build-enforced
@@ -17144,6 +17145,7 @@ open Ski.Audit
   UnitLaw.Tg
   UnitLaw.tg_no_step
   UnitLaw.tg_step_K
+  UnitLaw.tg_no_run
 
 -- Goal E, the unit reduced to a routing spec: UnitProtocol (entry1, fire1, entry2, Spec, round_of_spec: conditional; no b satisfying Spec is given)
 #audit_clean
@@ -17152,3 +17154,18 @@ open Ski.Audit
   UnitProtocol.entry2
   UnitProtocol.Spec
   UnitProtocol.round_of_spec
+
+-- Goal E: SpecBound (partial bound on UnitProtocol.Spec: A B … needs a copy of B; the case after the copy is open)
+#audit_clean
+  SpecBound.A
+  SpecBound.B
+  SpecBound.occ_targs
+  SpecBound.free_targs
+  SpecBound.P0
+  SpecBound.P1
+  SpecBound.P2
+  SpecBound.thd_ne_A
+  SpecBound.step_inv
+  SpecBound.run_inv
+  SpecBound.needs_copy
+  SpecBound.start_P0

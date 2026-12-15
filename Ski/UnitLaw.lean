@@ -12,22 +12,25 @@ tower inside it) such that, on the count item `σ = S T` and the input item `su 
 (2) the slot, called on any further argument `X`, reaches `x` at the head on the next count item `S (T3 σ)` and
     then `su`: the next unit, the next count, the same input.
 `UnitSpec run t` says exactly this for the open run `run`, with `x`, `σ`, `su`, `X` the variables `x 0 … x 3`
-(so the runs are uniform in the count, the input and the junk; `t` mentions only `x 0`).
+(so the runs are uniform in the count, the input and the junk; `t` mentions only `x 0`).  A unit that brings
+`σ` or `su` to the head (uses that they are `S T`, `S U`) is outside `UnitSpec`.
 
 PROVED.
 * `unit_K`: **with the rules of `K` and `I` the unit exists**: `UnitSpec krun tK` for
   `tK = S (K (S E1 E2)) T3`, `E1 = S (K S) (S (K S) K)`, `E2 = S (K (S (K K))) (S (K x) S)`; run (1) takes 10
   steps and ends at `T3 σ (su a)` with `a = E2 (T3 σ) su`; run (2) takes 7 steps and ends at `x (S (T3 σ)) su`.
-  The witness uses `K` three ways: it drops the old count `σ`, it drops the junk `X`, and it puts `S c` next to `x`
+  Among other uses, `K` drops the old count `σ`, drops the junk `X`, and puts `S c` next to `x`
   (`K x c (S c) → x (S c)`).
 * `slot_rb` (pure `S`, from `TwinLaw.trk_left`): in a head run from `t σ su`, as long as the input item is
-  tracked (`TwinLaw.Trk`: it still stands below the third place of every redex fired), the item just before it is built over `σ` on the right
-  (`b_n (… (b_1 σ))`).  So whatever the first step that uses `su` wraps around it is built over the OLD count.
+  tracked (`TwinLaw.Trk`: it stands after the first three items, 0-based index ≥ 3, before every step, so it is
+  never one of the redex's `a`, `b`, `c`), the item just before it is built over `σ` on the right
+  (`b_n (… (b_1 σ))`).  By hand (from `slot_rb` and `TwinLaw.trk_deep`, not proved here): whatever the first step
+  that uses `su` wraps around it is built over the OLD count.
 * `neighbour_fails_K`: the left-neighbour law fails with the rule of `K`:
   `S (K A) S c → K A c (S c) → A (S c)`: the born item `S c` has lost its twin `c`.
 * `twin_pair` (pure `S`): after ANY head step two adjacent items are a twin pair `c`, `b c`.  `tg_no_step`: the
   exact target with the single-wrap carrier, `Tg = S (S σ') (x σ') su` with `σ' = S (T3 σ)`, is the result of no
-  `S` step (its items `S σ'`, `x σ'`, `su` hold no twin pair), so no run of positive length ends exactly there.
+  `S` step (its items `S σ'`, `x σ'`, `su` hold no twin pair); `tg_no_run`: no run of positive length ends there.
   `tg_step_K`: with `K` it is (`K Tg y → Tg`).  This refutes one exact format, not `UnitSpec`.
 
 NOT PROVED: THE UNIT LAW FOR `S`.  The statement
@@ -84,7 +87,7 @@ theorem unit_K : UnitSpec krun tK :=
   ⟨by decide, 10, 7, aK, [], [], tK_run, aK_run⟩
 
 /-- **The slot is built over the old count** (pure `S`): while the input item of `t σ su` is tracked, the item
-just before it is built over `σ` on the right.  (`Trk`: the item is below the third place at every step.) -/
+just before it is built over `σ` on the right.  (`Trk`: the item has 0-based index ≥ 3 before every step.) -/
 theorem slot_rb (t : Tm) {u : Tm} {j' : Nat}
     (k : TwinLaw.Trk (t ⋆ sg ⋆ su) ((targs t).length + 1) u j') :
     ∃ L', (targs u)[j' - 1]? = some L' ∧ TwinLaw.RB sg L' := by
@@ -146,6 +149,12 @@ theorem tg_no_step {t : Tm} (hs : thdS t = true) : tstep t ≠ some Tg := by
     injection e2 with _ e4
     injection e4 with _ e6
     exact absurd (congrArg List.length e6) (by simp)
+
+/-- No run of positive length ends exactly at `Tg`. -/
+theorem tg_no_run (m : Nat) (t : Tm) : trun (m + 1) t ≠ some Tg := by
+  intro h
+  obtain ⟨v, _, hs, hv⟩ := TwinLaw.trun_last m h
+  exact tg_no_step hs hv
 
 /-- With the rule of `K` the exact target is the result of a step. -/
 theorem tg_step_K (y : Tm) : krun 1 (.K ⋆ Tg ⋆ y) = some Tg := rfl

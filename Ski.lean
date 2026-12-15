@@ -382,6 +382,7 @@ import Ski.RaceForget
 import Ski.FreeInput
 import Ski.UnitLaw
 import Ski.UnitProtocol
+import Ski.SpecBound
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
