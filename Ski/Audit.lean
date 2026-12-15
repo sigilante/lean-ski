@@ -526,6 +526,7 @@ import Ski.OrbitArith
 import Ski.NoDec
 import Ski.NoDec2
 import Ski.NoDec3
+import Ski.NoDec4
 
 /-!
 # The audit manifest — build-enforced
@@ -15852,3 +15853,46 @@ open Ski.Audit
   NoDec3.real_no_dec_atom_trail
   NoDec3.real_wrap_l1
   NoDec3.real_wrap_l2
+
+-- NoDec4: concrete continuation Zc (closed, or without the marker): at the first hand-over to Zc (the generic run's stop at Z) its first argument is neither e_l nor e_l A, any closed t, any l
+#audit_clean
+  NoDec4.rho
+  NoDec4.thdS_rho
+  NoDec4.tstep_rho
+  NoDec4.trun_rho
+  NoDec4.rho_ton
+  NoDec4.rho_noZ
+  NoDec4.rho_vfree
+  NoDec4.rho_numT
+  NoDec4.isM
+  NoDec4.occ_numT_M
+  NoDec4.ne_numT
+  NoDec4.ne_jt
+  NoDec4.occ_vfree_M
+  NoDec4.rs_eq_app
+  NoDec4.rs_jt
+  NoDec4.rs_ne_lt
+  NoDec4.rs_ne_num
+  NoDec4.notbadZ
+  NoDec4.HNB
+  NoDec4.badZ
+  NoDec4.hnb_Z
+  NoDec4.gB_subP
+  NoDec4.GoodP
+  NoDec4.SimP
+  NoDec4.simP_step
+  NoDec4.simP_run
+  NoDec4.simP_good
+  NoDec4.simP_start
+  NoDec4.tstep_app
+  NoDec4.trun_ne_x0
+  NoDec4.generic_badZ_trail
+  NoDec4.generic_args
+  NoDec4.concrete_no_dec_trail
+  NoDec4.concrete_no_dec_noP
+  NoDec4.concrete_no_dec
+  NoDec4.concrete_no_dec_closed_trail
+  NoDec4.concrete_before
+  NoDec4.event_unique
+  NoDec4.generic_hit_l1
+  NoDec4.concrete_goes_on_l1
