@@ -36,7 +36,7 @@ hence `check c t = false` for every `t`, `not_checked_of_no_frame`, `not_genuine
 * `reentryM_law` (`h` heads the template: `thd c.top = x 2`).  Outer context `M [·]`, unit `g a`, any `a` free
   of `g`, `P`: `M g' a r →³ g' a r (a (g' a) r)`, the unit re-enters the driver, `g'` is at the head
   (`noReturn_M`).  Plan step 3 ("same alphabet", `K = g w`, `w` closed) for the templates `h P (g w)` and
-  `h (g w) P`, every closed `w`: `step3_no_frame`.
+  `h (g w) P`, every closed `w`: `step3_no_frame`.  These two templates have no `Y` (so they fail `GenuineNested` on `occ 1` anyway); `reentryM_law` itself also covers the `Y`-bearing variants such as `h P (g w Y)`, which are not packaged.
 * Plan step 1 ("two clocks from c21", zero holes; templates `h P (g Y)` and `h (g Y) P`, so `h` heads the
   template: `thd c.top = x 2`).  The context `S (S(SSS)) [·]` of `MultiCounter.Ex21.c21` (base `E E`) is of the
   form `S y [·]` and falls under `baton_law`: `ex21_ctx`, `step1_no_frame`.  The other certificate of that
@@ -56,7 +56,7 @@ hence `check c t = false` for every `t`, `not_checked_of_no_frame`, `not_genuine
   genuinely nested certificate the head of the template is `h` or `S` (under any other head the block is stuck);
   so that hypothesis excludes closed (`S`-headed) templates only.
 * The near miss has no frame: `restart_no_frame : ∀ ifr, trun ifr cRestart.ifStart ≠ some cRestart.ifEnd` (by
-  computation on this one exhibit).  Its outer context `S S [·]` is in the family `S y [·]` of `baton_law`, but
+  computation on this one exhibit, whose `ifpush` is `[]`).  Its outer context `S S [·]` is in the family `S y [·]` of `baton_law`, but
   its template has a closed head and the unit `g w (E' P)`: NO general law here covers that shape.
 * Idea 6: `lastOcc_tstep`, `lastOcc_trun`: the list of variables in order of last occurrence is invariant along
   open head runs (a necessary filter; it does not by itself exclude the templates above).
@@ -1256,7 +1256,7 @@ theorem bareg_no_frame' (c : NCert) (y : Tm) (hy : hasVar y = false)
 /-! ## The near miss has no inner frame (Wizard fix 6) -/
 
 /-- The exhibit `cRestart` has no inner frame of any length: the run from its frame start is stuck after 15
-steps (10 to `top[h := P] …`, 5 more to a term with head `P`), and none of the 16 states is `ifEnd`. -/
+steps (10 to `top[h := P] …`, 5 more to a term with head `P`), and none of the 16 states is `ifEnd`.  Stated for `cRestart`'s own `ifpush = []` only. -/
 theorem restart_no_frame : ∀ ifr, trun ifr cRestart.ifStart ≠ some cRestart.ifEnd := by
   intro n
   by_cases hn : n < 16
