@@ -10,7 +10,9 @@ A *chain* is one of `S`, `S S`, `S (S S)`, `S (S (S S))`, … (`chain`).
 
 PROVED.  Let none of `f`, `su`, `a` be a chain.  Then every term reached from `f ⋆ su ⋆ a ⋆ m` has the argument
 list `F ++ [N, m]` (`Inv`, `run_inv`, `last_kept`): the last argument is never the third argument of a step, so
-it is never copied and never moved.  This holds for any term `m`.  If moreover `m` is a leaf that occurs in none
+it is never copied and never moved.  As proved, this holds for every `m` that is an application or an atom
+occurring in none of `f`, `su`, `a` (for an atom occurring in them the same argument works; not mechanized).
+If `m` is a leaf that occurs in none
 of `f`, `su`, `a` (`Start`; `lf m` is the occurrence of an atom `m`, and is always false for an application `m`),
 then `m` occurs in neither `F` nor `N`, and
 * `first_ne`: the first argument of a reached term is never `m`;
@@ -48,8 +50,9 @@ The restriction "without `I`" comes from the instance chosen (`B = I`), not from
 
 WHAT THIS DOES NOT SAY.  `Spec` asks for ALL `A`, `B`; it is refuted at the inert pair `A = K`, `B = I`.
 * For the two closed pairs `A`, `B` that the proof of `round_of_spec` uses nothing is proved about routing.
-  There `B` is a compound term (`su a`) that also occurs inside `A`, so a term equal to `B` could be REBUILT in
-  front without the original `B` being used.  By `last_kept` and `run_rest` (which hold for any `m`) the
+  There `B` is a compound term (`su a` at the first pair, `S (tw P _) (a (xv Q))` at the second) whose parts
+  stand in front of it, in `A` and in the prefix `b σ su`; so a term equal to `B` could be REBUILT in
+  front without the original `B` being used.  By `last_kept` and `run_rest` (`B` is an application there) the
   original `B` and everything behind it stay where they are.  A unit that works only at those two pairs is
   therefore not excluded; it could not move `B`, it would have to rebuild it.
 * `RoutingLaw.routing_law_trun` is incomparable: it covers fewer prefixes and concludes more (`A` never at the head).
@@ -360,12 +363,6 @@ theorem no_round_spec {b P ν : Term} (hb : lf .I (cl b) = false) (hP : lf .I (c
 theorem thdS_ton' : ∀ (r : List Tm) (t : Tm), thdS (ton t r) = thdS t
   | [], _ => rfl
   | x :: r, t => thdS_ton' r (t ⋆ x)
-
-theorem tstep_ton' {t t₁ : Tm} (h : tstep t = some t₁) : ∀ (r : List Tm), tstep (ton t r) = some (ton t₁ r) := by
-  intro r
-  induction r generalizing t t₁ with
-  | nil => exact h
-  | cons x r ih => exact ih (t := t ⋆ x) (t₁ := t₁ ⋆ x) (by simp only [tstep, h])
 
 /-- With the invariant and head `S` there is always a step: the list has at least four items. -/
 theorem inv_step {m t : Tm} (hp : Inv m t) (hs : thdS t = true) : ∃ t₁, tstep t = some t₁ := by
