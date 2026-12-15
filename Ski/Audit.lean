@@ -538,6 +538,10 @@ import Ski.NoDec4
 import Ski.OrbitCouple
 import Ski.OrbitNestS
 import Ski.OrbitClosed
+import Ski.KControl
+import Ski.EndlessBridge
+import Ski.ProtectedTower
+import Ski.RaceForget
 
 /-!
 # The audit manifest — build-enforced
@@ -16914,3 +16918,192 @@ open Ski.Audit
   OrbitImage.OrbitClosed.cCb
   OrbitImage.OrbitClosed.cb_block
   OrbitImage.OrbitClosed.coupled_no_cert
+
+-- Goal E (endless search), step 0: KControl, the obstruction laws restated for head reduction with the rules of K and I (survives / fails with a witness)
+#audit_clean
+  OrbitImage.KControl.kstep
+  OrbitImage.KControl.krun
+  OrbitImage.KControl.kstep_app
+  OrbitImage.KControl.kstep_cases
+  OrbitImage.KControl.kstep_Sy
+  OrbitImage.KControl.tvh_kstep
+  OrbitImage.KControl.kstep_none_of_tvh
+  OrbitImage.KControl.tvh_ton
+  OrbitImage.KControl.tvh_of_thd
+  OrbitImage.KControl.kstep_of_tstep
+  OrbitImage.KControl.krun_of_trun
+  OrbitImage.KControl.trun_ne_of_krun_ne
+  OrbitImage.KControl.krun_zero
+  OrbitImage.KControl.krun_succ_inv
+  OrbitImage.KControl.krun_ind
+  OrbitImage.KControl.kstep_ton
+  OrbitImage.KControl.krun_ton
+  OrbitImage.KControl.q_kstep
+  OrbitImage.KControl.occ_kstep
+  OrbitImage.KControl.occ_krun
+  OrbitImage.KControl.good_or_fire_K
+  OrbitImage.KControl.good_kstep
+  OrbitImage.KControl.good_krun
+  OrbitImage.KControl.frozen_arg1_K
+  OrbitImage.KControl.frozen_arg1_of_K
+  OrbitImage.KControl.tDec
+  OrbitImage.KControl.kZe
+  OrbitImage.KControl.dec_run_K
+  OrbitImage.KControl.no_dec_fails_K
+  OrbitImage.KControl.W
+  OrbitImage.KControl.w_app_inv
+  OrbitImage.KControl.not_w_x0
+  OrbitImage.KControl.w_kstep
+  OrbitImage.KControl.badq
+  OrbitImage.KControl.badq_app
+  OrbitImage.KControl.occ_of_badq
+  OrbitImage.KControl.badq_false_of_occ
+  OrbitImage.KControl.ne_unit_of_occ
+  OrbitImage.KControl.badq_app_left
+  OrbitImage.KControl.badq_ton
+  OrbitImage.KControl.badq_of_w
+  OrbitImage.KControl.not_good_unit
+  OrbitImage.KControl.w_of_good
+  OrbitImage.KControl.w_frame
+  OrbitImage.KControl.bad_eq_badq
+  OrbitImage.KControl.bare_law_K
+  OrbitImage.KControl.bare_law_top_K
+  OrbitImage.KControl.bare_law_of_K
+  OrbitImage.KControl.subst_id
+  OrbitImage.KControl.subst_frame_id
+  OrbitImage.KControl.flip_law_K
+  OrbitImage.KControl.try_no_frame_K
+  OrbitImage.KControl.try_no_frame'_K
+  OrbitImage.KControl.cBatonK
+  OrbitImage.KControl.batonK_frame
+  OrbitImage.KControl.baton_law_fails_K
+  OrbitImage.KControl.run_good_or_fire_K
+  OrbitImage.KControl.NoReturnK
+  OrbitImage.KControl.noReturn_of_K
+  OrbitImage.KControl.unit_law_K
+  OrbitImage.KControl.ga_law_K
+  OrbitImage.KControl.stuck_prefix_K
+  OrbitImage.KControl.noReturn_reentry_K
+  OrbitImage.KControl.noReturn_M_K
+  OrbitImage.KControl.noReturn_E_K
+  OrbitImage.KControl.reentryM_law_K
+  OrbitImage.KControl.reentryE_law_K
+  OrbitImage.KControl.reentryM_law_of_K
+  OrbitImage.KControl.noReturn_baton_fails_K
+  OrbitImage.KControl.arg0_kstep
+  OrbitImage.KControl.arg0_krun
+  OrbitImage.KControl.bareg_law_K
+  OrbitImage.KControl.bareg_law_of_K
+  OrbitImage.KControl.ord_app_inv
+  OrbitImage.KControl.ord_app_mk
+  OrbitImage.KControl.tocc_kstep
+  OrbitImage.KControl.ord_kstep
+  OrbitImage.KControl.ord_krun
+  OrbitImage.KControl.order_law_K
+  OrbitImage.KControl.order_law_of_K
+  OrbitImage.KControl.lastOcc_fails_K
+  OrbitImage.KControl.lastOcc_drop_K
+  OrbitImage.KControl.lastOcc_krun_fails
+  OrbitImage.KControl.leaves_ton_congr
+  OrbitImage.KControl.lastOcc_I
+
+-- Goal E, step 1: EndlessBridge (SlotRound.rounds as a pump with (37,34,1); exported junk; the outer frames FrameM / FrameW as hypotheses)
+#audit_clean
+  EndlessBridge.st_eq_pumpLen
+  EndlessBridge.args
+  EndlessBridge.args_on
+  EndlessBridge.endT
+  EndlessBridge.endT_eq
+  EndlessBridge.drop_len_append
+  EndlessBridge.rEnd
+  EndlessBridge.rX
+  EndlessBridge.rL
+  EndlessBridge.round_x
+  EndlessBridge.sL
+  EndlessBridge.search_x
+  EndlessBridge.pump_iter_on
+  EndlessBridge.pump_iter_of_on
+  EndlessBridge.RS
+  EndlessBridge.rF
+  EndlessBridge.stroke
+  EndlessBridge.rounds_pump
+  EndlessBridge.RS'
+  EndlessBridge.rF'
+  EndlessBridge.stroke'
+  EndlessBridge.rounds_pump_lit
+  EndlessBridge.SM
+  EndlessBridge.FrameM
+  EndlessBridge.cycM
+  EndlessBridge.cycM_closed
+  EndlessBridge.cycleM
+  EndlessBridge.tM
+  EndlessBridge.runM
+  EndlessBridge.FrameW
+  EndlessBridge.cycW
+  EndlessBridge.cycleW
+  EndlessBridge.tW
+  EndlessBridge.runW
+
+-- Goal E, Design A law: ProtectedTower (an input held under handles is never extended; no_frameW for every K-free restart program; holds for the head step with the rules of S, K, I)
+#audit_clean
+  ProtectedTower.T3
+  ProtectedTower.wr
+  ProtectedTower.jok
+  ProtectedTower.sub
+  ProtectedTower.wr_app
+  ProtectedTower.jok_app
+  ProtectedTower.jok_mk
+  ProtectedTower.sub_app
+  ProtectedTower.sub_left
+  ProtectedTower.sub_right
+  ProtectedTower.wr_app_false
+  ProtectedTower.step4
+  ProtectedTower.step_inv
+  ProtectedTower.iter_inv
+  ProtectedTower.hd_inv
+  ProtectedTower.no_taller
+  ProtectedTower.noK
+  ProtectedTower.noK_app
+  ProtectedTower.wr_noK
+  ProtectedTower.jok_noK
+  ProtectedTower.sub_noK
+  ProtectedTower.wr_tw
+  ProtectedTower.jok_tw
+  ProtectedTower.sz
+  ProtectedTower.sub_sz
+  ProtectedTower.sz_tw_lt
+  ProtectedTower.sub_tw_self
+  ProtectedTower.sub_app_false
+  ProtectedTower.Ok
+  ProtectedTower.ok_noK
+  ProtectedTower.ok_app
+  ProtectedTower.ok_S
+  ProtectedTower.ok_lead_core
+  ProtectedTower.ok_T3
+  ProtectedTower.ok_Zl
+  ProtectedTower.ok_Zn
+  ProtectedTower.noK_twS
+  ProtectedTower.ok_on
+  ProtectedTower.rs_ok
+  ProtectedTower.no_restart
+  ProtectedTower.sub_refl
+  ProtectedTower.sub_on
+  ProtectedTower.sub_Zl
+  ProtectedTower.sub_RS
+  ProtectedTower.no_frameW_at
+  ProtectedTower.no_frameW
+
+-- Goal E, Design B law: RaceForget (after the last race the run is uniform in the list; designB_parallel for every restart program; fails with the rule of K: exit_K)
+#audit_clean
+  RaceForget.forget_gen_x
+  RaceForget.map_er_lab
+  RaceForget.free_map_lab
+  RaceForget.tm_pst_app
+  RaceForget.exit_parallel
+  RaceForget.hd_rest
+  RaceForget.designB_parallel
+  RaceForget.step_app
+  RaceForget.iter_app
+  RaceForget.iter_on
+  RaceForget.exit_K
+  RaceForget.exit_parallel_fails_K

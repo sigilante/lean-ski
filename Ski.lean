@@ -375,6 +375,10 @@ import Ski.NoDec4
 import Ski.OrbitCouple
 import Ski.OrbitNestS
 import Ski.OrbitClosed
+import Ski.KControl
+import Ski.EndlessBridge
+import Ski.ProtectedTower
+import Ski.RaceForget
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
