@@ -528,6 +528,9 @@ import Ski.OrbitNest
 import Ski.OrbitArith
 import Ski.DupCert
 import Ski.NoDec
+import Ski.NoDec2
+import Ski.NoDec3
+import Ski.NoDec4
 
 /-!
 # The audit manifest — build-enforced
@@ -16159,3 +16162,129 @@ open Ski.Audit
   NoDec.main'
   NoDec.dec_needs_wrapN
   NoDec.wrap_to_dec
+
+-- NoDec2: trailing arguments (Z-free, non-N-headed); an N-head before Z from closed tW (atom model) and the marker with real numbers (c = S, l = 0, 1, 2); V-push law
+#audit_clean
+  NoDec2.Adm
+  NoDec2.ord_noZ
+  NoDec2.ord_ton_noZ
+  NoDec2.ord_init_r
+  NoDec2.start_J_r
+  NoDec2.start_full_r
+  NoDec2.no_dec_trail
+  NoDec2.adm_closed
+  NoDec2.adm_atom
+  NoDec2.no_dec_closed_trail
+  NoDec2.no_dec_atom_trail
+  NoDec2.trun_mid
+  NoDec2.tW
+  NoDec2.A0
+  NoDec2.nhead_witness
+  NoDec2.nhead_before_Z
+  NoDec2.Pb
+  NoDec2.numT
+  NoDec2.marker_l0
+  NoDec2.marker_l1
+  NoDec2.marker_l2
+  NoDec2.vpush
+  NoDec2.vpush_step
+  NoDec2.vpush_run
+  NoDec2.vpush_vfree
+  NoDec2.allV
+  NoDec2.vpush_init
+  NoDec2.vpush_reach
+  NoDec2.vpush_trail_fails
+
+-- NoDec3: real model (code S, numbers on the marker atom P): no closed t brings Z to the head of t Z e_{l+1} with first argument e_l or e_l A, any l, through c-heads and letter calls, up to the first non-S head
+#audit_clean
+  NoDec3.gBp
+  NoDec3.gBp_app_nonZ
+  NoDec3.gBp_app_Zh
+  NoDec3.gBp_ton_nonZ
+  NoDec3.gBp_ton_Zh
+  NoDec3.gBp_first
+  NoDec3.gBp_items
+  NoDec3.gBp_step
+  NoDec3.gBp_noZ
+  NoDec3.sub
+  NoDec3.thdS_sub
+  NoDec3.tstep_sub
+  NoDec3.sub_ton
+  NoDec3.sub_vfree
+  NoDec3.thd_sub
+  NoDec3.thd_not_app
+  NoDec3.thdS_iff
+  NoDec3.occ_numT
+  NoDec3.numT_inj
+  NoDec3.numT_app
+  NoDec3.sub_eq_app
+  NoDec3.sub_jt
+  NoDec3.sub_ne_lt
+  NoDec3.sub_ne_num
+  NoDec3.bad
+  NoDec3.bad_false
+  NoDec3.notbad
+  NoDec3.sub_ne_x0
+  NoDec3.thd_sub_x0
+  NoDec3.thd_sub_ne
+  NoDec3.gB_sub
+  NoDec3.Good
+  NoDec3.Sim
+  NoDec3.occ_thd
+  NoDec3.sub_Zh
+  NoDec3.stop_of_thd
+  NoDec3.sim_step
+  NoDec3.sim_run
+  NoDec3.sim_good
+  NoDec3.thd_vfree'
+  NoDec3.sim_start
+  NoDec3.sub_start
+  NoDec3.real_no_dec_trail
+  NoDec3.real_no_dec
+  NoDec3.real_no_dec_closed_trail
+  NoDec3.real_no_dec_atom_trail
+  NoDec3.real_wrap_l1
+  NoDec3.real_wrap_l2
+
+-- NoDec4: concrete continuation Zc (closed, or without the marker): at the first hand-over to Zc (the generic run's stop at Z) its first argument is neither e_l nor e_l A, any closed t, any l
+#audit_clean
+  NoDec4.rho
+  NoDec4.thdS_rho
+  NoDec4.tstep_rho
+  NoDec4.trun_rho
+  NoDec4.rho_ton
+  NoDec4.rho_noZ
+  NoDec4.rho_vfree
+  NoDec4.rho_numT
+  NoDec4.isM
+  NoDec4.occ_numT_M
+  NoDec4.ne_numT
+  NoDec4.ne_jt
+  NoDec4.occ_vfree_M
+  NoDec4.rs_eq_app
+  NoDec4.rs_jt
+  NoDec4.rs_ne_lt
+  NoDec4.rs_ne_num
+  NoDec4.notbadZ
+  NoDec4.HNB
+  NoDec4.badZ
+  NoDec4.hnb_Z
+  NoDec4.gB_subP
+  NoDec4.GoodP
+  NoDec4.SimP
+  NoDec4.simP_step
+  NoDec4.simP_run
+  NoDec4.simP_good
+  NoDec4.simP_start
+  NoDec4.tstep_app
+  NoDec4.trun_ne_x0
+  NoDec4.generic_badZ_trail
+  NoDec4.generic_args
+  NoDec4.concrete_no_dec_trail
+  NoDec4.concrete_no_dec_noP
+  NoDec4.concrete_no_dec
+  NoDec4.concrete_no_dec_closed_trail
+  NoDec4.concrete_before
+  NoDec4.event_unique
+  NoDec4.generic_hit_l1
+  NoDec4.concrete_goes_on_l1
