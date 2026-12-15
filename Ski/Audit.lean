@@ -524,6 +524,7 @@ import Ski.TwinLaw
 import Ski.PassengerTouch
 import Ski.OrbitAlg
 import Ski.OrbitArith
+import Ski.OrbitPrim
 
 /-!
 # The audit manifest — build-enforced
@@ -15846,3 +15847,96 @@ open Ski.Audit
   OrbitArith.arith09
   OrbitArith.not_affine_instances
   OrbitArith.no_progression_instances
+-- OrbitPrim: unique primitive factorization of certified cycles: words (primitive root by a computable least-period search, existence root_factor/root_primitive, uniqueness eq_of_rep_eq via cyclic periods closed under gcd), rotations (primitive_rotateLeft, root_rotateLeft), certificates (pow_prim, check_prim, pow_inj, prim_unique, drift_prim, cycLen_prim, conj_phases, prim_conj, prim_conj_comm); instances on c21
+#audit_clean
+  OrbitPrim.IsPower
+  OrbitPrim.Primitive
+  OrbitPrim.rep_one
+  OrbitPrim.rep_add
+  OrbitPrim.rep_rep
+  OrbitPrim.getElem?_rep
+  OrbitPrim.take_rep
+  OrbitPrim.take_rep_self
+  OrbitPrim.Per
+  OrbitPrim.per_zero
+  OrbitPrim.per_add
+  OrbitPrim.per_sub
+  OrbitPrim.per_mul
+  OrbitPrim.per_mod
+  OrbitPrim.per_gcd
+  OrbitPrim.per_of_rep
+  OrbitPrim.rep_of_per
+  OrbitPrim.len_eq_of_prim
+  OrbitPrim.eq_of_rep_eq
+  OrbitPrim.firstP
+  OrbitPrim.firstP_spec
+  OrbitPrim.firstP_min
+  OrbitPrim.firstP_ge
+  OrbitPrim.firstP_le
+  OrbitPrim.isPer
+  OrbitPrim.isPer_iff
+  OrbitPrim.per
+  OrbitPrim.root
+  OrbitPrim.wexpo
+  OrbitPrim.per_pos
+  OrbitPrim.per_le
+  OrbitPrim.isPer_len
+  OrbitPrim.per_spec
+  OrbitPrim.per_min
+  OrbitPrim.root_nil
+  OrbitPrim.root_factor
+  OrbitPrim.length_root
+  OrbitPrim.wexpo_pos
+  OrbitPrim.root_primitive
+  OrbitPrim.exists_primitive
+  OrbitPrim.rep_ne_nil
+  OrbitPrim.root_rep
+  OrbitPrim.primitive_iff
+  OrbitPrim.IsRot
+  OrbitPrim.length_rotateLeft
+  OrbitPrim.getElem?_rotateLeft
+  OrbitPrim.rotateLeft_add
+  OrbitPrim.rotateLeft_mul
+  OrbitPrim.rotateLeft_inv
+  OrbitPrim.isRot_symm
+  OrbitPrim.rotateLeft_rep
+  OrbitPrim.primitive_rotateLeft
+  OrbitPrim.root_rotateLeft
+  OrbitPrim.root_isRot
+  OrbitPrim.mcert_ext
+  OrbitPrim.prim
+  OrbitPrim.expo
+  OrbitPrim.prim_data
+  OrbitPrim.phases_prim
+  OrbitPrim.pow_prim
+  OrbitPrim.len_prim
+  OrbitPrim.prim_primitive
+  OrbitPrim.expo_pos
+  OrbitPrim.prim_of_nil
+  OrbitPrim.nil_or_pos
+  OrbitPrim.ph_prim
+  OrbitPrim.phaseOk_prim
+  OrbitPrim.check_prim
+  OrbitPrim.nxt_prim
+  OrbitPrim.phaseLen_prim
+  OrbitPrim.phaseOut_prim
+  OrbitPrim.cnt_prim
+  OrbitPrim.lenK_prim
+  OrbitPrim.nAt_prim
+  OrbitPrim.steps_prim
+  OrbitPrim.zAt_prim
+  OrbitPrim.drift_prim
+  OrbitPrim.cycLen_prim
+  OrbitPrim.pow_inj
+  OrbitPrim.prim_unique
+  OrbitPrim.prim_pow_eq
+  OrbitPrim.conj_phases
+  OrbitPrim.isRot_conj
+  OrbitPrim.prim_conj
+  OrbitPrim.prim_conj_comm
+  OrbitPrim.primitive21
+  OrbitPrim.prim_pow21
+  OrbitPrim.prim_pow21'
+  OrbitPrim.prim_conj21
+  OrbitPrim.instDecidablePrimitive
+  OrbitPrim.instDecidableEqPhase
