@@ -21,16 +21,25 @@ WHICH PREFIXES ARE COVERED.  Exactly the prefixes `f = b σ` with `b` over `x 0`
 by the variable `su`.  The law is false for `f = S S` (`RoutingQ.ce_SS`: there `A` is the SECOND argument of the
 closed term `S S`) and for a closed prefix followed directly by `A` (`RoutingQ.ce_closed`).
 
-CONTROL (step 3).  With the rules of `K` and `I` the law FAILS: `UnitLaw.unit_K` gives a `b` over `x 0` whose
-`krun` on `σ su` reaches `T3 σ` on the handle, and the SKI term `K (K (S S S))` routes outright
-(`routing_fails_K`: `K (K (S S S)) σ su A B` reaches `A B (S A B)` in 4 steps).  So the law is about `S`: it is
-the two-argument horizon, which `K` breaks.
+Not covered: prefixes holding `σ` other than as the last argument, e.g. `S σ`, `S (S S σ)` (there the horizon
+argument fails: `Horizon.third_after_open`); for those, target (L) is neither proved nor refuted.
+
+CONTROL (step 3).  With the rules of `K` and `I` the law FAILS: the closed SKI term `K (K (S S S))` routes
+outright (`routing_fails_K`: `K (K (S S S)) σ su A B` reaches `A B (S A B)` in 4 steps).  So the law is about
+`S`: it is the two-argument horizon, which `K` breaks.  (`UnitLaw.unit_K`, a different statement, the unit
+spec, is also satisfiable with `K`; it brings no new variable to the head and is not a failure of this law.)
+
+STATUS OF THIS LAW.  It is `Horizon.horizon_ne` with the names of the routing question attached, plus the
+variable `x 0` inside `b`.  It answers the letter of target (L), not its substance (next paragraph).
 
 WHAT THE LAW DOES NOT DO (open case 3 of the goal).  It is about the OPEN form: `σ` and `su` are variables,
 and the run stops when one of them reaches the head.  In `UnitProtocol.Spec` they are the closed terms
-`S (tw S k)` and `S (tw P n)`, which the unit may fire, and the protocol itself fires `σ`
-(`UnitProtocol.entry1`).  No reduction from the closed spec to the open form is given, and none can be in
-general: a run of the closed instance that brings `σ` or `su` to the head goes on, while the open run stops.
+`S (tw S (k + 1))` (as used in `round_of_spec`) and `S (tw P n)`, which the unit may fire, and the protocol
+itself fires `σ` (`UnitProtocol.entry1`).  No reduction from the closed spec to the open form is given.  By
+hand (substitution commutes with head steps while the head is `S`), the law bounds the closed run only until
+`σ`, `su` (or `x 0`, itself a firing term in the tower) first reaches the head; so a pure-S solution of `Spec`
+must bring `σ` or `su` to the head of `b σ su A B` first, which `Horizon.horizon_total` already gives.  After
+that the open run stops and the closed run goes on.
 So this law does NOT show that `Spec` has no pure-S solution.  Nothing about universality.
 -/
 

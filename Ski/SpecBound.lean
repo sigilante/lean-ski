@@ -15,10 +15,14 @@ PROVED (pure `S` head steps).  Three shapes of the argument list:
 **`needs_copy`**: if a run from a `P0` term reaches a term with `A` at the head and first argument `B`, then
 that term's last item is an application: `A B …` is never reached while the original `B` is still the last item.
 So in `Spec` the fifth argument must be COPIED (used as a third argument) before it can stand behind the fourth.
+(By hand: `Spec` at `r = []`, with `A`, `B` closed; the transfer from `Hd` on `Term` to `trun` on `Tm` is not in Lean.)
 * `Q`, `q_step`, `q_run`, `start_Q`: the rightmost leaf of the item before `A, B` never changes (it is `x 2`, the
   input atom, from the start `f ⋆ x 2 ⋆ A ⋆ B`).  **`no_SSLAB`**: after at least one step the argument list is
   never `S, L, A, B`: by `UnitLaw.twin_pair` such an `L` would be `β S`, with rightmost leaf `S`.  So the route
   `S S L A B → S A (L A) B → A B (L A B)` with the ORIGINAL `A` and `B` is closed, for every `f`.
+  This needs the input to be an ATOM: a closed pure-S input (as in `Spec`, `su = S (tw P n)`) has rightmost leaf
+  `S`, and the argument fails; with `su = S`, `S S S S A B` steps to `S S (S S) A B` and reaches `A B (S S A B)`.
+  So `no_SSLAB` does not bound `Spec`.
 
 NOT PROVED.  That `A B …` is not reached after `B` has been copied.  That case is the whole difficulty: the
 hand sketch in `notes/P3-E-endless-search.md` (twin pair on `S S q A B`) handles one route there and leaves

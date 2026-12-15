@@ -5,8 +5,10 @@ open Term
 # RoutingQ: the routing question (Goal F), step 0 and the linear invariants
 
 THE QUESTION.  Atoms `σ = x 1`, `su = x 2`, `A = x 3`, `B = x 4`.  Is there a pure-S `b` (it may hold `x 0`) such
-that the head run of `b σ su A B` reaches a term with `A` at the head and first argument `B`?  OPEN.  This module
-fixes the statement and adds invariants; it neither exhibits the term nor proves the law.
+that the head run of `b σ su A B` reaches a term with `A` at the head and first argument `B`?  Answered NO in the open
+form (`σ`, `su` variables) by `RoutingLaw.routing_law_trun`, a corollary of `Horizon.horizon_ne`; with `σ`, `su`
+closed terms that the unit may fire (the form `UnitProtocol.Spec` needs) it is OPEN.  This module fixes the
+statement and adds invariants.
 
 STEP 0 (the hypotheses are needed).
 * `ce_SS`: `S S su A B` reaches `A B (su A B)` in 2 steps: for the prefix `f = S S` the routing succeeds.
@@ -28,8 +30,9 @@ computation is the same for a step in any position, which is not stated here).
 
 WHAT THE INVARIANTS DO NOT DO.  They do not separate `b σ su A B` from `S S M A B` as whole terms when the
 rightmost leaf of `M` is `su` (by hand: `c0 = B`, `c1 = A − B`, `c2 = su − A` for both), and `S S M A B` does
-reach `A B (M A B)`.  So no invariant of this linear family can prove the routing law; an invariant that sees a
-third level of the right spine is needed, and linear maps stop at `ε³ = 0`.
+reach `A B (M A B)`.  So no invariant of this linear family can prove the routing law; an invariant that sees the
+fourth item from the right (`σ`, the coefficient of `ε³`) would be needed, and in this family the S law forces
+`ε³ = 0`.
 -/
 
 namespace RoutingQ
