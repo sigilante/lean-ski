@@ -543,6 +543,7 @@ import Ski.EndlessBridge
 import Ski.ProtectedTower
 import Ski.RaceForget
 import Ski.FreeInput
+import Ski.UnitLaw
 
 /-!
 # The audit manifest — build-enforced
@@ -17118,3 +17119,22 @@ open Ski.Audit
   FreeInput.free_exit
   FreeInput.grow
   FreeInput.free_not_jok
+
+-- Goal E, the unit: UnitLaw (UnitSpec; unit_K: the unit exists with the rules of K and I; slot_rb; neighbour_fails_K; the law for S is OPEN)
+#audit_clean
+  UnitLaw.xr
+  UnitLaw.sg
+  UnitLaw.su
+  UnitLaw.X
+  UnitLaw.T3
+  UnitLaw.only0
+  UnitLaw.UnitSpec
+  UnitLaw.E1
+  UnitLaw.E2
+  UnitLaw.tK
+  UnitLaw.aK
+  UnitLaw.tK_run
+  UnitLaw.aK_run
+  UnitLaw.unit_K
+  UnitLaw.slot_rb
+  UnitLaw.neighbour_fails_K

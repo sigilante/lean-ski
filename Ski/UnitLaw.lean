@@ -1,0 +1,94 @@
+import Ski.KControl
+import Ski.TwinLaw
+open Term
+
+/-!
+# UnitLaw: the unit of a driver tower, stated; its control; what is and is not proved (Goal E, after the Poet)
+
+THE QUESTION.  A driver made of identical units `u[u[u[…]]]` needs a term `t` (the unit, with the rest `x` of the
+tower inside it) such that, on the count item `σ = S T` and the input item `su = S U`:
+(1) the head run of `t σ su` reaches `T3 σ` at the head with first argument a handle `su a` (the made tower with
+    one more unit, fired on the input with slot `a`; this is the start of `SlotLaw.slot_law`), and
+(2) the slot, called on any further argument `X`, reaches `x` at the head on the next count item `S (T3 σ)` and
+    then `su`: the next unit, the next count, the same input.
+`UnitSpec run t` says exactly this for the open run `run`, with `x`, `σ`, `su`, `X` the variables `x 0 … x 3`
+(so the runs are uniform in the count, the input and the junk; `t` mentions only `x 0`).
+
+PROVED.
+* `unit_K`: **with the rules of `K` and `I` the unit exists**: `UnitSpec krun tK` for
+  `tK = S (K (S E1 E2)) T3`, `E1 = S (K S) (S (K S) K)`, `E2 = S (K (S (K K))) (S (K x) S)`; run (1) takes 10
+  steps and ends at `T3 σ (su a)` with `a = E2 (T3 σ) su`; run (2) takes 7 steps and ends at `x (S (T3 σ)) su`.
+  The witness uses `K` three ways: it drops the old count `σ`, it drops the junk `X`, and it puts `S c` next to `x`
+  (`K x c (S c) → x (S c)`).
+* `slot_rb` (pure `S`, from `TwinLaw.trk_left`): in a head run from `t σ su`, as long as the input item is
+  tracked (`TwinLaw.Trk`: it still stands below the third place of every redex fired), the item just before it is built over `σ` on the right
+  (`b_n (… (b_1 σ))`).  So whatever the first step that uses `su` wraps around it is built over the OLD count.
+* `neighbour_fails_K`: the left-neighbour law fails with the rule of `K`:
+  `S (K A) S c → K A c (S c) → A (S c)`: the born item `S c` has lost its twin `c`.
+
+NOT PROVED: THE UNIT LAW FOR `S`.  The statement
+    `∀ t, pure-S t → ¬ UnitSpec trun t`
+is OPEN.  It is neither proved nor refuted here.  It is the indicative form of the obstruction: it is satisfiable
+with `K` (`unit_K`), so if it holds for `S` it is a statement about `S`, not about head reduction.
+What is known for `S`, by hand: every route tried asks for the two wraps `S c'` (function position) and `x c'` of
+one item, or leaves junk between the next count and the input; `slot_rb` is the law behind the second.
+The junk can be accepted instead: a unit taking `m` junk arguments between count and input (`UnitSpec` is the
+case `m = 0`).  Neither the law for `m = 0` nor a unit for some `m ≥ 1` is established.
+Nothing about universality.
+-/
+
+namespace UnitLaw
+open StallLaw (Tm trun tstep thdS ton targs)
+open OrbitImage.KControl (krun)
+
+local infixl:100 " ⋆ " => Tm.app
+
+/-- The rest of the driver tower. -/
+def xr : Tm := .x 0
+/-- The count item `σ = S T`. -/
+def sg : Tm := .x 1
+/-- The input item `su = S U`. -/
+def su : Tm := .x 2
+/-- Any further argument of the slot. -/
+def X : Tm := .x 3
+def T3 : Tm := .S ⋆ (.S ⋆ (.S ⋆ .S))
+
+/-- Only the variable `x 0` occurs. -/
+def only0 : Tm → Bool
+  | .x i => decide (i = 0)
+  | .app f a => only0 f && only0 a
+  | _ => true
+
+/-- **The unit, specified** for an open head run `run`. -/
+def UnitSpec (run : Nat → Tm → Option Tm) (t : Tm) : Prop :=
+  only0 t = true ∧ ∃ (n m : Nat) (a : Tm) (R R' : List Tm),
+    run n (t ⋆ sg ⋆ su) = some (ton (T3 ⋆ sg) (su ⋆ a :: R)) ∧
+    run m (a ⋆ X) = some (ton xr (.S ⋆ (T3 ⋆ sg) :: su :: R'))
+
+def E1 : Tm := .S ⋆ (.K ⋆ .S) ⋆ (.S ⋆ (.K ⋆ .S) ⋆ .K)
+def E2 : Tm := .S ⋆ (.K ⋆ (.S ⋆ (.K ⋆ .K))) ⋆ (.S ⋆ (.K ⋆ xr) ⋆ .S)
+/-- The unit with `K`. -/
+def tK : Tm := .S ⋆ (.K ⋆ (.S ⋆ E1 ⋆ E2)) ⋆ T3
+/-- Its slot. -/
+def aK : Tm := E2 ⋆ (T3 ⋆ sg) ⋆ su
+
+theorem tK_run : krun 10 (tK ⋆ sg ⋆ su) = some (T3 ⋆ sg ⋆ (su ⋆ aK)) := by decide
+theorem aK_run : krun 7 (aK ⋆ X) = some (xr ⋆ (.S ⋆ (T3 ⋆ sg)) ⋆ su) := by decide
+
+/-- **Control: with the rules of `K` and `I` the unit exists.** -/
+theorem unit_K : UnitSpec krun tK :=
+  ⟨by decide, 10, 7, aK, [], [], tK_run, aK_run⟩
+
+/-- **The slot is built over the old count** (pure `S`): while the input item of `t σ su` is tracked, the item
+just before it is built over `σ` on the right.  (`Trk`: the item is below the third place at every step.) -/
+theorem slot_rb (t : Tm) {u : Tm} {j' : Nat}
+    (k : TwinLaw.Trk (t ⋆ sg ⋆ su) ((targs t).length + 1) u j') :
+    ∃ L', (targs u)[j' - 1]? = some L' ∧ TwinLaw.RB sg L' := by
+  refine TwinLaw.trk_left k (by omega) sg ?_
+  show (targs t ++ [sg] ++ [su])[(targs t).length + 1 - 1]? = some sg
+  simp
+
+/-- **The left-neighbour law fails with the rule of `K`**: the born item `S c` loses its twin. -/
+theorem neighbour_fails_K (A c : Tm) : krun 2 (.S ⋆ (.K ⋆ A) ⋆ .S ⋆ c) = some (A ⋆ (.S ⋆ c)) := rfl
+
+end UnitLaw
