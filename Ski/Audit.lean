@@ -16050,7 +16050,7 @@ open Ski.Audit
   OrbitImage.OrbitLaw.two_slot_not_genuine
   OrbitImage.OrbitLaw.cblock_ctxs_not_genuine
 
--- OrbitCouple (Goal C): frozen arguments under an SS[·] driver (Good, frozen_args, frozen_block); outcome (i) for the class HeadSS with live members c15, c39 (headSS_not_genuine, c15_class); count law and spectator tail (nvs_tstep, nvs_trun, trun_inside, spectator, deep_slot_inert, cblock_third_slot)
+-- OrbitCouple (Goal C): frozen arguments under an SS[·] driver (Good, frozen_args, frozen_block); outcome (i) for the class HeadSS with live members c15, c39 (headSS_not_genuine, c15_class); count law and spectator tail (nvs_tstep, nvs_trun, trun_inside, spectator, deep_slot_inert, cblock_third_slot); the three-slot breed (two_items, breed_third_slot) and outcome (i) for the class Breed3 with the checked member c3 (breed3_not_genuine, c3_class)
 #audit_clean
   OrbitImage.OrbitCouple.ton_append
   OrbitImage.OrbitCouple.thdS_ton
@@ -16108,3 +16108,23 @@ open Ski.Audit
   OrbitImage.OrbitCouple.split_marker
   OrbitImage.OrbitCouple.deep_slot_inert
   OrbitImage.OrbitCouple.cblock_third_slot
+  OrbitImage.OrbitCouple.tvh
+  OrbitImage.OrbitCouple.thdS_of_tvh
+  OrbitImage.OrbitCouple.hasVar_of_tvh
+  OrbitImage.OrbitCouple.occ_of_closed
+  OrbitImage.OrbitCouple.hasVar_cl
+  OrbitImage.OrbitCouple.closed_tstep
+  OrbitImage.OrbitCouple.shape_of_stuck
+  OrbitImage.OrbitCouple.two_items
+  OrbitImage.OrbitCouple.marker_end
+  OrbitImage.OrbitCouple.breed_prefix
+  OrbitImage.OrbitCouple.breed_prefix4
+  OrbitImage.OrbitCouple.breed_third_slot
+  OrbitImage.OrbitCouple.Breed3
+  OrbitImage.OrbitCouple.breed3_not_genuine
+  OrbitImage.OrbitCouple.c3
+  OrbitImage.OrbitCouple.t3
+  OrbitImage.OrbitCouple.check3
+  OrbitImage.OrbitCouple.breed3_c3
+  OrbitImage.OrbitCouple.live_c3
+  OrbitImage.OrbitCouple.c3_class

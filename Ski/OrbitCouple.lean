@@ -6,7 +6,7 @@ open Term
 
 Goal C of the orbit-image program ("coupling in pure S: build it or bound it").  NO genuinely coupled checked
 certificate is constructed here.  This module proves two laws about the open head run that explain why the three
-planned designs fail, and from the first law an outcome-(i) result for an explicit, inhabited class.
+planned designs fail, and from them outcome-(i) results for two explicit, inhabited classes (`HeadSS`, `Breed3`).
 
 SETTING.  `KCert`, `check`, `PhaseOk` are those of `Ski/MultiCounter.lean`; `GenuineCoupled`, `GenuineCoupledAt`,
 `NonDeg`, `occ`, `hasVar` those of `Ski/OrbitImage.lean`; `Live` that of `Ski/OrbitLaw.lean`.  The open head run
@@ -45,21 +45,31 @@ LAW 2 (count law and spectator tail; any contexts).
   arguments.
 * `cblock_third_slot`: with `CBlock`'s driver context `S (S [·]) S` on slot 0 (`rd 0 = 1`, `wr 0 = 0`), a template `g Y H post…` (slot 2 directly
   after the written slot `Y`, `Y` unopened) never passes the block test, whatever the other data.
+* `two_items`: an open head run from `C i1 i2 H l…`, with `C` closed and `i1`, `i2` variable-headed and free of
+  `x j`, ends at `pre H l'…` with `pre` free of `x j` (either the closed part only merges the two items, or it
+  inserts a third variable-carrying argument and `trun_inside` applies).
+* `breed_third_slot`: slots 0 (driver) and 1 of context `SS[·]`, template `g Y W H post…` with ANY closed constant
+  `W`, `Y` read one layer deep: a passing block test forces `wr 2 = rd 2`.
+* OUTCOME (i), second class: `breed3_not_genuine : Breed3 c → ¬ GenuineCoupled c t` (any `t`).  `Breed3 c`: at
+  least three slots, slots 0 and 1 of context `SS[·]`, and at every phase the driver is slot 0, the template is
+  `g Y W H post…` (any closed `W`, no slot variable in `post`) and `rd 1 = 1`.  Member: `c3` on `t3 = B B S B`
+  (`check3`, kernel-checked; `breed3_c3`), with the driver and the third slot live (`live_c3`); `c3_class`.
 
 WHAT THE LAWS SAY ABOUT THE THREE DESIGNS (see `notes/P3-B-image.md`, Goal C; [L] = proved here, [H] = hand
 argument, not proved in Lean).
 1. Breed from `c15` (contexts `[D, D]`, template `g Y W`, hole `W`): [L] impossible for every `W`
    (`headSS_not_genuine`); the failing step is the first one, `S S g' Y W → S Y (g' Y) W`, which freezes `g' Y`.
-   With a third slot behind `W` (template `g Y W H Z`): [L] `H` is inert whenever the prefix `S S g' Y W`
-   reaches three variable-carrying arguments within the block (`deep_slot_inert`); [H] in the remaining case (count two, `Y` read one layer) every
-   occurrence of `g'` is frozen; a search over `W` of at most 12 atoms found nothing.
+   With a third slot behind `W` (template `g Y W H post…`) and `Y` read one layer deep: [L] impossible for every
+   `W` (`breed3_not_genuine`); the failing step is `S i1 i2 H → i1 H (i2 H)`, the only way `H` is ever read, which
+   hands `H` over unchanged to a variable-headed item.  Not proved: the same template with `Y` read two or more
+   layers deep (a search over `W` of at most 12 atoms found nothing there).
 2. Mold `M` in the template and 3. shared context `Δ`: [H] plus bounded searches (0 hits); only the `CBlock`
    instance of design 3 is [L] (`cblock_third_slot`).
 
 NOT CLAIMED.  No impossibility for `KCert` certificates in general: a driver with another context, a driver that
-is not at the head of its template, or a slot at argument three or later of a `HeadSS`-like template whose prefix
-keeps count two are not covered.  Nothing orbit-level, nothing about universality, census classes or
-decidability.  The searches are evidence, not proofs.
+is not at the head of its template, a slot at argument three or later of a `HeadSS`-like template outside
+`Breed3`, and multi-phase mixtures of the two classes are not covered.  Nothing orbit-level, nothing about
+universality, census classes or decidability.  The searches are evidence, not proofs.
 -/
 
 namespace OrbitImage.OrbitCouple
@@ -757,5 +767,339 @@ theorem cblock_third_slot (c : KCert) (p : Phase) {post : List Tm}
     show 0 + b1 (hasVar (sw c p 1)) ≤ 1
     have := b1_le (hasVar (sw c p 1)); omega
   omega
+
+
+/-! ## The breed of `c15` with a third slot behind the constant (template `g Y W H …`)
+
+Here the prefix `S S g' Y W` of the block start has only two variable-carrying arguments, so `spectator` does not
+apply at once.  After four steps the prefix is `W N P` (`N = g' Y W`, `P = Y' W N`): a closed term applied to two
+variable-headed items.  From there either the closed part inserts a third variable-carrying argument (and the tail
+is a spectator), or it only merges the two items (`S a i1 i2 → a i2 (i1 i2)`), keeping them variable-headed, until
+`S i1 i2 H … → i1 H (i2 H) …`, where the run stops with `H` unchanged. -/
+
+/-- The head is a variable. -/
+def tvh : Tm → Bool
+  | .x _ => true
+  | .app f _ => tvh f
+  | _ => false
+
+theorem thdS_of_tvh : ∀ {t : Tm}, tvh t = true → thdS t = false
+  | .x _, _ => rfl
+  | .app f _, h => thdS_of_tvh (t := f) h
+  | .S, h | .K, h | .I, h => by cases h
+
+theorem hasVar_of_tvh : ∀ {t : Tm}, tvh t = true → hasVar t = true
+  | .x _, _ => rfl
+  | .app f a, h => by
+    show (hasVar f || hasVar a) = true
+    rw [hasVar_of_tvh (t := f) h]; rfl
+  | .S, h | .K, h | .I, h => by cases h
+
+theorem occ_of_closed (j : Nat) : ∀ {t : Tm}, hasVar t = false → occ j t = false
+  | .app f a, h => by
+    have h' : (hasVar f || hasVar a) = false := h
+    have hf : hasVar f = false := by revert h'; cases hasVar f <;> cases hasVar a <;> decide
+    have ha : hasVar a = false := by revert h'; cases hasVar f <;> cases hasVar a <;> decide
+    show (occ j f || occ j a) = false
+    rw [occ_of_closed j hf, occ_of_closed j ha]; rfl
+  | .S, _ | .K, _ | .I, _ => rfl
+  | .x _, h => by cases h
+
+theorem hasVar_cl : ∀ t : Term, hasVar (cl t) = false
+  | .S | .K | .I => rfl
+  | .app f a => by
+    show (hasVar (cl f) || hasVar (cl a)) = false
+    rw [hasVar_cl f, hasVar_cl a]; rfl
+
+/-- A head step of a closed term gives a closed term. -/
+theorem closed_tstep : ∀ {t t' : Tm}, tstep t = some t' → hasVar t = false → hasVar t' = false
+  | .app f a, t', h, hc => by
+    have hc' : (hasVar f || hasVar a) = false := hc
+    have cf : hasVar f = false := by revert hc'; cases hasVar f <;> cases hasVar a <;> decide
+    have ca : hasVar a = false := by revert hc'; cases hasVar f <;> cases hasVar a <;> decide
+    rw [MultiCounter.tstep_app] at h
+    cases hf : tstep f with
+    | some f' =>
+      rw [hf] at h; simp only [Option.some.injEq] at h; subst h
+      show (hasVar f' || hasVar a) = false
+      rw [closed_tstep hf cf, ca]; rfl
+    | none =>
+      rw [hf] at h
+      match f, h, cf with
+      | .app (.app .S y) z, h, cf =>
+        simp only [Option.some.injEq] at h; subst h
+        have cf' : (hasVar y || hasVar z) = false := cf
+        show ((hasVar y || hasVar a) || (hasVar z || hasVar a)) = false
+        rw [ca]
+        revert cf'; cases hasVar y <;> cases hasVar z <;> decide
+      | .S, h, _ | .K, h, _ | .I, h, _ | .x _, h, _ => simp at h
+      | .app .S _, h, _ | .app .K _, h, _ | .app .I _, h, _ | .app (.x _) _, h, _ => simp at h
+      | .app (.app .K _) _, h, _ | .app (.app .I _) _, h, _ | .app (.app (.x _) _) _, h, _ => simp at h
+      | .app (.app (.app _ _) _) _, h, _ => simp at h
+  | .S, _, h, _ | .K, _, h, _ | .I, _, h, _ | .x _, _, h, _ => by simp [tstep] at h
+
+/-- A term with head `S` and no head step is `S`, `S a` or `S a b`. -/
+theorem shape_of_stuck : ∀ {C : Tm}, thdS C = true → tstep C = none →
+    C = .S ∨ (∃ a, C = .app .S a) ∨ ∃ a b, C = .app (.app .S a) b
+  | .S, _, _ => Or.inl rfl
+  | .app .S a, _, _ => Or.inr (Or.inl ⟨a, rfl⟩)
+  | .app (.app .S a) b, _, _ => Or.inr (Or.inr ⟨a, b, rfl⟩)
+  | .app (.app (.app f q) y) z, hs, ht => by
+    exfalso
+    obtain ⟨u', hu⟩ := tstep_of_nargs (u := .app (.app (.app f q) y) z) hs
+      (by show 3 ≤ nargs f + 1 + 1 + 1; omega)
+    rw [hu] at ht; cases ht
+  | .K, hs, _ | .I, hs, _ | .x _, hs, _ => by cases hs
+  | .app .K _, hs, _ | .app .I _, hs, _ | .app (.x _) _, hs, _ => by cases hs
+  | .app (.app .K _) _, hs, _ | .app (.app .I _) _, hs, _ | .app (.app (.x _) _) _, hs, _ => by cases hs
+
+/-- **Two variable-headed items behind a closed term.**  An open head run from `C i1 i2 H l…`, with `C` closed
+and `i1`, `i2` variable-headed and free of `x j`, ends at `pre H l'…` with `pre` free of `x j`: the entry `H` is
+never changed. -/
+theorem two_items (j : Nat) (H : Tm) (l : List Tm) : ∀ (n : Nat) (C i1 i2 E : Tm), hasVar C = false →
+    tvh i1 = true → tvh i2 = true → occ j i1 = false → occ j i2 = false →
+    trun n (ton (.app (.app C i1) i2) (H :: l)) = some E →
+    ∃ pre l', E = ton pre (H :: l') ∧ occ j pre = false
+  | 0, C, i1, i2, E, hC, _, _, o1, o2, h => by
+    simp only [trun, Option.some.injEq] at h
+    refine ⟨_, l, h.symm, ?_⟩
+    show (occ j C || occ j i1 || occ j i2) = false
+    rw [occ_of_closed j hC, o1, o2]; rfl
+  | n + 1, C, i1, i2, E, hC, v1, v2, o1, o2, h => by
+    cases hs : thdS C with
+    | false =>
+      have hs2 : thdS (ton (.app (.app C i1) i2) (H :: l)) = false := by rw [thdS_ton]; exact hs
+      simp [trun, hs2] at h
+    | true =>
+      have hs2 : thdS (ton (.app (.app C i1) i2) (H :: l)) = true := by rw [thdS_ton]; exact hs
+      cases hC1 : tstep C with
+      | some C' =>
+        have st : tstep (ton (.app (.app C i1) i2) (H :: l)) = some (ton (.app (.app C' i1) i2) (H :: l)) :=
+          tstep_ton (tstep_ton hC1 [i1, i2]) (H :: l)
+        simp only [trun, hs2, st, if_true, Option.bind_some] at h
+        exact two_items j H l n C' i1 i2 E (closed_tstep hC1 hC) v1 v2 o1 o2 h
+      | none =>
+        rcases shape_of_stuck hs hC1 with rfl | ⟨a, rfl⟩ | ⟨a, b, rfl⟩
+        · have st : tstep (ton (.app (.app .S i1) i2) (H :: l)) =
+              some (ton (.app (.app i1 H) (.app i2 H)) l) :=
+            tstep_ton (t := .app (.app (.app .S i1) i2) H) rfl l
+          simp only [trun, hs2, st, if_true, Option.bind_some] at h
+          cases n with
+          | zero =>
+            simp only [trun, Option.some.injEq] at h
+            exact ⟨i1, .app i2 H :: l, h.symm, o1⟩
+          | succ k =>
+            have hv : thdS (ton (.app (.app i1 H) (.app i2 H)) l) = false := by
+              rw [thdS_ton]; exact thdS_of_tvh v1
+            simp [trun, hv] at h
+        · have st : tstep (ton (.app (.app (.app .S a) i1) i2) (H :: l)) =
+              some (ton (.app (.app a i2) (.app i1 i2)) (H :: l)) := tstep_ton rfl (H :: l)
+          simp only [trun, hs2, st, if_true, Option.bind_some] at h
+          refine two_items j H l n a i2 (.app i1 i2) E hC v2 v1 o2 ?_ h
+          show (occ j i1 || occ j i2) = false
+          rw [o1, o2]; rfl
+        · have hC' : (hasVar a || hasVar b) = false := hC
+          have ca : hasVar a = false := by revert hC'; cases hasVar a <;> cases hasVar b <;> decide
+          have cb : hasVar b = false := by revert hC'; cases hasVar a <;> cases hasVar b <;> decide
+          have st : tstep (ton (.app (.app (.app (.app .S a) b) i1) i2) (H :: l)) =
+              some (ton (.app (.app (.app a i1) (.app b i1)) i2) (H :: l)) :=
+            tstep_ton (tstep_ton (t := .app (.app (.app .S a) b) i1) rfl [i2]) (H :: l)
+          simp only [trun, hs2, st, if_true, Option.bind_some] at h
+          have e : nvs (.app (.app (.app a i1) (.app b i1)) i2) =
+              nvs a + b1 (hasVar i1) + b1 (hasVar b || hasVar i1) + b1 (hasVar i2) := rfl
+          have hc3 : 3 ≤ nvs (.app (.app (.app a i1) (.app b i1)) i2) := by
+            rw [e, hasVar_of_tvh v1, hasVar_of_tvh v2, Bool.or_true]
+            show 3 ≤ nvs a + 1 + 1 + 1
+            omega
+          obtain ⟨m, u', hm, he⟩ := trun_inside (H :: l) hc3 h
+          refine ⟨u', l, he, ?_⟩
+          cases hq : occ j u' with
+          | false => rfl
+          | true =>
+            have h0 := occ_trun j hm hq
+            have h1 : occ j (.app (.app (.app a i1) (.app b i1)) i2) = false := by
+              show ((occ j a || occ j i1) || (occ j b || occ j i1) || occ j i2) = false
+              rw [occ_of_closed j ca, occ_of_closed j cb, o1, o2]; rfl
+            rw [h1] at h0; cases h0
+
+/-- If the block end is `pre (H at read depth) l'…` with `pre` free of the slot, the slot is written as read. -/
+theorem marker_end (c : KCert) (p : Phase) {u0 h pre : Tm} {post l' : List Tm}
+    (htop : p.top = ton u0 (h :: post)) (j : Nat) (hj : j < c.k) (hn : NonDeg (c.cx j))
+    (hou : occ j u0 = false) (hok : occ c.k u0 = false) (hoh : occ j h = true)
+    (hE : c.blockEnd p = ton pre (subst (sr c p) h :: l')) (hpre : occ j pre = false) :
+    p.wrAt j = p.rdAt j := by
+  have e2 : c.blockEnd p =
+      ton (subst (sw c p) u0) (subst (sw c p) h :: (post.map (subst (sw c p)) ++ p.push)) := by
+    show ton (subst (sw c p) p.top) p.push = _
+    rw [htop, MultiCounter.subst_ton, ton_append]; rfl
+  rw [e2] at hE
+  have ht := congrArg targs hE
+  rw [targs_ton, targs_ton] at ht
+  have fU' : occ j (subst (sw c p) u0) = false :=
+    occ_subK_free c.k _ _ _ j hj u0 hou (Or.inr hok)
+  have oH : occ j (subst (sr c p) h) = true :=
+    occ_subst_of j _ h j hoh (by
+      simp only [sr, subK, if_pos hj]
+      exact occ_itrT j _ _ hn.1 (by simp [occ]) _)
+  have oH' : occ j (subst (sw c p) h) = true :=
+    occ_subst_of j _ h j hoh (by
+      simp only [sw, subK, if_pos hj]
+      exact occ_itrT j _ _ hn.1 (by simp [occ]) _)
+  obtain ⟨_, e4⟩ := split_marker (occ j) _ _ _ _ _ _ (targs_free j _ fU') (targs_free j _ hpre) oH' oH ht
+  have key := subst_eq_occ h e4 hoh
+  simp only [sw, sr, subK, if_pos hj] at key
+  exact itrT_inj hn _ _ _ key
+
+/-- The first four steps of the block of the breed: `S S g' (S S Y') W → W N P`. -/
+theorem breed_prefix (W : Tm) : ∀ k, k < 4 → ∃ u,
+    trun k (.app (.app (.app (.app .S .S) (.x 0)) (.app (.app .S .S) (.x 1))) W) = some u ∧ thdS u = true
+  | 0, _ => ⟨_, rfl, rfl⟩
+  | 1, _ => ⟨_, rfl, rfl⟩
+  | 2, _ => ⟨_, rfl, rfl⟩
+  | 3, _ => ⟨_, rfl, rfl⟩
+  | k + 4, h => absurd h (by omega)
+
+theorem breed_prefix4 (W : Tm) :
+    trun 4 (.app (.app (.app (.app .S .S) (.x 0)) (.app (.app .S .S) (.x 1))) W) =
+      some (.app (.app W (.app (.app (.x 0) (.app (.app .S .S) (.x 1))) W))
+        (.app (.app (.x 1) W) (.app (.app (.x 0) (.app (.app .S .S) (.x 1))) W))) := rfl
+
+/-- **The breed of `c15` with a third slot behind the constant.**  For slots 0 (driver) and 1 of context `SS[·]`,
+a template `g Y W H post…` with ANY closed constant `W`, and `Y` read one layer deep: a passing block test forces
+`wr 2 = rd 2`. -/
+theorem breed_third_slot (c : KCert) (p : Phase) (W : Term) {post : List Tm}
+    (htop : p.top = ton (.app (.app (.app (.x 0) (.x 1)) (cl W)) (.x 2)) post) (hk : 2 < c.k)
+    (hc0 : c.cx 0 = Ex15.D) (hc1 : c.cx 1 = Ex15.D) (hn : NonDeg (c.cx 2))
+    (hr0 : p.rdAt 0 = 1) (hw0 : p.wrAt 0 = 0) (hr1 : p.rdAt 1 = 1)
+    (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p)) : p.wrAt 2 = p.rdAt 2 := by
+  have hk0 : 0 < c.k := by omega
+  have hk1 : 1 < c.k := by omega
+  have htop' : p.top = ton (.app (.app (.x 0) (.x 1)) (cl W)) (.x 2 :: post) := htop
+  have a0 : sr c p 0 = .app (.app .S .S) (.x 0) := by
+    simp only [sr, subK, if_pos hk0, hr0, hc0]; rfl
+  have a1 : sr c p 1 = .app (.app .S .S) (.x 1) := by
+    simp only [sr, subK, if_pos hk1, hr1, hc1]; rfl
+  have e1 : c.blockStart p = ton (.app (.app (.app (.app .S .S) (.x 0)) (.app (.app .S .S) (.x 1))) (cl W))
+      (subst (sr c p) (.x 2) :: post.map (subst (sr c p))) := by
+    show subst (sr c p) p.top = _
+    rw [htop', MultiCounter.subst_ton]
+    show ton (.app (.app (sr c p 0) (sr c p 1)) (subst (sr c p) (cl W))) _ = _
+    rw [a0, a1, MultiCounter.subst_cl]; rfl
+  have hok : occ c.k (.app (.app (.x 0) (.x 1)) (cl W)) = false := by
+    show ((decide (0 = c.k) || decide (1 = c.k)) || occ c.k (cl W)) = false
+    rw [decide_eq_false (Nat.ne_of_lt hk0), decide_eq_false (Nat.ne_of_lt hk1), occ_cl]; rfl
+  have hou : occ 2 (.app (.app (.x 0) (.x 1)) (cl W)) = false := by
+    show ((decide (0 = 2) || decide (1 = 2)) || occ 2 (cl W)) = false
+    rw [occ_cl]; rfl
+  rw [e1] at hb
+  have key : ∃ pre l', c.blockEnd p = ton pre (subst (sr c p) (.x 2) :: l') ∧ occ 2 pre = false := by
+    rcases Nat.lt_or_ge p.blockLen 4 with hlt | hge
+    · exfalso
+      obtain ⟨u, hu, hsu⟩ := breed_prefix (cl W) _ hlt
+      rw [trun_ton _ hu] at hb
+      injection hb with hb
+      have e2 : c.blockEnd p = ton (.app (.app (sw c p 0) (sw c p 1)) (subst (sw c p) (cl W)))
+          (subst (sw c p) (.x 2) :: (post.map (subst (sw c p)) ++ p.push)) := by
+        show ton (subst (sw c p) p.top) p.push = _
+        rw [htop', MultiCounter.subst_ton, ton_append]; rfl
+      have hh := congrArg thdS hb
+      rw [thdS_ton, hsu] at hh
+      have b0 : sw c p 0 = .x 0 := by simp only [sw, subK, if_pos hk0, hw0]; rfl
+      have hd0 : thdS (c.blockEnd p) = thdS (sw c p 0) := by rw [e2, thdS_ton]; rfl
+      rw [hd0, b0] at hh
+      exact Bool.noConfusion (show true = false from hh)
+    · obtain ⟨n, hn4⟩ : ∃ n, p.blockLen = 4 + n := ⟨p.blockLen - 4, by omega⟩
+      rw [hn4, trun_add, trun_ton _ (breed_prefix4 (cl W)), Option.bind_some] at hb
+      obtain ⟨pre, l', hE, hp⟩ := two_items 2 _ _ n _ _ _ _ (hasVar_cl W) rfl rfl
+        (by show ((decide (0 = 2) || (false || decide (1 = 2))) || occ 2 (cl W)) = false
+            rw [occ_cl]; rfl)
+        (by show ((decide (1 = 2) || occ 2 (cl W)) ||
+              ((decide (0 = 2) || (false || decide (1 = 2))) || occ 2 (cl W))) = false
+            rw [occ_cl]; rfl) hb
+      exact ⟨pre, l', hE, hp⟩
+  obtain ⟨pre, l', hE, hp⟩ := key
+  exact marker_end c p htop' 2 hk hn hou hok rfl hE hp
+
+/-! ## Outcome (i) for the three-slot breed -/
+
+/-- The class `Breed3`: slots 0 and 1 have context `SS[·]`; at every phase the driver is slot 0, the template is
+`g Y W H post…` (some closed constant `W`; slots 0, 1, 2 bare; no slot variable in `post`), and the block reads `Y`
+one layer deep. -/
+def Breed3 (c : KCert) : Prop :=
+  2 < c.k ∧ c.cx 0 = Ex15.D ∧ c.cx 1 = Ex15.D ∧
+  ∀ i, (c.ph i).drv = 0 ∧ (c.ph i).rdAt 1 = 1 ∧
+    ∃ (W : Term) (post : List Tm),
+      (c.ph i).top = ton (.app (.app (.app (.x 0) (.x 1)) (cl W)) (.x 2)) post ∧
+      ∀ a ∈ post, ∀ j, j < c.k → occ j a = false
+
+/-- **Outcome (i), class `Breed3`**: no `Breed3` certificate, on any term, is genuinely coupled: slot 1 is frozen
+(`frozen_block`) and slot 2 is inert (`breed_third_slot`), for every constant `W`. -/
+theorem breed3_not_genuine (c : KCert) (t : Term) (hB : Breed3 c) : ¬ GenuineCoupled c t := by
+  intro ⟨hc, i, j, hj, hg⟩
+  obtain ⟨hk, hc0, hc1, hall⟩ := hB
+  obtain ⟨hjd, hw, ho, hn, _, _⟩ := (genuineCoupledAt_iff c hc i j hj).1 hg
+  obtain ⟨hdrv, hr1, W, post, htop, hpost⟩ := hall (i + 1)
+  obtain ⟨hd, hb, hrd, hwd, _⟩ := c.phaseOk_all hc (i + 1)
+  have hrd0 := hrd
+  have hwd0 := hwd
+  rw [hdrv] at hjd hrd0 hwd0
+  have e : (c.ph (i + 1)).wrAt j = (c.ph (i + 1)).rdAt j := by
+    rw [htop] at ho
+    rcases occ_ton_inv j post _ ho with h1 | ⟨a, ha, h2⟩
+    · have h1' : (((decide (0 = j) || decide (1 = j)) || occ j (cl W)) || decide (2 = j)) = true := h1
+      rw [occ_cl, Bool.or_false, decide_eq_false (fun h => hjd h.symm), Bool.false_or] at h1'
+      by_cases h1j : 1 = j
+      · subst h1j
+        have htop2 : (c.ph (i + 1)).top =
+            ton (.app (.app (.x (c.ph (i + 1)).drv) (.x 1)) (cl W)) (.x 2 :: post) := by
+          rw [hdrv]; exact htop
+        obtain ⟨f1, _⟩ := frozen_block c (c.ph (i + 1)) htop2 hd (by rw [hdrv]; exact hc0) hrd hwd
+          (by rw [hdrv]; rfl) (occ_cl _ W)
+          (fun a ha => by
+            cases ha with
+            | head => rw [hdrv]; rfl
+            | tail _ h' => exact hpost a h' _ hd) hb
+        have key : sw c (c.ph (i + 1)) 1 = sr c (c.ph (i + 1)) 1 := f1
+        simp only [sw, sr, subK, if_pos hj] at key
+        exact itrT_inj hn _ _ _ key
+      · rw [decide_eq_false h1j, Bool.false_or] at h1'
+        have h2j : 2 = j := of_decide_eq_true h1'
+        subst h2j
+        exact breed_third_slot c _ W htop hk hc0 hc1 hn hrd0 hwd0 hr1 hb
+    · rw [hpost a ha j hj] at h2; cases h2
+  rw [e, Nat.sub_self] at hw
+  exact absurd hw (Nat.not_succ_le_zero 0)
+
+/-- A checked member of `Breed3`: `c15`'s shape with the constant `W = S` and a third slot behind it.  The block
+is `S S g' (S S Y') S H → g' (S S Y') S H (Y' S (g' (S S Y') S) H)` (5 steps, `H` unchanged); the frame is the
+step `B Y S H → (SS Y) (SS Y) S H`. -/
+def c3 : KCert where
+  ctxs := [Ex15.D, Ex15.D, Ex15.D]
+  bases := [Ex15.B, Ex15.B, Ex15.B]
+  phases := [{ top := .app (.app (.app (.x 0) (.x 1)) .S) (.x 2), drv := 0, blockLen := 5, rd := [1, 1, 0],
+               wr := [0, 1, 0], zn := .S,
+               push := [.app (.app (.app (.x 1) .S) (.app (.app (.x 0) (.app (.app .S .S) (.x 1))) .S)) (.x 2)],
+               frameLen := 1, cr := [0, 0, 0], src := [1, 1, 2], ex := [1, 1, 0], fz := .S, fpush := [] }]
+  trLen := 0
+  n0 := [0, 0, 0]
+  z0 := Term.S
+
+/-- `B B S B`, `B = S(SS)(SS)`: the round state of `c3` with all counters `0`. -/
+def t3 : Term := Ex15.B ⬝ Ex15.B ⬝ S ⬝ Ex15.B
+
+theorem check3 : check c3 t3 = true := by decide +kernel
+
+theorem breed3_c3 : Breed3 c3 :=
+  ⟨by decide, rfl, rfl, fun i => by
+    rw [ph_one _ rfl i]
+    exact ⟨rfl, rfl, S, [], rfl, fun a ha => by cases ha⟩⟩
+
+/-- In `c3` the driver and the third slot are live. -/
+theorem live_c3 : Live c3 0 (c3.ph 0).drv ∧ Live c3 0 2 := ⟨⟨by decide, rfl, rfl⟩, ⟨by decide, rfl, rfl⟩⟩
+
+/-- `Breed3` has a checked member with a live driver and a live third slot, and no member is genuinely coupled. -/
+theorem c3_class : check c3 t3 = true ∧ Breed3 c3 ∧ Live c3 0 (c3.ph 0).drv ∧ Live c3 0 2 ∧
+    ∀ (c : KCert) (t : Term), Breed3 c → ¬ GenuineCoupled c t :=
+  ⟨check3, breed3_c3, live_c3.1, live_c3.2, breed3_not_genuine⟩
 
 end OrbitImage.OrbitCouple
