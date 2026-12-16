@@ -17347,7 +17347,7 @@ open Ski.Audit
   SelfCall.self_as_item
   SelfCall.unit_quine
 
--- Goal H, steps 0-1: Dilemma (a written layer not present at the block start is a wrap of two items of one earlier reduct: wrap_origin, birth; CBlock.cb: cb_birth, cb_residue; the refill window: window, refill_window; fs15_src, fs21_src)
+-- Goal H, steps 0-2: Dilemma (one-way flow: move, forward_atom, TrkA, trkA_forward, head_of_step; a written layer not present at the block start is a wrap of two items of one earlier reduct: wrap_origin, birth; CBlock.cb: cb_birth, cb_residue; the refill window: window, refill_window; fs15_src, fs21_src)
 #audit_clean
   Dilemma.argSub_desc
   Dilemma.wrap_origin
@@ -17371,3 +17371,9 @@ open Ski.Audit
   Dilemma.refill_window
   Dilemma.fs15_src
   Dilemma.fs21_src
+  Dilemma.move
+  Dilemma.targs_nil_iff
+  Dilemma.forward_atom
+  Dilemma.TrkA
+  Dilemma.trkA_forward
+  Dilemma.head_of_step

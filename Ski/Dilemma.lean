@@ -157,4 +157,47 @@ the source of the next driver, is item 2 of the window. -/
 theorem fs21_src : (targs OneLoop.fs21a)[2]? = some (.x 0) ∧ (targs OneLoop.fs21b)[2]? = some OneLoop.Wt ∧
     occ 0 OneLoop.Wt = true := by decide
 
+
+/-! ## Step 2: one-way flow -/
+
+/-- **Where an item goes in one step.**  Under a step on items `a :: b :: c :: R`, the item at index `k ≥ 3` is at
+index `k - 1 + |targs a|` afterwards: it moves FORWARD, by exactly one, iff `a` is an atom; otherwise it stays or
+moves back.  The items `b`, `c` become `c`, `b ⋆ c` at indices `|targs a|`, `|targs a| + 1`. -/
+theorem move {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
+    (h : tstep t = some t₁) (k : Nat) (hk : 3 ≤ k) :
+    (targs t₁)[k - 1 + (targs a).length]? = (targs t)[k]? := by
+  rw [(TwinLaw.step_items hs ht h).2, TwinLaw.get_step hk, ht]
+
+theorem targs_nil_iff : ∀ a : Tm, targs a = [] ↔ (a = .S ∨ a = .K ∨ a = .I ∨ ∃ i, a = .x i)
+  | .S => by simp [targs]
+  | .K => by simp [targs]
+  | .I => by simp [targs]
+  | .x i => by simp [targs]
+  | .app f x => by simp [targs]
+
+/-- An item moves forward only under an atom: if the item at index `k ≥ 3` is at index `k' < k` after one step,
+then `a` is an atom and `k' = k - 1`. -/
+theorem forward_atom {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
+    (h : tstep t = some t₁) : (targs t₁).length + 1 = (targs t).length + (targs a).length := by
+  rw [(TwinLaw.step_items hs ht h).2, ht]; simp; omega
+
+/-- Tracking with a count of the steps whose first item is an atom (`targs a = []`). -/
+inductive TrkA : Tm → Nat → Tm → Nat → Nat → Prop
+  | refl (t : Tm) (j : Nat) : TrkA t j t j 0
+  | step {t t₁ u a b c : Tm} {R : List Tm} {j j' s : Nat} :
+      thdS t = true → targs t = a :: b :: c :: R → tstep t = some t₁ → 3 ≤ j →
+      TrkA t₁ (j - 1 + (targs a).length) u j' s → TrkA t j u j' (s + (if (targs a).length = 0 then 1 else 0))
+
+/-- **One-way flow.**  A tracked item moves forward by at most the number of atom-headed steps: `j' + s ≥ j`. -/
+theorem trkA_forward : ∀ {t j u j' s}, TrkA t j u j' s → j ≤ j' + s
+  | _, _, _, _, _, .refl _ _ => by omega
+  | _, _, _, _, _, .step (a := a) _ _ _ _ k => by
+    have ih := trkA_forward k
+    split <;> omega
+
+/-- **The jump.**  After a step the head is the head of the consumed first item: a variable at the head of the
+result means the first item was headed by that variable. -/
+theorem head_of_step {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
+    (h : tstep t = some t₁) : thd t₁ = thd a := (TwinLaw.step_items hs ht h).1
+
 end Dilemma
