@@ -15,7 +15,7 @@ for such a certificate `check c t = false` for every `t`.  The block-level insta
 THE ARGUMENT.  (1) The block computation `cblock_block`/`cblock_shift` (`Ski/Horn.lean`): under the block test
 the written forms of `t1, post…` are the residue `T0 (S T0)` followed by the READ forms of `t1, post…`, where
 `T0 = itrT (cx a) (x a) (rd a)` holds only the variable `x a`.  (2) VARIABLE TRACING (`cblock_only_a`): a slot
-`j ∉ {0, a}`, `j < k`, whose context keeps its hole (`hasVar (cx j)`), occurs in the written form of an item iff
+`j ∉ {0, a}`, `j < k`, whose context keeps its hole (`hasVar (cx j)`), occurs in the written form of an item if
 it occurs in the item (`occ_sw_of`), and occurs in the read form of an item only if it occurs in the item
 (`occ_of_sr`); so along the shift equation `x j` occurs in no item of `t1 :: post`, hence not in the template
 (`cblock_trace`, by induction along the list; the final `push` element is irrelevant).  (3) THE TWIN.  Slot `0`
@@ -239,8 +239,9 @@ theorem cb_a : 1 < OrbitImage.CBlock.cb.k := by decide
 theorem cb_drv : (OrbitImage.CBlock.cb.ph 0).drv = 0 := rfl
 theorem cb_cx : ∀ u, fill (OrbitImage.CBlock.cb.cx 0) u = .S ⋆ (.S ⋆ u) ⋆ .S := fun _ => rfl
 
-/-- **`cb` closes into no checked cycle**: whatever transient, frame or further phases are attached to the
-coupled block `CBlock.cb` (its block test alone passes, `CBlock.block_ok`), `check cb t = false` for every `t`. -/
+/-- **`cb` closes into no checked cycle** (the fixed certificate `cb`: one phase, fixed frame; the same holds for any
+KCert keeping `cx 0` and `phA` as a phase, by `cblock_no_cycle`).  Its block test alone passes (`CBlock.block_ok`), yet
+`check cb t = false` for every `t`; `cb` fails already at the twin step (its other slot has context `S [·]`). -/
 theorem cb_no_cycle (t : Term) : check OrbitImage.CBlock.cb t = false :=
   cblock_no_cycle OrbitImage.CBlock.cb 0 cb_top cb_a cb_drv cb_cx t
 
