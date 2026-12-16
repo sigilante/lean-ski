@@ -21,8 +21,9 @@ WHICH PREFIXES ARE COVERED.  Exactly the prefixes `f = b σ` with `b` over `x 0`
 by the variable `su`.  The law is false for `f = S S` (`RoutingQ.ce_SS`: there `A` is the SECOND argument of the
 closed term `S S`) and for a closed prefix followed directly by `A` (`RoutingQ.ce_closed`).
 
-Not covered: prefixes holding `σ` other than as the last argument, e.g. `S σ`, `S (S S σ)` (there the horizon
-argument fails: `Horizon.third_after_open`); for those, "`A` never reaches the head" is open, and target (L)
+Not covered: prefixes holding `σ` other than as the last argument, e.g. `S σ`, `S (S S σ)` (there the proof's
+substitution of `S` for `x 0` no longer yields a closed term in front, so `horizon_ne` does not apply); for
+those, "`A` never reaches the head" is open, and target (L)
 ("`A` at the head with first argument `B`") is proved in `Ski/FifthArg.lean` (`law_L`).
 
 CONTROL (step 3).  With the rules of `K` and `I` the law FAILS: the closed SKI term `K (K (S S S))` routes

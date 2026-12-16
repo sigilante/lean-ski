@@ -25,7 +25,9 @@ reduction (`hstep`, `viter` there).  Conversely, those theorems give the general
 argument.  That derivation is by hand, not in Lean.  The proof here is direct and shorter; it does not use that file.
 
 **Not implied by the invariant of Visser and van Oostrom** (terms whose right spines end in a variable; *Dance of the Starlings*, Thm 22):
-for an open term in place of `x` the third argument can come first: `S (S S a) b c →³ c ⋯` (`third_after_open`).
+the two leading VARIABLES are needed: with `x = S` applied to the open term `S S a` and then `b`, `c`, the
+third argument `c` comes first: `S (S S a) b c →³ c ⋯` (`third_after_open`; read as `x a' b c` with `a' = S S a`
+this is the second argument, which the horizon allows).
 
 **Proof.**  Write the term as `S` applied to a list of arguments.  As long as no variable is at the head, the list is
 `C ++ N ++ ρ`: `C` closed, every entry of `N` open in the sense of `Opn` (a term with head `a` or `b`, or an
@@ -349,7 +351,9 @@ theorem second_occurs (a b : Nat) :
   ⟨_, .step (.left _ (.S _ _ _)) (.step (.left _ (.S _ _ _)) (.step (.S _ _ _) (.step (.left _ (.S _ _ _))
     (.step (.S _ _ _) (.refl _))))), rfl⟩
 
-/-- For an open term in place of `x` the third argument can come first: `S (S S a) b c →³ c ⋯`. -/
+/-- The two leading variables are needed: `S (S S a) b c →³ c ⋯`.  (As `x a' b c` with `a' = S S a` open, `c` is the
+second argument, which the horizon allows; the theorem does not show the horizon failing for an open term in
+front.) -/
 theorem third_after_open (a b c : Nat) :
     ∃ t, HSteps (.S ∙ (.S ∙ .S ∙ .var a) ∙ .var b ∙ .var c) t ∧ hv t = some c :=
   ⟨_, .step (.S _ _ _) (.step (.left _ (.S _ _ _)) (.step (.S _ _ _) (.refl _))), rfl⟩
