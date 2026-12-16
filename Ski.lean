@@ -399,6 +399,7 @@ import Ski.CBlockLaw2
 import Ski.DriverPiece
 import Ski.BlockShape
 import Ski.FrontHeight
+import Ski.CrossItem
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
