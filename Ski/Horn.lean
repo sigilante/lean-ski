@@ -23,22 +23,27 @@ rules of `K` and `I`, and so does the exclusion (`horn2_excluded_K`, the same st
 templates whose slot `j` is not a bare item.  `MultiCounter.Ex39.c39` satisfies the eight remaining hypotheses
 (`ex drv' = 0`, driver at the head, `x 1` an item) with `src j = src drv'`; no instance here has `src j ≠ src drv'`.
 
-HORN 3 (`h` before `j`), REDUCED, not decided.  With the coupled slot behind the driver's source, the frame can
-jump with the slot untouched (`Dilemma.window`, under `Start`: items past the window are passive), and the slot
-stands at index ≥ 3 of the next block start ([H]: its frame-end index plus the arguments of the driver context's
-filled spine, ≥ 1 for a `NonDeg` context, which is an application).  To
-be written it must become the third argument of a step ([H]; `Dilemma.birth` records the wrap, not the index): `horn3_atoms`, an item tracked from
-index `k` to index 2 passes through at least `k − 2` atom-headed steps; each but possibly the last consumes a
-bare `S` at the front ([H]: `atom_is_S` for a step whose result is `S`-headed; no Lean result yet links the
-tracked path to it; the last may be a bare variable, a jump), copying the item at index 2 and merging the item
-at index 1 onto it.  Whether the driver's unfolded pieces can supply those `S`
-items before `x (src drv')` is consumed is the open design question (hand analysis in `notes/P3-B-image.md`).
+HORN 3 (`h` before `j`), EXCLUDED OUTSIDE CHAINS: `horn3_excluded`, `horn3_wr_eq_rd`.  Let the block start of a
+phase be `h i0 i1 i2 i3 rest…` with `Start (h i0) i1 i2 i3` (no chain among `h i0`, `i1`, `i2`), and let the slot
+term `J` of `j` stand behind the window with `x j` nowhere else.  Then `J` is never a third argument
+(`FifthArg.last_kept` / `InputBlind.input_unused` applied to the BLOCK run), so the written term of slot `j` at the
+block end is `J` itself, and for a `NonDeg` context `wr j = rd j`: no coupling weight.  Together with the frame
+(`Dilemma.window`: a slot behind the frame window is passive, and the jump leaves it at index ≥ 3 of the next
+block start, [H] in `notes/P3-B-image.md`), the configuration "coupled slot behind the driver's source" is
+excluded whenever the window of the block start holds no chain.  WHAT IS LEFT: a chain (`S`, `S S`, `S (S S)`, …)
+inside the first three items of the block start (c15's frame has that shape), or the coupled slot itself within
+the first three items (the `CBlock.cb` shape, which couples at the block but whose frame is the open question of
+horn 2 with `ex ≥ 1`).  `horn3_atoms`/`atom_is_S` price the alternative route (the slot moving forward) and are
+superseded by the exclusion where `Start` holds.  CONTROL: `flow_fails_K` — a `K` step moves every item behind
+it forward by two with no atom step, so one-way flow, and the last-argument law behind `horn3_excluded`, are
+`S`-specific (`RoutingLaw.routing_fails_K`), unlike the gluing law.
 -/
 
 namespace Dilemma
 open StallLaw (Tm cl trun tstep thdS ton thd targs)
 open MultiCounter
-open OrbitImage.VarLaw (occ occ_ton occ_subst_of occ_itrT occ_trun occ_itrT_inv)
+open OrbitImage.VarLaw (occ occ_ton occ_subst_of occ_itrT occ_trun occ_itrT_inv occ_app)
+open FifthArg (chain lf Start)
 local infixl:100 " ⋆ " => Tm.app
 
 theorem thd_subst_var (σ : Nat → Tm) : ∀ (t : Tm) (v : Nat), thd t = .x v → thd (RoundCert.subst σ t) = thd (σ v)
@@ -198,5 +203,113 @@ theorem atom_is_S {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : t
 argument's position, where a layer is born on it) passes through at least `k - 2` atom-headed steps. -/
 theorem horn3_atoms {t u : Tm} {k s : Nat} (h : TrkA t k u 2 s) : k ≤ 2 + s := by
   have := trkA_forward h; omega
+
+
+/-! ## Horn 3 excluded outside chains -/
+
+theorem occ_ton_cases (j : Nat) : ∀ (l : List Tm) (t : Tm), occ j (ton t l) = true → occ j t = true ∨ ∃ y ∈ l, occ j y = true
+  | [], t, h => Or.inl h
+  | a :: l, t, h => by
+    rcases occ_ton_cases j l (t ⋆ a) h with h1 | ⟨y, hy, h1⟩
+    · rcases occ_app.1 h1 with h2 | h2
+      · exact Or.inl h2
+      · exact Or.inr ⟨a, by simp, h2⟩
+    · exact Or.inr ⟨y, by simp [hy], h1⟩
+
+theorem occ_of_mem_targs {j : Nat} {y t : Tm} (hy : y ∈ targs t) (h : occ j y = true) : occ j t = true :=
+  SpecBound.occ_targs j t y hy h
+
+/-- **Horn 3 is excluded when the block start's window holds no chain.**  Let the block start of a phase be
+`h i0 i1 i2 i3 rest…` with `Start (h i0) i1 i2 i3` (none of `h i0`, `i1`, `i2` a chain; `i3`, if an atom, in none
+of them), let the slot term `J` stand behind the window (`J ∈ i3 :: rest`) and `x j` occur in no other item nor
+in the window, and let the block test hold.  If `x j` is an item of the template, then the written term of slot `j` at the block end IS `J`: the slot
+was never touched. -/
+theorem horn3_excluded (c : KCert) (p : Phase) (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p))
+    {h i0 i1 i2 i3 J : Tm} {rest : List Tm} (hfs : c.blockStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest)
+    (hst : Start (h ⋆ i0) i1 i2 i3) (hJ : J ∈ i3 :: rest) (hwin : occ j (h ⋆ i0 ⋆ i1 ⋆ i2) = false)
+    (hrest : ∀ y ∈ i3 :: rest, y ≠ J → occ j y = false)
+    (hj : j < c.k) (hv : OrbitImage.hasVar (c.cx j) = true) (hjt : Tm.x j ∈ targs p.top) :
+    wrTerm c p j = J := by
+  rw [hfs] at hb
+  obtain ⟨u₀, h0, e⟩ := InputBlind.input_unused hst rest hb
+  -- the written term is an item of the block end and holds x j
+  have hitem : wrTerm c p j ∈ targs (c.blockEnd p) := by
+    have := mem_targs_subst (subK c.k (fun j => MultiCert.itrT (c.cx j) (.x j) (p.wrAt j)) p.zn) p.top _ hjt
+    simp only [RoundCert.subst, subK, if_pos hj] at this
+    exact mem_targs_ton _ this
+  have hocc : occ j (wrTerm c p j) = true :=
+    OrbitImage.VarLaw.occ_itrT _ _ _ hv (by simp [occ]) _
+  -- but every item of the block end other than J is x j-free
+  rw [e, StallLaw.targs_ton] at hitem
+  rcases List.mem_append.1 hitem with h1 | h1
+  · -- an item of u₀, the run of the window: x j-free by occ_trun
+    have := occ_of_mem_targs h1 hocc
+    have := occ_trun j h0 this
+    rw [hwin] at this; cases this
+  · by_cases hJ' : wrTerm c p j = J
+    · exact hJ'
+    · rw [hrest _ h1 hJ'] at hocc; cases hocc
+
+/-- Filling a hole-keeping application context strictly enlarges the term. -/
+theorem sz_fill_gt (c u : Tm) (hv : OrbitImage.hasVar c = true) (hc : ∃ f a, c = Tm.app f a) :
+    SelfCall.sz u < SelfCall.sz (RoundCert.fill c u) := by
+  obtain ⟨f, a, rfl⟩ := hc
+  have key : ∀ (t : Tm), OrbitImage.hasVar t = true → SelfCall.sz u ≤ SelfCall.sz (RoundCert.subst (fun _ => u) t) := by
+    intro t ht
+    induction t with
+    | x i => simp [RoundCert.subst]
+    | app f a ihf iha =>
+      simp only [OrbitImage.hasVar, Bool.or_eq_true] at ht
+      show SelfCall.sz u ≤ SelfCall.sz (RoundCert.subst (fun _ => u) f) + SelfCall.sz (RoundCert.subst (fun _ => u) a) + 1
+      rcases ht with h | h
+      · have := ihf h; omega
+      · have := iha h; omega
+    | S => simp [OrbitImage.hasVar] at ht
+    | K => simp [OrbitImage.hasVar] at ht
+    | I => simp [OrbitImage.hasVar] at ht
+  simp only [OrbitImage.hasVar, Bool.or_eq_true] at hv
+  show SelfCall.sz u < SelfCall.sz (RoundCert.subst (fun _ => u) f) + SelfCall.sz (RoundCert.subst (fun _ => u) a) + 1
+  rcases hv with h | h
+  · have := key f h; omega
+  · have := key a h; omega
+
+theorem sz_itrT_lt (c x : Tm) (hv : OrbitImage.hasVar c = true) (hc : ∃ f a, c = Tm.app f a) :
+    ∀ n, SelfCall.sz (MultiCert.itrT c x n) < SelfCall.sz (MultiCert.itrT c x (n + 1)) :=
+  fun n => sz_fill_gt c _ hv hc
+
+theorem sz_itrT_mono (c x : Tm) (hv : OrbitImage.hasVar c = true) (hc : ∃ f a, c = Tm.app f a) :
+    ∀ {m n : Nat}, m < n → SelfCall.sz (MultiCert.itrT c x m) < SelfCall.sz (MultiCert.itrT c x n) := by
+  intro m n hmn
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hmn with h | h
+    · exact Nat.lt_trans (ih h) (sz_itrT_lt c x hv hc _)
+    · subst h; exact sz_itrT_lt c x hv hc m
+
+/-- Layers are determined by the term (hole-keeping application context). -/
+theorem itrT_inj (c x : Tm) (hv : OrbitImage.hasVar c = true) (hc : ∃ f a, c = Tm.app f a) {m n : Nat}
+    (e : MultiCert.itrT c x m = MultiCert.itrT c x n) : m = n := by
+  rcases Nat.lt_trichotomy m n with h | h | h
+  · have := sz_itrT_mono c x hv hc h; rw [e] at this; exact absurd this (Nat.lt_irrefl _)
+  · exact h
+  · have := sz_itrT_mono c x hv hc h; rw [e] at this; exact absurd this (Nat.lt_irrefl _)
+
+/-- **Horn 3, no coupling weight.**  Under the hypotheses of `horn3_excluded` with `J` the block start's own
+slot term (`rd` layers) and a `NonDeg` context, the block writes back exactly what it read: `wr j = rd j`. -/
+theorem horn3_wr_eq_rd (c : KCert) (p : Phase) (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p))
+    {h i0 i1 i2 i3 : Tm} {rest : List Tm} (hfs : c.blockStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest)
+    (hst : Start (h ⋆ i0) i1 i2 i3) (hJ : MultiCert.itrT (c.cx j) (.x j) (p.rdAt j) ∈ i3 :: rest)
+    (hwin : occ j (h ⋆ i0 ⋆ i1 ⋆ i2) = false)
+    (hrest : ∀ y ∈ i3 :: rest, y ≠ MultiCert.itrT (c.cx j) (.x j) (p.rdAt j) → occ j y = false)
+    (hj : j < c.k) (hnd : OrbitImage.NonDeg (c.cx j)) (hjt : Tm.x j ∈ targs p.top) : p.wrAt j = p.rdAt j :=
+  itrT_inj _ _ hnd.1 hnd.2 (horn3_excluded c p hb hfs hst hJ hwin hrest hj hnd.1 hjt)
+
+/-! ## Control: one-way flow under K -/
+
+/-- **One-way flow fails under `K`**: a `K` step deletes the item ahead, moving everything behind it forward by two
+with no atom-headed `S` step.  `K S x1 x2 x3 J → S x2 x3 J`: `J` goes from index 4 to index 2. -/
+theorem flow_fails_K : OrbitImage.KControl.krun 1 (.K ⋆ .S ⋆ .x 1 ⋆ .x 2 ⋆ .x 3 ⋆ .x 9) =
+    some (.S ⋆ .x 2 ⋆ .x 3 ⋆ .x 9) := rfl
 
 end Dilemma

@@ -17414,7 +17414,7 @@ open Ski.Audit
   Gluing.ex4_check
   Gluing.ex5_check
 
--- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_same_source, horn2_excluded and their krun forms horn2_same_source_K, horn2_excluded_K; horn3_atoms, atom_is_S)
+-- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_excluded and its krun form; horn3_excluded, horn3_wr_eq_rd: no coupling weight when the block start's window holds no chain; itrT_inj; flow_fails_K)
 #audit_clean
   Dilemma.thd_subst_var
   Dilemma.mem_targs_subst
@@ -17427,6 +17427,15 @@ open Ski.Audit
   Dilemma.horn2_excluded_K
   Dilemma.atom_is_S
   Dilemma.horn3_atoms
+  Dilemma.occ_ton_cases
+  Dilemma.occ_of_mem_targs
+  Dilemma.horn3_excluded
+  Dilemma.sz_fill_gt
+  Dilemma.sz_itrT_lt
+  Dilemma.sz_itrT_mono
+  Dilemma.itrT_inj
+  Dilemma.horn3_wr_eq_rd
+  Dilemma.flow_fails_K
 
 -- Goal H, step 5 (control): GluingK, the gluing law restated for head reduction with the rules of K and I (SURVIVES: glue_ord_K, glue_K, glue_of_K; instances exK with a K step before the jump, exI with an I step)
 #audit_clean
