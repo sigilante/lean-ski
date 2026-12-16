@@ -552,6 +552,7 @@ import Ski.FifthArg
 import Ski.FifthGoal
 import Ski.InputBlind
 import Ski.OneLoop
+import Ski.SelfCall
 
 /-!
 # The audit manifest — build-enforced
@@ -17324,3 +17325,23 @@ open Ski.Audit
   OneLoop.FrameOkK
   OneLoop.twin_K
   OneLoop.frameOkK_of_check
+
+-- Step 1 of the program: SelfCall (self_call: Spec at the first pair forces the body alone to produce its own call as an item; item_origin, self_item, self_as_item, unit_quine)
+#audit_clean
+  SelfCall.tsz
+  SelfCall.ne_app_self
+  SelfCall.self_call
+  SelfCall.ArgSub
+  SelfCall.sz
+  SelfCall.ArgSub.sz_lt
+  SelfCall.ArgSub.trans
+  SelfCall.argSub_of_targs
+  SelfCall.Origin
+  SelfCall.origin_mono
+  SelfCall.Desc
+  SelfCall.desc_argSub
+  SelfCall.argSub_app_inv
+  SelfCall.item_origin
+  SelfCall.self_item
+  SelfCall.self_as_item
+  SelfCall.unit_quine

@@ -389,6 +389,7 @@ import Ski.FifthArg
 import Ski.FifthGoal
 import Ski.InputBlind
 import Ski.OneLoop
+import Ski.SelfCall
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
