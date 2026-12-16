@@ -396,6 +396,7 @@ import Ski.Horn
 import Ski.GluingK
 import Ski.CBlockLaw
 import Ski.CBlockLaw2
+import Ski.DriverPiece
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec

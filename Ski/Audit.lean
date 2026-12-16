@@ -559,6 +559,7 @@ import Ski.Horn
 import Ski.GluingK
 import Ski.CBlockLaw
 import Ski.CBlockLaw2
+import Ski.DriverPiece
 
 /-!
 # The audit manifest — build-enforced
@@ -17502,3 +17503,9 @@ open Ski.Audit
   Dilemma.top2
   Dilemma.nd2
   Dilemma.cb2_no_cycle
+
+-- Goal H, seed for a general driver context: DriverPiece (heads, head_from_start, driver_piece: the head of a reduct is the head of an argument subterm of the start)
+#audit_clean
+  Dilemma.heads
+  Dilemma.head_from_start
+  Dilemma.driver_piece
