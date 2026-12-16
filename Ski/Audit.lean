@@ -560,6 +560,7 @@ import Ski.GluingK
 import Ski.CBlockLaw
 import Ski.CBlockLaw2
 import Ski.DriverPiece
+import Ski.CrossItem
 
 /-!
 # The audit manifest — build-enforced
@@ -17512,3 +17513,56 @@ open Ski.Audit
   Dilemma.argSub_ton_cases
   Dilemma.occ_of_argSub
   Dilemma.driver_piece_of
+
+-- Goal I, route A3: CrossItem (the KCert write format holds one variable: occ_sw_iff, blockEnd_at_bare, computed_at_bare; the cross-item obstruction no_cross_at_slot, no_shift_at_slot, no_foreign_at_slot, block_fails_at; SingleVar/SingleVarBlock, WriteFormat, TwinObstructed as the shape HYPOTHESIS, no_genuine_of_twinObstructed; C5 driver: c5_run, c5_block, c5_bare_fails; instances cb, cb2, c5)
+#audit_clean
+  CrossItem.sw_lt
+  CrossItem.sw_k
+  CrossItem.sr_lt
+  CrossItem.occ_sw_inv
+  CrossItem.occ_sr_inv
+  CrossItem.occ_sw_self
+  CrossItem.occ_sw_iff
+  CrossItem.mem_targs_subst
+  CrossItem.targs_subst
+  CrossItem.targs_blockEnd
+  CrossItem.targs_blockEnd_head
+  CrossItem.blockEnd_items_single_var
+  CrossItem.getElem?_map_append
+  CrossItem.blockEnd_at_bare
+  CrossItem.computed_at_bare
+  CrossItem.occ_wrap
+  CrossItem.no_cross_at_slot
+  CrossItem.no_cross_over_wrap
+  CrossItem.no_shift_at_slot
+  CrossItem.no_foreign_at_slot
+  CrossItem.block_fails_at
+  CrossItem.SingleVar
+  CrossItem.singleVar_sw
+  CrossItem.checked_block_single_var
+  CrossItem.SingleVarBlock
+  CrossItem.singleVarBlock_of_bare
+  CrossItem.singleVarBlock_items
+  CrossItem.WriteFormat
+  CrossItem.sw_writeFormat
+  CrossItem.writeFormat_occ
+  CrossItem.not_writeFormat_of_cross
+  CrossItem.not_writeFormat_of_foreign
+  CrossItem.not_writeFormat_of_shift
+  CrossItem.TwinObstructed
+  CrossItem.not_live_driver_of_twinObstructed
+  CrossItem.no_genuine_of_twinObstructed
+  CrossItem.cb_singleVar
+  CrossItem.cb2_singleVar
+  CrossItem.c5_run
+  CrossItem.c5_block
+  CrossItem.c5_bare_fails
+  CrossItem.phC5
+  CrossItem.c5
+  CrossItem.c5_run4
+  CrossItem.c5_block_false
+  CrossItem.c5_top
+  CrossItem.c5_cx
+  CrossItem.c5_check_false
+  CrossItem.c5_cross_not_sw
+  CrossItem.c5_singleVar
