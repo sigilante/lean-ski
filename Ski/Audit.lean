@@ -556,6 +556,7 @@ import Ski.SelfCall
 import Ski.Dilemma
 import Ski.Gluing
 import Ski.Horn
+import Ski.GluingK
 
 /-!
 # The audit manifest — build-enforced
@@ -17424,3 +17425,23 @@ open Ski.Audit
   Dilemma.horn2_excluded
   Dilemma.atom_is_S
   Dilemma.horn3_atoms
+
+-- Goal H, step 5 (control): GluingK, the gluing law restated for head reduction with the rules of K and I (SURVIVES: glue_ord_K, glue_K, glue_of_K; instances exK with a K step before the jump, exI with an I step)
+#audit_clean
+  GluingK.glue_ord_K
+  GluingK.glue_K
+  GluingK.glue_of_K
+  GluingK.exK
+  GluingK.exI
+  GluingK.exK_run2
+  GluingK.exK_run3
+  GluingK.exK_run
+  GluingK.exK_trun
+  GluingK.exI_run
+  GluingK.exI_trun
+  GluingK.exK_hyp
+  GluingK.exI_hyp
+  GluingK.exK_glue
+  GluingK.exI_glue
+  GluingK.exK_check
+  GluingK.exI_check

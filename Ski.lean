@@ -393,6 +393,7 @@ import Ski.SelfCall
 import Ski.Dilemma
 import Ski.Gluing
 import Ski.Horn
+import Ski.GluingK
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
