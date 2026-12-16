@@ -551,6 +551,7 @@ import Ski.RoutingLaw
 import Ski.FifthArg
 import Ski.FifthGoal
 import Ski.InputBlind
+import Ski.OneLoop
 
 /-!
 # The audit manifest — build-enforced
@@ -17278,3 +17279,36 @@ open Ski.Audit
   InputBlind.lfK_tw
   InputBlind.lfK_tw_true
   InputBlind.no_first_pair
+
+-- Goal G: OneLoop (twin_of: the certificate twin law from no-new-variable and the src side condition; twin_S, twin_K (survives K, I); read depth <= 3 on c15, c21, c15p; passive_of_start; instance twin facts end15, rb15, end21a, born21a, rb21)
+#audit_clean
+  OneLoop.passive
+  OneLoop.dropArgs
+  OneLoop.readDepthLE
+  OneLoop.fs15
+  OneLoop.fs21a
+  OneLoop.fs21b
+  OneLoop.fs15p
+  OneLoop.depth15
+  OneLoop.depth21a
+  OneLoop.depth21b
+  OneLoop.depth15p
+  OneLoop.depth21a_not2
+  OneLoop.passive_of_start
+  OneLoop.Wt
+  OneLoop.end15
+  OneLoop.rb15
+  OneLoop.end21a
+  OneLoop.born21a
+  OneLoop.rb21
+  OneLoop.NoNewVar
+  OneLoop.SrcOk
+  OneLoop.src_live_of
+  OneLoop.live_back_of
+  OneLoop.twin_of
+  OneLoop.noNewVar_of_check
+  OneLoop.srcOk_of_check
+  OneLoop.twin_S
+  OneLoop.FrameOkK
+  OneLoop.twin_K
+  OneLoop.frameOkK_of_check
