@@ -17496,3 +17496,9 @@ open Ski.Audit
   Dilemma.cblock_no_cycle_bare
   Dilemma.cb_nd
   Dilemma.cb_no_cycle'
+  Dilemma.phB
+  Dilemma.cb2
+  Dilemma.block_ok2
+  Dilemma.top2
+  Dilemma.nd2
+  Dilemma.cb2_no_cycle

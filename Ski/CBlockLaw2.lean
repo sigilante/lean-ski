@@ -33,8 +33,8 @@ only the variables of `sr (x b)`, hence only `x b` among slot variables (`occ_of
 `b < k`.  Peeling the `n` copies of `S` from the block equation (`subst_chainS`, `chainS_peel`) gives
 `sw b = S ⋆ sr b`; but slot `b`'s written term `itrT (cx 0) (x b) (wr b)` is `x b` or `S (S _) S`, never `S ⋆ _`.
 
-WHAT IS NOT COVERED: driver contexts other than `S (S [·]) S`; degenerate slot contexts (a bare-variable or
-atom context: without `NonDeg` the written form of a slot variable may itself be `S`, and (A) fails as stated);
+WHAT IS NOT COVERED: driver contexts other than `S (S [·]) S`; the atom context `S` with `wr l ≥ 1` (then the
+written form of a slot variable is `S` and (A) fails; [H] `hND` could be weakened to `∀ l < k, cx l ≠ S`, not done);
 drivers other than slot `0` at the head (a renaming of the slots, not done here); templates with no item after
 `t0` (`t1` is required).  With these hypotheses this closes the C-driver class of Goal H's target (L) in the
 stronger form "no checked certificate at all": nothing is said about which twin or which coupling; every
@@ -330,5 +330,25 @@ theorem cb_nd : ∀ l, l < OrbitImage.CBlock.cb.k → NonDeg (OrbitImage.CBlock.
 /-- `cb` closes into no checked cycle, by the general law (compare `cb_no_cycle`, by the bare law). -/
 theorem cb_no_cycle' (t : Term) : check OrbitImage.CBlock.cb t = false :=
   cblock_no_cycle_general OrbitImage.CBlock.cb 0 cb_top cb_drv cb_cx cb_nd t
+
+/-! ### A compound first argument that passes the block test (Wizard's instance) -/
+
+/-- `cb` with the template `x0 (S x1) x2` and `zn = (S x1) (S (S x1))`: the block test passes
+(`block_ok2`, kernel), so the compound branch of `cblock_first_arg` is reachable; the law still closes it. -/
+def phB : Phase :=
+  { top := .x 0 ⋆ (.S ⋆ .x 1) ⋆ .x 2, drv := 0, blockLen := 2, rd := [1, 0], wr := [0, 1],
+    zn := (.S ⋆ .x 1) ⋆ (.S ⋆ (.S ⋆ .x 1)), push := [.x 2], frameLen := 1, cr := [0, 0], src := [0, 1],
+    ex := [0, 0], fz := .S, fpush := [] }
+def cb2 : KCert :=
+  { ctxs := [.S ⋆ (.S ⋆ .x 0) ⋆ .S, .S ⋆ .x 0], bases := [Term.S, Term.S], phases := [phB],
+    trLen := 0, n0 := [0, 0], z0 := Term.S }
+theorem block_ok2 : trun phB.blockLen (cb2.blockStart phB) = some (cb2.blockEnd phB) := by decide +kernel
+theorem top2 : (cb2.ph 0).top = ton (.x 0 ⋆ (.S ⋆ .x 1)) [.x 2] := rfl
+theorem nd2 : ∀ l, l < cb2.k → NonDeg (cb2.cx l)
+  | 0, _ => ⟨rfl, _, _, rfl⟩
+  | 1, _ => ⟨rfl, _, _, rfl⟩
+  | l + 2, h => absurd h (Nat.not_lt.2 (Nat.le_add_left 2 l))
+theorem cb2_no_cycle (t : Term) : check cb2 t = false :=
+  cblock_no_cycle_general cb2 0 top2 rfl (fun _ => rfl) nd2 t
 
 end Dilemma
