@@ -537,6 +537,20 @@ import Ski.NoDec3
 import Ski.NoDec4
 import Ski.OrbitCouple
 import Ski.OrbitNestS
+import Ski.OrbitClosed
+import Ski.KControl
+import Ski.EndlessBridge
+import Ski.ProtectedTower
+import Ski.RaceForget
+import Ski.FreeInput
+import Ski.UnitLaw
+import Ski.UnitProtocol
+import Ski.SpecBound
+import Ski.RoutingQ
+import Ski.RoutingLaw
+import Ski.FifthArg
+import Ski.FifthGoal
+import Ski.InputBlind
 
 /-!
 # The audit manifest — build-enforced
@@ -16809,3 +16823,458 @@ open Ski.Audit
   OrbitImage.OrbitNestS.bareg_no_frame
   OrbitImage.OrbitNestS.bareg_no_frame'
   OrbitImage.OrbitNestS.restart_no_frame
+
+-- OrbitClosed (Goal E): closed-head templates. Outcome (i), route (a): frozen_unit (any head), class UnitSy (any head) and the closed-head class Prog (prog_not_genuine) with checked member KProg (sample 9 re-templated, live at every phase); disclosure cHd / headSy_Hd (same node, driver-headed, in HeadSy). Route (b): purity, stall_no_block, sentinel_law, arg_law, armed_no_block, step2_empty, delayed_no_frame, armed_head_no_block, no_outer_frame; exhibits poet_frame, peel_block, peel_frame, coupled_block, cb_block; coupled_no_cert
+#audit_clean
+  OrbitImage.OrbitClosed.cPoet
+  OrbitImage.OrbitClosed.poet_frame
+  OrbitImage.OrbitClosed.Gt
+  OrbitImage.OrbitClosed.cPeel
+  OrbitImage.OrbitClosed.peel_block
+  OrbitImage.OrbitClosed.peel_frame
+  OrbitImage.OrbitClosed.Ot
+  OrbitImage.OrbitClosed.coupled_block
+  OrbitImage.OrbitClosed.tw
+  OrbitImage.OrbitClosed.GoodT
+  OrbitImage.OrbitClosed.goodT_app_inv
+  OrbitImage.OrbitClosed.tw_ne_S
+  OrbitImage.OrbitClosed.tw_ne_Sy
+  OrbitImage.OrbitClosed.occ_tw
+  OrbitImage.OrbitClosed.tw_inj
+  OrbitImage.OrbitClosed.goodT_tstep
+  OrbitImage.OrbitClosed.goodT_trun
+  OrbitImage.OrbitClosed.not_goodT_tw
+  OrbitImage.OrbitClosed.frz
+  OrbitImage.OrbitClosed.frz_free
+  OrbitImage.OrbitClosed.frz_tw
+  OrbitImage.OrbitClosed.goodT_frz
+  OrbitImage.OrbitClosed.frz_ton
+  OrbitImage.OrbitClosed.frz_extract
+  OrbitImage.OrbitClosed.subst_tw_fire
+  OrbitImage.OrbitClosed.subst_tw_keep
+  OrbitImage.OrbitClosed.goodT_subst
+  OrbitImage.OrbitClosed.frozen_unit
+  OrbitImage.OrbitClosed.purity
+  OrbitImage.OrbitClosed.subst_id
+  OrbitImage.OrbitClosed.purity_P
+  OrbitImage.OrbitClosed.purity_h
+  OrbitImage.OrbitClosed.thdS_false_of_thd
+  OrbitImage.OrbitClosed.len_zero
+  OrbitImage.OrbitClosed.blockSub
+  OrbitImage.OrbitClosed.ib0_absurd
+  OrbitImage.OrbitClosed.stall_no_block
+  OrbitImage.OrbitClosed.not_checked_of_no_block
+  OrbitImage.OrbitClosed.poet_no_block
+  OrbitImage.OrbitClosed.sent
+  OrbitImage.OrbitClosed.sent_app
+  OrbitImage.OrbitClosed.sent_inv
+  OrbitImage.OrbitClosed.sent_mk
+  OrbitImage.OrbitClosed.sent_tstep
+  OrbitImage.OrbitClosed.sent_trun
+  OrbitImage.OrbitClosed.sent_ton
+  OrbitImage.OrbitClosed.occ_of_sent
+  OrbitImage.OrbitClosed.sent_false_of_occ
+  OrbitImage.OrbitClosed.sentinel_law
+  OrbitImage.OrbitClosed.poetH_no_frame
+  OrbitImage.OrbitClosed.step2_empty
+  OrbitImage.OrbitClosed.arg_law
+  OrbitImage.OrbitClosed.ne_x_of_closed
+  OrbitImage.OrbitClosed.delayed_no_frame
+  OrbitImage.OrbitClosed.arg0_subst_keep
+  OrbitImage.OrbitClosed.occ0_fill2
+  OrbitImage.OrbitClosed.armed_no_block
+  OrbitImage.OrbitClosed.ne_app_self
+  OrbitImage.OrbitClosed.armed_head_no_block
+  OrbitImage.OrbitClosed.frozen_unit_block
+  OrbitImage.OrbitClosed.unitSyAt
+  OrbitImage.OrbitClosed.unitSyAt_wr_eq_rd
+  OrbitImage.OrbitClosed.not_genuineAt_of_unitSyAt
+  OrbitImage.OrbitClosed.UnitSy
+  OrbitImage.OrbitClosed.unitSy_not_genuine
+  OrbitImage.OrbitClosed.K09
+  OrbitImage.OrbitClosed.yT
+  OrbitImage.OrbitClosed.ph_three
+  OrbitImage.OrbitClosed.slot09
+  OrbitImage.OrbitClosed.unitSy_K09
+  OrbitImage.OrbitClosed.closed_head_K09
+  OrbitImage.OrbitClosed.K09_checked
+  OrbitImage.OrbitClosed.live_K09
+  OrbitImage.OrbitClosed.unitSy_closed_head
+  OrbitImage.OrbitClosed.progAt
+  OrbitImage.OrbitClosed.prog_unit
+  OrbitImage.OrbitClosed.not_genuineAt_of_progAt
+  OrbitImage.OrbitClosed.Prog
+  OrbitImage.OrbitClosed.prog_not_genuine
+  OrbitImage.OrbitClosed.prog1
+  OrbitImage.OrbitClosed.A0
+  OrbitImage.OrbitClosed.B0
+  OrbitImage.OrbitClosed.cProg
+  OrbitImage.OrbitClosed.checkProg
+  OrbitImage.OrbitClosed.KProg
+  OrbitImage.OrbitClosed.prog_all
+  OrbitImage.OrbitClosed.KProg_checked
+  OrbitImage.OrbitClosed.live_KProg
+  OrbitImage.OrbitClosed.prog_closed_head
+  OrbitImage.OrbitClosed.Cc
+  OrbitImage.OrbitClosed.push2
+  OrbitImage.OrbitClosed.Ax
+  OrbitImage.OrbitClosed.cHd
+  OrbitImage.OrbitClosed.checkHd
+  OrbitImage.OrbitClosed.headSy_Hd
+  OrbitImage.OrbitClosed.open_head_Hd
+  OrbitImage.OrbitClosed.no_outer_frame
+  OrbitImage.OrbitClosed.peel_no_outer_frame
+  OrbitImage.OrbitClosed.cCb
+  OrbitImage.OrbitClosed.cb_block
+  OrbitImage.OrbitClosed.coupled_no_cert
+
+-- Goal E (endless search), step 0: KControl, the obstruction laws restated for head reduction with the rules of K and I (survives / fails with a witness)
+#audit_clean
+  OrbitImage.KControl.kstep
+  OrbitImage.KControl.krun
+  OrbitImage.KControl.kstep_app
+  OrbitImage.KControl.kstep_cases
+  OrbitImage.KControl.kstep_Sy
+  OrbitImage.KControl.tvh_kstep
+  OrbitImage.KControl.kstep_none_of_tvh
+  OrbitImage.KControl.tvh_ton
+  OrbitImage.KControl.tvh_of_thd
+  OrbitImage.KControl.kstep_of_tstep
+  OrbitImage.KControl.krun_of_trun
+  OrbitImage.KControl.trun_ne_of_krun_ne
+  OrbitImage.KControl.krun_zero
+  OrbitImage.KControl.krun_succ_inv
+  OrbitImage.KControl.krun_ind
+  OrbitImage.KControl.kstep_ton
+  OrbitImage.KControl.krun_ton
+  OrbitImage.KControl.q_kstep
+  OrbitImage.KControl.occ_kstep
+  OrbitImage.KControl.occ_krun
+  OrbitImage.KControl.good_or_fire_K
+  OrbitImage.KControl.good_kstep
+  OrbitImage.KControl.good_krun
+  OrbitImage.KControl.frozen_arg1_K
+  OrbitImage.KControl.frozen_arg1_of_K
+  OrbitImage.KControl.tDec
+  OrbitImage.KControl.kZe
+  OrbitImage.KControl.dec_run_K
+  OrbitImage.KControl.no_dec_fails_K
+  OrbitImage.KControl.W
+  OrbitImage.KControl.w_app_inv
+  OrbitImage.KControl.not_w_x0
+  OrbitImage.KControl.w_kstep
+  OrbitImage.KControl.badq
+  OrbitImage.KControl.badq_app
+  OrbitImage.KControl.occ_of_badq
+  OrbitImage.KControl.badq_false_of_occ
+  OrbitImage.KControl.ne_unit_of_occ
+  OrbitImage.KControl.badq_app_left
+  OrbitImage.KControl.badq_ton
+  OrbitImage.KControl.badq_of_w
+  OrbitImage.KControl.not_good_unit
+  OrbitImage.KControl.w_of_good
+  OrbitImage.KControl.w_frame
+  OrbitImage.KControl.bad_eq_badq
+  OrbitImage.KControl.bare_law_K
+  OrbitImage.KControl.bare_law_top_K
+  OrbitImage.KControl.bare_law_of_K
+  OrbitImage.KControl.subst_id
+  OrbitImage.KControl.subst_frame_id
+  OrbitImage.KControl.flip_law_K
+  OrbitImage.KControl.try_no_frame_K
+  OrbitImage.KControl.try_no_frame'_K
+  OrbitImage.KControl.cBatonK
+  OrbitImage.KControl.batonK_frame
+  OrbitImage.KControl.baton_law_fails_K
+  OrbitImage.KControl.run_good_or_fire_K
+  OrbitImage.KControl.NoReturnK
+  OrbitImage.KControl.noReturn_of_K
+  OrbitImage.KControl.unit_law_K
+  OrbitImage.KControl.ga_law_K
+  OrbitImage.KControl.stuck_prefix_K
+  OrbitImage.KControl.noReturn_reentry_K
+  OrbitImage.KControl.noReturn_M_K
+  OrbitImage.KControl.noReturn_E_K
+  OrbitImage.KControl.reentryM_law_K
+  OrbitImage.KControl.reentryE_law_K
+  OrbitImage.KControl.reentryM_law_of_K
+  OrbitImage.KControl.noReturn_baton_fails_K
+  OrbitImage.KControl.arg0_kstep
+  OrbitImage.KControl.arg0_krun
+  OrbitImage.KControl.bareg_law_K
+  OrbitImage.KControl.bareg_law_of_K
+  OrbitImage.KControl.ord_app_inv
+  OrbitImage.KControl.ord_app_mk
+  OrbitImage.KControl.tocc_kstep
+  OrbitImage.KControl.ord_kstep
+  OrbitImage.KControl.ord_krun
+  OrbitImage.KControl.order_law_K
+  OrbitImage.KControl.order_law_of_K
+  OrbitImage.KControl.lastOcc_fails_K
+  OrbitImage.KControl.lastOcc_drop_K
+  OrbitImage.KControl.lastOcc_krun_fails
+  OrbitImage.KControl.leaves_ton_congr
+  OrbitImage.KControl.lastOcc_I
+
+-- Goal E, step 1: EndlessBridge (SlotRound.rounds as a pump with (37,34,1); exported junk; the outer frames FrameM / FrameW as hypotheses)
+#audit_clean
+  EndlessBridge.st_eq_pumpLen
+  EndlessBridge.args
+  EndlessBridge.args_on
+  EndlessBridge.endT
+  EndlessBridge.endT_eq
+  EndlessBridge.drop_len_append
+  EndlessBridge.rEnd
+  EndlessBridge.rX
+  EndlessBridge.rL
+  EndlessBridge.round_x
+  EndlessBridge.sL
+  EndlessBridge.search_x
+  EndlessBridge.pump_iter_on
+  EndlessBridge.pump_iter_of_on
+  EndlessBridge.RS
+  EndlessBridge.rF
+  EndlessBridge.stroke
+  EndlessBridge.rounds_pump
+  EndlessBridge.RS'
+  EndlessBridge.rF'
+  EndlessBridge.stroke'
+  EndlessBridge.rounds_pump_lit
+  EndlessBridge.SM
+  EndlessBridge.FrameM
+  EndlessBridge.cycM
+  EndlessBridge.cycM_closed
+  EndlessBridge.cycleM
+  EndlessBridge.tM
+  EndlessBridge.runM
+  EndlessBridge.FrameW
+  EndlessBridge.cycW
+  EndlessBridge.cycleW
+  EndlessBridge.tW
+  EndlessBridge.runW
+
+-- Goal E, Design A law: ProtectedTower (an input held under handles is never extended; no_frameW for every K-free restart program; holds for the head step with the rules of S, K, I)
+#audit_clean
+  ProtectedTower.T3
+  ProtectedTower.wr
+  ProtectedTower.jok
+  ProtectedTower.sub
+  ProtectedTower.wr_app
+  ProtectedTower.jok_app
+  ProtectedTower.jok_mk
+  ProtectedTower.sub_app
+  ProtectedTower.sub_left
+  ProtectedTower.sub_right
+  ProtectedTower.wr_app_false
+  ProtectedTower.step4
+  ProtectedTower.step_inv
+  ProtectedTower.iter_inv
+  ProtectedTower.hd_inv
+  ProtectedTower.no_taller
+  ProtectedTower.noK
+  ProtectedTower.noK_app
+  ProtectedTower.wr_noK
+  ProtectedTower.jok_noK
+  ProtectedTower.sub_noK
+  ProtectedTower.wr_tw
+  ProtectedTower.jok_tw
+  ProtectedTower.sz
+  ProtectedTower.sub_sz
+  ProtectedTower.sz_tw_lt
+  ProtectedTower.sub_tw_self
+  ProtectedTower.sub_app_false
+  ProtectedTower.Ok
+  ProtectedTower.ok_noK
+  ProtectedTower.ok_app
+  ProtectedTower.ok_S
+  ProtectedTower.ok_lead_core
+  ProtectedTower.ok_T3
+  ProtectedTower.ok_Zl
+  ProtectedTower.ok_Zn
+  ProtectedTower.noK_twS
+  ProtectedTower.ok_on
+  ProtectedTower.rs_ok
+  ProtectedTower.no_restart
+  ProtectedTower.sub_refl
+  ProtectedTower.sub_on
+  ProtectedTower.sub_Zl
+  ProtectedTower.sub_RS
+  ProtectedTower.no_frameW_at
+  ProtectedTower.no_frameW
+  ProtectedTower.no_restart_iter
+
+-- Goal E, Design B law: RaceForget (after the last race the run is uniform in the list; designB_parallel for every restart program; fails with the rule of K: exit_K)
+#audit_clean
+  RaceForget.forget_gen_x
+  RaceForget.map_er_lab
+  RaceForget.free_map_lab
+  RaceForget.tm_pst_app
+  RaceForget.exit_parallel
+  RaceForget.hd_rest
+  RaceForget.designB_parallel
+  RaceForget.step_app
+  RaceForget.iter_app
+  RaceForget.iter_on
+  RaceForget.exit_K
+  RaceForget.exit_parallel_fails_K
+
+-- Goal E, Design A, the opening: FreeInput (a comparison round with the input as a free item: free_round, free_exit, grow; the near miss swapped; no loop)
+#audit_clean
+  FreeInput.start3
+  FreeInput.swapped
+  FreeInput.free_round
+  FreeInput.free_exit
+  FreeInput.grow
+  FreeInput.free_not_jok
+
+-- Goal E, the unit: UnitLaw (UnitSpec; unit_K: the unit exists with the rules of K and I; slot_rb; neighbour_fails_K; the law for S is OPEN)
+#audit_clean
+  UnitLaw.xr
+  UnitLaw.sg
+  UnitLaw.su
+  UnitLaw.X
+  UnitLaw.T3
+  UnitLaw.only0
+  UnitLaw.UnitSpec
+  UnitLaw.E1
+  UnitLaw.E2
+  UnitLaw.tK
+  UnitLaw.aK
+  UnitLaw.tK_run
+  UnitLaw.aK_run
+  UnitLaw.unit_K
+  UnitLaw.slot_rb
+  UnitLaw.neighbour_fails_K
+  UnitLaw.three_items
+  UnitLaw.twin_pair
+  UnitLaw.Tg
+  UnitLaw.tg_no_step
+  UnitLaw.tg_step_K
+  UnitLaw.tg_no_run
+
+-- Goal E, the unit reduced to a routing spec: UnitProtocol (entry1, fire1, entry2, Spec, round_of_spec: conditional; no b satisfying Spec is given)
+#audit_clean
+  UnitProtocol.entry1
+  UnitProtocol.fire1
+  UnitProtocol.entry2
+  UnitProtocol.Spec
+  UnitProtocol.round_of_spec
+
+-- Goal E: SpecBound (partial bound on UnitProtocol.Spec: A B … needs a copy of B; the case after the copy is open)
+#audit_clean
+  SpecBound.A
+  SpecBound.B
+  SpecBound.occ_targs
+  SpecBound.free_targs
+  SpecBound.P0
+  SpecBound.P1
+  SpecBound.P2
+  SpecBound.thd_ne_A
+  SpecBound.step_inv
+  SpecBound.run_inv
+  SpecBound.needs_copy
+  SpecBound.start_P0
+  SpecBound.Q
+  SpecBound.q_step
+  SpecBound.q_run
+  SpecBound.start_Q
+  SpecBound.no_SSLAB
+
+-- Goal F, step 0: RoutingQ (counterexamples ce_SS, ce_closed; linear invariants c0, c1, c2 of the dual-number model; prefix_not_SSM)
+#audit_clean
+  RoutingQ.sg
+  RoutingQ.su
+  RoutingQ.A
+  RoutingQ.B
+  RoutingQ.ce_SS
+  RoutingQ.ce_closed
+  RoutingQ.c0
+  RoutingQ.dl
+  RoutingQ.c1
+  RoutingQ.c2
+  RoutingQ.inv_step
+  RoutingQ.inv_run
+  RoutingQ.dl_nonneg
+  RoutingQ.c1_nonneg
+  RoutingQ.prefix_not_SSM
+
+-- Goal F, target (L): RoutingLaw (the routing law in the open form, from Horizon.horizon_ne; routing_law, routing_law_trun; fails with K: routing_fails_K)
+#audit_clean
+  RoutingLaw.only0
+  RoutingLaw.sub0
+  RoutingLaw.vc_sub0
+  RoutingLaw.hstep_sub
+  RoutingLaw.hsteps_sub
+  RoutingLaw.hv_sub
+  RoutingLaw.sub0_apps
+  RoutingLaw.routing_law
+  RoutingLaw.emb
+  RoutingLaw.emb_S
+  RoutingLaw.tstep_emb
+  RoutingLaw.trun_emb
+  RoutingLaw.thd_emb
+  RoutingLaw.routing_law_trun
+  RoutingLaw.routing_fails_K
+  RoutingLaw.A_head_open
+
+-- Goal F, target (L): FifthArg (the last argument is never used unless the prefix, the input or the fourth argument is a chain S, S S, S (S S), ...; last_kept, first_ne, no_route, law_L; ce_leaf, ce_a; closed form: trun_cl, closed_first_ne, no_spec, no_round_spec; arguments behind: run_rest, first_ne_rest, no_spec_at)
+#audit_clean
+  FifthArg.chain
+  FifthArg.chain_arg
+  FifthArg.chain_closed
+  FifthArg.lf
+  FifthArg.lf_targs
+  FifthArg.Front
+  FifthArg.Inv
+  FifthArg.front_of
+  FifthArg.not_chain_app
+  FifthArg.step_inv
+  FifthArg.run_inv
+  FifthArg.Start
+  FifthArg.start_inv
+  FifthArg.last_kept
+  FifthArg.first_ne
+  FifthArg.no_route
+  FifthArg.law_L
+  FifthArg.ce_leaf
+  FifthArg.ce_a
+  FifthArg.thdS_cl
+  FifthArg.tstep_cl
+  FifthArg.trun_cl
+  FifthArg.cl_on
+  FifthArg.closed_first_ne
+  FifthArg.no_spec
+  FifthArg.lf_tw
+  FifthArg.no_round_spec
+  FifthArg.thdS_ton'
+  FifthArg.inv_step
+  FifthArg.run_rest
+  FifthArg.first_ne_rest
+  FifthArg.closed_first_ne_rest
+  FifthArg.no_spec_at
+
+-- Goal F in its own words: FifthGoal (order_law: B at none of the indices 0, 1, 2 of an S-headed reached term; goal_L; control_K)
+#audit_clean
+  FifthArg.order_law
+  FifthArg.goal_L
+  FifthArg.order_needs_S
+  FifthArg.control_K
+
+-- After Goal F: InputBlind (a unit b = g y with g, y, sigma not chains never uses its input: input_unused, run_app; front_blind, no_rebuild; closed form no_unit, no_first_pair)
+#audit_clean
+  InputBlind.lf_app_false
+  InputBlind.start_app
+  InputBlind.lf_ton
+  InputBlind.lf_parts
+  InputBlind.lf_step
+  InputBlind.lf_run
+  InputBlind.three_before
+  InputBlind.run_last
+  InputBlind.input_unused
+  InputBlind.front_blind
+  InputBlind.no_rebuild
+  InputBlind.no_unit
+  InputBlind.run_app
+  InputBlind.lfK_tw
+  InputBlind.lfK_tw_true
+  InputBlind.no_first_pair
