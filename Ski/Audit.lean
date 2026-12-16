@@ -560,6 +560,7 @@ import Ski.GluingK
 import Ski.CBlockLaw
 import Ski.CBlockLaw2
 import Ski.DriverPiece
+import Ski.DriverValid
 
 /-!
 # The audit manifest — build-enforced
@@ -17512,3 +17513,50 @@ open Ski.Audit
   Dilemma.argSub_ton_cases
   Dilemma.occ_of_argSub
   Dilemma.driver_piece_of
+
+-- Goal I side module f: DriverValid (bare front jumps with counterexamples; compound rescue by arrival transfer; two-slot-variable junk on the instances; krun = trun up to a variable stop, cblock_block_K; K-drivers CK1, CK2, CK4 against C3)
+#audit_clean
+  DriverValid.ess
+  DriverValid.absorb_S
+  DriverValid.jump_two
+  DriverValid.bare_front_jumps
+  DriverValid.c1_bare
+  DriverValid.c4_bare
+  DriverValid.front_S_hole_third
+  DriverValid.front_S_compound_third
+  DriverValid.C1
+  DriverValid.W
+  DriverValid.leading_prefix
+  DriverValid.consume_t0
+  DriverValid.arrival_transfer
+  DriverValid.rescue_of_arrival
+  DriverValid.arrival_SS
+  DriverValid.rescue_SS
+  DriverValid.arrival_Sx1
+  DriverValid.fail_Sx1
+  DriverValid.fail_bare
+  DriverValid.fail_atom
+  DriverValid.arrival_B
+  DriverValid.rescue_B
+  DriverValid.twoSlotVars
+  DriverValid.twoSlotVars_iff
+  DriverValid.blockEnd_targs
+  DriverValid.bare_slot_single_var
+  DriverValid.bare_slot_no_cross
+  DriverValid.c15_cross
+  DriverValid.c39_cross
+  DriverValid.c21_cross
+  DriverValid.cb_cross
+  DriverValid.kstep_eq_tstep_of_thdS
+  DriverValid.krun_eq_trun_of_var_end
+  DriverValid.cblock_two_steps
+  DriverValid.cblock_block_K
+  DriverValid.CK1
+  DriverValid.CK2
+  DriverValid.CK4
+  DriverValid.C3
+  DriverValid.ck1_block
+  DriverValid.ck1_trun
+  DriverValid.ck2_block
+  DriverValid.ck4_block
+  DriverValid.c3_block
