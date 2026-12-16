@@ -558,6 +558,7 @@ import Ski.Gluing
 import Ski.Horn
 import Ski.GluingK
 import Ski.CBlockLaw
+import Ski.CBlockLaw2
 
 /-!
 # The audit manifest — build-enforced
@@ -17475,3 +17476,23 @@ open Ski.Audit
   Dilemma.cb_drv
   Dilemma.cb_cx
   Dilemma.cb_no_cycle
+
+-- Goal H, the CBlock shape with ANY first argument closes into no checked cycle: CBlockLaw2 (cblock_no_cycle_general: no checked KCert has a phase x0 t0 t1 post… with driver slot 0 of context S (S [·]) S and all slot contexts NonDeg; cblock_first_arg: the block equation forces t0 = S^n (x b), b ≤ k; cblock_only_b: variable tracing along the shift; cb_no_cycle': CBlock.cb satisfies the hypotheses)
+#audit_clean
+  Dilemma.chainS
+  Dilemma.subst_chainS
+  Dilemma.chainS_peel
+  Dilemma.occ_chainS
+  Dilemma.sw_cases
+  Dilemma.sr_k
+  Dilemma.itrT_succ_app
+  Dilemma.sw_eq_S
+  Dilemma.sw_ne_xk
+  Dilemma.sw_no_xk_head
+  Dilemma.cblock_first_arg
+  Dilemma.cblock_only_b
+  Dilemma.k_pos_of_cblock
+  Dilemma.cblock_no_cycle_general
+  Dilemma.cblock_no_cycle_bare
+  Dilemma.cb_nd
+  Dilemma.cb_no_cycle'
