@@ -36,10 +36,10 @@ What the second position CAN be: among bare variables only the rotating `Z = x k
 two bare slots stand among the driver's first two arguments; a twin of the driver (needed for genuine coupling,
 `OrbitLaw.genuine_twin`) cannot be a bare second argument after a bare first one, [H] nor the bare first argument
 (its term `itrT (S (S [·]) S) (x h) wr` is `x h` or headed by `S (S _)`, never `S ⋆ T0`); a twin NESTED in a
-compound first or second position, or standing behind, is not covered.  [H] The open question is then the FRAME
-of such a template refilling the driver from behind with `ex drv' ≥ 1`: the frame start `S (S B) S ⋆ …`
-(`cr 0 = 1`) has the chain `S` at index 1, so `Dilemma.window` does not apply and the base `B` may supply
-atom-headed steps.  Not covered: driver contexts other than `S (S [·]) S`; compound positions; the `hvb` case
+compound first or second position, or standing behind, is not covered.  The FRAME question for this driver is now
+CLOSED: `CBlockLaw2.cblock_no_cycle_general` (drv = 0, head `x0`, ≥ 2 items, every context `NonDeg`): no checked
+certificate has such a phase at all, for any frame.  It stays open for other driver contexts, where the frame start
+`cx[B] ⋆ …` may hold a chain in its window and the base may supply atom-headed steps.  Not covered here: the `hvb` case
 `hasVar (cx b) = false ∧ wr b ≥ 1` (removable by hand, not in Lean).
 
 HORN 3 (`h` before `j`): NO WEIGHT BEHIND A CLEAN WINDOW, a conditional law with no checked instance.
@@ -51,9 +51,9 @@ itself (`InputBlind.input_unused` on the BLOCK run: `i3 :: rest` stands untouche
 `c39`, `ofMulti c21` both phases, `CBlock.cb`) the block start has four items and every slot term is at index
 ≤ 2, so the law applies to none of them; the [H] bridge in `notes/P3-B-image.md` ("the jump leaves the slot at
 index ≥ 3 of the next block start") is not proved and the instances go the other way.  So the residual of
-horn 3 is exactly: the coupled slot WITHIN the first three items of the block start (the `CBlock.cb` shape,
-coupling at the block), whose frame is horn 2 with `ex drv' ≥ 1` (open), or a split before the slot failing
-`Start` (a chain among `h i0`, `i1`, `i2`, or an atom `i3` occurring in the window).  `horn3_atoms`/`atom_is_S`
+horn 3 includes: the coupled slot WITHIN the first three items of the block start (the `CBlock.cb` shape, coupling
+at the block; for the `S (S [·]) S` driver this is CLOSED by `CBlockLaw2`, open for other driver contexts), a split
+before the slot failing `Start`, and the cases where `hrest`, `hwin`, `hjt` or `hasVar` fail.  `horn3_atoms`/`atom_is_S`
 price the slot's forward motion and are superseded where `Start` holds.  CONTROL: `flow_fails_K` — one instance:
 a `K` step moves every item behind it forward by two with no atom step, so one-way flow (no `krun` form of
 `horn3_atoms` is stated) and the last-argument law behind `horn3_excluded` (`RoutingLaw.routing_fails_K`) are
@@ -250,7 +250,7 @@ in the window, and let the block test hold.  If `x j` is an item of the template
 was never touched. -/
 theorem horn3_excluded (c : KCert) (p : Phase) (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p))
     {h i0 i1 i2 i3 J : Tm} {rest : List Tm} (hfs : c.blockStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest)
-    (hst : Start (h ⋆ i0) i1 i2 i3) (hJ : J ∈ i3 :: rest) (hwin : occ j (h ⋆ i0 ⋆ i1 ⋆ i2) = false)
+    (hst : Start (h ⋆ i0) i1 i2 i3) (hwin : occ j (h ⋆ i0 ⋆ i1 ⋆ i2) = false)
     (hrest : ∀ y ∈ i3 :: rest, y ≠ J → occ j y = false)
     (hj : j < c.k) (hv : OrbitImage.hasVar (c.cx j) = true) (hjt : Tm.x j ∈ targs p.top) :
     wrTerm c p j = J := by
@@ -323,11 +323,11 @@ theorem itrT_inj (c x : Tm) (hv : OrbitImage.hasVar c = true) (hc : ∃ f a, c =
 slot term (`rd` layers) and a `NonDeg` context, the block writes back exactly what it read: `wr j = rd j`. -/
 theorem horn3_wr_eq_rd (c : KCert) (p : Phase) (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p))
     {h i0 i1 i2 i3 : Tm} {rest : List Tm} (hfs : c.blockStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest)
-    (hst : Start (h ⋆ i0) i1 i2 i3) (hJ : MultiCert.itrT (c.cx j) (.x j) (p.rdAt j) ∈ i3 :: rest)
+    (hst : Start (h ⋆ i0) i1 i2 i3)
     (hwin : occ j (h ⋆ i0 ⋆ i1 ⋆ i2) = false)
     (hrest : ∀ y ∈ i3 :: rest, y ≠ MultiCert.itrT (c.cx j) (.x j) (p.rdAt j) → occ j y = false)
     (hj : j < c.k) (hnd : OrbitImage.NonDeg (c.cx j)) (hjt : Tm.x j ∈ targs p.top) : p.wrAt j = p.rdAt j :=
-  itrT_inj _ _ hnd.1 hnd.2 (horn3_excluded c p hb hfs hst hJ hwin hrest hj hnd.1 hjt)
+  itrT_inj _ _ hnd.1 hnd.2 (horn3_excluded c p hb hfs hst hwin hrest hj hnd.1 hjt)
 
 /-! ## Control: one-way flow under K -/
 

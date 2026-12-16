@@ -23,7 +23,8 @@ is live at the phase (its context keeps its hole: `hasVar_of_cblock`), so `Orbit
 `j' ≠ drv = 0` with `cx j' = cx 0`; by (2) `j' = a`, so `cx a = S (S [·]) S`.  But `cblock_block` writes
 `S ⋆ T0` into slot `a`'s position, while slot `a`'s written term `itrT (cx a) (x a) (wr a)` is `x a` (`wr a = 0`)
 or `S (S _) S` (`wr a ≥ 1`): neither is `S ⋆ T0`.
-
+NOT COVERED HERE: driver contexts other than `S (S [·]) S`; a COMPOUND first argument (closed under `NonDeg` for every
+context by `Ski/CBlockLaw2.lean`); drivers other than slot 0.
 WHAT IS NOT COVERED: driver contexts other than `S (S [·]) S`; a COMPOUND first argument (`t0` not a bare slot:
 `cblock_block` still gives the shape, but the tracing needs the first argument to hold one slot variable);
 drivers other than slot `0` (a renaming of the slots, not done here); the shape with no item after `x a`

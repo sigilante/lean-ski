@@ -36,7 +36,8 @@ only the variables of `sr (x b)`, hence only `x b` among slot variables (`occ_of
 WHAT IS NOT COVERED: driver contexts other than `S (S [·]) S`; the atom context `S` with `wr l ≥ 1` (then the
 written form of a slot variable is `S` and (A) fails; [H] `hND` could be weakened to `∀ l < k, cx l ≠ S`, not done);
 drivers other than slot `0` at the head (a renaming of the slots, not done here); templates with no item after
-`t0` (`t1` is required).  With these hypotheses this closes the C-driver class of Goal H's target (L) in the
+`t0` (`t1` is required).  With these hypotheses (every context NonDeg, live or not; drv = 0; head `x0`; ≥ 2 items)
+this closes the C-driver class of Goal H's target (L) in the
 stronger form "no checked certificate at all": nothing is said about which twin or which coupling; every
 `KCert` with such a phase fails `check`.  The `S`-specific part is the block shape (`cblock_block`).
 -/
@@ -308,8 +309,8 @@ theorem cblock_no_cycle_general (c : KCert) (i : Nat) {t0 t1 : Tm} {post : List 
       rw [MultiCert.itrT, this] at e1
       cases e1
 
-/-- The bare case `t0 = x a` of the general law.  It is `cblock_no_cycle` (`Ski/CBlockLaw.lean`), which proves
-the same conclusion without `hND` (the tracing there needs no shape lemma); recorded as an instance. -/
+/-- The bare case `t0 = x a` of the general law.  Compare `cblock_no_cycle` (`Ski/CBlockLaw.lean`): it needs `a < k`
+but no `hND`; this one needs `hND` but no bound on `a`; neither implies the other. -/
 theorem cblock_no_cycle_bare (c : KCert) (i : Nat) {a : Nat} {t1 : Tm} {post : List Tm}
     (htop : (c.ph i).top = ton (.x 0 ⋆ .x a) (t1 :: post)) (hd : (c.ph i).drv = 0)
     (hcx : ∀ u, fill (c.cx 0) u = .S ⋆ (.S ⋆ u) ⋆ .S) (hND : ∀ l, l < c.k → NonDeg (c.cx l))
