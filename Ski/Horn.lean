@@ -24,17 +24,23 @@ templates whose slot `j` is not a bare item.  `MultiCounter.Ex39.c39` satisfies 
 (`ex drv' = 0`, driver at the head, `x 1` an item) with `src j = src drv'`; no instance here has `src j ≠ src drv'`.
 
 STEP 3 AS THE GOAL MEANT IT (`cblock_third_slot` generalized to both orders): `cblock_block`, `cblock_two_bare`.
-With the driver of context `u ↦ S (S u) S` (read at one layer, written at none) at the head of any template
-`x0 t0 t1 post…`, the block run takes exactly two steps and ends `x0 ⋆ S T0 ⋆ (T0 (S T0)) ⋆ …`: the block test
-forces `blockLen = 2`, writes `S T0` into the first position and the RESIDUE `T0 (S T0)` into the second
-(`cblock_block`).  So with two bare slots `x a`, `x b` in the first two positions, in either order and even
-`a = b`, the block test fails for every block length, write depth, `zn` and `push` (`cblock_two_bare`): the
-second position can only be the rotating `Z` (as in `CBlock.cb`, `zn = x1 (S x1)`).  Hence a `CBlock`-driver
-template mentions at most one bare slot in its window, and a twin of the driver (needed by `OrbitLaw.genuine_twin`
-for genuine coupling) can live only behind the window, where the frame must fetch it: the open question is now
-whether the frame of such a template (`x0 ⋆ x a ⋆ Z ⋆ post…`, twin in `post`) can refill the driver from `post`
-with `ex drv' ≥ 1` — the frame start `S (S B) S ⋆ …` has the chain `S` at index 1, so `Dilemma.window` does not
-apply and the base `B` may supply atom-headed steps.  Not covered: driver contexts other than `S (S [·]) S`.
+With the driver of context `u ↦ S (S u) S` (slot 0, read at one layer, written at none) at the head of any
+template `x0 t0 t1 post…`, the block run takes exactly two steps and ends `x0 ⋆ S T0 ⋆ (T0 (S T0)) ⋆ …`: the
+block test forces `blockLen = 2`, writes `S T0` into the first position and the RESIDUE `T0 (S T0)` into the
+second (`cblock_block`).  So with two bare slots `x a`, `x b` in the first two positions, in either order and
+even `a = b`, given `hasVar (cx b) ∨ wr b = 0`, the block test fails for every block length, write depth, `zn`
+and `push` (`cblock_two_bare`; `cblock_third_slot` is the case `a = 1`, `b = 2`, with weaker hypotheses here).
+What the second position CAN be: among bare variables only the rotating `Z = x k` (then `zn = T0 (S T0)`, as in
+`CBlock.cb`); a COMPOUND second position may pass (Wizard's check: `top = x0 x1 (x2 x1)`, `zn = x1`,
+`push = [x2 x1]` passes the block test, so the residue may be encoded in a compound template item).  Hence no
+two bare slots stand among the driver's first two arguments; a twin of the driver (needed for genuine coupling,
+`OrbitLaw.genuine_twin`) cannot be a bare second argument after a bare first one, [H] nor the bare first argument
+(its term `itrT (S (S [·]) S) (x h) wr` is `x h` or headed by `S (S _)`, never `S ⋆ T0`); a twin NESTED in a
+compound first or second position, or standing behind, is not covered.  [H] The open question is then the FRAME
+of such a template refilling the driver from behind with `ex drv' ≥ 1`: the frame start `S (S B) S ⋆ …`
+(`cr 0 = 1`) has the chain `S` at index 1, so `Dilemma.window` does not apply and the base `B` may supply
+atom-headed steps.  Not covered: driver contexts other than `S (S [·]) S`; compound positions; the `hvb` case
+`hasVar (cx b) = false ∧ wr b ≥ 1` (removable by hand, not in Lean).
 
 HORN 3 (`h` before `j`): NO WEIGHT BEHIND A CLEAN WINDOW, a conditional law with no checked instance.
 `horn3_excluded`: for some split of the block start `h i0 | i1 i2 | i3 rest…` with `Start (h i0) i1 i2 i3`, the
