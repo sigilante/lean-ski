@@ -553,6 +553,7 @@ import Ski.FifthGoal
 import Ski.InputBlind
 import Ski.OneLoop
 import Ski.SelfCall
+import Ski.Dilemma
 
 /-!
 # The audit manifest — build-enforced
@@ -17345,3 +17346,22 @@ open Ski.Audit
   SelfCall.self_item
   SelfCall.self_as_item
   SelfCall.unit_quine
+
+-- Goal H, step 0: Dilemma (birth adjacency: a written layer not present at the block start is born as a wrap of two adjacent items; wrap_origin, birth; CBlock.cb: cb_birth, cb_residue)
+#audit_clean
+  Dilemma.argSub_desc
+  Dilemma.wrap_origin
+  Dilemma.subB
+  Dilemma.subB_of_argSub
+  Dilemma.not_argSub_of_subB
+  Dilemma.occArg
+  Dilemma.argSub_subst
+  Dilemma.argSub_ton
+  Dilemma.wrTerm
+  Dilemma.birth
+  Dilemma.cb_occArg
+  Dilemma.cb_not_sub
+  Dilemma.cb_wr
+  Dilemma.cb_birth
+  Dilemma.cb_residue
+  Dilemma.cb_start_one
