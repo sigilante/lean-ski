@@ -557,6 +557,7 @@ import Ski.Dilemma
 import Ski.Gluing
 import Ski.Horn
 import Ski.GluingK
+import Ski.CBlockLaw
 
 /-!
 # The audit manifest — build-enforced
@@ -17458,3 +17459,19 @@ open Ski.Audit
   GluingK.exI_glue
   GluingK.exK_check
   GluingK.exI_check
+
+-- Goal H, the CBlock shape closes into no checked cycle: CBlockLaw (cblock_no_cycle: no checked KCert has a phase x0 (x a) t1 post… with driver slot 0 of context S (S [·]) S; cblock_shift, cblock_only_a (variable tracing along the shift), the twin step; cb_no_cycle: the block-level instance CBlock.cb satisfies the hypotheses)
+#audit_clean
+  Dilemma.cblock_shift
+  Dilemma.subst_of_hasVar_false
+  Dilemma.hasVar_of_cblock
+  Dilemma.occ_of_sr
+  Dilemma.occ_sw_of
+  Dilemma.cblock_trace
+  Dilemma.cblock_only_a
+  Dilemma.cblock_no_cycle
+  Dilemma.cb_top
+  Dilemma.cb_a
+  Dilemma.cb_drv
+  Dilemma.cb_cx
+  Dilemma.cb_no_cycle
