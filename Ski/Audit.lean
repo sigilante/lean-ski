@@ -17509,3 +17509,6 @@ open Ski.Audit
   Dilemma.heads
   Dilemma.head_from_start
   Dilemma.driver_piece
+  Dilemma.argSub_ton_cases
+  Dilemma.occ_of_argSub
+  Dilemma.driver_piece_of
