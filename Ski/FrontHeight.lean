@@ -18,7 +18,7 @@ fact about the head run of `ton D items` from `start D = ⟨thd D, targs D, 0⟩
 PROVED (over an arbitrary start `ton D items`; `a` is the first item of the step, `b c` the next two).
 * `step_high`, `step_two`, `step_one`, `step_zero`: the exact shape of a step by the height `L`.
 * `height_step`: at a step with `L ≥ 3` nothing is read (`r` fixed) and `L' + 1 = L + |targs a|`: the height falls
-  (by one) exactly under an atom-headed first item, else it stays or rises.  `height_read`: at a step with `L ≤ 2`
+  (by one) exactly when the first item is an atom (`targs a = []`), else it stays or rises.  `height_read`: at a step with `L ≤ 2`
   exactly `3 - L` template items are read and `L' = 2 + |targs a|`.  `height_floor`: `L' ≥ 2` after every step.
   `read_iff_low`: a step reads (`r` grows) iff `L ≤ 2`.  `jump`: at `L = 0` the first item IS the template item
   `items[r]` and the head becomes its head.
@@ -27,7 +27,8 @@ PROVED (over an arbitrary start `ton D items`; `a` is the first item of the step
 * `front_known` (the one-way reader): every variable in the head or the front of a reachable state occurs in `D`
   or in a template item already read (`items[k]`, `k < r`).  `cross_two_reads`: an item holding variables of two
   template items `items[k]`, `items[l]` (each variable occurring in no other item and not in `D`) has `k, l < r`:
-  both were read, each at a step with `L ≤ 2` (`read_iff_low`).
+  both were read.  (Informal corollary, not proved here: by `read_iff_low` each read happened at a step with
+  `L ≤ 2`, and at one step only if `L ≤ 1` there, `cross_birth`.)
 * `pair_step`, `pair_run`: two variables together in one item stay together in some item along the run, unless at
   some step the FIRST item holds both (it is unfolded: its head becomes the head, its arguments items, and the two
   may part).  `unfold_wrap`: unfolding a first item `b ⋆ c` makes `thd b` the head and `c` an item again, at
@@ -327,7 +328,7 @@ theorem mk_L (a b c : Tm) (F : List Tm) (r' : Nat) : (mk a b c F r').L = (targs 
   simp only [mk, St.L, List.length_append, List.length_cons]; omega
 
 /-- **Height step.**  At a step with `L ≥ 3` nothing is read and `L' + 1 = L + |targs a|`, `a` the first item: the
-height falls, by one, exactly under an atom-headed first item (`targs a = []`); else it stays or rises.  (The
+height falls, by one, exactly when the first item is an atom (`targs a = []`); else it stays or rises.  (The
 unread template items move with it: `template_index`; this is `Dilemma.move` for the index `L`.) -/
 theorem height_step {items : List Tm} {s s' : St} (h : rstep items s = some s') (h3 : 3 ≤ s.L) :
     s'.r = s.r ∧ ∃ a F, s.front = a :: F ∧ s'.L + 1 = s.L + (targs a).length := by
@@ -476,8 +477,9 @@ theorem front_known {D : Tm} {items : List Tm} {n : Nat} {s : St} (h : rrun item
 
 /-- **A cross item needs two reads.**  If the head or a front item of a reachable state holds variables `i`, `j`
 that occur in no template item but `items[k]`, resp. `items[l]`, and not in `D`, then `k < r` and `l < r`: both
-items have been read (so, by `read_iff_low`, at steps with `L ≤ 2`; at one step if `L ≤ 1` there, `cross_birth`,
-else at two). -/
+items have been read.  The statement proved is `k < r ∧ l < r`.  (Informal corollary, not proved here: by
+`read_iff_low` each read happened at a step with `L ≤ 2`; at one step only if `L ≤ 1` there, `cross_birth`,
+else at two.) -/
 theorem cross_two_reads {D : Tm} {items : List Tm} {n : Nat} {s : St} (hr : rrun items n (start D) = some s)
     {y : Tm} (hy : y = s.hd ∨ y ∈ s.front) {i j k l : Nat} (hi : occ i y = true) (hj : occ j y = true)
     (hDi : occ i D = false) (hDj : occ j D = false)

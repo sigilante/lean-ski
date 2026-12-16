@@ -9,7 +9,7 @@ open Term
 For a `MultiCert.MCert` certificate `c` all of whose phases pass (`h : ∀ i, c.phaseOk i = true`), `OrbitArith`
 gives the head-step count `c.steps n` at the start of round `n` in closed form.  This module reads that closed
 form as number theory: the time set `S = {c.steps n}` is a finite union of quadratic progressions, it misses
-residue classes, it has density `O(√X)`, and two orbits meet in the solutions of a binary quadratic Diophantine
+residue classes, it has density `O(√X)` when `A c > 0`, and two orbits meet in the solutions of a binary quadratic Diophantine
 equation.  Everything about `S` is about ONE certificate's cut points; nothing is said about terms without a
 certificate.  `L = c.len`, `D = c.drift`, `tri m = m (m - 1) / 2`.
 
@@ -32,7 +32,8 @@ PROVED (generic, every passing `c`).
 2. Residue obstruction.  `tri_two_mul`, `quad_mod_periodic` (`quad … (m + 2 M) ≡ quad … m (mod M)`: the
    period divides `2 M`, not `M`; `tri M ≢ 0 (mod M)` for even `M`), `quad_misses_sound` (if the bounded test
    passes, NO value of the quadratic is `≡ a (mod M)`), `steps_mod_periodic` (`c.steps (n + 2 M L) ≡ c.steps n`),
-   `steps_misses_sound`.  So the question "does `S` meet the class `a mod M`" is decided by `2 M L` evaluations.
+   `steps_misses_sound`.  So "`S` misses the class `a mod M`" is certified by `2 M L` evaluations (soundness
+   only: a passing test proves the miss; the converse, that a failing test exhibits a hit, is not proved).
 3. Density.  `steps_le_iff` (`c.steps n ≤ X ↔ n < count c X`: `S` is enumerated in order, so `count` IS the
    counting function `#{n : c.steps n ≤ X}`), `steps_ge_tri` (`A c * tri (n / L) ≤ c.steps n`), `density`
    (`A c * count² ≤ L² (4 X + 8 A c)`; with `A c > 0` this is `count c X ≤ 2 L √(X / A c + 2)`, so
@@ -40,23 +41,27 @@ PROVED (generic, every passing `c`).
 4. Intersections.  `common_time_iff` (`c.steps n = d.steps m` has a solution iff some `qpoly c r a = qpoly d s b`
    with `r < L`, `s < L'`: a binary quadratic Diophantine equation in `(a, b)` per pair of residues),
    `commonTimes_spec` (the list `commonTimes` is exactly the common times `≤ X`, once `K`, `K'` rounds pass `X`),
-   `pow_same_times` (`pow c k` has the same time set as `c`: a power is a re-cut of the same run).
+   `pow_same_times` (`pow c k` has the same time set as `c`: a power is the same rounds grouped into `k`-fold
+   cycles).
 5. Heisenberg image.  `prodH_x`, `prodH_y`, `prodH_z` (`z = Σ z_i + Σ_{i<j} x_i y_j`), `wPhi_prodH`,
    `Phi_z` (`(Phi c).z = Σ frameLen_i + Σ blockLen_{i+1} ga_i + Σ_{i<j} x_i y_j`: the LÉVY-AREA reading of `z`,
    Chen's iterated sums over the generator word; the Poet's `Σ frameLen + Σ_{i<j} x_i y_j` is the case `ga = 0`).
 
 INSTANCES (kernel facts, `decide`).  Coefficients `A, B, C` of `c21`, `c32`, `c36`, `c09`; missed residue
 classes (`missed21`, …: for every `n`, `c21.steps n % M ≠ a` for the listed `(M, a)`); common times `≤ 2000` of
-`c21` with `c32` and `c36` (`common21_32`, `common21_36`); the `Φ` table over every `MCert` instance in the
-library (`phi_table`) with the slope check `2 x ≤ y` (`slopes`); the area term on `pow c21 2` (`levy_pow21`).
+`c21` with `c32` and `c36` (`common21_32`, `common21_36`); the `Φ` table over the 44 sample certificates of
+`MultiCert`, `LinearCerts`, `DupCert` and `MultiCounter` (`allCerts`, `phi_table`; omitted: `c21s`,
+`OrbitClosed.cProg`, `cHd` with `Φ = (1, 12, 26)`) with the slope check `2 x ≤ y` (`slopes`); the area term on
+`pow c21 2` (`levy_pow21`).
 
 HAND ARGUMENTS [H], not formalized.
 * "A quadratic misses a residue class mod `M` whenever its image mod `M` is not all of `ℤ/M`" is the
   definition of missing a class; the content is `quad_mod_periodic`, which makes the image mod `M` a finite
   computation (`2 M` values; the period divides `2 M` and need not divide `M`: `tri m mod 2` has period 4).
   For an odd prime `p` not dividing `A`, the image of `(A m² + (2 B - A) m + 2 C) / 2` mod `p` is a shifted set
-  of squares and has `(p + 1) / 2` classes, so `(p - 1) / 2` classes are missed (`c21`: `1 mod 3`, `3 mod 7`).
-  Not proved here.
+  of squares and has `(p + 1) / 2` classes, so `(p - 1) / 2` classes are missed BY THAT QUADRATIC.  `S` is the
+  union of the `L` residue quadratics, and it misses only the intersection of their missed sets (`c21` mod 7:
+  `q₀` misses `{1, 3, 4}`, `q₁` misses `{3, 5, 6}`, `S` misses only `3`; mod 3 both miss `1`).  Not proved here.
 * `c.steps n = d.steps m` is, per residue pair, `A a² + (2 B_r - A) a + 2 C_r = A' b² + (2 B'_s - A') b + 2 C'_s`
   (from `two_qpoly`).  Completing both squares and scaling gives `u² - A A' v² = N` with `u`, `v` affine in
   `a`, `b`: a generalized Pell equation when `A A'` is not a square (`c21`/`c09`: `12 · 16 = 192`; if one
@@ -339,7 +344,7 @@ theorem common_time_iff {d : MCert} (hc : ∀ i, c.phaseOk i = true) (hd : ∀ i
     refine ⟨a * c.len + r, b * d.len + s, ?_⟩
     rw [steps_closed c hc, steps_closed d hd, ← qpoly_eq_stepsAt, ← qpoly_eq_stepsAt, e]
 
-/-- A power of a certificate is a re-cut of the same run: the same time set. -/
+/-- A power of a certificate is the same rounds grouped into `k`-fold cycles: the same time set. -/
 theorem pow_same_times {k : Nat} (hk : 0 < k) (t : Nat) : (∃ n, (pow c k).steps n = t) ↔ ∃ n, c.steps n = t := by
   rw [OrbitAlg.steps_pow c hk]
 
@@ -500,7 +505,8 @@ theorem common21_09 (t : Nat) (ht : t ≤ 2000) :
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
   exact ⟨fun hc => h.2 ⟨ht, hc⟩, fun ho => (h.1 ho).2⟩
 
-/-- Every `MCert` instance in the library. -/
+/-- The 44 sample certificates of `MultiCert`, `LinearCerts`, `DupCert` and `MultiCounter`.  Not every `MCert`
+in the library: `c21s`, `OrbitClosed.cProg` and `cHd` (`Φ = (1, 12, 26)`) are omitted. -/
 def allCerts : List MCert :=
   [c21, c32, c36,
    LinearCerts.c00, LinearCerts.c01, LinearCerts.c02, LinearCerts.c03, LinearCerts.c04, LinearCerts.c05,
@@ -511,8 +517,8 @@ def allCerts : List MCert :=
    LinearCerts.c43, LinearCerts.c45, LinearCerts.c46, LinearCerts.c47, LinearCerts.c49, LinearCerts.c51,
    DupCert.c11, DupCert.c23, DupCert.c53, MultiCounter.Ex15.c15m, MultiCounter.Ex21.c21]
 
-/-- **The `Φ` table** over every `MCert` instance in the library (`(x, y, z)` = (drift, slope, constant); the
-cycle takes `z + y n` head steps).  Every instance has drift `x = 1`. -/
+/-- **The `Φ` table** over the 44 sample certificates in `allCerts` (`(x, y, z)` = (drift, slope, constant); the
+cycle takes `z + y n` head steps).  Every listed instance has drift `x = 1`. -/
 theorem phi_table : allCerts.map Phi =
     [⟨1, 16, 37⟩, ⟨1, 4, 10⟩, ⟨1, 4, 12⟩,
      ⟨1, 6, 14⟩, ⟨1, 8, 4⟩, ⟨1, 6, 13⟩, ⟨1, 14, 29⟩, ⟨1, 9, 15⟩, ⟨1, 8, 15⟩,
@@ -528,13 +534,14 @@ theorem phi_table : allCerts.map Phi =
 theorem phi_powers : Phi (pow c21 2) = ⟨2, 32, 90⟩ ∧ Phi (pow c21 3) = ⟨3, 48, 159⟩ ∧
     Phi (pow c32 2) = ⟨2, 8, 24⟩ ∧ Phi (pow LinearCerts.c09 2) = ⟨2, 24, 64⟩ := by decide +kernel
 
-/-- **Slopes** (kernel check over the table): on every instance `x = 1` and `4 ≤ y`, so `2 x ≤ y` (the Poet's
-conjecture) holds with room; the minimum slope `4` is attained by `c32`, `c36`, `c20`. -/
+/-- **Slopes** (kernel check over the table): on every instance in `allCerts` `x = 1` and `4 ≤ y`, so `2 x ≤ y`
+(the Poet's conjecture) holds with room there; the minimum slope `4` is attained by `MultiCert.c32` (not
+`LinearCerts.c32`, slope 8), `MultiCert.c36` and `LinearCerts.c20`. -/
 theorem slopes : allCerts.all (fun c => (Phi c).x == 1 && 4 ≤ (Phi c).y) = true := by decide +kernel
 
 /-- **The area term on a composite**: for `pow c21 2` the word is `(1,8,15) (0,8,14) (1,8,15) (0,8,14)`,
-`Σ z_i = 58`, `Σ_{i<j} x_i y_j = 32`, and `(Φ (pow c21 2)).z = 90 = 58 + 32`; on `c09` (`ga` not all zero):
-`Σ z_i = 22`, area `4`, `z = 26`. -/
+`Σ z_i = 58`, `Σ_{i<j} x_i y_j = 32`, and `(Φ (pow c21 2)).z = 90 = 58 + 32`; on `c09` (`ga = 0` throughout, so the
+`blockLen · ga` term of `Phi_z` is not exercised here): `Σ z_i = 22`, area `4`, `z = 26`. -/
 theorem levy_pow21 : (((gensOf (pow c21 2)).map phi).map Heis.z).sum = 58 ∧
     levy ((gensOf (pow c21 2)).map phi) = 32 ∧ (Phi (pow c21 2)).z = 90 ∧
     (((gensOf LinearCerts.c09).map phi).map Heis.z).sum = 22 ∧ levy ((gensOf LinearCerts.c09).map phi) = 4 ∧

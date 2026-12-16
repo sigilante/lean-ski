@@ -22,7 +22,7 @@ NOT A LAW OF "S FIRST".  The brief's general form ("`S` as the first argument, t
 template variable first") is FALSE: `front_S_hole_third` (`S S S [·]`: `x 0` at the head after 2 steps) and
 `front_S_compound_third` (`S S (S [·]) (S S S) S`: `x 0` at the head after 6 steps, before any template item).
 What the law needs is that the hole item is the SECOND argument and that everything between it and the template
-is an atom `S`: [H] an item at index 1 is wrapped at every step and lands at index `|targs a| + 1` of the next
+is an atom `S`: [H] an item at index 1 is wrapped at every step and lands at index `|targs y| + 1` of the next
 term; under atom steps it stays at index 1 and is never consumed, under a non-atom first item (`S S S` in the
 counterexample, `|targs| = 2`) it moves back and later atom steps bring it to the head.
 
@@ -37,9 +37,12 @@ the head (`m + 4` steps) with `t0`, `S t0`, `t1` as the first items and `R W'` b
 the later template items: `rescue_SS` (`t0 = S S`, 6 steps, head `x 0`, items `S S ; S (S S) ; t1 ; t2 ;
 t1 (S x0 S (S S) t1) t2 ; …`), `fail_Sx1` (`t0 = S (S x1)`, 5 steps, head `x 1`), `fail_bare` (`t0 = x i`, 3
 steps, head `x i`), `fail_atom` (`t0 = S`, 4 steps, head `t1`), `rescue_B` (`t0 = S (S S) (S S)`, 9 steps,
-head `x 0`).  [H] CHARACTERIZATION: `t0` rescues the leading-`S` driver iff its generic first arrival
-(`StallLaw`'s sense: bottom `t0`, first entry `t1`, second entry `Z`) is entry 2, the wrapped hole.  A bare `t0`
-arrives at itself (entry 1 of the block, index 0); an atom `S` hands the head to `t1`; `S (S x1)` arrives at its
+head `x 0`).  [H] CHARACTERIZATION, on bare (variable) later items `t1, t2, …`: `t0` rescues the leading-`S`
+driver iff its generic first arrival (`StallLaw`'s sense: bottom `t0`, first entry `t1`, second entry `Z`) is
+entry 2, the wrapped hole.  The restriction matters: `t0 = S` with a compound `t1 = S S` DOES reach `x 0` at the
+head at step 7, and not before (checked by `decide` on bare `t2, t3`; not recorded as a theorem here).  A bare
+`t0` arrives at the bottom (itself);
+an atom `S` hands the head to `t1`; `S (S x1)` arrives at its
 own variable; `S S` and `S (S S) (S S)` arrive at `Z`.  The hypothesis "for every `Z`" is the parametric form of a
 generic run with a fresh variable (`MultiCounter.trun_subst` turns the variable form into it; that bridge, with
 the freshness side conditions, is not written here).  Note that even the rescued block does not reproduce its
@@ -56,8 +59,9 @@ BOTH phases have `zn` with two slot variables (`x1 (x0 x1)`, `Yb (x0 Yb)`) and a
 (x1 (x0 x1))`, …); the second push item is `x 2 = x k`, no slot variable.  `CBlock.cb`, `CBlockLaw2.cb2`: none.
 LAW (trivial, from `occ_itrT_inv`): `bare_slot_single_var`: a bare slot `x l`, `l < k`, is written as
 `itrT (cx l) (x l) (wr l)`, which holds no slot variable but `x l`; `bare_slot_no_cross`: so `twoSlotVars` is
-false of it.  A cross item at the block end stands in `zn`'s position or in `push`, never in a bare-slot
-position.  (Agent gI-c states the single-variable law for the whole item list; here only the one-variable
+false of it.  So a cross item at the block end never stands in a bare-slot position (`bare_slot_no_cross`);
+on the instances above it stands in `zn`'s position or in `push` (compound template items are not covered by
+the law).  (Agent gI-c states the single-variable law for the whole item list; here only the one-variable
 reading of `subst sw (x l)` and the instance facts.)
 
 ## 3. Control: the shape lemma under `K` and `I`, and drivers that contain `K`
@@ -69,7 +73,8 @@ steps of the `S (S [·]) S` block isolated (`S (S x0) S T0 L → S x0 T0 (S T0) 
 `cblock_block_K`: `Horn.cblock_block` with `krun` in place of `trun`, the same conclusion; so the shape lemma
 is not an artefact of forbidding `K` and `I` in the run.
 
-DRIVERS WITH `K` (kernel, generic in the template items; `trun` stalls on them at the `K` head, `ck1_trun`):
+DRIVERS WITH `K` (kernel, generic in the template items; `trun` stalls at the `K` head, proved for `CK1` only,
+`ck1_trun`; `CK2`, `CK4` have no stall fact here):
 `CK1 = S (K [·]) S`: `x0 (S t0) t1 t2 …` in 2 `krun` steps: ONE write, NO residue, the template keeps its
 length (`ck1_block`).  `CK2 = K (S [·])`: `x0 t2 (t1 t2) t3 …`: `t0` deleted, position 0 a copy of `t2`,
 position 1 the cross `t1 t2` (`ck2_block`).  `CK4 = S (S (K [·]) S) S`: `x0 (S t0) (S t0) t1 …` in 3 steps:
@@ -244,7 +249,8 @@ theorem fail_bare (i : Nat) (t1 : Tm) (L : List Tm) :
     trun 3 (ton C1 (.x i :: t1 :: L)) = some (ton (.x i) (t1 :: (W (.x i) ⋆ t1) :: L)) :=
   arrival_transfer (m := 0) (H := fun _ => .x i) (R := fun Z => t1 :: Z :: L) (fun _ => rfl)
 
-/-- **The atom `t0 = S` does not rescue**: `S t1 Z t2 → t1 t2 (Z t2)`, 4 steps to the head `t1`. -/
+/-- **The atom `t0 = S` does not rescue when `t1` is variable-headed**: `S t1 Z t2 → t1 t2 (Z t2)`, 4 steps to the
+head `t1` (a compound `t1`, e.g. `S S`, may still bring `x 0` to the head later). -/
 theorem fail_atom (t1 t2 : Tm) (L : List Tm) :
     trun 4 (ton C1 (.S :: t1 :: t2 :: L)) = some (ton t1 (t2 :: (W .S ⋆ t1 ⋆ t2) :: L)) :=
   arrival_transfer (m := 1) (H := fun _ => t1) (R := fun Z => t2 :: (Z ⋆ t2) :: L) (fun Z => by

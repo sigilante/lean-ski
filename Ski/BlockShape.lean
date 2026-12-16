@@ -55,9 +55,11 @@ the positions past `r` are the pushed list):
 = the number of end items holding two or more fresh variables.  `stats C r n = some (writes, crossItems)`:
 `cB`: (1, 0); `c2`: (0, 0); `c3`: (1, 0); `c5`: (1, 2).  `c1` has no `x 0` head and no stats.
 
-THE DEGREE CONJECTURE, as a `def`.  `DegreeConj`: for every `NonDeg` driver context whose generic run arrives at
-`x 0`, every end item holds at most one fresh variable (`SingleVar`).  **It is FALSE as stated**:
-`not_degreeConj`, witnessed by `c5` (`c5_nonDeg`, `shape_c5`; the item `y₁ y₂`).  A cross item `y_a y_b` is the
+THE DEGREE CONJECTURE, as a `def`.  `GenericSingleVar` is the term-level stand-in for the briefed conjecture: for
+every `NonDeg` driver context whose generic run arrives at `x 0`, every end item holds at most one fresh variable
+(`SingleVar`).  **It is FALSE as stated**: `not_genericSingleVar`, witnessed by `c5` (`c5_nonDeg`, `shape_c5`; the
+item `y₁ y₂`).  Its failure does not touch Goal I's update-level statement: `c5` with bare items fails the block
+test (`CrossItem.c5_bare_fails`).  A cross item `y_a y_b` is the
 Poet's predicted failure shape: in the `KCert` write format the written form of a bare slot `x j` is
 `itrT cx (x j) wr`, which holds the one variable `x j`, so the cross item at a template position can be realized
 only by compound items or repeated slots.  The conjecture that stands is `DegreeConjBare`: for a phase with bare,
@@ -328,22 +330,26 @@ theorem stats_c1 : stats c1 2 3 = none := rfl
 /-- Every end item holds at most one fresh variable. -/
 def SingleVar (r : Nat) (v : Tm) : Prop := ∀ t ∈ targs v, yCount r t ≤ 1
 
-/-- THE DEGREE CONJECTURE AS BRIEFED: for every `NonDeg` driver context whose generic run arrives at `x 0`, every
-end item holds at most one fresh variable.  FALSE: `not_degreeConj` (`c5`). -/
-def DegreeConj : Prop :=
+/-- THE DEGREE CONJECTURE AS BRIEFED, at the term level (the stand-in for the briefed conjecture): for every
+`NonDeg` driver context whose generic run arrives at `x 0`, every end item holds at most one fresh variable.
+FALSE: `not_genericSingleVar` (`c5`).  Its failure does not touch Goal I's update-level statement: `c5` with bare
+items fails the block test (`CrossItem.c5_bare_fails`). -/
+def GenericSingleVar : Prop :=
   ∀ C : Tm, NonDeg C → ∀ (r n : Nat) (v : Tm), blockShape C r n = some v → thd v = .x 0 → SingleVar r v
 
 theorem c5_nonDeg : NonDeg c5 := ⟨rfl, _, _, rfl⟩
 
-theorem not_degreeConj : ¬ DegreeConj := fun h => by
+theorem not_genericSingleVar : ¬ GenericSingleVar := fun h => by
   have hs := h c5 c5_nonDeg 3 4 _ shape_c5 rfl (.x 1 ⋆ .x 2) (by rw [targs_ton]; simp [targs])
   exact absurd hs (by decide)
 
 /-- THE CONJECTURE THAT STANDS (not proved here; Goal I, module c): a phase with bare, pairwise distinct slot
-items that passes its block test has no cross item at a template position of its shape. -/
+items, hole-keeping (`NonDeg`) contexts on the non-driver slots, that passes its block test has no cross item at
+a template position of its shape. -/
 def DegreeConjBare : Prop :=
   ∀ (c : KCert) (p : Phase) (d : Nat) (js : List Nat), p.top = ton (.x d) (js.map Tm.x) →
     d < c.k → p.rdAt d = 1 → p.wrAt d = 0 → (∀ j ∈ js, j < c.k ∧ j ≠ d) → js.Nodup →
+    (∀ j ∈ js, NonDeg (c.cx j)) →
     trun p.blockLen (c.blockStart p) = some (c.blockEnd p) →
     ∀ v : Tm, blockShape (c.cx d) js.length p.blockLen = some v →
       ∀ i, i < js.length → yCount js.length ((targs v).getD i .S) ≤ 1

@@ -52,14 +52,18 @@ proved here: associativity of `mul` (not needed) and any homomorphism law for a 
   `steps r ≤ a + b r + b r²`.
 * `degree_eq_jordan` (the copy half of "degree = Jordan block size"): for a checked uncoupled certificate the
   source part of `cyc ^ q` is eventually periodic, every slot is of degree one, and time has degree at most two.
-  The linear-algebra reading (a 0/1 matrix with at most one `1` per row has no unipotent Jordan block of size
-  `≥ 2`) is the gloss, not a Lean statement.  Converse half: `jordan2_not_degree1` (the abstract block
+  The linear-algebra reading is the gloss, not a Lean statement: the LINEAR PART of the cycle map (a 0/1 matrix
+  with at most one `1` per row) has no unipotent block of size `≥ 2`; degree `d` of a counter corresponds to a
+  linear-part block of size `d` (homogenized size `d + 1`; the homogenized affine map has a size-2 block whenever
+  a drift is positive, so the gloss is about the linear part).  Converse half: `jordan2_not_degree1` (the abstract block
   `(a, b) ↦ (a + b, b + 1)` is not of degree one); for `KCert`, `OrbitImage.not_degree1_of_feed`; cubic time for
   nesting is `OrbitNest.roundLen_cubic`.
 
 PHANTOM.  `NoGenuine` alone does NOT bound the counters: `OrbitImage.Genuine.c15p` passes `check`, is `NoGenuine`
 (`Phantom.phantom_noGenuine`) and its unmentioned slot `2` is not of degree one (`phantom_quadratic`); it is not
-`Uncoupled` (`phantom_not_uncoupled`).  The degree theorem needs `Uncoupled`, or `NoGenuine` with `Visible`.
+`Uncoupled` (`phantom_not_uncoupled`).  The degree theorem is proved under `Uncoupled` (implied by `NoGenuine`
+plus `Visible`, `uncoupled_of_noGenuine`); `NoGenuine` alone does not bound the certificate's counters (the
+phantom's unmentioned slot 2); the phantom does not show the TIME conclusion fails.
 
 INSTANCES (`OrbitJordan.Inst`, by `decide` on the data and the general theorems).
 * `c15` (one phase, two slots): `cyc`: slot 0 reset, slot 1 ↦ `n 1 + 1`; `PhiK.y = [(12, some 1)]`, `z = 13`
@@ -1075,8 +1079,11 @@ open OrbitJordan
 variable (c : KCert)
 
 /-- **Degree equals Jordan block size, the copy half.**  For a checked uncoupled certificate: (i) the matrix part
-of the cycle map is eventually periodic (`cyc ^ (q + ℓ)` and `cyc ^ q` have the same sources for `q ≥ k + 1`:
-the 0/1 matrix with at most one `1` per row has no unipotent Jordan block of size `≥ 2`); (ii) every counter slot
+of the cycle map is eventually periodic (`cyc ^ (q + ℓ)` and `cyc ^ q` have the same sources for `q ≥ k + 1`;
+this is a statement about the iterated map `cyc ^ q`, which governs the counters by `nAt_cycle`:
+`nAt (q · len) j = (cyc ^ q).ap nv0 j` for `j < k`; the gloss: the LINEAR PART, a 0/1 matrix with at most one `1`
+per row, has no unipotent block of size `≥ 2`, and degree `d` of a counter corresponds to a linear-part block of
+size `d`, homogenized size `d + 1`); (ii) every counter slot
 is of degree one; (iii) the step count is of degree at most two.  The converse half (a unipotent block of size two
 gives quadratic counters) is `OrbitJordan.jordan2_not_degree1` in the abstract and
 `OrbitImage.not_degree1_of_feed` for `KCert`; cubic time for nested certificates is `OrbitNest.roundLen_cubic`. -/

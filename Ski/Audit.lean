@@ -17519,7 +17519,7 @@ open Ski.Audit
   Dilemma.occ_of_argSub
   Dilemma.driver_piece_of
 
--- Goal I (a), the block shape from the driver context alone: BlockShape (gen, blockShape: the driver context run once on fresh items; gen_subst, run_of_shape: the generic run reads to any run by trun_subst; blockStart_eq, block_of_shape: the block end of a phase is the read shape; blockLen_eq: the block length is the generic stopping time; arrival_invalid, bare_item_invalid: a generic arrival at a fresh item whose read form has a variable head ≠ the driver kills the block test; shape_extend; cblock_block_via_shape: Dilemma.cblock_block re-derived from shape_cB; instances cB, c1, c2, c3, c5 by rfl with stats (writes, crossItems); DegreeConj as briefed is refuted by c5 (not_degreeConj); DegreeConjBare is the statement left to module c)
+-- Goal I (a), the block shape from the driver context alone: BlockShape (gen, blockShape: the driver context run once on fresh items; gen_subst, run_of_shape: the generic run reads to any run by trun_subst; blockStart_eq, block_of_shape: the block end of a phase is the read shape; blockLen_eq: the block length is the generic stopping time; arrival_invalid, bare_item_invalid: a generic arrival at a fresh item whose read form has a variable head ≠ the driver kills the block test; shape_extend; cblock_block_via_shape: Dilemma.cblock_block re-derived from shape_cB; instances cB, c1, c2, c3, c5 by rfl with stats (writes, crossItems); GenericSingleVar, the term-level stand-in for the briefed conjecture, is refuted by c5 (not_genericSingleVar; its failure does not touch Goal I's update-level statement, c5 with bare items fails the block, CrossItem.c5_bare_fails); DegreeConjBare is the statement left to module c)
 #audit_clean
   BlockShape.ys
   BlockShape.gen
@@ -17568,9 +17568,9 @@ open Ski.Audit
   BlockShape.stats_c5
   BlockShape.stats_c1
   BlockShape.SingleVar
-  BlockShape.DegreeConj
+  BlockShape.GenericSingleVar
   BlockShape.c5_nonDeg
-  BlockShape.not_degreeConj
+  BlockShape.not_genericSingleVar
   BlockShape.DegreeConjBare
 
 -- Goal I, route A1: FrontHeight (the block as a one-way reader of the template: reader St/rstep simulates trun (sim, rrun_tm, run_tm); front height L: height_step, height_read, read_iff_low, jump, template_index, cross_birth; one-way reader: front_known, cross_two_reads; persistence of a pair: pair_step, pair_run, unfold_wrap; instances Cs, C2, C3, C5 by decide)

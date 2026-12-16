@@ -37,7 +37,10 @@ WHAT IS PROVED.
    `not_writeFormat_of_foreign`: the three obstructions put an item outside the write format.
    `TwinObstructed c i`: the SHAPE OUTPUT this module needs at phase `i` and does not prove: every live slot
    `l ≠ drv` with the driver's context sits as a bare template item at some position `m`, and the open run of
-   `blockLen` steps from the block start puts at position `m` an item outside slot `l`'s write format.
+   `blockLen` steps from the block start puts at position `m` an item outside slot `l`'s write format.  Under
+   `check` it holds only vacuously (`computed_at_bare` forces `y = sw l`, which is of the write format); that is
+   the strategy: derive the item from the run, then conflict with `check`.  A non-vacuous witness is `cb` with
+   the driver's context on slot 1 (not in this module).
    `not_live_driver_of_twinObstructed`: in a checked certificate with the driver at the head of phase `i`'s
    template, `TwinObstructed c i` forbids a live driver at phase `i` (by `OrbitLaw.twin`: a live driver has a live
    twin `l ≠ drv` with its context; the twin's position holds `sw l`, which is of the write format).
@@ -64,10 +67,13 @@ WHAT IS NOT PROVED (hand arguments marked [H]).
   those: if the block reads two bare items `x i`, `x j` it writes `sr (x i) ⋆ sr (x j)` (or an item over it) at
   some template position; if that position is a bare slot, `no_cross_at_slot` fails the test; if the position is
   `Z`, `zn` absorbs it and the obstruction moves to the shifted positions (`no_shift_at_slot`), as in `c5_block`.
-* `SingleVarBlock` alone does NOT give `¬ GenuineCoupledAt`: `CBlock.cb` is a `SingleVarBlock` whose block is
-  coupled (`wr 1 = 1 > rd 1 = 0`) and passes its block test; what closes `cb` is the context-shape mismatch at the
-  twin's position (`Ski/CBlockLaw.lean`: `S ⋆ T0` is not `S (S _) S`), which `TwinObstructed` records through
-  `¬ WriteFormat` and which the variable count does not see.  The Poet's "checked_block_single_var" is, for bare
+* `SingleVarBlock` alone does NOT exclude a coupled block: `CBlock.cb` is a `SingleVarBlock` whose block is
+  coupled (`wr 1 = 1 > rd 1 = 0`) and passes its block test.  `cb` is NOT a checked or `CoupledAt`
+  counterexample (for `cb` itself the twin does not exist); it shows only that no block-local argument from
+  `SingleVarBlock` excludes a coupled block.  The context-shape mismatch at the twin's position
+  (`Ski/CBlockLaw.lean`: `S ⋆ T0` is not `S (S _) S`) is the argument for the cblock FAMILY
+  (`CBlockLaw2.cblock_no_cycle_general`); `TwinObstructed` records it through `¬ WriteFormat`, which the variable
+  count does not see.  The Poet's "checked_block_single_var" is, for bare
   templates, the statement `checked_block_single_var` here: a consequence of the write format, not an extra law.
 * "At most one written slot per phase" is not proved: it needs the shape lemma.
 * `c5_bare_fails` covers the bare-bare front only; a compound first or second item under `C5` needs an analogue
@@ -365,7 +371,10 @@ theorem not_writeFormat_of_shift (c : KCert) (p : Phase) {l : Nat} (hl : l < c.k
 /-- **The shape output** this module needs at phase `i` (HYPOTHESIS; to be delivered by the block-shape and
 reading-order lemmas for a given driver context): every live slot `l ≠ drv` with the driver's context sits as a
 bare template item at some position `m`, and the open run of `blockLen` steps from the block start puts at
-position `m` an item outside slot `l`'s write format. -/
+position `m` an item outside slot `l`'s write format.  Under `check` this holds only vacuously: `computed_at_bare`
+forces `y = sw l`, which is of the write format (`sw_writeFormat`).  That is the intended use: the item is derived
+from the run and then conflicts with `check`.  A non-vacuous witness (without `check`) is `cb` with the driver's
+context on slot 1; it is not formalized here. -/
 def TwinObstructed (c : KCert) (i : Nat) : Prop :=
   ∀ l, l < c.k → l ≠ (c.ph i).drv → occ l (c.ph i).top = true → hasVar (c.cx l) = true →
     c.cx l = c.cx (c.ph i).drv →
