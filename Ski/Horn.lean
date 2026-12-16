@@ -23,6 +23,19 @@ rules of `K` and `I`, and so does the exclusion (`horn2_excluded_K`, the same st
 templates whose slot `j` is not a bare item.  `MultiCounter.Ex39.c39` satisfies the eight remaining hypotheses
 (`ex drv' = 0`, driver at the head, `x 1` an item) with `src j = src drv'`; no instance here has `src j ≠ src drv'`.
 
+STEP 3 AS THE GOAL MEANT IT (`cblock_third_slot` generalized to both orders): `cblock_block`, `cblock_two_bare`.
+With the driver of context `u ↦ S (S u) S` (read at one layer, written at none) at the head of any template
+`x0 t0 t1 post…`, the block run takes exactly two steps and ends `x0 ⋆ S T0 ⋆ (T0 (S T0)) ⋆ …`: the block test
+forces `blockLen = 2`, writes `S T0` into the first position and the RESIDUE `T0 (S T0)` into the second
+(`cblock_block`).  So with two bare slots `x a`, `x b` in the first two positions, in either order and even
+`a = b`, the block test fails for every block length, write depth, `zn` and `push` (`cblock_two_bare`): the
+second position can only be the rotating `Z` (as in `CBlock.cb`, `zn = x1 (S x1)`).  Hence a `CBlock`-driver
+template mentions at most one bare slot in its window, and a twin of the driver (needed by `OrbitLaw.genuine_twin`
+for genuine coupling) can live only behind the window, where the frame must fetch it: the open question is now
+whether the frame of such a template (`x0 ⋆ x a ⋆ Z ⋆ post…`, twin in `post`) can refill the driver from `post`
+with `ex drv' ≥ 1` — the frame start `S (S B) S ⋆ …` has the chain `S` at index 1, so `Dilemma.window` does not
+apply and the base `B` may supply atom-headed steps.  Not covered: driver contexts other than `S (S [·]) S`.
+
 HORN 3 (`h` before `j`): NO WEIGHT BEHIND A CLEAN WINDOW, a conditional law with no checked instance.
 `horn3_excluded`: for some split of the block start `h i0 | i1 i2 | i3 rest…` with `Start (h i0) i1 i2 i3`, the
 slot term `J` of `j` in `i3 :: rest`, `x j` a bare item of the template occurring in no other item nor in the
@@ -46,6 +59,9 @@ open StallLaw (Tm cl trun tstep thdS ton thd targs)
 open MultiCounter
 open OrbitImage.VarLaw (occ occ_ton occ_subst_of occ_itrT occ_trun occ_itrT_inv occ_app)
 open FifthArg (chain lf Start)
+open OrbitImage (hasVar NonDeg)
+open OrbitImage.OrbitCouple (sr sw)
+open RoundCert (subst fill)
 local infixl:100 " ⋆ " => Tm.app
 
 theorem thd_subst_var (σ : Nat → Tm) : ∀ (t : Tm) (v : Nat), thd t = .x v → thd (RoundCert.subst σ t) = thd (σ v)
@@ -313,5 +329,113 @@ theorem horn3_wr_eq_rd (c : KCert) (p : Phase) (hb : trun p.blockLen (c.blockSta
 with no atom-headed `S` step.  `K S x1 x2 x3 J → S x2 x3 J`: `J` goes from index 4 to index 2. -/
 theorem flow_fails_K : OrbitImage.KControl.krun 1 (.K ⋆ .S ⋆ .x 1 ⋆ .x 2 ⋆ .x 3 ⋆ .x 9) =
     some (.S ⋆ .x 2 ⋆ .x 3 ⋆ .x 9) := rfl
+
+
+/-! ## Step 3: the `CBlock` driver, both orders -/
+
+/-- **The shape of every block of a `CBlock`-driver.**  With the driver (slot 0, read at one layer, written at
+none) of context `u ↦ S (S u) S` at the head of the template `x0 t0 t1 post…`, the block run takes exactly two
+steps and ends with `x0 ⋆ S T0 ⋆ (T0 (S T0)) ⋆ T1 ⋆ post'…`, where `T0`, `T1` are `t0`, `t1` with the slots read in.
+So the block test holds only if `blockLen = 2`, slot writing makes `t0` into `S T0` and `t1` into the RESIDUE
+`T0 (S T0)`. -/
+theorem cblock_block (c : KCert) (p : Phase) {t0 t1 : Tm} {post : List Tm}
+    (htop : p.top = ton (.x 0 ⋆ t0) (t1 :: post)) (hk : 0 < c.k)
+    (hcx : ∀ u, fill (c.cx 0) u = .S ⋆ (.S ⋆ u) ⋆ .S) (hr0 : p.rdAt 0 = 1) (hw0 : p.wrAt 0 = 0)
+    (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p)) :
+    p.blockLen = 2 ∧ subst (sw c p) t0 = .S ⋆ subst (sr c p) t0 ∧
+      subst (sw c p) t1 = subst (sr c p) t0 ⋆ (.S ⋆ subst (sr c p) t0) := by
+  have a0 : sr c p 0 = .S ⋆ (.S ⋆ .x 0) ⋆ .S := by
+    simp only [sr, subK, if_pos hk, hr0]; exact hcx _
+  have b0 : sw c p 0 = .x 0 := by simp only [sw, subK, if_pos hk, hw0]; rfl
+  have es : c.blockStart p = ton (.S ⋆ (.S ⋆ .x 0) ⋆ .S ⋆ subst (sr c p) t0) ((t1 :: post).map (subst (sr c p))) := by
+    show subst (sr c p) p.top = _
+    rw [htop, MultiCounter.subst_ton]
+    show ton (Tm.app (sr c p 0) (subst (sr c p) t0)) _ = _
+    rw [a0]
+  have ee : c.blockEnd p = ton (.x 0 ⋆ subst (sw c p) t0) ((t1 :: post).map (subst (sw c p)) ++ p.push) := by
+    show ton (subst (sw c p) p.top) p.push = _
+    rw [htop, MultiCounter.subst_ton]
+    show ton (ton (Tm.app (sw c p 0) (subst (sw c p) t0)) _) p.push = _
+    rw [b0, ← TwinLaw.ton_append]
+  -- the two steps
+  generalize hT0 : subst (sr c p) t0 = T0 at es ⊢
+  generalize hL0 : (t1 :: post).map (subst (sr c p)) = L at es
+  have st1 : tstep (ton (.S ⋆ (.S ⋆ .x 0) ⋆ .S ⋆ T0) L) = some (ton (.S ⋆ .x 0 ⋆ T0 ⋆ (.S ⋆ T0)) L) :=
+    FirstArrival.tstep_ton L rfl
+  have st2 : tstep (ton (.S ⋆ .x 0 ⋆ T0 ⋆ (.S ⋆ T0)) L) = some (ton (.x 0 ⋆ (.S ⋆ T0) ⋆ (T0 ⋆ (.S ⋆ T0))) L) :=
+    FirstArrival.tstep_ton L rfl
+  have hs1 : thdS (ton (.S ⋆ (.S ⋆ .x 0) ⋆ .S ⋆ T0) L) = true := by rw [OrbitImage.OrbitCouple.thdS_ton]; rfl
+  have hs2 : thdS (ton (.S ⋆ .x 0 ⋆ T0 ⋆ (.S ⋆ T0)) L) = true := by rw [OrbitImage.OrbitCouple.thdS_ton]; rfl
+  have hs3 : thdS (ton (.x 0 ⋆ (.S ⋆ T0) ⋆ (T0 ⋆ (.S ⋆ T0))) L) = false := by rw [OrbitImage.OrbitCouple.thdS_ton]; rfl
+  have hend : thdS (c.blockEnd p) = false := by rw [ee, OrbitImage.OrbitCouple.thdS_ton]; rfl
+  rw [es] at hb
+  -- blockLen = 2
+  have hL : p.blockLen = 2 := by
+    generalize hn : p.blockLen = n at hb
+    rcases n with _ | _ | _ | n
+    · simp only [trun, Option.some.injEq] at hb; rw [← hb] at hend; rw [hs1] at hend; cases hend
+    · simp only [trun, hs1, st1, if_true, Option.bind_some, Option.some.injEq] at hb
+      rw [← hb] at hend; rw [hs2] at hend; cases hend
+    · rfl
+    · simp [trun, hs1, st1, hs2, st2, hs3] at hb
+  refine ⟨hL, ?_⟩
+  rw [hL] at hb
+  simp only [trun, hs1, st1, hs2, st2, if_true, Option.bind_some, Option.some.injEq] at hb
+  rw [ee] at hb
+  have ht := congrArg targs hb
+  rw [StallLaw.targs_ton, StallLaw.targs_ton] at ht
+  simp only [List.map_cons, targs] at ht
+  -- [S T0, T0 (S T0)] ++ L = [sw t0, sw t1] ++ … 
+  have ht' : [Tm.S ⋆ T0, T0 ⋆ (.S ⋆ T0)] ++ L =
+      [subst (sw c p) t0, subst (sw c p) t1] ++ (post.map (subst (sw c p)) ++ p.push) := by
+    simpa [List.append_assoc] using ht
+  simp only [List.cons_append, List.nil_append, List.cons.injEq] at ht'
+  exact ⟨ht'.1.symm, ht'.2.1.symm⟩
+
+/-- **Step 3 (both orders at once): a `CBlock`-driver admits no second bare slot in its window.**  With the
+template `x0 (x a) (x b) post…` (two bare slots in the first two positions, in either order and even `a = b`),
+the block test fails for every block length, write depth, `zn` and `push`: the block writes `S T_a` into the
+first position and the residue `T_a (S T_a)` into the second, which no slot term can be (it holds `x a` only, and
+`S T_a = T_a (S T_a)` is impossible).  `OrbitCouple.cblock_third_slot` is the case `a = 1`, `b = 2`. -/
+theorem cblock_two_bare (c : KCert) (p : Phase) {a b : Nat} {post : List Tm}
+    (htop : p.top = ton (.x 0 ⋆ .x a) (.x b :: post)) (ha : a < c.k) (hb : b < c.k)
+    (hcx : ∀ u, fill (c.cx 0) u = .S ⋆ (.S ⋆ u) ⋆ .S) (hr0 : p.rdAt 0 = 1) (hw0 : p.wrAt 0 = 0)
+    (hvb : hasVar (c.cx b) = true ∨ p.wrAt b = 0) :
+    trun p.blockLen (c.blockStart p) ≠ some (c.blockEnd p) := by
+  intro hrun
+  have hk : 0 < c.k := Nat.lt_of_le_of_lt (Nat.zero_le _) ha
+  obtain ⟨_, e0, e1⟩ := cblock_block c p htop hk hcx hr0 hw0 hrun
+  have swa : subst (sw c p) (.x a) = MultiCert.itrT (c.cx a) (.x a) (p.wrAt a) := by
+    show sw c p a = _; simp only [sw, subK, if_pos ha]
+  have swb : subst (sw c p) (.x b) = MultiCert.itrT (c.cx b) (.x b) (p.wrAt b) := by
+    show sw c p b = _; simp only [sw, subK, if_pos hb]
+  have sra : subst (sr c p) (.x a) = MultiCert.itrT (c.cx a) (.x a) (p.rdAt a) := by
+    show sr c p a = _; simp only [sr, subK, if_pos ha]
+  rw [swb, sra] at e1
+  rw [swa, sra] at e0
+  -- x b occurs in slot b's written term, hence in T_a, hence b = a
+  have hob : occ b (MultiCert.itrT (c.cx b) (.x b) (p.wrAt b)) = true := by
+    rcases hvb with hv | hw
+    · exact occ_itrT _ _ _ hv (by simp [occ]) _
+    · rw [hw]; simp [MultiCert.itrT, occ]
+  rw [e1] at hob
+  have hob' : occ b (MultiCert.itrT (c.cx a) (.x a) (p.rdAt a)) = true := by
+    rcases occ_app.1 hob with h | h
+    · exact h
+    · rcases occ_app.1 h with h' | h'
+      · cases h'
+      · exact h'
+  have hba : b = a := by
+    have := occ_itrT_inv _ _ _ _ hob'
+    simp only [occ, decide_eq_true_eq] at this; exact this.symm
+  subst hba
+  -- now S ⋆ T = T ⋆ (S ⋆ T)
+  rw [e0] at e1
+  have h1 := congrArg (fun t : Tm => match t with | .app f _ => f | t => t) e1
+  have h2 := congrArg (fun t : Tm => match t with | .app _ x => x | t => t) e1
+  simp only at h1 h2
+  -- h1 : S = T, h2 : T = S ⋆ T
+  rw [← h1] at h2
+  cases h2
 
 end Dilemma

@@ -17414,7 +17414,7 @@ open Ski.Audit
   Gluing.ex4_check
   Gluing.ex5_check
 
--- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_excluded and its krun form; horn3_excluded, horn3_wr_eq_rd: a slot behind a clean window carries no coupling weight, conditional, no checked instance; itrT_inj; flow_fails_K)
+-- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_excluded and its krun form; horn3_excluded, horn3_wr_eq_rd (conditional, no checked instance); cblock_block, cblock_two_bare (the CBlock driver admits no second bare slot in its window, both orders); itrT_inj; flow_fails_K)
 #audit_clean
   Dilemma.thd_subst_var
   Dilemma.mem_targs_subst
@@ -17436,6 +17436,8 @@ open Ski.Audit
   Dilemma.itrT_inj
   Dilemma.horn3_wr_eq_rd
   Dilemma.flow_fails_K
+  Dilemma.cblock_block
+  Dilemma.cblock_two_bare
 
 -- Goal H, step 5 (control): GluingK, the gluing law restated for head reduction with the rules of K and I (SURVIVES: glue_ord_K, glue_K, glue_of_K; instances exK with a K step before the jump, exI with an I step)
 #audit_clean
