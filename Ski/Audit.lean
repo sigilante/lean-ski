@@ -561,6 +561,7 @@ import Ski.CBlockLaw
 import Ski.CBlockLaw2
 import Ski.DriverPiece
 import Ski.BlockShape
+import Ski.FrontHeight
 
 /-!
 # The audit manifest — build-enforced
@@ -17567,3 +17568,80 @@ open Ski.Audit
   BlockShape.c5_nonDeg
   BlockShape.not_degreeConj
   BlockShape.DegreeConjBare
+
+-- Goal I, route A1: FrontHeight (the block as a one-way reader of the template: reader St/rstep simulates trun (sim, rrun_tm, run_tm); front height L: height_step, height_read, read_iff_low, jump, template_index, cross_birth; one-way reader: front_known, cross_two_reads; persistence of a pair: pair_step, pair_run, unfold_wrap; instances Cs, C2, C3, C5 by decide)
+#audit_clean
+  FrontHeight.St
+  FrontHeight.St.tm
+  FrontHeight.St.L
+  FrontHeight.mk
+  FrontHeight.readStep
+  FrontHeight.rstep
+  FrontHeight.rrun
+  FrontHeight.heights
+  FrontHeight.reads
+  FrontHeight.start
+  FrontHeight.targs_thd
+  FrontHeight.thdS_ton
+  FrontHeight.thdS_atom
+  FrontHeight.step_S
+  FrontHeight.step_short
+  FrontHeight.drop_succ_of_drop
+  FrontHeight.trun_one
+  FrontHeight.trun_succ'
+  FrontHeight.sim
+  FrontHeight.rstep_hd
+  FrontHeight.rrun_tm
+  FrontHeight.start_tm
+  FrontHeight.run_tm
+  FrontHeight.targs_tm
+  FrontHeight.template_index
+  FrontHeight.list_three
+  FrontHeight.list_two
+  FrontHeight.list_one
+  FrontHeight.list_zero
+  FrontHeight.rstep_S
+  FrontHeight.step_high
+  FrontHeight.step_two
+  FrontHeight.step_one
+  FrontHeight.step_zero
+  FrontHeight.mk_L
+  FrontHeight.height_step
+  FrontHeight.height_read
+  FrontHeight.height_floor
+  FrontHeight.read_iff_low
+  FrontHeight.jump
+  FrontHeight.cross_birth
+  FrontHeight.occ_thd
+  FrontHeight.Known
+  FrontHeight.Src
+  FrontHeight.rstep_sources
+  FrontHeight.known_start
+  FrontHeight.known_step
+  FrontHeight.known_run
+  FrontHeight.front_known
+  FrontHeight.cross_two_reads
+  FrontHeight.Pair
+  FrontHeight.pair_step
+  FrontHeight.pair_run
+  FrontHeight.unfold_wrap
+  FrontHeight.y1
+  FrontHeight.y2
+  FrontHeight.y3
+  FrontHeight.ys
+  FrontHeight.Cs
+  FrontHeight.C2
+  FrontHeight.C3
+  FrontHeight.C5
+  FrontHeight.C_heights
+  FrontHeight.C_end
+  FrontHeight.C_run
+  FrontHeight.C2_heights
+  FrontHeight.C2_end
+  FrontHeight.C3_heights
+  FrontHeight.C3_end
+  FrontHeight.C5_heights
+  FrontHeight.C5_before
+  FrontHeight.C5_end
+  FrontHeight.C5_cross
+  FrontHeight.C5_stop
