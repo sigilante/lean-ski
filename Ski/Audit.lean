@@ -17413,9 +17413,14 @@ open Ski.Audit
   Gluing.ex4_check
   Gluing.ex5_check
 
--- Goal H, horn 2 at the certificate level: Horn (horn2_same_source: with the driver at the head, slot j a bare item, a jump refill and j's sources ahead of the driver's, src j = src drv')
+-- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_same_source, horn2_excluded: in the jump configuration the coupled slot's source is never ahead of the driver's; horn3_atoms, atom_is_S)
 #audit_clean
   Dilemma.thd_subst_var
   Dilemma.mem_targs_subst
   Dilemma.mem_targs_ton
   Dilemma.horn2_same_source
+  Dilemma.occ_tonS
+  Dilemma.occ_of_thd_var
+  Dilemma.horn2_excluded
+  Dilemma.atom_is_S
+  Dilemma.horn3_atoms

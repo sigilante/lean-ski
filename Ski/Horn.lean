@@ -4,16 +4,27 @@ open Term
 /-!
 # Horn: the twin-order dilemma at the certificate level (Goal H, steps 2 and 3)
 
-HORN 2 (`h` after `j`), PROVED: `horn2_same_source`.  Let the next template have the driver as its head variable
-and the coupled slot `j` (hole-keeping context) as a bare item; let the next driver be refilled with no extra
-layer (`ex drv' = 0`: the frame ends with a JUMP to `x (src drv')`); and let the frame start put every item
-holding `x (src drv')` behind every item holding `x (src j)`.  If the frame test holds, `src j = src drv'`: the
-coupled slot and the next driver are refilled from the same source.  (By `Gluing.glue`: the item that reaches
-the head glues onto itself every item that was ahead of it, so slot `j`'s term, an item of the frame end, holds
-`x (src drv')`; a slot term holds one variable.)  So in this configuration coupling is SELF-FEED: the slot that
-the block grows is a copy of the value that drives it (`OrbitImage`'s doubling shape), not a transfer between two
-independent counters.  Not covered: `ex drv' ≥ 1` (the head of the frame end is the context's head, not a jump),
-templates whose slot `j` is not a bare item, and the order "`h` before `j`" (horn 3).
+HORN 2 (`h` after `j`), EXCLUDED in the jump configuration: `horn2_excluded`.  Let the next template have the
+driver as its head variable and the coupled slot `j` (hole-keeping context) as a bare item, and let the next
+driver be refilled with no extra layer (`ex drv' = 0`: the frame ends with a JUMP to `x (src drv')`).  If the
+frame test holds, then NO split of the frame start's items puts every item holding `x (src drv')` behind every
+item holding `x (src j)`.  Proof: `horn2_same_source` first derives `src j = src drv'` from such a split
+(`Gluing.glue`: the item that jumps to the head glues onto itself every item ahead of it, and a slot term holds
+one variable); but then the split says no item holds that variable, while the frame end's head is that variable
+and head steps create no variable (`occ_trun`).  So the order "coupled slot's source ahead of the driver's
+source" is impossible here: the coupled slot's source is always at or behind the driver's source.
+`horn2_same_source` is kept as the lemma; its hypotheses are jointly inconsistent (Wizard), so it certifies no
+configuration by itself.  Not covered: `ex drv' ≥ 1` (the frame end's head is the context's head, not a jump),
+templates whose slot `j` is not a bare item.  `MultiCounter.Ex39.c39` has the structural shape (`ex drv' = 0`,
+`src j = src drv'`) and, as the law says, no such split.
+
+HORN 3 (`h` before `j`), REDUCED, not decided.  With the coupled slot behind the driver's source, the frame can
+jump with the slot untouched (`FifthArg.last_kept`: items past the window are passive), and the slot stands at
+index ≥ 3 of the next block start (`2 + ` the driver context's spine arguments, ≥ 1 for a `NonDeg` context).  To
+be written it must become the third argument of a step (`Dilemma.birth`): `horn3_atoms`, an item tracked from
+index `k` to index 2 passes through at least `k − 2` atom-headed steps, each consuming a bare `S` at the front
+(`atom_is_S`) and merging the two items behind it.  Whether the driver's unfolded pieces can supply those `S`
+items before `x (src drv')` is consumed is the open design question (hand analysis in `notes/P3-B-image.md`).
 -/
 
 namespace Dilemma
@@ -71,5 +82,60 @@ theorem horn2_same_source (c : KCert) (p q : Phase) (hf : trun p.frameLen (c.fra
   have := occ_itrT_inv _ _ _ _ this
   simp only [occ, decide_eq_true_eq] at this
   exact this
+
+theorem occ_tonS (i : Nat) : ∀ (l : List Tm) (t : Tm), occ i t = false → occ i (ton t l) = true → ∃ s ∈ l, occ i s = true
+  | [], t, h0, h => by simp [ton] at h; rw [h0] at h; exact absurd h (by simp)
+  | a :: l, t, h0, h => by
+    cases ha : occ i a with
+    | true => exact ⟨a, List.mem_cons_self .., ha⟩
+    | false =>
+      have h1 : occ i (.app t a) = false := by simp [occ, h0, ha]
+      obtain ⟨s, hs, hs'⟩ := occ_tonS i l (.app t a) h1 h
+      exact ⟨s, List.mem_cons_of_mem _ hs, hs'⟩
+
+theorem occ_of_thd_var : ∀ (t : Tm) (v : Nat), thd t = .x v → occ v t = true
+  | .x w, v, ht => by cases ht; simp [occ]
+  | .app f a, v, ht => OrbitImage.VarLaw.occ_app.2 (Or.inl (occ_of_thd_var f v ht))
+  | .S, _, ht | .K, _, ht | .I, _, ht => by cases ht
+
+/-- **Horn 2 is excluded** (jump configuration): the hypotheses of `horn2_same_source` are jointly inconsistent,
+so no split of the frame start puts the driver's source behind the coupled slot's source. -/
+theorem horn2_excluded (c : KCert) (p q : Phase) (hf : trun p.frameLen (c.frameStart p) = some (c.frameEnd p q))
+    (hs : thdS (c.frameStart p) = true) (hd : q.drv < c.k) (hhead : thd q.top = .x q.drv) (hex : p.exAt q.drv = 0)
+    (j : Nat) (hj : j < c.k) (hv : OrbitImage.hasVar (c.cx j) = true) (hjt : Tm.x j ∈ targs q.top) {L M : List Tm}
+    (hLM : targs (c.frameStart p) = L ++ M) (hL : ∀ s ∈ L, occ (p.srcAt q.drv) s = false)
+    (hM : ∀ s ∈ M, occ (p.srcAt j) s = false) : False := by
+  have heq := horn2_same_source c p q hf hs hd hhead hex j hj hv hjt hLM hL hM
+  have hhd : thd (c.frameEnd p q) = .x (p.srcAt q.drv) := by
+    show thd (ton (RoundCert.subst _ q.top) p.fpush) = _
+    rw [StallLaw.thd_ton, thd_subst_var _ q.top q.drv hhead]
+    simp only [subK, if_pos hd, hex]; rfl
+  have h1 := occ_trun _ hf (occ_of_thd_var _ _ hhd)
+  have e0 : c.frameStart p = ton .S (L ++ M) := by
+    have := TwinLaw.eq_ton (c.frameStart p)
+    rw [FirstArrival.thd_S hs, hLM] at this; exact this
+  rw [e0] at h1
+  obtain ⟨s, hs1, hs2⟩ := occ_tonS _ _ .S rfl h1
+  rcases List.mem_append.1 hs1 with h2 | h2
+  · rw [hL s h2] at hs2; exact absurd hs2 (by simp)
+  · rw [heq] at hM; rw [hM s h2] at hs2; exact absurd hs2 (by simp)
+
+/-! ## Horn 3 -/
+
+/-- An atom-headed step whose result is still `S`-headed consumed the atom `S`. -/
+theorem atom_is_S {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
+    (h : tstep t = some t₁) (ha : targs a = []) (hs₁ : thdS t₁ = true) : a = .S := by
+  have hd := (TwinLaw.step_items hs ht h).1
+  rw [FirstArrival.thd_S hs₁] at hd
+  rcases (targs_nil_iff a).1 ha with e | e | e | ⟨i, e⟩
+  · exact e
+  · subst e; cases hd
+  · subst e; cases hd
+  · subst e; cases hd
+
+/-- **Horn 3, the price of writing a deep slot.**  An item tracked from index `k` to index `2` (the third
+argument's position, where a layer is born on it) passes through at least `k - 2` atom-headed steps. -/
+theorem horn3_atoms {t u : Tm} {k s : Nat} (h : TrkA t k u 2 s) : k ≤ 2 + s := by
+  have := trkA_forward h; omega
 
 end Dilemma
