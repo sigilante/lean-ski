@@ -554,6 +554,7 @@ import Ski.InputBlind
 import Ski.OneLoop
 import Ski.SelfCall
 import Ski.Dilemma
+import Ski.Gluing
 
 /-!
 # The audit manifest — build-enforced
@@ -17381,3 +17382,32 @@ open Ski.Audit
   Dilemma.nonatom_step
   Dilemma.first_consumed
   Dilemma.of21_items
+
+-- Gluing (the jump glues: from a start whose x j-items all stand ahead of its x h-items, a run ending with x h at
+-- the head has every x j-item holding x h, the pieces of the last consumed item included; the node-level order law
+-- ordOK is the invariant; jump_glues: the atom step c :: (b ⋆ c) :: R and the next step's items)
+#audit_clean
+  Gluing.isv
+  Gluing.occ_isv
+  Gluing.ord_of_noP
+  Gluing.ord_of_noQ
+  Gluing.ord_ton_noQ
+  Gluing.ord_ton_split
+  Gluing.ord_head
+  Gluing.glue_ord
+  Gluing.glue
+  Gluing.glue_idx
+  Gluing.thd_of_atom
+  Gluing.jump_glues
+  Gluing.jump_glues_next
+  Gluing.jump_glues_idx
+  Gluing.ex4
+  Gluing.ex5
+  Gluing.ex4_run
+  Gluing.ex5_run
+  Gluing.ex4_hyp
+  Gluing.ex5_hyp
+  Gluing.ex4_glue
+  Gluing.ex5_glue
+  Gluing.ex4_check
+  Gluing.ex5_check
