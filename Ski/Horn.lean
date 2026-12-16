@@ -23,20 +23,22 @@ rules of `K` and `I`, and so does the exclusion (`horn2_excluded_K`, the same st
 templates whose slot `j` is not a bare item.  `MultiCounter.Ex39.c39` satisfies the eight remaining hypotheses
 (`ex drv' = 0`, driver at the head, `x 1` an item) with `src j = src drv'`; no instance here has `src j ≠ src drv'`.
 
-HORN 3 (`h` before `j`), EXCLUDED OUTSIDE CHAINS: `horn3_excluded`, `horn3_wr_eq_rd`.  Let the block start of a
-phase be `h i0 i1 i2 i3 rest…` with `Start (h i0) i1 i2 i3` (no chain among `h i0`, `i1`, `i2`), and let the slot
-term `J` of `j` stand behind the window with `x j` nowhere else.  Then `J` is never a third argument
-(`FifthArg.last_kept` / `InputBlind.input_unused` applied to the BLOCK run), so the written term of slot `j` at the
-block end is `J` itself, and for a `NonDeg` context `wr j = rd j`: no coupling weight.  Together with the frame
-(`Dilemma.window`: a slot behind the frame window is passive, and the jump leaves it at index ≥ 3 of the next
-block start, [H] in `notes/P3-B-image.md`), the configuration "coupled slot behind the driver's source" is
-excluded whenever the window of the block start holds no chain.  WHAT IS LEFT: a chain (`S`, `S S`, `S (S S)`, …)
-inside the first three items of the block start (c15's frame has that shape), or the coupled slot itself within
-the first three items (the `CBlock.cb` shape, which couples at the block but whose frame is the open question of
-horn 2 with `ex ≥ 1`).  `horn3_atoms`/`atom_is_S` price the alternative route (the slot moving forward) and are
-superseded by the exclusion where `Start` holds.  CONTROL: `flow_fails_K` — a `K` step moves every item behind
-it forward by two with no atom step, so one-way flow, and the last-argument law behind `horn3_excluded`, are
-`S`-specific (`RoutingLaw.routing_fails_K`), unlike the gluing law.
+HORN 3 (`h` before `j`): NO WEIGHT BEHIND A CLEAN WINDOW, a conditional law with no checked instance.
+`horn3_excluded`: for some split of the block start `h i0 | i1 i2 | i3 rest…` with `Start (h i0) i1 i2 i3`, the
+slot term `J` of `j` in `i3 :: rest`, `x j` a bare item of the template occurring in no other item nor in the
+window, `hasVar (cx j)`, `j < k`, and the block test: the written term of slot `j` at the block end is `J`
+itself (`InputBlind.input_unused` on the BLOCK run: `i3 :: rest` stands untouched).  `horn3_wr_eq_rd`: with a
+`NonDeg` context, `wr j = rd j`, no coupling weight.  WHERE IT STANDS: in every checked certificate here (`c15`,
+`c39`, `ofMulti c21` both phases, `CBlock.cb`) the block start has four items and every slot term is at index
+≤ 2, so the law applies to none of them; the [H] bridge in `notes/P3-B-image.md` ("the jump leaves the slot at
+index ≥ 3 of the next block start") is not proved and the instances go the other way.  So the residual of
+horn 3 is exactly: the coupled slot WITHIN the first three items of the block start (the `CBlock.cb` shape,
+coupling at the block), whose frame is horn 2 with `ex drv' ≥ 1` (open), or a split before the slot failing
+`Start` (a chain among `h i0`, `i1`, `i2`, or an atom `i3` occurring in the window).  `horn3_atoms`/`atom_is_S`
+price the slot's forward motion and are superseded where `Start` holds.  CONTROL: `flow_fails_K` — one instance:
+a `K` step moves every item behind it forward by two with no atom step, so one-way flow (no `krun` form of
+`horn3_atoms` is stated) and the last-argument law behind `horn3_excluded` (`RoutingLaw.routing_fails_K`) are
+`S`-specific, unlike the gluing law (`GluingK.glue_K`).
 -/
 
 namespace Dilemma
@@ -205,7 +207,7 @@ theorem horn3_atoms {t u : Tm} {k s : Nat} (h : TrkA t k u 2 s) : k ≤ 2 + s :=
   have := trkA_forward h; omega
 
 
-/-! ## Horn 3 excluded outside chains -/
+/-! ## Horn 3: no weight behind a clean window -/
 
 theorem occ_ton_cases (j : Nat) : ∀ (l : List Tm) (t : Tm), occ j (ton t l) = true → occ j t = true ∨ ∃ y ∈ l, occ j y = true
   | [], t, h => Or.inl h
@@ -219,7 +221,7 @@ theorem occ_ton_cases (j : Nat) : ∀ (l : List Tm) (t : Tm), occ j (ton t l) = 
 theorem occ_of_mem_targs {j : Nat} {y t : Tm} (hy : y ∈ targs t) (h : occ j y = true) : occ j t = true :=
   SpecBound.occ_targs j t y hy h
 
-/-- **Horn 3 is excluded when the block start's window holds no chain.**  Let the block start of a phase be
+/-- **Horn 3: no weight behind a clean window** (conditional; no checked certificate has a slot term at index ≥ 3).  Let the block start of a phase be
 `h i0 i1 i2 i3 rest…` with `Start (h i0) i1 i2 i3` (none of `h i0`, `i1`, `i2` a chain; `i3`, if an atom, in none
 of them), let the slot term `J` stand behind the window (`J ∈ i3 :: rest`) and `x j` occur in no other item nor
 in the window, and let the block test hold.  If `x j` is an item of the template, then the written term of slot `j` at the block end IS `J`: the slot

@@ -17414,7 +17414,7 @@ open Ski.Audit
   Gluing.ex4_check
   Gluing.ex5_check
 
--- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_excluded and its krun form; horn3_excluded, horn3_wr_eq_rd: no coupling weight when the block start's window holds no chain; itrT_inj; flow_fails_K)
+-- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_excluded and its krun form; horn3_excluded, horn3_wr_eq_rd: a slot behind a clean window carries no coupling weight, conditional, no checked instance; itrT_inj; flow_fails_K)
 #audit_clean
   Dilemma.thd_subst_var
   Dilemma.mem_targs_subst
