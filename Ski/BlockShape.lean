@@ -64,7 +64,8 @@ Poet's predicted failure shape: in the `KCert` write format the written form of 
 `itrT cx (x j) wr`, which holds the one variable `x j`, so the cross item at a template position can be realized
 only by compound items or repeated slots.  The conjecture that stands is `DegreeConjBare`: for a phase with bare,
 pairwise distinct slot items that passes its block test, no template position of the shape holds two fresh
-variables.  NOT PROVED here; it is the business of the CrossItem module (Goal I, module c).
+variables.  NOT PROVED here nor elsewhere on this branch: OPEN (the write-format lemmas of `CrossItem` are the
+natural tools; `CrossItem.no_cross_at_slot` gives the slot-position half).
 
 NOT CLAIMED.  Nothing about frames, rounds or the counter vector; nothing about compound template items or
 pumped items at the arrival (see `arrival_invalid`); `DegreeConjBare` is a statement, not a theorem; the
@@ -343,7 +344,7 @@ theorem not_genericSingleVar : ¬ GenericSingleVar := fun h => by
   have hs := h c5 c5_nonDeg 3 4 _ shape_c5 rfl (.x 1 ⋆ .x 2) (by rw [targs_ton]; simp [targs])
   exact absurd hs (by decide)
 
-/-- THE CONJECTURE THAT STANDS (not proved here; Goal I, module c): a phase with bare, pairwise distinct slot
+/-- THE CONJECTURE THAT STANDS (OPEN, not proved on this branch): a phase with bare, pairwise distinct slot
 items, hole-keeping (`NonDeg`) contexts on the non-driver slots, that passes its block test has no cross item at
 a template position of its shape. -/
 def DegreeConjBare : Prop :=

@@ -51,7 +51,7 @@ INSTANCES (kernel facts, `decide`).  Coefficients `A, B, C` of `c21`, `c32`, `c3
 classes (`missed21`, …: for every `n`, `c21.steps n % M ≠ a` for the listed `(M, a)`); common times `≤ 2000` of
 `c21` with `c32` and `c36` (`common21_32`, `common21_36`); the `Φ` table over the 44 sample certificates of
 `MultiCert`, `LinearCerts`, `DupCert` and `MultiCounter` (`allCerts`, `phi_table`; omitted: `c21s`,
-`OrbitClosed.cProg`, `cHd` with `Φ = (1, 12, 26)`) with the slope check `2 x ≤ y` (`slopes`); the area term on
+`OrbitClosed.cProg`, `cHd` with `Φ = (1, 12, 26)`) with the check `x = 1 ∧ 4 ≤ y` (`slopes`); the area term on
 `pow c21 2` (`levy_pow21`).
 
 HAND ARGUMENTS [H], not formalized.
@@ -70,11 +70,12 @@ HAND ARGUMENTS [H], not formalized.
   equations over `ℤ` are decidable (Lagrange and Gauss for the Pell and factoring cases; in general
   Grunewald–Segal 1981), so "do two certified orbits share a time beyond `X`" is decidable from the
   certificates.  None of this is formalized: only the bounded instance lists are kernel-checked.
-* Slopes: on every instance in the library `y ≥ 2 x` holds (`slopes`, a kernel check over the list), but the
+* Slopes: on the 44 sample certificates `x = 1` and `y ≥ 4` hold (`slopes`, a kernel check over the list: it tests
+  `x == 1 && 4 ≤ y`, which implies `2 x ≤ y` there), but the
   evidence is weak: every instance has drift `x = 1` (`phi_table`), so the check says only `y ≥ 2`, and the
   observed minimum is `y = 4`.  The powers have `x = k`, `y = k y_1`, so they add nothing.  A proof would need
   to say why a passing phase whose frame raises the counter (`yb > cY (next)`) is accompanied by at least two
-  block steps per raised layer; no such law is proved, and no instance with `x ≥ 2` other than powers exists.
+  block steps per raised layer; no such law is proved; whether an instance with `x ≥ 2` other than a power exists is not checked.
 * Nothing here is about `KCert` (several counters).  The generic parts (`quad`, `quadMisses`, `count`) take any
   quadratic; they are ready for the `KCert` closed form once it exists.
 

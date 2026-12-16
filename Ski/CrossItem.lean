@@ -61,9 +61,10 @@ WHAT IS PROVED.
 
 WHAT IS NOT PROVED (hand arguments marked [H]).
 * `TwinObstructed` is a hypothesis.  To discharge it for a driver context `C` one needs the block-shape lemma
-  (agent gI-a, `BlockShape`: the open run from `C[x d] items…` as a function of `C` and the read forms, by
-  `trun_subst`) and the reading order (agent gI-b, `FrontHeight`: a template item is read only when the front
-  height is `≤ 2`, and two reads produce a wrap of two read items — a cross item, `two_reads_cross`).  [H] With
+  (`BlockShape`: the open run from `C[x d] items…` as a function of `C` and the read forms, by
+  `trun_subst`) and the reading order (`FrontHeight`: a template item is read only when the front
+  height is `≤ 2`, `read_iff_low`; a cross item needs both of its items read, `cross_two_reads`, and persists
+  unless unfolded, `pair_run`; the multi-step birth of a cross item from two reads is NOT proved).  [H] With
   those: if the block reads two bare items `x i`, `x j` it writes `sr (x i) ⋆ sr (x j)` (or an item over it) at
   some template position; if that position is a bare slot, `no_cross_at_slot` fails the test; if the position is
   `Z`, `zn` absorbs it and the obstruction moves to the shifted positions (`no_shift_at_slot`), as in `c5_block`.

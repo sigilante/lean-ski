@@ -80,12 +80,12 @@ length (`ck1_block`).  `CK2 = K (S [·])`: `x0 t2 (t1 t2) t3 …`: `t0` deleted,
 position 1 the cross `t1 t2` (`ck2_block`).  `CK4 = S (S (K [·]) S) S`: `x0 (S t0) (S t0) t1 …` in 3 steps:
 TWO positions written, both with `S t0` (`ck4_block`); its `S`-twin `C3 = S (S (S [·]) S) S` gives
 `x0 (S t0) (t0 (S t0)) (S t0) t1 …` (`c3_block`): the same two writes of `S t0` plus the RESIDUE `t0 (S t0)`
-between them.  [H] READING: the count of written positions does not separate `S` from `K` (`C3` writes two
+between them.  [H] READING: the count of written POSITIONS (not written slots: `BlockShape` counts `c3` as one written slot) does not separate `S` from `K` (`C3` writes two
 positions under `S` as well); what `K` buys is DELETION.  Under `S` every step wraps the item at index 1 around
 the item at index 2 (`b c`), so a block that writes `S t0` also leaves the residue `t0 (S t0)` (or deletes nothing
 and shifts the template); under `K` the residue is removed (`CK1`: the clean increment with no junk; `CK4`: the
 second copy replaces the residue).  Written items in both worlds hold the variables of the consumed items;
-`CK2` shows the cross `t1 t2` in a slot position under `K`, as `C5 = S (S S) (S [·])` does under `S` (Goal I
+`CK2` shows the cross `t1 t2` in a slot position under `K`, as `C5 = S (S S) (S [·])` does under `S` in the GENERIC run (where the block test then fails: `CrossItem.c5_bare_fails`, `no_cross_at_slot`; Goal I
 notes).  So the one-write law as "one written position" is not `S`-specific; its `S`-specific content is
 "one write AND its residue, nothing deleted", the residue being what non-deletion forces.  Nothing about
 universality.

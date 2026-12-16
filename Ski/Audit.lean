@@ -17706,6 +17706,8 @@ open Ski.Audit
 -- Goal I (route B1), OrbitJordan: copy maps (0/1 matrices with at most one 1 per row) and their eventual periodicity by pigeonhole; KCert under Uncoupled: update_affine / nxt_ap (the update is the copy map pm), nAt_seg / nAt_cycle (nAt (q len) = cyc^q nv0), nAt_per / nAt_per_res (counters eventually affine on residue classes with integer drifts), degree_one_K, phaseLen_eq (phase length affine in the counters), timed copy maps TAff with len_mul (sequential composition), PhiK (Heisenberg-type image of a cycle), cycLen_phiK, steps_cycles (power formula), steps_second_diff_K / steps_second_diff_res (second difference ℓ·Dk), steps_le_K / time_quadratic_K, degree_eq_jordan; phantom: NoGenuine alone does not bound counters (phantom_quadratic); instances c15, c39, ofMulti c21 (cycle maps, PhiK, closed forms, Dk)
 #audit_clean
   OrbitJordan.rd
+  OrbitJordan.rd_none
+  OrbitJordan.rd_some
   OrbitJordan.rd_add
   OrbitJordan.rd_congr
   OrbitJordan.Cp
