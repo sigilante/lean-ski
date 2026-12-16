@@ -560,6 +560,7 @@ import Ski.GluingK
 import Ski.CBlockLaw
 import Ski.CBlockLaw2
 import Ski.DriverPiece
+import Ski.BlockShape
 
 /-!
 # The audit manifest — build-enforced
@@ -17512,3 +17513,57 @@ open Ski.Audit
   Dilemma.argSub_ton_cases
   Dilemma.occ_of_argSub
   Dilemma.driver_piece_of
+
+-- Goal I (a), the block shape from the driver context alone: BlockShape (gen, blockShape: the driver context run once on fresh items; gen_subst, run_of_shape: the generic run reads to any run by trun_subst; blockStart_eq, block_of_shape: the block end of a phase is the read shape; blockLen_eq: the block length is the generic stopping time; arrival_invalid, bare_item_invalid: a generic arrival at a fresh item whose read form has a variable head ≠ the driver kills the block test; shape_extend; cblock_block_via_shape: Dilemma.cblock_block re-derived from shape_cB; instances cB, c1, c2, c3, c5 by rfl with stats (writes, crossItems); DegreeConj as briefed is refuted by c5 (not_degreeConj); DegreeConjBare is the statement left to module c)
+#audit_clean
+  BlockShape.ys
+  BlockShape.gen
+  BlockShape.blockShape
+  BlockShape.itemSub
+  BlockShape.getD_map
+  BlockShape.map_xs_getD
+  BlockShape.ys_subst
+  BlockShape.gen_subst
+  BlockShape.run_of_shape
+  BlockShape.thdS_thd
+  BlockShape.xs_add
+  BlockShape.shape_extend
+  BlockShape.readSub
+  BlockShape.readSub_item
+  BlockShape.sr_drv
+  BlockShape.sw_drv
+  BlockShape.blockStart_eq
+  BlockShape.block_of_shape
+  BlockShape.thd_blockEnd
+  BlockShape.thdS_blockEnd
+  BlockShape.blockLen_eq
+  BlockShape.arrival_invalid
+  BlockShape.bare_item_invalid
+  BlockShape.cB
+  BlockShape.c1
+  BlockShape.c2
+  BlockShape.c3
+  BlockShape.c5
+  BlockShape.shape_cB
+  BlockShape.shape_cB_stop
+  BlockShape.shape_c2
+  BlockShape.shape_c3
+  BlockShape.shape_c5
+  BlockShape.shape_c1
+  BlockShape.c1_bare_invalid
+  BlockShape.cblock_block_via_shape
+  BlockShape.yCount
+  BlockShape.writtenAt
+  BlockShape.writes
+  BlockShape.crossItems
+  BlockShape.stats
+  BlockShape.stats_cB
+  BlockShape.stats_c2
+  BlockShape.stats_c3
+  BlockShape.stats_c5
+  BlockShape.stats_c1
+  BlockShape.SingleVar
+  BlockShape.DegreeConj
+  BlockShape.c5_nonDeg
+  BlockShape.not_degreeConj
+  BlockShape.DegreeConjBare
