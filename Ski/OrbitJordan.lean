@@ -4,9 +4,86 @@ open Term
 /-!
 # OrbitJordan: the degree theorem for uncoupled `KCert` (copy matrices, eventual periodicity, quadratic time)
 
-HEADER TO BE WRITTEN AFTER THE PROOFS.
--/
+Goal I, route B1.  A `KCert` phase updates the counter vector by `nxt i n j` (`MultiCounter`); `OrbitImage` shows
+that off the structural test `CoupledAt` the update of slot `j` is a copy of one slot plus a constant.  This file
+takes that as the hypothesis `Uncoupled c := ∀ i j, j < k → ¬ CoupledAt i j` and derives the degree theorem.
 
+COPY MAPS (`OrbitJordan.Cp`).  A copy map has `src : Nat → Option Nat` (the slot read, `none` reading `0`) and
+`cst : Nat → Nat`; it acts by `ap A n j = rd (src j) n + cst j`, i.e. its matrix is 0/1 with at most one `1` per
+row.  `comp` is composition (`ap_comp`), with `id`, `comp_assoc`; `pow`; `ap_pow`: the iterate reads `n` at the
+iterated source `iter src q j` and adds the constants along the source chain.  `Bdd k`: sources below `k` stay
+below `k` (closed under `comp`, `pow`).
+
+EVENTUAL PERIODICITY.  `pigeon` (a sequence with values `≤ k` repeats within `k + 2` terms) gives `iter_per`:
+every source chain of a `Bdd k` map is periodic with preperiod `≤ k + 1` and positive period, and `iter_per_all`
+a common period `ℓ` from `k + 1` on.  Hence `pow_per`/`ap_pow_per`: `(A ^ (q + ℓ)).src j = (A ^ q).src j` and
+`(A ^ (q + ℓ)).ap n j = (A ^ q).ap n j + dr A t0 ℓ j` for `q ≥ t0`, the drift `dr` being the window sum of the
+constants along one period (`window_per`: window sums of a periodic sequence are constant).  Special cases:
+`ap_pow_fixed` (`src j = some j`: `n j + q · cst j`), `ap_pow_reset` (`src j = none`: constant `cst j`).
+
+TIMED COPY MAPS (`OrbitJordan.TAff`).  `⟨A, y, z⟩` with `y : List (Nat × Option Nat)` a time functional
+`lin y n = Σ c · rd o n`; `len T n = z + lin y n`.  `mul T1 T2 = ⟨T2.A ∘ T1.A, T1.y ++ pull T2.y T1.A, T1.z + T2.z +
+lin T2.y T1.A.cst⟩` and `len_mul`: `len (T1 · T2) n = len T1 n + len T2 (T1.A.ap n)` (sequential composition; the
+constant picks up the area-type term `lin T2.y T1.A.cst`, the analogue of `x · y` in `OrbitHeis.Heis.mul`).  Not
+proved here: associativity of `mul` (not needed) and any homomorphism law for a `KCert` sequencing operator
+(`seq` exists for `MCert` only; see NOT CLAIMED).
+
+`KCert` (namespace `MultiCounter.KCert`, hypotheses `h : ∀ i, PhaseOk i` and `hu : Uncoupled c`):
+* `update_affine`: `nxt i n j = hat i n (sg i j) + bg i j` for `j < k` with `¬ CoupledAt i j`, the source `sg`
+  and constant `bg` read from the data (`sgOf`, `bgOf`); `nxt_ap`: the update is the copy map `pm i`
+  (`pm_bdd`).  `uncoupled_iff`: `Uncoupled ↔ ¬ Coupled`; `uncoupled_of_lt`: decided on `i < len`;
+  `uncoupled_of_noGenuine`: `NoGenuine` (no `GenuineCoupledAt`) plus `Visible` (every slot mentioned by every
+  template, non-degenerate context) gives `Uncoupled`.
+* `seg i m` (phases `i … i+m-1`), `nAt_seg`: `nAt (i + m) j = (seg i m).ap (nAt i) j`; `cyc = seg 0 len`,
+  `nAt_cycle`: `nAt (q · len) j = (cyc ^ q).ap nv0 j`.
+* `IsPeriod ℓ` (`ℓ` a period of every source chain of `cyc` from `k + 1` on), `period_exists`;
+  `nAt_per`: `nAt ((q + ℓ) len) j = nAt (q len) j + drift ℓ j` for `q ≥ k + 1`; `nAt_per_res` the same at every
+  phase `i` of the cycle with `driftAt ℓ i j`; `nAt_res_pow`: `m` periods add `m · driftAt`.  So on every residue
+  class mod `ℓ · len`, from phase `(k + 1) len` on, each slot is constant (drift `0`) or affine with positive
+  integer drift.  `degree_one_K`: `∃ a b, nAt r j ≤ a + b r` (re-export of `OrbitImage.degree1_of_uncoupled`).
+* Time.  `phaseLen_eq`: `phaseLen i n = zc i + yc i · rd (ysrc i) n` (unconditional: frame length plus block
+  length times the refilled driver's value).  `tph i`, `tseg`, `tseg_len`: the head steps of a segment are the
+  timed segment's functional of the counter vector at its start.  `PhiK c = tseg 0 len` is the Heisenberg-type
+  image of the cycle: `cycLen_phiK`: `steps ((q + 1) len) = steps (q len) + PhiK.len (nAt (q len))`;
+  `steps_cycles`: `steps (q len) = trLen + (PhiK ^ q).len nv0` (power formula).
+* `steps_second_diff_K`: for `q ≥ k + 1`, `steps ((q + 2ℓ) len) + steps (q len) = 2 steps ((q + ℓ) len) + ℓ · Dk ℓ`
+  with `Dk ℓ = lin PhiK.y (drift ℓ)`; `steps_second_diff_res`: the same on every residue `i` with the same
+  constant (the `KCert` form of `OrbitArith.steps_second_diff`).  `steps_le_K`/`time_quadratic_K`:
+  `steps r ≤ a + b r + b r²`.
+* `degree_eq_jordan` (the copy half of "degree = Jordan block size"): for a checked uncoupled certificate the
+  source part of `cyc ^ q` is eventually periodic, every slot is of degree one, and time has degree at most two.
+  The linear-algebra reading (a 0/1 matrix with at most one `1` per row has no unipotent Jordan block of size
+  `≥ 2`) is the gloss, not a Lean statement.  Converse half: `jordan2_not_degree1` (the abstract block
+  `(a, b) ↦ (a + b, b + 1)` is not of degree one); for `KCert`, `OrbitImage.not_degree1_of_feed`; cubic time for
+  nesting is `OrbitNest.roundLen_cubic`.
+
+PHANTOM.  `NoGenuine` alone does NOT bound the counters: `OrbitImage.Genuine.c15p` passes `check`, is `NoGenuine`
+(`Phantom.phantom_noGenuine`) and its unmentioned slot `2` is not of degree one (`phantom_quadratic`); it is not
+`Uncoupled` (`phantom_not_uncoupled`).  The degree theorem needs `Uncoupled`, or `NoGenuine` with `Visible`.
+
+INSTANCES (`OrbitJordan.Inst`, by `decide` on the data and the general theorems).
+* `c15` (one phase, two slots): `cyc`: slot 0 reset, slot 1 ↦ `n 1 + 1`; `PhiK.y = [(12, some 1)]`, `z = 13`
+  (cycle length `13 + 12 n 1`); `nAt q 1 = 3 + q`; `steps q = 66 + 43 q + 6 q²`; period `1`, `Dk 1 = 12`;
+  second difference `12` from phase 3 on (`second_diff15`, by `steps_second_diff_K`).
+* `c39`: `cyc` the same shape; `PhiK.y = [(10, some 1)]`, `z = 7`; `nAt q 1 = 4 + q`; `steps q = 74 + 42 q + 5 q²`;
+  `Dk 1 = 10`.
+* `ofMulti c21` (two phases): `cyc`: slot 0 reset, slot 1 ↦ `n 1 + 1` (the drift); `PhiK.y = [(4, some 1),
+  (4, some 1)]`, `z = 16` (cycle length `16 + 8 n 1`); `nAt (2q) 1 = 2 + q`; `steps (2q) = 30 + 28 q + 4 q²`;
+  `Dk 1 = 8`.
+
+NOT CLAIMED.  (1) Class two.  `PhiK` lives in the monoid of timed copy maps, which contains the partial maps on
+`k` slots and is not nilpotent; the Heisenberg group `OrbitHeis.Heis` is the case where every live slot copies
+itself.  No class-two statement for `KCert` is proved; the conjecture is: for a checked uncoupled `KCert` the
+cycle map restricted to the slots that survive a cycle is a translation, so the image of `PhiK` on all cycles
+lies in a generalized Heisenberg group of class two.  (2) No `seq` operator for `KCert` and no homomorphism law
+`PhiK (seq c d) = PhiK c · PhiK d`; `OrbitHeis.Phi_seq` is the `MCert` case.  No identification `PhiK (ofMulti c)
+= Phi c` is proved (the instance `c21` agrees numerically in the form `z + y n`).  (3) The converse direction at
+the `KCert` level ("a Jordan block of size two gives a checked certificate with quadratic counters and cubic
+time on a pure-S term") is open: `not_degree1_of_feed` is conditional on a coupled certificate, and none is
+checked on a pure-S term (Goal B residual).  (4) Nothing about any term beyond `t15`, `t39`, `t21`, nothing
+about census classes, nothing about which `KCert`s exist.  [H] marks hand arguments: the linear-algebra gloss
+of `degree_eq_jordan` and the class-two conjecture.
+-/
 namespace OrbitJordan
 open MultiCounter.KCert (sumTo sumTo_add sumTo_congr sumTo_zero)
 
@@ -191,20 +268,20 @@ theorem cap_eq {k : Nat} {f : Nat → Nat} {t : Nat} (h : f t ≠ k + 1) : cap k
 theorem pigeon : ∀ (k : Nat) (f : Nat → Nat), (∀ t, f t ≤ k) → ∃ i i', i < i' ∧ i' ≤ k + 1 ∧ f i = f i'
   | 0, f, h => ⟨0, 1, Nat.zero_lt_one, Nat.le_refl _, by have := h 0; have := h 1; omega⟩
   | k + 1, f, h => by
-    by_cases hx : ∃ t, t ≤ k + 2 ∧ f t = k + 1
+    by_cases hx : ∃ t, t < k + 3 ∧ f t = k + 1
     · obtain ⟨t0, ht0, hf0⟩ := hx
-      by_cases hy : ∃ t, t ≤ k + 2 ∧ t ≠ t0 ∧ f t = k + 1
+      by_cases hy : ∃ t, t < k + 3 ∧ (t ≠ t0 ∧ f t = k + 1)
       · obtain ⟨t1, ht1, hne, hf1⟩ := hy
         rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
-        · exact ⟨t1, t0, hlt, ht0, hf1.trans hf0.symm⟩
-        · exact ⟨t0, t1, hgt, ht1, hf0.trans hf1.symm⟩
-      · have hsk : ∀ t, t ≤ k + 1 → skip t0 t ≤ k + 2 ∧ skip t0 t ≠ t0 := by
-          intro t ht; unfold skip; split <;> omega
+        · exact ⟨t1, t0, hlt, by omega, hf1.trans hf0.symm⟩
+        · exact ⟨t0, t1, hgt, by omega, hf0.trans hf1.symm⟩
+      · have hsk : ∀ t, t ≤ k + 1 → skip t0 t < k + 3 ∧ skip t0 t ≠ t0 := by
+          intro t ht; unfold skip; constructor <;> split <;> omega
         have hne : ∀ t, t ≤ k + 1 → f (skip t0 t) ≠ k + 1 := by
           intro t ht hc; exact hy ⟨skip t0 t, (hsk t ht).1, (hsk t ht).2, hc⟩
         obtain ⟨i, i', hii, hi', he⟩ := pigeon k (cap k (fun t => f (skip t0 t))) (cap_le (fun t => h _))
         rw [cap_eq (f := fun t => f (skip t0 t)) (t := i) (hne i (by omega)), cap_eq (f := fun t => f (skip t0 t)) (t := i') (hne i' hi')] at he
-        refine ⟨skip t0 i, skip t0 i', ?_, (hsk i' hi').1, he⟩
+        refine ⟨skip t0 i, skip t0 i', ?_, by have := (hsk i' hi').1; omega, he⟩
         unfold skip; split <;> split <;> omega
     · obtain ⟨i, i', hii, hi', he⟩ := pigeon k (cap k f) (cap_le h)
       have h1 : f i ≠ k + 1 := fun hc => hx ⟨i, by omega, hc⟩
@@ -969,3 +1046,181 @@ theorem time_quadratic_K {t : Term} (hc : check c t = true) (hu : c.Uncoupled) :
   omega
 
 end MultiCounter.KCert
+
+/-! ## The Jordan reading -/
+
+namespace OrbitJordan
+
+theorem iter_fixed {f : Nat → Option Nat} {j : Nat} (hs : f j = some j) : ∀ t, Cp.iter f t j = some j
+  | 0 => rfl
+  | t + 1 => by show (Cp.iter f t j).bind f = some j; rw [iter_fixed hs t]; exact hs
+
+theorem iter_reset {f : Nat → Option Nat} {j : Nat} (hs : f j = none) : ∀ t, Cp.iter f (t + 1) j = none
+  | 0 => by show (some j).bind f = none; exact hs
+  | t + 1 => by show (Cp.iter f (t + 1) j).bind f = none; rw [iter_reset hs t]; rfl
+
+theorem per_of_fixed {f : Nat → Option Nat} {j : Nat} (hs : f j = some j) (t0 ℓ : Nat) :
+    Per t0 ℓ (fun t => Cp.iter f t j) := fun t _ => by simp only [iter_fixed hs]
+
+theorem per_of_reset {f : Nat → Option Nat} {j : Nat} (hs : f j = none) (t0 ℓ : Nat) (h0 : 1 ≤ t0) :
+    Per t0 ℓ (fun t => Cp.iter f t j) := fun t ht => by
+  obtain ⟨t', rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by omega⟩
+  show Cp.iter f (t' + 1 + ℓ) j = Cp.iter f (t' + 1) j
+  rw [show t' + 1 + ℓ = (t' + ℓ) + 1 by omega, iter_reset hs, iter_reset hs]
+
+end OrbitJordan
+
+namespace MultiCounter.KCert
+open OrbitJordan
+variable (c : KCert)
+
+/-- **Degree equals Jordan block size, the copy half.**  For a checked uncoupled certificate: (i) the matrix part
+of the cycle map is eventually periodic (`cyc ^ (q + ℓ)` and `cyc ^ q` have the same sources for `q ≥ k + 1`:
+the 0/1 matrix with at most one `1` per row has no unipotent Jordan block of size `≥ 2`); (ii) every counter slot
+is of degree one; (iii) the step count is of degree at most two.  The converse half (a unipotent block of size two
+gives quadratic counters) is `OrbitJordan.jordan2_not_degree1` in the abstract and
+`OrbitImage.not_degree1_of_feed` for `KCert`; cubic time for nested certificates is `OrbitNest.roundLen_cubic`. -/
+theorem degree_eq_jordan {t : Term} (hc : check c t = true) (hu : c.Uncoupled) :
+    (∃ ℓ, 0 < ℓ ∧ ∀ j, j < c.k → ∀ q, c.k + 1 ≤ q → (c.cyc.pow (q + ℓ)).src j = (c.cyc.pow q).src j) ∧
+    (∀ j, j < c.k → OrbitImage.Degree1 (fun r => c.nAt r j)) ∧
+    (∃ a b, ∀ r, c.steps r ≤ a + b * r + b * (r * r)) := by
+  have h := c.phaseOk_all hc
+  refine ⟨?_, fun j hj => c.degree_one_K hc hu j hj, c.time_quadratic_K hc hu⟩
+  obtain ⟨ℓ, hℓ, hp⟩ := c.period_exists h
+  exact ⟨ℓ, hℓ, fun j hj q hq => (pow_per (hp j hj) q hq).1⟩
+
+end MultiCounter.KCert
+
+/-! ## `NoGenuine` alone does not bound the counters: the phantom certificate -/
+
+namespace OrbitJordan.Phantom
+open MultiCounter MultiCounter.KCert OrbitImage.Genuine
+
+/-- `c15p` (sample 15 with an unmentioned third slot) has no genuinely coupled phase. -/
+theorem phantom_noGenuine : c15p.NoGenuine := fun i j hj hg => phantom15_not_genuine ⟨check15p, i, j, hj, hg⟩
+
+theorem phantom_nxt1 (r : Nat) (n : Nat → Nat) : c15p.nxt r n 1 = n 1 + 1 := by
+  simp only [KCert.nxt, KCert.slotIn, KCert.hat, c15p_ph]; rfl
+
+theorem phantom_nAt1 : ∀ r, c15p.nAt r 1 = 3 + r
+  | 0 => rfl
+  | r + 1 => by show c15p.nxt r (c15p.nAt r) 1 = _; rw [phantom_nxt1, phantom_nAt1 r]; omega
+
+/-- **The phantom slot is quadratic**: `c15p` passes `check`, is `NoGenuine`, and its slot `2` is not of degree
+one.  So the degree theorem needs `Uncoupled` (or `NoGenuine` with `Visible`), not `NoGenuine` alone. -/
+theorem phantom_quadratic : ¬ OrbitImage.Degree1 (fun r => c15p.nAt r 2) :=
+  c15p.not_degree1_of_feed (c15p.phaseOk_all check15p) 2 (by decide)
+    (fun r => by rw [c15p_ph]; decide) (fun r => by rw [c15p_ph]; rfl)
+    (fun r => by simp only [KCert.wgt, c15p_ph]; decide)
+    (fun r => by simp only [c15p_ph]; decide)
+    (fun r => by simp only [c15p_ph]; show r ≤ c15p.nAt r 1; rw [phantom_nAt1]; omega)
+
+theorem phantom_not_uncoupled : ¬ c15p.Uncoupled := fun hu =>
+  hu 0 2 (by decide) (by rw [KCert.CoupledAt]; simp only [KCert.wgt, c15p_ph]; decide)
+
+end OrbitJordan.Phantom
+
+/-! ## Instances: `c15`, `c39`, `ofMulti c21` -/
+
+namespace OrbitJordan.Inst
+open MultiCounter MultiCounter.KCert
+
+theorem phaseOk_of_checkPath {c : KCert} {p : List (Nat × Nat)} {t : Term}
+    (h : SpineLift.checkPath (fun v => check c v) p t = true) : ∀ i, c.PhaseOk i := by
+  unfold SpineLift.checkPath at h
+  cases hv : SpineLift.follow p t with
+  | none => rw [hv] at h; cases h
+  | some v => rw [hv] at h; exact c.phaseOk_all h
+
+theorem sq_succ (q : Nat) : (q + 1) * (q + 1) = q * q + q + q + 1 := by rw [Nat.succ_mul, Nat.mul_succ]; omega
+
+section c15
+open MultiCounter.Ex15
+
+theorem ok15 : ∀ i, c15.PhaseOk i := phaseOk_of_checkPath check15
+theorem uncoupled15 : c15.Uncoupled := c15.uncoupled_of_lt (by decide) (by decide)
+/-- The cycle map of `c15`: slot 0 (the driver) is reset to `0`, slot 1 copies itself plus `1`. -/
+theorem cyc15 : c15.cyc.src 0 = none ∧ c15.cyc.src 1 = some 1 ∧ c15.cyc.cst 0 = 0 ∧ c15.cyc.cst 1 = 1 := by decide
+/-- `Φ_K(c15)`: time `13 + 12 · n 1` per cycle. -/
+theorem phiK15 : c15.PhiK.y = [(12, some 1)] ∧ c15.PhiK.z = 13 := by decide
+theorem cycLen15 (n : Nat → Nat) : c15.PhiK.len n = 13 + 12 * n 1 := by
+  rw [TAff.len, phiK15.1, phiK15.2]; show 13 + (12 * n 1 + 0) = _; omega
+theorem nAt15 (q : Nat) : c15.nAt q 1 = 3 + q := by
+  have e := c15.nAt_cycle ok15 uncoupled15 q 1 (by decide)
+  have hl : c15.len = 1 := rfl
+  rw [hl, Nat.mul_one] at e
+  rw [e, ap_pow_fixed cyc15.2.1, cyc15.2.2.2, Nat.mul_one]; rfl
+theorem steps15 : ∀ q, c15.steps q = 66 + 43 * q + 6 * (q * q)
+  | 0 => rfl
+  | q + 1 => by
+    show c15.steps q + c15.phaseLen q (c15.nAt q) = _
+    have hl : c15.len = 1 := rfl
+    rw [steps15 q, ← c15.phaseLen_mod q, hl, Nat.mod_one, (nxt15 _).2, nAt15 q, sq_succ]; omega
+theorem isPeriod15 : c15.IsPeriod 1 := by
+  intro j hj
+  have hk : c15.k = 2 := rfl
+  rw [hk] at hj
+  match j, hj with
+  | 0, _ => exact per_of_reset cyc15.1 _ _ (by decide)
+  | 1, _ => exact per_of_fixed cyc15.2.1 _ _
+  | n + 2, h => exact absurd h (by omega)
+theorem Dk15 : c15.Dk 1 = 12 := by decide
+/-- The second difference of `c15`'s step count is `12` from phase 3 on (by the general theorem). -/
+theorem second_diff15 (q : Nat) (hq : 3 ≤ q) : c15.steps (q + 2) + c15.steps q = 2 * c15.steps (q + 1) + 12 := by
+  have e := c15.steps_second_diff_K ok15 uncoupled15 isPeriod15 q hq
+  have hl : c15.len = 1 := rfl
+  rw [hl, Dk15] at e
+  simp only [Nat.mul_one, Nat.one_mul] at e
+  exact e
+end c15
+
+section c39
+open MultiCounter.Ex39
+
+theorem ok39 : ∀ i, c39.PhaseOk i := phaseOk_of_checkPath check39
+theorem uncoupled39 : c39.Uncoupled := c39.uncoupled_of_lt (by decide) (by decide)
+theorem cyc39 : c39.cyc.src 0 = none ∧ c39.cyc.src 1 = some 1 ∧ c39.cyc.cst 0 = 0 ∧ c39.cyc.cst 1 = 1 := by decide
+/-- `Φ_K(c39)`: time `7 + 10 · n 1` per cycle. -/
+theorem phiK39 : c39.PhiK.y = [(10, some 1)] ∧ c39.PhiK.z = 7 := by decide
+theorem nAt39 (q : Nat) : c39.nAt q 1 = 4 + q := by
+  have e := c39.nAt_cycle ok39 uncoupled39 q 1 (by decide)
+  have hl : c39.len = 1 := rfl
+  rw [hl, Nat.mul_one] at e
+  rw [e, ap_pow_fixed cyc39.2.1, cyc39.2.2.2, Nat.mul_one]; rfl
+theorem steps39 : ∀ q, c39.steps q = 74 + 42 * q + 5 * (q * q)
+  | 0 => rfl
+  | q + 1 => by
+    show c39.steps q + c39.phaseLen q (c39.nAt q) = _
+    have hl : c39.len = 1 := rfl
+    rw [steps39 q, ← c39.phaseLen_mod q, hl, Nat.mod_one, (nxt39 _).2, nAt39 q, sq_succ]; omega
+theorem Dk39 : c39.Dk 1 = 10 := by decide
+end c39
+
+section c21
+open MultiCounter.Ex21
+
+theorem ok21 : ∀ i, (ofMulti c21).PhaseOk i := phaseOk_of_checkPath check21K
+theorem uncoupled21 : (ofMulti c21).Uncoupled := (ofMulti c21).uncoupled_of_lt (by decide) (by decide)
+/-- The cycle map of `ofMulti c21` (two phases): slot 0 reset, slot 1 copies itself plus `1` (the drift). -/
+theorem cyc21 : (ofMulti c21).cyc.src 0 = none ∧ (ofMulti c21).cyc.src 1 = some 1 ∧
+    (ofMulti c21).cyc.cst 0 = 0 ∧ (ofMulti c21).cyc.cst 1 = 1 := by decide
+/-- `Φ_K(ofMulti c21)`: time `16 + 8 · n 1` per two-phase cycle (`4 n 1` from each phase). -/
+theorem phiK21 : (ofMulti c21).PhiK.y = [(4, some 1), (4, some 1)] ∧ (ofMulti c21).PhiK.z = 16 := by decide
+theorem cycLen21 (n : Nat → Nat) : (ofMulti c21).PhiK.len n = 16 + 8 * n 1 := by
+  rw [TAff.len, phiK21.1, phiK21.2]; show 16 + (4 * n 1 + (4 * n 1 + 0)) = _; omega
+theorem nAt21 (q : Nat) : (ofMulti c21).nAt (q * 2) 1 = 2 + q := by
+  have e := (ofMulti c21).nAt_cycle ok21 uncoupled21 q 1 (by decide)
+  have hl : (ofMulti c21).len = 2 := rfl
+  rw [hl] at e
+  rw [e, ap_pow_fixed cyc21.2.1, cyc21.2.2.2, Nat.mul_one]; rfl
+theorem steps21 : ∀ q, (ofMulti c21).steps (q * 2) = 30 + 28 * q + 4 * (q * q)
+  | 0 => rfl
+  | q + 1 => by
+    have hl : (ofMulti c21).len = 2 := rfl
+    have e := (ofMulti c21).cycLen_phiK ok21 uncoupled21 q
+    rw [hl] at e
+    rw [e, steps21 q, cycLen21, nAt21 q, sq_succ]; omega
+theorem Dk21 : (ofMulti c21).Dk 1 = 8 := by decide
+end c21
+
+end OrbitJordan.Inst
