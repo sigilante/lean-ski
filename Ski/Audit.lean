@@ -564,6 +564,7 @@ import Ski.BlockShape
 import Ski.FrontHeight
 import Ski.CrossItem
 import Ski.OrbitJordan
+import Ski.OrbitTimes
 
 /-!
 # The audit manifest — build-enforced
@@ -17903,3 +17904,74 @@ open Ski.Audit
   OrbitJordan.Inst.nAt21
   OrbitJordan.Inst.steps21
   OrbitJordan.Inst.Dk21
+
+-- Goal I, number theory of step times: OrbitTimes (steps as L quadratic progressions, residue obstruction with period 2 M L, density A count^2 <= L^2 (4 X + 8 A), common times as a binary quadratic equation, Phi table and the Levy-area reading of z)
+#audit_clean
+  OrbitTimes.A
+  OrbitTimes.B
+  OrbitTimes.C
+  OrbitTimes.quad
+  OrbitTimes.qpoly
+  OrbitTimes.qpoly_eq_stepsAt
+  OrbitTimes.steps_qpoly
+  OrbitTimes.times_quadratic_union
+  OrbitTimes.mul_pred_add
+  OrbitTimes.two_quad
+  OrbitTimes.two_qpoly
+  OrbitTimes.A_pos_iff
+  OrbitTimes.tri_two_mul
+  OrbitTimes.quad_shift
+  OrbitTimes.quad_mod_periodic
+  OrbitTimes.quad_mod_periodic_mul
+  OrbitTimes.quadMisses
+  OrbitTimes.quad_misses_sound
+  OrbitTimes.steps_mod_periodic
+  OrbitTimes.steps_mod_periodic_mul
+  OrbitTimes.stepsMisses
+  OrbitTimes.steps_misses_sound
+  OrbitTimes.countBelow
+  OrbitTimes.count
+  OrbitTimes.countBelow_le
+  OrbitTimes.countBelow_full
+  OrbitTimes.countBelow_iff
+  OrbitTimes.steps_le_iff
+  OrbitTimes.steps_ge_tri
+  OrbitTimes.sq_succ_le
+  OrbitTimes.density
+  OrbitTimes.common_time_iff
+  OrbitTimes.pow_same_times
+  OrbitTimes.times
+  OrbitTimes.commonTimes
+  OrbitTimes.mem_times
+  OrbitTimes.mem_times_of_le
+  OrbitTimes.commonTimes_spec
+  OrbitTimes.prodH
+  OrbitTimes.levy
+  OrbitTimes.prodH_x
+  OrbitTimes.prodH_y
+  OrbitTimes.prodH_z
+  OrbitTimes.wPhi_prodH
+  OrbitTimes.sum_map_add
+  OrbitTimes.Phi_z
+  OrbitTimes.Phi_xyz
+  OrbitTimes.ok09
+  OrbitTimes.ok21
+  OrbitTimes.ok32
+  OrbitTimes.ok36
+  OrbitTimes.ok15m
+  OrbitTimes.coeffs
+  OrbitTimes.missed21
+  OrbitTimes.missed32
+  OrbitTimes.missed36
+  OrbitTimes.missed09
+  OrbitTimes.missed15m
+  OrbitTimes.pass2000
+  OrbitTimes.common_lists
+  OrbitTimes.common21_32
+  OrbitTimes.common21_36
+  OrbitTimes.common21_09
+  OrbitTimes.allCerts
+  OrbitTimes.phi_table
+  OrbitTimes.phi_powers
+  OrbitTimes.slopes
+  OrbitTimes.levy_pow21
