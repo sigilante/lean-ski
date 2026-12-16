@@ -19,14 +19,17 @@ PROVED.
   among its items; `self_as_item`: and if `t` itself is an item of a reduct, it is a wrap of two earlier items.
 * `unit_quine`: the two together.  A unit that meets the first pair of `round_of_spec` with a compound input
   must, running on `b σ` alone, reach a term having `b σ` ITSELF and the input `su` as items: it reproduces
-  its own source as data and assembles the input from its own leaves.
+  its own source as data and builds `su` from argument subterms of `b σ` by wraps (`item_origin`).  By
+  `self_as_item`, `g y` and `σ` are then items of a strictly earlier reduct as well.
 
 WHAT THIS DOES NOT SAY.  No impossibility: pure `S` has terms that return to themselves at the head (every
 certified cycle), and whether one can place a copy of itself as an ARGUMENT of its reduct is open.  Nothing
 about the second pair of `round_of_spec`, nor about bodies `S`, `S y`, `S y₁ y₂` with `y₁` a chain, or bodies
-whose last argument is a chain.  The reduction is to a precise question, "a quine as data":
-is there a pure-S term `t` with `t ↠ … t … s …` (both as items) for some `s`?  With a marked input (`K` in the
-base) `InputBlind.no_first_pair` already answers no; the pure-S base is the open case.
+whose last argument is a chain.  The reduction runs one way: a NEGATIVE answer to the question
+"is there a term `t` over `S` and inert atoms, and an `S`-only head run `trun m t = some u`, with `t` and some
+`s` both among the items of `u`?" refutes the first pair for every such body; a positive answer gives no unit.
+With a marked input (`K` in the base `P`) and `g`, `y` free of `K`, `InputBlind.no_first_pair` already refutes
+the first pair; open: a pure-S base, or `g`, `y` holding `K`.
 -/
 
 namespace SelfCall
@@ -191,8 +194,8 @@ theorem item_origin (t : Tm) : ∀ (n : Nat) (u : Tm), trun n t = some u → ∀
         · exact lift x (desc_argSub hc h3)
       · exact lift x (desc_argSub (hR y h2) h1)
 
-/-- **A term applied to something is never an item of its own reduct unless it was an item before**: if
-`t ⋆ s` is an item of a reduct of `t`, then at some earlier reduct both `t` and `s` were items. -/
+/-- **A wrap is an item of a reduct of `t` only if its parts were items**: if `t ⋆ s` is an item of a reduct of
+`t`, then `t` and `s` were both items of one earlier reduct. -/
 theorem self_item {t s : Tm} {n : Nat} {u : Tm} (h : trun n t = some u) (hx : t ⋆ s ∈ targs u) :
     ∃ m, m < n ∧ ∃ u', trun m t = some u' ∧ t ∈ targs u' ∧ s ∈ targs u' := by
   rcases item_origin t n u h _ (Or.inl hx) with h1 | ⟨m, hm, u', hu', b, c, e, hb, hc⟩
