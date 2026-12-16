@@ -15,7 +15,10 @@ and head steps create no variable (`occ_trun`).  So the order "coupled slot's so
 source" is impossible here: the last item holding `x (src j)` stands at or behind the first item holding
 `x (src drv')`, and both variables occur among the frame start's items.
 `horn2_same_source` is kept as the lemma; its hypotheses are jointly inconsistent (Wizard), so it certifies no
-configuration by itself.  Not covered: `ex drv' ≥ 1` (the frame end's head is the context's head, not a jump),
+configuration by itself.  `horn2_excluded` needs no coupling hypothesis (any slot `j` with a `hasVar` context, `j = drv`
+allowed): "the coupled slot" names the role, not a hypothesis.  CONTROL (`GluingK`): `glue` and `occ_trun` survive the
+rules of `K` and `I`, so this exclusion carries no `S`-specific content; it rules a configuration out for every head
+reduction, and does not decide the residual by the program's criterion.  Not covered: `ex drv' ≥ 1` (the frame end's head is the context's head, not a jump),
 templates whose slot `j` is not a bare item.  `MultiCounter.Ex39.c39` satisfies the eight remaining hypotheses
 (`ex drv' = 0`, driver at the head, `x 1` an item) with `src j = src drv'`; no instance here has `src j ≠ src drv'`.
 
@@ -23,11 +26,11 @@ HORN 3 (`h` before `j`), REDUCED, not decided.  With the coupled slot behind the
 jump with the slot untouched (`Dilemma.window`, under `Start`: items past the window are passive), and the slot
 stands at index ≥ 3 of the next block start ([H]: its frame-end index plus the arguments of the driver context's
 filled spine, ≥ 1 for a `NonDeg` context, which is an application).  To
-be written it must become the third argument of a step (`Dilemma.birth`): `horn3_atoms`, an item tracked from
-index `k` to index 2 passes through at least `k − 2` atom-headed steps, each consuming a bare `S` at the front
-(`atom_is_S`), each but possibly the last consuming a bare `S` at the front (the last may be a bare variable,
-a jump), copying the item at index 2 and merging the item at index 1 onto it.  Whether the driver's unfolded
-pieces can supply those `S`
+be written it must become the third argument of a step ([H]; `Dilemma.birth` records the wrap, not the index): `horn3_atoms`, an item tracked from
+index `k` to index 2 passes through at least `k − 2` atom-headed steps; each but possibly the last consumes a
+bare `S` at the front ([H]: `atom_is_S` for a step whose result is `S`-headed; no Lean result yet links the
+tracked path to it; the last may be a bare variable, a jump), copying the item at index 2 and merging the item
+at index 1 onto it.  Whether the driver's unfolded pieces can supply those `S`
 items before `x (src drv')` is consumed is the open design question (hand analysis in `notes/P3-B-image.md`).
 -/
 

@@ -180,8 +180,8 @@ theorem targs_nil_iff : ∀ a : Tm, targs a = [] ↔ (a = .S ∨ a = .K ∨ a = 
   | .x i => by simp [targs]
   | .app f x => by simp [targs]
 
-/-- An item moves forward only under an atom: if the item at index `k ≥ 3` is at index `k' < k` after one step,
-then `a` is an atom and `k' = k - 1`. -/
+/-- The item count after a step: `|targs t₁| + 1 = |targs t| + |targs a|`.  (So the list shrinks by one iff `a` is an
+atom; with `move` this is why an item moves forward only under an atom.) -/
 theorem forward_atom {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
     (h : tstep t = some t₁) : (targs t₁).length + 1 = (targs t).length + (targs a).length := by
   rw [(TwinLaw.step_items hs ht h).2, ht]; simp; omega

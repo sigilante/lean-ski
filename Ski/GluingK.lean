@@ -26,9 +26,10 @@ law decides nothing `S`-specific by itself: it is a corollary of the order law, 
   `RoutingLaw.routing_fails_K`: `K (K (S S S)) σ su A B →⁴ A B (S A B)`;
 * the order of last occurrences (`OrbitNestS.lastOcc_trun`), refuted by `KControl.lastOcc_fails_K`;
 * the decoder obstruction (`NoDec.no_dec`), refuted by `KControl.no_dec_fails_K`.
-Horn 2 of the dilemma therefore cannot be closed by gluing alone; gluing only says WHERE `x j` must sit when `x h`
-arrives (glued to `x h`), and that much holds for every head reduction.  What `S` adds is that the jump's
-arguments reach the head only through the two-argument window.
+The exclusion `Dilemma.horn2_excluded` (gluing + no-new-variable + the frame test) therefore holds for every head
+reduction too: it rules a configuration out but carries no `S`-specific content, and by the program's criterion it
+does not decide the Goal B residual.  [H] What `S` adds is the window: the jump's arguments reach the head only through
+the first three items (`FifthArg.law_L`, which fails under `K`).
 
 INSTANCES (hand-made, `rfl`/`decide`; the `S`-only run of each is stuck, `trun` gives `none`):
 * `exK = S S x0 (K (S x1)) S S` (`L = [S, x0]`, `M = [K (S x1), S, S]`):
