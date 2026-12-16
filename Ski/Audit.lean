@@ -553,6 +553,13 @@ import Ski.FifthGoal
 import Ski.InputBlind
 import Ski.OneLoop
 import Ski.SelfCall
+import Ski.Dilemma
+import Ski.Gluing
+import Ski.Horn
+import Ski.GluingK
+import Ski.CBlockLaw
+import Ski.CBlockLaw2
+import Ski.DriverPiece
 
 /-!
 # The audit manifest — build-enforced
@@ -17345,3 +17352,163 @@ open Ski.Audit
   SelfCall.self_item
   SelfCall.self_as_item
   SelfCall.unit_quine
+
+-- Goal H, steps 0-2: Dilemma (one-way flow: move, forward_atom, atom_step, nonatom_step, TrkA, trkA_forward, head_of_step, first_consumed; a written layer not present at the block start is a wrap of two items of one earlier reduct: wrap_origin, birth; CBlock.cb: cb_birth, cb_residue; the refill window: window, refill_window; fs15_src, fs21_src)
+#audit_clean
+  Dilemma.argSub_desc
+  Dilemma.wrap_origin
+  Dilemma.subB
+  Dilemma.subB_of_argSub
+  Dilemma.not_argSub_of_subB
+  Dilemma.occArg
+  Dilemma.argSub_subst
+  Dilemma.argSub_ton
+  Dilemma.wrTerm
+  Dilemma.birth
+  Dilemma.cb_occArg
+  Dilemma.cb_not_sub
+  Dilemma.cb_wr
+  Dilemma.cb_birth
+  Dilemma.cb_residue
+  Dilemma.cb_start_one
+  Dilemma.occ_ton_inv
+  Dilemma.window
+  Dilemma.src_occ_frameEnd
+  Dilemma.refill_window
+  Dilemma.fs15_src
+  Dilemma.fs21_src
+  Dilemma.move
+  Dilemma.targs_nil_iff
+  Dilemma.forward_atom
+  Dilemma.TrkA
+  Dilemma.trkA_forward
+  Dilemma.head_of_step
+  Dilemma.atom_step
+  Dilemma.nonatom_step
+  Dilemma.first_consumed
+  Dilemma.of21_items
+
+-- Gluing (the jump glues: from a start whose x j-items all stand ahead of its x h-items, a run ending with x h at
+-- the head has every x j-item holding x h, the pieces of the last consumed item included; the node-level order law
+-- ordOK is the invariant; jump_glues: the atom step c :: (b ⋆ c) :: R and the next step's items)
+#audit_clean
+  Gluing.isv
+  Gluing.occ_isv
+  Gluing.ord_of_noP
+  Gluing.ord_of_noQ
+  Gluing.ord_ton_noQ
+  Gluing.ord_ton_split
+  Gluing.ord_head
+  Gluing.glue_ord
+  Gluing.glue
+  Gluing.glue_idx
+  Gluing.thd_of_atom
+  Gluing.jump_glues
+  Gluing.jump_glues_next
+  Gluing.jump_glues_idx
+  Gluing.ex4
+  Gluing.ex5
+  Gluing.ex4_run
+  Gluing.ex5_run
+  Gluing.ex4_hyp
+  Gluing.ex5_hyp
+  Gluing.ex4_glue
+  Gluing.ex5_glue
+  Gluing.ex4_check
+  Gluing.ex5_check
+
+-- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_excluded and its krun form; horn3_excluded, horn3_wr_eq_rd (conditional, no checked instance); cblock_block, cblock_two_bare (the CBlock driver admits no second bare slot in its window, both orders); itrT_inj; flow_fails_K)
+#audit_clean
+  Dilemma.thd_subst_var
+  Dilemma.mem_targs_subst
+  Dilemma.mem_targs_ton
+  Dilemma.horn2_same_source
+  Dilemma.occ_tonS
+  Dilemma.occ_of_thd_var
+  Dilemma.horn2_excluded
+  Dilemma.horn2_same_source_K
+  Dilemma.horn2_excluded_K
+  Dilemma.atom_is_S
+  Dilemma.horn3_atoms
+  Dilemma.occ_ton_cases
+  Dilemma.occ_of_mem_targs
+  Dilemma.horn3_excluded
+  Dilemma.sz_fill_gt
+  Dilemma.sz_itrT_lt
+  Dilemma.sz_itrT_mono
+  Dilemma.itrT_inj
+  Dilemma.horn3_wr_eq_rd
+  Dilemma.flow_fails_K
+  Dilemma.cblock_block
+  Dilemma.cblock_two_bare
+
+-- Goal H, step 5 (control): GluingK, the gluing law restated for head reduction with the rules of K and I (SURVIVES: glue_ord_K, glue_K, glue_of_K; instances exK with a K step before the jump, exI with an I step)
+#audit_clean
+  GluingK.glue_ord_K
+  GluingK.glue_K
+  GluingK.glue_of_K
+  GluingK.exK
+  GluingK.exI
+  GluingK.exK_run2
+  GluingK.exK_run3
+  GluingK.exK_run
+  GluingK.exK_trun
+  GluingK.exI_run
+  GluingK.exI_trun
+  GluingK.exK_hyp
+  GluingK.exI_hyp
+  GluingK.exK_glue
+  GluingK.exI_glue
+  GluingK.exK_check
+  GluingK.exI_check
+
+-- Goal H, the CBlock shape closes into no checked cycle: CBlockLaw (cblock_no_cycle: no checked KCert has a phase x0 (x a) t1 post… with driver slot 0 of context S (S [·]) S; cblock_shift, cblock_only_a (variable tracing along the shift), the twin step; cb_no_cycle: the block-level instance CBlock.cb satisfies the hypotheses)
+#audit_clean
+  Dilemma.cblock_shift
+  Dilemma.subst_of_hasVar_false
+  Dilemma.hasVar_of_cblock
+  Dilemma.occ_of_sr
+  Dilemma.occ_sw_of
+  Dilemma.cblock_trace
+  Dilemma.cblock_only_a
+  Dilemma.cblock_no_cycle
+  Dilemma.cb_top
+  Dilemma.cb_a
+  Dilemma.cb_drv
+  Dilemma.cb_cx
+  Dilemma.cb_no_cycle
+
+-- Goal H, the CBlock shape with ANY first argument closes into no checked cycle: CBlockLaw2 (cblock_no_cycle_general: no checked KCert has a phase x0 t0 t1 post… with driver slot 0 of context S (S [·]) S and all slot contexts NonDeg; cblock_first_arg: the block equation forces t0 = S^n (x b), b ≤ k; cblock_only_b: variable tracing along the shift; cb_no_cycle': CBlock.cb satisfies the hypotheses)
+#audit_clean
+  Dilemma.chainS
+  Dilemma.subst_chainS
+  Dilemma.chainS_peel
+  Dilemma.occ_chainS
+  Dilemma.sw_cases
+  Dilemma.sr_k
+  Dilemma.itrT_succ_app
+  Dilemma.sw_eq_S
+  Dilemma.sw_ne_xk
+  Dilemma.sw_no_xk_head
+  Dilemma.cblock_first_arg
+  Dilemma.cblock_only_b
+  Dilemma.k_pos_of_cblock
+  Dilemma.cblock_no_cycle_general
+  Dilemma.cblock_no_cycle_bare
+  Dilemma.cb_nd
+  Dilemma.cb_no_cycle'
+  Dilemma.phB
+  Dilemma.cb2
+  Dilemma.block_ok2
+  Dilemma.top2
+  Dilemma.nd2
+  Dilemma.cb2_no_cycle
+
+-- Goal H, seed for a general driver context: DriverPiece (heads, head_from_start, driver_piece: the head of a reduct is the head of an argument subterm of the start)
+#audit_clean
+  Dilemma.heads
+  Dilemma.head_from_start
+  Dilemma.driver_piece
+  Dilemma.argSub_ton_cases
+  Dilemma.occ_of_argSub
+  Dilemma.driver_piece_of
