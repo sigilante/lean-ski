@@ -113,19 +113,19 @@ theorem occ_ton_inv (i : Nat) : ∀ (l : List Tm) (t : Tm), occ i (ton t l) = tr
     · exact Or.inr ⟨y, by simp [hy], h1⟩
 
 /-- **The refill window.**  Let the frame start of a phase be `h i0 i1 i2 i3 rest…` with none of `h i0`, `i1`,
-`i2` a chain and `i3` not an atom occurring in them (`Start`), and let the frame test hold.  Then every variable
-occurring in the frame end occurs in the window `h i0 i1 i2` or in one of the untouched items `i3, rest…`. -/
+`i2` a chain and `i3`, if an atom, occurring in none of them (`Start`), and let the frame test hold.  Then the
+frame end is the run of the window `h i0 i1 i2` with `i3, rest…` standing behind it UNTOUCHED, and every
+variable occurring in the frame end occurs in that run (hence in the window, `occ_trun`) or in `i3, rest…`. -/
 theorem window {c : KCert} {p q : Phase} {h i0 i1 i2 i3 : Tm} {rest : List Tm}
     (hfs : c.frameStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest) (hst : Start (h ⋆ i0) i1 i2 i3)
-    (hf : trun p.frameLen (c.frameStart p) = some (c.frameEnd p q)) (l : Nat)
-    (ho : occ l (c.frameEnd p q) = true) :
-    occ l (h ⋆ i0 ⋆ i1 ⋆ i2) = true ∨ ∃ y ∈ i3 :: rest, occ l y = true := by
+    (hf : trun p.frameLen (c.frameStart p) = some (c.frameEnd p q)) :
+    ∃ u₀, trun p.frameLen (h ⋆ i0 ⋆ i1 ⋆ i2) = some u₀ ∧ c.frameEnd p q = ton u₀ (i3 :: rest) ∧
+      ∀ l, occ l (c.frameEnd p q) = true → occ l u₀ = true ∨ ∃ y ∈ i3 :: rest, occ l y = true := by
   rw [hfs] at hf
   obtain ⟨u₀, h0, e⟩ := InputBlind.input_unused hst rest hf
+  refine ⟨u₀, h0, e, fun l ho => ?_⟩
   rw [e] at ho
-  rcases occ_ton_inv l _ _ ho with h1 | h1
-  · exact Or.inl (occ_trun l h0 h1)
-  · exact Or.inr h1
+  exact occ_ton_inv l _ _ ho
 
 /-- The source of the next driver occurs in the frame end when the next driver is live with a hole-keeping
 context (as in `OrbitLaw.src_live`). -/
@@ -137,22 +137,27 @@ theorem src_occ_frameEnd (c : KCert) (p q : Phase) (hd : q.drv < c.k) (hl : occ 
   exact occ_itrT _ _ _ hv (by simp [occ]) _
 
 /-- **Where the refill comes from.**  Under the hypotheses of `window`, the source variable of the next driver
-occurs in the window `h i0 i1 i2`, or in an untouched item behind it. -/
+(live, `hasVar` context) occurs in the window `h i0 i1 i2`, or in one of the untouched items `i3, rest…`.  The
+second disjunct is NOT excluded here: a next-template item may be an old item carried over. -/
 theorem refill_window {c : KCert} {p q : Phase} {h i0 i1 i2 i3 : Tm} {rest : List Tm}
     (hfs : c.frameStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest) (hst : Start (h ⋆ i0) i1 i2 i3)
     (hf : trun p.frameLen (c.frameStart p) = some (c.frameEnd p q)) (hd : q.drv < c.k)
     (hl : occ q.drv q.top = true) (hv : OrbitImage.hasVar (c.cx q.drv) = true) :
-    occ (p.srcAt q.drv) (h ⋆ i0 ⋆ i1 ⋆ i2) = true ∨ ∃ y ∈ i3 :: rest, occ (p.srcAt q.drv) y = true :=
-  window hfs hst hf _ (src_occ_frameEnd c p q hd hl hv)
+    occ (p.srcAt q.drv) (h ⋆ i0 ⋆ i1 ⋆ i2) = true ∨ ∃ y ∈ i3 :: rest, occ (p.srcAt q.drv) y = true := by
+  obtain ⟨u₀, h0, _, hocc⟩ := window hfs hst hf
+  rcases hocc _ (src_occ_frameEnd c p q hd hl hv) with h1 | h1
+  · exact Or.inl (occ_trun _ h0 h1)
+  · exact Or.inr h1
 
 /-! ### Instances -/
 
 /-- `c15`: the frame start is `S (S S) (S S) x1 W` with the first two items chains, so the window law does not
 apply; the source `x1` of the next driver is item 2 all the same. -/
 theorem fs15_src : (targs (KCert.frameStart Ex15.c15 (Ex15.c15.ph 0)))[2]? = some (.x 1) ∧
-    (Ex15.c15.ph 1).srcAt 0 = 1 := by decide
+    (Ex15.c15.ph 0).srcAt (Ex15.c15.ph 1).drv = 1 := by decide
 
-/-- `c21` (an `MCert`): both frame starts are `Start` terms (`OneLoop.start21a`, `start21b`) and the counter `x0`,
+/-- `c21` as an `MCert` (so `window`, a `KCert` statement, does not literally apply): both frame starts are `Start`
+terms (`OneLoop.start21a`, `start21b`) and the counter `x0`,
 the source of the next driver, is item 2 of the window. -/
 theorem fs21_src : (targs OneLoop.fs21a)[2]? = some (.x 0) ∧ (targs OneLoop.fs21b)[2]? = some OneLoop.Wt ∧
     occ 0 OneLoop.Wt = true := by decide
@@ -199,5 +204,34 @@ theorem trkA_forward : ∀ {t j u j' s}, TrkA t j u j' s → j ≤ j' + s
 result means the first item was headed by that variable. -/
 theorem head_of_step {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
     (h : tstep t = some t₁) : thd t₁ = thd a := (TwinLaw.step_items hs ht h).1
+
+/-- **An atom-headed step merges the item at index 1 and advances the item at index 2.**  Under a step whose first
+item is an atom, the item `b` at index 1 becomes the composite `b ⋆ c` at index 1, the item `c` at index 2 moves to
+index 0, and every item at index `k ≥ 3` moves to `k - 1`. -/
+theorem atom_step {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
+    (h : tstep t = some t₁) (ha : targs a = []) : targs t₁ = c :: (b ⋆ c) :: R := by
+  rw [(TwinLaw.step_items hs ht h).2, ha]; rfl
+
+/-- **A non-atom step moves nothing forward**: every item at index `k ≥ 3` is at index `≥ k` afterwards. -/
+theorem nonatom_step {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
+    (h : tstep t = some t₁) (ha : targs a ≠ []) (k : Nat) (hk : 3 ≤ k) :
+    ∃ k', k ≤ k' ∧ (targs t₁)[k']? = (targs t)[k]? := by
+  refine ⟨k - 1 + (targs a).length, ?_, move hs ht h k hk⟩
+  have : 0 < (targs a).length := List.length_pos_iff.2 ha
+  omega
+
+/-- **The item at index 0 of the next state is consumed next.**  If the run goes on, the first item is consumed:
+to continue with an `S` head it must be `S`-headed; a variable-headed first item ends the run (the jump). -/
+theorem first_consumed {t t₁ : Tm} {a : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: R)
+    (h : tstep t = some t₁) : thd t₁ = thd a := by
+  obtain ⟨a', b, c, R', ht'⟩ := UnitLaw.three_items hs h
+  rw [ht'] at ht; cases ht
+  exact (TwinLaw.step_items hs ht' h).1
+
+/-- `ofMulti Ex21.c21`, a genuine `KCert`: the frame start of phase 0 has four items; the first three are not
+chains, the fourth is the leaf `x2`, which occurs in none of them. -/
+theorem of21_items : (targs (KCert.frameStart (ofMulti Ex21.c21) ((ofMulti Ex21.c21).ph 0))).length = 4 ∧
+    ((targs (KCert.frameStart (ofMulti Ex21.c21) ((ofMulti Ex21.c21).ph 0))).take 3).map chain = [false, false, false] ∧
+    (targs (KCert.frameStart (ofMulti Ex21.c21) ((ofMulti Ex21.c21).ph 0)))[3]? = some (.x 2) := by decide
 
 end Dilemma

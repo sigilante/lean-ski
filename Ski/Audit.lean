@@ -17377,3 +17377,7 @@ open Ski.Audit
   Dilemma.TrkA
   Dilemma.trkA_forward
   Dilemma.head_of_step
+  Dilemma.atom_step
+  Dilemma.nonatom_step
+  Dilemma.first_consumed
+  Dilemma.of21_items
