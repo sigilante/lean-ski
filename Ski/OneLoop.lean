@@ -10,12 +10,16 @@ Setting: `MultiCounter.KCert` certificates (counter slots with contexts and base
 a frame test, both head runs of open terms under `StallLaw.trun`), `OrbitLaw.Live`, `OrbitLaw.twin`.
 
 STEP 0 (hand trace, `#eval` of the frame runs of `Ex15.c15` and `Ex21.c21`; recorded in
-`notes/P3-ORBIT-ALGEBRA.md`).  In both instances the items of the frame end stand in a twin relation:
+`notes/P3-ORBIT-ALGEBRA.md`).  The items of the frame end, and where they come from:
 * `c15` (one-step frame): `end15`, `rb15`.  Item 2 (`SS x1`, slot 1's content) is the born twin `b c`; the
   driver's new content `S S x1` is the head spine, ending in the left twin `x1` at index 1.
 * `c21` (an `MCert`; eight-step frame, phase 0 → 1): `end21a`, `born21a`, `rb21`.  Items 0, 1 are `Wt` (the next
-  template's `Y (E Y)` at `Y = x0`) and `fz = Wt (x0 Wt)`, with `RB Wt fz`; `fz` was born at step 6 as `b c`
-  with `c = x0 Wt`; `c` was copied at step 7 and one copy was consumed at step 8, releasing `Wt` into index 0.
+  template's `Y (E Y)` at `Y = x0`) and `fz = Wt (x0 Wt)`; `fz` was born at step 6 as `b c`
+  with `c = x0 Wt`; `c` was copied at step 7, and at step 8 `fz` itself was the copied third argument (`last21a`:
+  items 1, 2 at the end are `fz`, `S (x0 Wt) fz`) while the consumed head item `x0 Wt` released `Wt` into index 0.
+  `rb15`, `rb21` only record the shape `RB c (b c)`, which holds for every `b`, `c`; they are not evidence for the
+  adjacency law.  `TwinLaw.twin`'s conclusion for the step-6 birth stops applying at step 8, when `fz` is consumed
+  (`not_rb21`: `Wt` is not built over `x0 Wt`); that is no violation, the tracking hypothesis has ended.
   (The label "nest case" is descriptive; no `Nest` fact is proved here.)
 These are kernel checks on the two instances, not a general theorem.
 
@@ -45,18 +49,22 @@ fourth item `W` is NOT passive beyond the frame (it is read at step 3 of the con
 a `FifthArg.Start` term (its first two items `S (S S)`, `S S` are chains); `fs21a`, `fs21b` are `Start` terms
 (`start21a`, `start21b`), and for them `passive_of_start` (from `InputBlind.run_last` and `run_app`) gives
 passivity of the fourth item for EVERY number of steps, not only over the frame.
-CONJECTURE (not proved).  For every checked `KCert` whose frame starts have four items with the first three
-not chains (the `Start` condition), the fourth item is passive for every number of steps; this is
-`passive_of_start`.  With more than four items `FifthArg` gives only the passivity of the LAST item, and a
+PROVED for `Start` frames: `passive_of_start` (fourth item passive for every `n`; `passive21a`, `passive21b`
+on the instances).  `Start` asks the first three items not to be chains AND the fourth, if an atom, to occur in
+none of them.  CONJECTURE (not proved): every checked `KCert`'s frame starts are `Start` terms with four items,
+or at least have read depth ≤ 3 for every `n`; and this passivity is what "no exit" means.  For comparison,
+the weaker hypothesis "the first three items
+are not chains" is not enough with more than four items:
+`FifthArg` then gives only the passivity of the LAST item, and a
 read depth of three is not implied (`S S S x1 x2 x3 →² x1 x2 (S x1 x2) x3` reads the fourth).  Whether a checked
 certificate has such a frame start is not examined.  `c15` is covered only by its frame length of one.
 
 CONSEQUENCE FOR THE ONE-LOOP CONJECTURE (hand, not Lean).  Of the certificate laws, `twin`, `src_live`,
 `carried_const` rest on non-creation of variables (true for `S`, `K`, `I`); `mcert_const_increment` is
 arithmetic of the certificate data (`MultiCert.cnt_add`).  None is a consequence of the `S` rule in particular.
-Step 4 (the one-loop theorem) is NOT stated as proved: its "no exit" clause is the conjecture above, its
+Step 4 (the one-loop theorem) is NOT stated as proved: its "no exit" clause is the conjecture above (not `passive_of_start`, which is proved), its
 "degree one" clause is `OrbitArith.degree_one` for `MCert` only, and its "class two" clause is
-`OrbitHeis.Phi_seq` for `MCert` only.  Nothing about universality.
+that `Φ` is multiplicative into the Heisenberg group (`OrbitHeis.Phi_seq`), for `MCert` only.  Nothing about universality.
 -/
 
 namespace OneLoop
@@ -127,14 +135,42 @@ slot 0 = `S S x1` is the head spine ending in its left twin `c = x1`, and `RB x1
 theorem end15 : (trun 1 fs15).map targs = some [.S, .x 1, .S ⋆ .S ⋆ .x 1, cl Ex15.W] := by decide
 theorem rb15 : RB (.x 1) (.S ⋆ .S ⋆ .x 1) := .app _ (.refl _)
 
-/-- `c21`, phase 0 → 1: the frame ends with items `Wt, Wt (x0 Wt), …`: the new `Y` item and `fz`, with
+/-- `c21`, phase 0 → 1: the frame ends with items `Wt, Wt (x0 Wt), …`: the next template's `Y (E Y)` and `fz`;
 `RB Wt fz`.  `fz` was born at step 6 as `b c` (`b = Wt`, `c = x0 Wt`); `c` was copied at step 7 and a copy consumed at
 step 8, releasing
-`Wt` into index 0. -/
+`Wt` into index 0; `fz` itself is the copied third argument of step 8. -/
 theorem end21a : (trun 8 fs21a).map (fun t => (targs t).take 2) = some [Wt, Wt ⋆ (.x 0 ⋆ Wt)] := by decide
 theorem born21a : (trun 6 fs21a).map (fun t => ((targs t).drop 2).take 2) =
     some [.x 0 ⋆ Wt, Wt ⋆ (.x 0 ⋆ Wt)] := by decide
 theorem rb21 : RB Wt (Wt ⋆ (.x 0 ⋆ Wt)) := .app _ (.app _ (.refl _))
+
+/-- `fs15` spelled out, and it is not a `Start` term: its first item `S (S S)` is a chain. -/
+theorem fs15_eq : fs15 = .S ⋆ (.S ⋆ .S) ⋆ (.S ⋆ .S) ⋆ .x 1 ⋆ cl Ex15.W := by decide
+theorem not_start15 : ¬ FifthArg.Start (.S ⋆ (.S ⋆ .S)) (.S ⋆ .S) (.x 1) (cl Ex15.W) := fun h => by cases h.cf
+
+/-- On the `c21` frames the fourth item is passive for EVERY number of steps. -/
+theorem passive21a (n : Nat) : trun n fs21a =
+    (trun n (.S ⋆ cl (S ⬝ (S ⬝ S ⬝ S)) ⋆ cl (S ⬝ (S ⬝ (S ⬝ S ⬝ S))) ⋆ .x 0)).map (· ⋆ .x 2) := by
+  rw [fs21a_eq]; exact passive_of_start start21a n
+theorem passive21b (n : Nat) : trun n fs21b =
+    (trun n (.S ⋆ cl (S ⬝ (S ⬝ S ⬝ S)) ⋆ cl (S ⬝ (S ⬝ (S ⬝ S ⬝ S))) ⋆ Wt)).map (· ⋆ .x 2) := by
+  rw [fs21b_eq]; exact passive_of_start start21b n
+
+/-- At the end of `c21`'s frame, items 1, 2 are the twin pair of the LAST step: `fz` was its copied third
+argument. -/
+theorem last21a : (trun 8 fs21a).map (fun t => ((targs t).drop 1).take 2) =
+    some [Wt ⋆ (.x 0 ⋆ Wt), .S ⋆ (.x 0 ⋆ Wt) ⋆ (Wt ⋆ (.x 0 ⋆ Wt))] := by decide
+
+/-- `Wt` is not built over `x0 Wt`: the conclusion of `TwinLaw.twin` for the step-6 birth does not describe the
+frame end (its tracking hypothesis ended at step 8). -/
+theorem not_rb21 : ¬ RB (.x 0 ⋆ Wt) Wt := by
+  intro h
+  generalize hw : Wt = w at h
+  cases h with
+  | app b h' =>
+    cases hw
+    cases h' with
+    | app b' h'' => cases h''
 
 /-! ## Step 1 (general): what the certificate twin law uses -/
 
@@ -201,7 +237,7 @@ def FrameOkK (c : KCert) (i : Nat) : Prop :=
 /-- **The twin law survives `K` and `I`**: a `K` or `I` step creates no variable either (`occ_krun`). -/
 theorem twin_K (c : KCert) (hlen : 0 < c.len) (h : ∀ i, FrameOkK c i) (i j : Nat) (hl : Live c i j) :
     ∃ j', Live c i j' ∧ j' ≠ (c.ph i).drv ∧ c.cx j' = c.cx j ∧ c.bs j' = c.bs j :=
-  twin_of c hlen (fun i l ho => occ_krun _ (h i).1 ho) (fun i j hj => (h i).2 j hj) i j hl
+  twin_of c hlen (fun i _ ho => occ_krun _ (h i).1 ho) (fun i j hj => (h i).2 j hj) i j hl
 
 /-- The `S`-only frame test implies the `K` one (`krun_of_trun`), so `twin_K` covers every checked certificate. -/
 theorem frameOkK_of_check (c : KCert) {t : Term} (hc : check c t = true) (i : Nat) : FrameOkK c i :=

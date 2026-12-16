@@ -17300,6 +17300,12 @@ open Ski.Audit
   OneLoop.fs15_not_start
   OneLoop.fs15_eq_fs15p
   OneLoop.w_read_later
+  OneLoop.fs15_eq
+  OneLoop.not_start15
+  OneLoop.passive21a
+  OneLoop.passive21b
+  OneLoop.last21a
+  OneLoop.not_rb21
   OneLoop.passive_of_start
   OneLoop.Wt
   OneLoop.end15
