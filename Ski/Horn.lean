@@ -1,4 +1,5 @@
 import Ski.Gluing
+import Ski.GluingK
 open Term
 
 /-!
@@ -17,8 +18,8 @@ source" is impossible here: the last item holding `x (src j)` stands at or behin
 `horn2_same_source` is kept as the lemma; its hypotheses are jointly inconsistent (Wizard), so it certifies no
 configuration by itself.  `horn2_excluded` needs no coupling hypothesis (any slot `j` with a `hasVar` context, `j = drv`
 allowed): "the coupled slot" names the role, not a hypothesis.  CONTROL (`GluingK`): `glue` and `occ_trun` survive the
-rules of `K` and `I`, so this exclusion carries no `S`-specific content; it rules a configuration out for every head
-reduction, and does not decide the residual by the program's criterion.  Not covered: `ex drv' ≥ 1` (the frame end's head is the context's head, not a jump),
+rules of `K` and `I`, and so does the exclusion (`horn2_excluded_K`, the same statement with `krun`): it carries no
+`S`-specific content and does not decide the residual by the program's criterion.  Not covered: `ex drv' ≥ 1` (the frame end's head is the context's head, not a jump),
 templates whose slot `j` is not a bare item.  `MultiCounter.Ex39.c39` satisfies the eight remaining hypotheses
 (`ex drv' = 0`, driver at the head, `x 1` an item) with `src j = src drv'`; no instance here has `src j ≠ src drv'`.
 
@@ -119,6 +120,58 @@ theorem horn2_excluded (c : KCert) (p q : Phase) (hf : trun p.frameLen (c.frameS
     rw [StallLaw.thd_ton, thd_subst_var _ q.top q.drv hhead]
     simp only [subK, if_pos hd, hex]; rfl
   have h1 := occ_trun _ hf (occ_of_thd_var _ _ hhd)
+  have e0 : c.frameStart p = ton .S (L ++ M) := by
+    have := TwinLaw.eq_ton (c.frameStart p)
+    rw [FirstArrival.thd_S hs, hLM] at this; exact this
+  rw [e0] at h1
+  obtain ⟨s, hs1, hs2⟩ := occ_tonS _ _ .S rfl h1
+  rcases List.mem_append.1 hs1 with h2 | h2
+  · rw [hL s h2] at hs2; exact absurd hs2 (by simp)
+  · rw [heq] at hM; rw [hM s h2] at hs2; exact absurd hs2 (by simp)
+
+/-! ## Horn 2 under the rules of K and I -/
+
+/-- `horn2_same_source` with the rules of `K` and `I` (`krun`); the same inconsistency of hypotheses. -/
+theorem horn2_same_source_K (c : KCert) (p q : Phase) (hf : OrbitImage.KControl.krun p.frameLen (c.frameStart p) = some (c.frameEnd p q))
+    (hs : thdS (c.frameStart p) = true) (hd : q.drv < c.k) (hhead : thd q.top = .x q.drv) (hex : p.exAt q.drv = 0)
+    (j : Nat) (hj : j < c.k) (hv : OrbitImage.hasVar (c.cx j) = true) (hjt : Tm.x j ∈ targs q.top) {L M : List Tm} (hLM : targs (c.frameStart p) = L ++ M)
+    (hL : ∀ s ∈ L, occ (p.srcAt q.drv) s = false) (hM : ∀ s ∈ M, occ (p.srcAt j) s = false) :
+    p.srcAt j = p.srcAt q.drv := by
+  -- the frame end has head x (src drv')
+  have hhd : thd (c.frameEnd p q) = .x (p.srcAt q.drv) := by
+    show thd (ton (RoundCert.subst _ q.top) p.fpush) = _
+    rw [StallLaw.thd_ton, thd_subst_var _ q.top q.drv hhead]
+    simp only [subK, if_pos hd, hex]; rfl
+  -- the start is S applied to L ++ M
+  have e0 : c.frameStart p = ton .S (L ++ M) := by
+    have := TwinLaw.eq_ton (c.frameStart p)
+    rw [FirstArrival.thd_S hs, hLM] at this; exact this
+  rw [e0] at hf
+  -- slot j's term is an item of the frame end and holds x (src j)
+  have hitem : MultiCert.itrT (c.cx j) (.x (p.srcAt j)) (p.exAt j) ∈ targs (c.frameEnd p q) := by
+    have := mem_targs_subst (subK c.k (fun j => MultiCert.itrT (c.cx j) (.x (p.srcAt j)) (p.exAt j)) p.fz) q.top _ hjt
+    simp only [RoundCert.subst, subK, if_pos hj] at this
+    exact mem_targs_ton _ this
+  have hoj : occ (p.srcAt j) (MultiCert.itrT (c.cx j) (.x (p.srcAt j)) (p.exAt j)) = true :=
+    occ_itrT _ _ _ hv (by simp [occ]) _
+  have := GluingK.glue_K hL hM hf hhd _ hitem hoj
+  have := occ_itrT_inv _ _ _ _ this
+  simp only [occ, decide_eq_true_eq] at this
+  exact this
+
+/-- **The exclusion survives `K` and `I`**: `horn2_excluded` with `krun` in place of `trun` (via `GluingK.glue_K` and
+`OrbitImage.KControl.occ_krun`). -/
+theorem horn2_excluded_K (c : KCert) (p q : Phase) (hf : OrbitImage.KControl.krun p.frameLen (c.frameStart p) = some (c.frameEnd p q))
+    (hs : thdS (c.frameStart p) = true) (hd : q.drv < c.k) (hhead : thd q.top = .x q.drv) (hex : p.exAt q.drv = 0)
+    (j : Nat) (hj : j < c.k) (hv : OrbitImage.hasVar (c.cx j) = true) (hjt : Tm.x j ∈ targs q.top) {L M : List Tm}
+    (hLM : targs (c.frameStart p) = L ++ M) (hL : ∀ s ∈ L, occ (p.srcAt q.drv) s = false)
+    (hM : ∀ s ∈ M, occ (p.srcAt j) s = false) : False := by
+  have heq := horn2_same_source_K c p q hf hs hd hhead hex j hj hv hjt hLM hL hM
+  have hhd : thd (c.frameEnd p q) = .x (p.srcAt q.drv) := by
+    show thd (ton (RoundCert.subst _ q.top) p.fpush) = _
+    rw [StallLaw.thd_ton, thd_subst_var _ q.top q.drv hhead]
+    simp only [subK, if_pos hd, hex]; rfl
+  have h1 := OrbitImage.KControl.occ_krun _ hf (occ_of_thd_var _ _ hhd)
   have e0 : c.frameStart p = ton .S (L ++ M) := by
     have := TwinLaw.eq_ton (c.frameStart p)
     rw [FirstArrival.thd_S hs, hLM] at this; exact this

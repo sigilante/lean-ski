@@ -17350,7 +17350,7 @@ open Ski.Audit
   SelfCall.self_as_item
   SelfCall.unit_quine
 
--- Goal H, steps 0-2: Dilemma (one-way flow: move, forward_atom, TrkA, trkA_forward, head_of_step; a written layer not present at the block start is a wrap of two items of one earlier reduct: wrap_origin, birth; CBlock.cb: cb_birth, cb_residue; the refill window: window, refill_window; fs15_src, fs21_src)
+-- Goal H, steps 0-2: Dilemma (one-way flow: move, forward_atom, atom_step, nonatom_step, TrkA, trkA_forward, head_of_step, first_consumed; a written layer not present at the block start is a wrap of two items of one earlier reduct: wrap_origin, birth; CBlock.cb: cb_birth, cb_residue; the refill window: window, refill_window; fs15_src, fs21_src)
 #audit_clean
   Dilemma.argSub_desc
   Dilemma.wrap_origin
@@ -17414,7 +17414,7 @@ open Ski.Audit
   Gluing.ex4_check
   Gluing.ex5_check
 
--- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_same_source, horn2_excluded: in the jump configuration the coupled slot's source is never ahead of the driver's; horn3_atoms, atom_is_S)
+-- Goal H, horns 2 and 3 at the certificate level: Horn (horn2_same_source, horn2_excluded and their krun forms horn2_same_source_K, horn2_excluded_K; horn3_atoms, atom_is_S)
 #audit_clean
   Dilemma.thd_subst_var
   Dilemma.mem_targs_subst
@@ -17423,6 +17423,8 @@ open Ski.Audit
   Dilemma.occ_tonS
   Dilemma.occ_of_thd_var
   Dilemma.horn2_excluded
+  Dilemma.horn2_same_source_K
+  Dilemma.horn2_excluded_K
   Dilemma.atom_is_S
   Dilemma.horn3_atoms
 

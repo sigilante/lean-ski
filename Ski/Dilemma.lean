@@ -2,6 +2,18 @@ import Ski.SelfCall
 import Ski.OneLoop
 open Term
 
+/-!
+# Dilemma: the mechanics of the twin-order dilemma (Goal H, steps 0 to 2)
+
+STEP 0, birth of a written layer: `wrap_origin`, `birth`; on `CBlock.cb`: `cb_birth`, `cb_residue`.
+STEP 1, the refill window: `window`, `refill_window`; instances `fs15_src`, `fs21_src`, `of21_items`.
+STEP 2, one-way flow: `move` (an index `k ≥ 3` goes to `k − 1 + |targs a|`), `forward_atom` (item count),
+`atom_step` (an atom-headed step copies item 2 to the front and merges item 1 onto it), `nonatom_step` (nothing
+moves forward), `TrkA`/`trkA_forward` (a tracked index moves forward by at most the number of atom-headed steps),
+`head_of_step`, `first_consumed`.  The laws at the certificate level are in `Ski/Horn.lean`; the gluing law in
+`Ski/Gluing.lean`; the control in `Ski/GluingK.lean`.
+-/
+
 namespace Dilemma
 open StallLaw (Tm cl trun tstep thdS ton thd targs)
 open MultiCounter
@@ -167,7 +179,8 @@ theorem fs21_src : (targs OneLoop.fs21a)[2]? = some (.x 0) ∧ (targs OneLoop.fs
 
 /-- **Where an item goes in one step.**  Under a step on items `a :: b :: c :: R`, the item at index `k ≥ 3` is at
 index `k - 1 + |targs a|` afterwards: it moves FORWARD, by exactly one, iff `a` is an atom; otherwise it stays or
-moves back.  The items `b`, `c` become `c`, `b ⋆ c` at indices `|targs a|`, `|targs a| + 1`. -/
+moves back.  (The items `b`, `c` become `c`, `b ⋆ c` at indices `|targs a|`, `|targs a| + 1`: `TwinLaw.step_items`,
+not part of this statement.) -/
 theorem move {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: b :: c :: R)
     (h : tstep t = some t₁) (k : Nat) (hk : 3 ≤ k) :
     (targs t₁)[k - 1 + (targs a).length]? = (targs t)[k]? := by
@@ -193,7 +206,8 @@ inductive TrkA : Tm → Nat → Tm → Nat → Nat → Prop
       thdS t = true → targs t = a :: b :: c :: R → tstep t = some t₁ → 3 ≤ j →
       TrkA t₁ (j - 1 + (targs a).length) u j' s → TrkA t j u j' (s + (if (targs a).length = 0 then 1 else 0))
 
-/-- **One-way flow.**  A tracked item moves forward by at most the number of atom-headed steps: `j' + s ≥ j`. -/
+/-- **One-way flow.**  A tracked INDEX (the item at it while in range, by `move`) moves forward by at most the number
+of atom-headed steps: `j ≤ j' + s`. -/
 theorem trkA_forward : ∀ {t j u j' s}, TrkA t j u j' s → j ≤ j' + s
   | _, _, _, _, _, .refl _ _ => by omega
   | _, _, _, _, _, .step (a := a) _ _ _ _ k => by
@@ -220,8 +234,8 @@ theorem nonatom_step {t t₁ a b c : Tm} {R : List Tm} (hs : thdS t = true) (ht 
   have : 0 < (targs a).length := List.length_pos_iff.2 ha
   omega
 
-/-- **The item at index 0 of the next state is consumed next.**  If the run goes on, the first item is consumed:
-to continue with an `S` head it must be `S`-headed; a variable-headed first item ends the run (the jump). -/
+/-- After a step the head is the head of the first item (`head_of_step` without the three-item hypothesis).  Gloss:
+if the run goes on the first item is consumed; a variable-headed first item ends the run under `trun` (the jump). -/
 theorem first_consumed {t t₁ : Tm} {a : Tm} {R : List Tm} (hs : thdS t = true) (ht : targs t = a :: R)
     (h : tstep t = some t₁) : thd t₁ = thd a := by
   obtain ⟨a', b, c, R', ht'⟩ := UnitLaw.three_items hs h

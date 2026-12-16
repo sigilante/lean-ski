@@ -17,7 +17,7 @@ for law 7 of `KControl`: the `K` and `I` rules return a subterm of a node, and `
 nodes; the `S` rule is the computation of `TwinLaw.ord_step`), so `ord_krun` carries it to the end and
 `Gluing.ord_head` reads it off at a head `x h`.  By `krun_of_trun` the `S`-only law follows (`glue_of_K`).
 
-CONSEQUENCE FOR THE PROGRAM.  By the control criterion of `KControl` a law that survives `K` and `I` is a law of
+CONSEQUENCE FOR THE PROGRAM.  By the program's control criterion (`KControl` header) a law that survives `K` and `I` is a law of
 head reduction (of leftmost contraction with arguments never reduced), not of `S` in particular.  So the gluing
 law decides nothing `S`-specific by itself: it is a corollary of the order law, and the order law survives.  The
 `S`-specific content of Goal H must sit elsewhere, namely in the laws that FAIL under `K`:
@@ -26,8 +26,8 @@ law decides nothing `S`-specific by itself: it is a corollary of the order law, 
   `RoutingLaw.routing_fails_K`: `K (K (S S S)) σ su A B →⁴ A B (S A B)`;
 * the order of last occurrences (`OrbitNestS.lastOcc_trun`), refuted by `KControl.lastOcc_fails_K`;
 * the decoder obstruction (`NoDec.no_dec`), refuted by `KControl.no_dec_fails_K`.
-The exclusion `Dilemma.horn2_excluded` (gluing + no-new-variable + the frame test) therefore holds for every head
-reduction too: it rules a configuration out but carries no `S`-specific content, and by the program's criterion it
+The exclusion `Dilemma.horn2_excluded` (gluing + no-new-variable + the frame test) holds for every head reduction
+too (`Dilemma.horn2_excluded_K`, in `Ski/Horn.lean`): it rules a configuration out but carries no `S`-specific content, and by the program's criterion it
 does not decide the Goal B residual.  [H] What `S` adds is the window: the jump's arguments reach the head only through
 the first three items (`FifthArg.law_L`, which fails under `K`).
 
