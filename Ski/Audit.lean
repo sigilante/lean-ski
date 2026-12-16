@@ -555,6 +555,7 @@ import Ski.OneLoop
 import Ski.SelfCall
 import Ski.Dilemma
 import Ski.Gluing
+import Ski.Horn
 
 /-!
 # The audit manifest — build-enforced
@@ -17411,3 +17412,10 @@ open Ski.Audit
   Gluing.ex5_glue
   Gluing.ex4_check
   Gluing.ex5_check
+
+-- Goal H, horn 2 at the certificate level: Horn (horn2_same_source: with the driver at the head, slot j a bare item, a jump refill and j's sources ahead of the driver's, src j = src drv')
+#audit_clean
+  Dilemma.thd_subst_var
+  Dilemma.mem_targs_subst
+  Dilemma.mem_targs_ton
+  Dilemma.horn2_same_source

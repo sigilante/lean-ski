@@ -9,7 +9,7 @@ a step on items `a :: b :: c :: R` gives the items `targs a ++ c :: (b ⋆ c) ::
 (`TwinLaw.step_items`).  Two variables `x j` and `x h`.
 
 * `glue` (**the jump glues**): start from `S` applied to items `L ++ M` where no item of `L` holds `x h` and no
-  item of `M` holds `x j` (so every occurrence of `x j` is in an item AHEAD of every occurrence of `x h`; the
+  item of `M` holds `x j` (so no item holding `x h` stands ahead of an item holding `x j`; the
   head `S` holds neither).  If the run ends with `x h` at the head, `trun n t = some u`, `thd u = x h`, then
   EVERY item of `u` that holds `x j` also holds `x h`.  No exception is needed for the pieces (`targs a`) of
   the last consumed item `a`: the invariant used is `TwinLaw.ordOK`, the node-level order law (every node
@@ -21,7 +21,7 @@ a step on items `a :: b :: c :: R` gives the items `targs a ++ c :: (b ⋆ c) ::
 * `jump_glues`: an atom-headed step (`targs a = []`) on `a :: b :: c :: R` gives head `a` and items
   `c :: (b ⋆ c) :: R` (from `Dilemma.atom_step`, `Dilemma.head_of_step`).  `jump_glues_next`: if the run goes on
   (so `a = S`) with `R = d :: R'`, the next step consumes `c`: head `thd c`, items `targs c ++ d :: (b ⋆ c ⋆ d) :: R'`
-  (`jump_glues_idx`: indices `|targs c|`, `|targs c| + 1`).  So when `thd c = x h` the run ends there and the
+  (`jump_glues_idx`: indices `|targs c|`, `|targs c| + 1`).  So when `thd c = x h` the head is then `x h`, no further step is possible, and the
   glued `b ⋆ c` sits, wrapped over `d`, right behind `d` after the head's arguments.
 * Instances (`decide`/`rfl`): `ex4 = S S x0 x1 S` (`L = [S, x0]`, `M = [x1, S]`) runs in two steps to
   `x1 S (x0 x1 S)`; `ex5 = S S (S x0) x1 S S` runs to `x1 S (S x0 x1 S) S`.  In both the only item with `x0`
@@ -118,7 +118,7 @@ theorem glue_ord {h j : Nat} {t : Tm} (hI : ordOK (isv h) (isv j) t = true) {n :
   exact ord_head _ _ _ _ hu' (by simp [TwinLaw.occ, isv]) s hs hq
 
 /-- **THE JUMP GLUES.**  Start from `S` applied to the items `L ++ M`, no item of `L` holding `x h` and no item
-of `M` holding `x j` (every occurrence of `x j` is in an item ahead of every occurrence of `x h`).  If a head run
+of `M` holding `x j` (so no item holding `x h` stands ahead of an item holding `x j`).  If a head run
 ends with `x h` at the head, then every item of the end that holds `x j` also holds `x h` — the pieces of the
 last consumed item included (the order law `ordOK` is node-level, so it survives the unfolding). -/
 theorem glue {h j : Nat} {L M : List Tm} (hL : ∀ s ∈ L, occ h s = false) (hM : ∀ s ∈ M, occ j s = false)
