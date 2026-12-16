@@ -10,41 +10,52 @@ Setting: `MultiCounter.KCert` certificates (counter slots with contexts and base
 a frame test, both head runs of open terms under `StallLaw.trun`), `OrbitLaw.Live`, `OrbitLaw.twin`.
 
 STEP 0 (hand trace, `#eval` of the frame runs of `Ex15.c15` and `Ex21.c21`; recorded in
-`notes/P3-ORBIT-ALGEBRA.md`).  In both instances the live slots stand in a twin relation at the term level:
-* `c15` (one-step frame): `end15`, `rb15`.  Slot 1 (`SS x1`) is the born twin `b c`; the driver's new content
-  `S S x1` is the head spine, ending in the left twin `x1`.
-* `c21` (eight-step frame, phase 0 → 1): `end21a`, `born21a`, `rb21`.  The new `Y` item `Wt` and `fz = Wt (x0 Wt)`
-  stand at indices 0, 1 with `RB Wt fz`; `fz` was born at step 6 as `b c` with `c = x0 Wt`, and `c` was consumed
-  at step 8, releasing `Wt` (the nest case of `TwinLaw.twin_nest`).
+`notes/P3-ORBIT-ALGEBRA.md`).  In both instances the items of the frame end stand in a twin relation:
+* `c15` (one-step frame): `end15`, `rb15`.  Item 2 (`SS x1`, slot 1's content) is the born twin `b c`; the
+  driver's new content `S S x1` is the head spine, ending in the left twin `x1` at index 1.
+* `c21` (an `MCert`; eight-step frame, phase 0 → 1): `end21a`, `born21a`, `rb21`.  Items 0, 1 are `Wt` (the next
+  template's `Y (E Y)` at `Y = x0`) and `fz = Wt (x0 Wt)`, with `RB Wt fz`; `fz` was born at step 6 as `b c`
+  with `c = x0 Wt`; `c` was copied at step 7 and one copy was consumed at step 8, releasing `Wt` into index 0.
+  (The label "nest case" is descriptive; no `Nest` fact is proved here.)
 These are kernel checks on the two instances, not a general theorem.
 
-STEP 1, THE FINDING.  `OrbitLaw.twin` has two halves, and only one has term-level content:
-* the existence of a live non-driver slot is the fact that THE FRAME RUN CREATES NO VARIABLE (`NoNewVar`,
-  from `occ_trun`), followed around the cycle;
-* "same context and base" is the side condition `SrcOk` of `KCert.PhaseOk` (`cx (src j) = cx j`), imposed by
-  the certificate format.
-`twin_of`: the twin law from `0 < len`, `NoNewVar` and `SrcOk` alone; `twin_S`: so `OrbitLaw.twin` is this
-instance.  The adjacency law `TwinLaw.twin` is NOT used and NOT needed.  Target (T) of Goal G as written
-("`OrbitLaw.twin` follows from `TwinLaw.twin`") is therefore not the right statement: the certificate law lifts
-the weaker law "no step creates a variable".  The adjacency half is seen on the instances (step 0) only.
+STEP 1, THE FINDING.  `OrbitLaw.twin` rests on three ingredients, and only one has term-level content:
+* THE FRAME RUN CREATES NO VARIABLE (`NoNewVar`, from `occ_trun`), followed around the cycle;
+* the side condition `SrcOk` of `KCert.PhaseOk` (`cx (src j) = cx j`, `bs` likewise), imposed by the format;
+* the shape of `frameStart` / `frameEnd` (the driver's hole is filled by its closed base, live contexts keep
+  their hole: `occ_frameStart_inv`, `occ_itrT`), definitional.
+`twin_of`: the twin law from `0 < len`, `NoNewVar` and `SrcOk`; `twin_S`: `OrbitLaw.twin` is this instance
+(same statement).  The adjacency law `TwinLaw.twin` is not used, and was not used by `OrbitLaw.twin`'s own
+proof either.  Target (T) of Goal G as written ("`OrbitLaw.twin` follows from `TwinLaw.twin`") holds trivially
+and says nothing: the certificate law follows from the weaker law "no step creates a variable".  The adjacency
+relation is seen on the instances (step 0) only.
 
-STEP 3, CONTROL.  `twin_K`: with the frame test taken under `krun` (rules of `S`, `K`, `I`; `FrameOkK`) the
-twin law still holds, by `occ_krun`.  So by the goal's own criterion the certificate twin law is about head
-reduction, not about `S`.  (`frameOkK_of_check`: every checked certificate passes the `K` test too.)
+STEP 3, CONTROL.  `twin_K`: with the frame test taken under `krun` (rules of `S`, `K`, `I`; `FrameOkK`, which
+keeps only the frame test and the source condition, so its hypotheses are weaker than `PhaseOk`'s) the twin law
+still holds, by `occ_krun`.  By `twin_of` it holds for ANY relation between frame start and frame end that
+creates no variable: the certificate twin law is about non-creation of variables, not about `S`, and not
+about head reduction in particular.  `frameOkK_of_check`: every checked certificate passes the `K` test.
 
-STEP 2, THE FRAME RULE.  `passive t m n`: the last argument is untouched for `n` steps; `readDepthLE t d n`:
-the arguments past the first `d` are passive.  `depth15`, `depth21a`, `depth21b`, `depth15p`: every frame start
-of the three instances has read depth ≤ 3 over its whole frame run; `depth21a_not2`: depth 2 does not suffice.
-`passive_of_start`: `FifthArg.last_kept` restated, the last argument of a `Start` term is passive for every `n`.
-CONJECTURE (not proved): for every checked `KCert`, the frame start of each phase has read depth ≤ 3 over its
-frame run, i.e. the template `top` applied to the slot terms reads only its first three arguments.  Hypotheses
-it would need: `top` has at most three arguments after substitution, or its fourth argument is not a chain.
+STEP 2, THE FRAME RULE.  `passive t m n`: the run of `t ⋆ m` is the run of `t` with `m` behind, for `n` steps;
+`readDepthLE t d n`: the items of the spine past the first `d` are passive (each tested against the term with
+the later items removed).  Instances, each over its own frame length: `depth15` (frame of 1 step), `depth21a`,
+`depth21b` (8 steps), `depth15p` (`c15p` has the same frame start as `c15`): every frame start has four items
+and its fourth is passive over the frame; `depth21a_not2`: the third item is read on `c21`.  Limits: `fs15`'s
+fourth item `W` is NOT passive beyond the frame (it is read at step 3 of the continued run), and `fs15` is not
+a `FifthArg.Start` term (its first two items `S (S S)`, `S S` are chains); `fs21a`, `fs21b` are `Start` terms
+(`start21a`, `start21b`), and for them `passive_of_start` (from `InputBlind.run_last` and `run_app`) gives
+passivity of the fourth item for EVERY number of steps, not only over the frame.
+CONJECTURE (not proved).  For every checked `KCert` whose frame starts have four items with the first three
+not chains (the `Start` condition), the fourth item is passive for every number of steps; this is
+`passive_of_start`.  With more than four items `FifthArg` gives only the passivity of the LAST item, and a
+read depth of three is not implied (`S S S x1 x2 x3 →² x1 x2 (S x1 x2) x3` reads the fourth).  Whether a checked
+certificate has such a frame start is not examined.  `c15` is covered only by its frame length of one.
 
 CONSEQUENCE FOR THE ONE-LOOP CONJECTURE (hand, not Lean).  Of the certificate laws, `twin`, `src_live`,
-`carried_const` rest on "no step creates a variable" (true for `S`, `K`, `I`); `mcert_const_increment` is
-arithmetic of the certificate data (`cnt_add`).  None of them is a consequence of the `S` rule in particular.
-Step 4 (the one-loop theorem) is NOT stated as proved: its "no exit" clause is the read-depth conjecture above,
-its "degree one" clause is `OrbitArith.degree_one` for `MCert` only, and its "class two" clause is
+`carried_const` rest on non-creation of variables (true for `S`, `K`, `I`); `mcert_const_increment` is
+arithmetic of the certificate data (`MultiCert.cnt_add`).  None is a consequence of the `S` rule in particular.
+Step 4 (the one-loop theorem) is NOT stated as proved: its "no exit" clause is the conjecture above, its
+"degree one" clause is `OrbitArith.degree_one` for `MCert` only, and its "class two" clause is
 `OrbitHeis.Phi_seq` for `MCert` only.  Nothing about universality.
 -/
 
@@ -65,17 +76,13 @@ behind. -/
 def passive (t m : Tm) (n : Nat) : Bool :=
   (List.range (n + 1)).all fun k => trun k (t ⋆ m) == (trun k t).map (· ⋆ m)
 
-/-- `t` with its last `d` arguments taken off, and those arguments. -/
-def dropArgs : Nat → Tm → Tm
-  | 0, t => t
-  | d + 1, .app f _ => dropArgs d f
-  | _ + 1, t => t
 
 /-- The read depth of `t` over `n` steps is at most `d`: the arguments past the first `d` are passive. -/
 def readDepthLE : Tm → Nat → Nat → Bool
   | .app f a, d, n => if (targs (.app f a)).length ≤ d then true else passive f a n && readDepthLE f d n
   | _, _, _ => true
 
+def Wt : Tm := .x 0 ⋆ (cl Ex21.E ⋆ .x 0)
 def fs15 : Tm := KCert.frameStart Ex15.c15 (Ex15.c15.ph 0)
 def fs21a : Tm := MultiCert.MCert.frameStart Ex21.c21 (Ex21.c21.ph 0)
 def fs21b : Tm := MultiCert.MCert.frameStart Ex21.c21 (Ex21.c21.ph 1)
@@ -89,7 +96,17 @@ theorem depth21b : readDepthLE fs21b 3 8 = true := by decide
 theorem depth15p : readDepthLE fs15p 3 1 = true := by decide
 theorem depth21a_not2 : readDepthLE fs21a 2 8 = false := by decide
 
-/-- **The general law behind it** (`FifthArg.last_kept` restated): the last argument of a `Start` term is passive
+/-- `fs21a`, `fs21b` are `Start` terms (first three items not chains, no `x 2` in them); `fs15` is not. -/
+theorem start21a : FifthArg.Start (.S ⋆ cl (S ⬝ (S ⬝ S ⬝ S))) (cl (S ⬝ (S ⬝ (S ⬝ S ⬝ S)))) (.x 0) (.x 2) := ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+theorem start21b : FifthArg.Start (.S ⋆ cl (S ⬝ (S ⬝ S ⬝ S))) (cl (S ⬝ (S ⬝ (S ⬝ S ⬝ S)))) Wt (.x 2) := ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+theorem fs21a_eq : fs21a = .S ⋆ cl (S ⬝ (S ⬝ S ⬝ S)) ⋆ cl (S ⬝ (S ⬝ (S ⬝ S ⬝ S))) ⋆ .x 0 ⋆ .x 2 := by decide
+theorem fs21b_eq : fs21b = .S ⋆ cl (S ⬝ (S ⬝ S ⬝ S)) ⋆ cl (S ⬝ (S ⬝ (S ⬝ S ⬝ S))) ⋆ Wt ⋆ .x 2 := by decide
+theorem fs15_not_start : FifthArg.chain (.S ⋆ (.S ⋆ .S)) = true ∧ FifthArg.chain (.S ⋆ .S) = true := ⟨rfl, rfl⟩
+theorem fs15_eq_fs15p : fs15 = fs15p := by decide
+theorem w_read_later : readDepthLE fs15 3 3 = false := by decide
+
+/-- Under `FifthArg.Start` the last argument is passive for every number of steps (`InputBlind.run_last`,
+`run_app`).  It applies to `fs21a`, `fs21b`, not to `fs15`.  The last argument of a `Start` term is passive
 for every number of steps. -/
 theorem passive_of_start {f su a m : Tm} (hst : FifthArg.Start f su a m) (n : Nat) :
     trun n (f ⋆ su ⋆ a ⋆ m) = (trun n (f ⋆ su ⋆ a)).map (· ⋆ m) := by
@@ -104,16 +121,16 @@ theorem passive_of_start {f su a m : Tm} (hst : FifthArg.Start f su a m) (n : Na
 
 /-! ## Step 1 (restated): the adjacency half, on the instances -/
 
-def Wt : Tm := .x 0 ⋆ (cl Ex21.E ⋆ .x 0)
 
-/-- `c15`: the frame's one step leaves `x1, SS x1` at indices 1, 2 (`twin_pair`): slot 1 is the born twin `b c`,
+/-- `c15`: the frame's one step leaves `x1, SS x1` at indices 1, 2: slot 1 is the born twin `b c`,
 slot 0 = `S S x1` is the head spine ending in its left twin `c = x1`, and `RB x1 (SS x1)`. -/
 theorem end15 : (trun 1 fs15).map targs = some [.S, .x 1, .S ⋆ .S ⋆ .x 1, cl Ex15.W] := by decide
 theorem rb15 : RB (.x 1) (.S ⋆ .S ⋆ .x 1) := .app _ (.refl _)
 
 /-- `c21`, phase 0 → 1: the frame ends with items `Wt, Wt (x0 Wt), …`: the new `Y` item and `fz`, with
-`RB Wt fz`.  `fz` was born at step 6 as `b c` (`b = Wt`, `c = x0 Wt`); `c` was consumed at step 8 and released
-`Wt` into index 0 (the nest case of `TwinLaw.twin_nest`). -/
+`RB Wt fz`.  `fz` was born at step 6 as `b c` (`b = Wt`, `c = x0 Wt`); `c` was copied at step 7 and a copy consumed at
+step 8, releasing
+`Wt` into index 0. -/
 theorem end21a : (trun 8 fs21a).map (fun t => (targs t).take 2) = some [Wt, Wt ⋆ (.x 0 ⋆ Wt)] := by decide
 theorem born21a : (trun 6 fs21a).map (fun t => ((targs t).drop 2).take 2) =
     some [.x 0 ⋆ Wt, Wt ⋆ (.x 0 ⋆ Wt)] := by decide

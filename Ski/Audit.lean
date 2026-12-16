@@ -17283,7 +17283,6 @@ open Ski.Audit
 -- Goal G: OneLoop (twin_of: the certificate twin law from no-new-variable and the src side condition; twin_S, twin_K (survives K, I); read depth <= 3 on c15, c21, c15p; passive_of_start; instance twin facts end15, rb15, end21a, born21a, rb21)
 #audit_clean
   OneLoop.passive
-  OneLoop.dropArgs
   OneLoop.readDepthLE
   OneLoop.fs15
   OneLoop.fs21a
@@ -17294,6 +17293,13 @@ open Ski.Audit
   OneLoop.depth21b
   OneLoop.depth15p
   OneLoop.depth21a_not2
+  OneLoop.start21a
+  OneLoop.start21b
+  OneLoop.fs21a_eq
+  OneLoop.fs21b_eq
+  OneLoop.fs15_not_start
+  OneLoop.fs15_eq_fs15p
+  OneLoop.w_read_later
   OneLoop.passive_of_start
   OneLoop.Wt
   OneLoop.end15
