@@ -21,9 +21,9 @@ WHICH PREFIXES ARE COVERED.  Exactly the prefixes `f = b σ` with `b` over `x 0`
 by the variable `su`.  The law is false for `f = S S` (`RoutingQ.ce_SS`: there `A` is the SECOND argument of the
 closed term `S S`) and for a closed prefix followed directly by `A` (`RoutingQ.ce_closed`).
 
-Not covered: prefixes holding `σ` other than as the last argument, e.g. `S σ`, `S (S S σ)` (there the proof's
-substitution of `S` for `x 0` no longer yields a closed term in front, so `horizon_ne` does not apply); for
-those, "`A` never reaches the head" is open, and target (L)
+Not covered: prefixes holding `σ` other than as the last argument, e.g. `S (S S σ)` (`S σ` IS covered: `b = S`).  For
+`S (S S σ)` the conclusion is FALSE: `S (S S σ) su A B →³ A (su A) (σ A (su A)) B` (`A_head_open`), with first
+argument `su A`, not `B`; so there only target (L)
 ("`A` at the head with first argument `B`") is proved in `Ski/FifthArg.lean` (`law_L`).
 
 CONTROL (step 3).  With the rules of `K` and `I` the law FAILS: the closed SKI term `K (K (S S S))` routes
@@ -194,5 +194,10 @@ theorem routing_law_trun {b : VTerm} (hb : only0 b = true) {n : Nat} {u : Tm}
 theorem routing_fails_K :
     krun 4 (.K ⋆ (.K ⋆ (.S ⋆ .S ⋆ .S)) ⋆ .x 1 ⋆ .x 2 ⋆ .x 3 ⋆ .x 4) =
       some (Tm.x 3 ⋆ .x 4 ⋆ (.S ⋆ .x 3 ⋆ .x 4)) := rfl
+
+/-- With `σ` not last in the prefix, `A` can reach the head: `S (S S σ) su A B →³ A (su A) (σ A (su A)) B`.  The
+first argument is `su A`, not `B`, as `FifthArg.law_L` requires. -/
+theorem A_head_open : trun 3 (.S ⋆ (.S ⋆ .S ⋆ .x 1) ⋆ .x 2 ⋆ .x 3 ⋆ .x 4) =
+    some (Tm.x 3 ⋆ (.x 2 ⋆ .x 3) ⋆ (.x 1 ⋆ .x 3 ⋆ (.x 2 ⋆ .x 3)) ⋆ .x 4) := rfl
 
 end RoutingLaw

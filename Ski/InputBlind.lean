@@ -231,7 +231,8 @@ theorem lfK_tw_true {P : Term} (hP : lf .K (cl P) = true) : ∀ n, lf .K (cl (Pa
     rw [lfK_tw_true hP n]; simp
 
 /-- **The first pair of `round_of_spec` has no unit `b = g y`** when `g`, `y` are not chains and hold no `K`,
-and the input base `P` holds `K`: `Spec` fails at the very instance the proof of `round_of_spec` uses first. -/
+and the input base `P` holds `K`.  (The proof applies `spec` at the first pair of `round_of_spec` with rest `[K]`;
+`no_unit` gives that pair for every rest.) -/
 theorem no_first_pair (g y P ν : Term) (k m : Nat) (cg : chain (cl g) = false) (cy : chain (cl y) = false)
     (hg : lf .K (cl g) = false) (hy : lf .K (cl y) = false) (hP : lf .K (cl P) = true) :
     ¬ UnitProtocol.Spec (g ⬝ y) (S ⬝ PausedCounter.tw S (k + 1)) (S ⬝ PausedCounter.tw P (m + 3)) ν := by

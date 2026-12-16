@@ -14,7 +14,7 @@ PROVED (`S`-only head steps `Hd`; `T`, `x`, `su`, `P` any terms unless a hypothe
 * `free_round` (hypotheses `1 ≤ k`, `k < n`): `∃ Q l, ∀ r`, from `S (S (S (tw S k))) x (S (tw P n))` (then `r`),
   after exactly `3 + (if k = 1 then 16 else 34 k - 21)` steps, `x ⬝ S (tw P n) ⬝ xv Q` is at the head: the
   continuation `x` receives the input item `S (tw P n)` again, whole, and then the junk term.
-* `free_exit` (hypotheses `1 ≤ k`, `n ≤ k`): from the same start the exit `M` is at the head after
+* `free_exit` (hypotheses `1 ≤ k`, `n ≤ k`): from the start `S (S (S (tw S k))) x (S (tw M n))`, whose input base is the exit program `M` itself (not `P`), the exit `M` is at the head after
   `3 + (if n = k then 10 k + 2 else 10 n + 5)` steps.
 * `free_not_jok`: the start of `free_round` over the marker `K` is NOT `jok`: the input item is the
   argument of `S (S (S T)) x`.  So `ProtectedTower.no_taller` does not apply to this format.

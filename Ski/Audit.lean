@@ -17215,6 +17215,7 @@ open Ski.Audit
   RoutingLaw.thd_emb
   RoutingLaw.routing_law_trun
   RoutingLaw.routing_fails_K
+  RoutingLaw.A_head_open
 
 -- Goal F, target (L): FifthArg (the last argument is never used unless the prefix, the input or the fourth argument is a chain S, S S, S (S S), ...; last_kept, first_ne, no_route, law_L; ce_leaf, ce_a; closed form: trun_cl, closed_first_ne, no_spec, no_round_spec; arguments behind: run_rest, first_ne_rest, no_spec_at)
 #audit_clean
