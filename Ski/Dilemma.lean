@@ -1,10 +1,12 @@
 import Ski.SelfCall
+import Ski.OneLoop
 open Term
 
 namespace Dilemma
 open StallLaw (Tm cl trun tstep thdS ton thd targs)
 open MultiCounter
-open OrbitImage.VarLaw (occ)
+open OrbitImage.VarLaw (occ occ_ton occ_subst_of occ_itrT occ_trun)
+open FifthArg (chain lf Start)
 open SelfCall (ArgSub Desc Origin item_origin sz)
 
 local infixl:100 " ⋆ " => Tm.app
@@ -64,10 +66,12 @@ theorem argSub_ton {x h : Tm} : ∀ (l : List Tm), ArgSub x h → ArgSub x (ton 
 /-- The written slot term of a block. -/
 def wrTerm (c : KCert) (p : Phase) (j : Nat) : Tm := MultiCert.itrT (c.cx j) (.x j) (p.wrAt j)
 
-/-- **Birth adjacency.**  In a phase whose block test holds, if `x j` stands at an argument position of the
-template and the written term of slot `j` is not an argument subterm of the block start, then that term was
-BORN as a wrap `b ⋆ c` at some step of the block run, `b` and `c` being adjacent items then (by `twin_pair`): the
-layer function `b` and the slot's previous content `c` stood at indices 1, 2 of an `S`-headed state. -/
+/-- **Birth of a written layer.**  In a phase whose block test holds, if `x j` stands at an argument position of
+the template and the written term of slot `j` is not an argument subterm of the block start, then that term is
+a wrap `b ⋆ d` of two items `b`, `d` of ONE earlier reduct of the block run.  (By `TwinLaw.step_items` the two
+were in fact the items at indices 1, 2 of an `S`-headed state and the wrap was born at the next step, but
+`Origin` does not record that.  `d` is the slot's previous content only when the context has the shape
+`L ⋆ [·]`, as `S [·]` in `CBlock.cb`; for `S (S [·]) S` the top node splits as `(S (S y)) ⋆ S`.) -/
 theorem birth (c : KCert) (p : Phase) (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p)) (j : Nat)
     (hj : j < c.k) (ho : occArg j p.top = true) (hn : subB (wrTerm c p j) (c.blockStart p) = false) :
     ∃ m, m < p.blockLen ∧ ∃ u', trun m (c.blockStart p) = some u' ∧
@@ -95,5 +99,62 @@ theorem cb_residue : (targs (OrbitImage.CBlock.cb.blockEnd OrbitImage.CBlock.phA
     [true, true, false] := by decide
 theorem cb_start_one : (targs (OrbitImage.CBlock.cb.blockStart OrbitImage.CBlock.phA)).map (occ 1) =
     [false, false, true, false] := by decide
+
+
+/-! ## Step 1: the refill window -/
+
+theorem occ_ton_inv (i : Nat) : ∀ (l : List Tm) (t : Tm), occ i (ton t l) = true → occ i t = true ∨ ∃ y ∈ l, occ i y = true
+  | [], t, h => Or.inl h
+  | a :: l, t, h => by
+    rcases occ_ton_inv i l (t ⋆ a) h with h1 | ⟨y, hy, h1⟩
+    · rcases OrbitImage.VarLaw.occ_app.1 h1 with h2 | h2
+      · exact Or.inl h2
+      · exact Or.inr ⟨a, by simp, h2⟩
+    · exact Or.inr ⟨y, by simp [hy], h1⟩
+
+/-- **The refill window.**  Let the frame start of a phase be `h i0 i1 i2 i3 rest…` with none of `h i0`, `i1`,
+`i2` a chain and `i3` not an atom occurring in them (`Start`), and let the frame test hold.  Then every variable
+occurring in the frame end occurs in the window `h i0 i1 i2` or in one of the untouched items `i3, rest…`. -/
+theorem window {c : KCert} {p q : Phase} {h i0 i1 i2 i3 : Tm} {rest : List Tm}
+    (hfs : c.frameStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest) (hst : Start (h ⋆ i0) i1 i2 i3)
+    (hf : trun p.frameLen (c.frameStart p) = some (c.frameEnd p q)) (l : Nat)
+    (ho : occ l (c.frameEnd p q) = true) :
+    occ l (h ⋆ i0 ⋆ i1 ⋆ i2) = true ∨ ∃ y ∈ i3 :: rest, occ l y = true := by
+  rw [hfs] at hf
+  obtain ⟨u₀, h0, e⟩ := InputBlind.input_unused hst rest hf
+  rw [e] at ho
+  rcases occ_ton_inv l _ _ ho with h1 | h1
+  · exact Or.inl (occ_trun l h0 h1)
+  · exact Or.inr h1
+
+/-- The source of the next driver occurs in the frame end when the next driver is live with a hole-keeping
+context (as in `OrbitLaw.src_live`). -/
+theorem src_occ_frameEnd (c : KCert) (p q : Phase) (hd : q.drv < c.k) (hl : occ q.drv q.top = true)
+    (hv : OrbitImage.hasVar (c.cx q.drv) = true) : occ (p.srcAt q.drv) (c.frameEnd p q) = true := by
+  apply occ_ton
+  apply occ_subst_of _ _ _ q.drv hl
+  simp only [subK, if_pos hd]
+  exact occ_itrT _ _ _ hv (by simp [occ]) _
+
+/-- **Where the refill comes from.**  Under the hypotheses of `window`, the source variable of the next driver
+occurs in the window `h i0 i1 i2`, or in an untouched item behind it. -/
+theorem refill_window {c : KCert} {p q : Phase} {h i0 i1 i2 i3 : Tm} {rest : List Tm}
+    (hfs : c.frameStart p = ton (h ⋆ i0 ⋆ i1 ⋆ i2 ⋆ i3) rest) (hst : Start (h ⋆ i0) i1 i2 i3)
+    (hf : trun p.frameLen (c.frameStart p) = some (c.frameEnd p q)) (hd : q.drv < c.k)
+    (hl : occ q.drv q.top = true) (hv : OrbitImage.hasVar (c.cx q.drv) = true) :
+    occ (p.srcAt q.drv) (h ⋆ i0 ⋆ i1 ⋆ i2) = true ∨ ∃ y ∈ i3 :: rest, occ (p.srcAt q.drv) y = true :=
+  window hfs hst hf _ (src_occ_frameEnd c p q hd hl hv)
+
+/-! ### Instances -/
+
+/-- `c15`: the frame start is `S (S S) (S S) x1 W` with the first two items chains, so the window law does not
+apply; the source `x1` of the next driver is item 2 all the same. -/
+theorem fs15_src : (targs (KCert.frameStart Ex15.c15 (Ex15.c15.ph 0)))[2]? = some (.x 1) ∧
+    (Ex15.c15.ph 1).srcAt 0 = 1 := by decide
+
+/-- `c21` (an `MCert`): both frame starts are `Start` terms (`OneLoop.start21a`, `start21b`) and the counter `x0`,
+the source of the next driver, is item 2 of the window. -/
+theorem fs21_src : (targs OneLoop.fs21a)[2]? = some (.x 0) ∧ (targs OneLoop.fs21b)[2]? = some OneLoop.Wt ∧
+    occ 0 OneLoop.Wt = true := by decide
 
 end Dilemma

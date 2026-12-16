@@ -17347,7 +17347,7 @@ open Ski.Audit
   SelfCall.self_as_item
   SelfCall.unit_quine
 
--- Goal H, step 0: Dilemma (birth adjacency: a written layer not present at the block start is born as a wrap of two adjacent items; wrap_origin, birth; CBlock.cb: cb_birth, cb_residue)
+-- Goal H, steps 0-1: Dilemma (a written layer not present at the block start is a wrap of two items of one earlier reduct: wrap_origin, birth; CBlock.cb: cb_birth, cb_residue; the refill window: window, refill_window; fs15_src, fs21_src)
 #audit_clean
   Dilemma.argSub_desc
   Dilemma.wrap_origin
@@ -17365,3 +17365,9 @@ open Ski.Audit
   Dilemma.cb_birth
   Dilemma.cb_residue
   Dilemma.cb_start_one
+  Dilemma.occ_ton_inv
+  Dilemma.window
+  Dilemma.src_occ_frameEnd
+  Dilemma.refill_window
+  Dilemma.fs15_src
+  Dilemma.fs21_src
