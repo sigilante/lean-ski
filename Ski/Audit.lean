@@ -572,6 +572,7 @@ import Ski.CoupledDesign
 import Ski.GainTwin
 import Ski.ClassTwoK
 import Ski.DriverSig
+import Ski.ZAbsorber
 
 /-!
 # The audit manifest — build-enforced
@@ -18334,3 +18335,50 @@ open Ski.Audit
   DriverSig.signed3
   DriverSig.unsigned_cb
   DriverSig.cb_witness
+
+-- Goal J, Z-absorber search (bounded negative, kernel facts): the Poet's design g H Y Z with driver context S y [·], y a closed S-term of size <= 9 (2056 values), Y-context S S [·], rd in {0,1}^2, both templates, fuel 60: no y gains; item 1 at every head-x0 stall is either the exact read form (conserving: y = S S, S, S (S S)) or free of the slot variable. no_end_form/no_end_form0 (a stopped run never reaches an unmet end form), the conserving block tests, the two misses, and the all-y negative kernel-checked on sizes <= 5 only (sizes 6..9 by #eval). Kills nothing.
+#audit_clean
+  ZAbsorber.ap
+  ZAbsorber.cxD
+  ZAbsorber.cy
+  ZAbsorber.topHY
+  ZAbsorber.topYH
+  ZAbsorber.mkPhase
+  ZAbsorber.mkCert
+  ZAbsorber.start
+  ZAbsorber.gainY
+  ZAbsorber.readY
+  ZAbsorber.twinH
+  ZAbsorber.no_end_form
+  ZAbsorber.no_end_form0
+  ZAbsorber.pSS
+  ZAbsorber.cSS
+  ZAbsorber.conserve_SS
+  ZAbsorber.no_gain_SS
+  ZAbsorber.pS
+  ZAbsorber.cS
+  ZAbsorber.conserve_S
+  ZAbsorber.no_gain_S
+  ZAbsorber.pSSSsw
+  ZAbsorber.cSSSsw
+  ZAbsorber.conserve_SSS_swapped
+  ZAbsorber.no_gain_SSS_swapped
+  ZAbsorber.y1
+  ZAbsorber.y2
+  ZAbsorber.miss1_stop
+  ZAbsorber.miss1_item1
+  ZAbsorber.miss1_item1_free
+  ZAbsorber.miss1_item2
+  ZAbsorber.no_gain_miss1
+  ZAbsorber.miss2_stop
+  ZAbsorber.miss2_item1
+  ZAbsorber.miss2_item1_free
+  ZAbsorber.miss2_item4
+  ZAbsorber.no_gain_miss2
+  ZAbsorber.sizes
+  ZAbsorber.allUpTo
+  ZAbsorber.stall
+  ZAbsorber.gainAt
+  ZAbsorber.negative
+  ZAbsorber.count_le5
+  ZAbsorber.search_negative_le5

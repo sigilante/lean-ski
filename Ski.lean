@@ -409,6 +409,7 @@ import Ski.CoupledDesign
 import Ski.GainTwin
 import Ski.ClassTwoK
 import Ski.DriverSig
+import Ski.ZAbsorber
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
