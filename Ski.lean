@@ -397,6 +397,12 @@ import Ski.GluingK
 import Ski.CBlockLaw
 import Ski.CBlockLaw2
 import Ski.DriverPiece
+import Ski.BlockShape
+import Ski.FrontHeight
+import Ski.CrossItem
+import Ski.OrbitJordan
+import Ski.OrbitTimes
+import Ski.DriverValid
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
