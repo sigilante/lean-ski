@@ -577,6 +577,7 @@ import Ski.Arrival
 import Ski.SecondArg
 import Ski.GapB
 import Ski.InverseTable
+import Ski.Ledger
 
 /-!
 # The audit manifest — build-enforced
@@ -18603,3 +18604,77 @@ open Ski.Audit
   InverseTable.Realized
   InverseTable.realized_table
   InverseTable.realized_necessary
+-- Occurrence ledger for the SKI head run (Ledger): dupl/disc per step, kcnt_step (cnt t' + disc = cnt t + dupl), kcnt_run, the three rules (kcnt_S, kcnt_I, kcnt_K, kcnt_K_le), S-only and K-free runs (kcnt_trun, kgain_eq_gain, kstep_noK, kcnt_noK); kill test 1 (twin pair fails under I: tg_step_I, twin_pair_fails_I, tg_I_ledger); kill test 2 (lastOcc_noK survives S+I; dec_run_I, exit_I_head, exit_I_parallel, batonI_run do not break laws 1, 4, 5 at the witnesses); kill test 3 (occ15, occ39, occ21, phi_counters: counters are layers, not occurrence counts).
+#audit_clean
+  Ledger.dupl
+  Ledger.disc
+  Ledger.dupl_app_some
+  Ledger.disc_app_some
+  Ledger.kstep_Sabc
+  Ledger.kstep_Kab
+  Ledger.kstep_Ia
+  Ledger.dupl_S
+  Ledger.disc_S
+  Ledger.dupl_K
+  Ledger.disc_K
+  Ledger.dupl_I
+  Ledger.disc_I
+  Ledger.kcnt_step
+  Ledger.kgain
+  Ledger.kloss
+  Ledger.kgain_succ
+  Ledger.kloss_succ
+  Ledger.krun_succ
+  Ledger.kcnt_run
+  Ledger.dupl_ton
+  Ledger.disc_ton
+  Ledger.dupl_items
+  Ledger.disc_items
+  Ledger.dupl_of_thd
+  Ledger.disc_of_thd
+  Ledger.kcnt_S
+  Ledger.kcnt_I
+  Ledger.kcnt_K
+  Ledger.kcnt_K_le
+  Ledger.disc_of_thdS
+  Ledger.kloss_trun
+  Ledger.kcnt_trun
+  Ledger.kgain_eq_gain
+  Ledger.inst_S
+  Ledger.inst_K
+  Ledger.inst_I
+  Ledger.inst_run
+  Ledger.inst_SI
+  Ledger.noK
+  Ledger.noK_app
+  Ledger.kstep_noK
+  Ledger.noK_kstep
+  Ledger.noK_krun
+  Ledger.thdS_of_tstep
+  Ledger.kloss_noK
+  Ledger.kcnt_noK
+  Ledger.hasTwin
+  Ledger.hasTwin_cons
+  Ledger.hasTwin_of_pair
+  Ledger.twin_pair_S
+  Ledger.TwinPairK
+  Ledger.tg_no_twin
+  Ledger.tg_step_I
+  Ledger.twin_pair_fails_I
+  Ledger.tg_I_ledger
+  Ledger.tg_K_ledger
+  Ledger.lastOcc_noK
+  Ledger.lastOcc_I_witness
+  Ledger.tDecI
+  Ledger.dec_run_I
+  Ledger.uI
+  Ledger.exit_I_aux
+  Ledger.exit_I
+  Ledger.exit_I_head
+  Ledger.exit_I_parallel
+  Ledger.cBatonI
+  Ledger.batonI_run
+  Ledger.occ15
+  Ledger.occ39
+  Ledger.occ21
+  Ledger.phi_counters
