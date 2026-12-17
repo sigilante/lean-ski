@@ -24,7 +24,7 @@ WHAT IS PROVED (axioms `propext`, `Quot.sound` only; `check` imposes no pure-S r
   (`b1_le_nvl_targs`: a carrier `a` with a non-carrying head carries through an item).  `nv_run`: along a run
   ending with a head free of `x j` (every intermediate head is `S`), `nv` never falls; `nv_run_gain`: one such
   step inside the run adds one.  `nv_layers`: if `lay L Y (d + 1)` (`L` applied `d + 1` times to `Y`, `Y`
-  carrying `x j`, `L` not) is an item of the end and no `lay L Y (e + 1)` is an argument subterm of the start,
+  carrying `x j`, `L` not) is an item of the end, the end's head is free of `x j`, and no `lay L Y (e + 1)` is an argument subterm of the start,
   then `nv` grows by at least `d + 1` along the run (each layer is born at its own step, with its residue
   `lay L Y e` an item at that time; induction on `d` along the chain of births).
 * THE BLOCK.  `not_argSub_lay`: under `BareOnly`, no `lay L (sr j) (d + 1)` is an argument subterm of the block
@@ -34,7 +34,7 @@ WHAT IS PROVED (axioms `propext`, `Quot.sound` only; `check` imposes no pure-S r
   residue `c = lay L (sr j) (wr − rd − 1)` at index `|targs a|` and the new layer right behind it.
   `gain_le_sink` (THE BOUND): `wr j − rd j ≤ sinkl j k zn (targs top) + nvl j push`: the gain of slot `j` is at
   most the number of SINK positions, the template positions of `Z` whose written `zn` brings `x j` in
-  (`sinkl`, counting items of the template that carry `x k` but not `x j`, when `zn` carries `x j`) plus the
+  (`sinkl`, counting template ITEMS (not occurrences) that carry `x k` but not `x j`, when `zn` carries `x j`) plus the
   push items carrying `x j`.  Proof: `nv` of the block start is the number of template items carrying `x j`
   (`nv_blockStart`), `nv` of the block end is at most that plus the sinks (`nv_blockEnd_le`), and `nv_layers`
   puts `wr − rd` between them.
@@ -46,8 +46,10 @@ WHAT IS PROVED (axioms `propext`, `Quot.sound` only; `check` imposes no pure-S r
   (`zn = Y (S Y)`, one `Z` position; `cb_sink`), `gain_le_sink` holds with equality (`cb_gain_le_sink`), and the
   birth is step 0 with residue `Y` at index 1 and the layer `S Y` at index 2 (`Dilemma.cb_birth`; `cb_born`).
   The census certificates all HAVE sinks for their counter slot: `c15_sink` (all four push items carry `Y`),
-  `c39_sink`, `c21_sink` (phase A), and `OrbitCouple.c3` for its third slot (`c3_sink`): the no-sink corollary
-  has no census member, and these conserve for the frozen-argument reason (`Conserve.conserve_of_headSy`).
+  `c39_sink`, `c21_sink` (phase A; phase B has one too); the constructed `OrbitCouple.c3` (`Breed3`, NOT census
+  and not `HeadSy`) pushes one item carrying its third slot (`c3_sink`).  So the no-sink corollary has no known
+  member.  c15, c39, c21 are `HeadSy` and `Visible`, so `Conserve.conserve_of_headSy` applies to them (the
+  theorems on record, `Conserve.conserve15/39/21`, are by `decide`); c3 conserves by direct check (slot 2 constant).
 
 THE OBSTACLE (what remains for Goal J, stated precisely).  The block-local argument ends at `gain_le_sink`.  A
 gain's residue is a copy of the slot at the read depth (`lay L (sr j) 0 = sr j` when `wr = rd + 1`), and it must
@@ -614,8 +616,9 @@ theorem cb_birth_concrete : (trun 1 (cb.blockStart phA)).map targs = some [.x 0,
     sw cb phA 1 = .S ⋆ .x 1 ∧ lay .S (sr cb phA 1) 0 = .x 1 := by decide
 
 /-- The census certificates have sinks for their counter slot: every push item of `c15` and `c39` carries `Y`,
-phase A of `c21` pushes one item carrying `Y`, and `c3` pushes one item carrying its third slot.  So the no-sink
-corollary has no census member; these conserve by `Conserve.conserve_of_headSy`. -/
+phase A of `c21` pushes one item carrying `Y`; the constructed `c3` (not census, not `HeadSy`) pushes one item
+carrying its third slot.  So the no-sink corollary has no known member; `conserve_of_headSy` applies to c15, c39,
+c21, and c3 conserves by direct check. -/
 theorem c15_sink : nvl 1 (Ex15.c15.ph 0).push = 4 ∧ sinkl 1 Ex15.c15.k (Ex15.c15.ph 0).zn (targs (Ex15.c15.ph 0).top) = 0 := by
   decide
 theorem c39_sink : nvl 1 (Ex39.c39.ph 0).push = 4 := by decide
