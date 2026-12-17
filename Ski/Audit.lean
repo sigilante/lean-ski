@@ -570,6 +570,7 @@ import Ski.GainDup
 import Ski.Conserve
 import Ski.CoupledDesign
 import Ski.GainTwin
+import Ski.ClassTwoK
 
 /-!
 # The audit manifest — build-enforced
@@ -18251,3 +18252,72 @@ open Ski.Audit
   GainTwin.c39_sink
   GainTwin.c21_sink
   GainTwin.c3_sink
+-- Goal J, class two for a single uncoupled KCert orbit: ClassTwoK (generalized Heisenberg monoid HeisK on k counters, class two; the eventual l-fold cycle map acts on the orbit tail as heisK; area term = l * Dk; power formula; no cubic term on residue classes; instances c15/c39/ofMulti c21 with N^2 != 0)
+#audit_clean
+  ClassTwoK.dot
+  ClassTwoK.dot_comm
+  ClassTwoK.dot_add
+  ClassTwoK.dot_add_left
+  ClassTwoK.dot_smul
+  ClassTwoK.dot_smul_left
+  ClassTwoK.dot_congr
+  ClassTwoK.dot_zero
+  ClassTwoK.dot_zero_left
+  ClassTwoK.delta
+  ClassTwoK.coef
+  ClassTwoK.dot_single
+  ClassTwoK.lin_eq_dot
+  ClassTwoK.HeisK
+  ClassTwoK.HeisK.mul
+  ClassTwoK.HeisK.instMul
+  ClassTwoK.HeisK.one
+  ClassTwoK.HeisK.instOne
+  ClassTwoK.HeisK.npow
+  ClassTwoK.HeisK.instPowNat
+  ClassTwoK.HeisK.ext'
+  ClassTwoK.HeisK.mul_x
+  ClassTwoK.HeisK.mul_y
+  ClassTwoK.HeisK.mul_z
+  ClassTwoK.HeisK.mul_assoc
+  ClassTwoK.HeisK.one_mul
+  ClassTwoK.HeisK.mul_one
+  ClassTwoK.HeisK.pow_zero
+  ClassTwoK.HeisK.pow_succ
+  ClassTwoK.HeisK.pow_formula
+  ClassTwoK.HeisK.central
+  ClassTwoK.HeisK.central_mul
+  ClassTwoK.HeisK.comm_central
+  ClassTwoK.HeisK.mul_comm_iff
+  ClassTwoK.HeisK.act
+  ClassTwoK.HeisK.act_one
+  ClassTwoK.HeisK.act_mul
+  ClassTwoK.HeisK.act_pow
+  ClassTwoK.HeisK.N
+  ClassTwoK.HeisK.zeroV
+  ClassTwoK.HeisK.N_sq
+  ClassTwoK.HeisK.N_cube
+  ClassTwoK.HeisK.N_sq_eq_zero_iff
+  ClassTwoK.quad_of_second_diff
+  MultiCounter.KCert.tcyc
+  MultiCounter.KCert.heisK
+  MultiCounter.KCert.st
+  MultiCounter.KCert.steps_tcyc
+  MultiCounter.KCert.tcyc_len
+  MultiCounter.KCert.eventual_heis
+  MultiCounter.KCert.area_eq
+  MultiCounter.KCert.eventual_heis_pow
+  MultiCounter.KCert.steps_heis_pow
+  MultiCounter.KCert.steps_res_pow
+  MultiCounter.KCert.no_cubic_K
+  MultiCounter.KCert.eventual_heis_of_conserve
+  MultiCounter.KCert.no_cubic_of_conserve
+  ClassTwoK.Inst.heis15
+  ClassTwoK.Inst.area15
+  ClassTwoK.Inst.nsq15
+  ClassTwoK.Inst.steps15_heis
+  ClassTwoK.Inst.heis39
+  ClassTwoK.Inst.area39
+  ClassTwoK.Inst.nsq39
+  ClassTwoK.Inst.heis21
+  ClassTwoK.Inst.area21
+  ClassTwoK.Inst.nsq21
