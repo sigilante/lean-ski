@@ -18458,12 +18458,17 @@ open Ski.Audit
   Arrival.block_SxS
   Arrival.sxs_arity
   Arrival.sxs_identity_conserves
+  Arrival.unsigned_cSxS
   Arrival.cy_head
   Arrival.cyd_head
 -- Second-argument law (SecondArg): the naive "frozen or absent" law for the second argument of a driver-headed arrival is FALSE with a closed first argument (y = S (S S), A1 = S: cex_run, cex_naive_fails; B2 carries the driver, cex_B2_signed; the twin x 1 stalls instead, cex_twin_stall).  Corrected law Law2 ("frozen, absent, or signed") as a hypothesis; law2_of_stop makes it a finite check on a stopped run (ok2_arrival); instances cex_law2, hitSS_law2.  KCert consequence, conditional on Law2 at the block start: law2_block, headSy2_wr_eq_rd (a slot in the second template argument of an S y [·]-driven phase, free of driver and Z, has wr = rd).
 #audit_clean
+  SecondArg.ap
   SecondArg.startT
   SecondArg.Law2
+  SecondArg.yc
+  SecondArg.Nc
+  SecondArg.B2c
   SecondArg.cex_run
   SecondArg.cex_B2_occ
   SecondArg.cex_B2_ne

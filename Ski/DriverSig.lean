@@ -22,7 +22,8 @@ WHAT IS PROVED.  `signed15`, `signed39`, `signed21A`, `signed21B`, `signed3`: `S
 NOT CLAIMED.  That `Conserve` implies `SignedAll`: it does not at block level.  The one-step block
 `S g' S Y Z → g' Y (S Y) Z` with driver context `S [·] S` and `Y`'s context `SS [·]` passes its block test,
 conserves `Y` (`wr = rd = 0`, `S Y` is not a layer of `SS [·]`), and has `zn = S Y` carrying `Y` without `g'`
-(scratch check, not on record; whether a checked certificate closes around it is not examined).  So `Signed` is a
+(on record as `Arrival.cSxS`; `Arrival.unsigned_cSxS` shows it unsigned; whether a checked certificate closes
+around it is not examined).  So `Signed` is a
 signature of the five named certificates, not a theorem about conservation.  Nothing about why the signature
 holds (the driver context `SS [·]` puts `g'` in the wrapping position of the first step, so every later copy of
 the slot item sits inside `g' (SS Y')`; in `cb` the context `S (S [·]) S` puts `g'` in the head position and its

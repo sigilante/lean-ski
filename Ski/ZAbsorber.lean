@@ -14,6 +14,10 @@ swapped template `g Y H Z` (`top = x0 x2 x1 x3`).  The end form sought: head `x 
 (swapped: `[sw 2, sw 1, zn]`) followed by any push, for ANY `zn` and ANY push: the frame is never reached, so
 the question is block-level only.
 
+SCOPE NOTE.  The user's authorization named the template `g H Y Z` only.  The swapped template `g Y H Z` (4 of
+the 8 runs, and the swapped half of `search_negative_le5`) was added by the coordinator's brief beyond that
+authorization, with the same `y` set, fuel and contexts; it is now covered by the theorem `no_gain_swapped_all`.
+
 THE THEOREM (swapped template).  In the swapped block `S y g' Y' H' Z` the read form `Y'` is the driver's FIRST
 argument, and the first argument is frozen under any driver context `S y [·]` with `y` closed
 (`OrbitCouple.frozen_arg1`): `no_gain_swapped_all` says the swapped template never gains, for EVERY closed `y`,
@@ -29,7 +33,8 @@ THE SEARCH (`enum.lean`, `enum2.lean` and their outputs under `/Users/neal/Code/
   returns `none`: those still running at 60 steps AND any `S`-headed stuck term (head `S` with fewer than three
   arguments, `tstep = none`); the two are not separated in the counts.  The 205–1052 such starts per run were
   pushed to 150 steps or size 40000 (`enum2`): 5 resolved (head `x 2`), none gained.
-OUTCOME: NO `y` reaches the gaining end form in any of the 8 runs (`GAIN = 0`).  Per run (`rd1 rd2`;
+OUTCOME: no `y` reaches the gaining end form within 60 steps (150 for the unfinished starts) in any of the 8 runs
+(`GAIN = 0`); 205–1052 starts per run remain undecided (FUEL).  Per run (`rd1 rd2`;
 unswapped / swapped), with CONSERVE = head `x 0` and the `Y` item (item 1 unswapped, item 0 swapped) the READ
 form (`wr 2 = rd 2`), WRONG1 = head `x 0`, item 0 right, item 1 wrong, VARHEAD = stopped at a slot variable's
 head, FUEL as above:
@@ -41,7 +46,8 @@ Item 0 is never wrong: this is a THEOREM, not an observation (`OrbitCouple.froze
 swapped template it is `no_gain_swapped_all` below), and the counts agree with it (`WRONG0 = 0` in all 8 runs).
 CONSERVING hits: `y = S S` (context `S (S S) [·]`) in all 8 runs, 3 steps; `y = S` (the `HeadSS` context) with
 `rd 1 = rd 2 = 1`, 6 steps, both templates; `y = S (S S)` with the swapped template and `rd 2 = 1`, 6 steps.
-OBSERVED DICHOTOMY (every WRONG1 stall, all 8 runs, 0 exceptions in 5924 stalls): item 1 does NOT carry the
+OBSERVED DICHOTOMY (every head-`x 0` WRONG1 stall, all 8 runs: 0 exceptions in the 5924 head-`x 0` wrong-item-1
+stalls; 5936 head-`x 0` stalls in all, the other 12 CONSERVING): item 1 does NOT carry the
 variable of the slot the template puts there (`x 2` unswapped, `x 1` swapped); it is built from the first
 argument, the driver variable and closed pieces of `y` (leading shapes `c (x0 x1)`, `x1 (x0 x1)`,
 `x1 (x0 (c x1))`), and the read slot term sits intact further down the spine.  So in every such stall of the
@@ -53,7 +59,9 @@ FROZEN-OR-ABSENT CONJECTURE (UNPROVED): for the unswapped template `g H Y Z` wit
 any closed S-term, every head-`x 0` stall has item 1 either equal to the read form of `Y` or free of `x 2`; in
 particular the unswapped template never gains.  The 4 unswapped runs on sizes `≤ 9` are consistent with it;
 nothing here proves it, and the swapped analogue (`no_gain_swapped_all`) uses the first-argument position, which
-the unswapped `Y` does not have.
+the unswapped `Y` does not have.  `SecondArg` refutes the naive law in general with a CLOSED first argument
+(`A1 = S`), which is outside this design (`A1` is the twin `H`); the conjecture for this design is therefore not
+refuted, and the corrected law is `SecondArg.Law2`.
 
 WHAT IS PROVED HERE (kernel; axioms `propext`, `Quot.sound` at most).
 * `no_gain_swapped_all`: for every closed `y`, every `rd 1`, `rd 2`, every `n`, `b`, `zn`, `push`, the run of the
@@ -334,7 +342,6 @@ def negative (ys : List Term) : Bool :=
 
 theorem count_le5 : (allUpTo 5).length = 23 := by decide +kernel
 
-set_option maxRecDepth 100000 in
 /-- **The bounded negative, kernel-checked on sizes `≤ 5`.**  Sizes 6..9 (2028 more values of `y`) were checked
 by compiled `#eval` only (the kernel run exceeds the memory budget). -/
 theorem search_negative_le5 : negative (allUpTo 5) = true := by decide +kernel

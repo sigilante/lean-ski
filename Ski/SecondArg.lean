@@ -11,8 +11,8 @@ variables) and `x d` the driver variable.  After one step the term is `y A1 (x d
 `x d` occurs only inside copies of the node `N = x d A1` (`OrbitCouple.Good`, `good_trun`).  If the run reaches a
 term with head `x d`, `x d B1 B2 R'…`, then `B1 = A1` (`OrbitCouple.frozen_arg1`).  This module is about `B2`.
 
-THE NAIVE LAW IS FALSE.  The Z-absorber search (`notes/P3-ORBIT-ALGEBRA.md`, 2026-12-17; 5924 head-`x 0` stalls,
-templates `g H Y Z` and `g Y H Z`, `H` a slot variable) suggested "frozen or absent": `B2 = A2`, or `B2` is free
+THE NAIVE LAW IS FALSE.  The Z-absorber search (`notes/P3-ORBIT-ALGEBRA.md`, 2026-12-17; 5924 head-`x 0` stalls
+with a wrong item 1 (5936 head-`x 0` stalls in all), templates `g H Y Z` and `g Y H Z`, `H` a slot variable) suggested "frozen or absent": `B2 = A2`, or `B2` is free
 of the variables of `A2`.  With a CLOSED first argument this fails: `y = S (S S)`, `A1 = S`, `A2 = x 2`,
 `R = [x 3]`:
   `S (S (S S)) x0 S x2 x3 → S (S S) S (x0 S) x2 x3 → S S (x0 S) (S (x0 S)) x2 x3`
@@ -20,8 +20,8 @@ of the variables of `A2`.  With a CLOSED first argument this fails: `y = S (S S)
   `→ x0 S (x0 S (S (x0 S)) x2) (x2 (x0 S (S (x0 S)) x2)) x3`,
 head `x 0` at step 5 with `B1 = S` and `B2 = x0 S (S (x0 S)) x2`, which carries `x 2` and is not `x 2`
 (`cex_run`, `cex_B2_occ`, `cex_B2_ne`, kernel).  `B2` carries the DRIVER (`cex_B2_signed`).  With the twin
-`A1 = x 1` in place of `S`, the same `y` stalls at `x 1` after four steps (`cex_twin_stall`): the search's
-variable-headed first argument hid the failure.
+`A1 = x 1` in place of `S`, the same `y` stalls at `x 1` after four steps (`cex_twin_stall`): the search's first
+argument was the open twin `H` (bare or `S y x1`), never a closed term, so it could not show this failure.
 
 THE CORRECTED LAW (a hypothesis here, NOT proved in general).  `Law2 d v y A1 A2 R`: every arrival
 `trun L (S y (x d) A1 A2 R…) = some (x d A1' B2 R'…)` has `B2 = A2`, or `B2` free of `v`, or `B2` carrying `x d`

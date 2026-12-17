@@ -667,8 +667,12 @@ theorem sxs_identity_conserves : phSxS.wrAt 1 = phSxS.rdAt 1 :=
   identity_conserves cSxS phSxS (items := [.x 1, .x 2]) rfl (by decide) rfl rfl shape_SxS block_SxS
     (i := 0) (by decide) rfl 1 (by decide) (by decide) rfl
 
+/-- `cSxS` conserves `Y` but is NOT signed (`DriverSig.SignedAll`): `zn = S Y` carries `x 1` without the driver
+`x 0`.  So `Conserve` does not imply `SignedAll` at block level, on record (the `DriverSig` header's NOT CLAIMED). -/
+theorem unsigned_cSxS : ¬ DriverSig.SignedAll cSxS 0 := by decide
+
 /-- The gaining-slot contexts of `CoupledDesign` (`[·] c0`, `[·] (c0 [·])`) put the hole at the head: as DRIVER
-contexts they are class F, and drive no phase of a checked `Visible` certificate (`head_hole_dead`). -/
+contexts they are class F, and drive no driver-headed phase of a checked `Visible` certificate (`head_hole_dead`). -/
 theorem cy_head : thd (fill CoupledDesign.CY (.x 0)) = .x 0 := rfl
 theorem cyd_head : thd (fill CoupledDesign.CYd (.x 0)) = .x 0 := rfl
 
