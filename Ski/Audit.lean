@@ -569,6 +569,7 @@ import Ski.DriverValid
 import Ski.GainDup
 import Ski.Conserve
 import Ski.CoupledDesign
+import Ski.GainTwin
 
 /-!
 # The audit manifest — build-enforced
@@ -18194,3 +18195,59 @@ open Ski.Audit
   CoupledDesign.d2_visible'
   CoupledDesign.d3_visible'
   CoupledDesign.d4_visible'
+
+-- Goal J, the lemma between Conserve and the theorem: GainTwin (nv j t = items carrying x j; nv_step/nv_run/nv_run_gain: a step with a new head free of x j never lowers nv and raises it when c carries x j and b does not; wrap_birth: item_origin with the birth step recorded; lay, nv_layers: d + 1 layers born along the run add d + 1 to nv; not_argSub_lay: under BareOnly no extra layer is in the block start; gain_born: the written form of a gaining bare slot of context L [.] is born as the wrap L c with the residue c right before it; gain_le_sink: wr - rd <= sink positions of Z plus push items carrying x j; wr_eq_rd_of_no_sink, conserveAt_of_bare_arg(_visible): conservation with no sink; instances cb (gain 1 = sink 1; born at step 0) and the census sinks c15/c39/c21/c3 by decide)
+#audit_clean
+  GainTwin.nvl
+  GainTwin.nv
+  GainTwin.b1_true
+  GainTwin.b1_false
+  GainTwin.b1_or_le
+  GainTwin.nvl_append
+  GainTwin.nvl_pos_of_mem
+  GainTwin.exists_of_nvl_pos
+  GainTwin.nvl_map_eq
+  GainTwin.nvl_zero
+  GainTwin.b1_le_nvl_targs
+  GainTwin.nv_step
+  GainTwin.thd_free_of_run
+  GainTwin.nv_run
+  GainTwin.trun_step_succ
+  GainTwin.nv_run_gain
+  GainTwin.BornAt
+  GainTwin.wrap_birth
+  GainTwin.lay
+  GainTwin.occ_lay
+  GainTwin.sz_lay_le
+  GainTwin.nv_layers
+  GainTwin.argSub_ton_inv
+  GainTwin.argSub_is_app
+  GainTwin.thd_ne_app
+  GainTwin.argSub_inv
+  GainTwin.thd_subst
+  GainTwin.hasVar_of_action
+  GainTwin.itrT_lay
+  GainTwin.occ_x_self
+  GainTwin.occ_sr_eq
+  GainTwin.occ_sw_of
+  GainTwin.sinkl
+  GainTwin.nvl_map_sw_le
+  GainTwin.targs_blockStart_head
+  GainTwin.nv_blockStart
+  GainTwin.nv_blockEnd_le
+  GainTwin.thd_blockEnd
+  GainTwin.not_argSub_lay
+  GainTwin.gain_born
+  GainTwin.gain_le_sink
+  GainTwin.wr_eq_rd_of_no_sink
+  GainTwin.mem_of_bare
+  GainTwin.conserveAt_of_bare_arg
+  GainTwin.conserveAt_of_bare_arg_visible
+  GainTwin.cb_sink
+  GainTwin.cb_gain_le_sink
+  GainTwin.cb_born
+  GainTwin.cb_birth_concrete
+  GainTwin.c15_sink
+  GainTwin.c39_sink
+  GainTwin.c21_sink
+  GainTwin.c3_sink
