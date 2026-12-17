@@ -51,7 +51,7 @@ PROVED (axioms `propext`, `Quot.sound` only).
   `rd 2 = 0`), while it is checked: `conserve_iff` needs `Visible`, and the phantom is the witness.
 
 OPEN (Goal J's target, restated).  `Conserve c` for EVERY checked `Visible` `KCert` (a pure-S restriction on `t` would be an explicit extra hypothesis; `check` imposes none).  By
-`conserve_iff` this is exactly `Uncoupled` for such certificates, hence the degree theorem (affine counters per residue class, quadratic time); class two of `PhiK` remains OrbitJordan's separate conjecture.  Nothing here
+`conserve_iff` this is exactly `Uncoupled` for such certificates, hence the degree theorem (affine counters per residue class, quadratic time); class two of `PhiK` across certificates remains OrbitJordan's separate conjecture; the single-orbit form is `ClassTwoK.eventual_heis_of_conserve`.  Nothing here
 proves it; the three conserving classes are those of `OrbitCouple`, and the three instances conserve by
 computation.  The route sketched in Goal J (junk is unread, cross items are junk, a read of a copy is a copy) is
 not taken here.

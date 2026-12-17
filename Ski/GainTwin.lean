@@ -7,8 +7,8 @@ open Term
 /-!
 # GainTwin: a gained layer is born next to its residue, and every gain needs a sink on the stack
 
-GOAL J, the lemma between `Conserve` and the theorem.  `Conserve.conserve_iff` reduces "class two for every
-checked `Visible` `KCert`" to LAYER CONSERVATION: every checked block writes each non-driver slot back with as many
+GOAL J, the lemma between `Conserve` and the theorem.  `Conserve.conserve_iff` reduces the degree theorem (and, via `ClassTwoK`, single-orbit class two) for every
+checked `Visible` `KCert` to LAYER CONSERVATION: every checked block writes each non-driver slot back with as many
 layers as it read (`wrAt j = rdAt j`).  This module attacks one block of one phase with the driver variable at the
 head of the template, for a non-driver slot `j` whose context acts as `u ↦ L ⋆ u` (an ARGUMENT-POSITION
 SINGLE-HOLE context; the theorems need only `L` free of `x j`, and `L` is closed in every instance) and whose variable
@@ -49,7 +49,7 @@ WHAT IS PROVED (axioms `propext`, `Quot.sound` only; `check` imposes no pure-S r
   `c39_sink`, `c21_sink` (phase A; phase B has one too); the constructed `OrbitCouple.c3` (`Breed3`, NOT census
   and not `HeadSy`) pushes one item carrying its third slot (`c3_sink`).  So the no-sink corollary has no known
   member.  c15, c39, c21 are `HeadSy` and `Visible`, so `Conserve.conserve_of_headSy` applies to them (the
-  theorems on record, `Conserve.conserve15/39/21`, are by `decide`); c3 conserves by direct check (slot 2 constant).
+  theorems on record, `Conserve.conserve15/39/21`, are by `decide`); slot 2 of phase 0 of c3 is conserved (`c3_sink`).
 
 THE OBSTACLE (what remains for Goal J, stated precisely).  The block-local argument ends at `gain_le_sink`.  A
 gain's residue is a copy of the slot at the read depth (`lay L (sr j) 0 = sr j` when `wr = rd + 1`), and it must
@@ -618,7 +618,7 @@ theorem cb_birth_concrete : (trun 1 (cb.blockStart phA)).map targs = some [.x 0,
 /-- The census certificates have sinks for their counter slot: every push item of `c15` and `c39` carries `Y`,
 phase A of `c21` pushes one item carrying `Y`; the constructed `c3` (not census, not `HeadSy`) pushes one item
 carrying its third slot.  So the no-sink corollary has no known member; `conserve_of_headSy` applies to c15, c39,
-c21, and c3 conserves by direct check. -/
+c21, and slot 2 of phase 0 of c3 is conserved (`c3_sink`). -/
 theorem c15_sink : nvl 1 (Ex15.c15.ph 0).push = 4 ∧ sinkl 1 Ex15.c15.k (Ex15.c15.ph 0).zn (targs (Ex15.c15.ph 0).top) = 0 := by
   decide
 theorem c39_sink : nvl 1 (Ex39.c39.ph 0).push = 4 := by decide

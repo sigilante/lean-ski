@@ -61,7 +61,7 @@ cycle): `x = (0, 1)`, `y = (0, 8)`, `z = 16`, `y · x = 8`.  Each is of nilpoten
 (`nsq15`, `nsq39`, `nsq21`), and `steps15_heis` checks `steps_heis_pow` against the closed form
 `OrbitJordan.Inst.steps15`.
 
-NOT CLAIMED.  Nothing about `KCert`s that are not `Uncoupled`; nothing about which certificates exist;
+NOT CLAIMED.  Nothing about which checked certificates are `Uncoupled` (Goal J's first sentence, open); nothing about `KCert`s that are not `Uncoupled`; nothing about which certificates exist;
 no sequencing of `KCert`s; no identification `heisK (ofMulti c) ℓ` with `OrbitHeis.Phi c` beyond the numerical
 drift of `c21` (`x 1 = 1 = Phi.x`; `heisK.z = 16` is NOT `Phi.z = 37`); nothing about terms beyond `t15`, `t39`,
 `t21`.
