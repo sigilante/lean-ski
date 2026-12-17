@@ -29,7 +29,7 @@ PROVED (axioms `propext`, `Quot.sound` only).
   `rd ≤ wr` off the driver in `PhaseOk`.  `conserve_iff`: for a checked `Visible` certificate,
   `Uncoupled c ↔ Conserve c`.
 * `driver_twin`: in a checked `Visible` certificate every phase's driver has a TWIN: a slot `h ≠ drv i`, `h < k`,
-  mentioned by `(ph i).top`, with the driver's context and base (`OrbitLaw.twin` at the live driver).
+  mentioned by `(ph i).top`, with the driver's context and base (`OrbitLaw.twin` at the live driver; `twin_at_gain` is `OrbitLaw.genuine_twin` applied to its own first part).
   `twin_at_gain`: if moreover the block of phase `i + 1` gains on some slot `j ≠ drv'` (`wr' j > rd' j`), then
   `(i, j)` is `GenuineCoupledAt` and the twin of `drv'` exists; if `cx j ≠ cx drv'` the twin is a third slot
   (`h ≠ j`).  The gain hypothesis is used only for `GenuineCoupledAt`: under `Visible` the twin exists at every
@@ -51,7 +51,7 @@ PROVED (axioms `propext`, `Quot.sound` only).
   `rd 2 = 0`), while it is checked: `conserve_iff` needs `Visible`, and the phantom is the witness.
 
 OPEN (Goal J's target, restated).  `Conserve c` for EVERY checked `Visible` `KCert` (a pure-S restriction on `t` would be an explicit extra hypothesis; `check` imposes none).  By
-`conserve_iff` this is exactly `Uncoupled` for such certificates, hence class two for all of them.  Nothing here
+`conserve_iff` this is exactly `Uncoupled` for such certificates, hence the degree theorem (affine counters per residue class, quadratic time); class two of `PhiK` remains OrbitJordan's separate conjecture.  Nothing here
 proves it; the three conserving classes are those of `OrbitCouple`, and the three instances conserve by
 computation.  The route sketched in Goal J (junk is unread, cross items are junk, a read of a copy is a copy) is
 not taken here.

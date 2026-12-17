@@ -41,7 +41,7 @@ PROVED (over an arbitrary start; nothing about certificates).
    new front under some `G'` with `|G'| + 1 = |G| + |targs G[0]|`.  `buried_run`: along a run from such a state,
    either `F` is a suffix of the front at every time, under at least three items, and nothing is read; or at some
    time `m ≤ n` the front is `G_m ++ F` with `|G_m| ≤ 2` ("`F` is exposed") and nothing was read before `m`.
-   So an item of the front at index `≥ 3` ("depth" below means the 0-based front index) is neither read, unfolded, wrapped nor copied until the stack above it
+   So an item of the front at index `≥ 3` ("depth" below means the 0-based front index) is neither read, unfolded, wrapped nor copied before the FIRST time (take the least `m` in `buried_run`) the stack above it
    has been consumed down to two items.  `item_source`: every item of the new front is an old front item, a
    template item read at this step, an argument of the first item, or the wrap of the step.
 

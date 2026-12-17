@@ -77,7 +77,7 @@ and whose template mentions `x j` as a bare item at position `p`: the template i
 the block end, the residue of the new layer wrapped around the new slot term (`c0 ⋆ W` for `cx j = [·] c0`;
 `cx^{rd}[x j] ⋆ W` for a hole in argument position), unless the residue is consumed as a head (a jump: possible
 only for a closed residue and only after the driver variable has been deposited into an item, which wraps it
-around the residue itself).  Hence no checked `KCert` has a phase that writes a bare slot item with a context of
+around the residue itself).  Hence, within the covered scope (single phase, `c0 = S S`, one application deep), no checked `KCert` has a phase that writes a bare slot item with a context of
 the form `[·] c0` at `wr = rd + 1`.  Evidence: three hand-designed single-phase instances (plus `d4`, the self
 case); the three ways a residue can leave the front (merge, jump, absorption by the driver's item), each traced
 by hand.  Not covered by the conjecture: slots mentioned only inside compound items; contexts with the hole in
