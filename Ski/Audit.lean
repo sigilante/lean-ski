@@ -18484,7 +18484,7 @@ open Ski.Audit
   SecondArg.hitSS_law2
   SecondArg.law2_block
   SecondArg.headSy2_wr_eq_rd
--- Gap B search (GapB): the authorized bounded search for the class-H Gap B shape (a layered self-loop at one non-Z position and an identity at another) over one-hole driver contexts with ≤ 9 leaves, templates x0 y1..yr with r ∈ {3,4}, fuel 40: 0 hits (bounded negative; 23 contexts undecided at fuel 40).  In the kernel: the search program (ST, allD, run; allD_count = 17577), the criteria on real terms (SelfLoop, Identity, GapBEnd, GapBShape), the kernel slices with the REAL trun (no_hit_le5/no_hit_le7, agree_le5/agree_le7: 99 and 1275 contexts), five instructive contexts with their generic ends by trun and ¬ GapBShape (cB the control, D_oL, D_Go, D_II, D_ooI).
+-- Gap B search (GapB): the authorized bounded search for the class-H Gap B shape (a self-loop, general self-only sense, at one non-Z position and an identity at another) over one-hole driver contexts with ≤ 9 leaves, templates x0 y1..yr with r ∈ {3,4}, fuel 40: 0 hits (bounded negative; 23 contexts undecided at fuel 40).  In the kernel: the search program (ST, allD, run; allD_count = 17577), the criteria on real terms (SelfLoop, Identity, GapBEnd, GapBShape), the kernel slices with the REAL trun (no_hit_le5/no_hit_le7, agree_le5/agree_le7: 99 and 1275 contexts), five instructive contexts with their generic ends by trun and ¬ GapBShape (cB the control, D_oL, D_Go, D_II, D_ooI).
 #audit_clean
   GapB.ST
   GapB.sz

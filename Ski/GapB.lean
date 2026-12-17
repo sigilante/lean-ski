@@ -13,8 +13,8 @@ on fresh bare items `y₁ … y_r` arrives at the driver variable `x 0` with end
 every driver-headed phase with this context is fixed by `D` alone (`BlockShape.blockLen_eq`), the written form
 of template item `i` is the reading of `u_i` (`Arrival.position_eq`), an identity `u_i = y_{i+1}` conserves the
 slot there (`Arrival.identity_conserves`), and a gain at a bare position is a LAYERED reading of its own fresh
-variable (`Arrival.bare_position_layers`).  Gap B is the shape that would refute `Conserve` for checked `Visible`
-certificates: (i) a LAYERED SELF-LOOP `u_i = L ⋆ y_{i+1}`, `L` closed (so a slot there with context `L ⋆ [·]`
+variable (`Arrival.bare_position_layers`).  Gap B is the shape a counterexample to `Conserve` would need (2026-12-17 decomposition; that it suffices is not proved) for checked `Visible`
+certificates: (i) a SELF-LOOP in the general self-only sense (`u_i ≠ y_{i+1}` holding exactly its own variable; this INCLUDES the layered `u_i = L ⋆ y_{i+1}`, `L` closed, so a slot there with context `L ⋆ [·]`
 gains one layer; more generally `u_i` holding exactly the variable `y_{i+1}`, in a changed form, is a self-loop
 for the context `u_i[y_{i+1} := [·]]`), (ii) an IDENTITY `u_j = y_{j+1}` at another non-`Z` position `j ≠ i`
 (the survivor where the driver's twin, context `D`, sits), (iii) the last template position `Z` absorbing
@@ -27,13 +27,15 @@ positions are `0, 1` (`r = 3`) and `0, 1, 2` (`r = 4`).  Fuel 40 head steps.  No
 constant items, no repeated slots, no compound items), no larger contexts, no other fuel.  A BOUNDED NEGATIVE
 KILLS NOTHING: the shape may exist at 10 leaves, with a compound template item, or after 41 steps.
 
-THE COUNTS (compiled `#eval`, `enum.out`; identical for `r = 3` and `r = 4` because a shape with 3 items
-extends to 4 by appending `y₄`, `BlockShape.shape_extend`; `stuck` never happens with `r ≥ 3` items):
+THE COUNTS (compiled `#eval`, `enum.out`; run-outcome counts identical for `r = 3` and `r = 4` (the identity counts differ, see below) because a shape with 3 items
+extends to 4 by appending `y₄`, `BlockShape.shape_extend`; `stuck` was never observed with `r ≥ 3` items; the search covers every arrival arity, class W included, a harmless superset for a negative):
 * arrivals at `x 0`: 10832 (driver arity `m = 0`: 4676; `m = 1`: 3130; `m = 2`: 1770; `m = 3`: 834; `m = 4`:
   317; `m = 5`: 85; `m = 6`: 19; `m = 7`: 1); arrivals at a fresh item `y_i` (class W / arrival at an item):
   4666; hole at the head of `D` (class F, 0 steps): 2056; fuel exhausted at 40 steps: 23 (UNDECIDED, listed in
-  `enum.out`; every one of them has its hole at the end of a right spine `… S S [·]`); size bound never reached.
+  `enum.out`; every one of them has the hole as its rightmost leaf; all have 9 leaves); size bound never reached.
 * (i) ∧ (ii) among the non-`Z` positions: **0** for `r = 3` and **0** for `r = 4`.
+  A self-loop item that also carries the driver variable `x 0` is classed `other`.  No-duplicates of `allD` is
+  checked by `#eval` (the count is in the kernel).
 * self-loop without identity (`Dilemma.cblock_no_cycle_general`'s class; `cb` is one): 609 (`L ⋆ y`: 384;
   general self-only form: 225); identity without self-loop: 1175 (`r = 3`), 1183 (`r = 4`: eight more, with
   the identity at position 2 only, `D = S (S (… (S [·])))`); neither: 9048 / 9040.
@@ -47,8 +49,8 @@ stepper `run` (the head step `S a b c R → a c (b c) R` on spines).  `allD_coun
 `no_hit_le7` (and the smaller `no_hit_le5`): for every `D` with at most 7 leaves (1275 contexts; 99 for 5) and
 `r ∈ {3, 4}`, the real open head run (`stopTm`, fuel 41) does not arrive at `x 0` with a self-loop and an
 identity among the non-`Z` positions (`hitTm = false`), and `agree_le7` / `agree_le5`: on the same slices the
-search stepper and the real run return the same stopping term.  Sizes 8–9 rest on the compiled `#eval` of
-`enum.lean`: the same `decide +kernel` at 8 leaves (4707 contexts) passed 4 GB and was killed by the memory
+search stepper and the real run return the same stopping term.  Sizes 8–9 rest on the compiled `#eval` of a separate program (`GapBEnum`, equivalent to `run`/`hitST` by inspection),
+`enum.lean`: the same `decide +kernel` at ≤ 8 leaves (4707 contexts) passed 4 GB and was killed by the memory
 guard, so it was not pursued.  (3) Five instructive contexts, their generic ends by the real `trun` (`rfl`),
 and `¬ GapBShape D r` for each (`StallLaw.stop_unique`: an arrival is the one computed; then a finite check):
 * `cB = S (S [·]) S` (the control, `OrbitImage.CBlock.cb`'s driver): `u = [S y₁, y₁ (S y₁), y₂, y₃]`,
@@ -62,7 +64,7 @@ and `¬ GapBShape D r` for each (`StallLaw.stop_unique`: an arrival is the one c
 NOT CLAIMED.  No theorem about contexts outside the enumerated range, templates outside `x 0 y₁ … y_r` with
 `r ∈ {3, 4}`, or runs longer than 40 steps; nothing about the 23 undecided contexts; `GapBShape` is a
 definition, and its negation is proved only for the five named contexts.  The search stepper `run` is not
-proved equal to `trun` in general — it is checked against it on the slice `≤ 5` (`agree_le5`), and every
+proved equal to `trun` in general — it is checked against it on the slices `≤ 5` and `≤ 7` (`agree_le5`, `agree_le7`), and every
 instructive end is computed by `trun`.  No design was built (there was nothing to build within the scope), so
 nothing is said about frames.  Nothing about universality.
 -/
