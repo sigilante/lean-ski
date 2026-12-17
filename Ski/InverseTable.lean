@@ -9,7 +9,7 @@ SCOPE.  The NAMED certificates only: the 44 sample certificates `OrbitTimes.allC
 (`c21s`, `OrbitClosed.cProg`, `OrbitClosed.cHd`) and the powers `pow c21 2`, `pow c21 3`, `pow c32 2`,
 `pow c09 2`.  No enumeration or search over terms or certificates.  A finite table SUGGESTS; it decides nothing
 about certificates that are not in it.  Everything is about one certificate's cut points (`c.steps n`, the head
-step at the start of round `n`); nothing is said about terms without a certificate.
+step at the start of round `n`); nothing is said about terms without a certificate.  One `set_option synthInstance.maxSize 4096` (instance synthesis for a long list literal; it does not touch the kernel check of `invariants`, axioms propext).
 
 THE OBJECTS.  For a passing `MCert` `c` (`h : ∀ i, c.phaseOk i = true`, `L = c.len`), `OrbitTimes` gives
 `c.steps (q L + r) = q_r(q) = C_r + B_r q + A tri q` (`steps_qpoly`): `L` quadratic progressions in the `tri`
@@ -47,14 +47,14 @@ TABULATED (kernel, `decide +kernel`; the named certificates only).
 * `grouped`: the values of `A` that occur (`{4, 5, 6, 8, 9, 10, 12, 14, 16}`) and, for each, the distinct
   `(B, C)` pairs.
 * Candidate laws.  (a) `B ≡ A (mod 2)`: FALSE, `c21` (`law_a_fails`).  (b) `Δ_r` never a square: FALSE on four
-  rows (`squares`: `c21` r=1, `c18`, `c29`, `DupCert.c53` r=0), TRUE on the other 59; the naive
+  rows (`squares`: `c21` r=1, `c18`, `c29`, `DupCert.c53` r=0), TRUE on the other 58 (62 rows in all); the naive
   `B² - 4 A C` is a square on thirteen rows.  (c) `B_r / A ≤ 5` on every row, `B_r > A` on every row (`law_c`);
   the bound `B_r ≤ A (L + 1)` FAILS (`LinearCerts.c00`: `20 > 12`).  `B_r / A` is `z / y + n0` up to the block
-  shift, not a shape constant: `c15m` has frame length 1 and `B = 49 = 4 A`.  (d), (e): proved above, and
+  shift, not a shape constant: `c15m` has frame length 1 and `B = 49`, `B / A = 4` (integer division, `A = 12`).  (d), (e): proved above, and
   checked on the rows (`law_d_rows`, `law_e_rows`).  (f) `phi_rows`: the `Φ` reading on every row.
 
 THE INVERSE PROBLEM, honestly.  `Realized A B C` := some passing `MCert` has `(A, B_r, C_r) = (A, B, C)` for
-some `r < len`.  What is proved: every row of the table is realized (`realized_table`); necessary conditions
+some `r < len`.  What is proved: every row of the table is realized (`realized_table`); necessary conditions (`realized_necessary`, with `C_zero`, `C_lt`)
 `A = x y`, `C_0 = trLen`, `B_0 = z + y n0`, `B_0 ≤ B_r ≤ B_0 + A`, `C_r` strictly increasing.  What the table
 suggests and nothing proves: the leading coefficients `1, 2, 3, 7, 11, 13, 15` are absent (all listed `A` are
 `y` with `x = 1`, so `A` is the block-length sum of a passing cycle); `B_r > A` on every row; the square
