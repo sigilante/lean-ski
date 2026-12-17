@@ -575,6 +575,7 @@ import Ski.DriverSig
 import Ski.ZAbsorber
 import Ski.Arrival
 import Ski.SecondArg
+import Ski.InverseTable
 
 /-!
 # The audit manifest — build-enforced
@@ -18483,3 +18484,58 @@ open Ski.Audit
   SecondArg.hitSS_law2
   SecondArg.law2_block
   SecondArg.headSy2_wr_eq_rd
+-- Inverse problem for the quadratic progressions (InverseTable): over the NAMED certificates only (the 44 of allCerts, c21s, cProg, cHd, four powers).  Generic theorems for every passing MCert: steps_coeff (c.steps (q L + r) = C_r + B_r q + A tri q), C_eq / C_zero / C_lt (C_r = steps r, C_0 = trLen, increasing), B_eq (B_r = first cycle length from round r), A_eq (second cycle longer by A), B_shift / B_range (B_0 ≤ B_r ≤ B_0 + A), phi_coeffs (A = x y, B_0 = z + y n0, C_0 = trLen), powers pow_A / pow_B / pow_C / pow_B0 (A ↦ k² A, B_{jL+i} ↦ k B_i + A (tri k + k j), C ↦ q_i(j)), factorizations c29_factor (steps n = (n+1)(3n+4)) and c21_odd_factor (steps (2m+1) = (m+1)(8m+29)), realized_table / realized_necessary.  Kernel tables: allOk, table, table_omitted, table_pow, invariants, avals_complete, grouped, law_a_fails, squares, law_c, law_d_rows, d_witness, law_e_rows, phi_rows.
+#audit_clean
+  InverseTable.steps_coeff
+  InverseTable.C_eq
+  InverseTable.C_zero
+  InverseTable.C_lt
+  InverseTable.B_eq
+  InverseTable.A_eq
+  InverseTable.B_shift
+  InverseTable.B_range
+  InverseTable.phi_coeffs
+  InverseTable.ok_pow
+  InverseTable.pow_quad
+  InverseTable.pow_C
+  InverseTable.pow_C_steps
+  InverseTable.pow_B
+  InverseTable.pow_A
+  InverseTable.pow_B0
+  InverseTable.ok29
+  InverseTable.coeff29
+  InverseTable.poly29
+  InverseTable.c29_factor
+  InverseTable.poly21
+  InverseTable.c21_odd_factor
+  InverseTable.row
+  InverseTable.allOk
+  InverseTable.ok_of_all
+  InverseTable.ok_table
+  InverseTable.table
+  InverseTable.table_omitted
+  InverseTable.table_pow
+  InverseTable.disc
+  InverseTable.ndisc
+  InverseTable.inv
+  InverseTable.invRow
+  InverseTable.invExpected
+  InverseTable.invariants
+  InverseTable.pairsOf
+  InverseTable.avals
+  InverseTable.avals_complete
+  InverseTable.grouping
+  InverseTable.grouped
+  InverseTable.rows
+  InverseTable.law_a_fails
+  InverseTable.sqrtFrom
+  InverseTable.isSq
+  InverseTable.squares
+  InverseTable.law_c
+  InverseTable.law_d_rows
+  InverseTable.d_witness
+  InverseTable.law_e_rows
+  InverseTable.phi_rows
+  InverseTable.Realized
+  InverseTable.realized_table
+  InverseTable.realized_necessary
