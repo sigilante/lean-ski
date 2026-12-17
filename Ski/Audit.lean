@@ -566,6 +566,7 @@ import Ski.CrossItem
 import Ski.OrbitJordan
 import Ski.OrbitTimes
 import Ski.DriverValid
+import Ski.GainDup
 
 /-!
 # The audit manifest — build-enforced
@@ -18025,3 +18026,72 @@ open Ski.Audit
   DriverValid.ck2_block
   DriverValid.ck4_block
   DriverValid.c3_block
+
+-- Goal J, lemma 1: GainDup.  Part JunkUnread (reader of FrontHeight): the run composes (rrun_snoc, rrun_add, rrun_prefix); the read counter r (r_step_eq: r' = r + (3 - L); r_mono); reads in order (ReadAt; read_exists, read_unique, read_order, read_low, read_iff, read_item); the front is built from the items read (Built, BuiltSt, front_built; built_occ, known_of_built recover Known; unread_absent); the stack law (head_source, deep_untouched, buried_step, buried_run, item_source); the wrap is never first (wrap_index, cross_birth_index); instances C5, C3, C6 by decide.  Part GainDup (open run trun): cnt j t counts x j; cnt_step: one step gains exactly cnt j c; gain, cnt_run: cnt j u = cnt j t + gain j n t; cnt_mono, gain_zero; dup_adjacent: the bare copy c at index |targs a|, the wrap b c right after it; instance CBlock (cbT, cbM, cbU: counts 1, 2, 3, gain 2) and two_in_c (a c with two occurrences gains two: the plain step-count bound is false).
+#audit_clean
+  JunkUnread.rrun_snoc
+  JunkUnread.rrun_add
+  JunkUnread.rrun_prefix
+  JunkUnread.r_step_eq
+  JunkUnread.r_step_le
+  JunkUnread.r_step_le_one
+  JunkUnread.r_second_step
+  JunkUnread.r_mono
+  JunkUnread.r_mono_between
+  JunkUnread.ReadAt
+  JunkUnread.read_exists
+  JunkUnread.read_unique
+  JunkUnread.read_order
+  JunkUnread.read_low
+  JunkUnread.read_iff
+  JunkUnread.read_item
+  JunkUnread.Built
+  JunkUnread.BuiltSt
+  JunkUnread.built_mono
+  JunkUnread.built_start
+  JunkUnread.built_step
+  JunkUnread.built_run
+  JunkUnread.front_built
+  JunkUnread.built_occ
+  JunkUnread.known_of_built
+  JunkUnread.unread_absent
+  JunkUnread.head_source
+  JunkUnread.drop_length_add
+  JunkUnread.deep_untouched
+  JunkUnread.buried_step
+  JunkUnread.buried_run
+  JunkUnread.item_source
+  JunkUnread.mk_front
+  JunkUnread.wrap_index
+  JunkUnread.cross_birth_index
+  JunkUnread.C6
+  JunkUnread.C5_y3_unread
+  JunkUnread.C5_read0
+  JunkUnread.C5_read1
+  JunkUnread.C5_reads_ordered
+  JunkUnread.C5_y3_never
+  JunkUnread.C3_buried
+  JunkUnread.C6_heights
+  JunkUnread.C6_exposed
+  JunkUnread.C6_junk
+  GainDup.cnt
+  GainDup.csum
+  GainDup.csum_append
+  GainDup.cnt_ton
+  GainDup.cnt_eq
+  GainDup.thd_of_thdS
+  GainDup.cnt_step
+  GainDup.gain
+  GainDup.cnt_run
+  GainDup.cnt_mono
+  GainDup.occ_iff_cnt
+  GainDup.gain_zero
+  GainDup.dup_adjacent
+  GainDup.dup_carries
+  GainDup.cbT
+  GainDup.cbM
+  GainDup.cbU
+  GainDup.cb_run
+  GainDup.cb_cnt
+  GainDup.cb_adjacent
+  GainDup.two_in_c
