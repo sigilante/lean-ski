@@ -28,7 +28,7 @@ written items and the push; a `NonDeg` driver context has at least one spine arg
 checked `Visible` certificate every driver-headed phase has `0 < blockLen`, because the driver is live and
 `OrbitLaw.twin` gives another slot the template mentions.  `F_of_head_hole`: a driver context with its hole at
 the head (`thd (fill C (x d)) = x d`, as `CoupledDesign.CY = [·] c0`) makes every passing driver-headed block
-class F (`stop_unique` at zero steps); `head_hole_dead`: such a driver drives no phase of a checked `Visible`
+class F (`stop_unique` at zero steps); `head_hole_dead`: such a driver drives no DRIVER-HEADED phase of a checked `Visible`
 certificate.
 
 CLASS H: THE BLOCK IS FIXED BY THE DRIVER CONTEXT.  Hypothesis: the generic run `BlockShape.gen (cx d) |items|`
@@ -43,7 +43,7 @@ with `y_{l+1}` occurring in `u_i` (`occ_gen_le`: the generic run holds only `x 0
 variable.  Nothing says which `u_i` can arise; `cb`'s `u_0 = S y₁` does (`cb_layered`, `cb_gains`).
 
 CLASS W: THE FROZEN PREFIX (arity `m ≥ 1`).  `good_subst`: `OrbitCouple.Good` is carried through a substitution
-that sends `x 0` to a term headed by `x d` and every other variable of the term to a term free of `x d`.
+that sends every variable other than `x 0` to a term free of `x d` (no hypothesis on `σ 0`; head-ness enters only in `prefix_frozen`).
 `good_prefix_eq`: a `Good` term headed by `x d` is the node applied to further arguments; `good_head_prefix` is
 `good_head2` for any arity.  `good_end`: a run that is `Good` for `N` at some step and ends headed by `x d` ends
 at `N` applied to further arguments (`le_of_trun_some`: the `Good` step precedes the stop).  `prefix_frozen`: if
@@ -58,7 +58,7 @@ INSTANCES (by `decide`, `decide +kernel`, `rfl`).  `c15` and `c39`: class W, ari
 `x 0 y₁ y₂` after two generic steps; `c15_prefix_conserves` re-derives the counter's conservation from the law.
 `ofMulti c21`, both phases: class W, arity 1.  `cb`: class H, arity 0, `u_0 = S y₁` layered.  `SSS[·]`
 (`cSSS`, the Wizard's instance) and `S [·] S` (`cSxS`, `DriverSig`'s hand-built block): class H, arity 0,
-identity at position 0, slot 1 conserves by `identity_conserves`.  `CY`, `CYd`: hole at the head, class F.
+identity at position 0, slot 1 conserves by `identity_conserves` — BLOCK demonstrations (their block passes), NOT checked certificates (`PhaseOk 0` fails for both).  `CY`, `CYd`: hole at the head, class F.
 
 NOT PROVED (the hard core, untouched).  In class W nothing is said about slots behind the frozen prefix
 (positions `≥ m`): `c15`'s `Y` conserves because it stands IN the prefix, and a slot occurring only behind it is
@@ -333,7 +333,7 @@ theorem F_of_head_hole (c : KCert) (p : Phase) {d : Nat} {items : List Tm} (htop
     rw [blockStart_eq' c p htop hd hr, thdS_ton, thdS_thd, hh]; rfl
   exact (stop_unique hb (thdS_blockEnd c p htop hd hw) h0 hs0).1
 
-/-- A driver whose context puts its hole at the head drives no phase of a checked `Visible` certificate. -/
+/-- A driver whose context puts its hole at the head drives no driver-headed phase (`top = ton (x drv) items`) of a checked `Visible` certificate. -/
 theorem head_hole_dead (c : KCert) {t : Term} (hc : check c t = true) (hv : c.Visible) (i : Nat)
     {items : List Tm} (htop : (c.ph i).top = ton (.x (c.ph i).drv) items)
     (hh : thd (fill (c.cx (c.ph i).drv) (.x (c.ph i).drv)) = .x (c.ph i).drv) : False := by
