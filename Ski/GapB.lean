@@ -29,15 +29,19 @@ KILLS NOTHING: the shape may exist at 10 leaves, with a compound template item, 
 
 THE COUNTS (compiled `#eval`, `enum.out`; run-outcome counts identical for `r = 3` and `r = 4` (the identity counts differ, see below) because a shape with 3 items
 extends to 4 by appending `y₄`, `BlockShape.shape_extend`; `stuck` was never observed with `r ≥ 3` items; the search covers every arrival arity, class W included, a harmless superset for a negative):
+  The authorization fixed the hole-count bound, the head-position class and the Gap B shape; the instantiation
+  r ∈ {3, 4}, fuel 40, template `x0 y1..yr` is the agent's, and the criterion was applied to every arrival
+  arity (class W too), a superset of the authorized class H.  Only the r = 4 run can see the authorized shape
+  (identity at position 2); the r = 3 run tests the related criterion with the identity at position 1.
 * arrivals at `x 0`: 10832 (driver arity `m = 0`: 4676; `m = 1`: 3130; `m = 2`: 1770; `m = 3`: 834; `m = 4`:
-  317; `m = 5`: 85; `m = 6`: 19; `m = 7`: 1); arrivals at a fresh item `y_i` (class W / arrival at an item):
+  317; `m = 5`: 85; `m = 6`: 19; `m = 7`: 1); arrivals at a fresh item `y_i` (arrival at an item, not at `x 0`):
   4666; hole at the head of `D` (class F, 0 steps): 2056; fuel exhausted at 40 steps: 23 (UNDECIDED, listed in
   `enum.out`; every one of them has the hole as its rightmost leaf; all have 9 leaves); size bound never reached.
 * (i) ∧ (ii) among the non-`Z` positions: **0** for `r = 3` and **0** for `r = 4`.
-  A self-loop item that also carries the driver variable `x 0` is classed `other`.  No-duplicates of `allD` is
-  checked by `#eval` (the count is in the kernel).
-* self-loop without identity (`Dilemma.cblock_no_cycle_general`'s class; `cb` is one): 609 (`L ⋆ y`: 384;
-  general self-only form: 225); identity without self-loop: 1175 (`r = 3`), 1183 (`r = 4`: eight more, with
+  A self-loop item that also carries the driver variable `x 0` is classed `other`.  No-duplicates of `allD` is NOT
+  checked (only the count 17577, matching Σ n·Catalan(n−1), is in the kernel).
+* self-loop without identity (`Dilemma.cblock_no_cycle_general`'s class; `cb` is one): 609 over ALL arities (class H, `m = 0`: 531; `m = 1`: 75; `m = 2`: 3; `cb` is an H member) (`L ⋆ y`: 384;
+  general self-only form: 225); identity without self-loop (all arities; for m ≥ 1 the first items are the driver's frozen arguments, a different sense of identity; H-only: 622): 1175 (`r = 3`), 1183 (`r = 4`: eight more, with
   the identity at position 2 only, `D = S (S (… (S [·])))`); neither: 9048 / 9040.
 * no arrival has two self-loop positions; no arrival has a SELF-CASE position `u_i = D[y_{i+1}]` (the gainer
   would be the driver's own twin): 0.  Two arrivals have two identities (`S (S S) [·]`, `S (S S) (S (S S) [·])`,
@@ -50,7 +54,7 @@ stepper `run` (the head step `S a b c R → a c (b c) R` on spines).  `allD_coun
 `r ∈ {3, 4}`, the real open head run (`stopTm`, fuel 41) does not arrive at `x 0` with a self-loop and an
 identity among the non-`Z` positions (`hitTm = false`), and `agree_le7` / `agree_le5`: on the same slices the
 search stepper and the real run return the same stopping term.  Sizes 8–9 rest on the compiled `#eval` of a separate program (`GapBEnum`, equivalent to `run`/`hitST` by inspection),
-`enum.lean`: the same `decide +kernel` at ≤ 8 leaves (4707 contexts) passed 4 GB and was killed by the memory
+`enum.lean`.  Separately, the `decide +kernel` slice at ≤ 8 leaves (4707 contexts) passed 4 GB and was killed by the memory
 guard, so it was not pursued.  (3) Five instructive contexts, their generic ends by the real `trun` (`rfl`),
 and `¬ GapBShape D r` for each (`StallLaw.stop_unique`: an arrival is the one computed; then a finite check):
 * `cB = S (S [·]) S` (the control, `OrbitImage.CBlock.cb`'s driver): `u = [S y₁, y₁ (S y₁), y₂, y₃]`,
