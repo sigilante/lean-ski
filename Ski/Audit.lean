@@ -18336,7 +18336,7 @@ open Ski.Audit
   DriverSig.unsigned_cb
   DriverSig.cb_witness
 
--- Goal J, Z-absorber search (bounded negative, kernel facts): the Poet's design g H Y Z with driver context S y [·], y a closed S-term of size <= 9 (2056 values), Y-context S S [·], rd in {0,1}^2, both templates, fuel 60: no y gains; item 1 at every head-x0 stall is either the exact read form (conserving: y = S S, S, S (S S)) or free of the slot variable. no_end_form/no_end_form0 (a stopped run never reaches an unmet end form), the conserving block tests, the two misses, and the all-y negative kernel-checked on sizes <= 5 only (sizes 6..9 by #eval). Kills nothing.
+-- Goal J, Z-absorber (the Poet's design g H Y Z with driver context S y [·], Y-context S S [·]). THEOREM no_gain_swapped_all: the swapped template g Y H Z never gains for ANY closed y, any reads, any run length (frozen_arg1: Y' is the driver's first argument). Bounded search for the unswapped template: y of size <= 9 (2056 values), rd in {0,1}^2, fuel 60: no y gains; item 1 at every head-x0 stall of the list is either the exact read form (conserving: y = S S, S, S (S S)) or free of the slot variable (frozen-or-absent CONJECTURE, unproved). no_end_form/no_end_form0 (a stopped run never reaches an unmet end form), the conserving block tests, the two misses, and the all-y negative kernel-checked on sizes <= 5 only (sizes 6..9 by #eval). The search kills nothing.
 #audit_clean
   ZAbsorber.ap
   ZAbsorber.cxD
@@ -18363,6 +18363,12 @@ open Ski.Audit
   ZAbsorber.cSSSsw
   ZAbsorber.conserve_SSS_swapped
   ZAbsorber.no_gain_SSS_swapped
+  ZAbsorber.occ_readY
+  ZAbsorber.occ_twinH
+  ZAbsorber.start_sw
+  ZAbsorber.ss_ne
+  ZAbsorber.gain_ne
+  ZAbsorber.no_gain_swapped_all
   ZAbsorber.y1
   ZAbsorber.y2
   ZAbsorber.miss1_stop

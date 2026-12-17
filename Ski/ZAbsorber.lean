@@ -3,7 +3,7 @@ import Ski.CoupledDesign
 open Term
 
 /-!
-# ZAbsorber: the Poet's Z-absorber design, a bounded named-hole search (negative), kernel facts
+# ZAbsorber: the Poet's Z-absorber design, a theorem for the swapped template, a bounded search for the other
 
 THE DESIGN (Goal J, falsifier attempt; `notes/P3-ORBIT-ALGEBRA.md` 2026-12-17).  A would-be gaining checked
 block OUTSIDE the `HeadSy` class (`OrbitCouple.headSyAt` forbids slot variables after the first argument):
@@ -14,33 +14,51 @@ swapped template `g Y H Z` (`top = x0 x2 x1 x3`).  The end form sought: head `x 
 (swapped: `[sw 2, sw 1, zn]`) followed by any push, for ANY `zn` and ANY push: the frame is never reached, so
 the question is block-level only.
 
-THE SEARCH (scratch `enum.lean`/`enum2.lean`/`enum3.lean` under the session scratchpad; `#eval` over the finite
-list, compiled evaluation).  EXACT SCOPE:
+THE THEOREM (swapped template).  In the swapped block `S y g' Y' H' Z` the read form `Y'` is the driver's FIRST
+argument, and the first argument is frozen under any driver context `S y [·]` with `y` closed
+(`OrbitCouple.frozen_arg1`): `no_gain_swapped_all` says the swapped template never gains, for EVERY closed `y`,
+every pair of reads and every run length.  So the bounded search below is new information only for the
+unswapped template `g H Y Z` (4 of its 8 runs); its swapped half is a check of the theorem's instances.
+
+THE SEARCH (`enum.lean`, `enum2.lean` and their outputs under `/Users/neal/Code/ski/notes/checks/p3/zabsorber/`;
+`#eval` over the finite list, compiled evaluation).  EXACT SCOPE:
 * `y` ranges over the closed S-terms with 1..9 leaves: 1+1+2+5+14+42+132+429+1430 = 2056 terms (`allUpTo 9`);
 * `Y`'s context is `S S [·]` only; `H`'s context is the driver's;
 * reads `rd 1 ∈ {0, 1}`, `rd 2 ∈ {0, 1}`; both templates: 8 runs of 2056 starts;
-* fuel 60 head steps; a run stops when the head is not `S`.  The 205–1052 starts per run that are still
-  running at 60 steps were pushed to 150 steps or size 40000 (`enum2`): 5 resolved (head `x 2`), none gained.
+* fuel 60 head steps; a run stops when the head is not `S`.  FUEL below counts the starts for which `stall`
+  returns `none`: those still running at 60 steps AND any `S`-headed stuck term (head `S` with fewer than three
+  arguments, `tstep = none`); the two are not separated in the counts.  The 205–1052 such starts per run were
+  pushed to 150 steps or size 40000 (`enum2`): 5 resolved (head `x 2`), none gained.
 OUTCOME: NO `y` reaches the gaining end form in any of the 8 runs (`GAIN = 0`).  Per run (`rd1 rd2`;
-unswapped / swapped), with CONSERVE = head `x 0` and item 1 the READ form (`wr 2 = rd 2`), WRONG1 = head `x 0`,
-item 0 right, item 1 wrong, VARHEAD = stopped at a slot variable's head, FUEL = still running at 60:
+unswapped / swapped), with CONSERVE = head `x 0` and the `Y` item (item 1 unswapped, item 0 swapped) the READ
+form (`wr 2 = rd 2`), WRONG1 = head `x 0`, item 0 right, item 1 wrong, VARHEAD = stopped at a slot variable's
+head, FUEL as above:
   00: C 1, W1 471, VH(x1) 1379, F 205   /  C 1, W1 471, VH(x2) 1379, F 205
   01: C 1, W1 471, VH(x1) 1379, F 205   /  C 2, W1 1032, VH 457, F 565
   10: C 1, W1 988, VH 15, F 1052        /  C 1, W1 471, VH(x2) 1379, F 205
   11: C 2, W1 988, VH 14, F 1052        /  C 3, W1 1032, VH(x2) 456, F 565
-Item 0 is never wrong (first argument frozen: `OrbitCouple.frozen_arg1` applies, `y` being closed).
+Item 0 is never wrong: this is a THEOREM, not an observation (`OrbitCouple.frozen_arg1`, `y` closed; for the
+swapped template it is `no_gain_swapped_all` below), and the counts agree with it (`WRONG0 = 0` in all 8 runs).
 CONSERVING hits: `y = S S` (context `S (S S) [·]`) in all 8 runs, 3 steps; `y = S` (the `HeadSS` context) with
 `rd 1 = rd 2 = 1`, 6 steps, both templates; `y = S (S S)` with the swapped template and `rd 2 = 1`, 6 steps.
 OBSERVED DICHOTOMY (every WRONG1 stall, all 8 runs, 0 exceptions in 5924 stalls): item 1 does NOT carry the
 variable of the slot the template puts there (`x 2` unswapped, `x 1` swapped); it is built from the first
 argument, the driver variable and closed pieces of `y` (leading shapes `c (x0 x1)`, `x1 (x0 x1)`,
-`x1 (x0 (c x1))`), and the read slot term sits intact further down the spine.  So at a head-`x 0` stall the
-second argument is either EXACTLY the read form or ABSENT from item 1; a wrapped read form (`c Y'` with `c`
-closed, a gain for any single-hole context) occurred 0 times.  The Poet's adjacency reading (Y directly before
+`x1 (x0 (c x1))`), and the read slot term sits intact further down the spine.  So in every such stall of the
+list the second argument is either EXACTLY the read form or ABSENT from item 1; a wrapped read form (`c Y'` with
+`c` closed, a gain for any single-hole context) occurred 0 times.  The Poet's adjacency reading (Y directly before
 Z) made no difference: the unswapped runs with `rd 2 = 0` and `rd 2 = 1` have identical counts because `Y'` is
 never touched before the head reaches `x 0`.
+FROZEN-OR-ABSENT CONJECTURE (UNPROVED): for the unswapped template `g H Y Z` with driver context `S y [·]`, `y`
+any closed S-term, every head-`x 0` stall has item 1 either equal to the read form of `Y` or free of `x 2`; in
+particular the unswapped template never gains.  The 4 unswapped runs on sizes `≤ 9` are consistent with it;
+nothing here proves it, and the swapped analogue (`no_gain_swapped_all`) uses the first-argument position, which
+the unswapped `Y` does not have.
 
-WHAT IS PROVED HERE (kernel; axioms `propext` at most).
+WHAT IS PROVED HERE (kernel; axioms `propext`, `Quot.sound` at most).
+* `no_gain_swapped_all`: for every closed `y`, every `rd 1`, `rd 2`, every `n`, `b`, `zn`, `push`, the run of the
+  swapped block never reaches `x 0 (S S Y') b zn ++ push` (`OrbitCouple.frozen_arg1` through `start_sw`,
+  `occ_readY`, `occ_twinH`, `gain_ne`).
 * `no_end_form`: an open run whose first `N` terms have head `S`, whose `N`-th term is not of the form
   `x 0 a b zn ++ push` (head `x 0` with item 1 `= b`), and which is stopped at `N + 1`, never reaches
   `x 0 a b zn ++ push` for any `a`, `zn`, `push`.
@@ -52,12 +70,14 @@ WHAT IS PROVED HERE (kernel; axioms `propext` at most).
   `miss1_stop`, `miss1_item1`, `miss1_item1_free`, `miss1_item2`, `no_gain_miss1`, and `miss2_*` likewise.
 * `search_negative_le5`: the whole 8-run negative, kernel-checked on the slice of sizes `≤ 5` (23 values of
   `y`); the kernel evaluation of the slices `≥ 6` exceeds the 4 GB budget (unshared duplication in the still-
-  running starts), so sizes 6..9 rest on compiled `#eval` only (`enum.lean`, output recorded).
+  running starts), so sizes 6..9 rest on compiled `#eval` only (`enum.lean`, output `enum.out` under
+  `/Users/neal/Code/ski/notes/checks/p3/zabsorber/`).
 
-NOT CLAIMED.  A BOUNDED NEGATIVE kills nothing: `y` of size `≥ 10`, other contexts for `Y`, deeper reads, other
-templates, `H` of a context other than the driver's, gains at `wr ≥ rd + 2`, and multi-phase closure are
-untested.  The counts and the dichotomy are compiled evaluation on the named finite list, not theorems; only the
-named instances and the size-`≤ 5` slice are kernel facts.  Nothing about any checked certificate, any term's
+NOT CLAIMED.  The theorem covers the swapped template only.  For the unswapped template a BOUNDED NEGATIVE kills
+nothing: `y` of size `≥ 10`, other contexts for `Y`, deeper reads, other templates, `H` of a context other than
+the driver's, gains at `wr ≥ rd + 2`, and multi-phase closure are untested.  The counts, the dichotomy and the
+frozen-or-absent conjecture are compiled evaluation on the named finite list, not theorems; only
+`no_gain_swapped_all`, the named instances and the size-`≤ 5` slice are kernel facts.  Nothing about any checked certificate, any term's
 divergence, universality, or any census class.  The conserving hits are consistent with the frozen-argument laws
 (`OrbitCouple.frozen_block` for `y = S`) and add nothing to them.
 -/
@@ -67,7 +87,7 @@ open StallLaw (Tm cl trun ton thd targs thdS tstep thd_ton targs_ton)
 open MultiCounter
 open RoundCert (subst fill)
 open CoupledDesign (item trun_none_of_le)
-open OrbitImage.VarLaw (occ)
+open OrbitImage.VarLaw (occ occ_cl)
 
 abbrev ap (f a : Tm) : Tm := .app f a
 
@@ -189,6 +209,59 @@ theorem no_gain_SSS_swapped : ∀ n b zn push,
     trun n (start true 0 1 (S ⬝ (S ⬝ S))) ≠
       some (ton (ap (ap (ap (.x 0) (gainY 1)) b) zn) push) :=
   no_end_form0 (N := 6) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-! ## The swapped template never gains: a theorem for every closed `y` -/
+
+/-- The driver variable `x 0` does not occur in any form of `Y`. -/
+theorem occ_readY (r : Nat) : occ 0 (readY r) = false := by
+  induction r with
+  | zero => rfl
+  | succ r ih =>
+    show occ 0 (.app (.app .S .S) (readY r)) = false
+    simp only [occ, ih, Bool.or_false]
+
+/-- The driver variable `x 0` does not occur in any form of the twin `H` (`y` is closed). -/
+theorem occ_twinH (y : Term) (r : Nat) : occ 0 (twinH y r) = false := by
+  induction r with
+  | zero => rfl
+  | succ r ih =>
+    show occ 0 (RoundCert.fill (cxD y) (twinH y r)) = false
+    simp only [RoundCert.fill, cxD, ap, RoundCert.subst, MultiCounter.subst_cl, occ, occ_cl, ih, Bool.or_false]
+
+/-- The swapped block start is `S y g' Y' H' Z`: the driver context around `x 0`, then the read form of `Y` as the
+FIRST argument. -/
+theorem start_sw (y : Term) (rd1 rd2 : Nat) :
+    start true rd1 rd2 y = ton (.app (.app (.app .S (cl y)) (.x 0)) (readY rd2)) [twinH y rd1, .x 3] := by
+  show ton (.app (.app (.app .S (RoundCert.subst _ (cl y))) (.x 0)) (readY rd2)) [twinH y rd1, .x 3] = _
+  rw [MultiCounter.subst_cl]
+
+/-- No term is its own `S S`-wrap. -/
+theorem ss_ne : ∀ u : Tm, Tm.app (.app .S .S) u ≠ u
+  | .app f a, h => by
+    injection h with h1 h2
+    subst h1; exact ss_ne a h2
+  | .S, h | .K, h | .I, h | .x _, h => by cases h
+
+/-- The gaining form of `Y` differs from the read form. -/
+theorem gain_ne (r : Nat) : gainY r ≠ readY r := ss_ne (readY r)
+
+/-- **The swapped template `g Y H Z` never gains, for EVERY closed `y`, every pair of reads and every run length.**
+In the swapped block the read form `Y'` is the driver's FIRST argument, and the first argument is frozen under any
+driver context `S y [·]` with `y` closed (`OrbitCouple.frozen_arg1`): a run that reaches head `x 0` has `Y'`
+intact at item 0, and the gaining form `S S Y'` is not `Y'`.  No bound on `y`, the reads or the fuel. -/
+theorem no_gain_swapped_all (y : Term) (rd1 rd2 : Nat) : ∀ n b zn push,
+    trun n (start true rd1 rd2 y) ≠ some (ton (ap (ap (ap (.x 0) (gainY rd2)) b) zn) push) := by
+  intro n b zn push h
+  rw [start_sw] at h
+  have e : ton (ap (ap (ap (.x 0) (gainY rd2)) b) zn) push = ton (.app (.x 0) (gainY rd2)) ([b, zn] ++ push) := by
+    rw [← OrbitImage.OrbitCouple.ton_append]; rfl
+  rw [e] at h
+  have := OrbitImage.OrbitCouple.frozen_arg1 (occ_cl 0 y) (occ_readY rd2)
+    (by intro a ha; simp only [List.mem_cons, List.mem_nil_iff, or_false] at ha
+        rcases ha with rfl | rfl
+        · exact occ_twinH y rd1
+        · rfl) h
+  exact gain_ne rd2 this
 
 /-! ## Two misses: the second argument displaced, not wrapped -/
 
