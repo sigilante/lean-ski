@@ -571,6 +571,7 @@ import Ski.Conserve
 import Ski.CoupledDesign
 import Ski.GainTwin
 import Ski.ClassTwoK
+import Ski.DriverSig
 
 /-!
 # The audit manifest — build-enforced
@@ -18321,3 +18322,15 @@ open Ski.Audit
   ClassTwoK.Inst.heis21
   ClassTwoK.Inst.area21
   ClassTwoK.Inst.nsq21
+
+-- Goal J, driver signature (kernel facts on the named certificates): in every conserving instance (c15, c39, both phases of ofMulti c21, c3) every push item carrying a non-driver slot variable carries the driver's variable, and so does zn when Z is in the template; the gaining block cb is not signed (zn = Y (S Y) carries Y, not the driver). Observation, not a consequence of Conserve.
+#audit_clean
+  DriverSig.Signed
+  DriverSig.SignedAll
+  DriverSig.signed15
+  DriverSig.signed39
+  DriverSig.signed21A
+  DriverSig.signed21B
+  DriverSig.signed3
+  DriverSig.unsigned_cb
+  DriverSig.cb_witness
