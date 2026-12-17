@@ -11,7 +11,7 @@ with `y` and `A1` free of the slot variable `v` and of `x d`.  After one step th
 the term split as a FRONT `G ++ [b]` followed by the UNTOUCHED suffix `(A2 :: R).drop n`: the rest items from
 the `n`-th on are still there, unchanged, in order (`Front`).
 
-THE LAW (the Wizard's speculation of 2026-12-17, PROVED: `Split`, `split_step`, `first_touch`, `front_trun`,
+THE LAW (the Wizard's speculation of 2026-12-17, PROVED (invariant `Split`, a def): `split_step`, `first_touch`, `front_trun`,
 `front_start_run`).  Along the run (i) the front has at least two items (`G ≠ []`), so the step never consumes
 two untouched items at once: a rest item is first touched only as the THIRD argument of the step (no "carry");
 (ii) the LAST front item `b` carries `x d` (the third component of `Split`, kept by `split_step`); (iii) the
@@ -45,8 +45,8 @@ S (S S S) N` signed and free of `x 2`); `c15`'s block (`y = S`: fusion at step 2
 (`y = S (S S S)`: arrival at step 4 with `Z` untouched).
 
 NOT CLAIMED.  Nothing about `Law2` in general, about conservation of any rest slot, about census classes or
-universality.  Everything is for `S`-only runs with the driver at the head (class W; `y` closed or at least
-free of `x d` and `v`).
+universality.  Everything is for `S`-only runs with the driver at the head (class W; `y` and `A1` need only be
+free of `v`, with `d ≠ v`: `y` closed is not needed, nor freedom from `x d`).
 -/
 
 namespace UntouchedSuffix
