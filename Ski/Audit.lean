@@ -568,6 +568,7 @@ import Ski.OrbitTimes
 import Ski.DriverValid
 import Ski.GainDup
 import Ski.Conserve
+import Ski.CoupledDesign
 
 /-!
 # The audit manifest — build-enforced
@@ -18134,3 +18135,57 @@ open Ski.Audit
   Conserve.phantom_not_visible
   Conserve.phantom_not_conserve
   Conserve.phantom_witness
+
+-- Goal J failure mode: CoupledDesign (hole-in-function-position designs d1-d3 and the self case d4; each block stops at the residue wrapped around the written slot; check = false; no block length passes)
+#audit_clean
+  CoupledDesign.trun_none_succ
+  CoupledDesign.trun_none_of_le
+  CoupledDesign.no_block_of_stop
+  CoupledDesign.item
+  CoupledDesign.c0
+  CoupledDesign.CY
+  CoupledDesign.CYd
+  CoupledDesign.Cg
+  CoupledDesign.Cg2
+  CoupledDesign.g
+  CoupledDesign.Y
+  CoupledDesign.H
+  CoupledDesign.Z
+  CoupledDesign.d1
+  CoupledDesign.d2
+  CoupledDesign.d3
+  CoupledDesign.d4
+  CoupledDesign.p1
+  CoupledDesign.p2
+  CoupledDesign.p3
+  CoupledDesign.p4
+  CoupledDesign.Yp
+  CoupledDesign.Ypd
+  CoupledDesign.check_d1
+  CoupledDesign.check_d2
+  CoupledDesign.check_d3
+  CoupledDesign.check_d4
+  CoupledDesign.d1_write
+  CoupledDesign.d1_stop
+  CoupledDesign.d1_item1
+  CoupledDesign.d1_item2
+  CoupledDesign.d1_end_item2
+  CoupledDesign.d1_no_block
+  CoupledDesign.d2_write
+  CoupledDesign.d2_stop
+  CoupledDesign.d2_item0
+  CoupledDesign.d2_item1
+  CoupledDesign.d2_item2
+  CoupledDesign.d2_end_item2
+  CoupledDesign.d2_no_block
+  CoupledDesign.d3_write
+  CoupledDesign.d3_stop
+  CoupledDesign.d3_item1
+  CoupledDesign.d3_item2
+  CoupledDesign.d3_end_item2
+  CoupledDesign.d3_no_block
+  CoupledDesign.d4_item1
+  CoupledDesign.d4_end_item1
+  CoupledDesign.d4_stop
+  CoupledDesign.d4_no_block
+  CoupledDesign.d1_visible
