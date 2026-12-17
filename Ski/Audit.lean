@@ -18142,6 +18142,7 @@ open Ski.Audit
   CoupledDesign.trun_none_of_le
   CoupledDesign.no_block_of_stop
   CoupledDesign.item
+  CoupledDesign.ap
   CoupledDesign.c0
   CoupledDesign.CY
   CoupledDesign.CYd
@@ -18189,3 +18190,7 @@ open Ski.Audit
   CoupledDesign.d4_stop
   CoupledDesign.d4_no_block
   CoupledDesign.d1_visible
+  CoupledDesign.d1_visible'
+  CoupledDesign.d2_visible'
+  CoupledDesign.d3_visible'
+  CoupledDesign.d4_visible'
