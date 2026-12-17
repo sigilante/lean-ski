@@ -571,6 +571,10 @@ import Ski.Conserve
 import Ski.CoupledDesign
 import Ski.GainTwin
 import Ski.ClassTwoK
+import Ski.DriverSig
+import Ski.ZAbsorber
+import Ski.Arrival
+import Ski.SecondArg
 
 /-!
 # The audit manifest — build-enforced
@@ -18321,3 +18325,161 @@ open Ski.Audit
   ClassTwoK.Inst.heis21
   ClassTwoK.Inst.area21
   ClassTwoK.Inst.nsq21
+
+-- Goal J, driver signature (kernel facts on the named certificates): in every conserving instance (c15, c39, both phases of ofMulti c21, c3) every push item carrying a non-driver slot variable carries the driver's variable, and so does zn when Z is in the template; the gaining block cb is not signed (zn = Y (S Y) carries Y, not the driver). Observation, not a consequence of Conserve.
+#audit_clean
+  DriverSig.Signed
+  DriverSig.SignedAll
+  DriverSig.signed15
+  DriverSig.signed39
+  DriverSig.signed21A
+  DriverSig.signed21B
+  DriverSig.signed3
+  DriverSig.unsigned_cb
+  DriverSig.cb_witness
+
+-- Goal J, Z-absorber (the Poet's design g H Y Z with driver context S y [·], Y-context S S [·]). THEOREM no_gain_swapped_all: the swapped template g Y H Z never gains for ANY closed y, any reads, any run length (frozen_arg1: Y' is the driver's first argument). Bounded search for the unswapped template: y of size <= 9 (2056 values), rd in {0,1}^2, fuel 60: no y gains; item 1 at every head-x0 stall of the list is either the exact read form (conserving: y = S S, S, S (S S)) or free of the slot variable (frozen-or-absent CONJECTURE, unproved). no_end_form/no_end_form0 (a stopped run never reaches an unmet end form), the conserving block tests, the two misses, and the all-y negative kernel-checked on sizes <= 5 only (sizes 6..9 by #eval). The search kills nothing.
+#audit_clean
+  ZAbsorber.ap
+  ZAbsorber.cxD
+  ZAbsorber.cy
+  ZAbsorber.topHY
+  ZAbsorber.topYH
+  ZAbsorber.mkPhase
+  ZAbsorber.mkCert
+  ZAbsorber.start
+  ZAbsorber.gainY
+  ZAbsorber.readY
+  ZAbsorber.twinH
+  ZAbsorber.no_end_form
+  ZAbsorber.no_end_form0
+  ZAbsorber.pSS
+  ZAbsorber.cSS
+  ZAbsorber.conserve_SS
+  ZAbsorber.no_gain_SS
+  ZAbsorber.pS
+  ZAbsorber.cS
+  ZAbsorber.conserve_S
+  ZAbsorber.no_gain_S
+  ZAbsorber.pSSSsw
+  ZAbsorber.cSSSsw
+  ZAbsorber.conserve_SSS_swapped
+  ZAbsorber.no_gain_SSS_swapped
+  ZAbsorber.occ_readY
+  ZAbsorber.occ_twinH
+  ZAbsorber.start_sw
+  ZAbsorber.ss_ne
+  ZAbsorber.gain_ne
+  ZAbsorber.no_gain_swapped_all
+  ZAbsorber.y1
+  ZAbsorber.y2
+  ZAbsorber.miss1_stop
+  ZAbsorber.miss1_item1
+  ZAbsorber.miss1_item1_free
+  ZAbsorber.miss1_item2
+  ZAbsorber.no_gain_miss1
+  ZAbsorber.miss2_stop
+  ZAbsorber.miss2_item1
+  ZAbsorber.miss2_item1_free
+  ZAbsorber.miss2_item4
+  ZAbsorber.no_gain_miss2
+  ZAbsorber.sizes
+  ZAbsorber.allUpTo
+  ZAbsorber.stall
+  ZAbsorber.gainAt
+  ZAbsorber.negative
+  ZAbsorber.count_le5
+  ZAbsorber.search_negative_le5
+
+-- Goal J, arrival split (templates headed by the driver): a passing block has no step (class F) or ends with S (x d A1..Am) b c R -> x d A1..Am c (b c) R; class F mentions no visible slot, so in a checked Visible certificate every driver-headed phase has a step and head-position driver holes are dead; class H (block fixed by the driver context, generic run arrives at x 0): position map, identity positions conserve, survivors, bare positions read as wr-rd layers; class W (arity >= 1): Good carried through substitution, frozen prefix, slots in the prefix conserve per slot; instances c15/c39 (W, arity 2), c21 (W, arity 1), cb (H, layered), SSS[.] and S[.]S (H, identity), CY/CYd (F).
+#audit_clean
+  Arrival.getD_append_left
+  Arrival.getD_mem
+  Arrival.xs_getD
+  Arrival.mem_xs
+  Arrival.map_append_eq_map
+  Arrival.occ_of_mem_targs
+  Arrival.occ_ton_of_mem
+  Arrival.occ_fill_x
+  Arrival.occ_gen_le
+  Arrival.blockEnd_eq
+  Arrival.blockStart_eq'
+  Arrival.arity
+  Arrival.arityAt
+  Arrival.arrival_split
+  Arrival.arityAt_eq
+  Arrival.shift_trace
+  Arrival.targs_fill_ne_nil
+  Arrival.F_no_slot
+  Arrival.blockLen_pos_of_check
+  Arrival.F_of_head_hole
+  Arrival.head_hole_dead
+  Arrival.xs_length
+  Arrival.itrT_add
+  Arrival.end_items_eq
+  Arrival.items_le_u
+  Arrival.position_eq
+  Arrival.identity_conserves
+  Arrival.survivor
+  Arrival.bare_position_layers
+  Arrival.good_subst
+  Arrival.good_prefix_eq
+  Arrival.good_head_prefix
+  Arrival.le_of_trun_some
+  Arrival.good_end
+  Arrival.prefix_frozen
+  Arrival.prefix_conserves
+  Arrival.goodB
+  Arrival.good_of_goodB
+  Arrival.goodAt
+  Arrival.prefix_conserves_of_goodAt
+  Arrival.conserveAt_of_prefix
+  Arrival.c15_arity
+  Arrival.c15_goodAt
+  Arrival.c15_prefix_conserves
+  Arrival.c39_arity
+  Arrival.c21A_arity
+  Arrival.c21B_arity
+  Arrival.c21_goodAt
+  Arrival.cb_arity
+  Arrival.cb_layered
+  Arrival.cb_gains
+  Arrival.SSS
+  Arrival.phSSS
+  Arrival.cSSS
+  Arrival.shape_SSS
+  Arrival.block_SSS
+  Arrival.sss_arity
+  Arrival.sss_identity_conserves
+  Arrival.SxS
+  Arrival.phSxS
+  Arrival.cSxS
+  Arrival.shape_SxS
+  Arrival.block_SxS
+  Arrival.sxs_arity
+  Arrival.sxs_identity_conserves
+  Arrival.unsigned_cSxS
+  Arrival.cy_head
+  Arrival.cyd_head
+-- Second-argument law (SecondArg): the naive "frozen or absent" law for the second argument of a driver-headed arrival is FALSE with a closed first argument (y = S (S S), A1 = S: cex_run, cex_naive_fails; B2 carries the driver, cex_B2_signed; the twin x 1 stalls instead, cex_twin_stall).  Corrected law Law2 ("frozen, absent, or signed") as a hypothesis; law2_of_stop makes it a finite check on a stopped run (ok2_arrival); instances cex_law2, hitSS_law2.  KCert consequence, conditional on Law2 at the block start: law2_block, headSy2_wr_eq_rd (a slot in the second template argument of an S y [·]-driven phase, free of driver and Z, has wr = rd).
+#audit_clean
+  SecondArg.ap
+  SecondArg.startT
+  SecondArg.Law2
+  SecondArg.yc
+  SecondArg.Nc
+  SecondArg.B2c
+  SecondArg.cex_run
+  SecondArg.cex_B2_occ
+  SecondArg.cex_B2_ne
+  SecondArg.cex_B2_signed
+  SecondArg.cex_naive_fails
+  SecondArg.cex_twin_stall
+  SecondArg.ok2
+  SecondArg.ok2_arrival
+  SecondArg.law2_of_stop
+  SecondArg.cex_law2
+  SecondArg.hitSS_run
+  SecondArg.hitSS_law2
+  SecondArg.law2_block
+  SecondArg.headSy2_wr_eq_rd
