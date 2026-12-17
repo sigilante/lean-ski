@@ -566,6 +566,7 @@ import Ski.CrossItem
 import Ski.OrbitJordan
 import Ski.OrbitTimes
 import Ski.DriverValid
+import Ski.Conserve
 
 /-!
 # The audit manifest — build-enforced
@@ -18025,3 +18026,41 @@ open Ski.Audit
   DriverValid.ck2_block
   DriverValid.ck4_block
   DriverValid.c3_block
+
+-- Goal J bridge: Conserve (layer conservation wr = rd off the driver; Uncoupled ↔ Conserve for checked Visible certificates; the driver's twin at every phase and at every gain; the degree theorem under Conserve; HeadSy/HeadSS/Breed3 conserve; instances c15, c39, ofMulti c21 Visible and Conserve; the phantom neither)
+#audit_clean
+  Conserve.ConserveAt
+  Conserve.instDecConserveAt
+  Conserve.Conserve
+  Conserve.conserveAt_mod
+  Conserve.conserve_of_lt
+  Conserve.conserve_succ_iff
+  Conserve.uncoupled_of_conserve
+  Conserve.conserve_of_uncoupled
+  Conserve.conserve_iff
+  Conserve.conserve_of_noGenuine
+  Conserve.conserve_of_not_genuine
+  Conserve.driver_twin
+  Conserve.twin_at_gain
+  Conserve.degree_one_of_conserve
+  Conserve.nAt_per_of_conserve
+  Conserve.time_quadratic_of_conserve
+  Conserve.steps_second_diff_of_conserve
+  Conserve.degree_of_conserve
+  Conserve.conserve_of_headSy
+  Conserve.conserve_of_headSS
+  Conserve.conserve_of_breed3
+  Conserve.isApp
+  Conserve.nonDeg_iff
+  Conserve.instDecNonDeg
+  Conserve.visible_of_lt
+  Conserve.conserve15
+  Conserve.conserve39
+  Conserve.conserve21
+  Conserve.visible15
+  Conserve.visible39
+  Conserve.visible21
+  Conserve.instances_conserve
+  Conserve.phantom_not_visible
+  Conserve.phantom_not_conserve
+  Conserve.phantom_witness
