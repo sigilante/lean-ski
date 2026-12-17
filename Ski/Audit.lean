@@ -578,6 +578,7 @@ import Ski.SecondArg
 import Ski.GapB
 import Ski.InverseTable
 import Ski.Ledger
+import Ski.UntouchedSuffix
 
 /-!
 # The audit manifest — build-enforced
@@ -18678,3 +18679,48 @@ open Ski.Audit
   Ledger.occ39
   Ledger.occ21
   Ledger.phi_counters
+-- Untouched-suffix law for class W (UntouchedSuffix): along the run from y A1 N A2 R… the arguments split as a front of ≥ 2 items followed by the untouched rest items; the LAST front item carries x d (split_step, front_trun); a rest item is first touched only as the third argument, by the fusion S a b c → a c (b c) with b the previous last front item, signed (first_touch; every touched item, by the history clause of front_trun).  arrival_cases: at an arrival B2 is free of v (before any touch) or A2 was touched by a signed fusion.  rest_touched_block: in a passing class-W block a visible slot in the second item is touched before the block end.  Instances (kernel): cex_touch (SecondArg counterexample, B2 is the wrap), hit_touch (fusion = arrival), yy_run (two-argument y, arrival before the touch), c15_touch, c21_front/c21_arrival; unsigned_item/unsigned_stalls: "signed or bare" fails for items (x0-free wrap S x2), that run stalls.
+#audit_clean
+  UntouchedSuffix.Free
+  UntouchedSuffix.free_nil
+  UntouchedSuffix.free_cons
+  UntouchedSuffix.free_append
+  UntouchedSuffix.free_cons_head
+  UntouchedSuffix.free_cons_tail
+  UntouchedSuffix.free_append_left
+  UntouchedSuffix.free_append_right
+  UntouchedSuffix.free_targs
+  UntouchedSuffix.occ_app_false
+  UntouchedSuffix.drop_succ_eq
+  UntouchedSuffix.append_cons_ne_nil
+  UntouchedSuffix.Split
+  UntouchedSuffix.TouchAt
+  UntouchedSuffix.trun_one
+  UntouchedSuffix.split_step
+  UntouchedSuffix.first_touch
+  UntouchedSuffix.getD_of_drop
+  UntouchedSuffix.front_trun
+  UntouchedSuffix.split_start
+  UntouchedSuffix.free_start
+  UntouchedSuffix.start_step
+  UntouchedSuffix.touchAt_shift
+  UntouchedSuffix.front_start_run
+  UntouchedSuffix.arrival_cases
+  UntouchedSuffix.sr_free
+  UntouchedSuffix.rest_touched_block
+  UntouchedSuffix.Nc
+  UntouchedSuffix.cex_touch
+  UntouchedSuffix.cex_B2_is_wrap
+  UntouchedSuffix.hit_touch
+  UntouchedSuffix.yy
+  UntouchedSuffix.yyB2
+  UntouchedSuffix.yy_run
+  UntouchedSuffix.yy_B2
+  UntouchedSuffix.yy_stop
+  UntouchedSuffix.c15_touch
+  UntouchedSuffix.c21_front
+  UntouchedSuffix.c21_arrival
+  UntouchedSuffix.A1u
+  UntouchedSuffix.unsigned_run
+  UntouchedSuffix.unsigned_item
+  UntouchedSuffix.unsigned_stalls
