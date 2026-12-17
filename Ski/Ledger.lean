@@ -30,9 +30,9 @@ KILL TEST 1 (the twin pair under `I`): FAILS UNDER `I`, NOTHING DELETED.  `tg_st
 decidable form of `UnitLaw.twin_pair`, `twin_pair_S`); `twin_pair_fails_I`: the twin-pair law restated for `kstep`
 (`TwinPairK`) is false; `tg_I_ledger`: the witness has no `K`, `disc = dupl = 0`, every count unchanged
 (against `tg_K_ledger`: the `K` witness discards `y`).  The twin-pair law is about the FORMAT of the `S` step's
-output, not about what a run keeps.
+output, not about what a run keeps — and the refutation is cheap: ANY non-`S` step to a term without a twin pair refutes `TwinPairK` (even `I x0 → x0`).
 
-KILL TEST 2 (S41's five failing laws, `K` replaced by `I` in each witness, same `krun`):
+KILL TEST 2 (S41's five failing laws, `K` replaced by `I` in each witness, same head rules; `krun`, except law 4 which runs on `Fuel.iter` over `Term`):
 | law (S41 Thm "failures") | `K` witness | `I` analogue |
 | 1 no decrement (`NoDec.no_dec`) | fails (`KControl.dec_run_K`) | does not break it: `dec_run_I`, first argument
   `I`-headed, stuck after 6 steps; the law for all of `S + I` is OPEN |
@@ -425,7 +425,7 @@ theorem hasTwin_of_pair (c b : Tm) (R : List Tm) : ∀ pre : List Tm, hasTwin (p
   | [] => by simp [hasTwin]
   | p :: pre => hasTwin_cons p (hasTwin_of_pair c b R pre)
 
-/-- The twin-pair law (`UnitLaw.twin_pair`) in decidable form: after an `S` step some two adjacent items are
+/-- The twin-pair law (`UnitLaw.twin_pair`) in a Bool form implied by it (`hasTwin_of_pair`; the converse is not proved): after an `S` step some two adjacent items are
 `c`, `b c`. -/
 theorem twin_pair_S {t u : Tm} (hs : thdS t = true) (h : tstep t = some u) : hasTwin (targs u) = true := by
   obtain ⟨pre, c, b, R, e⟩ := UnitLaw.twin_pair hs h
@@ -569,7 +569,7 @@ theorem occ21 : cnt 1 ((ofMulti c21).frameStart ((ofMulti c21).ph 0)) = 1 ∧
     (ofMulti c21).nAt 0 1 = 2 ∧ (ofMulti c21).nAt 1 1 = 2 ∧ (ofMulti c21).nAt 2 1 = 3 ∧ (ofMulti c21).nAt 3 1 = 3 ∧
     (ofMulti c21).nAt 4 1 = 4 ∧ c21.drift = 1 := by decide
 
-/-- The Heisenberg images: `Φ c15m = (1, 12, 25)`, `Φ c21 = (1, 8, 16)` (this module's `Ex21.c21`;
+/-- The Heisenberg images: `Φ c15m = (1, 12, 25)`, `Φ c21 = (1, 8, 16)` (`MultiCounter.Ex21.c21`;
 `OrbitHeis.phi_c21` gives `(1, 16, 37)` for `MultiCert.c21`).  In each, `x = 1`: one layer per cycle. -/
 theorem phi_counters : OrbitHeis.Phi c15m = ⟨1, 12, 25⟩ ∧ OrbitHeis.Phi c21 = ⟨1, 8, 16⟩ := by decide +kernel
 
