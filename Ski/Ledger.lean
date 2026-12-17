@@ -43,8 +43,8 @@ KILL TEST 2 (S41's five failing laws, `K` replaced by `I` in each witness, same 
   `exit_I`, `exit_I_head`, `exit_I_parallel` (same head for every `X`, `β`); the law for all of `S + I` is OPEN |
 | 5 baton (`OrbitNestS.baton_law`) | fails (`KControl.baton_law_fails_K`) | does not break it: `batonI_run`, the
   frame end is never reached (stuck at `g' Y (Y (g' Y)) P`); the law for all of `S + I` is OPEN |
-Three-way split, as far as decided: law 2 survives `I` and not `K` (a law about deletion); law 3 fails under `I`
-(not a law about deletion); laws 1, 4, 5 undecided for `S + I` beyond their witnesses.
+Three-way split, as far as decided: law 2 survives `I` and not `K`; law 3 fails under `I`
+(the refutation is cheap and cannot classify the law: any non-`S` step to a twin-free term does it; the K witness is equally cheap); laws 1, 4, 5 undecided for `S + I` beyond their witnesses.
 
 KILL TEST 3 (counters against occurrence counts; `occ15`, `occ39`, `occ21`, `phi_counters`): "counters are
 occurrence counts" is FALSE.  The counters of `c15`, `c39`, `ofMulti c21` grow by one LAYER per cycle

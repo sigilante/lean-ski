@@ -6,7 +6,7 @@ open Term
 # UntouchedSuffix: the front of a class-W run, its signed last item, and the first touch of a rest item
 
 SETTING (class W, `Arrival`).  The open head run (`StallLaw.trun`, `S` rule only) from `S y (x d) A1 A2 R…`
-with `y` and `A1` free of the slot variable `v` and of `x d`.  After one step the term is `y A1 N A2 R…` with
+with `y` and `A1` free of the slot variable `v` (freedom from `x d` is NOT needed).  After one step the term is `y A1 N A2 R…` with
 `N = x d A1` the driver node.  Call the template items `A2 :: R` the REST.  At any later time the arguments of
 the term split as a FRONT `G ++ [b]` followed by the UNTOUCHED suffix `(A2 :: R).drop n`: the rest items from
 the `n`-th on are still there, unchanged, in order (`Front`).
@@ -24,7 +24,7 @@ carries `x d` (`first_touch`; the history clause of `front_trun` records this fo
 CONSEQUENCES.  `arrival_cases`: at every arrival `x d A1' B2 R'…` of the run from `S y (x d) A1 A2 R…`, either
 `B2` is free of `v` (and the untouched rest `A2 :: R` is a suffix of the arguments: the arrival came BEFORE any
 touch), or `A2` was touched at an earlier step `s` by a fusion whose wrapper carries `x d`.  So `SecondArg.Law2`
-can fail only after the touch, through an `x d`-free compound at position 2.  `rest_touched_block`: in a phase
+can fail only after the touch, through an `x d`-free item at position 2 (prose reduction, not mechanized).  `rest_touched_block`: in a phase
 of a `KCert` that passes its block test, with template `x drv a1 a2 rest…`, driver context `u ↦ S y u`, a
 non-degenerate slot `j ≠ drv` occurring in `a2` and in neither `y` nor `a1`, the read item `A2 = subst sr a2` IS
 touched before the block end (the written item at position 2 carries `x j`, so the end is not before the touch),
@@ -41,7 +41,7 @@ settled here, by hand or otherwise: no counterexample to `Law2` was built (none 
 INSTANCES (kernel).  The `SecondArg` counterexample `y = S (S S)`, `A1 = S` (front `[S N, N (S N)]` at the
 fusion, wrapper `N (S N)` signed, `B2 = N (S N) x2` IS the wrap); the Z-absorber hit `y = S S` (the fusion is
 the arrival, `B2 = A2` frozen); `y = S (S S) (S S)` (two arguments; arrival at step 6 before any touch, `B2 =
-S (S S S) N` signed and free of `x 2`); `c15`'s block (`y = S`: fusion at step 2 by `b = N`); `c21`'s phase 0
+S (S S S) N` signed and free of `x 2`); `c15`'s block (`y = S`: fusion at step 1 (`TouchAt … 1`) by `b = N`); `c21`'s phase 0
 (`y = S (S S S)`: arrival at step 4 with `Z` untouched).
 
 NOT CLAIMED.  Nothing about `Law2` in general, about conservation of any rest slot, about census classes or
