@@ -575,6 +575,7 @@ import Ski.DriverSig
 import Ski.ZAbsorber
 import Ski.Arrival
 import Ski.SecondArg
+import Ski.GapB
 
 /-!
 # The audit manifest — build-enforced
@@ -18483,3 +18484,63 @@ open Ski.Audit
   SecondArg.hitSS_law2
   SecondArg.law2_block
   SecondArg.headSy2_wr_eq_rd
+-- Gap B search (GapB): the authorized bounded search for the class-H Gap B shape (a layered self-loop at one non-Z position and an identity at another) over one-hole driver contexts with ≤ 9 leaves, templates x0 y1..yr with r ∈ {3,4}, fuel 40: 0 hits (bounded negative; 23 contexts undecided at fuel 40).  In the kernel: the search program (ST, allD, run; allD_count = 17577), the criteria on real terms (SelfLoop, Identity, GapBEnd, GapBShape), the kernel slices with the REAL trun (no_hit_le5/no_hit_le7, agree_le5/agree_le7: 99 and 1275 contexts), five instructive contexts with their generic ends by trun and ¬ GapBShape (cB the control, D_oL, D_Go, D_II, D_ooI).
+#audit_clean
+  GapB.ST
+  GapB.sz
+  GapB.mk
+  GapB.toTm
+  GapB.spineAux
+  GapB.tbl
+  GapB.htbl
+  GapB.allD
+  GapB.allD_count
+  GapB.Res
+  GapB.sizeBound
+  GapB.go
+  GapB.ys
+  GapB.run
+  GapB.vars
+  GapB.Cls
+  GapB.cls
+  GapB.isSelf
+  GapB.hitST
+  GapB.onlyVar
+  GapB.SelfLoop
+  GapB.Identity
+  GapB.GapBEnd
+  GapB.GapBShape
+  GapB.stopTm
+  GapB.hitTm
+  GapB.agree
+  GapB.allD5_count
+  GapB.no_hit_le5
+  GapB.agree_le5
+  GapB.allD7_count
+  GapB.no_hit_le7
+  GapB.agree_le7
+  GapB.arrival_unique
+  GapB.not_gapB_of_shape
+  GapB.cB
+  GapB.D_oL
+  GapB.D_Go
+  GapB.D_II
+  GapB.D_ooI
+  GapB.shape_cB3
+  GapB.shape_oL
+  GapB.shape_Go
+  GapB.shape_II
+  GapB.shape_ooI
+  GapB.cB_cls
+  GapB.oL_cls
+  GapB.Go_not_Ly
+  GapB.Go_cls
+  GapB.II_cls
+  GapB.ooI_cls
+  GapB.cB_not_gapB
+  GapB.oL_not_gapB
+  GapB.Go_not_gapB
+  GapB.II_not_gapB
+  GapB.ooI_not_gapB
+  GapB.cB_hitST
+  GapB.cB_hitTm
