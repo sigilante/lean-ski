@@ -30,12 +30,12 @@ check (`ok2` at every time `≤ N`); so it is decidable on any given block.  Ins
 `Law2` (through the signed disjunct: `cex_law2`); the Z-absorber conserving hit `y = S S` (`hitSS_law2`, frozen).
 
 THE `KCert` CONSEQUENCE (`headSy2_wr_eq_rd`, proved).  For a phase that passes its tests, with template
-`x drv a1 a2 rest…`, driver context acting as `u ↦ S y u` (`y` free of the driver), a slot `j ≠ drv` with a
+`x drv a1 a2 rest…`, driver context acting as `u ↦ S y u` (`y` closed, forced by the `fill` hypothesis), a slot `j ≠ drv` with a
 non-degenerate context that occurs in `a2`, `a2` free of the driver variable and of `Z = x k`: if `Law2` holds at
 the block start (for `v = j`, the substituted items), then `wrAt j = rdAt j`.  The absent disjunct is excluded
 because the written form `itrT (cx j) (x j) (wr j)` carries `x j` (`occ_itrT`); the signed disjunct because
 `subst sw a2` carries the driver only through `a2` or `Z`; the frozen disjunct gives `sw j = sr j` and `itrT_inj`.
-So the whole content of a second-argument conservation law is `Law2` at the block start, and the module says
+CAVEAT (reduction equivalent to the target): at block level the only arrival is `blockEnd`, so under the other hypotheses `Law2` at the block start is EQUIVALENT to `subst sw a2 = subst sr a2`; the theorem carries weight only once `Law2` is proved in general (every closed `y`, every `A1 A2 R`), which it is not.  The module says
 exactly what remains to prove.
 
 WHAT REMAINS (the obstacle).  `Law2` in general.  The natural invariant ("no `x d`-free compound carrying `v`
@@ -45,7 +45,7 @@ the step as stated: a step `S i1 i2 i3` with `i2` carrying `N` and `i3` a `v`-co
 exposure of that wrap is an arrival with `B2 = i3`.  Whether a front such as `[S N A1, b]` or
 `[S (S (S S) N), b]` can stand at the moment `A2` is first read (for some closed `y`) was not settled by hand;
 the search found none for `y ≤ 9` leaves with a variable-headed `A1`.  Not covered: slots at argument 3 and
-beyond, `y` with variables, drivers not at the head of the template, `a2` mentioning `Z` or the driver.
+beyond, drivers not at the head of the template, `a2` mentioning `Z` or the driver (`y` with variables is excluded by the `fill` hypothesis itself).
 
 NOT CLAIMED.  No conservation law is proved unconditionally; `headSy2_wr_eq_rd` is conditional on `Law2` at the
 block start.  Nothing about any census class, universality, or Goal J's theorem.
