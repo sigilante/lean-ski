@@ -14,7 +14,7 @@ This module names the right-hand side and proves the equivalence under `Visible`
 DEFINITIONS (namespace `Conserve`, `c : KCert`).
 * `ConserveAt c i := ∀ j, j < k → j ≠ (ph i).drv → (ph i).wrAt j = (ph i).rdAt j`: the block of phase `i` writes
   back every non-driver slot with exactly as many layers as it read (LAYER CONSERVATION).
-* `Conserve c := ∀ i, ConserveAt c i`.  Both are decidable on the data (`conserve_of_lt`: decided on `i < len`).
+* `Conserve c := ∀ i, ConserveAt c i`.  `ConserveAt` is decidable; `Conserve` follows from `ConserveAt` on `i < len` (`conserve_of_lt`, given `0 < len`).
 
 INDEX CONVENTION.  `CoupledAt i j` and `Uncoupled` speak of the BLOCK of phase `i + 1` (`wgt i j = wr' j - rd' j`
 with `wr' = (ph (i + 1)).wrAt`): phase `i`'s update of the counter vector is read off the next block.  `ConserveAt`
@@ -50,7 +50,7 @@ PROVED (axioms `propext`, `Quot.sound` only).
   (`phantom_not_visible`: slot 2 occurs in no template) and NOT `Conserve` (`phantom_not_conserve`: `wr 2 = 1`,
   `rd 2 = 0`), while it is checked: `conserve_iff` needs `Visible`, and the phantom is the witness.
 
-OPEN (Goal J's target, restated).  `Conserve c` for EVERY checked `Visible` `KCert` on a pure-S term.  By
+OPEN (Goal J's target, restated).  `Conserve c` for EVERY checked `Visible` `KCert` (a pure-S restriction on `t` would be an explicit extra hypothesis; `check` imposes none).  By
 `conserve_iff` this is exactly `Uncoupled` for such certificates, hence class two for all of them.  Nothing here
 proves it; the three conserving classes are those of `OrbitCouple`, and the three instances conserve by
 computation.  The route sketched in Goal J (junk is unread, cross items are junk, a read of a copy is a copy) is
@@ -209,12 +209,12 @@ theorem degree_of_conserve {t : Term} (hc : check c t = true) (hco : Conserve c)
 
 /-! ## The conserving classes of `OrbitCouple` -/
 
-/-- A `HeadSy` certificate with every phase passing its tests conserves layers on its visible slots
+/-- A `HeadSy` certificate with every phase passing its tests conserves layers (under `Visible`)
 (`OrbitCouple.headSyAt_wr_eq_rd`). -/
 theorem conserve_of_headSy (h : ∀ i, c.PhaseOk i) (hv : c.Visible) (hH : HeadSy c) : Conserve c :=
   fun i j hj hd => headSyAt_wr_eq_rd c i (h i) (hH i) j hj hd (hv i j hj).1 (hv i j hj).2
 
-/-- A `HeadSS` certificate with every phase passing its tests conserves layers on its visible slots
+/-- A `HeadSS` certificate with every phase passing its tests conserves layers (under `Visible`)
 (`OrbitCouple.headSSAt_wr_eq_rd`). -/
 theorem conserve_of_headSS (h : ∀ i, c.PhaseOk i) (hv : c.Visible) (hH : HeadSS c) : Conserve c :=
   fun i j hj hd => headSSAt_wr_eq_rd c i (h i) (hH i) j hj hd (hv i j hj).1 (hv i j hj).2
