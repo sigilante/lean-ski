@@ -572,6 +572,7 @@ import Ski.CoupledDesign
 import Ski.GainTwin
 import Ski.ClassTwoK
 import Ski.DriverSig
+import Ski.Arrival
 
 /-!
 # The audit manifest — build-enforced
@@ -18334,3 +18335,73 @@ open Ski.Audit
   DriverSig.signed3
   DriverSig.unsigned_cb
   DriverSig.cb_witness
+
+-- Goal J, arrival split (templates headed by the driver): a passing block has no step (class F) or ends with S (x d A1..Am) b c R -> x d A1..Am c (b c) R; class F mentions no visible slot, so in a checked Visible certificate every driver-headed phase has a step and head-position driver holes are dead; class H (block fixed by the driver context, generic run arrives at x 0): position map, identity positions conserve, survivors, bare positions read as wr-rd layers; class W (arity >= 1): Good carried through substitution, frozen prefix, slots in the prefix conserve per slot; instances c15/c39 (W, arity 2), c21 (W, arity 1), cb (H, layered), SSS[.] and S[.]S (H, identity), CY/CYd (F).
+#audit_clean
+  Arrival.getD_append_left
+  Arrival.getD_mem
+  Arrival.xs_getD
+  Arrival.mem_xs
+  Arrival.map_append_eq_map
+  Arrival.occ_of_mem_targs
+  Arrival.occ_ton_of_mem
+  Arrival.occ_fill_x
+  Arrival.occ_gen_le
+  Arrival.blockEnd_eq
+  Arrival.blockStart_eq'
+  Arrival.arity
+  Arrival.arityAt
+  Arrival.arrival_split
+  Arrival.arityAt_eq
+  Arrival.shift_trace
+  Arrival.targs_fill_ne_nil
+  Arrival.F_no_slot
+  Arrival.blockLen_pos_of_check
+  Arrival.F_of_head_hole
+  Arrival.head_hole_dead
+  Arrival.xs_length
+  Arrival.itrT_add
+  Arrival.end_items_eq
+  Arrival.items_le_u
+  Arrival.position_eq
+  Arrival.identity_conserves
+  Arrival.survivor
+  Arrival.bare_position_layers
+  Arrival.good_subst
+  Arrival.good_prefix_eq
+  Arrival.good_head_prefix
+  Arrival.le_of_trun_some
+  Arrival.good_end
+  Arrival.prefix_frozen
+  Arrival.prefix_conserves
+  Arrival.goodB
+  Arrival.good_of_goodB
+  Arrival.goodAt
+  Arrival.prefix_conserves_of_goodAt
+  Arrival.conserveAt_of_prefix
+  Arrival.c15_arity
+  Arrival.c15_goodAt
+  Arrival.c15_prefix_conserves
+  Arrival.c39_arity
+  Arrival.c21A_arity
+  Arrival.c21B_arity
+  Arrival.c21_goodAt
+  Arrival.cb_arity
+  Arrival.cb_layered
+  Arrival.cb_gains
+  Arrival.SSS
+  Arrival.phSSS
+  Arrival.cSSS
+  Arrival.shape_SSS
+  Arrival.block_SSS
+  Arrival.sss_arity
+  Arrival.sss_identity_conserves
+  Arrival.SxS
+  Arrival.phSxS
+  Arrival.cSxS
+  Arrival.shape_SxS
+  Arrival.block_SxS
+  Arrival.sxs_arity
+  Arrival.sxs_identity_conserves
+  Arrival.cy_head
+  Arrival.cyd_head
