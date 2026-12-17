@@ -2,7 +2,7 @@ import Ski.FrontHeight
 open Term
 
 /-!
-# JunkUnread: the reader consumes the template in order; what is buried is not read (Goal J, lemma 1)
+# JunkUnread: the reader consumes the template in order; what is buried is carried whole until exposed (Goal J, lemma 1 is NOT established in its run-level form)
 
 Setting: the reader machine of `Ski/FrontHeight.lean` for the head run of `ton D items` (`St`, `rstep`, `rrun`,
 `start`, `run_tm`).  A state `⟨hd, front, r⟩` denotes `ton hd (front ++ items.drop r)`; `L = |front|` is the
@@ -30,18 +30,18 @@ PROVED (over an arbitrary start; nothing about certificates).
    template item `items[k]` with `k < r`, an argument (`targs`) of a built term, or a wrap `b ⋆ c` of two built
    terms.  `front_built`: along the run from `start D`, every front item is `Built D items s.r`, and the head is
    `thd` of a built term.  `built_occ`, `known_of_built`: this implies `FrontHeight.Known` (so `front_known` is
-   recovered).  The read index bound `k < s.r` is exact: `unread_absent`: a variable that occurs in no template
+   recovered).  The read index bound `k < s.r` is sufficient (tightness not proved): `unread_absent`: a variable that occurs in no template
    item of index `< s.r` and not in `D` occurs nowhere in the head or the front (the unread template items,
    `items.drop s.r`, stand behind the front untouched, `St.tm`).
 
-5. JUNK IS UNREAD (the stack law).  A step inspects only the first item `a` (`head_source`: the new head is
+5. BURIED ITEMS ARE CARRIED WHOLE UNTIL EXPOSED (the stack law; not "never read": `C6_exposed` shows a buried item exposed, then copied and wrapped).  A step inspects only the first item `a` (`head_source`: the new head is
    `thd a`, with `a` the first front item, or `items[r]` when `L = 0`); the items `b`, `c` are moved whole (wrapped,
    copied), and the items at positions `≥ 3` are untouched (`deep_untouched`).  `buried_step`: if the front is
    `G ++ F` with `|G| ≥ 3`, a step reads nothing, takes its head from `G[0]`, and leaves `F` as the suffix of the
    new front under some `G'` with `|G'| + 1 = |G| + |targs G[0]|`.  `buried_run`: along a run from such a state,
    either `F` is a suffix of the front at every time, under at least three items, and nothing is read; or at some
    time `m ≤ n` the front is `G_m ++ F` with `|G_m| ≤ 2` ("`F` is exposed") and nothing was read before `m`.
-   So an item of the front at depth `≥ 3` is neither read, unfolded, wrapped nor copied until the stack above it
+   So an item of the front at index `≥ 3` ("depth" below means the 0-based front index) is neither read, unfolded, wrapped nor copied until the stack above it
    has been consumed down to two items.  `item_source`: every item of the new front is an old front item, a
    template item read at this step, an argument of the first item, or the wrap of the step.
 
@@ -525,7 +525,7 @@ bare copy `c` stands at index `|targs a|` of the argument list and the wrap `b �
 (`OrbitImage.CBlock`, `S (S g') S Y Z → S g' Y (S Y) Z → g' (S Y) (Y (S Y)) Z`, `g' = x 0`, `Y = x 1`, `Z = x 2`):
 `cnt 1` goes `1 → 2 → 3`, `gain 1 2 = 2`, and the gained layer `S Y` (index 0) stands immediately before the junk
 `Y (S Y)` (index 1).  `two_in_c`: a `c` with two occurrences gains two in one step (`S S S (x1 x1)`), so the
-weaker bound "count ≤ count + number of duplicating steps" is false as stated; `cnt_run` is the sharp form.
+bound "count ≤ count + number of duplicating steps" is false; `cnt_run` is the exact form.
 
 NOT PROVED.  No positional tracking across several steps (where the copies of `c` go later); the exact identity
 `cnt_run` is the multi-step content.
