@@ -18,7 +18,7 @@ context has a hole), which gives `up_inj`, `sh_inj`, `shN_inj`.  Equivalence of 
 
 THE GAUGED CERTIFICATE (generic).  `gauge c s`: phase `i < len` shifted `s i` times, `n0` lowered by `s 0`;
 `off c s i = s (i % len)`.  Hypotheses: `0 < len`, `Slack c s` (`cY (i+1) + off (i+1) ≤ yb i + off i`: the
-gauged list still passes its slack test; NECESSARY, since `nxt` uses truncated subtraction), `s 0 ≤ n0`.
+gauged list still passes its slack test; necessary for the gauged certificate to pass — it is its slack test — and sufficient for the label identity under the truncated `nxt`), `s 0 ≤ n0`.
 * `frame_shN`, `rc_shN`: the frame test survives any shifts (`MultiCounter.trun_subst`), the block test does not
   see them.  `phaseOk_gauge`, `check_gauge`: passing is preserved (for passing `c`).
 * `steps_gauge` (same cut points, every `r`), `nAt_gauge` (`nAt' r + off r = nAt r`: only labels move),
