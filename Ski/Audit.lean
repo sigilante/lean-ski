@@ -19079,6 +19079,8 @@ open Ski.Audit
   LetterCell.cell1
   LetterCell.cell
   LetterCell.cell_unread
+  LetterCell.iter_of_trun
+  LetterCell.cell_clause
   LetterCell.pureS
   LetterCell.d_pureS
   LetterCell.seed_first

@@ -114,4 +114,35 @@ theorem seed_second : ∃ u, trun 5 (ton (.app (.app .S (.app .S .S)) (.app .S .
     thd u = v 1 ∧ (targs u).head? ≠ some (v 2) ∧ (targs u).getLast? = some (v 2) :=
   ⟨_, rfl, rfl, by decide +kernel, rfl⟩
 
+
+/-! ### The cell stated against `ReadBranchReturn`'s step clause
+
+`ReadBranchReturn.Spec.step_clause` runs `iter step n` on the state `ton u (t :: J)` (program `u`, tape `t`,
+tail `J`) and asks for `ton u' (t' :: jk ++ J)` with `n u' t' jk` fixed before `J`.  `iter_of_trun` bridges the
+S-only head run `trun` to `iter tstep`; `cell_clause` states the cell in exactly that form, with program
+`u = d a ⋆ C0 ⋆ C1`, tape `t = R`, result program `u' = C_a`, result tape `t' = R`.  This is the clause's FORM
+only: no `Spec` instance (no `Rep`, `Prog`, cyclic-tag data) is built, and the letter sits on the program side
+(the tape `R` is not read); `TapeCell` proves that a tape storing its rest as `X R` cannot do the same. -/
+
+/-- A successful S-only head run is an `iter tstep` run. -/
+theorem iter_of_trun : ∀ (m : Nat) {t u : Tm}, trun m t = some u → ReadBranchReturn.iter tstep m t = some u
+  | 0, t, u, h => by simpa [trun, ReadBranchReturn.iter] using h
+  | m + 1, t, u, h => by
+    unfold trun at h
+    split at h
+    · cases hs : tstep t with
+      | none => rw [hs] at h; exact absurd h (by simp)
+      | some t' =>
+        rw [hs] at h
+        show (tstep t).bind (ReadBranchReturn.iter tstep m) = some u
+        rw [hs]; exact iter_of_trun m h
+    · exact absurd h (by simp)
+
+/-- **The cell in the step clause's form** (`∃ n u' t' jk, ∀ J, iter tstep n (ton u (t :: J)) = …`). -/
+theorem cell_clause (a : Bool) (C0 C1 R : Tm) :
+    ∃ m u' t' jk', ∀ J : List Tm,
+      ReadBranchReturn.iter tstep m (ton (Tm.app (Tm.app (d a) C0) C1) (R :: J)) =
+        some (ton u' (t' :: (jk' ++ J))) ∧ u' = ch C0 C1 a ∧ t' = R :=
+  ⟨n a, ch C0 C1 a, R, jk C0 C1 R a, fun J =>
+    ⟨iter_of_trun (n a) (by simpa [ton] using cell a C0 C1 R J), rfl, rfl⟩⟩
 end LetterCell
