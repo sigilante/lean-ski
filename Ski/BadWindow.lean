@@ -22,13 +22,13 @@ argument that can stand after a signed item is `q c`, and it is unsigned only if
 * `arrival_or_leak`: every arrival `x d A1' B2 R'…` has `B2` signed or `B2 ∈ A2 :: R` (literally), or a leak
   window came earlier.
 * `law2_of_noLeak`: with the items of `R` free of `x v`, `SecondArg.Law2` holds unless the run passes a leak.
-* `bad_needs_leak`: every bad window (at position 0 or 1) is preceded by a leak window.
+* `bad_needs_leak`: every bad window (at position 0 or 1; R free of `x v`) is preceded by a leak window. A leak is SUFFICIENT, not necessary, for losing `Tidy` (`q ⋆ c` may itself be free).
 This replaces the obstacle of the `LawTwo` header: a signed item holding a bare `N`, torn at the head, puts its
 pieces next to the item standing third, and `Tidy` says that item is signed or free, never a new compound.
-`leak_sharp` (a hand-made term, not a run): a leak window `S (S N) A2 A2` IS followed by a bad window.
+`leak_sharp` (a hand-made term, not a run): a leak window `S (S N) A2 A2` (the `Leak` fact is in the statement; tidiness was checked in review scratch) IS followed by a bad window.
 
 THE CLASS `y = S (S S)` (proved).  `ySS_touch`: for every `A1`, four steps give `A1 N A2 W R…` with
-`W = N (A1 N) A2`; the only bare copy of `N` is the last argument of the head item `A1 N`.  `law2_ySS_S`,
+`W = N (A1 N) A2`; the only bare `N` not inside a signed item is the last argument of the head item `A1 N`.  `law2_ySS_S`,
 `law2_ySS_Sf`: `Law2` for `A1 = S` and for `A1 = S f` (any `f` free of `x d`; every `v`).  For `A1` with two or
 more arguments the run from `A1 N A2 W R…` is as general as the original problem (the head item `A1` is free),
 and only the leak law applies.
@@ -37,10 +37,10 @@ DESIGNS TRIED (kernel, `d = 0`, `A2 = x 2`, `R = [x 3]`; each hand-designed, eig
 `A1 = S (S S) S` (D1: arrival, `B2` signed), `S (S S) (S S)` (D2: stall at `x 2`), `S (S (S S)) S` (D3:
 signed), `S (S S) (S (S S))` (D4: `B2 = A2` frozen), `S (S S S) S` (D5: signed); `A1 = S (S S) S` with
 `y = S (S S) (S S)` (D6), `S (S (S S))` (D7), `S (S S) S` (D8, step 18): all signed.  What defeats them is
-`Tidy`: none of the eight runs passes a leak window (`designs_no_leak`, checked to the last term), so by
-`bad_needs_leak` none reaches a bad window.
+`Tidy`: none of the eight runs passes a leak window (`designs_no_leak`, checked to the last term; D1, D2 stop by `d*_fate`, D3–D8 stop because their head is `x 0`), so (for `v ≠ 3`, since `R = [x 3]`) by
+`bad_needs_leak` none reaches a bad window (prose, not a theorem).
 
-WHAT REMAINS (precisely).  Whether a run from `startT` can reach a LEAK window `S p q c` with `p` signed and
+WHAT REMAINS (precisely: proving that no run reaches a leak SUFFICES for `Law2` by `law2_of_noLeak`; reaching a leak does not by itself refute `Law2`).  Whether a run from `startT` can reach a LEAK window `S p q c` with `p` signed and
 `q`, `c ∈ A2 :: R`.  Hand analysis (prose, not mechanized): before `A2` is touched a leak needs a front item
 literally equal to `A2` or to an item of `R` (an `R` item stands third only after `A2` is touched); after the first touch the item before each untouched `R`
 item is signed (the touch wrap `W` and its wraps), so a leak through an `R` item needs an item whose spine ends
@@ -272,7 +272,7 @@ theorem trun_cons_step {f f' : Tm} (hs : thdS f = true) (h : tstep f = some f') 
   rw [Nat.add_comm, trun_add n 1, trun_one, thdS_ton, hs, if_pos rfl, tstep_ton h R, Option.bind_some]
 
 /-- **The touch for `y = S (S S)`**, for every `A1`: four steps give `A1 N A2 W R…` with `N = x d A1` and
-`W = N (A1 N) A2`; the only bare copy of `N` is the last argument of the head item `A1 N`. -/
+`W = N (A1 N) A2`; the only bare `N` not inside a signed item is the last argument of the head item `A1 N`. -/
 theorem ySS_touch (d : Nat) (A1 A2 : Tm) (R : List Tm) :
     trun 4 (startT d ySS A1 A2 R) =
       some (ton (A1 ⋆ (.x d ⋆ A1)) (A2 :: (.x d ⋆ A1 ⋆ (A1 ⋆ (.x d ⋆ A1)) ⋆ A2) :: R)) := by
@@ -405,11 +405,12 @@ theorem designs_no_leak : noLeak 8 (run0 ySS A1a) && noLeak 9 (run0 ySS A1b) && 
   decide +kernel
 
 /-- **The leak is sharp** (a hand-made term, not a run from `startT`): `S (S N) A2 A2` (`N = x 0 S`, `A2 = x 2`)
-is tidy and is itself a leak window (`p = S N` signed, `q = c = A2`); one step later the window
+is itself a leak window for `F = [x 2, x 3]` (`p = S N` signed, `q = c = A2`; the `Leak` conjunct below), and it is tidy (checked in the review scratch, not stated here); one step later the window
 `S N A2 (A2 A2)` is BAD: `c = A2 A2` is free of `x 0`, carries `x 2`, and is not `A2`. -/
 theorem leak_sharp : trun 1 (.S ⋆ (.S ⋆ (.x 0 ⋆ .S)) ⋆ .x 2 ⋆ .x 2) =
     some (ton .S [.x 0 ⋆ .S, .x 2, .x 2 ⋆ .x 2]) ∧
-    LawTwo.BadWin 0 2 .S (.x 2) (.x 0 ⋆ .S) (.x 2) (.x 2 ⋆ .x 2) := by
-  refine ⟨by decide +kernel, Or.inl rfl, by decide, by decide, by decide⟩
+    LawTwo.BadWin 0 2 .S (.x 2) (.x 0 ⋆ .S) (.x 2) (.x 2 ⋆ .x 2) ∧
+    Leak 0 [.x 2, .x 3] (.S ⋆ (.x 0 ⋆ .S)) (.x 2) (.x 2) := by
+  refine ⟨by decide +kernel, ⟨Or.inl rfl, by decide, by decide, by decide⟩, by decide⟩
 
 end BadWindow
