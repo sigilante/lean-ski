@@ -17,9 +17,9 @@ PROVED.
 * `tag_before_k1_obstructed`: hence, for every closed pure-`S` letter `x` whose read 1 stops at an `R`-headed
   term, the second read after a tag `T` not headed by `k1` (e.g. the `K0`-tag of `read_S`) stops at an `R`-headed
   term (the unique stopping term, `stop_unique`) whose slot-3 item is NOT headed by `k1`: `K1`, which stands
-  behind the tag, is never reached.  So in the layout with tags inserted before `k1`, no letter can tag `k1` on
-  a read that follows a `k0`-tag: the word "0 then 1" cannot be read.  This is a law over ALL closed letters
-  (genericity + `OrbitCouple.trun_ton`), not a search.
+  behind the tag, is never reached (it lies in the hidden rest, by `second_read`).  So in the layout with tags inserted before `k1`, no such letter can tag `k1` on
+  a read that follows a `k0`-tag, where a read means: the run stops `R`-headed with at least 4 arguments and the tag at slot 3.  Under that definition the word "0 then 1" cannot be read.  This is a law over all closed letters whose generic read 1 stops `R`-headed with at least 4 arguments
+  (genericity + `OrbitCouple.trun_ton`), not a search; letters whose read 1 diverges or stops at a `k0`/`k1`/short `S` head are not stated here.
 NOT PROVED / OPEN.
 * Tags AFTER `K1` (slot 4, state `(c, K0, c, K1)` restored, older tags behind): no letter is known for either
   value.  The authorized search (letters ≤ 6 leaves, fuel 40) found none; hand analysis (notes) shows that any

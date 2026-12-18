@@ -19558,7 +19558,7 @@ open Ski.Audit
   Alternation.chain_layout_k1_dead
   Alternation.rfirst_C1_dead
 
--- Interleave (Goal O, part 2): layout (c, k0, c, k1), c = S S. Letter S tags K0 at slot 3, before K1 (read_S, word_SS); genericity: for EVERY closed letter the read after a slot-3 tag not headed by k1 never reaches K1, so no k1-tag (second_read, tag_before_k1_obstructed). Tags after K1: open.
+-- Interleave (Goal O, part 2): layout (c, k0, c, k1), c = S S. Letter S tags K0 at slot 3, before K1 (read_S, word_SS); genericity: for every closed letter whose generic read stops R-headed (at least 4 args), the read after a slot-3 tag not headed by k1 never reaches K1, so no k1-tag (second_read, tag_before_k1_obstructed). Tags after K1: open.
 #audit_clean
   Interleave.c
   Interleave.rd
