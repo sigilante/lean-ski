@@ -583,6 +583,7 @@ import Ski.LawTwo
 import Ski.NonDriverHead
 import Ski.BadWindow
 import Ski.LeakReach
+import Ski.RestTidy
 
 /-!
 # The audit manifest — build-enforced
@@ -18887,3 +18888,37 @@ open Ski.Audit
   LeakReach.leakA2_after_touch
   LeakReach.leak_pred
   LeakReach.two_front_birth
+
+-- RestTidy (Goal J residue (b), rest positions >= 3): Tidy constrains every argument after A1' at an arrival (arrival_at_or_leak); LawAt at every m unless a leak (lawAt_of_noLeak, law2_and_lawAt_of_noLeak); KCert corollary headSy_i_noLeak; the unrolled run of an S-headed template split into template prefix + generic run of D (unrolled_split, splitEnd, position_map_split, identity_of_split); no bare driver arrival inside an S-headed block (unrolled_arrival_invalid, shape_no_arrival); instances c00/c01/c04.
+#audit_clean
+  RestTidy.tidy_after
+  RestTidy.tidy_arrival_at
+  RestTidy.arrival_at_or_leak
+  RestTidy.lawAt_of_noLeak
+  RestTidy.law2_and_lawAt_of_noLeak
+  RestTidy.mem_getD
+  RestTidy.headSy_i_noLeak
+  RestTidy.unrolled_split
+  RestTidy.unrolled_arrival_invalid
+  RestTidy.shape_no_arrival
+  RestTidy.splitEnd
+  RestTidy.unrolled_of_splitEnd
+  RestTidy.position_map_split
+  RestTidy.identity_of_split
+  RestTidy.pushOf
+  RestTidy.c00_split
+  RestTidy.c01K
+  RestTidy.ph01
+  RestTidy.π01
+  RestTidy.P01
+  RestTidy.c01_split
+  RestTidy.c04K
+  RestTidy.ph04
+  RestTidy.P04
+  RestTidy.c04_split
+  RestTidy.c01_top_S
+  RestTidy.c04_top_S
+  RestTidy.c01_block
+  RestTidy.c04_block
+  RestTidy.c01_identity
+  RestTidy.c04_identity

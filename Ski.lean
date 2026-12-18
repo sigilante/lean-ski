@@ -420,6 +420,7 @@ import Ski.LawTwo
 import Ski.NonDriverHead
 import Ski.BadWindow
 import Ski.LeakReach
+import Ski.RestTidy
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
