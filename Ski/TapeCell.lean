@@ -10,18 +10,20 @@ THE QUESTION.  A closed pure-`S` `X_a` with `X_a R C0 C1 J… ↠ C_a R jk J…`
 either letter, in the question's layout AND in the program-first layout `P C0 C1 (X R) J…` (the `Spec` state
 `u t J…` with `u = P C0 C1`, `t = X R`).  No cell was built; this file is the obstruction.
 
-THE ARGUMENT LAW (new, `tstep_arg`, `trun_arg`).  `Arg r t`: at every node `f (x r)` of `t`, `f` is variable-free.
+THE ARGUMENT LAW (new in this repository, elementary; a sibling of S19's closed-prefix lemma, not a restatement; `tstep_arg`, `trun_arg`).  `Arg r t`: at every node `f (x r)` of `t`, `f` is variable-free.
 One head step `S y z a → y a (z a)` keeps it: the new nodes `y a`, `z a` have `y`, `z` inside `S y z`, the function
 `a` was already a direct argument of.  So a variable stored as `X R` (`X` closed) is, for the whole run, a direct
 argument ONLY OF CLOSED TERMS: it can never be the bare first argument of `C0`, `C1`, or any term with a variable
 (`not_head_first`).  Both layouts start with `Arg 0` (`start_first`, `start_prog`), so `no_store_first`,
-`no_store_prog`, and the refutations of the cell spec `no_tape_cell_first`, `no_tape_cell_prog`.  The law holds for
-`X`, `P` built from `S`, `K`, `I` (only the `S` rule fires in `tstep`), tails `J` with `Arg 0` and no bare `x 0`.
+`no_store_prog`, and the refutations of the cell spec `no_tape_cell_first`, `no_tape_cell_prog`.  The law is stated
+for `trun`, in which `K` and `I` heads simply stall (so `X`, `P` may contain `K`, `I` only vacuously); preservation
+under the head `kstep` with `K`, `I` is expected but NOT proved, and the law FAILS under full (non-head) SKI
+reduction (`X = S(KK)(S(K(SI))K)` gives `X R C0 C1 ↠ C1 R`, by hand).  Tails `J` with `Arg 0` and no bare `x 0`.
 `lettercell_not_arg`: `LetterCell`'s start `S C0 C1 R` breaks `Arg` (`R` supplied bare after `C0`), which is why
 `C0 R` is reachable there.
 
 THE WRAPPED VARIANT (`C_a` receives `M R`, `M` closed; `R` recoverable by a closed context).
-* `R` first: EXCLUDED, `no_wrapped_first` (closed pure-`S` `X`, any `q` whose variables are below `C_a`), by ORD
+* `R` first: EXCLUDED, `no_wrapped_first` (a corollary of S19's "no C, no T", `Routing.no_T`) (closed pure-`S` `X`, any `q` whose variables are below `C_a`), by ORD
   (`Routing.no_T`, bridged from `trun` through `RoutingLaw.emb`).
 * Program first: NOT excluded by either law.  It is reachable with `M = X` (no letter consumed): this is
   `LetterCell.cell true C0 C1 (X R) J`, i.e. `S S C0 C1 (X R) ↠ C1 (X R) …`.  OPEN: whether some `P`, `X_a` give
@@ -30,7 +32,7 @@ THE WRAPPED VARIANT (`C_a` receives `M R`, `M` closed; `R` recoverable by a clos
 
 SCOPE.  `trun` (S-only head run) for the laws on `Tm`; `no_wrapped_first` uses `VSteps` (any reduct) via the
 bridge, for `X` a closed pure-`S` `VTerm`, `J = []`.  `R, C0, C1 = x 0, x 1, x 2`.  The refutations specialise
-the spec's `∀ R C0 C1 J` to variables and `J = []`.  Not claimed: anything about closed tapes read non-uniformly
+the spec's `∀ R C0 C1 J` to variables and `J = []`.  Not claimed: that no Scott-style cell exists in general — what is refuted is a uniform cell whose tape is literally `X R` handing over BARE `R` under `trun`; the spec's `Rep` is more general (the wrapped route above, and routes where the rest travels bundled with `C_a`, remain).  Also not claimed: anything about closed tapes read non-uniformly
 (a run that puts a closed `R` at the head is a read of `R`, outside the stored-rest question).
 -/
 
