@@ -590,6 +590,7 @@ import Ski.LetterCell
 import Ski.TapeCell
 import Ski.LeakLift
 import Ski.ClosedFree
+import Ski.DriftOne
 
 /-!
 # The audit manifest — build-enforced
@@ -19228,3 +19229,33 @@ open Ski.Audit
   ClosedFree.hb_markedC
   ClosedFree.hb_noLeakC
   ClosedFree.hb_laws
+
+-- DriftOne (drift-one question, NAMED certificates only): the 44 samples are primitive, exponent 1, drift 1, simple (samples); omitted three and four powers (others); gauge shift sh; d21 (drift 1, Φ = Φ c21); e21 = seq c21 d21 and f21 (simple, four distinct entries) pass for t21, primitive, exponent 1, drift 2, Φ = (2, 32, 90); not_drift_one, not_drift_expo.
+#audit_clean
+  DriftOne.samples
+  DriftOne.others
+  DriftOne.up
+  DriftOne.sh
+  DriftOne.p0
+  DriftOne.p1
+  DriftOne.c21_phases
+  DriftOne.d21
+  DriftOne.e21
+  DriftOne.f21
+  DriftOne.d21_ok
+  DriftOne.d21_drift
+  DriftOne.d21_phi
+  DriftOne.e21_check
+  DriftOne.e21_primitive
+  DriftOne.e21_expo
+  DriftOne.e21_drift
+  DriftOne.e21_phi
+  DriftOne.f21_check
+  DriftOne.f21_primitive
+  DriftOne.f21_simple
+  DriftOne.f21_expo
+  DriftOne.f21_drift
+  DriftOne.f21_phi
+  DriftOne.f21_endless
+  DriftOne.not_drift_one
+  DriftOne.not_drift_expo
