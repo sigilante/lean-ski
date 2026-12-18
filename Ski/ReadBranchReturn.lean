@@ -20,10 +20,10 @@ tape for `w ++ (α i if a = 1)`); `halt_clause` (empty tape: the exit port `x 0`
 means: the step count, the result and the junk `jk` are fixed before the tail `J` is chosen, so the run is the
 same for every tail; the junk is pushed in front of the tail.  For `S K I` the junk can be empty; a pure-`S` unit
 cannot delete (`GainDup`, `Ledger`), so `jk` is where the consumed cell and the unchosen branch must go.
-WHY RELATIONS.  Head reduction never reduces inside an argument, so the tape and the program a step leaves behind
-are unreduced terms, not canonical codes: `Rep` and `Prog` must be behavioural.  A spec with the canonical
+WHY RELATIONS (a design choice that lazy steps need, not forced).  Head reduction never reduces inside an argument, so a lazy step leaves the tape and the program a step leaves behind
+unreduced, not as a canonical code, and `Rep`, `Prog` are behavioural.  A spec with the canonical
 `enc (w ++ α i)` in the conclusion would require the step to finish the append inside an argument, which a head
-step never does (a remark, not a theorem).
+step does not do by itself; a program could normalise the new tape while it is at the head and then hand it over, so relations are not forced (a remark, not a theorem).
 
 (A2) `simulate_run`: every `n`-step cyclic tag run is simulated; the junk accumulates (last step's junk first).
 `simulate_halt`: a run that empties the word reaches the exit port.  `ctRun_lt`.
@@ -35,15 +35,15 @@ C1`); `enc_rep`, `krep_inj` (probe with three variables, determinism).  Append: 
 with the table `G s ↠ s Gc0 Gc1` passed along (`Tab`, `KProg`, `tab_G`).  Every run is a kernel computation on
 placeholders (`nil_run` … `gq_run`) moved to the real terms by `krun_subst`.  `ctl_demo_sim`: five steps from
 `1 0` simulated.  So the interface is satisfiable and not vacuous.  Cost: the read traverses one lazy-append
-layer per pending appendant (79 + 24 head steps per layer), so step time grows with the word's history.
+layer per pending appendant (roughly 79 + 24 head steps per layer, plus the steps of `a0z` and the `K` tail; 22 for letter 1), so step time grows with the word's history.
 
 (A4) THE LAW TABLE (which laws the control breaks; those are the ones a pure-`S` unit must evade by its shape):
 | law | status under `krun` | on the control instance |
 | S40 `NoDec.no_dec` | FAILS (`KControl.dec_run_K`) | hypotheses not met literally (tape is not a race letter `e`, program not closed pure `S`); the read is a decrement by selection: `cons0_run`, `cons1_run` bring `C_a` to the head with the tail as first argument and DELETE the other two continuations (`K`) — by inspection |
 | `OrbitCouple.frozen_arg1` | SURVIVES (`KControl.frozen_arg1_K`) | obeyed (it must be); a resource, not an obstacle: arguments behind a variable head are frozen |
-| one-way flow (`Dilemma`, `trkA_forward`) | `S`-only statement | broken by inspection: in `gc_run` the tape, item 3 of `S X Y g t`, reaches the head in 9 steps because `K` steps delete what stands before it |
-| `FifthArg.last_kept` | `S`-only statement | BROKEN: `ctl_fifth_shape` (the start is `f su a m`, `f`, `su` not chains), `ctl_fifth_used` (the last argument, the tape, is the head after 9 steps).  The read is the use of the last argument |
-| twin pair (`UnitLaw.twin_pair`) | FAILS (`Ledger.twin_pair_fails_I`) | BROKEN by the instance's own run: `ctl_twin_free`, `ctl_breaks_twin` |
+| one-way flow (`Dilemma`, `trkA_forward`) | `S`-only statement | broken by inspection: in `gc_run` the tape, the fourth item of `S X Y g t`, reaches the head in 9 steps because `K` steps delete what stands before it |
+| `FifthArg.last_kept` | `S`-only statement | hypotheses (`FifthArg.Start`) met (by kernel check); the conclusion fails under `krun`, so the S-only law does not survive `K` (`ctl_fifth_shape` (the start is `f su a m`, `f`, `su` not chains), `ctl_fifth_used` (the last argument, the tape, is the head after 9 steps).  The read is the use of the last argument |
+| twin pair (`UnitLaw.twin_pair`) | FAILS (`Ledger.twin_pair_fails_I`) | refuted by the instance's own run, which shows only that it takes a non-S step (any non-S step to a twin-free term refutes the law): `ctl_twin_free`, `ctl_breaks_twin` |
 | certificate twin law (`OrbitLaw.twin`, `Conserve.driver_twin`) | — | hypotheses do not apply: the instance is no checked `KCert` |
 | single-loop quadratic bound (`ClassTwoK`, `OrbitJordan`) | — | hypotheses do not apply (no certificate); the step time is not an affine orbit (above) |
 So a pure-`S` unit must: read its LAST argument (FifthArg), bring a tape item forward without deletion (one-way
@@ -121,7 +121,7 @@ term `u`, a tape term `t`, and a tail `J` of trailing arguments.
   `t'` and the junk `jk` are chosen BEFORE `J` (`∃ … ∀ J`): the tail is never read, the run is the same for
   every tail, and the junk `jk` is pushed in front of it.  For a pure-`S` unit, which cannot delete, `jk` is
   where the consumed letter and the unchosen branch go; with `K` it can be `[]`.
-* `halt_clause`: on the empty tape every program reaches the exit port, the variable `x 0`, at the head
+* `halt_clause` (it is what forces the program to READ: without it a program that never reads could meet `step_clause` by deferring the work into `Rep`): on the empty tape every program reaches the exit port, the variable `x 0`, at the head
   (stuck for any step function that does not fire on a variable head), with the tail behind it. -/
 structure Spec (step : Tm → Option Tm) where
   p : Nat
