@@ -602,6 +602,7 @@ import Ski.TagAfter
 import Ski.HeadPersist
 import Ski.LaterRead
 import Ski.LoopBody
+import Ski.VaryTest
 
 /-!
 # The audit manifest — build-enforced
@@ -19676,3 +19677,9 @@ open Ski.Audit
   LoopBody.second_1
   LoopBody.second_2
   LoopBody.second_3
+
+-- VaryTest (Goal P, part 2): under Uncoupled (KCert, every phase passing, len > 0), whether a counter slot is zero is eventually periodic in the phase index (zero_periodic, zero_res): a zero test along such a run is fixed by the clock, not the data. Converse (coupling suffices) not proved.
+#audit_clean
+  VaryTest.zero_step
+  VaryTest.zero_periodic
+  VaryTest.zero_res

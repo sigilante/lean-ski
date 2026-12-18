@@ -439,6 +439,7 @@ import Ski.TagAfter
 import Ski.HeadPersist
 import Ski.LaterRead
 import Ski.LoopBody
+import Ski.VaryTest
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
