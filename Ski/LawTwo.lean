@@ -21,7 +21,7 @@ since `N z…` decomposes only at the head, which is an arrival) is kept by ever
 * `law2_of_noBad`: no bad window, `Law2`.  `law2_no_bad_E0`: conversely `Law2` forbids a bad window with
   `a = N` (it is the failing arrival itself).  A bad window with `b = N` fails `Law2` only if its wrap `N c` is
   later exposed at the head: that direction is NOT characterized here.
-* `law2_of_frozen_at`: if the run ever reaches a term with no bare copy of `N` (every copy applied to an
+* `law2_of_frozen_at`: if the run ever reaches a term with no bare copy of `N` outside the arguments of applied copies (those are never read again; every outermost copy applied to an
   admissible argument), `Law2` holds.
 
 `LAW2` FOR `y = S` (proved: `law2_yS`, for every `v`, any `A1`, `A2`, `R` free of `x d`).  Two steps give
@@ -35,7 +35,7 @@ certificate in the repository (`c15`/`c39` have this driver context, but their `
 WHAT REMAINS (the obstacle, precisely).  For `y ≠ S` the first touch of `A2` is the step
 `S L (b' L) A2 R… → L A2 (b' L A2) R…` where `L` is the previous last front item (a chain
 `b_k (… (b_1 N))` carrying a BARE `N`), so bare copies survive the touch and `law2_of_frozen_at` does not apply.
-`Law2` then says exactly: no bad window `S N b c` and no exposed bad wrap from `S a N c`.  Hand analysis (prose,
+`Law2` then REQUIRES (one direction mechanized: `law2_no_bad_E0`; the converse is not proved): no bad window `S N b c` and no exposed bad wrap from `S a N c`.  Hand analysis (prose,
 not mechanized): in the simplest shape `L = b_1 N` (e.g. `y = S (S S)`) the bare `N` stands right before `A2`, a
 copy step `S a b N → … N (b N) …` puts the signed wrap `b N` right after the copy, and nothing else moves the
 items after a bare `N` before it is consumed; so bare copies of THAT line meet only `A2`, signed wraps, or `W`.
@@ -341,7 +341,7 @@ theorem trun_after_arrival {t0 : Tm} {L : Nat} {d : Nat} {A1' B2 : Tm} {R' : Lis
   exact fun m hm => CoupledDesign.trun_none_of_le h1 m hm
 
 /-- **Frozen from time `s` on.**  If at some time `s` the run from `S y (x d) A1 A2 R…` reaches a term in which
-every copy of `N = x d A1` is applied to an admissible argument (no bare node), `Law2` holds. -/
+every OUTERMOST copy of `N = x d A1` is applied to an admissible argument (no bare node outside the arguments of applied copies, which are never read again), `Law2` holds. -/
 theorem law2_of_frozen_at {d v : Nat} {y A1 A2 : Tm} {R : List Tm} {s : Nat} {t : Tm}
     (hs : trun s (startT d y A1 A2 R) = some t) (ht : Ok2 d A1 (OK d v A2) false t) : Law2 d v y A1 A2 R := by
   intro L A1' B2 R' h
