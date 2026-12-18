@@ -431,6 +431,7 @@ import Ski.DriftOne
 import Ski.GaugeDrift
 import Ski.WrapRest
 import Ski.TapeHead
+import Ski.ChainGate
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec

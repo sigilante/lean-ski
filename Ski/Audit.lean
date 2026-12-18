@@ -594,6 +594,7 @@ import Ski.DriftOne
 import Ski.GaugeDrift
 import Ski.WrapRest
 import Ski.TapeHead
+import Ski.ChainGate
 
 /-!
 # The audit manifest — build-enforced
@@ -19459,3 +19460,40 @@ open Ski.Audit
   TapeHead.tape_never_head_any
   TapeHead.no_branch_any
   TapeHead.no_branch_spec_any
+
+-- ChainGate (continuation-after-call route): with closed pure-S non-chain P, C0, C1 the run from P C0 C1 T never stops, keeps head S and T last and unused, for every T (closed_cont_dead, never_stops; any reduct: closed_cont_dead_any); a non-last T is dead when the three items before it are non-chains (locality, locality_closed); kernel traces of the chain gate and the fold cell (gate_trace, gate_stop, gate_after, gate_D, fold_var, fold_D).
+#audit_clean
+  ChainGate.ps
+  ChainGate.sx
+  ChainGate.sx_of_ps
+  ChainGate.ps_of_sx
+  ChainGate.lf_ps
+  ChainGate.sx_targs
+  ChainGate.head_S
+  ChainGate.sx_tstep
+  ChainGate.G
+  ChainGate.G_thd
+  ChainGate.G_thdS
+  ChainGate.G_ne
+  ChainGate.G_step
+  ChainGate.G_run
+  ChainGate.lift
+  ChainGate.targs_subst
+  ChainGate.Cl3
+  ChainGate.x3_ne_S
+  ChainGate.G_start
+  ChainGate.closed_cont_dead
+  ChainGate.never_stops
+  ChainGate.closed_cont_dead_any
+  ChainGate.locality
+  ChainGate.locality_closed
+  ChainGate.D
+  ChainGate.gate
+  ChainGate.gate_trace
+  ChainGate.gate_stop
+  ChainGate.lf_app
+  ChainGate.gate_after
+  ChainGate.Tp
+  ChainGate.gate_D
+  ChainGate.fold_var
+  ChainGate.fold_D
