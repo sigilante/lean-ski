@@ -598,6 +598,7 @@ import Ski.ChainGate
 import Ski.RenewCell
 import Ski.Alternation
 import Ski.Interleave
+import Ski.TagAfter
 
 /-!
 # The audit manifest — build-enforced
@@ -19574,3 +19575,38 @@ open Ski.Audit
   Interleave.thd_sg_ne
   Interleave.stop_unique
   Interleave.tag_before_k1_obstructed
+
+-- TagAfter (Goal O, part 3): layout (c, k0, c, k1), first read of every closed pure-S letter. Items keep their heads; K1 is touched only at the contact S a b K1 with {a, b} = {R-item, K0-item}, where the run stops (run_shape). Hence at most one K1-headed argument (one_k1_arg): the K1-tag after K1 is obstructed (tag1_after_k1_obstructed); slot 2 = c with a K1-headed slot 3 and any slot 4 is unreachable (tag_after_k1_obstructed, via the predecessor-closed set Bad). Not covered: later reads, loose slot 2.
+#audit_clean
+  TagAfter.nk
+  TagAfter.nk_app
+  TagAfter.nk_ps
+  TagAfter.nk_thd
+  TagAfter.nk_targs
+  TagAfter.nk_step
+  TagAfter.hasArg
+  TagAfter.hasArg_step
+  TagAfter.tstep_last
+  TagAfter.Pre
+  TagAfter.Contact
+  TagAfter.trun_stop
+  TagAfter.run_shape
+  TagAfter.rd0
+  TagAfter.pre_rd
+  TagAfter.shape_rd
+  TagAfter.isK1
+  TagAfter.isK1_false
+  TagAfter.isK1_true
+  TagAfter.nK1
+  TagAfter.nK1_append
+  TagAfter.nK1_nk
+  TagAfter.one_k1_arg
+  TagAfter.tag1_after_k1_obstructed
+  TagAfter.Bad
+  TagAfter.no_app_tail
+  TagAfter.eq_S
+  TagAfter.bad_back
+  TagAfter.bad_run
+  TagAfter.not_bad_rd
+  TagAfter.targs_snoc
+  TagAfter.tag_after_k1_obstructed
