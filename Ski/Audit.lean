@@ -586,6 +586,7 @@ import Ski.BadWindow
 import Ski.LeakReach
 import Ski.RestTidy
 import Ski.LeakDescent
+import Ski.LetterCell
 
 /-!
 # The audit manifest — build-enforced
@@ -19062,3 +19063,22 @@ open Ski.Audit
   LeakDescent.inv_run
   LeakDescent.no_leak
   LeakDescent.law2_and_lawAt
+
+-- LetterCell (Goal K part 1): the pure-S letter cell d 0 = S, d 1 = S S: d a C0 C1 R J… reaches C_a R jk_a J… in n a ∈ {1, 2} S steps for all C0 C1 R J (cell), unchosen continuation only in jk_a, J untouched.
+#audit_clean
+  LetterCell.v
+  LetterCell.d
+  LetterCell.n
+  LetterCell.jk
+  LetterCell.ch
+  LetterCell.run0
+  LetterCell.run1
+  LetterCell.σ
+  LetterCell.cell0
+  LetterCell.cell1
+  LetterCell.cell
+  LetterCell.cell_unread
+  LetterCell.pureS
+  LetterCell.d_pureS
+  LetterCell.seed_first
+  LetterCell.seed_second
