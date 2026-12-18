@@ -19434,3 +19434,28 @@ open Ski.Audit
   TapeHead.stop_head_indep
   TapeHead.no_branch
   TapeHead.no_branch_spec
+
+-- TapeHead, any reduct: standardization for open pure-S terms (vsteps_split: any reduction = head steps then head-preserving internal parallel steps) carries tape_never_head, no_branch, no_branch_spec from the head run trun to any-position reduction VSteps, for pure-S P without x 3 (any_head_trun, tape_never_head_any, no_branch_any, no_branch_spec_any).
+#audit_clean
+  TapeHead.hsteps_trans
+  TapeHead.hsteps_left
+  TapeHead.VPar
+  TapeHead.VPar.refl
+  TapeHead.vstep_vpar
+  TapeHead.VParI
+  TapeHead.VParI.vpar
+  TapeHead.VParI.hv_eq
+  TapeHead.vpar_split
+  TapeHead.vparI_step
+  TapeHead.vpar_steps
+  TapeHead.VParIs
+  TapeHead.VParIs.hv_eq
+  TapeHead.vsteps_split
+  TapeHead.hv_head
+  TapeHead.hstep_tstep
+  TapeHead.hsteps_trun
+  TapeHead.thd_emb_of_hv
+  TapeHead.any_head_trun
+  TapeHead.tape_never_head_any
+  TapeHead.no_branch_any
+  TapeHead.no_branch_spec_any

@@ -25,17 +25,23 @@ ANSWER: NO, for every `P` in which `x 3` does not occur (closed or not; `K`, `I`
   continuation to depend on the letter, cannot hold in this layout.
 GOAL M, these two layouts.  With `TapeCell.no_wrapped_first` (the `R`-first layout `X R C0 C1` cannot hand the
 rest, bare or under a closed wrapper, to a continuation) this decides Goal M NEGATIVELY FOR THESE TWO LAYOUTS under
-the head run.  Exact scope: `C0`, `C1` generic variables (as the `Spec`'s `∀ C0 C1` provides; the refutation
-specialises to them); the `S`-only head run `trun`; `P` any term without `x 3`.  NOT covered: layouts where the
-tape stands before the continuations but after other program items (`P A (X R) C0 C1 …` and the like); runs
-where a continuation is instantiated by an `S`-headed term and the run continues past the callback; any other
-step relation; and nothing here bears on pure-`S` universality.
+the head run, and (program-first, pure-`S` `P`) under any reduct (`no_branch_spec_any`).  Exact scope: `C0`, `C1`
+generic variables (as the `Spec`'s `∀ C0 C1` provides; the refutation specialises to them); the `S`-only head run
+`trun` with `P` any term without `x 3`, or any-position `S`-reduction `VSteps` with `P` pure-`S` without `x 3`.
+NOT covered: layouts where the tape stands before the continuations but after other program items
+(`P A (X R) C0 C1 …` and the like); runs where a continuation is instantiated by an `S`-headed term and the run
+continues past the callback; any-position reduction with `K`, `I` in `P`; any other step relation; and nothing
+here bears on pure-`S` universality.
 SIGNIFICANCE (Wizard).  Not a new law: for non-chain `P`, `tape_never_head` is `FifthArg.last_kept` (the last
 argument is never used) plus the one-line strengthening that the head never contains it; `agree`/`no_branch` are
 the standard genericity argument (a run is uniform in a variable until that variable reaches the head).  What is new
 is the application closing the program-first route of Goal M.  Relation gap: `TapeCell.no_wrapped_first` is stated
-for ANY reduct (`VSteps`), this file for the head run `trun`; reading Goal M's `↠` as any reduct here needs
-standardization (classical for combinatory logic, NOT mechanized).  `no_branch_spec` is stated with `∃ n0 n1, ∀ R`;
+for ANY reduct (`VSteps`), the results above for the head run `trun`.  The any-reduct reading is NOW COVERED for
+pure-`S` `P` and tapes (`VTerm`, no `K`, `I`): `tape_never_head_any`, `no_branch_any`, `no_branch_spec_any`
+(last section), via standardization for open pure-`S` terms, `vsteps_split` (any reduction = head steps, then
+head-preserving internal parallel steps; Takahashi's proof as in `Weak.standardization`, redone on `VTerm`
+because `Term` has no variables), whence `any_head_trun`.  With `K`, `I` in `P` the any-reduct reading is not
+covered (`trun` stalls on `K`, `I` heads, so it is not their head reduction).  `no_branch_spec` is stated with `∃ n0 n1, ∀ R`;
 `no_branch` gives the stronger per-`R` form, and only the head `C_a` is required, so it refutes more than the
 step clause asks.
 Proof.  `P` not a chain: `FifthArg`'s invariant (`Inv`) plus "the head occurs in the first argument of the
@@ -287,5 +293,220 @@ theorem no_branch_spec : ¬ ∃ (P X0 X1 : Tm) (n0 n1 : Nat), lf (.x 3) P = fals
   have := no_branch hP h0 (.inl e0) h1 (.inr e1)
   rw [e0, e1] at this
   cases this
+
+
+/-! ## Any reduct (`VSteps`): the relation gap closed by standardization
+
+On open pure-`S` terms (`PureSBasics.Open.VTerm`, no `K`, `I`), any-position reduction `VSteps` is
+standardized: every reduction is head steps (`Horizon.HSteps`) followed by internal parallel steps (`VParIs`),
+which keep the head (`vsteps_split`, Takahashi's proof, as `Weak.standardization` for closed `Term`, redone here
+because `Term` has no variables).  So a reduct headed by a variable `x c` is preceded by a head-run term headed by
+`x c` (`hv_head`), and through `RoutingLaw.emb` the head run is `trun` (`hsteps_trun`, `any_head_trun`).  Hence
+`tape_never_head_any`, `no_branch_any`, `no_branch_spec_any`: the results above hold for any reduct, for pure-`S`
+`P` (and tapes) without `x 3`. -/
+
+section AnyReduct
+open PureSBasics.Open
+open Horizon (HStep HSteps hv)
+open RoutingLaw (emb)
+
+local infixl:70 " ∙ " => VTerm.app
+
+theorem hsteps_trans {t u w : VTerm} (h₁ : HSteps t u) (h₂ : HSteps u w) : HSteps t w := by
+  induction h₁ with
+  | refl => exact h₂
+  | step s _ ih => exact .step s (ih h₂)
+
+theorem hsteps_left {f f' : VTerm} (a : VTerm) (h : HSteps f f') : HSteps (f ∙ a) (f' ∙ a) := by
+  induction h with
+  | refl => exact .refl _
+  | step s _ ih => exact .step (.left a s) ih
+
+/-- Parallel `S`-reduction on open pure-`S` terms (any set of redexes at once). -/
+inductive VPar : VTerm → VTerm → Prop
+  | S : VPar .S .S
+  | var (n : Nat) : VPar (.var n) (.var n)
+  | app {f f' a a' : VTerm} : VPar f f' → VPar a a' → VPar (f ∙ a) (f' ∙ a')
+  | S3 {f f' g g' a a' : VTerm} : VPar f f' → VPar g g' → VPar a a' →
+      VPar (.S ∙ f ∙ g ∙ a) (f' ∙ a' ∙ (g' ∙ a'))
+
+theorem VPar.refl : ∀ t : VTerm, VPar t t
+  | .S => .S
+  | .var n => .var n
+  | .app f a => .app (VPar.refl f) (VPar.refl a)
+
+theorem vstep_vpar {t u : VTerm} (h : VStep t u) : VPar t u := by
+  induction h with
+  | S f g a => exact .S3 (.refl f) (.refl g) (.refl a)
+  | left a _ ih => exact .app ih (.refl a)
+  | right f _ ih => exact .app (.refl f) ih
+
+/-- An internal parallel step: nothing on the spine is contracted, only the arguments reduce. -/
+inductive VParI : VTerm → VTerm → Prop
+  | S : VParI .S .S
+  | var (n : Nat) : VParI (.var n) (.var n)
+  | app {f f' a a' : VTerm} : VParI f f' → VPar a a' → VParI (f ∙ a) (f' ∙ a')
+
+theorem VParI.vpar {t u : VTerm} (h : VParI t u) : VPar t u := by
+  induction h with
+  | S => exact .S
+  | var n => exact .var n
+  | app _ ha ih => exact .app ih ha
+
+/-- An internal step keeps the head. -/
+theorem VParI.hv_eq {t u : VTerm} (h : VParI t u) : hv t = hv u := by
+  induction h with
+  | S => rfl
+  | var _ => rfl
+  | app _ _ ih => exact ih
+
+/-- A parallel step is head steps followed by an internal parallel step. -/
+theorem vpar_split {t u : VTerm} (h : VPar t u) : ∃ t', HSteps t t' ∧ VParI t' u := by
+  induction h with
+  | S => exact ⟨_, .refl _, .S⟩
+  | var n => exact ⟨_, .refl _, .var n⟩
+  | @app f f' a a' _ ha ihf _ =>
+    obtain ⟨f1, h1, h2⟩ := ihf
+    exact ⟨f1 ∙ a, hsteps_left a h1, .app h2 ha⟩
+  | @S3 f f' g g' a a' _ hg ha ihf _ _ =>
+    obtain ⟨f1, h1, h2⟩ := ihf
+    exact ⟨f1 ∙ a ∙ (g ∙ a), .step (.S f g a) (hsteps_left (g ∙ a) (hsteps_left a h1)),
+      .app (.app h2 ha) (.app hg ha)⟩
+
+/-- An internal parallel step commutes with a head step. -/
+theorem vparI_step {u w : VTerm} (hs : HStep u w) :
+    ∀ {t : VTerm}, VParI t u → ∃ w', HStep t w' ∧ VPar w' w := by
+  induction hs with
+  | S f g a =>
+    intro t hi
+    cases hi with
+    | app h1 ha =>
+      cases h1 with
+      | app h2 hg =>
+        cases h2 with
+        | app h3 hf =>
+          cases h3
+          exact ⟨_, .S _ _ _, .app (.app hf ha) (.app hg ha)⟩
+  | left a _ ih =>
+    intro t hi
+    cases hi with
+    | app hf ha =>
+      obtain ⟨w0, h0, h0'⟩ := ih hf
+      exact ⟨_, .left _ h0, .app h0' ha⟩
+
+theorem vpar_steps {u w : VTerm} (hs : HSteps u w) :
+    ∀ {t : VTerm}, VPar t u → ∃ w', HSteps t w' ∧ VPar w' w := by
+  induction hs with
+  | refl _ => exact fun hp => ⟨_, .refl _, hp⟩
+  | step h _ ih =>
+    intro t hp
+    obtain ⟨t1, h1, h1'⟩ := vpar_split hp
+    obtain ⟨w0, h0, h0'⟩ := vparI_step h h1'
+    obtain ⟨w', hw, hw'⟩ := ih h0'
+    exact ⟨w', hsteps_trans h1 (.step h0 hw), hw'⟩
+
+/-- Zero or more internal parallel steps. -/
+inductive VParIs : VTerm → VTerm → Prop
+  | refl (t : VTerm) : VParIs t t
+  | step {t t' u : VTerm} (h : VParI t t') (hs : VParIs t' u) : VParIs t u
+
+theorem VParIs.hv_eq {t u : VTerm} (h : VParIs t u) : hv t = hv u := by
+  induction h with
+  | refl => rfl
+  | step s _ ih => exact s.hv_eq.trans ih
+
+/-- **Standardization (open pure-`S`).**  Any reduction is head steps followed by internal parallel steps. -/
+theorem vsteps_split {t v : VTerm} (h : VSteps t v) : ∃ t', HSteps t t' ∧ VParIs t' v := by
+  induction h with
+  | refl t => exact ⟨t, .refl t, .refl t⟩
+  | step s _ ih =>
+    obtain ⟨t1, h1, h1'⟩ := ih
+    obtain ⟨w, hw, hw'⟩ := vpar_steps h1 (vstep_vpar s)
+    obtain ⟨w0, h0, h0'⟩ := vpar_split hw'
+    exact ⟨w0, hsteps_trans hw h0, .step h0' h1'⟩
+
+/-- **The head variable of any reduct is reached by the head run.** -/
+theorem hv_head {t u : VTerm} (h : VSteps t u) {c : Nat} (hc : hv u = some c) :
+    ∃ t', HSteps t t' ∧ hv t' = some c := by
+  obtain ⟨t', h1, h2⟩ := vsteps_split h
+  exact ⟨t', h1, h2.hv_eq.trans hc⟩
+
+/-! ### From `HSteps` to `trun` -/
+
+theorem hstep_tstep {t u : VTerm} (h : HStep t u) : thdS (emb t) = true ∧ tstep (emb t) = some (emb u) := by
+  induction h with
+  | S f g a => exact ⟨rfl, rfl⟩
+  | left a _ ih =>
+    refine ⟨ih.1, ?_⟩
+    show tstep (Tm.app _ _) = _
+    rw [MultiCounter.tstep_app, ih.2]
+    rfl
+
+theorem hsteps_trun {t u : VTerm} (h : HSteps t u) : ∃ n, trun n (emb t) = some (emb u) := by
+  induction h with
+  | refl => exact ⟨0, rfl⟩
+  | step s _ ih =>
+    obtain ⟨n, hn⟩ := ih
+    obtain ⟨h1, h2⟩ := hstep_tstep s
+    exact ⟨n + 1, by simp only [trun, h1, h2, if_true, Option.bind_some]; exact hn⟩
+
+theorem thd_emb_of_hv : ∀ {t : VTerm} {c : Nat}, hv t = some c → thd (emb t) = .x c
+  | .var n, c, h => by
+    have : n = c := Option.some.inj h
+    subst this; rfl
+  | .app f _, _, h => thd_emb_of_hv (t := f) h
+  | .S, _, h => by cases h
+
+/-- **Any reduct to the head run.**  If some any-position reduct of `t` has head variable `x c`, the head run
+`trun` from `emb t` reaches a term with head `x c`. -/
+theorem any_head_trun {t u : VTerm} (h : VSteps t u) {c : Nat} (hc : hv u = some c) :
+    ∃ n w, trun n (emb t) = some w ∧ thd w = .x c := by
+  obtain ⟨t', h1, h2⟩ := hv_head h hc
+  obtain ⟨n, hn⟩ := hsteps_trun h1
+  exact ⟨n, emb t', hn, thd_emb_of_hv h2⟩
+
+/-- **The tape never heads any reduct.**  For pure-`S` `P` without `x 3`, no any-position reduct (`VSteps`) of
+`P (x 1) (x 2) (x 3)` has head `x 3` (from `tape_never_head` by `any_head_trun`). -/
+theorem tape_never_head_any {P : VTerm} (hP : lf (.x 3) (emb P) = false) {u : VTerm}
+    (h : VSteps (P ∙ .var 1 ∙ .var 2 ∙ .var 3) u) : hv u ≠ some 3 := fun e => by
+  obtain ⟨n, w, hn, hw⟩ := any_head_trun h e
+  exact tape_never_head hP hn hw
+
+/-- **No branching, any reduct.**  For pure-`S` `P` without `x 3` and any pure-`S` tapes `T`, `T'`: if some
+any-position reduct of `P C0 C1 T` and some any-position reduct of `P C0 C1 T'` (`C0 = x 1`, `C1 = x 2`) are
+both headed by a continuation, it is the same continuation (from `no_branch` by `any_head_trun`). -/
+theorem no_branch_any {P T T' : VTerm} (hP : lf (.x 3) (emb P) = false) {w w' : VTerm}
+    (h : VSteps (P ∙ .var 1 ∙ .var 2 ∙ T) w) (hw : hv w = some 1 ∨ hv w = some 2)
+    (h' : VSteps (P ∙ .var 1 ∙ .var 2 ∙ T') w') (hw' : hv w' = some 1 ∨ hv w' = some 2) :
+    hv w = hv w' := by
+  obtain ⟨c, hc, hc12⟩ : ∃ c, hv w = some c ∧ (Tm.x c = .x 1 ∨ Tm.x c = .x 2) := by
+    rcases hw with e | e
+    · exact ⟨1, e, .inl rfl⟩
+    · exact ⟨2, e, .inr rfl⟩
+  obtain ⟨c', hc', hc12'⟩ : ∃ c, hv w' = some c ∧ (Tm.x c = .x 1 ∨ Tm.x c = .x 2) := by
+    rcases hw' with e | e
+    · exact ⟨1, e, .inl rfl⟩
+    · exact ⟨2, e, .inr rfl⟩
+  obtain ⟨n, v, hn, hv⟩ := any_head_trun h hc
+  obtain ⟨n', v', hn', hv'⟩ := any_head_trun h' hc'
+  have e := no_branch hP hn (by rw [hv]; exact hc12) hn' (by rw [hv']; exact hc12')
+  rw [hv, hv'] at e
+  injection e with e
+  rw [hc, hc', e]
+
+/-- **The read-branch-return step cannot hold in the program-first layout, any reduct.**  `no_branch_spec` with
+the head run replaced by any-position reduction: no pure-`S` `P` without `x 3` and tape builders `X_0`, `X_1`
+(pure-`S`, open allowed) such that for every `R` some reduct of `P C0 C1 (X_0 R)` is headed by `C0` and some
+reduct of `P C0 C1 (X_1 R)` is headed by `C1`.  Only `R := x 0` is used. -/
+theorem no_branch_spec_any : ¬ ∃ (P X0 X1 : VTerm), lf (.x 3) (emb P) = false ∧ ∀ R : VTerm,
+    (∃ w0, VSteps (P ∙ .var 1 ∙ .var 2 ∙ (X0 ∙ R)) w0 ∧ hv w0 = some 1) ∧
+    (∃ w1, VSteps (P ∙ .var 1 ∙ .var 2 ∙ (X1 ∙ R)) w1 ∧ hv w1 = some 2) := by
+  rintro ⟨P, X0, X1, hP, hs⟩
+  obtain ⟨⟨w0, h0, e0⟩, ⟨w1, h1, e1⟩⟩ := hs (.var 0)
+  have := no_branch_any hP h0 (.inl e0) h1 (.inr e1)
+  rw [e0, e1] at this
+  cases this
+
+end AnyReduct
 
 end TapeHead
