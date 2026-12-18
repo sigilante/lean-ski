@@ -581,6 +581,7 @@ import Ski.Ledger
 import Ski.UntouchedSuffix
 import Ski.LawTwo
 import Ski.NonDriverHead
+import Ski.BadWindow
 
 /-!
 # The audit manifest — build-enforced
@@ -18831,3 +18832,48 @@ open Ski.Audit
   NonDriverHead.c3_rest_case
   NonDriverHead.c3_lawAt
   NonDriverHead.c3_slot2
+-- Bad windows need a leak (BadWindow, Goal J residue (a)): the order invariant Tidy (after an x d-carrier only signed or free items, F = A2 :: R) survives every step but a leak window S p q c (p signed, q, c free); arrival_or_leak, law2_of_noLeak, bad_needs_leak; y = S (S S): ySS_touch, Law2 for A1 = S and S f; eight hand designs (fates, no leak); leak_sharp.
+#audit_clean
+  BadWindow.Tidy
+  BadWindow.tidy_free
+  BadWindow.tidy_of_ton
+  BadWindow.tidy_ton_mem
+  BadWindow.tidy_ton_transfer
+  BadWindow.Leak
+  BadWindow.tidy_window
+  BadWindow.tidy_step
+  BadWindow.LeakAt
+  BadWindow.tidy_trun
+  BadWindow.tidy_one
+  BadWindow.tidy_arrival
+  BadWindow.arrival_or_leak
+  BadWindow.law2_of_noLeak
+  BadWindow.tidy_window_node
+  BadWindow.bad_needs_leak
+  BadWindow.ySS
+  BadWindow.trun_cons_step
+  BadWindow.ySS_touch
+  BadWindow.trun_cons_step2
+  BadWindow.trun_cons_step3
+  BadWindow.law2_ySS_Sf
+  BadWindow.law2_ySS_S
+  BadWindow.B2of
+  BadWindow.run0
+  BadWindow.SSt
+  BadWindow.A1a
+  BadWindow.A1b
+  BadWindow.A1c
+  BadWindow.A1d
+  BadWindow.A1e
+  BadWindow.d1_fate
+  BadWindow.d2_fate
+  BadWindow.d3_fate
+  BadWindow.d4_fate
+  BadWindow.d5_fate
+  BadWindow.d6_fate
+  BadWindow.d7_fate
+  BadWindow.d8_fate
+  BadWindow.leakB
+  BadWindow.noLeak
+  BadWindow.designs_no_leak
+  BadWindow.leak_sharp
