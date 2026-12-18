@@ -579,6 +579,7 @@ import Ski.GapB
 import Ski.InverseTable
 import Ski.Ledger
 import Ski.UntouchedSuffix
+import Ski.LawTwo
 
 /-!
 # The audit manifest — build-enforced
@@ -18724,3 +18725,33 @@ open Ski.Audit
   UntouchedSuffix.unsigned_run
   UntouchedSuffix.unsigned_item
   UntouchedSuffix.unsigned_stalls
+
+-- LawTwo (Goal J residue (a)): OK/Bad, bad windows (BadWin, BadAt), the invariant Ok2 (ok2_step, ok2_trun, ok2_trun_false, ok2_arrival); law2_or_bad (Law2 fails only after a bad window), law2_of_noBad, law2_no_bad_E0, law2_of_frozen_at; Law2 for y = S (law2_yS) and the KCert corollary conserve_second_SS.
+#audit_clean
+  LawTwo.OK
+  LawTwo.Bad
+  LawTwo.ok_or_bad
+  LawTwo.not_ok_of_bad
+  LawTwo.BadWin
+  LawTwo.win_split
+  LawTwo.Ok2
+  LawTwo.not_ok2_x
+  LawTwo.not_ok2_N
+  LawTwo.ok2_items
+  LawTwo.ok2_ton
+  LawTwo.ok2_of_ton
+  LawTwo.ok2_arrival
+  LawTwo.ok2_step
+  LawTwo.BadAt
+  LawTwo.ok2_trun
+  LawTwo.ok2_trun_false
+  LawTwo.ok2_one
+  LawTwo.trun_succ_start
+  LawTwo.not_arrival_zero
+  LawTwo.law2_or_bad
+  LawTwo.law2_of_noBad
+  LawTwo.law2_no_bad_E0
+  LawTwo.trun_after_arrival
+  LawTwo.law2_of_frozen_at
+  LawTwo.law2_yS
+  LawTwo.conserve_second_SS
