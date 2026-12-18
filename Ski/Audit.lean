@@ -599,6 +599,8 @@ import Ski.RenewCell
 import Ski.Alternation
 import Ski.Interleave
 import Ski.TagAfter
+import Ski.HeadPersist
+import Ski.LaterRead
 
 /-!
 # The audit manifest — build-enforced
@@ -19610,3 +19612,53 @@ open Ski.Audit
   TagAfter.not_bad_rd
   TagAfter.targs_snoc
   TagAfter.tag_after_k1_obstructed
+
+-- HeadPersist (Goal O, closing gaps): general laws for every pure-S head run. Head persistence (non-S-headed items keep their heads until opened, which stops the run); multiplicity (the x j-headed count rises only through the spine of the opened item); fresh last datum (one x j-item up to the first contact, and after it if the contact stops; fresh_two: not in general). TagAfter.one_k1_arg re-derived from these laws (one_k1_arg_of_laws).
+#audit_clean
+  HeadPersist.persist
+  HeadPersist.persist_var
+  HeadPersist.isV
+  HeadPersist.nV
+  HeadPersist.nV_append
+  HeadPersist.count_step
+  HeadPersist.count_step_le
+  HeadPersist.count_run
+  HeadPersist.fr
+  HeadPersist.fr_app
+  HeadPersist.fr_thd
+  HeadPersist.fr_targs
+  HeadPersist.nV_fr
+  HeadPersist.PreV
+  HeadPersist.fresh_shape
+  HeadPersist.isV_self
+  HeadPersist.nV_pre
+  HeadPersist.nV_contact
+  HeadPersist.fresh_one
+  HeadPersist.fresh_two
+  HeadPersist.fresh_two_count
+  HeadPersist.rd_contact
+  HeadPersist.isK1_eq
+  HeadPersist.nK1_eq
+  HeadPersist.one_k1_arg_of_laws
+
+-- LaterRead (Goal O, closing gaps): TagAfter's gaps. (a) loose slot 2: any S-headed slot 2 with a k1-headed slot 3 and any slot 4 is unreachable in the first read (tag_after_loose; BadL closed under predecessors up to EndS). (b) later reads: every run of rd0 x followed by any rest is the first read with the rest carried along (rest_read); at most one k1-item beyond the rest's, no new tag at slot 4 after k1 (one_k1_rest, tag1_after_rest, tag_after_rest; rest_mid: the bound is attained by an old tag).
+#audit_clean
+  LaterRead.BadL
+  LaterRead.EndS
+  LaterRead.app_tail
+  LaterRead.ends_tail
+  LaterRead.endS_back
+  LaterRead.badL_back
+  LaterRead.badL_run
+  LaterRead.not_badL_rd
+  LaterRead.tag_after_loose
+  LaterRead.tag_after_c
+  LaterRead.steps3
+  LaterRead.run_lift
+  LaterRead.two_le
+  LaterRead.rd_steps
+  LaterRead.rest_read
+  LaterRead.one_k1_rest
+  LaterRead.tag1_after_rest
+  LaterRead.tag_after_rest
+  LaterRead.rest_mid
