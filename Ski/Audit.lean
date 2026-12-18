@@ -582,6 +582,7 @@ import Ski.UntouchedSuffix
 import Ski.LawTwo
 import Ski.NonDriverHead
 import Ski.BadWindow
+import Ski.LeakReach
 
 /-!
 # The audit manifest — build-enforced
@@ -18877,3 +18878,12 @@ open Ski.Audit
   BadWindow.noLeak
   BadWindow.designs_no_leak
   BadWindow.leak_sharp
+-- Where a leak can come from (LeakReach, Goal J residue (a)): leak_in_front (q, c are front items, front ≥ 4), leakA2_after_touch, leak_pred (hook S p q first or nested S p q c), two_front_birth (touch shape S S Q a → S a (Q a)), split_trun. Leak-freedom NOT proved; no leak designed.
+#audit_clean
+  LeakReach.ne_app_right
+  LeakReach.eq_of_targs_nil
+  LeakReach.split_trun
+  LeakReach.leak_in_front
+  LeakReach.leakA2_after_touch
+  LeakReach.leak_pred
+  LeakReach.two_front_birth
