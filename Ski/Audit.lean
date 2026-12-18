@@ -592,6 +592,8 @@ import Ski.LeakLift
 import Ski.ClosedFree
 import Ski.DriftOne
 import Ski.GaugeDrift
+import Ski.WrapRest
+import Ski.TapeHead
 
 /-!
 # The audit manifest — build-enforced
@@ -19382,3 +19384,78 @@ open Ski.Audit
   GaugeDrift.getD_map'
   GaugeDrift.steps_of_num
   GaugeDrift.h21_steps
+
+-- WrapRest (wrapped-rest kill tests, filters not a construction): self_pop (S S z R A ↠ R A (z R A); Arg allows a second read); program-first duality from colour-ORD (prog_first_tape_needs_tape, no_bare_callback, no_tape_drive_clean); callback_point (trun_subst at the first variable head) and callback_as_posed_fails (C1 (X R) reached with passive continuations); probes probe_one, probe_two.
+#audit_clean
+  WrapRest.self_pop
+  WrapRest.self_pop_arg
+  WrapRest.lstart
+  WrapRest.vstart
+  WrapRest.erase_lstart
+  WrapRest.lstart_nodes
+  WrapRest.prog_first_tape_needs_tape
+  WrapRest.cont
+  WrapRest.sub_lift
+  WrapRest.le_mu_of_occ
+  WrapRest.mu_le_of_cont
+  WrapRest.no_bare_callback
+  WrapRest.no_tape_drive_clean
+  WrapRest.thdS_ton
+  WrapRest.trun_var_head
+  WrapRest.callback_point
+  WrapRest.passive_wrapped
+  WrapRest.callback_as_posed_fails
+  WrapRest.Q
+  WrapRest.probe_one
+  WrapRest.g
+  WrapRest.probe_two
+
+-- TapeHead (Goal M step 1, obstruction): from P C0 C1 T (x 3 not in P, C0 C1 generic) the tape T never reaches the head (tape_never_head, no_tape_first), is never touched for non-chain P (tape_untouched), and any tape instance T (e.g. X R) runs as the generic run with the same heads (agree, tape_instance); the continuation called first does not depend on the tape (trun_stop_unique, stop_head_indep, no_branch), so the program-first layout cannot meet the read-branch-return step (no_branch_spec).
+#audit_clean
+  TapeHead.lf_thd
+  TapeHead.trun_stop
+  TapeHead.trun_S3
+  TapeHead.trun_S4
+  TapeHead.chain_head
+  TapeHead.J
+  TapeHead.step_J
+  TapeHead.run_J
+  TapeHead.tape_never_head
+  TapeHead.no_tape_first
+  TapeHead.tape_untouched
+  TapeHead.sig
+  TapeHead.subst_fix
+  TapeHead.thd_subst
+  TapeHead.thdS_back
+  TapeHead.agree
+  TapeHead.tape_instance
+  TapeHead.thdS_thd
+  TapeHead.trun_stop_unique
+  TapeHead.stop_head_indep
+  TapeHead.no_branch
+  TapeHead.no_branch_spec
+
+-- TapeHead, any reduct: standardization for open pure-S terms (vsteps_split: any reduction = head steps then head-preserving internal parallel steps) carries tape_never_head, no_branch, no_branch_spec from the head run trun to any-position reduction VSteps, for pure-S P without x 3 (any_head_trun, tape_never_head_any, no_branch_any, no_branch_spec_any).
+#audit_clean
+  TapeHead.hsteps_trans
+  TapeHead.hsteps_left
+  TapeHead.VPar
+  TapeHead.VPar.refl
+  TapeHead.vstep_vpar
+  TapeHead.VParI
+  TapeHead.VParI.vpar
+  TapeHead.VParI.hv_eq
+  TapeHead.vpar_split
+  TapeHead.vparI_step
+  TapeHead.vpar_steps
+  TapeHead.VParIs
+  TapeHead.VParIs.hv_eq
+  TapeHead.vsteps_split
+  TapeHead.hv_head
+  TapeHead.hstep_tstep
+  TapeHead.hsteps_trun
+  TapeHead.thd_emb_of_hv
+  TapeHead.any_head_trun
+  TapeHead.tape_never_head_any
+  TapeHead.no_branch_any
+  TapeHead.no_branch_spec_any

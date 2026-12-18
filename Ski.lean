@@ -429,6 +429,8 @@ import Ski.LeakLift
 import Ski.ClosedFree
 import Ski.DriftOne
 import Ski.GaugeDrift
+import Ski.WrapRest
+import Ski.TapeHead
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
