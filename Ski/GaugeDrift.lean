@@ -587,7 +587,7 @@ theorem lenK_gauge : ∀ k i n, (gauge c s).lenK i k n = c.lenK i k (n + off c s
 
 omit h0 in
 /-- **Drift is gauge-invariant** (for a passing `c` and a gauge with slack; truncated subtraction makes the
-hypothesis necessary). -/
+hypothesis sufficient; it is necessary only for the gauged certificate to pass). -/
 theorem drift_gauge (hc : ∀ i, c.phaseOk i = true) : (gauge c s).drift = c.drift := by
   have h := cnt_gauge s hL hS c.len 0 0
   rw [Nat.zero_add, Nat.zero_add, MultiCert.MCert.cnt_add c hc, show off c s c.len = off c s 0 by
