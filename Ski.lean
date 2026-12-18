@@ -427,6 +427,8 @@ import Ski.LetterCell
 import Ski.TapeCell
 import Ski.LeakLift
 import Ski.ClosedFree
+import Ski.DriftOne
+import Ski.GaugeDrift
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
