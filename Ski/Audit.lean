@@ -588,6 +588,8 @@ import Ski.RestTidy
 import Ski.LeakDescent
 import Ski.LetterCell
 import Ski.TapeCell
+import Ski.LeakLift
+import Ski.ClosedFree
 
 /-!
 # The audit manifest — build-enforced
@@ -19111,3 +19113,118 @@ open Ski.Audit
   TapeCell.emb_inj
   TapeCell.ton_sub
   TapeCell.no_wrapped_first
+-- LeakLift (Goal J residue, pumped slots): free items abstracted to fresh variables; a leak of the actual run lifts to one of the abstracted run while no free item is unfolded (leak_lift; private markers rule out literal coincidences); noLeak_of_noStall / noLeak_of_noUnfold; KCert corollary headSy_i_noUnfold; census_unfolds (c15, c39, c3 not covered); inst_* and cP instances.
+#audit_clean
+  LeakLift.zs
+  LeakLift.absF
+  LeakLift.absT
+  LeakLift.sig
+  LeakLift.mv
+  LeakLift.mvL
+  LeakLift.bnd
+  LeakLift.lt_mv
+  LeakLift.mv_le_mvL
+  LeakLift.bnd_facts
+  LeakLift.sig_lt
+  LeakLift.subst_fix
+  LeakLift.subst_zs
+  LeakLift.subst_absT
+  LeakLift.run_lift
+  LeakLift.prefix_S
+  LeakLift.ton_S_inj
+  LeakLift.subst_S_headed
+  LeakLift.getD_lt
+  LeakLift.getD_ge
+  LeakLift.Marked
+  LeakLift.sz
+  LeakLift.sz_le
+  LeakLift.sz_lt
+  LeakLift.coincide
+  LeakLift.occ_back
+  LeakLift.occ_absT
+  LeakLift.mem_absF
+  LeakLift.abs_no_leak
+  LeakLift.leak_lift
+  LeakLift.cleanAt
+  LeakLift.thdS_subst_clean
+  LeakLift.noLeak_of_noStall
+  LeakLift.noUnfold
+  LeakLift.noLeak_of_noUnfold
+  LeakLift.headSy_i_noUnfold
+  LeakLift.noUnfold_never
+  LeakLift.census_shape
+  LeakLift.census_unfolds
+  LeakLift.ss
+  LeakLift.inst_noUnfold
+  LeakLift.inst_marked
+  LeakLift.inst_noLeak
+  LeakLift.inst_laws
+  LeakLift.Dp
+  LeakLift.B0
+  LeakLift.A1p
+  LeakLift.X2p
+  LeakLift.cP
+  LeakLift.cP_ok
+  LeakLift.cP_reads
+  LeakLift.cP_marked
+  LeakLift.cP_noUnfold
+  LeakLift.cP_conserves
+
+-- ClosedFree (Goal J residue, census case): closed items as program; TidyC/LeakC (closed admitted after carriers); Law2/LawAt unless LeakC; laws_of_closed (all closed: laws outright); partial abstraction lift (slot-carrying items only, MarkedC, noUnfoldC with checked abstract no-LeakC); census slot 1 by Arrival.prefix_conserves, census_conserve; c3 and hand-built hb_* instances.
+#audit_clean
+  ClosedFree.Adm
+  ClosedFree.TidyC
+  ClosedFree.LeakC
+  ClosedFree.LeakAtC
+  ClosedFree.tidyC_of_tidy
+  ClosedFree.tidyC_of_ton
+  ClosedFree.tidyC_ton_transfer
+  ClosedFree.tidyC_window
+  ClosedFree.tidyC_step
+  ClosedFree.tidyC_trun
+  ClosedFree.tidyC_after
+  ClosedFree.tidyC_arrival_at
+  ClosedFree.arrivalC_or_leak
+  ClosedFree.lawAtC_of_noLeakC
+  ClosedFree.law2C_of_noLeakC
+  ClosedFree.headSy_i_noLeakC
+  ClosedFree.absL
+  ClosedFree.absTC
+  ClosedFree.subst_closed
+  ClosedFree.hasVar_back
+  ClosedFree.hasVar_fwd
+  ClosedFree.map_absL
+  ClosedFree.occ_absL
+  ClosedFree.mem_absL
+  ClosedFree.sig_at
+  ClosedFree.occ_absTC
+  ClosedFree.subst_absTC
+  ClosedFree.run_liftC
+  ClosedFree.sig_hasVar
+  ClosedFree.MarkedC
+  ClosedFree.coincideC
+  ClosedFree.adm_back
+  ClosedFree.leak_liftC
+  ClosedFree.leakB
+  ClosedFree.leakB_of_leakAt
+  ClosedFree.noLeakUpTo
+  ClosedFree.noLeak_of_upTo
+  ClosedFree.noUnfoldC
+  ClosedFree.noLeakC_of_noUnfoldC
+  ClosedFree.headSy_i_noUnfoldC
+  ClosedFree.no_leakC_closed
+  ClosedFree.laws_of_closed
+  ClosedFree.c39_prefix_conserves
+  ClosedFree.c3_prefix_conserves
+  ClosedFree.census_laws
+  ClosedFree.c3_reads
+  ClosedFree.c3_markedC
+  ClosedFree.c3_noUnfoldC
+  ClosedFree.c3_slot2_conserves
+  ClosedFree.census_conserve
+  ClosedFree.K0
+  ClosedFree.hb_noUnfoldC
+  ClosedFree.hb_not_leakLift
+  ClosedFree.hb_markedC
+  ClosedFree.hb_noLeakC
+  ClosedFree.hb_laws

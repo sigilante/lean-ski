@@ -425,6 +425,8 @@ import Ski.RestTidy
 import Ski.LeakDescent
 import Ski.LetterCell
 import Ski.TapeCell
+import Ski.LeakLift
+import Ski.ClosedFree
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
