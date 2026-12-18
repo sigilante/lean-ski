@@ -12,14 +12,14 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal J residue, 2026-12-18).  Builds on `Bad
 constrains EVERY argument after an `x d`-carrier, not only the second: `tidy_after`, `tidy_arrival_at`.  Hence
 `arrival_at_or_leak`: at every arrival `x d A1' B₁ B₂ …` of the run from `S y (x d) A1 A2 R…`, each `B_{m+1}`
 (argument `m + 1`, the slot of the `m`-th item of `A2 :: R`) carries `x d` or is literally an item of `A2 :: R`, or
-a leak window came strictly earlier.  `lawAt_of_noLeak`: with the EXACT hypothesis "every item of `A2 :: R` is
+a leak window came strictly earlier.  `lawAt_of_noLeak`: with the (sufficient, not necessary) hypothesis "every item of `A2 :: R` is
 literally the `m`-th item or is free of `x v`", `NonDriverHead.LawAt d v m` holds when the run passes no leak.
 `law2_and_lawAt_of_noLeak`: one no-leak fact gives `Law2` and `LawAt` at every `m` together.
 `headSy_i_noLeak` (KCert, class W, `PhaseOk`): with `y` and every template item free of `x drv`, every item of
 `a2 :: rest` other than (literally) the `m`-th free of `x j`, slot `j` non-degenerate and not `Z`, and NO LEAK
 window on the run from the block start (free set = the read items `a2 :: rest`), `wr j = rd j`.
 SHARP REDUCTION.  The leak predicate `LeakAt d (A2 :: R) (startT d y A1 A2 R)` mentions neither `m` nor `v`: open
-sentence (b) for rest positions `≥ 3` (rest item `m ≥ 1`) in class W, driver-headed, is reduced to EXACTLY the
+sentence (b) for rest positions `≥ 3` (rest item `m ≥ 1`) in class W, driver-headed, is reduced (one way: no leak implies both; the converse is not claimed; rest positions keep their own hypothesis on `x v`) to the
 leak-reachability question of open sentence (a).  Proving that no run reaches a leak would settle both; reaching
 a leak does not by itself refute either (`BadWindow`: a leak is sufficient, not necessary, for losing `Tidy`).
 
@@ -29,8 +29,8 @@ defined for `n` steps (shape `g`), the unrolled template runs `a + n` steps and 
 (`x 0 := x drv`, `y_i :=` item `i` unrolled).  `splitEnd` computes that end; `unrolled_of_splitEnd`,
 `position_map_split`, `identity_of_split`: `position_map` / `identity_conserves_unrolled` with the run hypothesis
 replaced by (i) `splitEnd c p a n = some E`, (ii) `a + n = blockLen`, (iii) `E = ton (subst π top) P`.
-CORRECTION TO THE BRIEF'S CASE.  "The generic run of `D` arrives on bare items" (`BlockShape.blockLen_eq`'s
-hypothesis) NEVER happens inside an `S`-headed passing block: `unrolled_arrival_invalid` (no bare `x drv` head at
+CORRECTION TO THE BRIEF'S CASE.  "The generic run of `D` arrives on bare items", placed after the template prefix (the arrival hypothesis `hg` of `BlockShape.blockLen_eq`, whose other hypothesis, a driver-headed template, cannot hold here at all;
+with `rdAt drv = 1`) NEVER happens inside a passing block with a non-variable head: `unrolled_arrival_invalid` (no bare `x drv` head at
 any time `≤ blockLen` of the unrolled run) and `shape_no_arrival`.  The block of an `S`-headed template ends
 mid-run of `D`, where the template recurs; so the discharge needs the shape at the CUT `n = blockLen − a`, not at
 an arrival.
@@ -115,7 +115,7 @@ theorem arrival_at_or_leak {d : Nat} {y A1 A2 : Tm} {R : List Tm} (hy : occ d y 
     · exact Or.inl (tidy_arrival_at g hh hB)
     · exact Or.inr ⟨s + 1, Nat.succ_lt_succ hs, p, q, c, R'', by rw [trun_succ_start]; exact hst, hl⟩
 
-/-- **`LawAt` unless a leak.**  Hypothesis on `v` (exact): every item of `A2 :: R` is literally the `m`-th item or
+/-- **`LawAt` unless a leak.**  Hypothesis on `v` (sufficient, not necessary): every item of `A2 :: R` is literally the `m`-th item or
 is free of `x v`.  Then `LawAt d v m` holds when the run passes no leak window.  (For `m = 0` this weakens the
 hypothesis of `BadWindow.law2_of_noLeak`: an item of `R` equal to `A2` may carry `x v`.) -/
 theorem lawAt_of_noLeak {d v m : Nat} {y A1 A2 : Tm} {R : List Tm} (hy : occ d y = false)
@@ -236,7 +236,7 @@ theorem unrolled_arrival_invalid (c : KCert) (p : Phase) (hh : NonVarHead p.top)
       trun_add k 1, UntouchedSuffix.trun_one, OrbitImage.OrbitCouple.thdS_ton] at hb
     cases hb
 
-/-- **`BlockShape.blockLen_eq`'s hypothesis is contradictory inside an `S`-headed block.**  If the template run
+/-- **The arrival hypothesis of `BlockShape.blockLen_eq`, placed after the template prefix, is contradictory inside a passing block with a non-variable head (and `rdAt drv = 1`).**  If the template run
 reaches the driver at time `a` and the generic run of `D` then ARRIVES (head `x 0`) after `n'` steps with
 `a + n' ≤ blockLen`, no block test holds. -/
 theorem shape_no_arrival (c : KCert) (p : Phase) (hh : NonVarHead p.top) (hd : p.drv < c.k)
