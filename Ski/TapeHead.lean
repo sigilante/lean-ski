@@ -2,7 +2,7 @@ import Ski.WrapRest
 import Ski.FifthArg
 
 /-!
-# TapeHead: the last of three arguments never reaches the head first (Goal M, step 1: obstruction)
+# TapeHead: the last of three arguments never reaches the head first, and the program-first layout cannot branch on it (Goal M: obstruction)
 
 Question (Goal M, step 1).  Is there a closed pure-`S` `P` with `P C0 C1 T ↠ T A1 A2 …` under the `S`-only
 head run `StallLaw.trun`, `C0 C1 T` generic (`x 1`, `x 2`, `x 3`)?  `trun` steps only on an `S` head and stops
@@ -16,6 +16,20 @@ ANSWER: NO, for every `P` in which `x 3` does not occur (closed or not; `K`, `I`
 * `tape_instance` (any tape `T`, e.g. `T = X R`; continuations generic): every term on the run from
   `P C0 C1 T` is the generic reached term with `T` substituted for `x 3`, with the SAME head (`S`, a leaf of
   `P`, `C0` or `C1`).  So no material of `T` is at the head before `C0` or `C1` is.
+* `no_branch` (the decisive corollary): for any two tapes `T`, `T'` (e.g. `X_0 R`, `X_1 R`), if both runs reach
+  a term headed by a continuation (`x 1` or `x 2`), it is the SAME continuation: the program-first layout cannot
+  branch on the tape.  (`stop_head_indep`: more generally, any two non-`S` stopping heads agree; each instance
+  run stops exactly where the generic run stops, `trun_stop_unique`.)  `no_branch_spec`: hence no `P` (x 3-free),
+  `X_0`, `X_1` (any terms), `n_0`, `n_1` with, for all `R`, `P C0 C1 (X_0 R)` reaching a `C0`-headed term and
+  `P C0 C1 (X_1 R)` reaching a `C1`-headed term: the read-branch-return step clause, which needs the called
+  continuation to depend on the letter, cannot hold in this layout.
+GOAL M, these two layouts.  With `TapeCell.no_wrapped_first` (the `R`-first layout `X R C0 C1` cannot hand the
+rest, bare or under a closed wrapper, to a continuation) this decides Goal M NEGATIVELY FOR THESE TWO LAYOUTS under
+the head run.  Exact scope: `C0`, `C1` generic variables (as the `Spec`'s `∀ C0 C1` provides; the refutation
+specialises to them); the `S`-only head run `trun`; `P` any term without `x 3`.  NOT covered: layouts where the
+tape stands before the continuations but after other program items (`P A (X R) C0 C1 …` and the like); runs
+where a continuation is instantiated by an `S`-headed term and the run continues past the callback; any other
+step relation; and nothing here bears on pure-`S` universality.
 Proof.  `P` not a chain: `FifthArg`'s invariant (`Inv`) plus "the head occurs in the first argument of the
 previous term, which lies in `F` or is `N`" (`step_J`).  `P` a chain `S (S (… S))`: `chain_head`, the run
 alternates `c (a) (b) z ↦ c' b (a b) z` and ends at `a z (b z)` with head `x 1` or `x 2`.
@@ -199,5 +213,71 @@ theorem tape_instance {P T : Tm} (hP : lf (.x 3) P = false) {n : Nat} {w : Tm}
   obtain ⟨u, hu, rfl⟩ := agree T (fun _ _ hk => tape_never_head hP hk) h
   have hd := tape_never_head hP hu
   exact ⟨u, hu, rfl, hd, thd_subst T u hd⟩
+
+/-! ## No branching on the tape (program-first layout) -/
+
+theorem thdS_thd : ∀ t : Tm, thdS t = thdS (thd t)
+  | .app f _ => thdS_thd f
+  | .S | .K | .I | .x _ => rfl
+
+/-- **The stopping point is unique.**  Two runs from the same term that both end at a non-`S` head end at the
+same term (the run is deterministic and cannot go past a non-`S` head). -/
+theorem trun_stop_unique : ∀ {n n' : Nat} {t u u' : Tm}, trun n t = some u → thdS u = false →
+    trun n' t = some u' → thdS u' = false → u = u'
+  | 0, 0, t, u, u', h, _, h', _ => by
+    simp only [trun, Option.some.injEq] at h h'; rw [← h, ← h']
+  | 0, k + 1, t, u, u', h, hu, h', _ => by
+    simp only [trun, Option.some.injEq] at h; subst h
+    rw [trun_stop hu] at h'; cases h'
+  | k + 1, 0, t, u, u', h, _, h', hu' => by
+    simp only [trun, Option.some.injEq] at h'; subst h'
+    rw [trun_stop hu'] at h; cases h
+  | k + 1, k' + 1, t, u, u', h, hu, h', hu' => by
+    cases hs : thdS t with
+    | false => rw [trun_stop hs] at h; cases h
+    | true =>
+      cases h1 : tstep t with
+      | none => simp [trun, hs, h1] at h
+      | some t₁ =>
+        simp only [trun, hs, h1, if_true, Option.bind_some] at h h'
+        exact trun_stop_unique h hu h' hu'
+
+/-- **The stopping head does not depend on the tape.**  For every `P` without `x 3`, any two tapes `T`, `T'`
+(e.g. `X_0 R`, `X_1 R`) and any counts `n`, `n'`: if the runs from `P C0 C1 T` and `P C0 C1 T'`
+(`C0 = x 1`, `C1 = x 2`) both reach a term with a non-`S` head, the two heads are the same term. -/
+theorem stop_head_indep {P T T' : Tm} (hP : lf (.x 3) P = false) {n n' : Nat} {w w' : Tm}
+    (h : trun n (P ⋆ .x 1 ⋆ .x 2 ⋆ T) = some w) (hw : thdS w = false)
+    (h' : trun n' (P ⋆ .x 1 ⋆ .x 2 ⋆ T') = some w') (hw' : thdS w' = false) : thd w = thd w' := by
+  obtain ⟨u, hu, -, -, e⟩ := tape_instance hP h
+  obtain ⟨u', hu', -, -, e'⟩ := tape_instance hP h'
+  have su : thdS u = false := by rw [thdS_thd, ← e, ← thdS_thd]; exact hw
+  have su' : thdS u' = false := by rw [thdS_thd, ← e', ← thdS_thd]; exact hw'
+  rw [e, e', trun_stop_unique hu su hu' su']
+
+/-- **No branching (program-first layout).**  For every `P` without `x 3`, any tapes `T`, `T'` and counts `n`,
+`n'`: if the run from `P C0 C1 T` reaches a term headed by a continuation (`C0 = x 1` or `C1 = x 2`), and so does
+the run from `P C0 C1 T'`, it is the same continuation.  The continuation called first does not depend on the
+tape. -/
+theorem no_branch {P T T' : Tm} (hP : lf (.x 3) P = false) {n n' : Nat} {w w' : Tm}
+    (h : trun n (P ⋆ .x 1 ⋆ .x 2 ⋆ T) = some w) (hw : thd w = .x 1 ∨ thd w = .x 2)
+    (h' : trun n' (P ⋆ .x 1 ⋆ .x 2 ⋆ T') = some w') (hw' : thd w' = .x 1 ∨ thd w' = .x 2) :
+    thd w = thd w' := by
+  have s : thdS w = false := by rw [thdS_thd]; rcases hw with e | e <;> rw [e] <;> rfl
+  have s' : thdS w' = false := by rw [thdS_thd]; rcases hw' with e | e <;> rw [e] <;> rfl
+  exact stop_head_indep hP h s h' s'
+
+/-- **The read-branch-return step cannot hold in the program-first layout.**  There are no `P` without `x 3`,
+tape builders `X_0`, `X_1` (any terms; closedness is not needed) and counts `n_0`, `n_1` such that for every `R`
+the run from `P C0 C1 (X_0 R)` reaches a term headed by `C0` and the run from `P C0 C1 (X_1 R)` reaches a term
+headed by `C1`, with `C0 = x 1`, `C1 = x 2` generic (as the `Spec`'s `∀ C0 C1` provides).  Only `R := x 0` is
+used. -/
+theorem no_branch_spec : ¬ ∃ (P X0 X1 : Tm) (n0 n1 : Nat), lf (.x 3) P = false ∧ ∀ R : Tm,
+    (∃ w0, trun n0 (P ⋆ .x 1 ⋆ .x 2 ⋆ (X0 ⋆ R)) = some w0 ∧ thd w0 = .x 1) ∧
+    (∃ w1, trun n1 (P ⋆ .x 1 ⋆ .x 2 ⋆ (X1 ⋆ R)) = some w1 ∧ thd w1 = .x 2) := by
+  rintro ⟨P, X0, X1, n0, n1, hP, hs⟩
+  obtain ⟨⟨w0, h0, e0⟩, ⟨w1, h1, e1⟩⟩ := hs (.x 0)
+  have := no_branch hP h0 (.inl e0) h1 (.inr e1)
+  rw [e0, e1] at this
+  cases this
 
 end TapeHead

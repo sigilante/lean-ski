@@ -19410,7 +19410,7 @@ open Ski.Audit
   WrapRest.g
   WrapRest.probe_two
 
--- TapeHead (Goal M step 1, obstruction): from P C0 C1 T (x 3 not in P, C0 C1 generic) the tape T never reaches the head (tape_never_head, no_tape_first), is never touched for non-chain P (tape_untouched), and any tape instance T (e.g. X R) runs as the generic run with the same heads (agree, tape_instance).
+-- TapeHead (Goal M step 1, obstruction): from P C0 C1 T (x 3 not in P, C0 C1 generic) the tape T never reaches the head (tape_never_head, no_tape_first), is never touched for non-chain P (tape_untouched), and any tape instance T (e.g. X R) runs as the generic run with the same heads (agree, tape_instance); the continuation called first does not depend on the tape (trun_stop_unique, stop_head_indep, no_branch), so the program-first layout cannot meet the read-branch-return step (no_branch_spec).
 #audit_clean
   TapeHead.lf_thd
   TapeHead.trun_stop
@@ -19429,3 +19429,8 @@ open Ski.Audit
   TapeHead.thdS_back
   TapeHead.agree
   TapeHead.tape_instance
+  TapeHead.thdS_thd
+  TapeHead.trun_stop_unique
+  TapeHead.stop_head_indep
+  TapeHead.no_branch
+  TapeHead.no_branch_spec
