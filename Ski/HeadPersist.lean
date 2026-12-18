@@ -17,7 +17,7 @@ PROVED.
   non-`S`-headed front item `a`, every reached term has at most one `x j`-headed item.
 * `fresh_two` (kernel-checked datum): the hypothesis of `fresh_one` cannot be dropped.  `S (S (S S) S) S k` reaches
   `S k (S k) (k (S k) (S k))` in 4 steps: two `k`-headed items.  So "a fresh last datum has at most one item" is
-  FALSE as a general law; it holds exactly up to the first contact, and after it whenever the contact stops the run.
+  FALSE as a general law; it holds up to the first contact, and after it when the contact stops the run (`fresh_one`; only this direction is proved, and the bound can also hold after contacts that do not stop the run).
 COROLLARIES.  `one_k1_arg_of_laws` re-derives `TagAfter.one_k1_arg` from `fresh_one` + `rd_contact` (head
 persistence of the `R`-item and the `k0`-item forces a non-`S` front item at the contact), without `run_shape`.
 `TagAfter.hasArg_step` is the one-step case of `persist`.
@@ -26,7 +26,7 @@ depth (`f` variable-free), and `no_store_first` concerns the FIRST argument a co
 becomes the head.  Head persistence only tracks the heads of top-level items: it keeps a `C_a`-item `C_a`-headed but
 says nothing about which arguments the item has collected (they are the `c'` appended when it plays `b`) nor about
 nodes inside items, so neither `Arg` nor `no_store_first` follows.  `no_wrapped_first` is S19's ordering law under
-ANY reduct (`VSteps`), outside the head run altogether.
+ANY reduct (`VSteps`): it is stated for the head run, but its proof goes through the any-reduct law (`Routing.no_T`).
 NOT CLAIMED.  Nothing about `K`, `I` heads (they stall in `trun`), full reduction, or universality.
 -/
 
