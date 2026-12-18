@@ -584,6 +584,7 @@ import Ski.NonDriverHead
 import Ski.BadWindow
 import Ski.LeakReach
 import Ski.RestTidy
+import Ski.LeakDescent
 
 /-!
 # The audit manifest — build-enforced
@@ -18922,3 +18923,42 @@ open Ski.Audit
   RestTidy.c04_block
   RestTidy.c01_identity
   RestTidy.c04_identity
+
+-- LeakDescent (Goal J residue (a)): no run reaches a leak when the free items are variables absent from y, A1 (no_leak), by an invariant on the front carried along the run (pair condition on rightmost leaves, (T), touch clauses); hence Law2 and LawAt at every rest position for that class (law2_and_lawAt).
+#audit_clean
+  LeakDescent.rl
+  LeakDescent.isApp
+  LeakDescent.C
+  LeakDescent.Adj
+  LeakDescent.Good
+  LeakDescent.Z
+  LeakDescent.C_congr
+  LeakDescent.adj_cons_congr
+  LeakDescent.adj_tail
+  LeakDescent.adj_append
+  LeakDescent.adj_of_nonFR
+  LeakDescent.rl_last_targs
+  LeakDescent.good_targs
+  LeakDescent.adj_targs
+  LeakDescent.good_wrap
+  LeakDescent.thd_ne_S_of_var
+  LeakDescent.thdS_of_thd
+  LeakDescent.eq_S_app
+  LeakDescent.snoc_eq_one
+  LeakDescent.snoc_eq_two
+  LeakDescent.Front
+  LeakDescent.Inv
+  LeakDescent.pair_step
+  LeakDescent.S_notin
+  LeakDescent.front_touch
+  LeakDescent.front_wrap_last
+  LeakDescent.getLast?_append_cons
+  LeakDescent.front_deep
+  LeakDescent.inv_step
+  LeakDescent.occ_rl
+  LeakDescent.nonFR_of_free
+  LeakDescent.good_of_free
+  LeakDescent.inv_one
+  LeakDescent.inv_run
+  LeakDescent.no_leak
+  LeakDescent.law2_and_lawAt
