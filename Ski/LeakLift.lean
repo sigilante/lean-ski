@@ -14,14 +14,14 @@ items by fresh variables `x b, x (b+1), …` (`absT`, `absF`; `b ≥ bnd`, above
 `d`).  The abstracted run is covered by `LeakDescent.no_leak`; by `MultiCounter.trun_subst` the actual run is its
 image under `sig b F` (`x (b+i) := F_i`) step for step, for as long as the abstracted run is defined.
 * `leak_lift`: a leak of the actual run at a time `s < L`, where the abstracted run is defined up to `L`, is the
-  image of a leak of the abstracted run — PROVIDED every free item has a PRIVATE MARKER (`Marked`: a variable
+  image of a leak of the abstracted run — PROVIDED the free items are free of `x d` and every free item has a PRIVATE MARKER (`Marked`: a variable
   `x w`, `w ≠ d`, absent from `y`, `A1`, occurring in no other free item except literal duplicates).  The marker
   rules out literal coincidences: an abstracted item `q'` with `σ q' = F_i` must contain a fresh variable whose
   image carries the marker, i.e. whose image is `F_i`, and then `q'` is that variable (`sz_lt`, a size count).
-* `noLeak_of_noStall`: if the abstracted run ENDS CLEANLY at some time `L` (head neither `S` nor a fresh variable,
+* `noLeak_of_noStall` (free items free of `x d`, `Marked`): if the abstracted run ENDS CLEANLY at some time `L` (head neither `S` nor a fresh variable,
   `cleanAt`) then the actual run has NO LEAK AT ANY TIME: before `L` by `leak_lift` + `no_leak`, from `L` on the
   actual run has stopped with the same head.  `noUnfold d y A1 F L` is that condition as a `Bool`; it depends on
-  `y`, `A1`, the NUMBER of free items and the naming base `b = bnd …` only — not on what the free items are.
+  `y`, `A1`, the NUMBER of free items and the naming base `b = bnd …` (which reads their variables) only — not otherwise on what the free items are.
 * `headSy_i_noUnfold` (KCert, class W, `PhaseOk`): `RestTidy.headSy_i_noLeak` with its no-leak hypothesis replaced
   by `Marked` on the read forms and `noUnfold … L = true`: every free slot (positions `≥ 2`, pumped or not)
   satisfying the `RestTidy` hypotheses conserves, `wr j = rd j`.
@@ -29,7 +29,7 @@ image under `sig b F` (`x (b+i) := F_i`) step for step, for as long as the abstr
 INSTANCES (kernel `decide`, hand-built, no search).  CENSUS: in `Ex15.c15`, `Ex39.c39` and `OrbitCouple.c3` the
 only pumped non-driver slot is slot 1 = `A1`, not a free item (free items: closed `W`, `T0`, `S`, and `c3`'s `x 2`
 with `rd = 0`); and in all three the abstracted run (the same run for all three: `y = S`, `A1 = S S (x 1)`)
-UNFOLDS the first free item at time 4 (`census_unfolds`), so `noUnfold` fails for every `L` there.
+UNFOLDS the first free item at time 4 (`census_unfolds`), so `noUnfold` fails for every `L` there.  Independently, their closed free items `W`, `T0`, `S` have no marker, so `Marked` fails too: the theorem would not cover the census even without the unfolding.
 HAND-BUILT: `inst_noLeak` / `inst_laws` (term level, driver `y = S S`, `A1 = S S (x 1)`, two pumped free items
 `S S (x 2)`, `S S (x 3)`, the second in a REST position): no leak, `Law2`, `LawAt` at every rest position.
 `cP` (a three-slot `KCert`, driver context `S (S S) [·]`, template `g Y H`, slot 2 pumped `rd = 1` in free
