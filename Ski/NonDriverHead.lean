@@ -39,7 +39,7 @@ slot's read form, and nothing here says where it ends.
 front free of `v` while at most `m` rest items are touched, given the first `m` rest items free of `v`.
 `rest_touched_block_i`: a slot `j ≠ drv` (non-degenerate) in rest item `m` and in none of `y`, `a1`, rest items
 `< m`: the read item `m` is touched before the block end by a signed fusion, OR it is FROZEN (`subst sw = subst
-sr` on it; then `frozen_conserves`) — the frozen case needs `n = |G|`, `push = []` (`rest_position_case`).
+sr` on it; then `frozen_conserves`) — inside the proof of `rest_position_case` the frozen case forces `n = |G|` and `push = []`; that is not exported in the statement.
 `LawAt d v m` (frozen, absent, or signed at argument `m + 1` of every arrival) generalises `SecondArg.Law2`
 (`lawAt_zero_of_law2`); `lawAt_of_stop` decides it on a stopped run; `lawAt_block`, `headSy_i_wr_eq_rd`: with
 `LawAt` at the block start, the slot conserves.  **`LawAt` is OPEN for every `m`, exactly as `Law2` is**; the
