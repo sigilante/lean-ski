@@ -27,7 +27,7 @@ GOAL M, these two layouts.  With `TapeCell.no_wrapped_first` (the `R`-first layo
 rest, bare or under a closed wrapper, to a continuation) this decides Goal M NEGATIVELY FOR THESE TWO LAYOUTS under
 the head run, and (program-first, pure-`S` `P`) under any reduct (`no_branch_spec_any`).  Exact scope: `C0`, `C1`
 generic variables (as the `Spec`'s `∀ C0 C1` provides; the refutation specialises to them); the `S`-only head run
-`trun` with `P` any term without `x 3`, or any-position `S`-reduction `VSteps` with `P` pure-`S` without `x 3`.
+`trun` with `P` any term without `x 3`, or any-position `S`-reduction `VSteps` with `P`, the tapes, `X0`, `X1` and `R` pure-`S` terms with variables (`VTerm`), `P` without `x 3`.
 NOT covered: layouts where the tape stands before the continuations but after other program items
 (`P A (X R) C0 C1 …` and the like); runs where a continuation is instantiated by an `S`-headed term and the run
 continues past the callback; any-position reduction with `K`, `I` in `P`; any other step relation; and nothing
