@@ -419,6 +419,7 @@ import Ski.UntouchedSuffix
 import Ski.LawTwo
 import Ski.NonDriverHead
 import Ski.BadWindow
+import Ski.RestTidy
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
