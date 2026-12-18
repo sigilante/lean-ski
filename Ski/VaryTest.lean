@@ -8,7 +8,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal P, the Poet's (3), kept by the Hobbit a
 
 **Proved** (`zero_periodic`): for a `KCert` `c` with every phase passing, `Uncoupled c`, and at least one phase,
 for every counter slot `j` there are `P > 0` and `N₀` with
-`nAt (r + P) j = 0 ↔ nAt r j = 0` for all phases `r ≥ N₀`.  So from some phase on, whether slot `j` is zero at
+(at certificate level: `nAt` is the certificate recurrence, transported to the run by `MultiCounter.sound`/RoundLaw, which instantiates the phase template at the counter value; whether a zero counter is a visibly different term depends on the template) `nAt (r + P) j = 0 ↔ nAt r j = 0` for all phases `r ≥ N₀`.  So from some phase on, whether slot `j` is zero at
 phase `r` depends only on `r mod P`: the outcome of any zero test of a slot is fixed by the clock, not by the data.
 `zero_res` is the per-residue form: on each residue class mod `P` past `N₀`, the slot is either always zero or
 never zero.  The proof is `OrbitJordan`'s `nAt_per_res` (counters affine on residue classes, nonnegative drift).

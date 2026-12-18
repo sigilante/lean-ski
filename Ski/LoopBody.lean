@@ -11,8 +11,8 @@ other orders, `Subtract.handed`), not the stack `A_{a-1}`.  Does a second letter
 
 **Proved here** (all from `Subtract.subs1`, `Subtract.subs0`, `FirstReader.pop_empty`; nothing new is run):
 * `wrapped_pop`: on every store of the class with `d + 1` letters under ONE holder and ONE rest wrapper, `nu q`
-  calls `q` after exactly `186 + 52 d` steps on a store with `d` letters, again under one holder and one rest.
-  So the wrapping does NOT accumulate: (one holder, one rest) is a fixed point of a letter.
+  reaches `q` applied to a store with `d` letters (with the rest) at step `186 + 52 d`, again under one holder or packet and one rest (that no earlier term is `q`-headed is NOT proved for a wrapped store). The class is its own output, so any number of letters runs.
+  So the wrapping does NOT accumulate: (one holder or packet, one rest) is a fixed point of a letter.
 * `bare_pop`: on the bare stack `mus (ba e C) (d + 1)` the same letter takes `176 + 52 d` steps and hands over a
   store of the same wrapped kind.  The wrapper costs exactly 10 steps more, every round.
 * `wrapped_empty` / `bare_empty`: on the empty store, wrapped or bare, the base program `C` is called (65 / 55 steps).
