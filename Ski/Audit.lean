@@ -601,6 +601,7 @@ import Ski.Interleave
 import Ski.TagAfter
 import Ski.HeadPersist
 import Ski.LaterRead
+import Ski.LoopBody
 
 /-!
 # The audit manifest — build-enforced
@@ -19662,3 +19663,16 @@ open Ski.Audit
   LaterRead.tag1_after_rest
   LaterRead.tag_after_rest
   LaterRead.rest_mid
+
+-- LoopBody (Goal P, part 1a): S32's wrapped store is transparent to a second letter; one holder and one rest are a fixed point of a letter (186 + 52 d steps, 10 more than on the bare stack); the empty store calls the base program (65 / 55 steps); the handed store holds the program in its rest wrapper. No loop is built.
+#audit_clean
+  LoopBody.wrapped_pop
+  LoopBody.bare_pop
+  LoopBody.wrapped_empty
+  LoopBody.bare_empty
+  LoopBody.second
+  LoopBody.holds_program
+  LoopBody.rest_calls
+  LoopBody.second_1
+  LoopBody.second_2
+  LoopBody.second_3
