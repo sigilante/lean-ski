@@ -35,19 +35,19 @@ driver repairs that instance (`c00_unrolled_run`, `c00_identity`).  Not covered:
 NON-driver variable at the head (a pumped head slot, or a slot exposed mid-block): the actual run then enters that
 slot's read form, and nothing here says where it ends.
 
-(b2) REST POSITIONS `≥ 3` IN CLASS W.  `front_trun_m`, `front_start_run_m`: `UntouchedSuffix.front_trun` with the
+(b2) REST POSITIONS IN CLASS W (rest item `m ≥ 0`, i.e. template argument `m + 2`; the new content is `m ≥ 1`, argument 3 and beyond).  `front_trun_m`, `front_start_run_m`: `UntouchedSuffix.front_trun` with the
 front free of `v` while at most `m` rest items are touched, given the first `m` rest items free of `v`.
 `rest_touched_block_i`: a slot `j ≠ drv` (non-degenerate) in rest item `m` and in none of `y`, `a1`, rest items
 `< m`: the read item `m` is touched before the block end by a signed fusion, OR it is FROZEN (`subst sw = subst
 sr` on it; then `frozen_conserves`) — inside the proof of `rest_position_case` the frozen case forces `n = |G|` and `push = []`; that is not exported in the statement.
 `LawAt d v m` (frozen, absent, or signed at argument `m + 1` of every arrival) generalises `SecondArg.Law2`
 (`lawAt_zero_of_law2`); `lawAt_of_stop` decides it on a stopped run; `lawAt_block`, `headSy_i_wr_eq_rd`: with
-`LawAt` at the block start, the slot conserves.  **`LawAt` is OPEN for every `m`, exactly as `Law2` is**; the
+`LawAt` at the block start, the slot conserves.  **`LawAt` is OPEN for `m ≥ 1`, and for `m = 0` when `y ≠ S`** (for `y = S`, `m = 0` follows from `LawTwo.law2_yS` / `OrbitCouple.frozen_args`); the
 caveat of `SecondArg` applies (at block level `LawAt` is equivalent to the target for that item).
 
 CENSUS (`decide +kernel`).  `census_driver_headed`: `c15`, `c39`, `ofMulti c21` (both phases), `OrbitCouple.c3`
 are driver-headed.  `linear_S_headed`: EVERY template of the 36 `LinearCerts` certificates and of
-`MultiCert.c21`, `c32`, `c36` is `S`-headed: the LINEAR one-counter census lies in class (b1)(ii), not in
+`MultiCert.c21`, `c32`, `c36` is `S`-headed: every one of the 36 certified LinearCerts (a sample of the LINEAR census class) and the 3 PERIODIC MultiCert certificates lie in class (b1)(ii), not in
 `Arrival`'s class.  It needs no conservation law: `conserveAt_ofMulti` (every `ofMulti` certificate conserves
 trivially, `rd = wr = 0` on the counter).
 
@@ -417,8 +417,8 @@ theorem conserve_of_sr_sw (c : KCert) (p : Phase) {j : Nat} (hj : j < c.k) (hn :
   simp only [sw, sr, subK, if_pos hj] at h
   exact itrT_inj hn _ _ _ h.symm
 
-/-- **Identity positions conserve, for a template with a non-variable head** (the generalisation of
-`Arrival.identity_conserves` (an analogue, not a generalisation); here `T` is the template itself, every variable opaque). -/
+/-- **Identity positions conserve, for a template with a non-variable head** (
+an analogue of `Arrival.identity_conserves`, not a generalisation; here `T` is the template itself, every variable opaque). -/
 theorem identity_conserves_top (c : KCert) (p : Phase) (hh : NonVarHead p.top) {π : Nat → Tm} {P : List Tm}
     (hg : trun p.blockLen p.top = some (ton (subst π p.top) P))
     (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p))
@@ -666,7 +666,7 @@ theorem frozen_conserves (c : KCert) (p : Phase) {u : Tm} (h : subst (sw c p) u 
 
 /-- **The law at rest position `m`** (template argument `m + 2`): every arrival at `x d` has its argument `m + 1`
 equal to the read item `m` (frozen), free of `v` (absent), or carrying `x d` (signed).  `LawAt d v 0` follows from
-`SecondArg.Law2` (`lawAt_zero_of_law2`).  **`LawAt` is OPEN for every `m`, exactly as `Law2` is**: here it is a
+`SecondArg.Law2` (`lawAt_zero_of_law2`).  **`LawAt` is OPEN for `m ≥ 1`, and for `m = 0` when `y ≠ S`** (for `y = S`, `m = 0` follows from `LawTwo.law2_yS` / `OrbitCouple.frozen_args`): here it is a
 hypothesis, decidable on a stopped run (`lawAt_of_stop`). -/
 def LawAt (d v m : Nat) (y A1 A2 : Tm) (R : List Tm) : Prop :=
   ∀ (L : Nat) (t B : Tm), trun L (startT d y A1 A2 R) = some t → thd t = .x d → (targs t)[m + 1]? = some B →
@@ -792,7 +792,7 @@ theorem census_driver_headed : drvHeaded Ex15.c15 = true ∧ drvHeaded Ex39.c39 
     drvHeaded (ofMulti Ex21.c21) = true ∧ drvHeaded OrbitImage.OrbitCouple.c3 = true := by decide +kernel
 
 /-- **Every certificate of `LinearCerts` and the three of `MultiCert` has `S`-headed templates in every phase**:
-the LINEAR one-counter census lies entirely in class (b1)(ii), not in `Arrival`'s driver-headed class. -/
+every one of the 36 certified LinearCerts (a sample of the LINEAR class) and the 3 PERIODIC MultiCert certificates lie in class (b1)(ii), not in `Arrival`'s driver-headed class. -/
 theorem linear_S_headed : [LinearCerts.c00, LinearCerts.c01, LinearCerts.c02, LinearCerts.c03,
     LinearCerts.c04, LinearCerts.c05, LinearCerts.c06, LinearCerts.c09, LinearCerts.c10, LinearCerts.c12,
     LinearCerts.c13, LinearCerts.c14, LinearCerts.c16, LinearCerts.c17, LinearCerts.c18, LinearCerts.c20,
@@ -815,7 +815,7 @@ theorem ofMulti_ph_cases (c : MultiCert.MCert) (i : Nat) :
     | succ n => exact ih n
 
 /-- **Every `ofMulti` certificate conserves trivially** (its only non-driver slot, the counter, is read and
-written with `0` layers), whatever the head of its templates: the S-headed LINEAR census needs no
+written with `0` layers), whatever the head of its templates: these S-headed sample certificates need no
 conservation law. -/
 theorem conserveAt_ofMulti (c : MultiCert.MCert) (i : Nat) : Conserve.ConserveAt (ofMulti c) i := by
   intro j hj hjd

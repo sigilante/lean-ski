@@ -24,7 +24,7 @@ since `N z…` decomposes only at the head, which is an arrival) is kept by ever
 * `law2_of_frozen_at`: if the run ever reaches a term with no bare copy of `N` outside the arguments of applied copies (those are never read again; every outermost copy applied to an
   admissible argument), `Law2` holds.
 
-`LAW2` FOR `y = S` (proved: `law2_yS`, for every `v`, any `A1`, `A2`, `R` free of `x d`).  Two steps give
+`LAW2` FOR `y = S` (`law2_yS`, for every `v`, any `A1`, `A2`, `R` free of `x d`): NOT NEW — it re-derives through `Ok2` the frozen-arguments law already on master, `OrbitCouple.frozen_args` (run form) and `OrbitCouple.frozen_block` (phase form); `ZAbsorber` cites it for `y = S`.  Two steps give
 `A1 A2 (N A2) R…`: the only copy of `N` is applied to `A2`, so `law2_of_frozen_at` applies.  KCert corollary
 `conserve_second_SS`: in a phase that passes its tests, driver context acting as `u ↦ S S u`, template
 `x drv a1 a2 rest…` with `a1`, `a2`, `rest` free of `x drv` and `a2` free of `Z`, every slot with a non-degenerate
@@ -376,7 +376,7 @@ open OrbitImage (NonDeg)
 /-- **A second-position slot of a driver-headed phase with driver context `u ↦ S S u` conserves.**  Template
 `x drv a1 a2 rest…` with `a1`, `a2`, `rest` free of the driver variable, `a2` free of `Z`; a slot `j` with a
 non-degenerate context occurring in `a2`: `wrAt j = rdAt j`.  (`SecondArg.headSy2_wr_eq_rd` with `Law2` supplied
-by `law2_yS`; the substituted items are free of `x drv` by `UntouchedSuffix.sr_free`.) -/
+by `law2_yS` (equivalently `OrbitCouple.frozen_block`, already on master); the substituted items are free of `x drv` by `UntouchedSuffix.sr_free`.) -/
 theorem conserve_second_SS (c : KCert) (i : Nat) (hP : c.PhaseOk i) {a1 a2 : Tm} {rest : List Tm}
     (htop : (c.ph i).top = ton (.x (c.ph i).drv ⋆ a1 ⋆ a2) rest)
     (hcx : ∀ u, fill (c.cx (c.ph i).drv) u = .S ⋆ .S ⋆ u)
