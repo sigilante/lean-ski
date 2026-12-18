@@ -433,6 +433,11 @@ import Ski.WrapRest
 import Ski.TapeHead
 import Ski.ChainGate
 import Ski.RenewCell
+import Ski.Alternation
+import Ski.Interleave
+import Ski.TagAfter
+import Ski.HeadPersist
+import Ski.LaterRead
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec

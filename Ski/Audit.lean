@@ -596,6 +596,11 @@ import Ski.WrapRest
 import Ski.TapeHead
 import Ski.ChainGate
 import Ski.RenewCell
+import Ski.Alternation
+import Ski.Interleave
+import Ski.TagAfter
+import Ski.HeadPersist
+import Ski.LaterRead
 
 /-!
 # The audit manifest — build-enforced
@@ -19540,3 +19545,120 @@ open Ski.Audit
   RenewCell.word11
   RenewCell.chain_app
   RenewCell.one_live_letter
+
+-- Alternation (Goal O, part 1): a slot is consumed only while a chain stands among its three front items (ChainGate.locality on spines, at every point of a run); corollaries for TapeHead, ChainGate, RenewCell and TapeCell's R-first layout.
+#audit_clean
+  Alternation.spine
+  Alternation.alternation
+  Alternation.trun_from
+  Alternation.alternation_run
+  Alternation.consumed_needs_chain
+  Alternation.trun_last
+  Alternation.tape_untouched'
+  Alternation.tape_never_head'
+  Alternation.cont_dead'
+  Alternation.word_k1_dead
+  Alternation.chain_layout_k1_dead
+  Alternation.rfirst_C1_dead
+
+-- Interleave (Goal O, part 2): layout (c, k0, c, k1), c = S S. Letter S tags K0 at slot 3, before K1 (read_S, word_SS); genericity: for every closed letter whose generic read stops R-headed (at least 4 args), the read after a slot-3 tag not headed by k1 never reaches K1, so no k1-tag (second_read, tag_before_k1_obstructed). Tags after K1: open.
+#audit_clean
+  Interleave.c
+  Interleave.rd
+  Interleave.read_S
+  Interleave.word_SS
+  Interleave.sg
+  Interleave.thdS_subst
+  Interleave.lift
+  Interleave.subst_ps
+  Interleave.second_read
+  Interleave.thd_subst_sg
+  Interleave.targs_subst_sg
+  Interleave.thd_sg_ne
+  Interleave.stop_unique
+  Interleave.tag_before_k1_obstructed
+
+-- TagAfter (Goal O, part 3): layout (c, k0, c, k1), first read of every closed pure-S letter. Items keep their heads; K1 is touched only at the contact S a b K1 with {a, b} = {R-item, K0-item}, where the run stops (run_shape). Hence at most one K1-headed argument (one_k1_arg): the K1-tag after K1 is obstructed (tag1_after_k1_obstructed); slot 2 = c with a K1-headed slot 3 and any slot 4 is unreachable (tag_after_k1_obstructed, via the predecessor-closed set Bad). Not covered: later reads, loose slot 2.
+#audit_clean
+  TagAfter.nk
+  TagAfter.nk_app
+  TagAfter.nk_ps
+  TagAfter.nk_thd
+  TagAfter.nk_targs
+  TagAfter.nk_step
+  TagAfter.hasArg
+  TagAfter.hasArg_step
+  TagAfter.tstep_last
+  TagAfter.Pre
+  TagAfter.Contact
+  TagAfter.trun_stop
+  TagAfter.run_shape
+  TagAfter.rd0
+  TagAfter.pre_rd
+  TagAfter.shape_rd
+  TagAfter.isK1
+  TagAfter.isK1_false
+  TagAfter.isK1_true
+  TagAfter.nK1
+  TagAfter.nK1_append
+  TagAfter.nK1_nk
+  TagAfter.one_k1_arg
+  TagAfter.tag1_after_k1_obstructed
+  TagAfter.Bad
+  TagAfter.no_app_tail
+  TagAfter.eq_S
+  TagAfter.bad_back
+  TagAfter.bad_run
+  TagAfter.not_bad_rd
+  TagAfter.targs_snoc
+  TagAfter.tag_after_k1_obstructed
+
+-- HeadPersist (Goal O, closing gaps): general laws for every pure-S head run. Head persistence (non-S-headed items keep their heads until opened, which stops the run); multiplicity (the x j-headed count rises only through the spine of the opened item); fresh last datum (one x j-item up to the first contact, and after it if the contact stops; fresh_two: not in general). TagAfter.one_k1_arg re-derived from these laws (one_k1_arg_of_laws).
+#audit_clean
+  HeadPersist.persist
+  HeadPersist.persist_var
+  HeadPersist.isV
+  HeadPersist.nV
+  HeadPersist.nV_append
+  HeadPersist.count_step
+  HeadPersist.count_step_le
+  HeadPersist.count_run
+  HeadPersist.fr
+  HeadPersist.fr_app
+  HeadPersist.fr_thd
+  HeadPersist.fr_targs
+  HeadPersist.nV_fr
+  HeadPersist.PreV
+  HeadPersist.fresh_shape
+  HeadPersist.isV_self
+  HeadPersist.nV_pre
+  HeadPersist.nV_contact
+  HeadPersist.fresh_one
+  HeadPersist.fresh_two
+  HeadPersist.fresh_two_count
+  HeadPersist.rd_contact
+  HeadPersist.isK1_eq
+  HeadPersist.nK1_eq
+  HeadPersist.one_k1_arg_of_laws
+
+-- LaterRead (Goal O, closing gaps): TagAfter's gaps. (a) loose slot 2: any S-headed slot 2 with a k1-headed slot 3 and any slot 4 is unreachable in the first read (tag_after_loose; BadL closed under predecessors up to EndS). (b) later reads: every run of rd0 x followed by any rest is the first read with the rest carried along (rest_read); at most one k1-item beyond the rest's, no new tag at slot 4 after k1 (one_k1_rest, tag1_after_rest, tag_after_rest; rest_mid: the bound is attained by an old tag).
+#audit_clean
+  LaterRead.BadL
+  LaterRead.EndS
+  LaterRead.app_tail
+  LaterRead.ends_tail
+  LaterRead.endS_back
+  LaterRead.badL_back
+  LaterRead.badL_run
+  LaterRead.not_badL_rd
+  LaterRead.tag_after_loose
+  LaterRead.tag_after_c
+  LaterRead.steps3
+  LaterRead.run_lift
+  LaterRead.two_le
+  LaterRead.rd_steps
+  LaterRead.rest_read
+  LaterRead.one_k1_rest
+  LaterRead.tag1_after_rest
+  LaterRead.tag_after_rest
+  LaterRead.rest_mid
