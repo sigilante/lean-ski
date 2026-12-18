@@ -595,6 +595,7 @@ import Ski.GaugeDrift
 import Ski.WrapRest
 import Ski.TapeHead
 import Ski.ChainGate
+import Ski.RenewCell
 
 /-!
 # The audit manifest — build-enforced
@@ -19497,3 +19498,45 @@ open Ski.Audit
   ChainGate.gate_D
   ChainGate.fold_var
   ChainGate.fold_D
+
+-- RenewCell (Goal N, the fold cell X_a R = S x_a R): first_arg_fixed (R only as R k0); one-step branch x1 = S S, x0 = S (S S) (S S) for all R, K0, K1; the four words (three show the second letter); no_renew: for every closed non-chain first letter and every closed second letter the word never shows k1 second (locality + first arg + leaf count); one_live_letter in the layout (c, k0, k1).
+#audit_clean
+  RenewCell.cell
+  RenewCell.x1
+  RenewCell.x0
+  RenewCell.x0c
+  RenewCell.branch1
+  RenewCell.branch0
+  RenewCell.branch0_chain
+  RenewCell.branch_stop
+  RenewCell.letters_differ
+  RenewCell.renew_S
+  RenewCell.fa
+  RenewCell.fa_cellR
+  RenewCell.fa_app
+  RenewCell.fa_ps
+  RenewCell.fa_inv
+  RenewCell.fa_cell_inv
+  RenewCell.fa_redex
+  RenewCell.fa_step
+  RenewCell.fa_run
+  RenewCell.fa_head
+  RenewCell.first_arg_fixed
+  RenewCell.fa_single
+  RenewCell.lv
+  RenewCell.lv_pos
+  RenewCell.lv_step
+  RenewCell.lv_run
+  RenewCell.lf_of_thd
+  RenewCell.word
+  RenewCell.word_step
+  RenewCell.x1_ne_S
+  RenewCell.no_renew
+  RenewCell.no_renew_01
+  RenewCell.A0
+  RenewCell.word00
+  RenewCell.word01
+  RenewCell.word10
+  RenewCell.word11
+  RenewCell.chain_app
+  RenewCell.one_live_letter
