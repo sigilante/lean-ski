@@ -593,6 +593,7 @@ import Ski.ClosedFree
 import Ski.DriftOne
 import Ski.GaugeDrift
 import Ski.WrapRest
+import Ski.TapeHead
 
 /-!
 # The audit manifest — build-enforced
@@ -19408,3 +19409,23 @@ open Ski.Audit
   WrapRest.probe_one
   WrapRest.g
   WrapRest.probe_two
+
+-- TapeHead (Goal M step 1, obstruction): from P C0 C1 T (x 3 not in P, C0 C1 generic) the tape T never reaches the head (tape_never_head, no_tape_first), is never touched for non-chain P (tape_untouched), and any tape instance T (e.g. X R) runs as the generic run with the same heads (agree, tape_instance).
+#audit_clean
+  TapeHead.lf_thd
+  TapeHead.trun_stop
+  TapeHead.trun_S3
+  TapeHead.trun_S4
+  TapeHead.chain_head
+  TapeHead.J
+  TapeHead.step_J
+  TapeHead.run_J
+  TapeHead.tape_never_head
+  TapeHead.no_tape_first
+  TapeHead.tape_untouched
+  TapeHead.sig
+  TapeHead.subst_fix
+  TapeHead.thd_subst
+  TapeHead.thdS_back
+  TapeHead.agree
+  TapeHead.tape_instance
