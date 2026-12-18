@@ -9,7 +9,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md`, Goal J, the Wizard's feasibility report of 2
 not headed by the driver).  `MultiCounter.PhaseOk` does NOT require the driver at the head of the template; every
 law of `Arrival`, `SecondArg`, `UntouchedSuffix` assumes `top = ton (x drv) items`.  This module treats the rest.
 
-(b1)(i) DEAD CLASSES (proved, no hypothesis beyond `check` and `Visible`).  A passing block of length `0` whose
+(b1)(i) DEAD CLASSES (proved, no hypothesis beyond `check` and `Visible`; the head slot's `rd ≤ wr` comes from `PhaseOk`).  A passing block of length `0` whose
 template is not headed by the driver is a NO-OP (`NoOp`: `subst sr top = subst sw top`, empty push): for a
 non-variable head (`noop_of_nonvar`, by `ton_subst_cancel`), for a head slot whose read form has a variable head
 (`noop_of_var_head`, which also forces length `0`: a variable-headed block start runs no step; the written head
@@ -26,7 +26,7 @@ headed by `K` or `I`, by `Z` or another variable, or by a slot read with a varia
 blockStart`) and a template with a non-variable head, if the open run of `T` lasts `blockLen` steps and ends at
 `ton (subst π top) P`, then `subst σ (π j) = sw j` for every variable of the template and `P.map σ = push` (the
 engine is `trun_subst`; alignment by `ton_subst_cancel`).  Corollaries: `identity_conserves_top` (`T = top`: a
-slot with `π j = x j` has `wr = rd`, the generalisation of `Arrival.identity_conserves`) and
+slot with `π j = x j` has `wr = rd`, the ANALOGUE for non-variable heads of `Arrival.identity_conserves`; neither implies the other) and
 `identity_conserves_unrolled` (`T = unrolled`: the driver context unrolled, `σ = srU`).  THE OBSTACLE: the
 hypothesis that the open run of the abstraction lasts the whole block and ends at a template instance is a
 decidable check on given data, not derived.  With `T = top` it fails as soon as a variable reaches the head:
@@ -289,7 +289,7 @@ theorem noop_of_pumped_head (c : KCert) (p : Phase) {l : Nat} {items : List Tm} 
 
 /-- **Length zero is a no-op off the driver head.**  A passing block of length `0` whose template is not headed
 by the driver variable (and whose head slot, if any, has `rd ≤ wr`) reads and writes the same template and pushes
-nothing. -/
+nothing.  (The conjunct `l ≠ p.drv` of `hP` is redundant: the clause `rd ≤ wr` already excludes the driver.) -/
 theorem len0_noop (c : KCert) (p : Phase)
     (hP : ∀ l, thd p.top = .x l → l ≠ p.drv ∧ (l < c.k → p.rdAt l ≤ p.wrAt l)) (hL : p.blockLen = 0)
     (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p)) : NoOp c p := by
@@ -418,7 +418,7 @@ theorem conserve_of_sr_sw (c : KCert) (p : Phase) {j : Nat} (hj : j < c.k) (hn :
   exact itrT_inj hn _ _ _ h.symm
 
 /-- **Identity positions conserve, for a template with a non-variable head** (the generalisation of
-`Arrival.identity_conserves`; here `T` is the template itself, every variable opaque). -/
+`Arrival.identity_conserves` (an analogue, not a generalisation); here `T` is the template itself, every variable opaque). -/
 theorem identity_conserves_top (c : KCert) (p : Phase) (hh : NonVarHead p.top) {π : Nat → Tm} {P : List Tm}
     (hg : trun p.blockLen p.top = some (ton (subst π p.top) P))
     (hb : trun p.blockLen (c.blockStart p) = some (c.blockEnd p))
@@ -614,7 +614,7 @@ driver context `u ↦ S y u`, a passing block test), a slot `j ≠ drv` of non-d
 `m`-th rest item (`(a2 :: rest)[m]`) and in none of `y`, `a1` and the rest items before it.  Then the read item
 is touched strictly before the block end by a fusion whose wrapper carries `x drv`, or the item is written back
 unchanged (`subst sw = subst sr` on it; then `wr j = rd j`, `frozen_conserves`).  For `m = 0` the frozen case
-cannot arise (`UntouchedSuffix.rest_touched_block`); for `m ≥ 1` it arises only with an empty push. -/
+cannot arise (`UntouchedSuffix.rest_touched_block`); for `m ≥ 1` the proof shows it arises only with an empty push (a remark on the proof, not part of the statement). -/
 theorem rest_touched_block_i (c : KCert) (p : Phase) {y a1 a2 : Tm} {rest : List Tm}
     (htop : p.top = ton (.x p.drv ⋆ a1 ⋆ a2) rest)
     (hd : p.drv < c.k) (hcx : ∀ u, fill (c.cx p.drv) u = .S ⋆ y ⋆ u)
