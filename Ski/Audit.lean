@@ -587,6 +587,7 @@ import Ski.LeakReach
 import Ski.RestTidy
 import Ski.LeakDescent
 import Ski.LetterCell
+import Ski.TapeCell
 
 /-!
 # The audit manifest — build-enforced
@@ -19082,3 +19083,29 @@ open Ski.Audit
   LetterCell.d_pureS
   LetterCell.seed_first
   LetterCell.seed_second
+
+-- TapeCell (Goal K part 1, obstruction): the argument law (a variable stored as X R, X closed, is a direct argument only of closed terms in every S-only head run), so no tape cell X_a R C0 C1 J… ↠ C_a R jk J… exists, in the R-first or the program-first layout; the wrapped variant C_a (M R) is excluded R-first by ORD.
+#audit_clean
+  TapeCell.nv
+  TapeCell.Arg
+  TapeCell.tstep_nv
+  TapeCell.tstep_not_x
+  TapeCell.tstep_arg
+  TapeCell.trun_arg
+  TapeCell.arg_ton_head
+  TapeCell.arg_ton
+  TapeCell.not_head_first
+  TapeCell.arg_of_nv
+  TapeCell.v
+  TapeCell.arg_tape
+  TapeCell.start_first
+  TapeCell.start_prog
+  TapeCell.no_store_first
+  TapeCell.no_store_prog
+  TapeCell.no_tape_cell_first
+  TapeCell.no_tape_cell_prog
+  TapeCell.lettercell_not_arg
+  TapeCell.hsteps_vsteps
+  TapeCell.emb_inj
+  TapeCell.ton_sub
+  TapeCell.no_wrapped_first
