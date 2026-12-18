@@ -30,6 +30,14 @@ specialises to them); the `S`-only head run `trun`; `P` any term without `x 3`. 
 tape stands before the continuations but after other program items (`P A (X R) C0 C1 …` and the like); runs
 where a continuation is instantiated by an `S`-headed term and the run continues past the callback; any other
 step relation; and nothing here bears on pure-`S` universality.
+SIGNIFICANCE (Wizard).  Not a new law: for non-chain `P`, `tape_never_head` is `FifthArg.last_kept` (the last
+argument is never used) plus the one-line strengthening that the head never contains it; `agree`/`no_branch` are
+the standard genericity argument (a run is uniform in a variable until that variable reaches the head).  What is new
+is the application closing the program-first route of Goal M.  Relation gap: `TapeCell.no_wrapped_first` is stated
+for ANY reduct (`VSteps`), this file for the head run `trun`; reading Goal M's `↠` as any reduct here needs
+standardization (classical for combinatory logic, NOT mechanized).  `no_branch_spec` is stated with `∃ n0 n1, ∀ R`;
+`no_branch` gives the stronger per-`R` form, and only the head `C_a` is required, so it refutes more than the
+step clause asks.
 Proof.  `P` not a chain: `FifthArg`'s invariant (`Inv`) plus "the head occurs in the first argument of the
 previous term, which lies in `F` or is `N`" (`step_J`).  `P` a chain `S (S (… S))`: `chain_head`, the run
 alternates `c (a) (b) z ↦ c' b (a b) z` and ends at `a z (b z)` with head `x 1` or `x 2`.
