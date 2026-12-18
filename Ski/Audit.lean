@@ -580,6 +580,7 @@ import Ski.InverseTable
 import Ski.Ledger
 import Ski.UntouchedSuffix
 import Ski.LawTwo
+import Ski.NonDriverHead
 
 /-!
 # The audit manifest — build-enforced
@@ -18755,3 +18756,78 @@ open Ski.Audit
   LawTwo.law2_of_frozen_at
   LawTwo.law2_yS
   LawTwo.conserve_second_SS
+-- Templates not headed by the driver (NonDriverHead, Goal J residue (b)): length-0 blocks off the driver head are no-ops (len0_noop), so every phase of a checked Visible certificate has 0 < blockLen and an S-headed block start (blockLen_pos, blockStart_S, head_classes); position_map / identity_conserves_top / identity_conserves_unrolled for S-headed templates (conditional on the abstraction run lasting the block); rest positions >= 3 in class W (front_trun_m, rest_touched_block_i: touched or frozen; LawAt open, lawAt_block); census: c15, c39, ofMulti c21, c3 driver-headed; all LinearCerts and MultiCert certificates S-headed; conserveAt_ofMulti.
+#audit_clean
+  NonDriverHead.NonVarHead
+  NonDriverHead.subst_nonvar
+  NonDriverHead.ton_subst_cancel
+  NonDriverHead.thd_not_app
+  NonDriverHead.nonvar_head_cases
+  NonDriverHead.fill_var_head
+  NonDriverHead.itrT_var_head
+  NonDriverHead.thd_itrT_var
+  NonDriverHead.itrT_nonvar
+  NonDriverHead.blockStart_sr
+  NonDriverHead.blockEnd_sw
+  NonDriverHead.NoOp
+  NonDriverHead.len0_eq
+  NonDriverHead.len0_of_var_head
+  NonDriverHead.noop_of_nonvar
+  NonDriverHead.sw_ext
+  NonDriverHead.blockStart_var
+  NonDriverHead.len0_var_eq
+  NonDriverHead.noop_of_head_eq
+  NonDriverHead.noop_of_var_head
+  NonDriverHead.noop_of_pumped_head
+  NonDriverHead.len0_noop
+  NonDriverHead.noop_occ
+  NonDriverHead.noop_conserves
+  NonDriverHead.noop_no_driver
+  NonDriverHead.blockLen_pos
+  NonDriverHead.blockStart_S
+  NonDriverHead.head_classes
+  NonDriverHead.position_map
+  NonDriverHead.conserve_of_sr_sw
+  NonDriverHead.identity_conserves_top
+  NonDriverHead.unroll
+  NonDriverHead.srU
+  NonDriverHead.unrolled
+  NonDriverHead.subst_unrolled
+  NonDriverHead.identity_conserves_unrolled
+  NonDriverHead.front_trun_m
+  NonDriverHead.front_start_run_m
+  NonDriverHead.getElem?_getD
+  NonDriverHead.classW_forms
+  NonDriverHead.rest_position_case
+  NonDriverHead.rest_touched_block_i
+  NonDriverHead.frozen_conserves
+  NonDriverHead.LawAt
+  NonDriverHead.lawAt_zero_of_law2
+  NonDriverHead.okAt
+  NonDriverHead.lawAt_of_stop
+  NonDriverHead.lawAt_block
+  NonDriverHead.headSy_i_wr_eq_rd
+  NonDriverHead.drvHeaded
+  NonDriverHead.mHeadS
+  NonDriverHead.census_driver_headed
+  NonDriverHead.linear_S_headed
+  NonDriverHead.ofMulti_ph_cases
+  NonDriverHead.conserveAt_ofMulti
+  NonDriverHead.c00K
+  NonDriverHead.ph00
+  NonDriverHead.c00_top_stops
+  NonDriverHead.π00
+  NonDriverHead.P00
+  NonDriverHead.c00_unrolled_run
+  NonDriverHead.c00_block
+  NonDriverHead.c00_top_S
+  NonDriverHead.c00_identity
+  NonDriverHead.c3
+  NonDriverHead.ph3
+  NonDriverHead.c3_top
+  NonDriverHead.c3_cx
+  NonDriverHead.c3_block
+  NonDriverHead.c3_touch
+  NonDriverHead.c3_rest_case
+  NonDriverHead.c3_lawAt
+  NonDriverHead.c3_slot2
