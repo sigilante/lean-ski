@@ -12,15 +12,15 @@ FIRST, THE CENSUS IS ALREADY COVERED BY AN EARLIER LAW (checked).  In `c15`, `c3
 slot is slot 1 = `A1`, and it lies in the frozen prefix: `Arrival.c15_prefix_conserves` (existing),
 `c39_prefix_conserves`, `c3_prefix_conserves` (new, same proof: class W, arity 2, `goodAt` after two generic
 steps).  `census_conserve`: `ConserveAt` at phase 0 for all three, by laws (slot 1 by the prefix law; `c3`'s slot 2,
-`rd = wr = 0`, by `headSy_i_noUnfoldC` below).  So "the census case" was a gap of the general leak theory only.
+`rd = wr = 0`, by `headSy_i_noUnfoldC` below).  (`ConserveAt` is decidable and these three hold by `decide` on the data; what is new is that the run laws discharge them — a check of the laws, not new information about the certificates.)  So "the census case" was a gap of the general leak theory only.
 
 PROVED (every `y`, `A1`, `I` free of `x d`).
-1. `TidyC d F`: after every `x d`-carrier an argument is signed, in `F`, or CLOSED.  It survives every step but
+1. `TidyC d F`: after every compound `x d`-carrier (other than bare `x d`) an argument is signed, in `F`, or CLOSED.  It survives every step but
    a `LeakC` window `S p q c` (`p` signed, `q`, `c` each in `F` or closed, NOT both closed): `tidyC_trun`.
    (Two closed items give a closed `q c`; a closed item next to a slot-carrying one is still a leak.)
 2. `arrivalC_or_leak`, `lawAtC_of_noLeakC`, `law2C_of_noLeakC`: the `RestTidy`/`BadWindow` laws with `LeakC`
    for `Leak`; the hypothesis on `x v` is asked of SLOT-CARRYING items only.  `headSy_i_noLeakC` (KCert, class W).
-3. `laws_of_closed`: if every item is closed there is no `LeakC` at all, so `Law2` and `LawAt` hold for EVERY
+3. `laws_of_closed`: if every item is closed there is no `LeakC` at all (by definition); the content is that `TidyC` holds along the whole run, so every arrival argument is signed or closed, so `Law2` and `LawAt` hold for EVERY
    `v`, `m`, with no run condition.
 4. THE LIFT, abstracting only the slot-carrying items (`absL`, `absTC`: item `i` becomes `x (b+i)` iff it has a
    variable; closed items stay concrete and may be unfolded).  `run_liftC`; `leak_liftC` (needs `MarkedC`:
@@ -603,7 +603,7 @@ theorem no_leakC_closed {d : Nat} {I : List Tm} (hcl : ∀ r ∈ I, hasVar r = f
   · rw [hq'] at h; cases h
   · rw [hc'] at h; cases h
 
-/-- **Closed items only: `Law2` and `LawAt` for every `v` and `m`**, for every `y`, `A1` (free of `x d`), with
+/-- **Closed items only: `Law2` and `LawAt` for every `v` and `m`** (in effect: every arrival argument is signed or closed, so carries no `x v`), for every `y`, `A1` (free of `x d`), with
 no run condition. -/
 theorem laws_of_closed {d : Nat} {y A1 A2 : Tm} {R : List Tm} (hy : occ d y = false)
     (h1 : occ d A1 = false) (hcl : ∀ r ∈ A2 :: R, hasVar r = false) :
