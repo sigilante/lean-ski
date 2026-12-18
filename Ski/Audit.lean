@@ -19230,7 +19230,7 @@ open Ski.Audit
   ClosedFree.hb_noLeakC
   ClosedFree.hb_laws
 
--- DriftOne (drift-one question, NAMED certificates only): the 44 samples are primitive, exponent 1, drift 1, simple (samples); omitted three and four powers (others); gauge shift sh; d21 (drift 1, Φ = Φ c21); e21 = seq c21 d21 and f21 (simple, four distinct entries) pass for t21, primitive, exponent 1, drift 2, Φ = (2, 32, 90); not_drift_one, not_drift_expo.
+-- DriftOne (drift-one question, NAMED certificates only): the 44 samples are primitive, exponent 1, drift 1, simple (samples); omitted three and four powers (others); gauge shift sh; d21 (drift 1, Φ = Φ c21); e21 = seq c21 d21 and f21 (simple, four distinct entries) pass for t21, primitive, exponent 1, drift 2, Φ = (2, 32, 90); same_cuts, same_states, labels_differ (f21 and pow c21 2: same cut points and round states, different nAt, r ≤ 8); not_drift_one, not_drift_expo.
 #audit_clean
   DriftOne.samples
   DriftOne.others
@@ -19257,5 +19257,8 @@ open Ski.Audit
   DriftOne.f21_drift
   DriftOne.f21_phi
   DriftOne.f21_endless
+  DriftOne.same_cuts
+  DriftOne.same_states
+  DriftOne.labels_differ
   DriftOne.not_drift_one
   DriftOne.not_drift_expo

@@ -32,12 +32,16 @@ PROVED (kernel facts on NAMED certificates, `decide +kernel`).
   `pow c32 2`, `pow c09 2` (not primitive, exponent = drift = 2, 3, 2, 2).
 * `d21_ok`, `d21_drift`, `d21_phi` (`Φ d21 = Φ c21`); `e21_check`, `e21_primitive`, `e21_expo`,
   `e21_drift`, `e21_phi`; `f21_check`, `f21_primitive`, `f21_simple`, `f21_expo`, `f21_drift`, `f21_phi`.
+* `same_cuts`, `same_states`, `labels_differ`: for `r = 0, …, 8`, `f21` and `pow c21 2` have the same cut
+  points (14, 29, 51, 74, 104, 135, 173, 212, 258) and the same round-state terms, with different `nAt`.
 * `not_drift_one`: NOT every passing certificate with a primitive phase list has drift 1 (witness `f21`);
   `not_drift_expo`: NOT every passing certificate has `drift = expo` (witness `f21`).
 
 NOT CLAIMED.  Nothing about any census class or about certificates other than those named.  The gauge
 reading of `sh` (same run, shifted labels) is the design rationale; it is not proved as a generic theorem
-here, only checked on `c21`'s two phases by the kernel.  Open: whether drift is one on GAUGE CLASSES of
+here.  The kernel checks that `f21` passes; `same_cuts`/`same_states` check that `f21` and `pow c21 2` mark
+the same cut points and round states for `r ≤ 8` (not proved for all `r`), while their counter labels differ
+(`labels_differ`).  Open: whether drift is one on GAUGE CLASSES of
 primitive cycles (cycles counted modulo `sh`), i.e. whether every drift-`k` primitive cycle winds `k` times
 around one gauge-class cycle.  `f21` does not refute that reading.
 -/
@@ -105,6 +109,22 @@ theorem f21_phi : Phi f21 = ⟨2, 32, 90⟩ := by decide +kernel
 
 /-- `f21` certifies that `t21` is endless (as `c21` does). -/
 theorem f21_endless : Race.Endless t21 := MultiCert.endless f21_check
+
+/-! ## Step 3: `f21` and `pow c21 2` on the same run, rounds `r ≤ 8` -/
+
+/-- `f21` and `pow c21 2` mark the same cut points for rounds `r = 0, …, 8`. -/
+theorem same_cuts : (List.range 9).map f21.steps = (List.range 9).map (pow c21 2).steps ∧
+    (List.range 9).map f21.steps = [14, 29, 51, 74, 104, 135, 173, 212, 258] := by decide +kernel
+
+/-- `f21` and `pow c21 2` give the same round-state term for rounds `r = 0, …, 8`. -/
+theorem same_states : (List.range 9).all (fun r =>
+    f21.R r (f21.nAt r) (f21.stateAt t21 r).1 (f21.stateAt t21 r).2 ==
+    (pow c21 2).R r ((pow c21 2).nAt r) ((pow c21 2).stateAt t21 r).1 ((pow c21 2).stateAt t21 r).2) = true := by
+  decide +kernel
+
+/-- The counter labels differ: same states, different parameters. -/
+theorem labels_differ : (List.range 9).map f21.nAt = [0, 0, 0, 0, 2, 2, 2, 2, 4] ∧
+    (List.range 9).map (pow c21 2).nAt = [0, 1, 1, 2, 2, 3, 3, 4, 4] := by decide +kernel
 
 /-- **Drift one fails for primitive cycles**: witness `f21`. -/
 theorem not_drift_one : ¬ ∀ (c : MCert) (t : Term), check c t = true → Primitive c.phases → c.drift = 1 :=
