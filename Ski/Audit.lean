@@ -603,6 +603,7 @@ import Ski.HeadPersist
 import Ski.LaterRead
 import Ski.LoopBody
 import Ski.VaryTest
+import Ski.ReLoop
 
 /-!
 # The audit manifest — build-enforced
@@ -19683,3 +19684,14 @@ open Ski.Audit
   VaryTest.zero_step
   VaryTest.zero_periodic
   VaryTest.zero_res
+
+-- ReLoop (Goal P, part 3): the reader handed to ReusedLoop's zero branch restarts the loop on any holder hl Y (S S R) (reload, 162 steps; resume, 252 + 78 j steps to the next round's reader on Y). Blocked: the only visitor that reaches the second store has its program called twice (end_cl by cl, end_letter / end_mu by the store's letter), both times on a pair; no program that passes on the first and reloads on the second is constructed. No endless run with a reused zero test.
+#audit_clean
+  ReLoop.reload
+  ReLoop.rp_first
+  ReLoop.rp_second
+  ReLoop.rp_go
+  ReLoop.resume
+  ReLoop.end_cl
+  ReLoop.end_letter
+  ReLoop.end_mu
