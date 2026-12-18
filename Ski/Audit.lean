@@ -592,6 +592,7 @@ import Ski.LeakLift
 import Ski.ClosedFree
 import Ski.DriftOne
 import Ski.GaugeDrift
+import Ski.WrapRest
 
 /-!
 # The audit manifest — build-enforced
@@ -19382,3 +19383,28 @@ open Ski.Audit
   GaugeDrift.getD_map'
   GaugeDrift.steps_of_num
   GaugeDrift.h21_steps
+
+-- WrapRest (wrapped-rest kill tests, filters not a construction): self_pop (S S z R A ↠ R A (z R A); Arg allows a second read); program-first duality from colour-ORD (prog_first_tape_needs_tape, no_bare_callback, no_tape_drive_clean); callback_point (trun_subst at the first variable head) and callback_as_posed_fails (C1 (X R) reached with passive continuations); probes probe_one, probe_two.
+#audit_clean
+  WrapRest.self_pop
+  WrapRest.self_pop_arg
+  WrapRest.lstart
+  WrapRest.vstart
+  WrapRest.erase_lstart
+  WrapRest.lstart_nodes
+  WrapRest.prog_first_tape_needs_tape
+  WrapRest.cont
+  WrapRest.sub_lift
+  WrapRest.le_mu_of_occ
+  WrapRest.mu_le_of_cont
+  WrapRest.no_bare_callback
+  WrapRest.no_tape_drive_clean
+  WrapRest.thdS_ton
+  WrapRest.trun_var_head
+  WrapRest.callback_point
+  WrapRest.passive_wrapped
+  WrapRest.callback_as_posed_fails
+  WrapRest.Q
+  WrapRest.probe_one
+  WrapRest.g
+  WrapRest.probe_two
