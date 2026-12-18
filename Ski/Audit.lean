@@ -596,6 +596,7 @@ import Ski.WrapRest
 import Ski.TapeHead
 import Ski.ChainGate
 import Ski.RenewCell
+import Ski.Alternation
 
 /-!
 # The audit manifest — build-enforced
@@ -19540,3 +19541,18 @@ open Ski.Audit
   RenewCell.word11
   RenewCell.chain_app
   RenewCell.one_live_letter
+
+-- Alternation (Goal O, part 1): a slot is consumed only while a chain stands among its three front items (ChainGate.locality on spines, at every point of a run); corollaries for TapeHead, ChainGate, RenewCell and TapeCell's R-first layout.
+#audit_clean
+  Alternation.spine
+  Alternation.alternation
+  Alternation.trun_from
+  Alternation.alternation_run
+  Alternation.consumed_needs_chain
+  Alternation.trun_last
+  Alternation.tape_untouched'
+  Alternation.tape_never_head'
+  Alternation.cont_dead'
+  Alternation.word_k1_dead
+  Alternation.chain_layout_k1_dead
+  Alternation.rfirst_C1_dead
