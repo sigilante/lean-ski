@@ -28,11 +28,11 @@ the FRONT `G ++ [b]` of `UntouchedSuffix.Split` are carried together (`rl` = rig
   not free-ended has `thd Q ≠ S`, `thd b ≠ S` (ii), which feeds (iii) through the two-item birth
   `S S Q a → S a (Q a)`; (i) feeds (ii) through the touch.  The deep step that could break (ii) needs, by (T),
   a non-free-ended last item.
-Before the first touch no front item mentions a free variable (base case `inv_one`); so the touch junction is
+Before the first touch no front item mentions a free variable (base case `inv_one`); so the touch junction is (prose; formally only at time 1, `inv_one`)
 clean exactly when the touch is productive.  Corollary of the clauses (prose): after the first touch every
 later touch ends the run.
 
-NOT CLAIMED.  Free items that are applications, or variables occurring in `y` or `A1` (literal coincidences
+NOT CLAIMED.  KCERT REACH (Wizard's analysis, not a theorem here): every rest item must read to a variable, so for a NonDeg target slot rdAt = 0 is forced and the yield is wrAt = 0 — a slot read with 0 layers is written with 0 layers; slots read with ≥ 1 layer (application read forms) are not covered.  Free items that are applications, or variables occurring in `y` or `A1` (literal coincidences
 are not handled); anything about the `x v` hypotheses of `RestTidy` beyond what is stated there; census classes,
 non-driver-headed templates (open item (iii) of `RestTidy`), or universality.  No search was run.
 -/
