@@ -17,7 +17,7 @@ checks), so no `C_i`, `R` or tail item is ever at the head during the run.
 
 WHY THESE.  A head step `S P Q W rest → P W (Q W) rest` makes the variable `x` the head with first argument `W`
 exactly when `P = x` (or when `P` already is `x M …`).  So `C_a R …` comes most directly from `S C_a Q R`, i.e.
-from `d a C0 C1 ↠ S C_a Q`.  For `a = 0` this is `d 0 = S` itself.  For `a = 1`, the only one-step predecessor
+from `d a C0 C1 ↠ S C_a Q`.  For `a = 0` this is `d 0 = S` itself: THE CELL IS THE S RULE RESTATED (letter 1 is two applications of it); it reads no tape — the letter sits on the program side and `R` is supplied, never read — so it fixes a layout, not a result.  For `a = 1`, the only one-step predecessor
 of a two-argument `S C1 Q` is `S S Q' C1` (with `Q = Q' C1`), and `d 1 C0 C1 = S S C0 C1` is one.
 The spec's seeds put `R` LAST instead (`seed_first`, `seed_second`): `S S S` heads `C0` with first argument
 `C1`, `S (S S) (S S)` heads `C1` with junk first; in both `R` stays the last argument.
@@ -91,7 +91,7 @@ theorem cell (a : Bool) (C0 C1 R : Tm) (J : List Tm) :
   · exact cell1 C0 C1 R J
 
 /-- The cell's step-clause shape (`∃ n u' t' jk, ∀ J`, as in `ReadBranchReturn.Spec.step_clause`): the count,
-the head, the first argument and the junk are fixed before the tail. -/
+the head, the first argument and the junk are fixed before the tail.  SHAPE ONLY: it is `cell` repackaged, with the letter on the program side (u := d a C0 C1, t := R); it is not a `Spec` instance and uses `trun`, not `iter step`. -/
 theorem cell_unread (a : Bool) (C0 C1 R : Tm) :
     ∃ m u' t' jk', ∀ J : List Tm, trun m (ton (d a) (C0 :: C1 :: R :: J)) = some (ton u' (t' :: jk' ++ J)) ∧
       u' = ch C0 C1 a ∧ t' = R :=
