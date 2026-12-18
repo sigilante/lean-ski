@@ -6,7 +6,7 @@ open Term
 
 SETTING (as `BadWindow`).  The open head run (`S` rule only) from `S y (x d) A1 A2 R…`, `y`, `A1`, `A2`, `R`
 free of `x d`; FREE items `F = A2 :: R`; a LEAK is a window `S p q c` with `p` signed (carrying `x d`) and `q`,
-`c ∈ F` literally.  By `BadWindow.law2_of_noLeak`, leak-freedom would give `Law2`.
+`c ∈ F` literally.  By `BadWindow.law2_of_noLeak`, leak-freedom would give `Law2` (with `R` free of `x v`).
 
 OUTCOME.  NEITHER ROUTE CLOSED.  Leak-freedom is NOT proved (for any new class), and NO leak was designed.  What is
 proved locates a leak and its predecessor:
@@ -14,11 +14,11 @@ proved locates a leak and its predecessor:
   ones: the front `G ++ [b]` has `G = p :: q :: c :: G'`.  (Untouched `c` forces `q = b`, signed; `c = b` is
   signed.)  So a leak needs two bare free copies adjacent in the front, behind a signed `p`.
 * `leakA2_after_touch`: with `y`, `A1` free of `x v`, `d ≠ v`, `A2` carrying `x v`: a leak through `A2`
-  (`q = A2` or `c = A2`) is preceded by the first touch of `A2` (before it the front is free of `x v`).
+  (`q = A2` or `c = A2`) is preceded by the touch of `A2` with rest `R` (the first consumption of the untouched suffix) (before it the front is free of `x v`).
 * `leak_pred` (free items not applications, e.g. variables): the term before a leak is `S (S p q) Q c …` (a
   HOOK `S p q`, `q` free, first, with the free `c` third) or has a first item whose spine is `S p q c …`.
 * `two_front_birth` (the touch shape): a two-item front `[a, b1]` reached by a step comes from `S S Q a U…`,
-  giving `S a (Q a) U…`.  So every touch after the first step is `S a (Q a) c → a c (Q a c)`.
+  giving `S a (Q a) U…`.  (Prose corollary, not mechanized: every touch after the first step would then be `S a (Q a) c → a c (Q a c)`; this needs the Split at the touch time to have front `[a]`, which is not shown unique.)
 * `split_trun`: `Split` along any run from a split term (no variable `v` needed).
 
 HAND ANALYSIS (prose, NOT mechanized; free items taken to be distinct variables absent from `y`, `A1`).  The
@@ -35,9 +35,9 @@ killed the same way (it forces `Q3 = S S`, rightmost leaf `S`).  (iii) What is N
 hook brought to position 0 with a BARE free copy (not an untouched item) at position 2, and nested hooks deeper
 than one wrap.  Each case asks for an earlier, larger configuration of the same kind (an item at position 0 or
 1 whose rightmost leaf is free, next to a free item at position 2); no closing invariant was found.  Candidates
-tried and REFUTED by a reachable step pattern: "no two adjacent free arguments in any nested spine" alone (needs
+tried and refuted BY HAND (a step pattern was exhibited; its reachability from `startT` was not checked, nothing was run): "no two adjacent free arguments in any nested spine" alone (needs
 control of position 0/1 items ending in a free item); "each free argument is followed by a wrap of it" plus "each
-wrap ending in `f` is preceded by `f`" (broken by the window `S P f (u f)`, a free item at position 1).
+wrap ending in `f` is preceded by `f`" (broken by the hand-designed window `S P f (u f)`, a free item at position 1; not shown reachable).
 
 NOT CLAIMED.  Leak-freedom for any class beyond what `BadWindow` already gives; a leak; `Law2` beyond
 `BadWindow`; anything for free items that are applications (literal-equality coincidences with pieces of `y`,
@@ -179,8 +179,8 @@ theorem leak_pred {F : List Tm} (hFa : ∀ f ∈ F, ∀ X Y : Tm, f ≠ X ⋆ Y)
 
 /-- **Birth of a two-item front (the touch shape).**  If a step `u → t` of split terms (`n ≤ m`) gives `t` a front
 of exactly two items `[a, b1]` and `t` is `S`-headed, then `u = S S Q a U…` and `t = S a (Q a) U…`: the first
-item of the new front is the old third item `a`, and the last is its wrap `Q a`.  In particular every touch
-`S a b1 c → a c (b1 c)` that is not the first step of the run has `b1 = Q ⋆ a`. -/
+item of the new front is the old third item `a`, and the last is its wrap `Q a`.  (Prose corollary, not mechanized: every touch
+`S a b1 c → a c (b1 c)` that is not the first step of the run would have `b1 = Q ⋆ a`, given a Split with front `[a]` at the touch time.) -/
 theorem two_front_birth {d : Nat} {A2 : Tm} {R : List Tm} {n m : Nat} {G : List Tm} {b u t a b1 : Tm}
     (hs : thdS u = true) (h : tstep u = some t) (hthd : thdS t = true)
     (hS : Split d A2 R n G b u) (hT : Split d A2 R m [a] b1 t) (hm : n ≤ m) :
