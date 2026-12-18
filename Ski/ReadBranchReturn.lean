@@ -42,7 +42,7 @@ layer per pending appendant (roughly 79 + 24 head steps per layer, plus the step
 | S40 `NoDec.no_dec` | FAILS (`KControl.dec_run_K`) | hypotheses not met literally (tape is not a race letter `e`, program not closed pure `S`); the read is a decrement by selection: `cons0_run`, `cons1_run` bring `C_a` to the head with the tail as first argument and DELETE the other two continuations (`K`) — by inspection |
 | `OrbitCouple.frozen_arg1` | SURVIVES (`KControl.frozen_arg1_K`) | obeyed (it must be); a resource, not an obstacle: arguments behind a variable head are frozen |
 | one-way flow (`Dilemma`, `trkA_forward`) | `S`-only statement | broken by inspection: in `gc_run` the tape, the fourth item of `S X Y g t`, reaches the head in 9 steps because `K` steps delete what stands before it |
-| `FifthArg.last_kept` | `S`-only statement | hypotheses (`FifthArg.Start`) met (by kernel check); the conclusion fails under `krun`, so the S-only law does not survive `K` (`ctl_fifth_shape` (the start is `f su a m`, `f`, `su` not chains), `ctl_fifth_used` (the last argument, the tape, is the head after 9 steps).  The read is the use of the last argument |
+| `FifthArg.last_kept` | `S`-only statement | hypotheses (`FifthArg.Start`, all six fields) met (`ctl_fifth_start`); the conclusion fails under `krun`, so the S-only law does not survive `K` (`ctl_fifth_shape` (the start is `f su a m`, `f`, `su` not chains), `ctl_fifth_used` (the last argument, the tape, is the head after 9 steps).  The read is the use of the last argument |
 | twin pair (`UnitLaw.twin_pair`) | FAILS (`Ledger.twin_pair_fails_I`) | refuted by the instance's own run, which shows only that it takes a non-S step (any non-S step to a twin-free term refutes the law): `ctl_twin_free`, `ctl_breaks_twin` |
 | certificate twin law (`OrbitLaw.twin`, `Conserve.driver_twin`) | — | hypotheses do not apply: the instance is no checked `KCert` |
 | single-loop quadratic bound (`ClassTwoK`, `OrbitJordan`) | — | hypotheses do not apply (no certificate); the step time is not an affine orbit (above) |
@@ -66,7 +66,7 @@ per-step format law, blind to the data, so it holds on both runs and cannot sepa
 law and the quadratic bound speak of ONE checked certificate, so a quine pair inherits them exactly when each
 branch is certified as its own loop — they constrain each branch as a loop and say nothing against the branch.
 
-NOT CLAIMED.  No pure-`S` unit; nothing about `Spec tstep` beyond the definition (no instance, no impossibility);
+NOT CLAIMED.  No pure-`S` unit; that `Spec` forces a per-step read-branch-return shape (it forces only a per-step emptiness test, by `halt_clause`); nothing about `Spec tstep` beyond the definition (no instance, no impossibility);
 the law statuses "by inspection" are not theorems; the control instance is one cyclic tag system (`p = 2`), and
 its time bound is not stated.
 -/
@@ -121,7 +121,7 @@ term `u`, a tape term `t`, and a tail `J` of trailing arguments.
   `t'` and the junk `jk` are chosen BEFORE `J` (`∃ … ∀ J`): the tail is never read, the run is the same for
   every tail, and the junk `jk` is pushed in front of it.  For a pure-`S` unit, which cannot delete, `jk` is
   where the consumed letter and the unchosen branch go; with `K` it can be `[]`.
-* `halt_clause` (it is what forces the program to READ: without it a program that never reads could meet `step_clause` by deferring the work into `Rep`): on the empty tape every program reaches the exit port, the variable `x 0`, at the head
+* `halt_clause` (remark, not a theorem: without it a program that never reads could meet `step_clause` by deferring the work into `Rep`; with it, the program must at least test for emptiness each step — the spec does NOT force a per-step read-branch-return shape): on the empty tape every program reaches the exit port, the variable `x 0`, at the head
   (stuck for any step function that does not fire on a variable head), with the tail behind it. -/
 structure Spec (step : Tm → Option Tm) where
   p : Nat
@@ -687,6 +687,15 @@ theorem ctl_fifth_shape : thd (Gc 0) = .S ∧ (targs (Gc 0)).length = 2 ∧
 
 theorem ctl_fifth_used : ∃ u, krun 9 (ton (Gc 0) [v 7, v 8]) = some u ∧ thd u = v 8 :=
   ⟨_, gc_run 0 (by decide), StallLaw.thd_ton _ _⟩
+
+/-- **`FifthArg.Start` holds for the instance's start** (all six fields, kernel): the program `Gc 0` is `S f su`
+with `f`, `su` its two arguments, and with `a = v 7`, `m = v 8` the hypotheses of `FifthArg.last_kept` are met.
+So the S-only law would keep the tape unused; under `krun` the tape reaches the head (`ctl_fifth_used`). -/
+theorem ctl_fifth_start :
+    FifthArg.Start (.app .S ((targs (Gc 0)).getD 0 .S)) ((targs (Gc 0)).getD 1 .S) (v 7) (v 8) ∧
+      Tm.app (Tm.app .S ((targs (Gc 0)).getD 0 .S)) ((targs (Gc 0)).getD 1 .S) = Gc 0 :=
+  ⟨⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel⟩, by decide +kernel⟩
 
 /-! ## (B) Falsifier (a), by hand: the datum drives in pure `S` (one closed term, outside GapB's scope) -/
 
