@@ -12,7 +12,7 @@ branch, `ReusedLoop.finish`) reloads it from the second store `D`, which is neve
 counts down again.  This file proves the second half of that plan and isolates the step that is missing.
 
 **Proved here** (all by running the terms; every statement holds for all terms in its free places):
-* `reload`: the term the zero branch is handed is `rr q t u = vk qf (oo q t) ⬝ nn u` (it is the `R` of
+* `reload`: the term the zero branch is handed is `rr q t u = vk qf (oo q t) ⬝ nn u` (it is, by description and not by theorem, the `R` of
   `ReusedLoop.finish`).  Given a holder `hl Y A` with `A = S S (rr q t u)`, for ANY `Y`, it starts a new round
   of the loop: after 162 steps the old pair `q` gets the visitor `zv (rp q t u Y)` of a new pair.
 * `rp_first`, `rp_second`, `rp_go`: the new pair gives first-kind visitors to `Y` (`10 + κ` steps), visitors
@@ -21,8 +21,8 @@ counts down again.  This file proves the second half of that plan and isolates t
 * `resume`: so if the old pair is a pair of the loop (`ReusedLoop.Lp`, second side `sd cl e' CD k`), then
   `rr q t u ⬝ hl Y A` comes, in `252 + 78 j` steps, to the round reader of the next call of `cl` standing on
   `Y`: the loop program, written once, runs again on whatever `Y` is.
-* `end_cl`, `end_letter`, `end_mu`: the only way from the zero branch to `D` is a visitor `cv w` sent through
-  the pairs to `sd cl e' CD k`.  Its program `w` is then called TWICE: by `cl`, on the pair
+* `end_cl`, `end_letter`, `end_mu`: the traces show a route from the zero branch to `D` (uniqueness is NOT proved): a visitor `cv w` sent through
+  the pairs to `sd cl e' CD k`.  Its program `w` is then called twice (the two traces are not composed into one theorem; they connect through `mus`): by `cl`, on the pair
   `hl rd (hl w t)` whose second side holds the visit `t = D ⬝ cv w` (`end_cl`, 15 steps), and, if `t` runs, by
   the top letter of `D`, on the holder `re y (cv w) u` of the rest of `D` (`end_letter`, `end_mu`).
 
