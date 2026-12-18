@@ -585,6 +585,7 @@ import Ski.BadWindow
 import Ski.LeakReach
 import Ski.RestTidy
 import Ski.LeakDescent
+import Ski.LeakLift
 
 /-!
 # The audit manifest — build-enforced
@@ -18962,3 +18963,60 @@ open Ski.Audit
   LeakDescent.inv_run
   LeakDescent.no_leak
   LeakDescent.law2_and_lawAt
+
+-- LeakLift (Goal J residue, pumped slots): free items abstracted to fresh variables; a leak of the actual run lifts to one of the abstracted run while no free item is unfolded (leak_lift; private markers rule out literal coincidences); noLeak_of_noStall / noLeak_of_noUnfold; KCert corollary headSy_i_noUnfold; census_unfolds (c15, c39, c3 not covered); inst_* and cP instances.
+#audit_clean
+  LeakLift.zs
+  LeakLift.absF
+  LeakLift.absT
+  LeakLift.sig
+  LeakLift.mv
+  LeakLift.mvL
+  LeakLift.bnd
+  LeakLift.lt_mv
+  LeakLift.mv_le_mvL
+  LeakLift.bnd_facts
+  LeakLift.sig_lt
+  LeakLift.subst_fix
+  LeakLift.subst_zs
+  LeakLift.subst_absT
+  LeakLift.run_lift
+  LeakLift.prefix_S
+  LeakLift.ton_S_inj
+  LeakLift.subst_S_headed
+  LeakLift.getD_lt
+  LeakLift.getD_ge
+  LeakLift.Marked
+  LeakLift.sz
+  LeakLift.sz_le
+  LeakLift.sz_lt
+  LeakLift.coincide
+  LeakLift.occ_back
+  LeakLift.occ_absT
+  LeakLift.mem_absF
+  LeakLift.abs_no_leak
+  LeakLift.leak_lift
+  LeakLift.cleanAt
+  LeakLift.thdS_subst_clean
+  LeakLift.noLeak_of_noStall
+  LeakLift.noUnfold
+  LeakLift.noLeak_of_noUnfold
+  LeakLift.headSy_i_noUnfold
+  LeakLift.noUnfold_never
+  LeakLift.census_shape
+  LeakLift.census_unfolds
+  LeakLift.ss
+  LeakLift.inst_noUnfold
+  LeakLift.inst_marked
+  LeakLift.inst_noLeak
+  LeakLift.inst_laws
+  LeakLift.Dp
+  LeakLift.B0
+  LeakLift.A1p
+  LeakLift.X2p
+  LeakLift.cP
+  LeakLift.cP_ok
+  LeakLift.cP_reads
+  LeakLift.cP_marked
+  LeakLift.cP_noUnfold
+  LeakLift.cP_conserves
