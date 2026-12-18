@@ -14,14 +14,14 @@ PROVED.
 * One-step branch, for ALL `R`, `K0`, `K1`: `x1 = S S`: `X1 R K0 K1 ↠ R K0 K1 (K0 (R K0) K1)` (3 steps);
   `x0 = S (S S) (S S)`: `X0 R K0 K1 ↠ R K0 (K0 (S S K0) (R K0)) (K0 (R K0) (K0 (S S K0) (R K0))) K1` (6 steps).
   Second argument headed by `K1`, resp. `K0`.  Also the chain `x0' = S (S (S S))` reads 0 (`branch0_chain`).
-* `no_renew`: RENEWAL OBSTRUCTION in this layout.  For every closed pure-`S` NON-chain `x0` and EVERY closed
-  pure-`S` `x1`, no term reached from the word `X0 (X1 R) k0 k1` is headed by `R` with second argument headed by
+* `no_renew`: RENEWAL OBSTRUCTION in this layout.  For every closed pure-`S` NON-chain letter `y0` and EVERY closed
+  pure-`S` letter `y1`, no term reached by the head run from the word `S y0 (S y1 R) k0 k1` (variables `k0`, `k1`, `R`) is headed by `R` with second argument headed by
   `k1`: the second read cannot see 1.  Proof: `k1` is dead after the first step (`FifthArg.last_kept`, front items
-  `x0`, `k0`, `S x1 R k0`), so it is only ever the bare LAST argument; with `first_arg_fixed` the only candidate is
+  `y0`, `k0`, `S y1 R k0`), so it is only ever the bare LAST argument; with `first_arg_fixed` the only candidate is
   `R k0 k1`, which has 3 leaves, fewer than the start (leaf count never decreases).
 * The four words (`word00`, `word01`, `word10`, `word11`, all `R`, `K0`, `K1`; 12, 9, 9, 6 steps): the second
-  argument of `R` is headed by `K0`, `K0`, `K0`, `K1`.  So `00`, `10`, `11` show the second letter and `01`
-  does not; `no_renew_01` says no later or earlier `R`-headed term of `01` does either.
+  argument of `R` is headed by `K0`, `K0`, `K0`, `K1`.  By the criterion (head of `R`'s second argument in the stopping term) `00`, `10`, `11` show the second letter and `01`
+  does not; `no_renew_01` says no `R`-headed term of the head run of `01` does (the run stops at the first one). For `00` and `10` the head is `K0` for both letters, so those words do not show the second letter doing work; only the 1-first words branch on the second letter.
 * `one_live_letter`: in the chain-prefixed layout `(c, k0, k1)` (`c` closed), `k1` is dead for every letter `x`
   with `x c` not a chain, i.e. every letter except `x = S` with `c` a chain (`ChainGate.locality`).  `renew_S`:
   with `c = S S` the letter `S` renews the state and tags `k0`: `S S R c K0 K1 ↠ R c K0 K1 (K0 (R c K0) K1)`.
