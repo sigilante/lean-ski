@@ -587,6 +587,7 @@ import Ski.LeakReach
 import Ski.RestTidy
 import Ski.LeakDescent
 import Ski.LeakLift
+import Ski.ClosedFree
 
 /-!
 # The audit manifest — build-enforced
@@ -19120,3 +19121,62 @@ open Ski.Audit
   LeakLift.cP_marked
   LeakLift.cP_noUnfold
   LeakLift.cP_conserves
+
+-- ClosedFree (Goal J residue, census case): closed items as program; TidyC/LeakC (closed admitted after carriers); Law2/LawAt unless LeakC; laws_of_closed (all closed: laws outright); partial abstraction lift (slot-carrying items only, MarkedC, noUnfoldC with checked abstract no-LeakC); census slot 1 by Arrival.prefix_conserves, census_conserve; c3 and hand-built hb_* instances.
+#audit_clean
+  ClosedFree.Adm
+  ClosedFree.TidyC
+  ClosedFree.LeakC
+  ClosedFree.LeakAtC
+  ClosedFree.tidyC_of_tidy
+  ClosedFree.tidyC_of_ton
+  ClosedFree.tidyC_ton_transfer
+  ClosedFree.tidyC_window
+  ClosedFree.tidyC_step
+  ClosedFree.tidyC_trun
+  ClosedFree.tidyC_after
+  ClosedFree.tidyC_arrival_at
+  ClosedFree.arrivalC_or_leak
+  ClosedFree.lawAtC_of_noLeakC
+  ClosedFree.law2C_of_noLeakC
+  ClosedFree.headSy_i_noLeakC
+  ClosedFree.absL
+  ClosedFree.absTC
+  ClosedFree.subst_closed
+  ClosedFree.hasVar_back
+  ClosedFree.hasVar_fwd
+  ClosedFree.map_absL
+  ClosedFree.occ_absL
+  ClosedFree.mem_absL
+  ClosedFree.sig_at
+  ClosedFree.occ_absTC
+  ClosedFree.subst_absTC
+  ClosedFree.run_liftC
+  ClosedFree.sig_hasVar
+  ClosedFree.MarkedC
+  ClosedFree.coincideC
+  ClosedFree.adm_back
+  ClosedFree.leak_liftC
+  ClosedFree.leakB
+  ClosedFree.leakB_of_leakAt
+  ClosedFree.noLeakUpTo
+  ClosedFree.noLeak_of_upTo
+  ClosedFree.noUnfoldC
+  ClosedFree.noLeakC_of_noUnfoldC
+  ClosedFree.headSy_i_noUnfoldC
+  ClosedFree.no_leakC_closed
+  ClosedFree.laws_of_closed
+  ClosedFree.c39_prefix_conserves
+  ClosedFree.c3_prefix_conserves
+  ClosedFree.census_laws
+  ClosedFree.c3_reads
+  ClosedFree.c3_markedC
+  ClosedFree.c3_noUnfoldC
+  ClosedFree.c3_slot2_conserves
+  ClosedFree.census_conserve
+  ClosedFree.K0
+  ClosedFree.hb_noUnfoldC
+  ClosedFree.hb_not_leakLift
+  ClosedFree.hb_markedC
+  ClosedFree.hb_noLeakC
+  ClosedFree.hb_laws
