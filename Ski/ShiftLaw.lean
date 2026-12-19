@@ -6,7 +6,7 @@ open Term HnfS
 
 Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal P; `TwoCalls`).
 
-**The order law** is S19's colour-ORD (`ColourOrd.cord_steps`, `block_ord`: labels by block, every node
+**The order law** has the shape of S19's colour-ORD (`ColourOrd.cord_steps`, `block_ord`: labels by block, every node
 `f a` has `mu f ≤ mu a`), proved here INDEPENDENTLY (same invariant shape; no formal link to ColourOrd, which works on labelled LTerm with all steps) for the open terms `Tm` of `StallLaw` and the head run `trun` used by
 `TwoCalls.first_contact`, where it is short to prove directly.  Label `mx`: `0` for constants, `i + 1` for `x i`,
 the maximum over a term.  `Ok t`: every node `f a` of `t` has `mx f ≤ mx a`.
