@@ -622,6 +622,7 @@ import Ski.NoInstallerAll
 import Ski.ClosureV
 import Ski.ClosureRoute
 import Ski.ClosureGrammar
+import Ski.NestedLaw
 
 /-!
 # The audit manifest — build-enforced
@@ -19999,3 +20000,21 @@ open Ski.Audit
   ClosureGrammar.not_good_V
   ClosureGrammar.cl_nested
   ClosureGrammar.installer_nested
+
+-- NestedLaw (Goal Q, stage 13, partial): hereditary Good (HG) holds for pure terms and Inst ⬝ N, is inherited by BOTH parts of a two-argument S, and is kept by head steps except a root step from S y (S c) x with c not HG; so under MidOK on Cl, ¬ Nested and no installer. MidOK itself is NOT proved; no_installer still open.
+#audit_clean
+  NestedLaw.HG.good
+  NestedLaw.HG.one
+  NestedLaw.HG.two
+  NestedLaw.HG.mono
+  NestedLaw.hg_left
+  NestedLaw.hg_right
+  NestedLaw.hg_pure
+  NestedLaw.rt_atom
+  NestedLaw.hg_N
+  NestedLaw.hg_start
+  NestedLaw.hg_step
+  NestedLaw.hg_hd
+  NestedLaw.cl_hg
+  NestedLaw.no_nested_of_mid
+  NestedLaw.no_installer_of_mid
