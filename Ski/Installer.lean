@@ -22,7 +22,7 @@ the first argument is `W = S ⬝ (T3 ⬝ Y) ⬝ R` with `Y = S ⬝ (S ⬝ (J e �
   argument from `P ⬝ nn u`, for any `P`.
 * `orig_R`, `orig_R_run`: if `W` is made from the ORIGINAL `R` (the redex `S ⬝ a ⬝ (S ⬝ (T3 ⬝ Y)) ⬝ R` reached
   from `P ⬝ nn u ⬝ R`), then `a = T3 ⬝ Y`, and 5 steps later the head is `R` with first argument `Y ⬝ R`,
-  not `W`: the run is stuck at the wrong first argument.
+  not `W`: the first R-headed term reached has first argument `Y ⬝ R`, not `W` (whether `R ⬝ W ⬝ …` is reached later is not proved).
 
 **Where the hand construction stops (hand argument, not a theorem here).**  `W = V ⬝ R` is a new
 application, so some step is `S ⬝ a ⬝ V ⬝ R'` with `R'` an occurrence of `R`.  The part of the term to the left
