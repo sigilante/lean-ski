@@ -18,7 +18,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 7).
   it first uses `R` (it reaches `S ⬝ a₁ ⬝ a₂ ⬝ R` with the original `R` last), then `a₂ = y ⬝ a₁` and the
   right spine of `a₁` holds no `S ⬝ (K ⬝ nn u)`; in particular no `J (nn u)`.
 * `first_use_noW`: so for every `q` on the right spine of `a₁` and every `e`,
-  `q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R`: the wrap `W` is not made from `R` by any part of the receiver's (NOTE: `a₂ ⬝ R = W` is NOT excluded: it happens iff `a₂ = S ⬝ (T3 ⬝ Y)`, and then by `Installer.orig_R_run` `W` IS formed from the original `R`, but as the SECOND argument of `R`, the first being `Y ⬝ R`; this combination is prose, not a theorem)
+  `q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R`: the wrap `W` is not made from `R` by any part of the receiver's (and `first_use_noW₂`: nor is `a₂ ⬝ R = W`, since that forces `a₁ = T3 ⬝ Y`, whose right spine carries `S ⬝ (S S ⬝ nn u)`; so at R's first use W is formed by NEITHER half of the redex)
   right spine.  The one remaining pair `a₂ ⬝ R` is `W` only if `a₁ = T3 ⬝ Y`, and then `Installer.orig_R_run`
   shows that the first `R`-headed term has first argument `Y ⬝ R`, not `W`.
 
@@ -106,5 +106,20 @@ theorem first_use_noW {n : Nat} {Inst u R a₁ a₂ : Term}
   injection hw with hw _
   subst hw
   exact (first_use h).2 (S ⬝ S) ((Rt.app S (.app T3 (.app _ (.refl _)))).trans hq)
+
+
+/-- **Nor does the other half of the redex.**  At R's first use the pair `a₂ ⬝ R` is not `W` either:
+`a₂ ⬝ R = W` forces `a₂ = S ⬝ (T3 ⬝ Y)`, hence `a₁ = T3 ⬝ Y`, whose right spine carries `S ⬝ (S S ⬝ nn u)`, which
+`first_use` excludes. -/
+theorem first_use_noW₂ {n : Nat} {Inst u R a₁ a₂ : Term}
+    (h : ParityStack.Hd (n + 1) (Inst ⬝ nn u ⬝ R) (S ⬝ a₁ ⬝ a₂ ⬝ R)) (e : Term) :
+    a₂ ⬝ R ≠ hl (mus (ba e (nn u)) 0) R := fun hw => by
+  obtain ⟨⟨y, hy⟩, hno⟩ := first_use h
+  rw [Installer.target] at hw
+  injection hw with hw _
+  subst hy
+  injection hw with hy ha
+  subst ha
+  exact hno (S ⬝ S) (Rt.app T3 (.app _ (.refl _)))
 
 end NoInstaller
