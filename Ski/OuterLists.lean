@@ -28,8 +28,8 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal P; `ReLoop`, `TwoCalls`, `ShiftLaw`).
   | 8–11 | context `r`, unknown        | `w` (17, 0, 20 with one argument, 0) |
 
   Proved: row 0 is `TwoCalls.pair_rule`; the 0-step cells hold by the definition of the entries; the runs in rows
-  1, 2, 4, 6, 7 are `c1_rd`, `c1_side`, `c1_six`, `c2_side`, `c2_four`, `c2_seven`.  NOT proved: row 3, call 1
-  (an `rd`-headed entry like row 1) and rows 8–11, call 2: these were run by `#eval` on the open terms
+  1, 2, 4, 6, 7 are `c1_rd`, `c1_side`, `c1_six`, `c2_side`, `c2_four`, `c2_seven`.  Row 3, call 1, follows in one line from `c1_rd` with the context `A :: B :: r` (checked by the Wizard, not stated as a theorem); rows 9 and 11, call 2, are 0-step by definition. NOT proved: rows 8 and 10, call 2
+  : these were run by `#eval` on the open terms
   (`notes/checks/p3/twocall/outer_rows.lean`, `.out`).
 
 **What this shows.**  Call 1 reaches `t` at once only at `i = 4, 7`; there call 2 hands control to `w`'s next
@@ -42,8 +42,8 @@ handed argument.
 **A correction to the `ShiftLaw` model.**  `ShiftLaw.shift_channel` runs the SAME closed `B` in both calls.  In the
 real calls `B` is the argument `w` hands to a pair (row 0), an instance of one open term `g` by two different
 instantiations, and by `ShiftLaw.contact_args` its rightmost leaf is a variable, i.e. `P` or an entry of `L ++ r`,
-which differ between the calls.  So the closed-`B` case does not occur in the real calls, and a
-`two_calls_obstructed_closedB` would be about a situation that does not arise; it is NOT stated.  Also `|L1| = 7 ≠
+which in general differ between the calls (for variables of index ≤ 7 they always differ; for index ≥ 8 the entries are context items and can coincide).  So B is in general two different instances of one open term, and the same-B case of ShiftLaw is not the general one; a
+`two_calls_obstructed_closedB` would cover only that special case; it is NOT stated.  Also `|L1| = 7 ≠
 11 = |L2|`, so equal stack lengths do not hold; `two_contacts` does without them.
 
 **Not proved.**  `two_calls_obstructed` (for any `w`); what `w` does when it is called again; what handed
