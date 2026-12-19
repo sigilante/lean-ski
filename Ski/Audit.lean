@@ -610,6 +610,8 @@ import Ski.OuterLists
 import Ski.RowFour
 import Ski.ReloadBase
 import Ski.ReloadRun
+import Ski.ReloadFix
+import Ski.ReloadKeep
 
 /-!
 # The audit manifest — build-enforced
@@ -19820,3 +19822,29 @@ open Ski.Audit
   ReloadRun.Start2
   ReloadRun.two_reloads
   ReloadRun.start2_pure
+
+-- ReloadFix (Goal Q, stage 3): a head step ending in S α β came from S S y α (β = y α); so the letter, the base, every store and cb Y are never the end of a nonempty head run, and hl Y X only if X = y (T3 Y). No fixed point built; the obstruction for all Cz is not proved.
+#audit_clean
+  ReloadFix.step_cases
+  ReloadFix.step_not_short
+  ReloadFix.step_two
+  ReloadFix.hd_not_short
+  ReloadFix.hd_two
+  ReloadFix.mu_unreach
+  ReloadFix.ba_unreach
+  ReloadFix.mus_unreach
+  ReloadFix.cb_unreach
+  ReloadFix.hl_reach
+
+-- ReloadKeep (Goal Q, stage 3b): last-argument law (a head run only puts terms in front of the last argument; with hd_two the receiver α of S α β carries the start's last argument); a reserve copy S Y (zv q) is re-made at every return by D = S Y and read as Y. No endless run built.
+#audit_clean
+  ReloadKeep.last
+  ReloadKeep.Rt
+  ReloadKeep.Rt.trans
+  ReloadKeep.step_last
+  ReloadKeep.hd_last
+  ReloadKeep.hd_two_last
+  ReloadKeep.no_front_copy
+  ReloadKeep.prefix_first
+  ReloadKeep.keep_front
+  ReloadKeep.keep_first
