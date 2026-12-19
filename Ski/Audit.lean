@@ -626,6 +626,7 @@ import Ski.NestedLaw
 import Ski.MidOK
 import Ski.ChainReg
 import Ski.TrapModel
+import Ski.TrapModelAll
 
 /-!
 # The audit manifest — build-enforced
@@ -20068,3 +20069,11 @@ open Ski.Audit
   TrapModel.iv_RW
   TrapModel.no_installer
   TrapModel.no_installer_S
+
+-- TrapModelAll (Goal Q, every depth): the same trap model; iv (mus (ba e (nn u)) m) = 6 for every m (6 is fixed by mu), so R ⬝ hl (mus (ba e (nn u)) m) R has the sink value 3. no_installer_all for pure Inst and e, atoms u, R ≠ S, any rest, n, m. Tables checked by decide.
+#audit_clean
+  TrapModelAll.iv_ba
+  TrapModelAll.iv_mu
+  TrapModelAll.iv_mus
+  TrapModelAll.iv_RW_all
+  TrapModelAll.no_installer_all

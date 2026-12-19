@@ -463,6 +463,7 @@ import Ski.NestedLaw
 import Ski.MidOK
 import Ski.ChainReg
 import Ski.TrapModel
+import Ski.TrapModelAll
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
