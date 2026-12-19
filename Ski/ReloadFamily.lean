@@ -7,7 +7,7 @@ open Term HnfS
 Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 5); evidence `notes/checks/p3/family/`.
 
 **Proved here** (by running the terms; every statement holds for all terms in its free places):
-* `proxy` (test 3, the Ok-shape base `J C ⬝ a₀`): in 3 steps the program `C` is handed `n` and the proxy
+* `proxy` (test 3, the Ok-shape base `J C ⬝ a₀`): in 3 steps the head is `n`, with `C ⬝ n ⬝ (a₀ ⬝ n)` among its arguments (whether `C` is ever called depends on `n`), the proxy
   `a₀ ⬝ n`, and the reader `R` is left behind them.  (Bounded `#eval` for `a₀ ∈ {S, S S, T3}`, `C = cb Y`:
   `cb Y` is called with second argument `S (S n)`, `S S n`, `T3 n`, never the reader; no reload.)
 * `cascade` (test 2, base = an old visitor): the base `nn (J C ⬝ vk qf o₀)` — the visitor a zero branch with
@@ -21,10 +21,10 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 5); evidence `notes/checks/p3/
 
 **Not proved here.**  No endless run.  The family never writes a NEW store: every reload installs the
 written `Y` of the bottom program `cb Y`, and `Y` cannot have a base of the form `bs (cb Y) o k` (it would
-contain itself).  The family is endless iff there is an *installer* `Inst` (written once) with
+contain itself).  The family would be endless IF there were an *installer* `Inst` (sketch, unproved; the converse is not argued) (written once) with
 `Inst ⬝ nn u ⬝ R ↠ R ⬝ hl (mus (ba e (nn u)) m) R` (trailing arguments allowed): then every zero branch's
 base is the previous visitor, `chain` brings the call down to `Inst` with the current `nn u`, and the
-reload goes through `q₀`.  No such `Inst` is built or excluded here.  Nothing about universality.
+reload goes through `q₀`.  No such `Inst` is built or excluded here.  Also: `zero_old`'s hypothesis `Lq … (ba e (bs (cb Y) o (k+1))) q` is satisfiable (`Lq.nil`) but no theorem shows a run PRODUCES it after a reload (a reload installs `Y`); in a run it comes from the hand-written initial pair, and the second-side cost is `c₀` (the old pair's), not `c`.  Nothing about universality.
 -/
 
 namespace ReloadFamily
