@@ -615,6 +615,7 @@ import Ski.ReloadKeep
 import Ski.NoInstall
 import Ski.ReloadFamily
 import Ski.Installer
+import Ski.NoInstaller
 
 /-!
 # The audit manifest — build-enforced
@@ -19902,3 +19903,16 @@ open Ski.Audit
   Installer.no_S_rewrap
   Installer.orig_R
   Installer.orig_R_run
+
+-- NoInstaller (Goal Q, stage 7, special case): every node on the last argument's right spine was made by a wrap step (wrap_origin); so no S-rewrap of the last argument at ANY later time (no_rewrap); at the first use of R (≥1 prefix step) the receiver's right spine holds no S (K (nn u)) and makes no W from R (first_use, first_use_noW). Full law over all copies of R not proved.
+#audit_clean
+  NoInstaller.rt_wrap_absurd
+  NoInstaller.rt_antisymm
+  NoInstaller.rt_comp
+  NoInstaller.rt_same
+  NoInstaller.wrap_origin
+  NoInstaller.no_rewrap
+  NoInstaller.nn_ne_S
+  NoInstaller.first_use
+  NoInstaller.first_use_noW
+  NoInstaller.first_use_noW₂
