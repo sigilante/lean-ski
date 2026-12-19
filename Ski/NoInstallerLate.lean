@@ -7,9 +7,9 @@ open Term HnfS
 Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 8).  `N = nn u = S ⬝ S ⬝ u`, `W = hl (mus (ba e N) 0) R`.
 
 **Proved here** (real terms; `u` an atom where stated, standing for a free variable):
-* `zero_step` (**zero-step case**): if `Inst ⬝ N = S ⬝ a₁ ⬝ a₂` then `Inst = S ⬝ a₁`, `a₂ = N`, `a₂ ⬝ R ≠ W`, and,
-  when `sz Inst ≤ sz u` (so `a₁` cannot contain `u`), `q ⬝ R ≠ W` for every `q` smaller than `Inst`, in
-  particular every node of `a₁`'s right spine (`zero_step_spine`).
+* `zero_step` (**zero-step case**): if `Inst ⬝ N = S ⬝ a₁ ⬝ a₂` then `Inst = S ⬝ a₁`, `a₂ = N`, `a₂ ⬝ R ≠ W`, and
+  `q ⬝ R ≠ W` for every `q` with `sz q ≤ sz N` (a size bound only; that `a₁`'s right spine avoids `W` when
+  `a₁` does not contain `u` is NOT stated here: an earlier size form of it was vacuous for atomic `u`).
 * `wrap_origin'`: `NoInstaller.wrap_origin` with the rest of the run.  `two_wrap_any` (**two-wrap law at any time**):
   if `X` is a wrap of the start's last argument (`Rt (last a) X`) and `Z ⬝ (K ⬝ X)` lies on the end's last
   argument's right spine, then `Z = X` or `Z = y ⬝ a'` with `X` on `a'`'s right spine.  `no_S_wrap_any`: so
@@ -27,7 +27,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 8).  `N = nn u = S ⬝ S ⬝ u
 **Not proved (exactly what is left).**  The left part `α` of a ZERO-step contact (a prefix that is already
 `S ⬝ α ⬝ β` when `R` becomes its third argument) is off the right spine, and `Good` says nothing about it;
 `α ⬝ R` becomes the new head prefix.  `gap_run` shows this gap is real: the full law needs that no such `α`
-of the shape above (more generally, of the `S ⬝ y ⬝ (… S ⬝ (T3 ⬝ Y))` family) ever arises, e.g. as the left
+of the shape above (by hand, not proved: more generally the `S ⬝ y ⬝ (… S ⬝ (T3 ⬝ Y))` family) ever arises, e.g. as the left
 part of the first-use receiver `a₁ = S ⬝ α ⬝ β`.  So `no_installer` is NOT proved.  No `Inst` is built.
 Nothing about universality.
 -/
@@ -67,10 +67,10 @@ theorem rt_N (e u : Term) : Rt (nn u)
 
 theorem zero_step {Inst u a₁ a₂ : Term} (h : Inst ⬝ nn u = S ⬝ a₁ ⬝ a₂) (e R : Term) :
     Inst = S ⬝ a₁ ∧ a₂ = nn u ∧ a₂ ⬝ R ≠ hl (mus (ba e (nn u)) 0) R ∧
-    (sz Inst ≤ sz u → ∀ q, sz q < sz Inst → q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R) := by
+    (∀ q, sz q ≤ sz (nn u) → q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R) := by
   injection h with h1 h2
   subst h2
-  refine ⟨h1, rfl, fun hw => ?_, fun hu q hq hw => ?_⟩
+  refine ⟨h1, rfl, fun hw => ?_, fun q hq hw => ?_⟩
   · rw [Installer.target] at hw
     injection hw with hw _
     injection hw with hw _
@@ -78,19 +78,13 @@ theorem zero_step {Inst u a₁ a₂ : Term} (h : Inst ⬝ nn u = S ⬝ a₁ ⬝ 
   · rw [Installer.target] at hw
     injection hw with hw _
     subst hw
-    have h3 := rt_sz (rt_N e u)
-    have h4 := sz_u_lt u
+    have h3 := rt_sz (rt_W e u)
+    have h5 : sz (nn u) < sz (S ⬝ (S ⬝ S ⬝ nn u)) := by
+      have := sz_pos S; have := sz_pos (S ⬝ S)
+      show sz (nn u) < sz S + (sz (S ⬝ S) + sz (nn u))
+      omega
+    unfold SameCopy.nn at h3 h5 hq
     omega
-
-theorem zero_step_spine {Inst u a₁ a₂ : Term} (h : Inst ⬝ nn u = S ⬝ a₁ ⬝ a₂) (hu : sz Inst ≤ sz u)
-    (e R : Term) {q : Term} (hq : Rt q a₁) : q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R := by
-  obtain ⟨h1, -, -, h4⟩ := zero_step h e R
-  refine h4 hu q ?_
-  have := rt_sz hq
-  have := sz_pos S
-  rw [h1]
-  show sz q < sz S + sz a₁
-  omega
 
 /-! ## (2) The two-wrap law at any time -/
 
