@@ -18,9 +18,12 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 7).
   it first uses `R` (it reaches `S ⬝ a₁ ⬝ a₂ ⬝ R` with the original `R` last), then `a₂ = y ⬝ a₁` and the
   right spine of `a₁` holds no `S ⬝ (K ⬝ nn u)`; in particular no `J (nn u)`.
 * `first_use_noW`: so for every `q` on the right spine of `a₁` and every `e`,
-  `q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R`: the wrap `W` is not made from `R` by any part of the receiver's (and `first_use_noW₂`: nor is `a₂ ⬝ R = W`, since that forces `a₁ = T3 ⬝ Y`, whose right spine carries `S ⬝ (S S ⬝ nn u)`; so at R's first use W is formed by NEITHER half of the redex)
-  right spine.  The one remaining pair `a₂ ⬝ R` is `W` only if `a₁ = T3 ⬝ Y`, and then `Installer.orig_R_run`
-  shows that the first `R`-headed term has first argument `Y ⬝ R`, not `W`.
+  `q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R`: the wrap `W` is not made from `R` by any part of the receiver's
+  right spine.
+* `first_use_noW₂`: nor is `a₂ ⬝ R = W`: that would force `a₁ = T3 ⬝ Y`, whose right spine carries
+  `S ⬝ (S S ⬝ nn u)`, which `first_use` excludes.  The step `S a₁ a₂ R → a₁ R (a₂ R)` forms only these two
+  pairs with `R`, so at R's first use `W` (depth 0, any `e`) is formed by neither (the conjunction is not stated
+  as one theorem).
 
 **Not proved.**  The full law, over all copies of `R` made after its first use (the part of `a₁` off its
 right spine, `a₂ ⬝ R`'s later copies, and junk run later); the case where `Inst ⬝ nn u` is already
