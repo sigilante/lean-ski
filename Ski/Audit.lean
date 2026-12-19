@@ -607,6 +607,7 @@ import Ski.ReLoop
 import Ski.TwoCalls
 import Ski.ShiftLaw
 import Ski.OuterLists
+import Ski.RowFour
 
 /-!
 # The audit manifest — build-enforced
@@ -19756,3 +19757,33 @@ open Ski.Audit
   OuterLists.c2_four
   OuterLists.c2_seven
   OuterLists.two_contacts
+
+-- RowFour (Goal Q, kill check (a)): for EVERY closed w, the first variable its head run on x 0 … x (N-1) meets is x 0 or x 1 (invariant: x 2, x 3, … are untouched until the first contact). So the end visitor's first contact is never entry 4 (idea 1 dies as a first contact), and ShiftLaw.shift_channel's hypothesis is never met. c2_four_args records check (b).
+#audit_clean
+  RowFour.ind
+  RowFour.kv
+  RowFour.Inv
+  RowFour.kv_append
+  RowFour.hd_ton
+  RowFour.thdS_ton
+  RowFour.hd_mx
+  RowFour.hd_atom
+  RowFour.thdS_var
+  RowFour.mx_ton
+  RowFour.kv_pos
+  RowFour.tstep_ton
+  RowFour.s_rule
+  RowFour.close_up
+  RowFour.ind_mono
+  RowFour.ind_le
+  RowFour.ind_var
+  RowFour.kv_le
+  RowFour.mx_app_le
+  RowFour.mx_app_zero
+  RowFour.few
+  RowFour.step
+  RowFour.run_inv
+  RowFour.first_contact_le_one
+  RowFour.no_row_four
+  RowFour.shift_channel_vacuous
+  RowFour.c2_four_args

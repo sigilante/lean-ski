@@ -444,6 +444,7 @@ import Ski.ReLoop
 import Ski.TwoCalls
 import Ski.ShiftLaw
 import Ski.OuterLists
+import Ski.RowFour
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
