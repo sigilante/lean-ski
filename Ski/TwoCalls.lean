@@ -19,7 +19,7 @@ alone decides that.
   reaches a term whose head is not `S`, then at some step `k` its run ON VARIABLES (`P := x 0`, `r := x 1 …`)
   has a variable at its head, and the real run passes through the instance of that open term.  So `w` cannot
   reach `t`, `u` or any non-`S` head without first putting an argument at its head, and up to that moment the
-  run, and the arguments `A₁ … Aₖ` it hands over, are instances of the same open terms for both calls (given
+  run, and the arguments `A₁ … Aₖ` it hands over, are instances of the same open terms for both calls (this uses uniqueness of the stopping point (`StallLaw.stop_unique`, not invoked here) and, BY HAND, stacks of equal length in the two calls; given
   the same number of further arguments; which variable comes first, `P` or an entry of `r`, is also shared).
 * `pair_rule`: both arguments are pairs `hl _ _` and act alike: `hl y X ⬝ A` gives control back to `A`
   (5 steps).  So the first contact does not tell the calls apart either; they first differ when the second
