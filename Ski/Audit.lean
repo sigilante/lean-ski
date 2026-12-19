@@ -612,6 +612,7 @@ import Ski.ReloadBase
 import Ski.ReloadRun
 import Ski.ReloadFix
 import Ski.ReloadKeep
+import Ski.NoInstall
 
 /-!
 # The audit manifest — build-enforced
@@ -19848,3 +19849,34 @@ open Ski.Audit
   ReloadKeep.prefix_first
   ReloadKeep.keep_front
   ReloadKeep.keep_first
+
+-- NoInstall (Goal Q, stage 4): in the zero branch C ⬝ n ⬝ R, the copy of C inside n (marked c₀) occurs only applied up to the first contact; no store has the copy as base; every store base is Ok. Stage-3 question NOT decided.
+#audit_clean
+  NoInstall.c₀
+  NoInstall.Ok
+  NoInstall.ok_cl
+  NoInstall.not_ok_c0
+  NoInstall.not_ok_ssc
+  NoInstall.not_ok_J
+  NoInstall.redex
+  NoInstall.ok_step
+  NoInstall.ok_run
+  NoInstall.Sb
+  NoInstall.Sb.trans
+  NoInstall.arg_ok
+  NoInstall.tJ
+  NoInstall.tba
+  NoInstall.tfm
+  NoInstall.tmu
+  NoInstall.tmus
+  NoInstall.inst_store
+  NoInstall.sb_tmus
+  NoInstall.base_ok
+  NoInstall.no_copy_base
+  NoInstall.nh
+  NoInstall.st
+  NoInstall.ev
+  NoInstall.ok_start
+  NoInstall.inst_start
+  NoInstall.install_image
+  NoInstall.cb_open
