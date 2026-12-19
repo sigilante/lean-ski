@@ -627,6 +627,8 @@ import Ski.MidOK
 import Ski.ChainReg
 import Ski.TrapModel
 import Ski.TrapModelAll
+import Ski.RFed
+import Ski.ConstClock
 
 /-!
 # The audit manifest — build-enforced
@@ -20077,3 +20079,26 @@ open Ski.Audit
   TrapModelAll.iv_mus
   TrapModelAll.iv_RW_all
   TrapModelAll.no_installer_all
+
+-- RFed (Goal R, D3): Ord R (every node f ⬝ x with R in f has R in x) is kept by every step? step and head run; Tc ⬝ p ⬝ R with Tc, p free of the atom R ≠ S satisfies it; so R is only fed terms containing R (fed_has) and the tie target R ⬝ p ⬝ rest is never reached (no_tie).
+#audit_clean
+  RFed.ord_free
+  RFed.occ_S
+  RFed.ord_step
+  RFed.ord_hd
+  RFed.occ_self
+  RFed.ord_start
+  RFed.ord_on
+  RFed.ord_head
+  RFed.fed_has
+  RFed.no_tie
+
+-- ConstClock (Goal R, D2 constant case): with k nested stores of the same count m, the run from call to call is labelled pat m k (m decrements, one reload, repeated); the n-th label is a decrement iff n % (m+1) ≠ m. Not a kill of data-driven D2.
+#audit_clean
+  ConstClock.Tr.append
+  ConstClock.seg_dec
+  ConstClock.seg_rel
+  ConstClock.pass_tr
+  ConstClock.clock
+  ConstClock.pat_length
+  ConstClock.pat_get
