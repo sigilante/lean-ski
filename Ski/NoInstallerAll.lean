@@ -27,6 +27,13 @@ variables; `e`, `b`, `rest` arbitrary):
 results (`good_run`, `contact_good`, `gap_unbuildable`) exclude the parts of `Cl` reached through
 right parts and ≥ 1-step contacts; left parts of zero-step contacts remain.  No `Inst` is built; no
 endless run.  Nothing about universality.
+
+**Scope (Wizard).**  `u`, `R` are the atoms `K`, `I` (inert under `Hd`), standing for free variables.  The result does
+NOT transfer to the real reader `R = rr q t u` by substitution alone: only up to the first time the generic run puts
+`R` or `u` at the head, and "copy of `R`" means a copy DESCENDED from the original `R`, not a syntactic match (a real
+`R` with a pure-`S` subterm equal to itself could be rebuilt syntactically; `LN` does not track that).  Whether
+`V ∉ Cl (Inst ⬝ N)` holds is open: `V` CAN be built as an argument node (by hand), but every direct route into `Cl`
+is blocked by the last-argument law (by hand); `Cl` is generous, so the question may need a positional refinement.
 -/
 
 namespace NoInstallerAll
