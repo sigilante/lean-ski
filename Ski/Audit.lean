@@ -613,6 +613,7 @@ import Ski.ReloadRun
 import Ski.ReloadFix
 import Ski.ReloadKeep
 import Ski.NoInstall
+import Ski.ReloadFamily
 
 /-!
 # The audit manifest — build-enforced
@@ -19880,3 +19881,11 @@ open Ski.Audit
   NoInstall.inst_start
   NoInstall.install_image
   NoInstall.cb_open
+
+-- ReloadFamily (Goal Q, stage 5): the Ok-shape base J C a₀ hands C the proxy a₀ n (R left behind); an old visitor as base calls its program on the new nn u with the old reader (cascade, chain); a zero branch on the family reloads the written Y through the old pair (zero_old). No endless run (needs an installer of nn u as a base).
+#audit_clean
+  ReloadFamily.proxy
+  ReloadFamily.cascade
+  ReloadFamily.bs
+  ReloadFamily.chain
+  ReloadFamily.zero_old
