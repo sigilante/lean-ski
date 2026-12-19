@@ -19714,7 +19714,7 @@ open Ski.Audit
   TwoCalls.follow
   TwoCalls.first_contact
 
--- ShiftLaw (Goal P, part 3c): colour-ORD restated on the open head run (Ok: every node f a has mx f ≤ mx a; kept by trun with mx; S never erases: rightmost leaf x n); at a contact every handed argument ends in x j with j ≥ p; shift_channel: a closed B whose first contact is its fifth or later argument hands control to adjacent outer entries in the two calls (r[p+1] vs r'[p]) on the same open arguments, none ending in a₁…a₄. two_calls_obstructed is NOT proved.
+-- ShiftLaw (Goal P, part 3c): an order law of colour-ORD shape, proved independently on the open head run (Ok: every node f a has mx f ≤ mx a; kept by trun with mx; S never erases: rightmost leaf x n); at a contact every handed argument ends in x j with j ≥ p; shift_channel: a closed B whose first contact is its fifth or later argument hands control to adjacent outer entries in the two calls (r[p+1] vs r'[p]) on the same open arguments, none ending in a₁…a₄. two_calls_obstructed is NOT proved.
 #audit_clean
   ShiftLaw.mx
   ShiftLaw.Ok

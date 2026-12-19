@@ -7,7 +7,7 @@ open Term HnfS
 Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal P; `TwoCalls`).
 
 **The order law** is S19's colour-ORD (`ColourOrd.cord_steps`, `block_ord`: labels by block, every node
-`f a` has `mu f ≤ mu a`), restated here for the open terms `Tm` of `StallLaw` and the head run `trun` used by
+`f a` has `mu f ≤ mu a`), proved here INDEPENDENTLY (same invariant shape; no formal link to ColourOrd, which works on labelled LTerm with all steps) for the open terms `Tm` of `StallLaw` and the head run `trun` used by
 `TwoCalls.first_contact`, where it is short to prove directly.  Label `mx`: `0` for constants, `i + 1` for `x i`,
 the maximum over a term.  `Ok t`: every node `f a` of `t` has `mx f ≤ mx a`.
 * `tstep_ok`, `trun_ok`: a head step (the `S` rule) keeps `Ok` and keeps `mx` (S neither erases nor permutes).
@@ -203,7 +203,7 @@ theorem contact_inst (B : Term) {N k : Nat} {g : Tm} (h : trun k (ton (cl B) (xs
 
 /-- **The shift channel**: a closed `B` whose first contact is its argument `p + 4` (fifth or later) hands control,
 in call 1 (`a₁ a₂ a₃ r…`), to `r[p + 1]` and, in call 2 (`a₁ a₂' a₃' a₄ r'…`), to `r'[p]`, on instances of the same
-open arguments, each ending in a variable `x j`, `j ≥ p + 4` (an outer entry in both calls). -/
+open arguments, each ending in a variable `x j`, `j ≥ p + 4` (by a one-line hand corollary, not in the statement: an outer entry in both calls, never a1 … a4). -/
 theorem shift_channel (B : Term) {N k p : Nat} {g : Tm} (h : trun k (ton (cl B) (xs 0 N)) = some g)
     (hp : hd g = .x (p + 4)) (a₁ a₂ a₃ a₂' a₃' a₄ : Term) (r r' : List Term)
     (h1 : N ≤ r.length + 3) (h2 : N ≤ r'.length + 4) :
