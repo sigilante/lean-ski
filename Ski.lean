@@ -452,6 +452,7 @@ import Ski.ReloadKeep
 import Ski.NoInstall
 import Ski.ReloadFamily
 import Ski.Installer
+import Ski.NoInstaller
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
