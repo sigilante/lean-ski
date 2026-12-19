@@ -6,7 +6,7 @@ open Term HnfS
 
 Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 11).  `V = S (T3 Y)`, `Y = mus (ba e N) 0`.
 
-**Proved here** (`Inst` pure, `u` an atom other than `S`; `e`, `R`, `rest` arbitrary):
+**Proved here** (`Inst` pure, `u` an atom other than `S`; `R` an atom with `R ≠ S`, `R ≠ u`; `e`, `rest` arbitrary; `W = hl (mus (ba e N) 0) R`; `cl_cases` is one-level inversion, not an induction principle):
 * `cl_cases`: a member of `Cl q₀` is `q₀`, or is reached in ≥ 1 head step from a member, or is a part
   of a two-argument `S` member.
 * `installer_route`: if the head run from `Inst ⬝ N ⬝ R` reaches `R ⬝ W ⬝ rest`, then some member of
