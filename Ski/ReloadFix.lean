@@ -20,8 +20,8 @@ into `Cz`; it has to be *built* during the run.  This file proves a law about wh
 
 **What this says about the fixed point** (the consequences below are hand arguments, not theorems here).
 The data of the loop (letters, bases, stores, holders) are `S` with two arguments whose second argument is
-not the first argument applied to something; by `hd_two` such terms are never computed as head normal forms,
-only assembled as arguments.  In `Cz ⬝ n ⬝ R`, the reader `R` is the last argument, so `R` is first
+not the first argument applied to something; by `hd_two` such terms are never the ENTIRE term after at least one head step;
+they can still be supplied as arguments, or reached as the function part of a term with arguments after it (Wizard: `Hd 1 … (mu y ⬝ (z ⬝ J (fm y)))`).  In `Cz ⬝ n ⬝ R`, the reader `R` is the last argument, so `R` is first
 used only when `Cz ⬝ n` has become `S ⬝ p ⬝ (y ⬝ p)` (by `hd_two`), and `p` is the last argument at that
 moment.  Every candidate traced by hand (`Cz = X X` with `X y0 y1 y2 ↠ S y0 y0 y2 (hl (M (y0 y0)) y2) …`, and
 the variants `y0 y2 W (hl … y2)`, `S (S S j) V`, the `T3` route, a lazy store `X X ⬝ V ↠ mus … ⬝ V`) needs at
