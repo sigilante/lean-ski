@@ -614,6 +614,7 @@ import Ski.ReloadFix
 import Ski.ReloadKeep
 import Ski.NoInstall
 import Ski.ReloadFamily
+import Ski.Installer
 
 /-!
 # The audit manifest — build-enforced
@@ -19889,3 +19890,15 @@ open Ski.Audit
   ReloadFamily.bs
   ReloadFamily.chain
   ReloadFamily.zero_old
+
+-- Installer (Goal Q, stage 6): no installer built. Two-wrap law (the second wrapper of a last argument contains it), keep_prefix, no_S_rewrap (J (nn u) never the last argument), orig_R (W from the original R forces receiver T3 Y, then R heads with Y R first). Obstruction for all Inst not proved.
+#audit_clean
+  Installer.target
+  Installer.rt_sz
+  Installer.sz_wrap
+  Installer.hd_zero
+  Installer.keep_prefix
+  Installer.two_wrap
+  Installer.no_S_rewrap
+  Installer.orig_R
+  Installer.orig_R_run
