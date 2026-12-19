@@ -621,6 +621,7 @@ import Ski.GapInstall
 import Ski.NoInstallerAll
 import Ski.ClosureV
 import Ski.ClosureRoute
+import Ski.ClosureGrammar
 
 /-!
 # The audit manifest — build-enforced
@@ -19989,3 +19990,12 @@ open Ski.Audit
   ClosureV.v_part
   ClosureRoute.cl_cases
   ClosureRoute.installer_route
+
+-- ClosureGrammar (Goal Q, stage 12, partial): Good u of the whole term is kept by head runs (good_step, good_hd); induction over Cl (cl_nested) merges both installer routes into one: an installer gives S c d, a direct part of a two-argument S member of Cl, with c not Good (installer_nested). Excluding that nested part is NOT proved; no_installer still open.
+#audit_clean
+  ClosureGrammar.good_step
+  ClosureGrammar.good_hd
+  ClosureGrammar.good_pure
+  ClosureGrammar.not_good_V
+  ClosureGrammar.cl_nested
+  ClosureGrammar.installer_nested
