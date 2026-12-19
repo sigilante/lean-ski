@@ -14,12 +14,12 @@ that installs it as the new first side at the zero branch.
   of `Y` is re-created at every round, endlessly, with nothing spent.
 * `keep_first`: `t`-shaped first sides work: a pair of `Lq` whose first side is `S ⬝ Y ⬝ z` is read as
   `Y` (`Lq.first` and one more step).
-* `step_last`, `hd_last` (**the last-argument law**): in every head run the last argument of the end term
-  is reached from the last argument of the start term by right children only (`Rt`): a step either leaves
+* `step_last`, `hd_last` (**the last-argument law**): in every head run the last argument of the START term
+  is reached from the last argument of the END term by right children only (`Rt`): a step either leaves
   the last argument alone or replaces `x` by `z ⬝ x`.
 * `hd_two_last`: with `ReloadFix.hd_two`, a head run of at least one step that ends in `S ⬝ α ⬝ β` has the
   start's last argument on the right spine of `α`.
-* `no_front_copy`, `prefix_first`: instances.  A reserve-shaped term `S ⬝ Y ⬝ z` is never computed in front
+* `no_front_copy`, `prefix_first`: instances.  A head run of at least one step from `F ⬝ V` never ends EXACTLY at a reserve-shaped term `S ⬝ Y ⬝ z` (runs ending with further arguments are not covered) in front
   of a visitor `V` (from `F ⬝ V`, any `F`) unless `V` lies on the right spine of `Y`; and if the base
   program `C` works before it touches the reader (`C ⬝ n` runs ≥ 1 step to `S ⬝ α ⬝ β`), the term `α` that
   then receives the reader has `n` on its right spine.
