@@ -438,6 +438,12 @@ import Ski.Interleave
 import Ski.TagAfter
 import Ski.HeadPersist
 import Ski.LaterRead
+import Ski.LoopBody
+import Ski.VaryTest
+import Ski.ReLoop
+import Ski.TwoCalls
+import Ski.ShiftLaw
+import Ski.OuterLists
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec

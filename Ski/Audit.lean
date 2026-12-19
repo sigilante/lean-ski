@@ -601,6 +601,12 @@ import Ski.Interleave
 import Ski.TagAfter
 import Ski.HeadPersist
 import Ski.LaterRead
+import Ski.LoopBody
+import Ski.VaryTest
+import Ski.ReLoop
+import Ski.TwoCalls
+import Ski.ShiftLaw
+import Ski.OuterLists
 
 /-!
 # The audit manifest — build-enforced
@@ -19662,3 +19668,91 @@ open Ski.Audit
   LaterRead.tag1_after_rest
   LaterRead.tag_after_rest
   LaterRead.rest_mid
+
+-- LoopBody (Goal P, part 1a): S32's wrapped store is transparent to a second letter; one holder and one rest are a fixed point of a letter (186 + 52 d steps, 10 more than on the bare stack); the empty store calls the base program (65 / 55 steps); the handed store holds the program in its rest wrapper. No loop is built.
+#audit_clean
+  LoopBody.wrapped_pop
+  LoopBody.bare_pop
+  LoopBody.wrapped_empty
+  LoopBody.bare_empty
+  LoopBody.second
+  LoopBody.holds_program
+  LoopBody.rest_calls
+  LoopBody.second_1
+  LoopBody.second_2
+  LoopBody.second_3
+
+-- VaryTest (Goal P, part 2): under Uncoupled (KCert, every phase passing, len > 0), whether a counter slot is zero is eventually periodic in the phase index (zero_periodic, zero_res): a zero test along such a run is fixed by the clock, not the data. Converse (coupling suffices) not proved.
+#audit_clean
+  VaryTest.zero_step
+  VaryTest.zero_periodic
+  VaryTest.zero_res
+
+-- ReLoop (Goal P, part 3): the reader handed to ReusedLoop's zero branch restarts the loop on any holder hl Y (S S R) (reload, 162 steps; resume, 252 + 78 j steps to the next round's reader on Y). Blocked: the only visitor that reaches the second store has its program called twice (end_cl by cl, end_letter / end_mu by the store's letter), both times on a pair; no program that passes on the first and reloads on the second is constructed. No endless run with a reused zero test.
+#audit_clean
+  ReLoop.reload
+  ReLoop.rp_first
+  ReLoop.rp_second
+  ReLoop.rp_go
+  ReLoop.resume
+  ReLoop.end_cl
+  ReLoop.end_letter
+  ReLoop.end_mu
+
+-- TwoCalls (Goal P, part 3b): the end visitor's program w meets the two pairs alike up to its first contact (first_contact: no non-S head without a variable at the head of the open run, whose instance the real run passes; any pure-S w, any P, r); both pairs give control back alike (pair_rule); the second sides differ by t ↦ nn u plus one extra fourth argument (x_one, x_two); a B that hands over its second argument sends call 1 to t and call 2 to u (direct_split). The general obstruction is NOT proved (the shift by one argument is not excluded); no w is constructed.
+#audit_clean
+  TwoCalls.pair_rule
+  TwoCalls.re_hl
+  TwoCalls.x_one
+  TwoCalls.x_two
+  TwoCalls.Hands
+  TwoCalls.direct_split
+  TwoCalls.sv
+  TwoCalls.hd
+  TwoCalls.sv_tstep
+  TwoCalls.sv_trun
+  TwoCalls.var_head
+  TwoCalls.follow
+  TwoCalls.first_contact
+
+-- ShiftLaw (Goal P, part 3c): an order law of colour-ORD shape, proved independently on the open head run (Ok: every node f a has mx f ≤ mx a; kept by trun with mx; S never erases: rightmost leaf x n); at a contact every handed argument ends in x j with j ≥ p; shift_channel: a closed B whose first contact is its fifth or later argument hands control to adjacent outer entries in the two calls (r[p+1] vs r'[p]) on the same open arguments, none ending in a₁…a₄. two_calls_obstructed is NOT proved.
+#audit_clean
+  ShiftLaw.mx
+  ShiftLaw.Ok
+  ShiftLaw.rl
+  ShiftLaw.tstep_ok
+  ShiftLaw.trun_ok
+  ShiftLaw.cl_ok
+  ShiftLaw.ton_xs
+  ShiftLaw.start_ok
+  ShiftLaw.rl_ok
+  ShiftLaw.rl_var
+  ShiftLaw.never_erases
+  ShiftLaw.ton_append
+  ShiftLaw.on_cat
+  ShiftLaw.spine
+  ShiftLaw.ton_ok_head
+  ShiftLaw.ton_ok
+  ShiftLaw.contact_args
+  ShiftLaw.contact_inst
+  ShiftLaw.shift_channel
+
+-- OuterLists (Goal P, part 3d): the explicit outer lists of the two calls (7 and 11 entries); two_contacts (any w, no equal-length assumption: the first contacts of both calls are entry i of P₁ :: L1 ++ r and of P₂ :: L2 ++ r'); where entries lead (call 1 at t only at i = 4, 7, where call 2 goes to a handed argument or back to w). The closed-B model of ShiftLaw does not occur in the real calls. two_calls_obstructed is NOT proved.
+#audit_clean
+  OuterLists.P1
+  OuterLists.X2
+  OuterLists.P2
+  OuterLists.L1
+  OuterLists.F2
+  OuterLists.L2
+  OuterLists.L1_length
+  OuterLists.L2_length
+  OuterLists.end_cl_list
+  OuterLists.end_letter_list
+  OuterLists.c1_rd
+  OuterLists.c1_side
+  OuterLists.c1_six
+  OuterLists.c2_side
+  OuterLists.c2_four
+  OuterLists.c2_seven
+  OuterLists.two_contacts
