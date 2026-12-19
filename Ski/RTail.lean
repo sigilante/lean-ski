@@ -19,12 +19,14 @@ rightmost leaf `R`.  It strengthens `RFed.Ord`.
 * `reround_le` (`2 ≤ a ≤ l`, base `S u` on `a`), `reround_gt` (`1 ≤ l < a`, base `S q` on `l`): if a continuation hands the
   argument `S ⬝ p ⬝ R'` (any `R'`) any `y` and any further arguments, one `S` step gives `p ⬝ y ⬝ (R' ⬝ y) ⋯`, the same race
   on the same numbers, and it enters the same exit as every other run of `p` (`Forget.exit_le`, `exit_gt` hold for all
-  further arguments), with the same leftover `nn c Q d` (`d = l - a`) or `nn c P d` (`d = a - l - 1`).  Reusing the
+  further arguments), with the same leftover `nn c Q d` (`d = l - a`) or `nn c P d` (`d = a - l - 1`).
+
+**Argument, not formalized.**  Reusing the
   untouched pair by application yields the comparison already known; on a tie `a = l` the leftover is the bare base
   `nn c Q 0 = Q`, so separating `a = l` from `a < l` is a zero test of the leftover at the exit (`u` must tell `Q` from
   `L c N`), which is the Goal R question itself.
 
-**What this is not.**  `R` is an atom (as in `RFed`); a real loop body is a term, and these laws treat it as opaque only
+**What this is not.**  `R` is an atom, i.e. `K` or `I` (with `R = S` the theorems are vacuous), with `Tc`, `p` free of it; `fed_end` covers `Hd` runs (S steps) only; a real loop body is a term, and these laws treat it as opaque only
 until it comes to the head.  `reround_*` covers reuse of `p` through `S ⬝ p ⬝ R'` applied to arguments, not terms built
 from `p` in other ways (any use of a closed `p` is by application, but other wrappers are not covered here), and not a
 pair whose numbers have been grown.  Nothing about universality.
