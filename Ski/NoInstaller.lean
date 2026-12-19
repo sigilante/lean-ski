@@ -10,7 +10,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 7).
 * `rt_antisymm`, `rt_comp`: `Rt` is antisymmetric, and two terms on one right spine are comparable.
 * `wrap_origin`: if the last argument of the end of a head run has `z ⬝ x` on its right spine, and `x`
   carries the start's last argument, then the run passes through the redex `S ⬝ y ⬝ z ⬝ x`: every node on
-  the last argument's right spine was made by one wrap step.
+  the last argument's right spine is reached by the run as the redex of a wrap step (unique by determinism; not stated).
 * `no_rewrap` (**no `S`-rewrap, for all time**): from `P ⬝ L` (`L ≠ S`) no head run ever gives a last
   argument with `S ⬝ (K ⬝ L)` on its right spine (for any `K`).  `Installer.no_S_rewrap` says this only for
   the step that makes the wrap; here it holds at every later time too.
@@ -18,7 +18,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 7).
   it first uses `R` (it reaches `S ⬝ a₁ ⬝ a₂ ⬝ R` with the original `R` last), then `a₂ = y ⬝ a₁` and the
   right spine of `a₁` holds no `S ⬝ (K ⬝ nn u)`; in particular no `J (nn u)`.
 * `first_use_noW`: so for every `q` on the right spine of `a₁` and every `e`,
-  `q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R`: the wrap `W` is not made from `R` by any part of the receiver's
+  `q ⬝ R ≠ hl (mus (ba e (nn u)) 0) R`: the wrap `W` is not made from `R` by any part of the receiver's (NOTE: `a₂ ⬝ R = W` is NOT excluded: it happens iff `a₂ = S ⬝ (T3 ⬝ Y)`, and then by `Installer.orig_R_run` `W` IS formed from the original `R`, but as the SECOND argument of `R`, the first being `Y ⬝ R`; this combination is prose, not a theorem)
   right spine.  The one remaining pair `a₂ ⬝ R` is `W` only if `a₁ = T3 ⬝ Y`, and then `Installer.orig_R_run`
   shows that the first `R`-headed term has first argument `Y ⬝ R`, not `W`.
 
