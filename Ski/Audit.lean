@@ -605,6 +605,7 @@ import Ski.LoopBody
 import Ski.VaryTest
 import Ski.ReLoop
 import Ski.TwoCalls
+import Ski.ShiftLaw
 
 /-!
 # The audit manifest — build-enforced
@@ -19712,3 +19713,25 @@ open Ski.Audit
   TwoCalls.var_head
   TwoCalls.follow
   TwoCalls.first_contact
+
+-- ShiftLaw (Goal P, part 3c): colour-ORD restated on the open head run (Ok: every node f a has mx f ≤ mx a; kept by trun with mx; S never erases: rightmost leaf x n); at a contact every handed argument ends in x j with j ≥ p; shift_channel: a closed B whose first contact is its fifth or later argument hands control to adjacent outer entries in the two calls (r[p+1] vs r'[p]) on the same open arguments, none ending in a₁…a₄. two_calls_obstructed is NOT proved.
+#audit_clean
+  ShiftLaw.mx
+  ShiftLaw.Ok
+  ShiftLaw.rl
+  ShiftLaw.tstep_ok
+  ShiftLaw.trun_ok
+  ShiftLaw.cl_ok
+  ShiftLaw.ton_xs
+  ShiftLaw.start_ok
+  ShiftLaw.rl_ok
+  ShiftLaw.rl_var
+  ShiftLaw.never_erases
+  ShiftLaw.ton_append
+  ShiftLaw.on_cat
+  ShiftLaw.spine
+  ShiftLaw.ton_ok_head
+  ShiftLaw.ton_ok
+  ShiftLaw.contact_args
+  ShiftLaw.contact_inst
+  ShiftLaw.shift_channel
