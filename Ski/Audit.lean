@@ -624,6 +624,7 @@ import Ski.ClosureRoute
 import Ski.ClosureGrammar
 import Ski.NestedLaw
 import Ski.MidOK
+import Ski.ChainReg
 
 /-!
 # The audit manifest — build-enforced
@@ -20039,3 +20040,16 @@ open Ski.Audit
   MidOK.cl_hg3
   MidOK.cl_mid_of_chain
   MidOK.no_installer_of_chain
+
+-- ChainReg (Goal Q, stage 15, refutation): for the pure inst0 = S (S (S S S)) S, the two-step member S S S (S N) (N (S N)) violates ChainOK and the three-step member S (S N) (S (S N)) (N (S N)) is not HG3; so HG3 is not an invariant of Cl and the hypothesis of no_installer_of_chain is false. MidOK is NOT refuted; no_installer still open.
+#audit_clean
+  ChainReg.inst0_pure
+  ChainReg.hd_t1
+  ChainReg.hd_t2
+  ChainReg.cl_t1
+  ChainReg.cl_t2
+  ChainReg.not_good_SSN
+  ChainReg.chain_fails
+  ChainReg.hg3_fails
+  ChainReg.chain_hyp_false
+  ChainReg.cl_not_hg3
