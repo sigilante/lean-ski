@@ -623,6 +623,7 @@ import Ski.ClosureV
 import Ski.ClosureRoute
 import Ski.ClosureGrammar
 import Ski.NestedLaw
+import Ski.MidOK
 
 /-!
 # The audit manifest — build-enforced
@@ -20018,3 +20019,23 @@ open Ski.Audit
   NestedLaw.cl_hg
   NestedLaw.no_nested_of_mid
   NestedLaw.no_installer_of_mid
+
+-- MidOK (Goal Q, stage 14, partial): HG3 (HG plus the middle of every three-argument spine node) holds for pure terms and Inst ⬝ N, is inherited by both parts of S a b, implies HG and MidOK (closing case (ii)), and is kept by every head step except S S b c r ↦ S c (b c) r with b c not HG3 (ChainOK, case (i)); so under ChainOK on Cl, MidOK on Cl and no installer. ChainOK is NOT proved; no_installer still open.
+#audit_clean
+  MidOK.HG3.good
+  MidOK.HG3.one
+  MidOK.HG3.two
+  MidOK.HG3.three
+  MidOK.HG3.mono
+  MidOK.hg3_left
+  MidOK.hg3_right
+  MidOK.hg3_hg
+  MidOK.hg3_mid
+  MidOK.hg3_pure
+  MidOK.hg3_N
+  MidOK.hg3_start
+  MidOK.hg3_step
+  MidOK.hg3_hd
+  MidOK.cl_hg3
+  MidOK.cl_mid_of_chain
+  MidOK.no_installer_of_chain
