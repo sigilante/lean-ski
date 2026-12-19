@@ -606,6 +606,7 @@ import Ski.VaryTest
 import Ski.ReLoop
 import Ski.TwoCalls
 import Ski.ShiftLaw
+import Ski.OuterLists
 
 /-!
 # The audit manifest — build-enforced
@@ -19735,3 +19736,23 @@ open Ski.Audit
   ShiftLaw.contact_args
   ShiftLaw.contact_inst
   ShiftLaw.shift_channel
+
+-- OuterLists (Goal P, part 3d): the explicit outer lists of the two calls (7 and 11 entries); two_contacts (any w, no equal-length assumption: the first contacts of both calls are entry i of P₁ :: L1 ++ r and of P₂ :: L2 ++ r'); where entries lead (call 1 at t only at i = 4, 7, where call 2 goes to a handed argument or back to w). The closed-B model of ShiftLaw does not occur in the real calls. two_calls_obstructed is NOT proved.
+#audit_clean
+  OuterLists.P1
+  OuterLists.X2
+  OuterLists.P2
+  OuterLists.L1
+  OuterLists.F2
+  OuterLists.L2
+  OuterLists.L1_length
+  OuterLists.L2_length
+  OuterLists.end_cl_list
+  OuterLists.end_letter_list
+  OuterLists.c1_rd
+  OuterLists.c1_side
+  OuterLists.c1_six
+  OuterLists.c2_side
+  OuterLists.c2_four
+  OuterLists.c2_seven
+  OuterLists.two_contacts
