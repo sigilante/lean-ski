@@ -12,9 +12,9 @@ called as `C ⬝ n ⬝ R` with `n = nn (J C ⬝ G) = S ⬝ S ⬝ (S ⬝ (S ⬝ S
 
 **Model.**  The copy of `C` inside `n` is marked by the variable `c₀ = x 0` and the reader `G` by `x 1`
 (`StallLaw.Tm`); `C` itself is any closed term (`cl C`).  The open head run `trun` steps only `S`-headed terms, so
-it stops at the FIRST contact: the first term whose head is the copy (the copy is run) or the reader (in
+it stops at the first term whose head is not S — the FIRST contact (the copy is run, or the reader; in
 particular every `R`-headed term `R ⬝ …`).  By `StallLaw.lift` each open run of `k` steps is, under `c₀ := C`,
-`x 1 := G`, the real head run of `k` steps from `C ⬝ n ⬝ R` (`run_image`).
+`x 1 := G`, the real head run of `k` steps from `C ⬝ n ⬝ R` (`install_image`). The open run ALSO stops when an S-headed term has too few arguments; then the real zero branch continues into the trailing arguments r', which this module does not model (e.g. C = S: trun 1 (st S) = none). The result covers the run of C ⬝ n ⬝ R with nothing after it.
 
 **Proved here** (every closed `C`, every term `G`, every `k`, every open `E`, `C'`, every `m`):
 * `Ok` (an invariant): the copy occurs only as `c₀ ⬝ a`, `S ⬝ S ⬝ c₀ ⬝ a` or `S ⬝ (S ⬝ S ⬝ c₀) ⬝ a`, i.e. only as
