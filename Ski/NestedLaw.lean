@@ -21,8 +21,9 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 13).  `N = nn u`, `V = S (T3 Y
 
 **Not proved.**  `MidOK` itself, so neither `¬ Nested` nor `no_installer` is proved outright.  By hand
 (not mechanized): a `Mid` member reached by a root step has `c` on the previous last argument (covered
-by `HG`); the open case is a prefix chain `S S S c x ↦ S c (S c) x`, regressing through prefixes whose
-last argument is `S`.  No witness is built.  Nothing about universality.
+by `HG`); the open cases are (i) a prefix chain `S S S c x ↦ S c (S c) x`, regressing through prefixes whose
+last argument is `S`; (also open, Wizard: (ii) a Mid member entering Cl as a PART, via Cl.left/Cl.right of some S A B with A or B of the form S y (S c) x — its middle c is not on the parent's spine, so the parent's HG does not cover it.)
+No witness is built.  Nothing about universality.
 -/
 
 namespace NestedLaw
