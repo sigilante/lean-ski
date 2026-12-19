@@ -619,6 +619,8 @@ import Ski.NoInstaller
 import Ski.NoInstallerLate
 import Ski.GapInstall
 import Ski.NoInstallerAll
+import Ski.ClosureV
+import Ski.ClosureRoute
 
 /-!
 # The audit manifest — build-enforced
@@ -19971,3 +19973,19 @@ open Ski.Audit
   NoInstallerAll.installer_needs_cl
   NoInstallerAll.cl_one_arg
   NoInstallerAll.installer_needs_pair
+
+-- ClosureV / ClosureRoute (Goal Q, stage 11, partial): last-argument rigidity (step_last_rigid, two_reached); S α β w reached in ≥ 1 step has w = q ⬝ β or β = y ⬝ α (three_tail), so S S S (T3 Y), S (S S) S (T3 Y) are never reached in ≥ 1 step; V a direct part of a run-reached S α β forces the start's last argument to be V or T3 Y (v_part, via the two-wrap law); so an installer needs a Cl member ending in V or T3 Y, or a zero-step part S V b / S a V (installer_route). V ∉ Cl NOT proved; no_installer still open.
+#audit_clean
+  ClosureV.step_last_rigid
+  ClosureV.two_reached
+  ClosureV.three_tail
+  ClosureV.sss_unreach
+  ClosureV.ss2_unreach
+  ClosureV.ssv_tail
+  ClosureV.rt_inv
+  ClosureV.rt_V
+  ClosureV.v_part_core
+  ClosureV.no_x_m
+  ClosureV.v_part
+  ClosureRoute.cl_cases
+  ClosureRoute.installer_route

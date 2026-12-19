@@ -456,6 +456,8 @@ import Ski.NoInstaller
 import Ski.NoInstallerLate
 import Ski.GapInstall
 import Ski.NoInstallerAll
+import Ski.ClosureV
+import Ski.ClosureRoute
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
