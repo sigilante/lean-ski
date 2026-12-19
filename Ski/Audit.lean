@@ -616,6 +616,7 @@ import Ski.NoInstall
 import Ski.ReloadFamily
 import Ski.Installer
 import Ski.NoInstaller
+import Ski.NoInstallerLate
 
 /-!
 # The audit manifest — build-enforced
@@ -19916,3 +19917,26 @@ open Ski.Audit
   NoInstaller.first_use
   NoInstaller.first_use_noW
   NoInstaller.first_use_noW₂
+
+-- NoInstallerLate (Goal Q, stage 8, partial): zero-step case (zero_step); the two-wrap law at any time (two_wrap_any); the class Good is closed under head runs (good_run) and excludes W (good_noW); both receivers of every ≥1-step contact from a Good prefix are Good (contact_good). Left parts of zero-step contacts are NOT controlled (gap_run); no_installer not proved.
+#audit_clean
+  NoInstallerLate.rt_last
+  NoInstallerLate.sz_u_lt
+  NoInstallerLate.rt_W
+  NoInstallerLate.rt_N
+  NoInstallerLate.zero_step
+  NoInstallerLate.wrap_origin'
+  NoInstallerLate.two_wrap_any
+  NoInstallerLate.no_S_wrap_any
+  NoInstallerLate.Good.mono
+  NoInstallerLate.cx_of_rt
+  NoInstallerLate.hd_atom
+  NoInstallerLate.hd_nn
+  NoInstallerLate.good_run
+  NoInstallerLate.good_start
+  NoInstallerLate.good_noW
+  NoInstallerLate.contact_good
+  NoInstallerLate.contact_zero
+  NoInstallerLate.first_use_good
+  NoInstallerLate.second_use_noW
+  NoInstallerLate.gap_run
