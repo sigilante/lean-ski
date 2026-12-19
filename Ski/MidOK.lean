@@ -17,7 +17,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 14).  `N = nn u`.
 * `hg3_step`: `HG3` is kept by every head step (root steps included: the old `MidOK` exception is now
   covered), EXCEPT the step `S ⬝ S ⬝ b ⬝ c ⬝ r ↦ S ⬝ c ⬝ (b ⬝ c) ⬝ r` with `b ⬝ c` not `HG3`
   (`ChainOK` below): the only step putting a new three-argument node on the spine whose middle is
-  not a part of a checked node.  This is exactly case (i) (`b = S`: `S S S c r ↦ S c (S c) r`).
+  not a part of a checked node.  This is the general prefix-chain step `S S b c r ↦ S c (b c) r` for every `b` (case (i) is its instance `b = S`: `S S S c r ↦ S c (S c) r`).
 * `cl_hg3`, `no_installer_of_chain`: under `ChainOK` on `Cl (Inst ⬝ N)`, every member is `HG3`, so
   `MidOK` holds on `Cl` and no installer exists.
 
