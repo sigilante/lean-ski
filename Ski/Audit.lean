@@ -629,6 +629,7 @@ import Ski.TrapModel
 import Ski.TrapModelAll
 import Ski.RFed
 import Ski.ConstClock
+import Ski.RTail
 
 /-!
 # The audit manifest — build-enforced
@@ -20102,3 +20103,18 @@ open Ski.Audit
   ConstClock.clock
   ConstClock.pat_length
   ConstClock.pat_get
+
+-- RTail (Goal R, D3 variant): RL R (every subterm containing the atom R ends in R) is kept by every step? step and head run; from Tc ⬝ p ⬝ R every argument R receives ends in R (fed_end), so p is never handed to R bare in any position (never_bare); reusing the pair through S p R' re-runs the same race to the same exit and leftover (reround_le, reround_gt).
+#audit_clean
+  RTail.rl_free
+  RTail.occ_of_rl
+  RTail.rl_step
+  RTail.rl_hd
+  RTail.rl_self
+  RTail.rl_start
+  RTail.rl_on
+  RTail.rest_end
+  RTail.fed_end
+  RTail.never_bare
+  RTail.reround_le
+  RTail.reround_gt
