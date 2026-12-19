@@ -21,6 +21,8 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q, stage 14).  `N = nn u`.
 * `cl_hg3`, `no_installer_of_chain`: under `ChainOK` on `Cl (Inst ⬝ N)`, every member is `HG3`, so
   `MidOK` holds on `Cl` and no installer exists.
 
+**ChainOK is FALSE in general** (`ChainReg.chain_fails`, `ChainReg.chain_hyp_false`): for the pure `inst0 = S (S (S S S)) S`, a member of `Cl (inst0 ⬝ N)` violates `ChainOK`, so `cl_hg3`'s conclusion fails and the hypothesis of `no_installer_of_chain` is false for it.  That theorem is an honest conditional that cannot prove `no_installer` for all pure `Inst`.  `NestedLaw`'s weaker `MidOK` route is not refuted.
+
 **Not proved.**  `ChainOK` itself, so `no_installer` stays open.  By hand (not mechanized): adding
 the clause "four-argument `S S b c r` on the spine gives `HG (b c)`" fails at the root step from
 `S (S S b) z c` (needs `HG (b c)`, a clause on a five-argument prefix) and at `z ⬝ x` with
