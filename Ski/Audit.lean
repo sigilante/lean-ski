@@ -611,6 +611,7 @@ import Ski.RowFour
 import Ski.ReloadBase
 import Ski.ReloadRun
 import Ski.ReloadFix
+import Ski.ReloadKeep
 
 /-!
 # The audit manifest — build-enforced
@@ -19834,3 +19835,16 @@ open Ski.Audit
   ReloadFix.mus_unreach
   ReloadFix.cb_unreach
   ReloadFix.hl_reach
+
+-- ReloadKeep (Goal Q, stage 3b): last-argument law (a head run only puts terms in front of the last argument; with hd_two the receiver α of S α β carries the start's last argument); a reserve copy S Y (zv q) is re-made at every return by D = S Y and read as Y. No endless run built.
+#audit_clean
+  ReloadKeep.last
+  ReloadKeep.Rt
+  ReloadKeep.Rt.trans
+  ReloadKeep.step_last
+  ReloadKeep.hd_last
+  ReloadKeep.hd_two_last
+  ReloadKeep.no_front_copy
+  ReloadKeep.prefix_first
+  ReloadKeep.keep_front
+  ReloadKeep.keep_first
