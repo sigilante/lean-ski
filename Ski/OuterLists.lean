@@ -39,7 +39,7 @@ heads for `q`), unless one of the free terms `t`, `u`, `y`, a handed argument or
 So the two calls are NOT decided entry by entry: in most rows the decision moves to a re-entry of `w` or to a
 handed argument.
 
-**A correction to the `ShiftLaw` model.**  `ShiftLaw.shift_channel` runs the SAME closed `B` in both calls.  In the
+**A correction to the `ShiftLaw` model** (and `shift_channel` is vacuous altogether: `RowFour.shift_channel_vacuous`).  `ShiftLaw.shift_channel` runs the SAME closed `B` in both calls.  In the
 real calls `B` is the argument `w` hands to a pair (row 0), an instance of one open term `g` by two different
 instantiations, and by `ShiftLaw.contact_args` its rightmost leaf is a variable, i.e. `P` or an entry of `L ++ r`,
 which in general differ between the calls (for variables of index ≤ 7 they always differ; for index ≥ 8 the entries are context items and can coincide).  So B is in general two different instances of one open term, and the same-B case of ShiftLaw is not the general one; a
