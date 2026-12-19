@@ -618,6 +618,7 @@ import Ski.Installer
 import Ski.NoInstaller
 import Ski.NoInstallerLate
 import Ski.GapInstall
+import Ski.NoInstallerAll
 
 /-!
 # The audit manifest — build-enforced
@@ -19955,3 +19956,18 @@ open Ski.Audit
   GapInstall.first_contact_unbuildable
   GapInstall.gap_alpha
   GapInstall.cb_alpha
+
+-- NoInstallerAll (Goal Q, stage 10, reduction): at every time and every nesting depth, every left neighbour of a copy of R (atom ≠ S, ≠ u) in a term reached from Inst ⬝ nn u ⬝ R lies in Cl (Inst ⬝ nn u), the closure of the R-free prefix under head runs and both parts of S ⬝ a ⬝ b (left_of_R); so an installer puts V = S ⬝ (T3 ⬝ Y) into Cl (installer_needs_cl), as a part of a two-argument S (installer_needs_pair). V ∉ Cl NOT proved; no_installer still open.
+#audit_clean
+  NoInstallerAll.sub_refl
+  NoInstallerAll.sub_l
+  NoInstallerAll.sub_r
+  NoInstallerAll.sub_atom
+  NoInstallerAll.sub_pure
+  NoInstallerAll.ln_step
+  NoInstallerAll.ln_hd
+  NoInstallerAll.ln_start
+  NoInstallerAll.left_of_R
+  NoInstallerAll.installer_needs_cl
+  NoInstallerAll.cl_one_arg
+  NoInstallerAll.installer_needs_pair

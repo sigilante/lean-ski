@@ -455,6 +455,7 @@ import Ski.Installer
 import Ski.NoInstaller
 import Ski.NoInstallerLate
 import Ski.GapInstall
+import Ski.NoInstallerAll
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
