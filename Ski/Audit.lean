@@ -625,6 +625,7 @@ import Ski.ClosureGrammar
 import Ski.NestedLaw
 import Ski.MidOK
 import Ski.ChainReg
+import Ski.TrapModel
 
 /-!
 # The audit manifest — build-enforced
@@ -20053,3 +20054,17 @@ open Ski.Audit
   ChainReg.hg3_fails
   ChainReg.chain_hyp_false
   ChainReg.cl_not_hg3
+
+-- TrapModel (Goal Q): no_installer WITHOUT ChainOK, by a seven-element trap model (Z3 search, notes/checks/p3/trap/trap7_g3): S ↦ 0, K, I ↦ 1; pure terms have value 0; Reach = {1, 4} holds the start and is closed under the table H, which contains every root S-redex and is left-congruent; R ⬝ W has the sink value 3. For pure Inst and e, atoms u, R ≠ S, any rest and n. Tables checked by decide.
+#audit_clean
+  TrapModel.h_redex
+  TrapModel.h_cong
+  TrapModel.reach_h
+  TrapModel.sink
+  TrapModel.iv_pure
+  TrapModel.iv_atom
+  TrapModel.step_h
+  TrapModel.hd_reach
+  TrapModel.iv_RW
+  TrapModel.no_installer
+  TrapModel.no_installer_S

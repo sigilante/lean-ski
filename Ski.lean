@@ -462,6 +462,7 @@ import Ski.ClosureGrammar
 import Ski.NestedLaw
 import Ski.MidOK
 import Ski.ChainReg
+import Ski.TrapModel
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
