@@ -29,7 +29,7 @@ alone decides that.
   MORE, `u ⬝ (cv w ⬝ nn u) ⬝ B` (7 steps): the same with `t ↦ nn u`, plus an extra fourth argument.
 * `direct_split`: if `B` hands over its second argument (on any arguments, with at least two in front of it),
   the first call reaches `t`, and the second reaches a `u`-headed term, the stored rest (not the rebuild); what `u` does next is outside this file. In that sense the direct route
-  to `t` is obstructed. The case analysis by position (1, 3, 4) is by hand; positions ≥ 5 are treated in ShiftLaw.
+  to `t` is obstructed. The case analysis by position (1, 3, 4) is by hand; by `RowFour.first_contact_le_one` the first contact is always position 0 or 1 of w's arguments (the ShiftLaw shift channel is vacuous).
 
 **Not proved here.**  The obstruction for all `w`.  The calls are NOT instances of one run after the second side
 is called: in the second call every argument from the fourth on is shifted by one place (`x_two`).  A `B` that

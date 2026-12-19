@@ -19,7 +19,7 @@ the maximum over a term.  `Ok t`: every node `f a` of `t` has `mx f ≤ mx a`.
   argument has its rightmost leaf a variable `x j` with `j ≥ p` (`contact_args`); in particular a bare argument
   `x j` has `j ≥ p`: no argument at or before the called one is handed over bare or as a right end.
 
-**The shift channel** (`shift_channel`).  Let a closed `B` (pure `S` is not needed: the head run treats `K`, `I` as
+**The shift channel** (`shift_channel`).  VACUOUS: by `RowFour.first_contact_le_one` the first contact of a closed program is always `x 0` or `x 1`, so the hypothesis `hd g = x (p + 4)` is never met (`RowFour.shift_channel_vacuous`); do not cite this theorem as a usable channel.  Let a closed `B` (pure `S` is not needed: the head run treats `K`, `I` as
 inert), run on `N` variables, first put `x (p + 4)` (its fifth or later argument) at the head in `k` steps.
 Call 1 runs `B` on `a₁, a₂, a₃, r…` (as `x_one`), call 2 on `a₁, a₂', a₃', a₄, r'…` (as `x_two`; the extra fourth
 argument), with at least `N` entries each.  Then in `k` steps call 1 reaches the outer entry `r[p + 1]` at the head
