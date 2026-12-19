@@ -7,7 +7,7 @@ open Term HnfS
 Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal R; Hobbit: D2 constant case only).  Built on `ReloadRun` / `ReloadBase`.
 
 **Proved.**  A *call* (`Call`) is a term `cl ⬝ zv q ⬝ t ⬝ r…` whose pair `q` is in `Lq Z` with first store `y`
-(`Z = S cl D`).  `Tr Z l y s y' s'` records the run between calls segment by segment: label `true` is a
+(`Z = S cl D`).  `Tr Z l y s y' s'` records that the run passes through calls with these labels (consecutiveness not proved; determinism of step? makes them occur in this order): label `true` is a
 DECREMENT (`ReloadBase.round`: store `mu y₁` ↦ `y₁`, one letter off), label `false` a RELOAD
 (`ReloadBase.zero`: store at the base `ba e (cb y₁)` ↦ `y₁`); each label is fixed by the store's shape.
 * `nest e Y m k`: `k` nested stores, each with the SAME count `m` of letters on `cb` of the next (constant reload

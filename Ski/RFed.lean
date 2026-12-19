@@ -16,9 +16,9 @@ node `f ⬝ x` of `t` with `R` in `f` has `R` in `x`.
   `R` only ever receives arguments built after it (`R` occurs in them).
 
 **What this is not.**  It kills the target shape `R ⬝ p ⬝ rest` with `R` the last argument and the data before it,
-not the race: in the bounded `#eval` (`notes/checks/p3/goalr/`) the race on a copy runs and the original pair
+not the race: in the bounded `#eval` (`notes/checks/p3/goalr/`; the pair uses I markers and R = K, so it is not pure S) the race on a copy runs and the original pair
 survives inside an argument (`S p R`).  Targets whose first argument contains `R` (e.g. `R ⬝ (p ⬝ R)`) are not
-excluded.  Only head runs (`Hd`); `R` an atom.  Nothing about universality.
+excluded.  Only head runs (`Hd`); `R` an atom.  `ord_step` covers every `step?` step (S, K, I); `Hd` runs take only S steps.  `Ord` is the two-label case of S19's colour-ORD, proved independently on SKI terms (not a formal use of ColourOrd).  Nothing about universality.
 -/
 
 namespace RFed
