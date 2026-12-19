@@ -604,6 +604,7 @@ import Ski.LaterRead
 import Ski.LoopBody
 import Ski.VaryTest
 import Ski.ReLoop
+import Ski.TwoCalls
 
 /-!
 # The audit manifest — build-enforced
@@ -19695,3 +19696,19 @@ open Ski.Audit
   ReLoop.end_cl
   ReLoop.end_letter
   ReLoop.end_mu
+
+-- TwoCalls (Goal P, part 3b): the end visitor's program w meets the two pairs alike up to its first contact (first_contact: no non-S head without a variable at the head of the open run, whose instance the real run passes; any pure-S w, any P, r); both pairs give control back alike (pair_rule); the second sides differ by t ↦ nn u plus one extra fourth argument (x_one, x_two); a B that hands over its second argument sends call 1 to t and call 2 to u (direct_split). The general obstruction is NOT proved (the shift by one argument is not excluded); no w is constructed.
+#audit_clean
+  TwoCalls.pair_rule
+  TwoCalls.re_hl
+  TwoCalls.x_one
+  TwoCalls.x_two
+  TwoCalls.Hands
+  TwoCalls.direct_split
+  TwoCalls.sv
+  TwoCalls.hd
+  TwoCalls.sv_tstep
+  TwoCalls.sv_trun
+  TwoCalls.var_head
+  TwoCalls.follow
+  TwoCalls.first_contact
