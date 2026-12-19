@@ -617,6 +617,7 @@ import Ski.ReloadFamily
 import Ski.Installer
 import Ski.NoInstaller
 import Ski.NoInstallerLate
+import Ski.GapInstall
 
 /-!
 # The audit manifest — build-enforced
@@ -19940,3 +19941,17 @@ open Ski.Audit
   NoInstallerLate.first_use_good
   NoInstallerLate.second_use_noW
   NoInstallerLate.gap_run
+
+-- GapInstall (Goal Q, stage 9, negative): the installer through the zero-step gap is unbuildable. No head run from Inst ⬝ nn u (Inst pure, u an atom ≠ S) reaches S ⬝ S ⬝ y ⬝ (S ⬝ α ⬝ β) when Y = mus (ba e (nn u)) 0 lies on α's right spine (gap_unbuildable), so R's first use is never the gap_run contact (first_contact_unbuildable). Later zero-step contacts not excluded; no_installer still open.
+#audit_clean
+  GapInstall.y_eq
+  GapInstall.pure_hd
+  GapInstall.pure_rt
+  GapInstall.not_pure_u
+  GapInstall.not_pure_Y
+  GapInstall.good_node
+  GapInstall.no_ssn
+  GapInstall.gap_unbuildable
+  GapInstall.first_contact_unbuildable
+  GapInstall.gap_alpha
+  GapInstall.cb_alpha
