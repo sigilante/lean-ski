@@ -62,9 +62,12 @@ cycle): `x = (0, 1)`, `y = (0, 8)`, `z = 16`, `y · x = 8`.  Each is of nilpoten
 `OrbitJordan.Inst.steps15`.
 
 NOT CLAIMED.  Nothing about which checked certificates are `Uncoupled` (Goal J's first sentence, open); nothing about `KCert`s that are not `Uncoupled`; nothing about which certificates exist;
-no sequencing of `KCert`s; no identification `heisK (ofMulti c) ℓ` with `OrbitHeis.Phi c` beyond the numerical
-drift of `c21` (`x 1 = 1 = Phi.x`; `heisK.z = 16` is NOT `Phi.z = 37`); nothing about terms beyond `t15`, `t39`,
-`t21`.
+no sequencing of `KCert`s; no identification of `heisK (ofMulti c) ℓ` with `OrbitHeis.Phi c` for any `c`.  Two
+different certificates are named `c21`: `MultiCounter.Ex21.c21` (for `MultiCounter.Ex21.t21 = S(SSS)S(S(SSS))S`;
+its `ofMulti` is the instance here) and `MultiCert.c21` (for `MultiCert.t21`, a different term; `OrbitHeis.phi_c21
+= (1, 16, 37)` is about it).  Nothing relates `heisK (ofMulti Ex21.c21) 1 = ⟨(0, 1), (0, 8), 16⟩` to `phi_c21`;
+the equal drifts `1` are a coincidence of two computations.  Nothing about terms beyond `Ex15.t15`, `Ex39.t39`,
+`Ex21.t21`.
 -/
 
 namespace ClassTwoK
@@ -501,9 +504,9 @@ end c39
 section c21
 open MultiCounter.Ex21
 
-/-- `heisK (ofMulti c21) 1 = ⟨(0, 1), (0, 8), 16⟩` (two phases per cycle, `4 n 1` from each).  Not identified with
-`OrbitHeis.phi_c21 = (1, 16, 37)`: that triple reads the single counter of the `MCert`, this one slot `1` of the
-`KCert`; only the drift `1` is visibly the same. -/
+/-- `heisK (ofMulti c21) 1 = ⟨(0, 1), (0, 8), 16⟩`, for `c21 = MultiCounter.Ex21.c21` (two phases per cycle).
+Unrelated to `OrbitHeis.phi_c21 = (1, 16, 37)`, which is about the different certificate `MultiCert.c21` of the
+different term `MultiCert.t21`. -/
 theorem heis21 : ((ofMulti c21).heisK 1).x 0 = 0 ∧ ((ofMulti c21).heisK 1).x 1 = 1 ∧
     ((ofMulti c21).heisK 1).y 0 = 0 ∧ ((ofMulti c21).heisK 1).y 1 = 8 ∧ ((ofMulti c21).heisK 1).z = 16 := by decide
 theorem area21 : dot (ofMulti c21).k ((ofMulti c21).heisK 1).y ((ofMulti c21).heisK 1).x = 8 := by decide
