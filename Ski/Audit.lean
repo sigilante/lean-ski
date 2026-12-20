@@ -631,6 +631,7 @@ import Ski.TrapModelAll
 import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
+import Ski.NoSelfRebuild
 
 /-!
 # The audit manifest — build-enforced
@@ -20492,3 +20493,51 @@ open Ski.Audit
 
 /-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoLetter.ord_start
+
+-- NoSelfRebuild (2026-12-20): S46 Question 7 answered NO from S34's descent invariant (NoQuine.run) and Waldmann
+#audit_clean
+  NoSelfRebuild.occ_of_sub
+  NoSelfRebuild.occ_eq_of_sz
+  NoSelfRebuild.only_self
+  NoSelfRebuild.Opaque
+  NoSelfRebuild.inert_ok
+  NoSelfRebuild.start_ok
+  NoSelfRebuild.only_self_on
+  NoSelfRebuild.pure_fm
+  NoSelfRebuild.pure_mu
+  NoSelfRebuild.pure_ba
+  NoSelfRebuild.pure_mus
+  NoSelfRebuild.pure_cb
+  NoSelfRebuild.occ_ba
+  NoSelfRebuild.occ_mu
+  NoSelfRebuild.occ_mus
+  NoSelfRebuild.occ_cb
+  NoSelfRebuild.store_big
+  NoSelfRebuild.no_self_rebuilder
+  NoSelfRebuild.no_self_rebuilder_on
+  NoSelfRebuild.no_fix
+  NoSelfRebuild.sz_mem_on
+  NoSelfRebuild.on_split
+  NoSelfRebuild.not_occ_inert
+  NoSelfRebuild.gone_one
+  NoSelfRebuild.keep
+  NoSelfRebuild.gone
+  NoSelfRebuild.no_return
+
+/-- info: 'NoSelfRebuild.only_self' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.only_self
+
+/-- info: 'NoSelfRebuild.no_self_rebuilder' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_self_rebuilder
+
+/-- info: 'NoSelfRebuild.no_self_rebuilder_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_self_rebuilder_on
+
+/-- info: 'NoSelfRebuild.no_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_fix
+
+/-- info: 'NoSelfRebuild.gone' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.gone
+
+/-- info: 'NoSelfRebuild.no_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_return
