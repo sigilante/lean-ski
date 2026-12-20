@@ -32,7 +32,7 @@ letters `J e` on the base `b`; `on t r` is `t` applied to the list `r`.  All par
 
 **What this is not.**  The verdict of a RACE-ROUND (`a > n` or not) is fixed by the kept item `y`, which no round changes: it is the same in
 every round.  So there is no loop here that stops by itself: for `a > n` it runs for ever, for `a ≤ n` it leaves in the first round.  SPEND uses
-up the count it reads.  The verdict does not depend on `z` at all: `back` and `exit_le` hold for EVERY term `z` in the place of the count.
+up the count it reads.  The verdict does not depend on `z` at all (here the verdict is the race outcome, `a > n` or not): `back` and `exit_le` hold for EVERY term `z` in the place of the count.
 
 **What is kept.**  For `a > n` the next round has the same home, with the same item, and the count one larger.  What is left of the racer `ls c u a`
 is somewhere in the entries below, which the theorems do not describe (`∃ s r'`): nothing says that the difference `a - n` is kept or can be used.  For `1 ≤ a ≤ n`

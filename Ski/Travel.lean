@@ -405,6 +405,7 @@ theorem two_dead {W u₁ u₂ : LT} (hW : ¬ Sig W) (h1 : ¬ Sig u₁) (h2 : ¬ 
     rw [List.append_nil] at e
     exact fun h' => hW (by rw [show ons W [] = W from rfl] at e; exact e ▸ h')
 
+/-- Now the identity (Invisible.Tower was merged into SlotToll.Tower); kept for name stability. -/
 theorem tower_inv {t : Term} (h : SlotToll.Tower t) : SlotToll.Tower t := by
   induction h with
   | S => exact .S

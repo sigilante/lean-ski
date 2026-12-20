@@ -22,7 +22,7 @@ comes to the head; `Ends`: the run stops with head `S`.  "Verdict" means `Hits` 
   `blind_J`: for `v = J c M` it does not even depend on the last letter, and one letter is enough.  `blind_P`: the case of counts `Pᵏ(X)`, `k ≥ 2`, on `P M`.
 * The conditions: `one_seen` (one letter `P` can be told from two), `last_seen` (the last letter can be seen), `tail_needed`.
 
-**Other fixed visitors.**  For them it is false that only the last letter counts: `first_seen`, with the visitor `S (S S S)`, which is no tower.
+**Other fixed visitors.**  For other fixed visitors it can fail that only the last letter counts: `first_seen`, with the visitor `S (S S S)`, which is no tower.
 * `mu = S (S S) S` is settled for counts of `P`.  `mu_word`: each letter `P` wraps the next entry `t` once more, so that the base gets an entry with `k` layers.  Can a verdict depend on `k`
   in this way?  For `mu` it cannot: one verdict from `k = 1` on, except for the bases `S`, `S S`, `S (S S)`, `S (S (S S))`, where it is from `k = 2` on.
   `mu_blind`: for EVERY base the verdict is the same for all counts from `2` on, whatever the entries after `mu` are; there must be at least one.  `mu_blind_one`: for a base that is no tower, from `1` on; `mu_blind_five`: also for a tower with five leaves or more.  `four_see`: the four towers with at most four leaves do tell `1` from `2`; `mu_one` is an instance with a
@@ -34,7 +34,7 @@ comes to the head; `Ends`: the run stops with head `S`.  "Verdict" means `Hits` 
 **Visitors that change with the word**, such as its own successor: OPEN.  `word_hits` holds at each word separately, so for a visitor `P M` or `J c M` the verdict is that of `seen`, with the `M` of
 that word; whether it changes with the word is not known.  The simulation of `Invisible` needs that a letter cuts off what lies below the visitor, whatever the visitor is; for `P` this is false.
 
-**A half layer loses what it holds.**  OPEN, `g y t → y (S y) t`, `g = S (S (S S)) S`, reads a race letter and leaves the rest as a half layer `S N w`, with the old state in `w`.  If `N` is
+**A half layer loses what it holds.**  OPEN, `g y t → y (S y) t ⋯` in 4 steps (`opn_rule`), `g = S (S (S S)) S`, reads a race letter and leaves the rest as a half layer `S N w`, with the old state in `w`.  If `N` is
 again a letter, `N = J c M`, the half layer `S (J c M) w` is literally the race letter `L c M` with `w` in its slot, so the laws of `Forget` apply.
 * `open_half`: OPEN on it is at `half c M w` after `8` steps.
 * `lost_never`: there an unknown in the place of `w` never comes to the head, however long the run is.  `lost`: so the run has the same length and the same head atoms for all `w`, and for all

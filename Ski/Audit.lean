@@ -4516,7 +4516,7 @@ open Ski.Audit
 /-- info: 'RaceRound.spend_gt' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms RaceRound.spend_gt
 
--- UNIV-P4-FEEDBACK §113: of a word of first-takers a program sees only the order of the codes and the last one, unless a tower comes as a later argument
+-- UNIV-P4-FEEDBACK §113: of a word of first-takers a program sees only the order in which the codes first occur and the last one, unless a tower comes as a later argument
 #audit_clean
   Invisible.o
   Invisible.Jt

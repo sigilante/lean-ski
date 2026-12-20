@@ -2,7 +2,7 @@ import Ski.RaceRound
 open Term HnfS
 
 /-!
-# Words of first-takers: a program sees only the order of the codes and the last one, unless a tower comes as a later argument (UNIV-P4-FEEDBACK §113)
+# Words of first-takers: a program sees only the order in which the codes first occur and the last one, unless a tower comes as a later argument (UNIV-P4-FEEDBACK §113)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §83, §98, §113; `notes/checks/univ/fb136_raceround.py`.
 
@@ -13,9 +13,9 @@ labelled leaves and unknowns (`SlotToll`, `Forget`).
 
 **The main result**, `blind_word`: `P (word b es) a₁ ⋯ aₘ` for ANY term `P` and arguments `aⱼ` that are not towers (`m = 0` is allowed).  Whether `K` comes to the head
 depends only on the order in which the codes in `es` first occur (`firsts`) and on the last code.  `blind_word_ends`: the same for `Ends`.  No condition on `P`
-is needed, since `S x y z → x z (y z)` gives the word only arguments that hold the word.
-* `word_short`, `finite_words`: so over a list `cs` of codes every word may be replaced by one of at most `cs.length + 1` letters, with the same verdict for all `P`, `b`, `aⱼ` as above: for a
-  fixed base and finitely many codes there are finitely many verdicts, however long the word is.
+is needed, since `S x y z → x z (y z)` gives the word as arguments only the `aⱼ` and terms that hold the word, and none of these is a tower (an informal reading; the kernel proof does not rest on it).
+* `word_short`, `finite_words`: so over a list `cs` of codes every word may be replaced by one of at most `cs.length + 1` letters, with the same verdict for all `P`, `b`, `aⱼ` as above, at once: so
+  the words over finitely many codes fall into finitely many classes, each class having one verdict in every such program, however long the word is.
 * `blind`, `blind_ends`, `blind_stops`: the case of one code: `P (nm e b i) a₁ ⋯ aₘ` has the same verdict for all `i ≥ 1`.  `blind_stops` is for `Race.Stops`, on terms
   over `S` and `K`, where a run that stops is one of `Hits` and `Ends` (`stops_or`).  `blind_base`: the case `b = P`.  `blind_turn`: a count run on its successor.
 * `blind_V`: the count `V k` of `SteeredLoop` is a word with the TWO codes `c` and `rd` (`V_word`); the same verdict for all `k ≥ 1`.  This says nothing about calls in which
