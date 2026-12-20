@@ -525,7 +525,7 @@ theorem tower_waits {W : Term} (hW : SlotToll.Tower W) : ∀ {u w : Term}, hdS u
   | S =>
     intro u w h1 h2 _ _ r
     cases r with
-    | nil => exact Invisible.no_hit (.refl _) rfl rfl
+    | nil => exact Invisible.no_hit (.refl _) (.inl rfl) rfl
     | cons b r =>
       exact Forget.not_hits ((half_rule u w b).apps r) ((hdK_eq r _).trans h2) ((hdS_eq r _).trans h1)
   | @app W _ ih =>

@@ -2,7 +2,7 @@ import Ski.SelfCount
 open Term HnfS
 
 /-!
-# A count that keeps a second item; a race in every round with the whole state kept (UNIV-P4-FEEDBACK §112, §113)
+# A count that keeps a second item; a loop with a race in every round (UNIV-P4-FEEDBACK §112, §113)
 
 Notes: `notes/UNIV-P4-FEEDBACK.md` §112, §113; `notes/checks/univ/fb135_state.py`, `fb136_raceround.py`.
 
@@ -21,13 +21,22 @@ letters `J e` on the base `b`; `on t r` is `t` applied to the list `r`.  All par
   `1 ≤ a ≤ n` the base `u` after `8 a - 1` steps, with `S (ls d w (n - a)) X` on top.
 * `round`: with `a > n`, from `S S h y (nm e (S S h y) k)` to the same with `k + 1` in `12 n + 13 + 6 k` steps; `loop`: the count `k` at step
   `k (3 k + 12 n + 10)` from the count `0`.  `c, e, g, h, u` are arbitrary.  `loop_endless`.
-* `exit_le`, `exit_zero`: with `1 ≤ a ≤ n`, `u` comes to the head at step `4 n + 8 a + 5`, and the top entry holds the whole state `z`, in the base
+* `round_race`: the same round with the race inside it: at step `4 n + 6` the term is `ls c u a (ls c (q e z) n) ⋯`, `z` the count, and the next round begins
+  `8 n + 7 + 6 k` steps later (for `n = 0` one side of the race has no letters).  `to_race`, `back`: for any term `z` in the place of the count, the race, and after it
+  `z (J e z) ⋯`; the way from there to the next home is for counts only.
+* `start_once`: `loop` starts from `home home`, in which the item, so `a` and `n`, is written twice; `S (S S h) (S S h) item` leads there in one step, with the item
+  written once.
+* `exit_le`, `exit_zero`: with `1 ≤ a ≤ n`, `u` comes to the head at step `4 n + 8 a + 5`, and the top entry still contains the whole of `z`, in the base
   of `ls c (q e z) (n - a)`; with `a = 0` at step `4 n + 6`, with `V` itself on top.
 * `spend_le`, `spend_gt`: `S S g C z` with `z = ls d (β D) m`: the exit `u` at step `8 a + 1` if `1 ≤ a ≤ m`, the exit `β D ⋯` at step `8 m + 5` if `a > m`.
 
 **What this is not.**  The verdict of a RACE-ROUND (`a > n` or not) is fixed by the kept item `y`, which no round changes: it is the same in
 every round.  So there is no loop here that stops by itself: for `a > n` it runs for ever, for `a ≤ n` it leaves in the first round.  SPEND uses
-up the count it reads.  By `Ski/Invisible.lean` the count `k` itself cannot change the verdict.  Nothing is said about universality.
+up the count it reads.  The verdict does not depend on `z` at all (here the verdict is the race outcome, `a > n` or not): `back` and `exit_le` hold for EVERY term `z` in the place of the count.
+
+**What is kept.**  For `a > n` the next round has the same home, with the same item, and the count one larger.  What is left of the racer `ls c u a`
+is somewhere in the entries below, which the theorems do not describe (`∃ s r'`): nothing says that the difference `a - n` is kept or can be used.  For `1 ≤ a ≤ n`
+the entry on top, `S (ls c (q e z) (n - a)) X`, contains `n - a` and `z` as subterms; no theorem says that `u` can get them out.  Nothing is said about universality.
 -/
 
 namespace RaceRound
@@ -187,13 +196,31 @@ theorem back (c e g h u : Term) {a n : Nat} (ha : n < a) (z : Term) (r : List Te
   obtain ⟨s, r₂, h2⟩ := race_gt c c u (q e ⬝ z) ha r₁
   exact ⟨s, _ :: r₂, ((h1.trans h2).trans ((turn e z s).apps r₂)).cast (by omega)⟩
 
+/-- **One round with its race**, `a > n`: from the home to the race of `a` letters against `n`, the second number written on the count; and from there to
+the same home with the same item, and the count one larger. -/
+theorem round_race (c e g h u : Term) {a n : Nat} (ha : n < a) (k : Nat) (r : List Term) : ∃ r₁ r',
+    Hd (4 * n + 6) (on (home c e g h u a n ⬝ nm e (home c e g h u a n) k) r) (on (ls c u a ⬝ ls c (q e ⬝ nm e (home c e g h u a n) k) n) r₁) ∧
+    Hd (8 * n + 7 + 6 * k) (on (ls c u a ⬝ ls c (q e ⬝ nm e (home c e g h u a n) k) n) r₁) (on (home c e g h u a n ⬝ nm e (home c e g h u a n) (k + 1)) r') := by
+  obtain ⟨r₁, h1⟩ := to_race c e g h u a n (nm e (home c e g h u a n) k) r
+  obtain ⟨s, r₂, h2⟩ := race_gt c c u (q e ⬝ nm e (home c e g h u a n) k) ha r₁
+  have h3 : ∃ s' r₃, Hd (8 * n + 7) (on (ls c u a ⬝ ls c (q e ⬝ nm e (home c e g h u a n) k) n) r₁)
+      (on (nm e (home c e g h u a n) k ⬝ (J e ⬝ nm e (home c e g h u a n) k)) (s' :: r₃)) :=
+    ⟨s, _ :: r₂, (h2.trans ((turn e _ s).apps r₂)).cast (by omega)⟩
+  obtain ⟨s₃, r₃, h3⟩ := h3
+  obtain ⟨s', r', h4⟩ := pass e (home c e g h u a n) e (nm e (home c e g h u a n) k) k s₃ r₃
+  exact ⟨r₁, s' :: r', h1, h3.trans h4⟩
+
 /-- **One round of RACE-ROUND**, `a > n`: the same home with the same item, and the count one larger. -/
 theorem round (c e g h u : Term) {a n : Nat} (ha : n < a) (k : Nat) (r : List Term) : ∃ r',
     Hd (12 * n + 13 + 6 * k) (on (home c e g h u a n ⬝ nm e (home c e g h u a n) k) r)
       (on (home c e g h u a n ⬝ nm e (home c e g h u a n) (k + 1)) r') := by
-  obtain ⟨s, r₁, h1⟩ := back c e g h u ha (nm e (home c e g h u a n) k) r
-  obtain ⟨s', r', h2⟩ := pass e (home c e g h u a n) e (nm e (home c e g h u a n) k) k s r₁
-  exact ⟨s' :: r', h1.trans h2⟩
+  obtain ⟨_, r', h1, h2⟩ := round_race c e g h u ha k r
+  exact ⟨r', (h1.trans h2).cast (by omega)⟩
+
+/-- A start in which the item, so `a` and `n`, is written once. -/
+theorem start_once (c e g h u : Term) (a n : Nat) (r : List Term) :
+    Hd 1 (on (S ⬝ (S ⬝ S ⬝ h) ⬝ (S ⬝ S ⬝ h) ⬝ item c e g u a n) r) (on (home c e g h u a n ⬝ home c e g h u a n) r) :=
+  Hd.apps (.of_runH rfl : Hd 1 (S ⬝ (S ⬝ S ⬝ h) ⬝ (S ⬝ S ⬝ h) ⬝ item c e g u a n) (home c e g h u a n ⬝ home c e g h u a n)) r
 
 /-- **The loop of RACE-ROUND**, `a > n`. -/
 theorem loop (c e g h u : Term) {a n : Nat} (ha : n < a) (r : List Term) : ∀ k : Nat, ∃ r',
