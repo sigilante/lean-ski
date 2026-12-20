@@ -13,7 +13,8 @@ A tape is a nested term, a cell is called as `c P x y ⋯` with `P` the address 
 or `Z` if it is empty.  `Half Z l q`: run on any `v`, `q` brings `v` to the head, with second argument `A v p`, `A` the top
 address; if `l` is not empty, the first argument `p` is `Half` for the popped stack, and if it is empty, `p` is
 `v (S v) (Z v)`.  `Rep Z l N`: `N x` is `Half Z l` for every `x`.  The size is not fixed by the shape of the term: what the
-instructions leave on top differs from the term first written, and represents the same kind of stack.
+instructions leave on top differs from the term first written, and represents the same kind of stack.  One term represents at
+most one stack (`rep_inj`).
 
 **Instructions**, each for every stack, every term that represents it, and any further arguments:
 * `zero`: the cells `MARK`, `β`, then `E`: at `E` with the empty stack over `E` on top.
@@ -21,18 +22,28 @@ instructions leave on top differs from the term first written, and represents th
 * `test`: the cell `TEST = S (S β)`: goes to the top address, stack unchanged.
 * `dec`: the cell `DEC = S (S (S S) S S S)`: pops and goes to the new top address; on the empty stack (`dec_nil`) it goes to
   `Z`, stack still empty.
-Read as a number, the stack is its depth, and `test` and `dec` branch on zero to `Z`.
+Read as a number, the stack is its depth.  `test` goes to `Z` exactly at depth `0`, if `Z` is not on the stack.  `dec` goes to
+`Z` from depth `0` and also from depth `1`, so the address it reaches does not tell `0` from `1`.
 
 **Programs.**  `tp Q p` is the tape of a list of instructions, then `Q`.  The model `Cfg`, `step` has a program counter and a
-stack of program positions over the first position `z`.  `sim_step`, `sim`: the tape does what the model does.
+stack of program positions over the first position `z`.  `sim_step`, `sim`: the tape does what the model does, as long as the
+model runs.  They say nothing after the end of the program, and nothing about the size of the entry on top or the pile below.
+The tape is pure S if `Q` is (`pure_full`).
 `loop`: the tape `MARK, β, INC, INC, DEC` runs for ever, and arrives at its cell `DEC` again and again.
 
-**What this is not.**  It is one stack, not two, and not universality.
-* `depth_le`: on one tape the depth of the stack is at most the number of `inc` in the program, so the
-  model has only finitely many configurations in reach.
-* `test` and `dec` always jump to an address on the stack, never to the cell after them.  So `dead`: the cells after the
-  first `test` or `dec` are never used, and a program is `n` times `inc`, then at most one useful instruction more.
-An address with head `S` may be at the head earlier than stated.
+**What this is not.**  It is one stack, not two, and not universality.  In the model, a program on one tape is a straight
+line of pushes that ends, or such a line followed by an endless loop of period `1` or `2` (from shape, reach, incs_end, settles; no single theorem states this):
+* `test` and `dec` always jump to an address on the stack, or to `Z` if it is empty, never to the cell after them.  So `dead`:
+  in the model the positions after the first `test` or `dec` are never reached.
+* `incs_end`: a program of `inc` alone reaches its end.  `settles`: at a `test`, or at a `dec` with the empty stack, the model
+  stays where it is, and from a `dec` with a nonempty stack it is back in the same configuration after two instructions.  Every
+  program has one of the two forms (`shape`), and the second one comes to its first `test` or `dec` (`reach`).
+* `tape_never_ends`, on the tape itself: if the program has a `test` or a `dec`, the run never stops and all its terms have
+  head `S`; so an end `Q` whose head is not `S` is never reached.  No program on one tape decides by a branch whether to end.
+* `self_steered`: each instruction arrives at the top address of the stack it leaves.  So `back_zero`: whenever the model is
+  back at its first position, the stack is empty.  `depth_le`: the depth is at most the number of `inc` in the program.
+`dead`, `back_zero`, `depth_le` and `settles` are about positions in the model.  An address with head `S` may be at the head
+earlier than stated, and a term equal to a dead address may come to the head.
 -/
 
 namespace AddrStack
@@ -90,6 +101,76 @@ theorem Half.of {Z q q' : Term} (hq : ∀ v, ∃ s, ∃ n, Hd n (q' ⬝ v) (on (
 /-- `S q` represents the stack that `q` is. -/
 theorem rep_S {Z q : Term} {l : List Term} (h : Half Z l q) : Rep Z l (S ⬝ q) := fun x =>
   Half.of (q := q) (fun v => ⟨[x ⬝ v], 1, (.of_runH rfl : Hd 1 (S ⬝ q ⬝ x ⬝ v) (q ⬝ v ⬝ (x ⬝ v)))⟩) h
+
+/-! ## One term, one stack -/
+
+theorem hdS_on : ∀ (r : List Term) (t : Term), hdS (on t r) = hdS t
+  | [], _ => rfl
+  | a :: r, t => by
+    show hdS (on (t ⬝ a) r) = _
+    rw [hdS_on r]; rfl
+
+/-- Two head runs from one term to terms whose head is not `S` end at the same term. -/
+theorem hd_uniq {n : Nat} {t u v : Term} (h : Hd n t u) (hu : hdS u = false) (hv : hdS v = false) :
+    ∀ {m : Nat}, Hd m t v → u = v := by
+  induction h with
+  | refl t => intro m h'; cases h' with
+    | refl => rfl
+    | step _ h2 _ => rw [hu] at h2; cases h2
+  | step a b _ ih => intro m h'; cases h' with
+    | refl => rw [hv] at b; cases b
+    | step a' _ c' => rw [a] at a'; cases a'; exact ih hu c'
+
+/-- The arguments of a term, before `l`. -/
+def spine : Term → List Term → List Term
+  | .app f x, l => spine f (x :: l)
+  | _, l => l
+
+theorem spine_on : ∀ (r : List Term) (t : Term) (l : List Term), spine (on t r) l = spine t (r ++ l)
+  | [], _, _ => rfl
+  | a :: r, t, l => by show spine (on (t ⬝ a) r) l = _; rw [spine_on r]; rfl
+
+theorem K_inj {a b a' b' : Term} {r r' : List Term} (h : on (K ⬝ a ⬝ b) r = on (K ⬝ a' ⬝ b') r') : a = a' ∧ b = b' := by
+  have := congrArg (spine · []) h
+  simp only [spine_on] at this
+  simp only [spine, List.append_nil] at this
+  cases this; exact ⟨rfl, rfl⟩
+
+/-- The first argument at the empty stack, for `v = K`, is no stack. -/
+theorem nil_not {Z Z' : Term} {l : List Term} (h : Half Z' l (K ⬝ (S ⬝ K) ⬝ (Z ⬝ K))) : False := by
+  obtain ⟨p, r', n, h⟩ := h.run S []
+  have e : ∀ {n a b}, Hd n a b → hdS a = false → hdS b = false := by
+    intro n a b h ha
+    cases h with
+    | refl => exact ha
+    | step _ h2 _ => rw [ha] at h2; cases h2
+  have := e h (by rw [hdS_on]; rfl)
+  rw [hdS_on] at this; cases this
+
+/-- The bottom and the list are determined. -/
+theorem half_inj {Z Z' : Term} : ∀ {l l' : List Term} {q : Term}, Half Z l q → Half Z' l' q → Z = Z' ∧ l = l'
+  | [], [], q, h, h' => by
+    obtain ⟨_, _, h⟩ := h K []; obtain ⟨_, _, h'⟩ := h' K []
+    have := (K_inj (hd_uniq h (by rw [hdS_on]; rfl) (by rw [hdS_on]; rfl) h')).2
+    cases this; exact ⟨rfl, rfl⟩
+  | [], F :: l', q, h, h' => by
+    obtain ⟨_, _, h⟩ := h K []; obtain ⟨p, _, hp, _, h'⟩ := h' K []
+    have := (K_inj (hd_uniq h (by rw [hdS_on]; rfl) (by rw [hdS_on]; rfl) h')).1
+    subst this; exact (nil_not hp).elim
+  | F :: l, [], q, h, h' => by
+    obtain ⟨p, _, hp, _, h⟩ := h K []; obtain ⟨_, _, h'⟩ := h' K []
+    have := (K_inj (hd_uniq h (by rw [hdS_on]; rfl) (by rw [hdS_on]; rfl) h')).1
+    subst this; exact (nil_not hp).elim
+  | F :: l, F' :: l', q, h, h' => by
+    obtain ⟨p, _, hp, _, h⟩ := h K []; obtain ⟨p', _, hp', _, h'⟩ := h' K []
+    obtain ⟨e1, e2⟩ := K_inj (hd_uniq h (by rw [hdS_on]; rfl) (by rw [hdS_on]; rfl) h')
+    subst e1; cases e2
+    obtain ⟨a, b⟩ := half_inj hp hp'
+    exact ⟨a, by rw [b]⟩
+
+/-- **One term represents at most one stack.** -/
+theorem rep_inj {Z Z' N : Term} {l l' : List Term} (h : Rep Z l N) (h' : Rep Z' l' N) : Z = Z' ∧ l = l' :=
+  half_inj (h S) (h' S)
 
 /-! ## The instructions -/
 
@@ -296,6 +377,18 @@ theorem run {Q : Term} {z : List Op} {n : Nat} {c : Cfg} (h : steps z n ⟨z, []
   obtain ⟨t, m, h3, hm, h4⟩ := sim (Q := Q) h ⟨N, r₁, h1, rfl⟩
   exact ⟨t, _, h3, by omega, h2.trans h4⟩
 
+/-! ## Purity -/
+
+theorem pure_tp {Q : Term} (hQ : PureS Q) : ∀ z, PureS (tp Q z)
+  | [] => hQ
+  | .inc :: z => .app Successor.pure_W (.app (.app .S .S) (.app .S (.app (.app .S .S) (pure_tp hQ z))))
+  | .test :: z => .app (.app .S (.app .S pure_β)) (pure_tp hQ z)
+  | .dec :: z => .app (.app .S (.app (.app (.app (.app .S (.app .S .S)) .S) .S) .S)) (pure_tp hQ z)
+
+/-- The tape is pure S. -/
+theorem pure_full {Q : Term} (hQ : PureS Q) (z : List Op) : PureS (full Q z) :=
+  .app (.app (.app .S (.app .S (.app .S .S))) .S) (.app pure_β (pure_tp hQ z))
+
 /-! ## A tape that loops -/
 
 /-- The program `INC, INC, DEC`. -/
@@ -398,5 +491,121 @@ theorem dead {n : Nat} {o : Op} (ho : o ≠ .inc) {p : List Op} {m : Nat} {c : C
     ∃ k, k ≤ n ∧ c.pc = List.replicate k .inc ++ o :: p :=
   (steps_inv (P := fun c => Live n o p c.pc ∧ ∀ F ∈ c.stk, Live n o p F) (fun _ _ hs hc => live_step ho hs hc.1 hc.2) h
     ⟨⟨n, Nat.le_refl n, rfl⟩, fun _ h => absurd h List.not_mem_nil⟩).1
+
+/-- Every program is a row of `inc`, or such a row up to a first `test` or `dec`. -/
+theorem shape : ∀ z : List Op, (∃ n, z = List.replicate n .inc) ∨ ∃ n o p, o ≠ .inc ∧ z = List.replicate n .inc ++ o :: p
+  | [] => .inl ⟨0, rfl⟩
+  | .test :: p => .inr ⟨0, .test, p, fun h => (by cases h), rfl⟩
+  | .dec :: p => .inr ⟨0, .dec, p, fun h => (by cases h), rfl⟩
+  | .inc :: z => by
+    rcases shape z with ⟨n, rfl⟩ | ⟨n, o, p, ho, rfl⟩
+    · exact .inl ⟨n + 1, rfl⟩
+    · exact .inr ⟨n + 1, o, p, ho, rfl⟩
+
+/-- A row of `n` pushes, then `q`: the model comes to `q`, with `n` more addresses. -/
+theorem reach (z q : List Op) : ∀ (n : Nat) (s : List (List Op)),
+    ∃ s', s'.length = n + s.length ∧ steps z n ⟨List.replicate n .inc ++ q, s⟩ = some ⟨q, s'⟩
+  | 0, s => ⟨s, (Nat.zero_add _).symm, rfl⟩
+  | n + 1, s => by
+    obtain ⟨s', h, h'⟩ := reach z q n ((List.replicate n .inc ++ q) :: s)
+    exact ⟨s', by rw [h, List.length_cons]; omega, h'⟩
+
+/-- A program of `inc` alone reaches its end. -/
+theorem incs_end (n : Nat) : ∃ s', s'.length = n ∧
+    steps (List.replicate n .inc) n ⟨List.replicate n .inc, []⟩ = some ⟨[], s'⟩ := by
+  obtain ⟨s', h, h'⟩ := reach (List.replicate n .inc) [] n []
+  rw [List.append_nil] at h'
+  exact ⟨s', h, h'⟩
+
+/-- A program with a `test` or a `dec` never gets to its end, in the model. -/
+theorem never_ends {n : Nat} {o : Op} (ho : o ≠ .inc) (p : List Op) : ∀ m,
+    ∃ c, steps (List.replicate n .inc ++ o :: p) m ⟨List.replicate n .inc ++ o :: p, []⟩ = some c := by
+  have tot : ∀ c : Cfg, c.pc ≠ [] → ∃ c', step (List.replicate n .inc ++ o :: p) c = some c' := by
+    rintro ⟨pc, s⟩ h
+    match pc, h with
+    | .inc :: _, _ => exact ⟨_, rfl⟩
+    | .test :: _, _ => exact ⟨_, rfl⟩
+    | .dec :: _, _ => exact ⟨_, rfl⟩
+  have key : ∀ m (c : Cfg), Live n o p c.pc → (∀ F ∈ c.stk, Live n o p F) →
+      ∃ c', steps (List.replicate n .inc ++ o :: p) m c = some c' := by
+    intro m
+    induction m with
+    | zero => exact fun c _ _ => ⟨c, rfl⟩
+    | succ m ih =>
+      intro c h1 h2
+      obtain ⟨c1, hc⟩ := tot c (by obtain ⟨k, _, e⟩ := h1; rw [e]; cases k <;> intro h <;> cases h)
+      obtain ⟨a, b⟩ := live_step ho hc h1 h2
+      obtain ⟨c', h⟩ := ih c1 a b
+      exact ⟨c', by rw [steps, hc]; exact h⟩
+  exact fun m => key m _ ⟨n, Nat.le_refl n, rfl⟩ fun _ h => absurd h List.not_mem_nil
+
+/-- **On the tape**: if the program has a `test` or a `dec` (`shape`), every term of the run exists and has head `S`.  So an
+end `Q` whose head is not `S` never comes to the head. -/
+theorem tape_never_ends {n : Nat} {o : Op} (ho : o ≠ .inc) (p : List Op) (Q x : Term) (r : List Term) (k : Nat) :
+    ∃ v, _root_.iter k (on (full Q (List.replicate n .inc ++ o :: p) ⬝ x) r) = some v ∧ hdS v = true := by
+  obtain ⟨c, hc⟩ := never_ends (n := n) ho p (k + 1)
+  obtain ⟨_, m, _, hm, h1⟩ := run (Q := Q) hc x r
+  exact h1.iter.2 k (by omega)
+
+/-- **Each instruction arrives at the top address of the stack it leaves.** -/
+theorem self_steered {z : List Op} {c c' : Cfg} (h : step z c = some c') : c'.pc = top z c'.stk := by
+  obtain ⟨pc, s⟩ := c
+  match pc, h with
+  | .inc :: _, h => cases h; rfl
+  | .test :: _, h => cases h; rfl
+  | .dec :: _, h => cases h; rfl
+
+/-- Each position on the stack comes just after an `inc` at the position below it. -/
+def Chain (z : List Op) : List (List Op) → Prop
+  | [] => True
+  | F :: s => top z s = .inc :: F ∧ Chain z s
+
+theorem chain {z : List Op} {n : Nat} {c : Cfg} (h : steps z n ⟨z, []⟩ = some c) : c.pc = top z c.stk ∧ Chain z c.stk := by
+  refine steps_inv (P := fun c => c.pc = top z c.stk ∧ Chain z c.stk) ?_ h ⟨rfl, trivial⟩
+  intro c c' hs hc
+  refine ⟨self_steered hs, ?_⟩
+  obtain ⟨pc, s⟩ := c
+  obtain ⟨h1, h2⟩ := hc
+  match pc, s, hs, h1, h2 with
+  | .inc :: _, _, hs, h1, h2 => cases hs; exact ⟨h1.symm, h2⟩
+  | .test :: _, _, hs, _, h2 => cases hs; exact h2
+  | .dec :: _, [], hs, _, h2 => cases hs; exact h2
+  | .dec :: _, _ :: _, hs, _, h2 => cases hs; exact h2.2
+
+theorem chain_length {z : List Op} : ∀ {s : List (List Op)}, Chain z s → (top z s).length + s.length = z.length
+  | [], _ => rfl
+  | F :: s, h => by
+    have := chain_length h.2
+    rw [h.1, List.length_cons] at this
+    show F.length + (s.length + 1) = _
+    omega
+
+/-- **Back at the first position, the stack is empty.** -/
+theorem back_zero {z : List Op} {n : Nat} {c : Cfg} (h : steps z n ⟨z, []⟩ = some c) (hz : c.pc = z) : c.stk = [] := by
+  obtain ⟨h1, h2⟩ := chain h
+  have := chain_length h2
+  rw [← h1, hz] at this
+  exact List.length_eq_zero_iff.mp (by omega)
+
+/-- **The loops have period `1` or `2`.** -/
+theorem settles {z : List Op} {n : Nat} {c : Cfg} (h : steps z n ⟨z, []⟩ = some c) {p : List Op} :
+    (c.pc = .test :: p → step z c = some c) ∧ (c.pc = .dec :: p → c.stk = [] → step z c = some c) ∧
+    (c.pc = .dec :: p → c.stk ≠ [] → steps z 2 c = some c) := by
+  obtain ⟨h1, h2⟩ := chain h
+  obtain ⟨pc, s⟩ := c
+  refine ⟨?_, ?_, ?_⟩
+  · rintro rfl
+    show some (Cfg.mk (top z s) s) = _
+    rw [← h1]
+  · rintro rfl rfl
+    show some (Cfg.mk (top z []) []) = _
+    rw [← h1]
+  · rintro rfl hs
+    match s, hs, h1, h2 with
+    | F :: s, _, h1, h2 =>
+      have h1 : Op.dec :: p = F := h1
+      show (step z ⟨top z s, s⟩).bind (steps z 0) = _
+      rw [h2.1, h1]
+      rfl
 
 end AddrStack
