@@ -26,9 +26,9 @@ through `k` levels (`round_visit`: at step `28 + 12 k` of the round; that this i
 change to the second entry would not change the next round.  `c_normal`: `c` is closed and normal, so `OpenLetter.descend` applies to it.
 
 **What this is not.**  This run has no verdict: it is endless for all `N`, `t` and every list below, and `N` is the same in every round.  The number `k` is in the state as `k` codes,
-each in the next, and nothing in this run reads it.  Another program can tell `s_0` from every `s_{k+1}` (`seen`); whether one can tell `s_1` from `s_2` is open.  What lies below
+each in the next, and nothing in this run reads it.  With `N = K`, another program (`x S x`) tells `s_0` from every `s_{k+1}` (`seen`); for other `N` this is not shown; whether one can tell `s_1` from `s_2` is open.  What lies below
 the third entry of an arrival is never used, whatever the code (by hand, from `third` and `Forget.three_bury`).  That a *named* code `c` comes to the head at no other step
-follows by hand, since `joint` holds for an unknown `X` and `acts_as_old` for an unknown `c`; for the literal term `c` it is only tested (`k ≤ 60`).  Nothing is said about
+follows by hand, since `joint` holds for an unknown `X` and `acts_as_old` for an unknown `c`; for the literal term `c` it is only tested (`k ≤ 40`, `fb143_selfwrite.py`).  Nothing is said about
 universality.
 -/
 
