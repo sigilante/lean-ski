@@ -24,9 +24,9 @@ theorem refuses_unresolved_name : compileWith false [
   102, 32, 120, 32, 61, 32, 110, 111, 116, 104, 101, 114, 101, 32, 120, 10] = none := by
   decide +kernel
 
-/-- `skijack` refuses mutual recursion; so does the front end. -/
-theorem refuses_mutual_recursion : compileWith false [
-  102, 32, 120, 32, 61, 32, 103, 32, 120, 10, 103, 32, 120, 32, 61, 32, 102, 32, 120, 10] = none := by
+/-- `skijack` refuses a definition that refers to itself; so does the front end. -/
+theorem refuses_recursive_definition : compileWith false [
+  102, 32, 120, 32, 61, 32, 120, 10, 100, 32, 58, 61, 32, 102, 32, 100, 10] = none := by
   decide +kernel
 
 /-- `skijack` refuses a name defined twice; so does the front end. -/

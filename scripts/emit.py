@@ -528,7 +528,7 @@ REFUSED = [
     ("bare_number", "a bare number", "f x = x 3\n", "ascii"),
     ("qualified_name", "a qualified name", "g x = x\nf x = g.h x\n", "ascii"),
     ("unresolved_name", "an unresolved name", "f x = nothere x\n", "ascii"),
-    ("mutual_recursion", "mutual recursion", "f x = g x\ng x = f x\n", "ascii"),
+    ("recursive_definition", "a definition that refers to itself", "f x = x\nd := f d\n", "ascii"),
     ("defined_twice", "a name defined twice", "f x = x\nf y = y\n", "ascii"),
     ("one_item_cell", "a cell of one item", "f x = [x]\n", "ascii"),
     ("incomplete_case", "an incomplete case", "t === A | B\nf x = x |> { A K }\n", "ascii"),
