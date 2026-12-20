@@ -26,7 +26,7 @@ inside `x`, or about terms that only behave like `S (h y)`.
 * `ord_steps`, `ord_start`: closed code on three unknown entries `0, 1, 2`: in every application `f x` of every reduct, for each
   entry in `f` there is an entry in `x` that is as deep or deeper.  The argument need not hold the same entries: `ord_sharp`
   applies `1` to `2` alone, and `0 1` to `2`.
-So a loop that keeps the two apart, with a clean count in each round, is impossible while both are unknown.  Not excluded: a
+By hand, from these: a loop that keeps the two apart, with a clean count in each round, is impossible while both are unknown and the steering number is called at the head; no loop is formalised here.  Not excluded: a
 count that holds the steering number, for example in a place that its run passes over, and designs that use what the entries are.
 -/
 

@@ -31,8 +31,8 @@ model runs.  They say nothing after the end of the program, and nothing about th
 The tape is pure S if `Q` is (`pure_full`).
 `loop`: the tape `MARK, β, INC, INC, DEC` runs for ever, and arrives at its cell `DEC` again and again.
 
-**What this is not.**  It is one stack, not two, and not universality.  On one tape these instructions give only a straight
-line of pushes or an endless loop of period `1` or `2`:
+**What this is not.**  It is one stack, not two, and not universality.  In the model, a program on one tape is a straight
+line of pushes that ends, or such a line followed by an endless loop of period `1` or `2` (from shape, reach, incs_end, settles; no single theorem states this):
 * `test` and `dec` always jump to an address on the stack, or to `Z` if it is empty, never to the cell after them.  So `dead`:
   in the model the positions after the first `test` or `dec` are never reached.
 * `incs_end`: a program of `inc` alone reaches its end.  `settles`: at a `test`, or at a `dec` with the empty stack, the model
