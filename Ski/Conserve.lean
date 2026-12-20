@@ -48,7 +48,9 @@ PROVED (axioms `propext`, `Quot.sound` only).
 * Instances by `decide`: `conserve15`, `conserve39`, `conserve21` (`Ex15.c15`, `Ex39.c39`, `ofMulti Ex21.c21`
   conserve layers), `visible15`, `visible39`, `visible21`.  The phantom `OrbitImage.Genuine.c15p` is NOT `Visible`
   (`phantom_not_visible`: slot 2 occurs in no template) and NOT `Conserve` (`phantom_not_conserve`: `wr 2 = 1`,
-  `rd 2 = 0`), while it is checked: `conserve_iff` needs `Visible`, and the phantom is the witness.
+  `rd 2 = 0`), while it is checked; it is also not `Uncoupled` (`phantom_witness`).  So the phantom refutes
+  "every checked certificate conserves layers" once `Visible` is dropped.  It does NOT show that `conserve_iff`
+  needs `Visible`: both `Uncoupled` and `Conserve` fail for it, so the equivalence holds there.
 
 OPEN (Goal J's target, restated).  `Conserve c` for EVERY checked `Visible` `KCert` (a pure-S restriction on `t` would be an explicit extra hypothesis; `check` imposes none).  By
 `conserve_iff` this is exactly `Uncoupled` for such certificates, hence the degree theorem (affine counters per residue class, quadratic time); class two of `PhiK` across certificates remains OrbitJordan's separate conjecture; the single-orbit form is `ClassTwoK.eventual_heis_of_conserve`.  Nothing here
@@ -289,8 +291,9 @@ theorem phantom_not_conserve : ¬ Conserve c15p := by
   rw [c15p_ph] at h
   exact absurd h (by decide)
 
-/-- The phantom is checked, not `Visible`, not `Conserve`, and not `Uncoupled`: the witness that `conserve_iff`
-needs `Visible`. -/
+/-- The phantom is checked (for `t15`), not `Visible`, not `Conserve`, and not `Uncoupled`.  So without `Visible`,
+a checked certificate need not conserve layers.  This is not a counterexample to `conserve_iff` without `Visible`:
+`Uncoupled ↔ Conserve` holds for the phantom, both sides being false. -/
 theorem phantom_witness : check c15p Ex15.t15 = true ∧ ¬ c15p.Visible ∧ ¬ Conserve c15p ∧ ¬ c15p.Uncoupled :=
   ⟨check15p, phantom_not_visible, phantom_not_conserve, OrbitJordan.Phantom.phantom_not_uncoupled⟩
 

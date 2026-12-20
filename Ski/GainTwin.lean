@@ -45,10 +45,12 @@ WHAT IS PROVED (axioms `propext`, `Quot.sound` only; `check` imposes no pure-S r
 * INSTANCES (`decide` and the theorems).  `OrbitImage.CBlock.cb`: the gain `wr 1 − rd 1 = 1`, the sink is `Z`
   (`zn = Y (S Y)`, one `Z` position; `cb_sink`), `gain_le_sink` holds with equality (`cb_gain_le_sink`), and the
   birth is step 0 with residue `Y` at index 1 and the layer `S Y` at index 2 (`Dilemma.cb_birth`; `cb_born`).
-  The census certificates all HAVE sinks for their counter slot: `c15_sink` (all four push items carry `Y`),
-  `c39_sink`, `c21_sink` (phase A; phase B has one too); the constructed `OrbitCouple.c3` (`Breed3`, NOT census
-  and not `HeadSy`) pushes one item carrying its third slot (`c3_sink`).  So the no-sink corollary has no known
-  member.  c15, c39, c21 are `HeadSy` and `Visible`, so `Conserve.conserve_of_headSy` applies to them (the
+  The three instance certificates `Ex15.c15`, `Ex39.c39`, `ofMulti Ex21.c21` each push, at phase 0, items
+  carrying slot 1 (`Y`), so the no-sink hypothesis fails for slot 1 at phase 0: `c15_sink` (four push items carry
+  `Y`; no `Z` sink), `c39_sink` (four push items carry `Y`), `c21_sink` (one push item carries `Y`; other phases
+  are not checked here).  The constructed `OrbitCouple.c3` (`Breed3`, not one of the three and not `HeadSy`) pushes
+  one item carrying its third slot at phase 0 (`c3_sink`).  So none of these four certificates is a member of the
+  no-sink corollary; nothing is proved about other certificates.  c15, c39, c21 are `HeadSy` and `Visible`, so `Conserve.conserve_of_headSy` applies to them (the
   theorems on record, `Conserve.conserve15/39/21`, are by `decide`); slot 2 of phase 0 of c3 is conserved (`c3_sink`).
 
 THE OBSTACLE (what remains for Goal J, stated precisely).  The block-local argument ends at `gain_le_sink`.  A
@@ -615,10 +617,10 @@ theorem cb_born : ∃ d m, phA.wrAt 1 = phA.rdAt 1 + (d + 1) ∧ m < phA.blockLe
 theorem cb_birth_concrete : (trun 1 (cb.blockStart phA)).map targs = some [.x 0, .x 1, .S ⋆ .x 1, .x 2] ∧
     sw cb phA 1 = .S ⋆ .x 1 ∧ lay .S (sr cb phA 1) 0 = .x 1 := by decide
 
-/-- The census certificates have sinks for their counter slot: every push item of `c15` and `c39` carries `Y`,
-phase A of `c21` pushes one item carrying `Y`; the constructed `c3` (not census, not `HeadSy`) pushes one item
-carrying its third slot.  So the no-sink corollary has no known member; `conserve_of_headSy` applies to c15, c39,
-c21, and slot 2 of phase 0 of c3 is conserved (`c3_sink`). -/
+/-- At phase 0, slot 1 has push items carrying it: four in `c15` (which has no `Z` sink for slot 1), four in `c39`,
+one in `ofMulti c21`; the constructed `c3` (not `HeadSy`) pushes one item carrying slot 2 and conserves slot 2 at
+phase 0 (`c3_sink`).  Other phases and other certificates are not checked here.  `conserve_of_headSy` applies to
+c15, c39, c21. -/
 theorem c15_sink : nvl 1 (Ex15.c15.ph 0).push = 4 ∧ sinkl 1 Ex15.c15.k (Ex15.c15.ph 0).zn (targs (Ex15.c15.ph 0).top) = 0 := by
   decide
 theorem c39_sink : nvl 1 (Ex39.c39.ph 0).push = 4 := by decide
