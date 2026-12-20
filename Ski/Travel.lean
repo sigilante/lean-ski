@@ -391,7 +391,7 @@ theorem install (f b X : Term) (r : List Term) : ∃ t' r', Hd 13 (on (ins f b �
 
 section Labelled
 open SlotToll Forget
-open Invisible hiding Tower
+open Invisible
 local infixl:70 " ∙ " => LT.app
 
 /-- **The two-entry law** on labelled terms: what lies below two arguments that are no towers is never touched, if the head term is no tower. -/
@@ -405,7 +405,7 @@ theorem two_dead {W u₁ u₂ : LT} (hW : ¬ Sig W) (h1 : ¬ Sig u₁) (h2 : ¬ 
     rw [List.append_nil] at e
     exact fun h' => hW (by rw [show ons W [] = W from rfl] at e; exact e ▸ h')
 
-theorem tower_inv {t : Term} (h : Invisible.Tower t) : SlotToll.Tower t := by
+theorem tower_inv {t : Term} (h : SlotToll.Tower t) : SlotToll.Tower t := by
   induction h with
   | S => exact .S
   | app _ ih => exact .app ih
