@@ -632,6 +632,7 @@ import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
 import Ski.LoopContract
+import Ski.LazyHolder
 
 /-!
 # The audit manifest — build-enforced
@@ -20557,3 +20558,50 @@ open Ski.Audit
   LoopContract.PairC.go
   LoopContract.PairC.first
   LoopContract.PairC.second
+
+-- LazyHolder: for pure y and inert (K-headed) u, R, the lazy holder y (nn u) R does not meet HoldC k Y R, for any Y and k (no_lazy_holder); only y = S brings the visitor to the head (only_S). PassiveLaw: on variables d, R, X, a closed t that comes to X A (R X) ⋯ has only R and X in A. The u and R of the loop can fire and are not covered.
+#audit_clean
+  LazyHolder.hdI
+  LazyHolder.hdI_on
+  LazyHolder.Ok
+  LazyHolder.hdI_of_hdK
+  LazyHolder.Ok.hdI
+  LazyHolder.Ok.pure
+  LazyHolder.Tch
+  LazyHolder.Tch.ok
+  LazyHolder.pure_hdK
+  LazyHolder.Tch.not_pure
+  LazyHolder.Two
+  LazyHolder.split
+  LazyHolder.Dead
+  LazyHolder.dead_zero
+  LazyHolder.dead_step
+  LazyHolder.dead_K
+  LazyHolder.dead_K_on
+  LazyHolder.dead_S
+  LazyHolder.dead_in
+  LazyHolder.three
+  LazyHolder.two_two
+  LazyHolder.Bad
+  LazyHolder.Bad.app
+  LazyHolder.inert_two
+  LazyHolder.Bad.dead
+  LazyHolder.bad_two
+  LazyHolder.after_R
+  LazyHolder.u_two
+  LazyHolder.u_one
+  LazyHolder.nn_tch
+  LazyHolder.nn_dead
+  LazyHolder.only_S
+  LazyHolder.no_lazy_holder
+  PassiveLaw.sub_foldl
+  PassiveLaw.passive
+  PassiveLaw.passive_d
+  LazyHolder.Ok.S
+  LazyHolder.Ok.inert
+  LazyHolder.Ok.app
+  LazyHolder.Tch.base
+  LazyHolder.Tch.app
+  LazyHolder.Bad.inert
+  LazyHolder.Bad.two
+  LazyHolder.Bad.more
