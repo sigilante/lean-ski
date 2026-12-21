@@ -20589,6 +20589,7 @@ open Ski.Audit
   StoredMaterial.j_step_or_break
   StoredMaterial.must_break
   StoredMaterial.target_not_j
+  StoredMaterial.break_from_start
 
 /-- info: 'StoredMaterial.ivj_hd' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StoredMaterial.ivj_hd

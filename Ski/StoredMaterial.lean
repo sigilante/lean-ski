@@ -14,7 +14,7 @@ the closure of `{V}` under application.
 PROVED.
 * `IV V t` (law I_V): at every node `f ⬝ a` of `t`, if `f` is tainted and `a` closed, then `a ∈ VT V`.
   `iv_step`, `iv_hd`: head runs keep it.
-* `J V W t`: every node `f ⬝ (W ⬝ I)` of `t` has `f` free of `K`.  `j_step`, `j_hd`: if `W ∉ VT V`, head runs keep
+* `J W t`: every node `f ⬝ (W ⬝ I)` of `t` has `f` free of `K`.  `j_step`, `ivj_hd`: if `W ∉ VT V`, head runs keep
   `IV V ∧ J V W`.
 * `no_b12`: if `W` is closed, `W ∉ VT V`, and the start satisfies `IV V` and `J W`, no head run reaches
   `G ⬝ K ⬝ V ⬝ (W ⬝ I)` followed by any items — the target `G x0 V (W x1) ⋯` of blueprint B1.2 (template
@@ -27,9 +27,11 @@ PROVED.
   `no_b12` itself covers every closed layer `W ∉ VT V`, not only `S c V`.  The remaining case `c = tower n`
   (`W = V V ∈ VT V`) is killed by hand in the notes (its peel brings `x0` to the head), not here.
 
-* `j_step_or_break` (J-break, ANY stored item `V`, no `VT` hypothesis): a head step keeps `J W` unless its redex is a
+* `j_step_or_break` (J-break; independent of the stored item `V`, which `J` does not mention; no `VT` or closedness
+  hypothesis on `W`): a head step keeps `J W` unless its redex is a
   write `S a W I` with `K` in `a`; `must_break`: so a run from a `J`-start to a `J`-violating term (such as the block
-  target, `target_not_j`) passes through a term `S a W I ⋯` with `K` in `a` — a necessary condition for every
+  target, `target_not_j`) passes, strictly before its end, through a term `S a W I ⋯` with `K` (for `x0` or
+  `x2`) in `a`; `break_from_start` combines this with the block start — a necessary condition for every
   remaining B1 door (E1: `V = S`; B1.3: `W ∈ VT V`).  (Law proposed by the Poet.)
 
 WHAT THIS IS NOT.  It does not kill layers `W ∈ VT V` (blueprint B1.3) or the stored item `V = S` (case E1: every
@@ -305,22 +307,32 @@ theorem j_step_or_break {W t u : Term} (hs : hdS t = true) (h : step? t = some u
 
 /-- **Every block that writes the layer behind `x0` passes a tainted write** (any stored item, `E1` and `B1.3`
 included): if `J W` holds at the start and a head run reaches a term violating `J W` (such as the block target
-`G K V (W I) ⋯`), the run passes through a term `S a W I ⋯` with `K` in `a`. -/
+`G K V (W I) ⋯`), the run passes, strictly before its end and while `J W` still holds, through a term `S a W I ⋯` with `K` in `a`
+(`K` stands for `x0` or `x2`). -/
 theorem must_break {W : Term} : ∀ {n : Nat} {t v : Term}, Hd n t v → J W t → ¬ J W v →
-    ∃ m w a r, m ≤ n ∧ Hd m t w ∧ w = on (S ⬝ a ⬝ W ⬝ I) r ∧ hK a = true := by
+    ∃ m w a r, m < n ∧ Hd m t w ∧ J W w ∧ w = on (S ⬝ a ⬝ W ⬝ I) r ∧ hK a = true := by
   intro n t v h
   induction h with
   | refl => exact fun hj hv => (hv hj).elim
   | step h1 h2 hrest ih =>
     intro hj hv
     rcases j_step_or_break h2 h1 hj with hj' | ⟨a, r, e, ha⟩
-    · obtain ⟨m, w, a, r, hm, hw, e, ha⟩ := ih hj' hv
-      exact ⟨m + 1, w, a, r, by omega, .step h1 h2 hw, e, ha⟩
-    · exact ⟨0, _, a, r, Nat.zero_le _, .refl _, e, ha⟩
+    · obtain ⟨m, w, a, r, hm, hw, hjw, e, ha⟩ := ih hj' hv
+      exact ⟨m + 1, w, a, r, by omega, .step h1 h2 hw, hjw, e, ha⟩
+    · exact ⟨0, _, a, r, Nat.succ_pos _, .refl _, hj, e, ha⟩
 
 /-- The block target violates `J`: its node `(G ⬝ K ⬝ V) ⬝ (W ⬝ I)` has `K` in the function part. -/
 theorem target_not_j (G V W : Term) (L : List Term) : ¬ J W (on (G ⬝ K ⬝ V ⬝ (W ⬝ I)) L) := fun hj => by
   have := hj (G ⬝ K ⬝ V) (Adjacency.occ_self_on _ L)
   simp [hK_app, hK] at this
+
+/-- **Necessary condition from the block start** (every closed `G`, `W`, `V`, the doors E1 and B1.3 included): a run
+from `G (W K) V I (K ⬝ K)` to the block target `G K V (W I)` followed by any items passes, strictly before its end,
+through a write `S a W I ⋯` with `K` in `a`. -/
+theorem break_from_start {G W V : Term} (hG : tb G = false) (hW : tb W = false) (hV : tb V = false) {n : Nat}
+    (L : List Term) (h : Hd n (G ⬝ (W ⬝ K) ⬝ V ⬝ I ⬝ (K ⬝ K)) (on (G ⬝ K ⬝ V ⬝ (W ⬝ I)) L)) :
+    ∃ m w a r, m < n ∧ Hd m (G ⬝ (W ⬝ K) ⬝ V ⬝ I ⬝ (K ⬝ K)) w ∧ w = on (S ⬝ a ⬝ W ⬝ I) r ∧ hK a = true := by
+  obtain ⟨m, w, a, r, hm, hw, _, e, ha⟩ := must_break h (start_iv_j hG hW hV).2 (target_not_j G V W L)
+  exact ⟨m, w, a, r, hm, hw, e, ha⟩
 
 end StoredMaterial
