@@ -18,10 +18,13 @@ PROVED.
   `IV V ∧ J V W`.
 * `no_b12`: if `W` is closed, `W ∉ VT V`, and the start satisfies `IV V` and `J W`, no head run reaches
   `G ⬝ K ⬝ V ⬝ (W ⬝ I)` followed by any items — the target `G x0 V (W x1) ⋯` of blueprint B1.2 (template
-  `G x0 V x1 x2`, layer `W`, `x0, x2 := K`, `x1 := I`).
+  `G x0 V x1 x2`, layer `W`, `x0 := K`, `x1 := I`, `x2 := K ⬝ K`; reading the KCert open-run block as this head run
+  is `StallLaw.lift`, by hand: any one instance refutes the open block).
 * `start_iv_j`: the B1.2 block start `G (W K) V I (K ⬝ K)` satisfies both, for closed `G`, `W`, `V`.
-* `not_vt_b12`: for the tower `V = tower (n+1)` and `c ≠ tower n`, the layer `W = S c V` is not in `VT V`.  So
-  B1.2 is impossible for every tower `V ≠ S` and every `c ≠ tower n`.  The remaining case `c = tower n`
+* `not_vt_b12`: for the tower `V = tower (n+1)` and `c ≠ tower n`, the layer `W = S c V` is not in `VT V`.
+* `no_b12_start` (combined): for those `V`, `c` (closed) and any closed `G`, no run of any length from the B1.2 block
+  start reaches its target.  So B1.2 is impossible for every tower `V ≠ S` and every closed `c ≠ tower n`.  The law
+  `no_b12` itself covers every closed layer `W ∉ VT V`, not only `S c V`.  The remaining case `c = tower n`
   (`W = V V ∈ VT V`) is killed by hand in the notes (its peel brings `x0` to the head), not here.
 
 WHAT THIS IS NOT.  It does not kill layers `W ∈ VT V` (blueprint B1.3) or the stored item `V = S` (case E1: every
@@ -232,5 +235,22 @@ theorem not_vt_b12 (n : Nat) {c : Term} (hc : c ≠ TowerFreeze.tower n) :
     cases h1 with
     | base => exact hc rfl
     | app h2 _ => exact hS h2
+
+/-- **B1.2 dies (combined)**: for the tower `V = tower (n+1)`, a closed `c ≠ tower n`, the layer `W = S c V` and any
+closed template head `G`, no head run of any length from the block start `G (W K) V I (K ⬝ K)` reaches the block
+target `G K V (W I)` followed by any items. -/
+theorem no_b12_start (n : Nat) {c G : Term} (hc : c ≠ TowerFreeze.tower n) (hc0 : tb c = false) (hG : tb G = false)
+    {m : Nat} (L : List Term) :
+    ¬ Hd m (G ⬝ ((S ⬝ c ⬝ TowerFreeze.tower (n + 1)) ⬝ K) ⬝ TowerFreeze.tower (n + 1) ⬝ I ⬝ (K ⬝ K))
+      (on (G ⬝ K ⬝ TowerFreeze.tower (n + 1) ⬝ ((S ⬝ c ⬝ TowerFreeze.tower (n + 1)) ⬝ I)) L) := by
+  have hV : tb (TowerFreeze.tower (n + 1)) = false := by
+    have : ∀ k, tb (TowerFreeze.tower k) = false := by
+      intro k; induction k with
+      | zero => rfl
+      | succ k ih => simp [TowerFreeze.tower, tb_app, ih, tb]
+    exact this _
+  have hW : tb (S ⬝ c ⬝ TowerFreeze.tower (n + 1)) = false := by simp [tb_app, hc0, hV, tb]
+  obtain ⟨hp, hj⟩ := start_iv_j hG hW hV
+  exact no_b12 hW (not_vt_b12 n hc) hp hj L
 
 end StoredMaterial

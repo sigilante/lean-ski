@@ -20585,9 +20585,13 @@ open Ski.Audit
   StoredMaterial.closed_arg
   StoredMaterial.start_iv_j
   StoredMaterial.not_vt_b12
+  StoredMaterial.no_b12_start
 
 /-- info: 'StoredMaterial.ivj_hd' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StoredMaterial.ivj_hd
 
 /-- info: 'StoredMaterial.no_b12' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StoredMaterial.no_b12
+
+/-- info: 'StoredMaterial.no_b12_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.no_b12_start
