@@ -37,8 +37,9 @@ to be necessary.
   in every literal instance here `Yf` is constant.
 * `pass`: `m` rounds and a reload on a store chain `Chain C U m Y`, for all `m`.  It names the reloaded store,
   so that passes can be chained when that store is again the start of a chain.  `two_passes`: this happens twice for literal
-  stores with nested base programs.  `endless_of_chain`: if it happens at EVERY reload by one program, there are runs
-  of every length; that hypothesis is the missing component (UNIV-ROAD step 2) and no instance is known.
+  stores with nested base programs.  `endless_inv`: if an invariant of the calls that occur is kept by every
+  visit, there are runs of every length (`endless_of_chain` is a case).  Its hypothesis is a sufficient form of the
+  missing component (UNIV-ROAD step 2), and no instance is known.
 * Corollaries: `lq_pairC`, and `round_lq`, `zero_lq`, `pass_lq`: exactly the statements of `ReloadBase.round`,
   `ReloadBase.zero` and `ReloadRun.pass`; `chain_mus` (the literal stacks `mus (ba e C) m` are chains).
 
@@ -49,7 +50,7 @@ to be necessary.
 * `pass` gives only the end of the run and that a step count exists; the count is not computed (it is
   in `pass_lq`, for literal stores).
 * No lazy holder that keeps a store is built (`LazyHolder`: a law on inert `u`, `R`, and what firing `u` allows).
-* No fixed point, no endless run (only the conditional `endless_of_chain`), nothing about universality.
+* No fixed point, no endless run (only the conditional `endless_inv` and `endless_of_chain`), nothing about universality.
 -/
 
 namespace LoopContract
@@ -362,21 +363,48 @@ theorem two_passes (e D Y : Term) (m m' : Nat) {q : Term} {g f s : Nat}
     (fun _ _ u _ => ⟨_, _, _, _, (cb_base _).write u _⟩) m' (chain_mus e (cb Y) m') hp _ r₁
   exact ⟨_, _, r₂, ⟨_, _, _, hp'⟩, (h1.trans (front D _ r₁)).trans h2⟩
 
-/-- **Conditional endless run**: if every store that the program `C` reloads is again a chain over `C` (`hY`), the
-run from a call of `cl` has runs of every length.  `hY` is exactly the missing component (UNIV-ROAD step 2): no
-program `C` that meets `hC` and `hY` is known, and `two_passes` is not one, since its two programs differ. -/
+/-- **Conditional endless run, by an invariant of the calls that occur.**  `P Y q t` is any property of a call
+`cl (zv q) t` whose pair has first side `Y`.  If at every such call `Y` answers as a store, its program writes a
+holder for the `u` it can give, and the next call has the property again (`hP`), then the run from a call with `P`
+has runs of every length.  A letter and a reload are treated alike, and the program may change from call to call.
+`hP` is a sufficient form of the missing component (UNIV-ROAD step 2), and the one to aim at; no useful `P` is
+known.  It is not necessary: `StoreC` and `HoldW` still ask for all visitors. -/
+theorem endless_inv {D : Term} {P : Term → Term → Term → Prop}
+    (hP : ∀ Y q t, P Y q t → ∃ n U F, StoreC n U F Y ∧ ∀ u, U (vk qf (oo q t)) u →
+      ∃ k j a i Y' H, WriteC F u (rr q t u) k j a i Y' H ∧ P Y' (rh q t H) (D ⬝ zv (rh q t H))) :
+    ∀ (n : Nat) {Y q t : Term} {g f s : Nat}, P Y q t → PairC (S ⬝ cl ⬝ D) g f s Y q → ∀ r,
+    ∃ N s', n ≤ N ∧ Hd N (on (cl ⬝ zv q ⬝ t) r) s'
+  | 0, _, _, _, _, _, _, _, _, _ => ⟨0, _, Nat.le_refl _, .refl _⟩
+  | n + 1, _, _, t, _, _, _, hp, hq, r => by
+    obtain ⟨_, _, _, hY, hw⟩ := hP _ _ _ hp
+    obtain ⟨u, hu, hv⟩ := visit hq hY t r
+    obtain ⟨_, _, _, _, _, _, hw, hp'⟩ := hw u hu
+    obtain ⟨hq', r₁, h1⟩ := hv hw
+    obtain ⟨_, s', hN, h2⟩ := endless_inv hP n hp' hq' r₁
+    exact ⟨_, s', by omega, (h1.trans (front D _ r₁)).trans h2⟩
+
+/-- The case of `endless_inv` with one program `C` and the invariant "`Y` is a chain over `C`": if every store that
+`C` reloads is again a chain (`hY`), there are runs of every length.  `hC` and `hY` ask this for ALL `q` and `t`, not
+only for the pairs of the run, so a loop may fail them and still be endless.  No `C` that meets both is known;
+`two_passes` is not an instance, since its two programs differ. -/
 theorem endless_of_chain {C D : Term} {U : Term → Term → Prop} {Yf h : Term → Term → Term}
     (hC : ∀ q t u, U (vk qf (oo q t)) u →
       ∃ k j a i, WriteC C u (rr q t u) k j a i (Yf u (rr q t u)) (h u (rr q t u)))
-    (hY : ∀ q t u, U (vk qf (oo q t)) u → ∃ m, Chain C U m (Yf u (rr q t u))) :
-    ∀ (n : Nat) {m : Nat} {Y q : Term} {g f s : Nat}, Chain C U m Y → PairC (S ⬝ cl ⬝ D) g f s Y q → ∀ t r,
-    ∃ N s', n ≤ N ∧ Hd N (on (cl ⬝ zv q ⬝ t) r) s'
-  | 0, _, _, _, _, _, _, _, _, _, _ => ⟨0, _, Nat.le_refl _, .refl _⟩
-  | n + 1, _, _, _, _, _, _, hc, hq, t, r => by
-    obtain ⟨_, _, _, _, _, _, _, r₁, hu, hp, h1⟩ := pass (D := D) hC _ hc hq t r
-    obtain ⟨_, hc'⟩ := hY _ _ _ hu
-    obtain ⟨_, s', hN, h2⟩ := endless_of_chain hC hY n hc' hp _ r₁
-    exact ⟨_, s', by omega, (h1.trans (front D _ r₁)).trans h2⟩
+    (hY : ∀ q t u, U (vk qf (oo q t)) u → ∃ m, Chain C U m (Yf u (rr q t u)))
+    (n : Nat) {m : Nat} {Y q : Term} {g f s : Nat} (hc : Chain C U m Y) (hq : PairC (S ⬝ cl ⬝ D) g f s Y q)
+    (t : Term) (r : List Term) : ∃ N s', n ≤ N ∧ Hd N (on (cl ⬝ zv q ⬝ t) r) s' :=
+  endless_inv (P := fun Y _ _ => ∃ m, Chain C U m Y) (fun Y q t ⟨m, hc⟩ => by
+    cases m with
+    | zero =>
+      obtain ⟨n, hs⟩ := hc
+      refine ⟨n, U, C, hs, fun u hu => ?_⟩
+      obtain ⟨k, j, a, i, hw⟩ := hC q t u hu
+      exact ⟨k, j, a, i, _, _, hw, hY q t u hu⟩
+    | succ m =>
+      obtain ⟨n, U', F, hs, hl⟩ := hc
+      refine ⟨n, U', F, hs, fun u hu => ?_⟩
+      obtain ⟨k, j, a, i, y, H, hw, hc'⟩ := hl q t u hu
+      exact ⟨k, j, a, i, y, H, hw, m, hc'⟩) n ⟨m, hc⟩ hq r
 
 /-! ## Corollaries: the literal loop of `ReloadBase` -/
 

@@ -22,7 +22,7 @@ contracted term has head `S`), so `u` and `R` stand for opaque atoms here; the v
   the reader, and not a store.  At the `u = J C V` of the literal stores and the reader `rr q t u` of the loop,
   `y = S` fails `HoldB` for all `C`, `V`, `q`, `t` and all step counts (`S_loop`).
 * One datum `d` in the place of `nn u`: `no_visitor` (variables, any reduct: for closed `t`, no reduct of `t d R X` has
-  `X` at the head) and `no_contact` (inert `d`, `R`, head runs).  With a whole opaque datum there is no contact at all;
+  `X` at the head) and `no_contact` (inert `d`, `R`, head runs).  With a whole opaque datum the visitor never comes to the head;
   the law above is about `nn u = S S u`, which does fire.
 * The method.  `Tch z t`: `t` ends in the inert `z`.  After the first contact every item from the first `Tch` item on
   ends in `z`, and their number does not go down; with three of them no later argument is consumed (`three`).

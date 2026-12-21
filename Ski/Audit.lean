@@ -20553,7 +20553,7 @@ open Ski.Audit
   LoopContract.front
   LoopContract.pass
   LoopContract.two_passes
-  LoopContract.endless_of_chain
+  LoopContract.endless_inv LoopContract.endless_of_chain
   LoopContract.lq_pairC
   LoopContract.round_lq
   LoopContract.zero_lq
