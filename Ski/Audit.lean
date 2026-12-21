@@ -20554,9 +20554,13 @@ open Ski.Audit
   TowerFreeze.no_b11
   TowerFreeze.b11_router
   TowerFreeze.no_b11_from_start
+  TowerFreeze.no_b11_all
 
 /-- info: 'TowerFreeze.freeze' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TowerFreeze.freeze
 
 /-- info: 'TowerFreeze.no_b11_from_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TowerFreeze.no_b11_from_start
+
+/-- info: 'TowerFreeze.no_b11_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.no_b11_all

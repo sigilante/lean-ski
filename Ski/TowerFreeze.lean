@@ -18,21 +18,23 @@ INVARIANT (`Inv A p nb g`) on an S-headed state whose spine arguments are `p ++ 
 two items the neighbour `nb` is anchored.
 
 PROVED.
-* `inv_step`: a head step from such a state is never at the marked `I` (it consumes three items of `p ++ [nb, g]`),
-  and the result is again of the form `p' ++ [nb', g'] ++ I :: R` with no `I` before the marked one; if its head is
+* `inv_step`: a head step from such a state consumes three items of `p ++ [nb, g]` (|p| ≥ 1 leaves at least three
+  items before the marked `I`; this is in the proof, not the statement), and the result is again of the form `p' ++ [nb', g'] ++ I :: R` with no `I` before the marked one; if its head is
   `S`, the invariant holds again.
-* `freeze`: along every head run from such a state, every reached term has spine arguments `es ++ I :: R` with no
-  `I` in `es` — the marked `I` and everything after it are frozen, and no item to its left contains `I`.
-* `b11_freeze`: blueprint B1.1 (template `M x0 W x1 x2`, `M = S(SS)`, `W = S c d` with `c`, `d` closed, `x0 := K`,
+* `freeze`: along every head run from such a state, every reached term keeps the literal suffix `I :: R` with no `I`
+  before it (`args v = es ++ I :: R`, `NoI es`); by the invariant every step taken consumes three items left of the
+  marked `I`, so it is never consumed.
+* `b11_freeze`: blueprint B1.1 (template `M x0 W x1 x2`, `M = S(SS)`, `W = S c d` with `c`, `d` free of `K` and `I` (`Taint.tb`; as template `Tm` also free of slot variables), `x0 := K`,
   `x1 := I`): from the state after the router step, `S c d K W I R`, every reached term has spine arguments
   `es ++ I :: R` with no `I` in `es`.
 * `no_b11`: so the B1.1 block target `M K W (W I) ⋯` (any trailing items) is never reached from that state.
 * `b11_router`: the block start `M (W K) W I Z` reaches that state in 3 steps; `no_b11_from_start`: no run of at
-  least 3 steps from the block start reaches the target (runs of 0–2 steps are three explicit terms, none of the
-  target's form; checked by hand, not stated here).
+  least 3 steps from the block start reaches the target; `no_b11_all`: no run of ANY length does (0–2 steps by
+  explicit computation). The reading of the KCert open-run block as this head run is `StallLaw.lift` (any
+  environment, same steps); the law needs only `hI c = hI d = false`.
 
-WHAT THIS IS NOT.  It does not exclude blueprint B1 with other templates: a TOWER as the stored item or guard (the
-Poet's escape, B1.2) is not covered.  Nothing about universality.
+WHAT THIS IS NOT.  It does not exclude blueprint B1 with other templates or contexts: a TOWER as the stored item,
+the guard, or the first piece of a layer (W₁ = S T_k; the Poet's escapes, B1.2) is not covered.  Nothing about universality.
 -/
 
 namespace TowerFreeze
@@ -256,5 +258,47 @@ theorem no_b11_from_start {c d : Term} (hc : Taint.tb c = false) (hd0 : Taint.tb
   obtain ⟨w, h1, h2⟩ := CcHalve.hd_split 3 h hn3
   rw [FirstCall.hd_det h1 (b11_router c d Z)] at h2
   exact no_b11 hc hd0 _ L h2
+
+/-- **No B1.1 block, any length**: from the block start no head run of any length reaches the target (runs of
+0, 1, 2 steps are the three explicit terms below; from 3 steps on, `no_b11_from_start`). -/
+theorem no_b11_all {c d : Term} (hc : Taint.tb c = false) (hd0 : Taint.tb d = false) (Z : Term)
+    (L : List Term) (n : Nat) :
+    ¬ Hd n (M ⬝ ((S ⬝ c ⬝ d) ⬝ K) ⬝ (S ⬝ c ⬝ d) ⬝ I ⬝ Z) (on (M ⬝ K ⬝ (S ⬝ c ⬝ d) ⬝ ((S ⬝ c ⬝ d) ⬝ I)) L) := by
+  intro h
+  have eT : args (on (M ⬝ K ⬝ (S ⬝ c ⬝ d) ⬝ ((S ⬝ c ⬝ d) ⬝ I)) L) =
+      S ⬝ S :: K :: (S ⬝ c ⬝ d) :: ((S ⬝ c ⬝ d) ⬝ I) :: L := by rw [args_on]; rfl
+  rcases n with _ | _ | _ | n
+  · have e := FirstCall.hd_det h (.refl _)
+    have e2 := congrArg args e
+    rw [eT] at e2
+    have e3 : args (M ⬝ ((S ⬝ c ⬝ d) ⬝ K) ⬝ (S ⬝ c ⬝ d) ⬝ I ⬝ Z) =
+        [S ⬝ S, (S ⬝ c ⬝ d) ⬝ K, S ⬝ c ⬝ d, I, Z] := rfl
+    rw [e3] at e2
+    simp only [List.cons.injEq] at e2
+    obtain ⟨_, h2, _⟩ := e2
+    cases h2
+  · have h1 : Hd 1 (M ⬝ ((S ⬝ c ⬝ d) ⬝ K) ⬝ (S ⬝ c ⬝ d) ⬝ I ⬝ Z)
+        (S ⬝ S ⬝ (S ⬝ c ⬝ d) ⬝ ((S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d)) ⬝ I ⬝ Z) := .of_runH rfl
+    have e2 := congrArg args (FirstCall.hd_det h h1)
+    rw [eT] at e2
+    have e3 : args (S ⬝ S ⬝ (S ⬝ c ⬝ d) ⬝ ((S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d)) ⬝ I ⬝ Z) =
+        [S, S ⬝ c ⬝ d, (S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d), I, Z] := rfl
+    rw [e3] at e2
+    simp only [List.cons.injEq] at e2
+    obtain ⟨h2, _⟩ := e2
+    cases h2
+  · have h1 : Hd 2 (M ⬝ ((S ⬝ c ⬝ d) ⬝ K) ⬝ (S ⬝ c ⬝ d) ⬝ I ⬝ Z)
+        (S ⬝ ((S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d)) ⬝ ((S ⬝ c ⬝ d) ⬝ ((S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d))) ⬝ I ⬝ Z) :=
+      .of_runH rfl
+    have e2 := congrArg args (FirstCall.hd_det h h1)
+    rw [eT] at e2
+    have e3 : args (S ⬝ ((S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d)) ⬝ ((S ⬝ c ⬝ d) ⬝ ((S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d))) ⬝ I ⬝ Z) =
+        [(S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d), (S ⬝ c ⬝ d) ⬝ ((S ⬝ c ⬝ d) ⬝ K ⬝ (S ⬝ c ⬝ d)), I, Z] := rfl
+    rw [e3] at e2
+    simp only [List.cons.injEq] at e2
+    obtain ⟨h2, _⟩ := e2
+    injection h2 with h3 _
+    cases h3
+  · exact no_b11_from_start hc hd0 Z L (by omega) h
 
 end TowerFreeze
