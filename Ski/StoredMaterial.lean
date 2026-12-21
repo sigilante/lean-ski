@@ -27,6 +27,11 @@ PROVED.
   `no_b12` itself covers every closed layer `W ∉ VT V`, not only `S c V`.  The remaining case `c = tower n`
   (`W = V V ∈ VT V`) is killed by hand in the notes (its peel brings `x0` to the head), not here.
 
+* `j_step_or_break` (J-break, ANY stored item `V`, no `VT` hypothesis): a head step keeps `J W` unless its redex is a
+  write `S a W I` with `K` in `a`; `must_break`: so a run from a `J`-start to a `J`-violating term (such as the block
+  target, `target_not_j`) passes through a term `S a W I ⋯` with `K` in `a` — a necessary condition for every
+  remaining B1 door (E1: `V = S`; B1.3: `W ∈ VT V`).  (Law proposed by the Poet.)
+
 WHAT THIS IS NOT.  It does not kill layers `W ∈ VT V` (blueprint B1.3) or the stored item `V = S` (case E1: every
 pure term is in `VT S`).  Nothing about universality.
 -/
@@ -252,5 +257,70 @@ theorem no_b12_start (n : Nat) {c G : Term} (hc : c ≠ TowerFreeze.tower n) (hc
   have hW : tb (S ⬝ c ⬝ TowerFreeze.tower (n + 1)) = false := by simp [tb_app, hc0, hV, tb]
   obtain ⟨hp, hj⟩ := start_iv_j hG hW hV
   exact no_b12 hW (not_vt_b12 n hc) hp hj L
+
+/-- **J-break (any `V`)**: a head step keeps `J W` unless its redex is a write `S a W I` with `K` in `a`. -/
+theorem j_step_or_break {W t u : Term} (hs : hdS t = true) (h : step? t = some u) (hj : J W t) :
+    J W u ∨ ∃ a r, t = on (S ⬝ a ⬝ W ⬝ I) r ∧ hK a = true := by
+  have hs' : GrowthWall.hd t = S := GrowthWall.hdS_hd hs
+  obtain ⟨x, g, s, r0, hargs, _⟩ := GrowthWall.step_S h hs'
+  by_cases hb : g = W ∧ s = I ∧ hK x = true
+  · refine .inr ⟨x, r0, ?_, hb.2.2⟩
+    rw [← GrowthWall.on_hd_args t, hs', hargs, hb.1, hb.2.1]; rfl
+  · refine .inl ?_
+    intro F hO
+    obtain ⟨a, b, c, r, ht, hc⟩ := Adjacency.occ_step hs h hO
+    have hQ : Occ (S ⬝ a ⬝ b ⬝ c) t := by rw [ht]; exact Adjacency.occ_self_on (S ⬝ a ⬝ b ⬝ c) r
+    rcases hc with hold | e | e | ⟨r₁, r₂, er, e⟩
+    · exact hj F hold
+    · injection e with e1 e2; subst e1; rw [← e2] at hQ
+      have := hj (S ⬝ a ⬝ F) hQ
+      simp only [hK_app, Bool.or_eq_false_iff] at this; exact this.2
+    · injection e with e1 e2; subst e1; rw [← e2] at hQ
+      have := hj (S ⬝ F ⬝ b) hQ
+      simp only [hK_app, Bool.or_eq_false_iff] at this; exact this.1.2
+    · rcases List.eq_nil_or_concat r₁ with rfl | ⟨r₀, z, rfl⟩
+      · have e' : F ⬝ (W ⬝ I) = a ⬝ c ⬝ (b ⬝ c) := e
+        injection e' with e1 e2
+        injection e2 with e3 e4
+        subst e1; subst e3; subst e4
+        have ea : GrowthWall.args t = a :: W :: I :: r := by rw [ht, GrowthWall.args_on]; rfl
+        rw [ea] at hargs
+        injection hargs with ex hrest; injection hrest with eg hrest2; injection hrest2 with es _
+        cases ha : hK a with
+        | false => simp [hK_app, ha, hK]
+        | true => exact (hb ⟨eg.symm, es.symm, ex ▸ ha⟩).elim
+      · rw [List.concat_eq_append] at e er
+        have e' : F ⬝ (W ⬝ I) = on (a ⬝ c ⬝ (b ⬝ c)) r₀ ⬝ z := by rw [e]; simp [List.foldl_append]
+        injection e' with e1 e2; subst e1; subst e2
+        have hOcc : Occ (on (S ⬝ a ⬝ b ⬝ c) r₀ ⬝ (W ⬝ I)) t := by
+          have h1 := Adjacency.occ_prefix (S ⬝ a ⬝ b ⬝ c) (r₀ ++ [W ⬝ I]) r₂
+          rw [ht, er]
+          have e3 : on (S ⬝ a ⬝ b ⬝ c) (r₀ ++ [W ⬝ I]) = on (S ⬝ a ⬝ b ⬝ c) r₀ ⬝ (W ⬝ I) := by
+            simp [List.foldl_append]
+          rw [e3] at h1; exact h1
+        have h0 := hj _ hOcc
+        cases hF : hK (on (a ⬝ c ⬝ (b ⬝ c)) r₀) with
+        | false => rfl
+        | true => rw [on_mono hK hK_app r₀ _ _ (acbc_S hK_app a b c) hF] at h0; cases h0
+
+/-- **Every block that writes the layer behind `x0` passes a tainted write** (any stored item, `E1` and `B1.3`
+included): if `J W` holds at the start and a head run reaches a term violating `J W` (such as the block target
+`G K V (W I) ⋯`), the run passes through a term `S a W I ⋯` with `K` in `a`. -/
+theorem must_break {W : Term} : ∀ {n : Nat} {t v : Term}, Hd n t v → J W t → ¬ J W v →
+    ∃ m w a r, m ≤ n ∧ Hd m t w ∧ w = on (S ⬝ a ⬝ W ⬝ I) r ∧ hK a = true := by
+  intro n t v h
+  induction h with
+  | refl => exact fun hj hv => (hv hj).elim
+  | step h1 h2 hrest ih =>
+    intro hj hv
+    rcases j_step_or_break h2 h1 hj with hj' | ⟨a, r, e, ha⟩
+    · obtain ⟨m, w, a, r, hm, hw, e, ha⟩ := ih hj' hv
+      exact ⟨m + 1, w, a, r, by omega, .step h1 h2 hw, e, ha⟩
+    · exact ⟨0, _, a, r, Nat.zero_le _, .refl _, e, ha⟩
+
+/-- The block target violates `J`: its node `(G ⬝ K ⬝ V) ⬝ (W ⬝ I)` has `K` in the function part. -/
+theorem target_not_j (G V W : Term) (L : List Term) : ¬ J W (on (G ⬝ K ⬝ V ⬝ (W ⬝ I)) L) := fun hj => by
+  have := hj (G ⬝ K ⬝ V) (Adjacency.occ_self_on _ L)
+  simp [hK_app, hK] at this
 
 end StoredMaterial

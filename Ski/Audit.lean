@@ -20586,6 +20586,9 @@ open Ski.Audit
   StoredMaterial.start_iv_j
   StoredMaterial.not_vt_b12
   StoredMaterial.no_b12_start
+  StoredMaterial.j_step_or_break
+  StoredMaterial.must_break
+  StoredMaterial.target_not_j
 
 /-- info: 'StoredMaterial.ivj_hd' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StoredMaterial.ivj_hd
@@ -20595,3 +20598,6 @@ open Ski.Audit
 
 /-- info: 'StoredMaterial.no_b12_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StoredMaterial.no_b12_start
+
+/-- info: 'StoredMaterial.must_break' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.must_break
