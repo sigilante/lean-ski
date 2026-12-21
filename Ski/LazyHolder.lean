@@ -1,36 +1,49 @@
 import Ski.LoopContract
-import Ski.Routing
+import Ski.TapeHead
 open Term HnfS
 
 /-!
-# No lazy holder on inert data
+# The lazy holder: a law on inert data, and what firing data allow
 
-Notes: `notes/UNIV-ROAD.md` (step 1, decisive test); `LoopContract.HoldC` is the holder contract.  The lazy holder
-is `y (nn u) R`: the base program `S S y` hands it to `R` without writing the store.  `u` and `R` are *inert* here:
-terms with head `K`, which never fire under the head runs `Hd` (every contracted term has head `S`).  Two such terms
-stand for two opaque atoms, and `I` is the visitor.
+Notes: `notes/UNIV-ROAD.md` (step 1, decisive test); `LoopContract.HoldC`, `HoldB`, `HoldW` are the holder
+contracts.  The lazy holder is `y (nn u) R`: the base program `S S y` hands it to `R` without writing the store
+(`lazy_write`, 4 steps).  *Inert* means: with head `K`.  Such terms never fire under the head runs `Hd` (every
+contracted term has head `S`), so `u` and `R` stand for opaque atoms here; the visitor is `I`.
 
 **Proved here.**
-* `only_S`: for pure `y`, a run of `y (nn u) R I` that brings the visitor `I` to the head has `y = S`.
+* `only_S`: for pure `y` and inert `u`, `R`, a run of `y (nn u) R I` that brings the visitor `I` to the head has
+  `y = S`.
 * `no_lazy_holder`: for pure `y` and inert `u`, `R`, the term `y (nn u) R` does not meet `HoldC k Y R`, for any
-  first side `Y` and any `k`.  For `y = S` the visitor comes to the head, but its second item is `u I (R I)`.
+  first side `Y` and any `k`.  For `y = S` the visitor comes to the head, but its second item is `u I (R I)`.  So no
+  pure `y` works for all `u` and `R` (`not_all`).
+* `no_lazy_holdB`: under the same hypotheses the weaker `HoldB` forces `y = S` and `u = R`.  That exception is real:
+  `lazy_same`, for every `R`.
+* On firing data `y = S` can meet the weak contract: `lazy_cv`, for `u = cv w` and every `R`.  Its first side is `R`,
+  the reader, and not a store.  At the `u = J C V` of the literal stores and the reader `rr q t u` of the loop,
+  `y = S` fails `HoldB` for all `C`, `V`, `q`, `t` and all step counts (`S_loop`).
+* One datum `d` in the place of `nn u`: `no_visitor` (variables, any reduct: for closed `t`, no reduct of `t d R X` has
+  `X` at the head) and `no_contact` (inert `d`, `R`, head runs).  With a whole opaque datum there is no contact at all;
+  the law above is about `nn u = S S u`, which does fire.
 * The method.  `Tch z t`: `t` ends in the inert `z`.  After the first contact every item from the first `Tch` item on
   ends in `z`, and their number does not go down; with three of them no later argument is consumed (`three`).
-* `PassiveLaw.passive`, `passive_d`: on variables (`Routing`), if a closed `t` on `d`, `R`, `X` comes to
-  `X A (R X) ⋯`, then `A` has no variable but `R` and `X`; so `d` is not in the first item.
 
 **What this is not.**
-* `u` and `R` are opaque.  In the loop `u = J C V` and `R = rr q t u`, which can fire: nothing here covers them.
-* The law is about `HoldC`, for this one form of holder.  `HoldC` is not necessary for a reload
-  (`LoopContract.other_not_holdC`), and `only_S` alone does not exclude a weaker contract at `y = S`.
-* The passive law treats the datum `d` as one variable, so it does not cover `nn u = S S u` at the head.
+* In the loop `u = J C V` and `R = rr q t u` can fire.  There only `y = S` is settled (`S_loop`); `y ≠ S` with firing
+  `u`, `R` is open.
+* `not_all` is about all `u` and `R`.  It does not say that no pure `y` works for all PURE `u` and `R`.
+* `no_lazy_holder` refutes `HoldC` at the visitor `I`, and `no_lazy_holdB` at `I` and `K`.  They do not refute a
+  contract asked only on pure visitors, or only on the visitors of the loop.
+* The holder contracts are sufficient for a reload, not necessary (`LoopContract.other_not_holdB`), so failing them
+  does not show that a holder does not reload.
 -/
 
 namespace LazyHolder
 open ParityReader ParityStack SteeredLoop S10
 open SameCopy (nn)
 open AddrStack (hdS_on)
-open LoopContract (HoldC)
+open LoopContract (HoldC HoldB HoldW Go go_of)
+open LastingPair (cv cv_picks)
+open ReLoop (rr)
 
 /-! ## Terms with inert parts, and what ends in an inert term -/
 
@@ -293,33 +306,174 @@ theorem no_lazy_holder {y u R : Term} (hy : PureS y) (hu : hdK u = true) (hR : h
   have : (R ⬝ I) = I := e.2.1.2.symm
   cases this
 
-end LazyHolder
+/-- So no pure `y` gives a holder for all `u` and `R`. -/
+theorem not_all {y : Term} (hy : PureS y) : ¬ ∀ u R, ∃ k Y, HoldC k Y R (y ⬝ nn u ⬝ R) := fun h =>
+  let ⟨k, Y, h⟩ := h K K
+  no_lazy_holder hy rfl rfl k Y h
 
-namespace PassiveLaw
+/-- The base program `S S y` hands `R` the lazy holder. -/
+theorem lazy_write (y u R : Term) : Go 4 (S ⬝ S ⬝ y ⬝ nn u ⬝ R) (R ⬝ (y ⬝ nn u ⬝ R)) := go_of ⟨[_], .of_runH rfl⟩
+
+/-! ## The weaker contract -/
+
+theorem on_snoc (l : List Term) (t x : Term) : on t (l ++ [x]) = on t l ⬝ x := by
+  simp only [on, List.foldl_append, List.foldl_cons, List.foldl_nil]
+theorem spine_append : ∀ (t : Term) (l : List Term), AddrStack.spine t l = AddrStack.spine t [] ++ l
+  | app f x, l => by
+    simp only [AddrStack.spine]
+    rw [spine_append f (x :: l), spine_append f [x], List.append_assoc]; rfl
+  | S, _ => rfl
+  | K, _ => rfl
+  | I, _ => rfl
+theorem same_or {u R X : Term} {r : List Term} (hx : R ⬝ X ≠ X) (h : on (R ⬝ X) r = u ⬝ X ⬝ (R ⬝ X)) :
+    u = R ∨ ∃ i, u = on (R ⬝ X) i := by
+  rcases List.eq_nil_or_concat r with rfl | ⟨r, b, rfl⟩
+  · exact absurd (Term.app.inj h).2.symm hx
+  · rw [List.concat_eq_append, on_snoc] at h
+    have h := (Term.app.inj h).1
+    rcases List.eq_nil_or_concat r with rfl | ⟨r, b, rfl⟩
+    · exact .inl (Term.app.inj h).1.symm
+    · rw [List.concat_eq_append, on_snoc] at h
+      exact .inr ⟨_, (Term.app.inj h).1.symm⟩
+/-- The items that `S (nn u) R` hands to a visitor that stops the run. -/
+theorem S_items {u R X A B : Term} {k : Nat} {l : List Term} (hX : hdS X = false) (sX : AddrStack.spine X [] = [])
+    (h : Hd k (S ⬝ nn u ⬝ R ⬝ X) (on (X ⬝ A ⬝ B) l)) : B = u ⬝ X ⬝ (R ⬝ X) := by
+  have h3 : Hd 3 (S ⬝ nn u ⬝ R ⬝ X) (on (X ⬝ (R ⬝ X) ⬝ (u ⬝ X ⬝ (R ⬝ X))) []) := .of_runH rfl
+  have e := congrArg (AddrStack.spine · []) (AddrStack.hd_uniq h (by rw [hdS_on]; exact hX) (by exact hX) h3)
+  simp only [AddrStack.spine_on] at e
+  simp only [AddrStack.spine] at e
+  rw [spine_append X, spine_append X (_ :: _), sX] at e
+  simp only [List.nil_append, List.append_nil, List.cons.injEq] at e
+  exact e.2.1
+
+/-- **On inert data the weaker contract forces `y = S` and `u = R`.** -/
+theorem no_lazy_holdB {y u R : Term} (hy : PureS y) (hu : hdK u = true) (hR : hdK R = true) {k i : Nat}
+    (h : HoldB k i R (y ⬝ nn u ⬝ R)) : y = S ∧ u = R := by
+  have hs : y = S := by
+    obtain ⟨A, B, l, h1, _⟩ := h I
+    exact only_S hy hu hR h1 (by rw [hdI_on]; rfl)
+  subst hs
+  have key : ∀ X, hdS X = false → AddrStack.spine X [] = [] → ∃ r, on (R ⬝ X) r = u ⬝ X ⬝ (R ⬝ X) := by
+    intro X hX sX
+    obtain ⟨A, B, l, h1, h2⟩ := h X
+    have eB := S_items hX sX h1
+    subst eB
+    obtain ⟨r', h4⟩ := h2 []
+    generalize e' : on (R ⬝ X) r' = v at h4
+    cases h4 with
+    | refl => exact ⟨r', e'⟩
+    | step _ s _ =>
+      have := hdK_of_hdS s
+      rw [show hdK (on (u ⬝ X ⬝ (R ⬝ X)) []) = hdK u from rfl, hu] at this; cases this
+  refine ⟨rfl, ?_⟩
+  obtain ⟨r1, e1⟩ := key I rfl rfl
+  obtain ⟨r2, e2⟩ := key K rfl rfl
+  rcases same_or (fun h => by cases h) e1 with h | ⟨i1, a1⟩
+  · exact h
+  rcases same_or (fun h => by cases h) e2 with h | ⟨i2, a2⟩
+  · exact h
+  have e := congrArg (AddrStack.spine · []) (a1.symm.trans a2)
+  simp only [AddrStack.spine_on] at e
+  simp only [AddrStack.spine] at e
+  rw [spine_append R, spine_append R (K :: _)] at e
+  cases List.append_cancel_left e
+/-- The exception `u = R` is real, for every `R`; the first side is `R` too. -/
+theorem lazy_same (R : Term) : HoldW 3 0 0 R R (S ⬝ nn R ⬝ R) :=
+  fun _ => ⟨_, _, [], .of_runH rfl, .refl _, fun _ => ⟨_ :: _, .refl _⟩⟩
+/-- **Firing data can give a weak lazy holder**: `u = cv w`.  Its first side is `R`, not a store. -/
+theorem lazy_cv (w R : Term) : HoldW 3 0 5 R R (S ⬝ nn (cv w) ⬝ R) :=
+  fun _ => ⟨_, _, [], .of_runH rfl, .refl _, fun r => cv_picks w _ _ r⟩
+
+/-- **`y = S` in the loop**: at the `u = J C V` of the literal stores and the loop's own reader it does not meet
+`HoldB`. -/
+theorem S_loop (C V q t : Term) (k i : Nat) :
+    ¬ HoldB k i (rr q t (J C ⬝ V)) (S ⬝ nn (J C ⬝ V) ⬝ rr q t (J C ⬝ V)) := by
+  intro h
+  obtain ⟨A, B, l, h1, h2⟩ := h I
+  have eB := S_items rfl rfl h1
+  subst eB
+  obtain ⟨r', h4⟩ := h2 []
+  generalize hR : rr q t (J C ⬝ V) = R at h4
+  have key : ∀ {v : Term}, (AddrStack.spine v []).head? ≠ some (S ⬝ (S ⬝ S)) → on (R ⬝ I) r' ≠ v := by
+    intro v hv e
+    rw [← e, AddrStack.spine_on, ← hR] at hv
+    exact hv rfl
+  generalize e' : on (R ⬝ I) r' = v at h4
+  cases h4 with
+  | refl => exact key (v := J C ⬝ V ⬝ I ⬝ (R ⬝ I)) (by simp [AddrStack.spine, J]) e'
+  | step s _ h5 =>
+    cases s
+    cases h5 with
+    | refl => exact key (v := S ⬝ S ⬝ C ⬝ I ⬝ (V ⬝ I) ⬝ (R ⬝ I)) (by simp [AddrStack.spine]) e'
+    | step s _ h6 =>
+      cases s
+      cases h6 with
+      | refl => exact key (v := S ⬝ I ⬝ (C ⬝ I) ⬝ (V ⬝ I) ⬝ (R ⬝ I)) (by simp [AddrStack.spine]) e'
+      | step s _ h7 =>
+        cases s
+        cases h7 with
+        | refl => exact key (v := I ⬝ (V ⬝ I) ⬝ (C ⬝ I ⬝ (V ⬝ I)) ⬝ (R ⬝ I)) (by simp [AddrStack.spine]) e'
+        | step _ s _ => cases s
+
+/-! ## One opaque datum: the visitor never comes to the head -/
+
+/-- On inert `d` and `R` no head run of `y d R I` brings the visitor to the head. -/
+theorem no_contact {y d R : Term} (hy : PureS y) (hd : hdK d = true) (hR : hdK R = true) (n : Nat) :
+    Dead n (y ⬝ d ⬝ R ⬝ I) := by
+  cases hy with
+  | S => cases n with
+    | zero => exact dead_zero rfl
+    | succ n => exact dead_S (l := []) (dead_K_on hd [I, R ⬝ I])
+  | @app f p hf hp =>
+    cases hf with
+    | @app f' x' hf' hx' =>
+      exact u_one hd hR n (.app (.app (.pure hf') (.pure hx')) (.pure hp)) ⟨_, _, _, rfl⟩ .base I []
+    | S =>
+      cases n with
+      | zero => exact dead_zero rfl
+      | succ n =>
+        refine dead_S (l := [I]) ?_
+        by_cases e : p = S ⬝ S
+        · subst e
+          cases n with
+          | zero => exact dead_zero rfl
+          | succ n =>
+            refine dead_S (p := S) (q := R) (x := d ⬝ R) (l := [I]) ?_
+            cases n with
+            | zero => exact dead_zero rfl
+            | succ n => exact dead_S (l := []) (dead_K (hdK_foldl [R, I, R ⬝ (d ⬝ R) ⬝ I] hd))
+        · exact after_R hR n (.pure hp) (.inert hd) e I []
+
+section Variables
 open PureSBasics.Open Routing
 
-theorem sub_foldl {s : VTerm} : ∀ (l : List VTerm) {h : VTerm}, Sub s h → Sub s (l.foldl VTerm.app h)
-  | [], _, hs => hs
-  | _ :: l, _, hs => sub_foldl l (.left _ hs)
+/-- Every variable one place up. -/
+def sh : VTerm → VTerm
+  | .S => .S
+  | .var n => .var (n + 1)
+  | .app f x => .app (sh f) (sh x)
+theorem sh_step {t u : VTerm} (h : VStep t u) : VStep (sh t) (sh u) := by
+  induction h with
+  | S f g x => exact .S _ _ _
+  | left x _ ih => exact .left _ ih
+  | right f _ ih => exact .right _ ih
+theorem sh_steps {t u : VTerm} (h : VSteps t u) : VSteps (sh t) (sh u) := by
+  induction h with
+  | refl => exact .refl _
+  | step h _ ih => exact .step (sh_step h) ih
+theorem lf0 : ∀ {t : VTerm}, vc t = true → FifthArg.lf (.x 3) (RoutingLaw.emb (sh t)) = false
+  | .S, _ => rfl
+  | .var _, h => by cases h
+  | .app f x, h => by
+    simp only [vc, Bool.and_eq_true] at h
+    simp only [sh, RoutingLaw.emb, FifthArg.lf, lf0 h.1, lf0 h.2, Bool.or_false]
+theorem hv_sh : ∀ t : VTerm, Horizon.hv (sh t) = (Horizon.hv t).map (· + 1)
+  | .S => rfl
+  | .var _ => rfl
+  | .app f _ => hv_sh f
+/-- **For closed `t` no reduct of `t d R X`, on variables, has `X` at the head** (`TapeHead.tape_never_head_any`). -/
+theorem no_visitor {t w : VTerm} (ht : vc t = true) (h : VSteps (vapps t [0, 1, 2]) w) : Horizon.hv w ≠ some 2 :=
+  fun e => TapeHead.tape_never_head_any (P := sh t) (lf0 ht) (sh_steps h) (by rw [hv_sh, e]; rfl)
+end Variables
 
-/-- If a closed `t` on `d = x0`, `R = x1`, `X = x2` comes to `X A (R X) ⋯`, every variable of `A` is `R` or `X`. -/
-theorem passive {t A : VTerm} {l : List VTerm} (ht : vc t = true)
-    (h : VSteps (vapps t [0, 1, 2]) (l.foldl VTerm.app (.app (.app (.var 2) A) (.app (.var 1) (.var 2)))))
-    {n : Nat} (hn : 0 < occ n A) : n = 1 ∨ n = 2 := by
-  have w := theorem_W ht h (sub_foldl l (.refl _)) rfl (.last _ A) hn
-  match n with
-  | 0 => exact absurd w (by decide)
-  | 1 => exact .inl rfl
-  | 2 => exact .inr rfl
-  | n + 3 =>
-    have e : occ (n + 3) (.app (.var 1) (.var 2)) = 0 := rfl
-    rw [e] at w; exact absurd w (Nat.lt_irrefl 0)
-
-/-- So `d` is not in `A`. -/
-theorem passive_d {t A : VTerm} {l : List VTerm} (ht : vc t = true)
-    (h : VSteps (vapps t [0, 1, 2]) (l.foldl VTerm.app (.app (.app (.var 2) A) (.app (.var 1) (.var 2))))) :
-    occ 0 A = 0 := by
-  match e : occ 0 A with
-  | 0 => rfl
-  | k + 1 => rcases passive ht h (n := 0) (by rw [e]; exact Nat.succ_pos k) with h | h <;> cases h
-end PassiveLaw
+end LazyHolder

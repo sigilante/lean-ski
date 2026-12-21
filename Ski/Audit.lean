@@ -20495,7 +20495,7 @@ open Ski.Audit
 /-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoLetter.ord_start
 
--- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour, by sufficient contracts. PairC, StoreC (exposes u by a predicate), HoldC, the weaker HoldB / HoldW, WriteC (a program writes a holder; asked at one u and R; the letter fm y is one). Closure: rh q t H for any HoldW holder, nw a case. reload_of_holdB: 122 + 5k + 2i steps. HoldC, HoldB not necessary (reload_other, other_not_holdB, for all step counts); ss_hold: a holder other than hl. visit, zero, round; pass names the reloaded store. round_lq, zero_lq: the statements of ReloadBase.round, zero.
+-- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour, by sufficient contracts. PairC, StoreC (exposes u by a predicate), HoldC, the weaker HoldB / HoldW, WriteC (a program writes a holder; asked at one u and R; the letter fm y is one). Closure: rh q t H for any HoldW holder, nw a case. reload_of_holdB: 122 + 5k + 2i steps. HoldC, HoldB not necessary (reload_other, other_not_holdB, for all step counts); ss_hold: a holder other than hl. visit, zero, round; pass names the reloaded store. round_lq, zero_lq, pass_lq: the statements of ReloadBase.round, ReloadBase.zero, ReloadRun.pass. two_passes: pass twice on literal stores. endless_of_chain: conditional, no instance known.
 #audit_clean
   LoopContract.Go
   LoopContract.Go.trans
@@ -20518,6 +20518,7 @@ open Ski.Audit
   LoopContract.nw_rh
   LoopContract.hl_hold
   LoopContract.ss_hold
+  LoopContract.ss_wrap
   LoopContract.nn_go
   LoopContract.hl_holdW
   LoopContract.fm_write
@@ -20551,15 +20552,18 @@ open Ski.Audit
   LoopContract.chain_mus
   LoopContract.front
   LoopContract.pass
+  LoopContract.two_passes
+  LoopContract.endless_of_chain
   LoopContract.lq_pairC
   LoopContract.round_lq
   LoopContract.zero_lq
+  LoopContract.pass_lq
   LoopContract.PairC.mk
   LoopContract.PairC.go
   LoopContract.PairC.first
   LoopContract.PairC.second
 
--- LazyHolder: for pure y and inert (K-headed) u, R, the lazy holder y (nn u) R does not meet HoldC k Y R, for any Y and k (no_lazy_holder); only y = S brings the visitor to the head (only_S). PassiveLaw: on variables d, R, X, a closed t that comes to X A (R X) ⋯ has only R and X in A. The u and R of the loop can fire and are not covered.
+-- LazyHolder: the lazy holder y (nn u) R (y pure). On inert (K-headed) u, R: only y = S brings the visitor to the head (only_S); HoldC fails for every Y, k (no_lazy_holder, not_all); HoldB forces y = S and u = R (no_lazy_holdB, lazy_same). On firing data: lazy_cv (u = cv w meets HoldW, first side R), S_loop (at the loop u = J C V and reader, y = S fails HoldB). no_visitor, no_contact: with one opaque datum d for nn u the visitor never comes to the head. Open: y ≠ S with firing u, R.
 #audit_clean
   LazyHolder.hdI
   LazyHolder.hdI_on
@@ -20594,9 +20598,23 @@ open Ski.Audit
   LazyHolder.nn_dead
   LazyHolder.only_S
   LazyHolder.no_lazy_holder
-  PassiveLaw.sub_foldl
-  PassiveLaw.passive
-  PassiveLaw.passive_d
+  LazyHolder.not_all
+  LazyHolder.lazy_write
+  LazyHolder.on_snoc
+  LazyHolder.spine_append
+  LazyHolder.same_or
+  LazyHolder.S_items
+  LazyHolder.no_lazy_holdB
+  LazyHolder.lazy_same
+  LazyHolder.lazy_cv
+  LazyHolder.S_loop
+  LazyHolder.no_contact
+  LazyHolder.sh
+  LazyHolder.sh_step
+  LazyHolder.sh_steps
+  LazyHolder.lf0
+  LazyHolder.hv_sh
+  LazyHolder.no_visitor
   LazyHolder.Ok.S
   LazyHolder.Ok.inert
   LazyHolder.Ok.app

@@ -1,4 +1,4 @@
-import Ski.ReloadBase
+import Ski.ReloadRun
 open Term HnfS
 
 /-!
@@ -29,22 +29,27 @@ to be necessary.
   `reload_of_hold` is the case `HoldC`, `reload_lit` the 147 steps of `ReloadBase.reload`.
 * Neither `HoldC` nor `HoldB` is necessary for the reload: the holder `hl Y (S S R)` of `ReLoop.reload` reloads
   in 162 steps and meets neither, for any step counts (`reload_other`, `other_not_holdB`, `other_not_holdC`).
-* `HoldC` has holders other than `hl Y R`: `ss_hold`, `S (S S) (S (T3 Y)) R` with `k = 8`.
-* `zero`: one visit to a store whose program meets `WriteC` at the actual reader `rr q t u`, for the `u` that the
-  store can produce; `Y`, `H` and the step counts may depend on `u` and on the reader.  `round` is its case
-  `F = fm y`, with no other treatment of the letter.
+* `HoldC` has holders that are not literally `hl Y R`: `ss_hold`, `S (S S) (S (T3 Y)) R` with `k = 8`.  It is a wrapped
+  `hl Y R`: on `X` it comes to `hl Y R X ⋯` in 3 steps (`ss_wrap`).
+* `visit`: one visit to a store whose program meets `WriteC` at the actual reader `rr q t u`, for the `u` that the
+  store can produce.  `zero` (a reload, by a program `C`) and `round` (a decrement, by the letter `fm y`) are both
+  cases of it.  In `zero` the first side `Yf u R`, the holder and the step counts may depend on `u` and on the reader;
+  in every literal instance here `Yf` is constant.
 * `pass`: `m` rounds and a reload on a store chain `Chain C U m Y`, for all `m`.  It names the reloaded store,
-  so that passes can be chained when that store is again the start of a chain.
-* Corollaries: `lq_pairC`, and `round_lq`, `zero_lq`: exactly the statements of `ReloadBase.round`,
-  `ReloadBase.zero`; `chain_mus` (the literal stacks `mus (ba e C) m` are chains).
+  so that passes can be chained when that store is again the start of a chain.  `two_passes`: this happens twice for literal
+  stores with nested base programs.  `endless_of_chain`: if it happens at EVERY reload by one program, there are runs
+  of every length; that hypothesis is the missing component (UNIV-ROAD step 2) and no instance is known.
+* Corollaries: `lq_pairC`, and `round_lq`, `zero_lq`, `pass_lq`: exactly the statements of `ReloadBase.round`,
+  `ReloadBase.zero` and `ReloadRun.pass`; `chain_mus` (the literal stacks `mus (ba e C) m` are chains).
 
 **What this is not.**
 * Some literal pieces remain: the code `nn u` and the shape `V (nn u) (F (nn u) (V (nn u)))` in `StoreC`; the
   term `R` in the holder contracts, where `R X` is an item in `HoldC` and the literal end of a run in `HoldB`;
   the visitors `rd o`, `vk qf o`, `cv w` and the sides `y V`, `Z (cv w)` in `PairC`; the reader `rr q t u`.
-* `pass` gives only the end of the run and that a step count exists; the count is not computed.
-* No lazy holder is built (see `LazyHolder` for a law about them on inert `u` and `R`).
-* No fixed point, no endless run, nothing about universality.
+* `pass` gives only the end of the run and that a step count exists; the count is not computed (it is
+  in `pass_lq`, for literal stores).
+* No lazy holder that keeps a store is built (`LazyHolder`: a law on inert `u`, `R`, and what firing `u` allows).
+* No fixed point, no endless run (only the conditional `endless_of_chain`), nothing about universality.
 -/
 
 namespace LoopContract
@@ -61,6 +66,7 @@ open LastingPair (cv cv_picks)
 open ReusedLoop (cl zv qf rd oo call holder nw again)
 open ReLoop (rr)
 open ReloadBase (cb cb_rule rq Lq gq fq)
+open ReloadRun (ps)
 
 /-! ## Runs whatever follows -/
 
@@ -127,8 +133,9 @@ theorem nw_rh (q t y u : Term) : nw q t y u = rh q t (hl y (nn u ⬝ rr q t u)) 
 /-! ## The literal objects meet the contracts -/
 
 theorem hl_hold (Y R : Term) : HoldC 5 Y R (hl Y R) := fun _ => ⟨[_], .of_runH rfl⟩
-/-- A holder that is not `hl Y R`. -/
+/-- A holder that is not literally `hl Y R`; it is a wrapped `hl Y R` (`ss_wrap`). -/
 theorem ss_hold (Y R : Term) : HoldC 8 Y R (S ⬝ (S ⬝ S) ⬝ (S ⬝ (T3 ⬝ Y)) ⬝ R) := fun _ => ⟨[_, _], .of_runH rfl⟩
+theorem ss_wrap (Y R X : Term) : Go 3 (S ⬝ (S ⬝ S) ⬝ (S ⬝ (T3 ⬝ Y)) ⬝ R ⬝ X) (hl Y R ⬝ X) := go_of ⟨[_], .of_runH rfl⟩
 theorem nn_go (u R X : Term) : Go 2 (nn u ⬝ R ⬝ X) (R ⬝ X) := go_of ⟨[_], .of_runH rfl⟩
 /-- The holder of a letter: its second side is `nn u R`, which comes to `R`. -/
 theorem hl_holdW (y u R : Term) : HoldW 5 0 2 y R (hl y (nn u ⬝ R)) := fun X =>
@@ -322,7 +329,8 @@ theorem front (D V : Term) (r : List Term) : Hd 1 (on (S ⬝ cl ⬝ D ⬝ V) r) 
 /-- **A pass**: with the program `cl` in front of the second store `D`, the `m` letters of a chain are taken
 off one by one and then the program `C` reloads, for all `m`.  The first side of the new pair is the reloaded
 store `Yf u R`, for the last reader `R = rr q₀ t₀ u`; if that store is a chain again, `pass` applies again.  Only
-the end of the run is stated, and that a step count `N` exists. -/
+the end of the run is stated, and that a step count `N` exists.  The end is `S cl D` on the visitor; one more step
+(`front`) is the next call of `cl`. -/
 theorem pass {C D : Term} {U : Term → Term → Prop} {Yf h : Term → Term → Term}
     (hC : ∀ q t u, U (vk qf (oo q t)) u →
       ∃ k j a i, WriteC C u (rr q t u) k j a i (Yf u (rr q t u)) (h u (rr q t u))) :
@@ -341,6 +349,34 @@ theorem pass {C D : Term} {U : Term → Term → Prop} {Yf h : Term → Term →
     obtain ⟨hp, r₁, h1⟩ := hv hw
     obtain ⟨q₀, t₀, u', g', f', s', N, r', hu', hp', h2⟩ := pass hC m hc' hp _ r₁
     exact ⟨q₀, t₀, u', g', f', s', _, r', hu', hp', (h1.trans (front D _ r₁)).trans h2⟩
+
+/-- **Two passes from literal parts**: the first pass reloads the store written in the outer base program, and
+the second pass reads that store and reloads `Y`.  So the hypotheses of `pass` are met twice in one run. -/
+theorem two_passes (e D Y : Term) (m m' : Nat) {q : Term} {g f s : Nat}
+    (hq : PairC (S ⬝ cl ⬝ D) g f s (mus (ba e (cb (mus (ba e (cb Y)) m'))) m) q) (t : Term) (r : List Term) :
+    ∃ q₁ N r', (∃ g f s, PairC (S ⬝ cl ⬝ D) g f s Y q₁) ∧
+      Hd N (on (cl ⬝ zv q ⬝ t) r) (on (S ⬝ cl ⬝ D ⬝ zv q₁) r') := by
+  obtain ⟨_, _, _, _, _, _, _, r₁, _, hp, h1⟩ := pass (D := D) (Yf := fun _ _ => mus (ba e (cb Y)) m')
+    (h := fun _ R => hl _ R) (fun _ _ u _ => ⟨_, _, _, _, (cb_base _).write u _⟩) m (chain_mus e _ m) hq t r
+  obtain ⟨_, _, _, _, _, _, _, r₂, _, hp', h2⟩ := pass (D := D) (Yf := fun _ _ => Y) (h := fun _ R => hl _ R)
+    (fun _ _ u _ => ⟨_, _, _, _, (cb_base _).write u _⟩) m' (chain_mus e (cb Y) m') hp _ r₁
+  exact ⟨_, _, r₂, ⟨_, _, _, hp'⟩, (h1.trans (front D _ r₁)).trans h2⟩
+
+/-- **Conditional endless run**: if every store that the program `C` reloads is again a chain over `C` (`hY`), the
+run from a call of `cl` has runs of every length.  `hY` is exactly the missing component (UNIV-ROAD step 2): no
+program `C` that meets `hC` and `hY` is known, and `two_passes` is not one, since its two programs differ. -/
+theorem endless_of_chain {C D : Term} {U : Term → Term → Prop} {Yf h : Term → Term → Term}
+    (hC : ∀ q t u, U (vk qf (oo q t)) u →
+      ∃ k j a i, WriteC C u (rr q t u) k j a i (Yf u (rr q t u)) (h u (rr q t u)))
+    (hY : ∀ q t u, U (vk qf (oo q t)) u → ∃ m, Chain C U m (Yf u (rr q t u))) :
+    ∀ (n : Nat) {m : Nat} {Y q : Term} {g f s : Nat}, Chain C U m Y → PairC (S ⬝ cl ⬝ D) g f s Y q → ∀ t r,
+    ∃ N s', n ≤ N ∧ Hd N (on (cl ⬝ zv q ⬝ t) r) s'
+  | 0, _, _, _, _, _, _, _, _, _, _ => ⟨0, _, Nat.le_refl _, .refl _⟩
+  | n + 1, _, _, _, _, _, _, hc, hq, t, r => by
+    obtain ⟨_, _, _, _, _, _, _, r₁, hu, hp, h1⟩ := pass (D := D) hC _ hc hq t r
+    obtain ⟨_, hc'⟩ := hY _ _ _ hu
+    obtain ⟨_, s', hN, h2⟩ := endless_of_chain hC hY n hc' hp _ r₁
+    exact ⟨_, s', by omega, (h1.trans (front D _ r₁)).trans h2⟩
 
 /-! ## Corollaries: the literal loop of `ReloadBase` -/
 
@@ -372,5 +408,18 @@ theorem zero_lq {Z e Y q : Term} {c : Nat} {b : Bool} (h : Lq Z c b (ba e (cb Y)
     (a := fun _ _ => 0) (i := fun _ _ => 0) (Yf := fun _ _ => Y) (h := fun _ R => hl Y R) (lq_pairC h) (base_store e (cb Y)) t
     (fun u _ => (cb_base Y).write u _) r
   exact ⟨_, r', .re t u Y h, h1.cast (by omega)⟩
+
+/-- `ReloadRun.pass`, through the contracts: the count `ps c b m`, the pair in `Lq`, the end at the call of `cl`. -/
+theorem pass_lq (e D Y : Term) : ∀ (m c : Nat) (b : Bool) {q : Term}, Lq (S ⬝ cl ⬝ D) c b (mus (ba e (cb Y)) m) q →
+    ∀ t r, ∃ q' t' r', Lq (S ⬝ cl ⬝ D) (c + 78 * m + 76) false Y q' ∧
+      Hd (ps c b m) (on (cl ⬝ zv q ⬝ t) r) (on (cl ⬝ zv q' ⬝ t') r')
+  | 0, _, _, _, h, t, r => by
+    obtain ⟨q', r₁, hq, h1⟩ := zero_lq h t r
+    exact ⟨q', _, r₁, hq, (h1.trans (front D _ r₁)).cast (by simp only [ps]; omega)⟩
+  | m + 1, c, _, _, h, t, r => by
+    obtain ⟨_, r₁, hq, h1⟩ := round_lq (nu_mus (ba e (cb Y)) m).ln h t r
+    obtain ⟨q', t', r', hq', h2⟩ := pass_lq e D Y m (c + 78) false hq _ r₁
+    exact ⟨q', t', r', by rw [show c + 78 * (m + 1) + 76 = c + 78 + 78 * m + 76 by omega]; exact hq',
+      ((h1.trans (front D _ r₁)).trans h2).cast (by simp only [ps]; omega)⟩
 
 end LoopContract
