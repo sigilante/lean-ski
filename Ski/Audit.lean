@@ -631,6 +631,10 @@ import Ski.TrapModelAll
 import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
+import Ski.B1Spec
+import Ski.LayerShape
+import Ski.TowerFreeze
+import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
@@ -20496,6 +20500,111 @@ open Ski.Audit
 /-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoLetter.ord_start
 
+-- B1Spec (2026-12-21): interface of a genuinely coupled, doubling certificate (blueprint B1); no instance built
+#audit_clean
+  B1Spec.B1
+  B1Spec.ph_all
+  B1Spec.genuine
+  B1Spec.not_degree1
+  B1Spec.visible
+  B1Spec.not_conserve
+
+/-- info: 'B1Spec.genuine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms B1Spec.genuine
+
+/-- info: 'B1Spec.not_degree1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms B1Spec.not_degree1
+
+-- LayerShape (2026-12-21): law P (no closed argument behind a function part holding the marked variable) is kept by head runs; written one-hole layers are right-spine
+#audit_clean
+  LayerShape.hI
+  LayerShape.hI_app
+  LayerShape.noI_of_closed
+  LayerShape.P
+  LayerShape.hI_on_mono
+  LayerShape.p_step
+  LayerShape.p_hd
+  LayerShape.OneHole
+  LayerShape.RightSpine
+  LayerShape.oneHole_hI
+  LayerShape.p_sub
+  LayerShape.right_spine
+  LayerShape.layer_right_spine
+
+/-- info: 'LayerShape.p_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LayerShape.p_hd
+
+/-- info: 'LayerShape.layer_right_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LayerShape.layer_right_spine
+
+-- TowerFreeze (2026-12-21): behind a non-tower guard the marked argument is never consumed; blueprint B1.1 block impossible
+#audit_clean
+  TowerFreeze.tower
+  TowerFreeze.IsTower
+  TowerFreeze.Anch
+  TowerFreeze.anch_not_tower
+  TowerFreeze.NoI
+  TowerFreeze.Inv
+  TowerFreeze.hI_args
+  TowerFreeze.args_xsg
+  TowerFreeze.tower_of_args
+  TowerFreeze.tower_of_args1
+  TowerFreeze.inv_step
+  TowerFreeze.freeze
+  TowerFreeze.M
+  TowerFreeze.A11
+  TowerFreeze.a11_no_tower
+  TowerFreeze.b11_freeze
+  TowerFreeze.no_b11
+  TowerFreeze.b11_router
+  TowerFreeze.no_b11_from_start
+  TowerFreeze.no_b11_all
+
+/-- info: 'TowerFreeze.freeze' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.freeze
+
+/-- info: 'TowerFreeze.no_b11_from_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.no_b11_from_start
+
+/-- info: 'TowerFreeze.no_b11_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.no_b11_all
+
+-- StoredMaterial (2026-12-21): closed material behind variables is built from the stored item; blueprint B1.2 dies
+#audit_clean
+  StoredMaterial.VT
+  StoredMaterial.IV
+  StoredMaterial.hK
+  StoredMaterial.J
+  StoredMaterial.tb_app
+  StoredMaterial.hK_app
+  StoredMaterial.on_mono
+  StoredMaterial.acbc_S
+  StoredMaterial.hK_le_tb
+  StoredMaterial.iv_step
+  StoredMaterial.j_step
+  StoredMaterial.ivj_hd
+  StoredMaterial.no_b12
+  StoredMaterial.closed_node
+  StoredMaterial.closed_arg
+  StoredMaterial.start_iv_j
+  StoredMaterial.not_vt_b12
+  StoredMaterial.no_b12_start
+  StoredMaterial.j_step_or_break
+  StoredMaterial.must_break
+  StoredMaterial.target_not_j
+  StoredMaterial.break_from_start
+
+/-- info: 'StoredMaterial.ivj_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.ivj_hd
+
+/-- info: 'StoredMaterial.no_b12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.no_b12
+
+/-- info: 'StoredMaterial.no_b12_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.no_b12_start
+
+/-- info: 'StoredMaterial.must_break' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.must_break
 -- NoSelfRebuild (2026-12-20): S46 Question 7 answered NO from S34's descent invariant (NoQuine.run) and Waldmann
 #audit_clean
   NoSelfRebuild.occ_of_sub
