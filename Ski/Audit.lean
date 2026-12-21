@@ -633,6 +633,7 @@ import Ski.ConstClock
 import Ski.RTail
 import Ski.B1Spec
 import Ski.LayerShape
+import Ski.TowerFreeze
 
 /-!
 # The audit manifest — build-enforced
@@ -20531,3 +20532,31 @@ open Ski.Audit
 
 /-- info: 'LayerShape.layer_right_spine' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms LayerShape.layer_right_spine
+
+-- TowerFreeze (2026-12-21): behind a non-tower guard the marked argument is never consumed; blueprint B1.1 block impossible
+#audit_clean
+  TowerFreeze.tower
+  TowerFreeze.IsTower
+  TowerFreeze.Anch
+  TowerFreeze.anch_not_tower
+  TowerFreeze.NoI
+  TowerFreeze.Inv
+  TowerFreeze.hI_args
+  TowerFreeze.args_xsg
+  TowerFreeze.tower_of_args
+  TowerFreeze.tower_of_args1
+  TowerFreeze.inv_step
+  TowerFreeze.freeze
+  TowerFreeze.M
+  TowerFreeze.A11
+  TowerFreeze.a11_no_tower
+  TowerFreeze.b11_freeze
+  TowerFreeze.no_b11
+  TowerFreeze.b11_router
+  TowerFreeze.no_b11_from_start
+
+/-- info: 'TowerFreeze.freeze' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.freeze
+
+/-- info: 'TowerFreeze.no_b11_from_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.no_b11_from_start
