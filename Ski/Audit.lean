@@ -20494,43 +20494,58 @@ open Ski.Audit
 /-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoLetter.ord_start
 
--- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour. Contracts PairC (go/first/second), StoreC (letter fm y or base program C), HoldC (H X → X (Y X) (R X) ⋯), BaseC; closure under hl, nw and rh q t H for any contract holder; reload_of_hold (122 + 5k steps, five holder calls); round, zero, pass from contracts only; Lq pairs meet PairC; round_lq, zero_lq re-derive ReloadBase.round/zero. No lazy holder built.
+-- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour, by sufficient contracts. PairC, StoreC (exposes u by a predicate), HoldC, the weaker HoldB / HoldW, WriteC (a program writes a holder; asked at one u and R; the letter fm y is one). Closure: rh q t H for any HoldW holder, nw a case. reload_of_holdB: 122 + 5k + 2i steps. HoldC, HoldB not necessary (reload_other, other_not_holdB, for all step counts); ss_hold: a holder other than hl. visit, zero, round; pass names the reloaded store. round_lq, zero_lq: the statements of ReloadBase.round, zero.
 #audit_clean
+  LoopContract.Go
+  LoopContract.Go.trans
+  LoopContract.Go.refl
+  LoopContract.Go.cast
+  LoopContract.Go.two
+  LoopContract.go_of
   LoopContract.PairC
-  LoopContract.PairC.mk
-  LoopContract.PairC.go
-  LoopContract.PairC.first
-  LoopContract.PairC.second
   LoopContract.StoreC
   LoopContract.HoldC
+  LoopContract.HoldB
+  LoopContract.HoldW
+  LoopContract.HoldW.b
+  LoopContract.HoldC.w
+  LoopContract.WriteC
   LoopContract.BaseC
+  LoopContract.BaseC.write
   LoopContract.rh
   LoopContract.rq_rh
+  LoopContract.nw_rh
   LoopContract.hl_hold
+  LoopContract.ss_hold
+  LoopContract.nn_go
+  LoopContract.hl_holdW
+  LoopContract.fm_write
+  LoopContract.cb_base
+  LoopContract.LetU
   LoopContract.letter_store
   LoopContract.base_store
-  LoopContract.cb_base
   LoopContract.rd_go
-  LoopContract.HoldC.pair
+  LoopContract.HoldW.pair
   LoopContract.PairC.hl
-  LoopContract.PairC.nw
   LoopContract.rh_shell
   LoopContract.rr_holder
   LoopContract.PairC.rh
+  LoopContract.PairC.nw
   LoopContract.rl_0
   LoopContract.rl_1
   LoopContract.rl_2
   LoopContract.rl_3
   LoopContract.rl_4
-  LoopContract.Go
-  LoopContract.Go.trans
-  LoopContract.go_of
-  LoopContract.go_of2
+  LoopContract.reload_of_holdB
   LoopContract.reload_of_hold
   LoopContract.reload_lit
+  LoopContract.reload_other
+  LoopContract.other_not_holdB
+  LoopContract.other_not_holdC
   LoopContract.PairC.down
-  LoopContract.round
+  LoopContract.visit
   LoopContract.zero
+  LoopContract.round
   LoopContract.Chain
   LoopContract.chain_mus
   LoopContract.front
@@ -20538,3 +20553,7 @@ open Ski.Audit
   LoopContract.lq_pairC
   LoopContract.round_lq
   LoopContract.zero_lq
+  LoopContract.PairC.mk
+  LoopContract.PairC.go
+  LoopContract.PairC.first
+  LoopContract.PairC.second
