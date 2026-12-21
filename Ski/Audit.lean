@@ -631,6 +631,7 @@ import Ski.TrapModelAll
 import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
+import Ski.B1Spec
 
 /-!
 # The audit manifest — build-enforced
@@ -20492,3 +20493,16 @@ open Ski.Audit
 
 /-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoLetter.ord_start
+
+-- B1Spec (2026-12-21): interface of a genuinely coupled, doubling certificate (blueprint B1); no instance built
+#audit_clean
+  B1Spec.B1
+  B1Spec.ph_all
+  B1Spec.genuine
+  B1Spec.not_degree1
+
+/-- info: 'B1Spec.genuine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms B1Spec.genuine
+
+/-- info: 'B1Spec.not_degree1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms B1Spec.not_degree1
