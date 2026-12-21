@@ -1,4 +1,4 @@
-import Ski.OrbitImage
+import Ski.Conserve
 open Term
 
 /-!
@@ -14,11 +14,15 @@ accumulator; the frame copies the accumulator into both slots.  This module stat
 PROVED (from `OrbitImage.Genuine.genuineCoupledAt_iff` and `KCert.not_degree1_of_self`):
 * `genuine`: a checked certificate meeting `B1` is `GenuineCoupled` (phase `0`, slot `1`).
 * `not_degree1`: if moreover the accumulator starts with at least one layer, its value is not of degree one in
-  rounds (it at least doubles each round).
+  rounds (the proof, through `not_degree1_of_self`, shows it at least doubles; the theorem states only `¬ Degree1`).
+* `visible`, `not_conserve`: a B1 certificate is `Visible` and does not conserve layers (`Conserve.Conserve`).
+* `ctx_eq`, `base_eq` are also forced by `check` (the frame clause at slot 0 with `src 0 = 1`); kept for convenience.
 
 WHAT THIS IS NOT.  No certificate meeting `B1` is built here, and none is known; whether one exists is the open
-goal (components K1 block, K2 frame, K3 transient in the notes).  A checked B1 certificate would be `Visible` and
-would refute the open conjecture that every checked visible `KCert` conserves layers (S43, Goal J).  The proved
+goal (components K1 block, K2 frame, K3 transient in the notes).  `B1` constrains certificate DATA only: it says
+nothing about the template shape (the notes use `top = G x0 x1 x2`, `G` closed) and nothing about purity (`Tm` and
+`check` admit `K`, `I`); "on a pure-S term" is a separate requirement.  By `visible` and `not_conserve`, a checked B1
+certificate would refute the open conjecture that every checked visible `KCert` conserves layers (S43, Goal J).  The proved
 conservation laws that assume a driver-headed template (BlockShape, GainTwin, HeadSy, LawTwo, BadWindow,
 CBlockLaw2) do not apply to B1 when its template is not driver-headed (Wizard review, 2026-12-21).  Nothing about
 universality.
@@ -56,7 +60,7 @@ theorem genuine {c : KCert} {t : Term} (h : B1 c) (hc : check c t = true) : Genu
   refine ⟨by decide, ?_, h.occ1, h.ctx_eq ▸ h.nondeg, h.occ0, h.nondeg⟩
   rw [h.wr1, h.rd1]; decide
 
-/-- **A checked B1 certificate is not of degree one**: the accumulator at least doubles each round. -/
+/-- **A checked B1 certificate is not of degree one** (the accumulator slot). -/
 theorem not_degree1 {c : KCert} {t : Term} (h : B1 c) (hc : check c t = true) (h0 : 1 ≤ c.nAt 0 1) :
     ¬ Degree1 (fun r => c.nAt r 1) := by
   have hk : 1 < c.k := by simp only [KCert.k, h.two]; decide
@@ -65,5 +69,21 @@ theorem not_degree1 {c : KCert} {t : Term} (h : B1 c) (hc : check c t = true) (h
   · intro r; rw [ph_all h r, h.src1]
   · intro r; rw [ph_all h (r + 1), h.drv, ph_all h r, h.src0]
   · intro r; simp only [KCert.wgt, ph_all h (r + 1), h.wr1, h.rd1]; decide
+
+/-- A B1 certificate is `Visible`: both slots occur in the (only) template and have a non-degenerate context. -/
+theorem visible {c : KCert} (h : B1 c) : c.Visible := by
+  intro i j hj
+  have hj2 : j < 2 := by simpa only [KCert.k, h.two] using hj
+  rw [ph_all h i]
+  rcases (show j = 0 ∨ j = 1 by omega) with rfl | rfl
+  · exact ⟨h.occ0, h.nondeg⟩
+  · exact ⟨h.occ1, h.ctx_eq ▸ h.nondeg⟩
+
+/-- A B1 certificate does not conserve layers: its block writes one more layer of slot `1` than it reads. -/
+theorem not_conserve {c : KCert} (h : B1 c) : ¬ Conserve.Conserve c := fun hc => by
+  have hk : 1 < c.k := by simp only [KCert.k, h.two]; decide
+  have e := hc 0 1 hk (by rw [h.drv]; decide)
+  rw [h.wr1, h.rd1] at e
+  exact absurd e (by decide)
 
 end B1Spec

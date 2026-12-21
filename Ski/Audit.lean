@@ -20501,6 +20501,8 @@ open Ski.Audit
   B1Spec.ph_all
   B1Spec.genuine
   B1Spec.not_degree1
+  B1Spec.visible
+  B1Spec.not_conserve
 
 /-- info: 'B1Spec.genuine' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms B1Spec.genuine

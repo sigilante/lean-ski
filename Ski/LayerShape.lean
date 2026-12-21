@@ -12,15 +12,19 @@ SETTING.  Head runs `Hd` of terms over `S`, `K`, `I`, no rule for `K` or `I`.  T
 neither `K` nor `I` (`Taint.tb t = false`).
 
 PROVED.
-* `P t` (law P): `t` has no subterm `F ⬝ C` with `I` in `F` and `C` closed.
+* `P t` (law P): `t` has no subterm `F ⬝ C` with `I` anywhere in `F` and `C` closed (only `S` leaves: no `K`, no
+  `I`) — no subterm containing the marked variable is applied to a variable-free argument.
 * `p_step`, `p_hd`: every head step, hence every head run, keeps `P`.  (New nodes `a c`, `b c`, `(a c)(b c)` and the
   context nodes `((a c)(b c)) r₁ ⋯ r_j` each have a partner `(S a b) c` or `(S a b c r₁ ⋯ r_{j-1}) r_j` in the old
   term with at least the same variables in the function part and the same closed argument.)
 * `right_spine`: a one-hole context `D` (`OneHole`: the hole `I`, every other leaf closed) with `P D` is RIGHT-SPINE
   (`RightSpine`: `D = W₁ ⬝ (W₂ ⬝ ⋯ (W_k ⬝ I))` with closed `Wᵢ`).
 * `layer_right_spine`: so in a head run from a start with `P`, every one-hole context that occurs is right-spine.
-  For blueprint B1: if the block start satisfies `P` (the accumulator never followed by a closed item), the layer
-  `D[x1]` the block writes is right-spine; left-move layers such as `(V x1) V` are never written.
+  For blueprint B1 (by hand, not formalized here): instantiate the block's open run with `x1 := I`, `x0, x2 := K`
+  (`StallLaw.lift`), under the hypotheses that the template, the contexts, `zn` and `push` contain no literal `I` or
+  `K` and that the shared context has no other leaves than `S` and its hole.  Then the block start `G ⬝ D[K] ⬝ I ⬝ K`
+  satisfies `P`, so the layer `D[x1]` the block writes is right-spine; left-move layers such as `(V x1) V` with `V`
+  closed never occur as subterms of any reachable state.
 
 WHAT THIS IS NOT.  It does not exclude B1: right-spine contexts `W ⬝ [·]` remain (and are peelable when `W = S c d`).
 Starts that violate `P` (a closed item to the right of `x1` in the template) are not covered.  Contexts that copy
