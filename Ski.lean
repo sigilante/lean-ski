@@ -471,6 +471,7 @@ import Ski.RTail
 import Ski.B1Spec
 import Ski.LayerShape
 import Ski.TowerFreeze
+import Ski.StoredMaterial
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec

@@ -634,6 +634,7 @@ import Ski.RTail
 import Ski.B1Spec
 import Ski.LayerShape
 import Ski.TowerFreeze
+import Ski.StoredMaterial
 
 /-!
 # The audit manifest — build-enforced
@@ -20564,3 +20565,29 @@ open Ski.Audit
 
 /-- info: 'TowerFreeze.no_b11_all' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TowerFreeze.no_b11_all
+
+-- StoredMaterial (2026-12-21): closed material behind variables is built from the stored item; blueprint B1.2 dies
+#audit_clean
+  StoredMaterial.VT
+  StoredMaterial.IV
+  StoredMaterial.hK
+  StoredMaterial.J
+  StoredMaterial.tb_app
+  StoredMaterial.hK_app
+  StoredMaterial.on_mono
+  StoredMaterial.acbc_S
+  StoredMaterial.hK_le_tb
+  StoredMaterial.iv_step
+  StoredMaterial.j_step
+  StoredMaterial.ivj_hd
+  StoredMaterial.no_b12
+  StoredMaterial.closed_node
+  StoredMaterial.closed_arg
+  StoredMaterial.start_iv_j
+  StoredMaterial.not_vt_b12
+
+/-- info: 'StoredMaterial.ivj_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.ivj_hd
+
+/-- info: 'StoredMaterial.no_b12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.no_b12
