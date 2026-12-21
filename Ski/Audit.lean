@@ -632,6 +632,7 @@ import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
 import Ski.B1Spec
+import Ski.LayerShape
 
 /-!
 # The audit manifest — build-enforced
@@ -20506,3 +20507,25 @@ open Ski.Audit
 
 /-- info: 'B1Spec.not_degree1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms B1Spec.not_degree1
+
+-- LayerShape (2026-12-21): law P (no closed argument behind a function part holding the marked variable) is kept by head runs; written one-hole layers are right-spine
+#audit_clean
+  LayerShape.hI
+  LayerShape.hI_app
+  LayerShape.noI_of_closed
+  LayerShape.P
+  LayerShape.hI_on_mono
+  LayerShape.p_step
+  LayerShape.p_hd
+  LayerShape.OneHole
+  LayerShape.RightSpine
+  LayerShape.oneHole_hI
+  LayerShape.p_sub
+  LayerShape.right_spine
+  LayerShape.layer_right_spine
+
+/-- info: 'LayerShape.p_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LayerShape.p_hd
+
+/-- info: 'LayerShape.layer_right_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LayerShape.layer_right_spine
