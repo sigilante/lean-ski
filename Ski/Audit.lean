@@ -635,6 +635,7 @@ import Ski.B1Spec
 import Ski.LayerShape
 import Ski.TowerFreeze
 import Ski.StoredMaterial
+import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
 
@@ -20604,6 +20605,53 @@ open Ski.Audit
 
 /-- info: 'StoredMaterial.must_break' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StoredMaterial.must_break
+-- NoSelfRebuild (2026-12-20): S46 Question 7 answered NO from S34's descent invariant (NoQuine.run) and Waldmann
+#audit_clean
+  NoSelfRebuild.occ_of_sub
+  NoSelfRebuild.occ_eq_of_sz
+  NoSelfRebuild.only_self
+  NoSelfRebuild.Opaque
+  NoSelfRebuild.inert_ok
+  NoSelfRebuild.start_ok
+  NoSelfRebuild.only_self_on
+  NoSelfRebuild.pure_fm
+  NoSelfRebuild.pure_mu
+  NoSelfRebuild.pure_ba
+  NoSelfRebuild.pure_mus
+  NoSelfRebuild.pure_cb
+  NoSelfRebuild.occ_ba
+  NoSelfRebuild.occ_mu
+  NoSelfRebuild.occ_mus
+  NoSelfRebuild.occ_cb
+  NoSelfRebuild.store_big
+  NoSelfRebuild.no_self_rebuilder
+  NoSelfRebuild.no_self_rebuilder_on
+  NoSelfRebuild.no_fix
+  NoSelfRebuild.sz_mem_on
+  NoSelfRebuild.on_split
+  NoSelfRebuild.not_occ_inert
+  NoSelfRebuild.gone_one
+  NoSelfRebuild.keep
+  NoSelfRebuild.gone
+  NoSelfRebuild.no_return
+
+/-- info: 'NoSelfRebuild.only_self' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.only_self
+
+/-- info: 'NoSelfRebuild.no_self_rebuilder' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_self_rebuilder
+
+/-- info: 'NoSelfRebuild.no_self_rebuilder_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_self_rebuilder_on
+
+/-- info: 'NoSelfRebuild.no_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_fix
+
+/-- info: 'NoSelfRebuild.gone' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.gone
+
+/-- info: 'NoSelfRebuild.no_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_return
 -- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour, by sufficient contracts. PairC, StoreC (exposes u by a predicate), HoldC, the weaker HoldB / HoldW, WriteC (a program writes a holder; asked at one u and R; the letter fm y is one). Closure: rh q t H for any HoldW holder, nw a case. reload_of_holdB: 122 + 5k + 2i steps. HoldC, HoldB not necessary (reload_other, other_not_holdB, for all step counts); ss_hold: a holder other than hl. visit, zero, round; pass names the reloaded store. round_lq, zero_lq, pass_lq: the statements of ReloadBase.round, ReloadBase.zero, ReloadRun.pass. two_passes: pass twice on literal stores. endless_of_chain: conditional, no instance known.
 #audit_clean
   LoopContract.Go
