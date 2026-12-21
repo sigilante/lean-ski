@@ -635,6 +635,8 @@ import Ski.B1Spec
 import Ski.LayerShape
 import Ski.TowerFreeze
 import Ski.StoredMaterial
+import Ski.LoopContract
+import Ski.LazyHolder
 
 /-!
 # The audit manifest — build-enforced
@@ -20602,3 +20604,131 @@ open Ski.Audit
 
 /-- info: 'StoredMaterial.must_break' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms StoredMaterial.must_break
+-- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour, by sufficient contracts. PairC, StoreC (exposes u by a predicate), HoldC, the weaker HoldB / HoldW, WriteC (a program writes a holder; asked at one u and R; the letter fm y is one). Closure: rh q t H for any HoldW holder, nw a case. reload_of_holdB: 122 + 5k + 2i steps. HoldC, HoldB not necessary (reload_other, other_not_holdB, for all step counts); ss_hold: a holder other than hl. visit, zero, round; pass names the reloaded store. round_lq, zero_lq, pass_lq: the statements of ReloadBase.round, ReloadBase.zero, ReloadRun.pass. two_passes: pass twice on literal stores. endless_of_chain: conditional, no instance known.
+#audit_clean
+  LoopContract.Go
+  LoopContract.Go.trans
+  LoopContract.Go.refl
+  LoopContract.Go.cast
+  LoopContract.Go.two
+  LoopContract.go_of
+  LoopContract.PairC
+  LoopContract.StoreC
+  LoopContract.HoldC
+  LoopContract.HoldB
+  LoopContract.HoldW
+  LoopContract.HoldW.b
+  LoopContract.HoldC.w
+  LoopContract.WriteC
+  LoopContract.BaseC
+  LoopContract.BaseC.write
+  LoopContract.rh
+  LoopContract.rq_rh
+  LoopContract.nw_rh
+  LoopContract.hl_hold
+  LoopContract.ss_hold
+  LoopContract.ss_wrap
+  LoopContract.nn_go
+  LoopContract.hl_holdW
+  LoopContract.fm_write
+  LoopContract.cb_base
+  LoopContract.LetU
+  LoopContract.letter_store
+  LoopContract.base_store
+  LoopContract.rd_go
+  LoopContract.HoldW.pair
+  LoopContract.PairC.hl
+  LoopContract.rh_shell
+  LoopContract.rr_holder
+  LoopContract.PairC.rh
+  LoopContract.PairC.nw
+  LoopContract.rl_0
+  LoopContract.rl_1
+  LoopContract.rl_2
+  LoopContract.rl_3
+  LoopContract.rl_4
+  LoopContract.reload_of_holdB
+  LoopContract.reload_of_hold
+  LoopContract.reload_lit
+  LoopContract.reload_other
+  LoopContract.other_not_holdB
+  LoopContract.other_not_holdC
+  LoopContract.PairC.down
+  LoopContract.visit
+  LoopContract.zero
+  LoopContract.round
+  LoopContract.Chain
+  LoopContract.chain_mus
+  LoopContract.front
+  LoopContract.pass
+  LoopContract.two_passes
+  LoopContract.endless_inv LoopContract.endless_of_chain
+  LoopContract.lq_pairC
+  LoopContract.round_lq
+  LoopContract.zero_lq
+  LoopContract.pass_lq
+  LoopContract.PairC.mk
+  LoopContract.PairC.go
+  LoopContract.PairC.first
+  LoopContract.PairC.second
+
+-- LazyHolder: the lazy holder y (nn u) R (y pure). On inert (K-headed) u, R: only y = S brings the visitor to the head (only_S); HoldC fails for every Y, k (no_lazy_holder, not_all); HoldB forces y = S and u = R (no_lazy_holdB, lazy_same). On firing data: lazy_cv (u = cv w meets HoldW, first side R), S_loop (at the loop u = J C V and reader, y = S fails HoldB). no_visitor, no_contact: with one opaque datum d for nn u the visitor never comes to the head. Open: y ≠ S with firing u, R.
+#audit_clean
+  LazyHolder.hdI
+  LazyHolder.hdI_on
+  LazyHolder.Ok
+  LazyHolder.hdI_of_hdK
+  LazyHolder.Ok.hdI
+  LazyHolder.Ok.pure
+  LazyHolder.Tch
+  LazyHolder.Tch.ok
+  LazyHolder.pure_hdK
+  LazyHolder.Tch.not_pure
+  LazyHolder.Two
+  LazyHolder.split
+  LazyHolder.Dead
+  LazyHolder.dead_zero
+  LazyHolder.dead_step
+  LazyHolder.dead_K
+  LazyHolder.dead_K_on
+  LazyHolder.dead_S
+  LazyHolder.dead_in
+  LazyHolder.three
+  LazyHolder.two_two
+  LazyHolder.Bad
+  LazyHolder.Bad.app
+  LazyHolder.inert_two
+  LazyHolder.Bad.dead
+  LazyHolder.bad_two
+  LazyHolder.after_R
+  LazyHolder.u_two
+  LazyHolder.u_one
+  LazyHolder.nn_tch
+  LazyHolder.nn_dead
+  LazyHolder.only_S
+  LazyHolder.no_lazy_holder
+  LazyHolder.not_all
+  LazyHolder.lazy_write
+  LazyHolder.on_snoc
+  LazyHolder.spine_append
+  LazyHolder.same_or
+  LazyHolder.S_items
+  LazyHolder.no_lazy_holdB
+  LazyHolder.lazy_same
+  LazyHolder.lazy_cv
+  LazyHolder.S_loop
+  LazyHolder.no_contact
+  LazyHolder.sh
+  LazyHolder.sh_step
+  LazyHolder.sh_steps
+  LazyHolder.lf0
+  LazyHolder.hv_sh
+  LazyHolder.no_visitor
+  LazyHolder.Ok.S
+  LazyHolder.Ok.inert
+  LazyHolder.Ok.app
+  LazyHolder.Tch.base
+  LazyHolder.Tch.app
+  LazyHolder.Bad.inert
+  LazyHolder.Bad.two
+  LazyHolder.Bad.more

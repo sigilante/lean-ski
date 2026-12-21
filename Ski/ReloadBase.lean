@@ -14,7 +14,7 @@ Notes: `notes/P3-ORBIT-ALGEBRA.md` (Goal Q).  The loop is `ReusedLoop`'s, with i
   starts the next round in 147 steps, with the new pair `rq q t u Y`.
 * `Lq`: a class of pairs closed under the rounds (`nw`) AND the reload (`rq`), so the loop may be iterated
   through reloads; `Lq.first`, `Lq.second`, `Lq.go` with exact steps (`c` is the cost of the second side).
-* `round`, `zero`: one decrement and one reload on `Lq`; `pass`: `m` decrements and a reload, for all `m`.
+* `round`, `zero`: one decrement and one reload on `Lq` (`m` decrements and a reload, for all `m`: `ReloadRun.pass`).
 
 **Not proved here.** The reload value `Y` is a term written into `cb Y`; a store whose base is `cb Y` cannot
 hold itself, so each reload is written by another base program and a run has finitely many reloads (the
