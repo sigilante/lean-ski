@@ -631,6 +631,7 @@ import Ski.TrapModelAll
 import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
+import Ski.LoopContract
 
 /-!
 # The audit manifest — build-enforced
@@ -20492,3 +20493,48 @@ open Ski.Audit
 
 /-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoLetter.ord_start
+
+-- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour. Contracts PairC (go/first/second), StoreC (letter fm y or base program C), HoldC (H X → X (Y X) (R X) ⋯), BaseC; closure under hl, nw and rh q t H for any contract holder; reload_of_hold (122 + 5k steps, five holder calls); round, zero, pass from contracts only; Lq pairs meet PairC; round_lq, zero_lq re-derive ReloadBase.round/zero. No lazy holder built.
+#audit_clean
+  LoopContract.PairC
+  LoopContract.PairC.mk
+  LoopContract.PairC.go
+  LoopContract.PairC.first
+  LoopContract.PairC.second
+  LoopContract.StoreC
+  LoopContract.HoldC
+  LoopContract.BaseC
+  LoopContract.rh
+  LoopContract.rq_rh
+  LoopContract.hl_hold
+  LoopContract.letter_store
+  LoopContract.base_store
+  LoopContract.cb_base
+  LoopContract.rd_go
+  LoopContract.HoldC.pair
+  LoopContract.PairC.hl
+  LoopContract.PairC.nw
+  LoopContract.rh_shell
+  LoopContract.rr_holder
+  LoopContract.PairC.rh
+  LoopContract.rl_0
+  LoopContract.rl_1
+  LoopContract.rl_2
+  LoopContract.rl_3
+  LoopContract.rl_4
+  LoopContract.Go
+  LoopContract.Go.trans
+  LoopContract.go_of
+  LoopContract.go_of2
+  LoopContract.reload_of_hold
+  LoopContract.reload_lit
+  LoopContract.PairC.down
+  LoopContract.round
+  LoopContract.zero
+  LoopContract.Chain
+  LoopContract.chain_mus
+  LoopContract.front
+  LoopContract.pass
+  LoopContract.lq_pairC
+  LoopContract.round_lq
+  LoopContract.zero_lq
