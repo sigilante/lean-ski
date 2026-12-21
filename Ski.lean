@@ -468,6 +468,7 @@ import Ski.TrapModelAll
 import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
+import Ski.NoSelfRebuild
 import Ski.Audit
 import Ski.Univwild
 import Ski.FireSemidec
