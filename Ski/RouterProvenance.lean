@@ -639,4 +639,29 @@ theorem erase_zz_inner (R : Term) (x : LTm) :
 /-- and `Cost.zz R` is built from exactly that body. -/
 theorem zz_body (R : Term) : Cost.zz R = S ⬝ (S ⬝ S ⬝ R) := rfl
 
+
+/-! ## 14. The y-slot case, and why it is probably vacuous -- NOT PROVED
+
+What is left of the enumeration is the other half of `peel_from_S`: a peeling with reader material in the
+`y`-slot, from a redex `S ⬝ (lift 4 R) ⬝ z ⬝ x`.  There is an argument that this cannot be the FIRST peeling,
+and it is recorded here as an argument and nothing more.
+
+For that redex to exist, the node `.ap (.lf .cS o) (lift 4 R)` -- a BARE LEAF applied to reader material --
+must exist.  The start does not contain one: there `lift 4 R` occurs only as the argument of `zz_inner R`,
+whose function part is `.ap (.lf .cS 1) (.lf .cS 1)`, not a leaf.  And `stepL` builds new nodes only as
+`.ap y x` and `.ap z x`, so to build it the reader would have to be the ARGUMENT `x` of an `S`-redex -- that
+is, `lift 4 R` would have to be a spine ITEM of the state.
+
+But the reader leaves its wrapper only by being applied: firing `S ⬝ S ⬝ R ⬝ A` yields `S ⬝ A ⬝ (R ⬝ A)`, in
+which `R` is already applied to `A`.  That step IS a peeling (`zz_peels`).  So before the first peeling the
+reader is never a bare spine item, no leaf-applied-to-reader node is ever built, and the `y`-slot case cannot
+arise first.  If that holds, THE FIRST PEELING IS ALWAYS `zz R`'s REDEX, and the enumeration closes with one
+shape rather than four.
+
+**This is not proved.**  It needs an invariant saying the wrapper stays intact -- that every reader block in
+every state before the first peeling sits as the argument of a `zz_inner` node -- of the same size as §9, and
+with one real subtlety: when `R` is itself a leaf (`R = K` is a legitimate reader for `CostLawH`), reader
+material is a leaf too, so the invariant cannot be stated by a structural recursion that assumes reader blocks
+are applications.  Until it is proved, `peel_from_S`'s disjunction stands with both slots live. -/
+
 end RouterProvenance
