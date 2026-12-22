@@ -639,6 +639,7 @@ import Ski.Step2Reload
 import Ski.PureSObstructions
 import Ski.RouterCost
 import Ski.VisitorAdjacency
+import Ski.RouterEscape
 
 /-!
 # The audit manifest — build-enforced
@@ -20790,3 +20791,67 @@ open Ski.Audit
 
 /-- info: 'VisitorAdjacency.ex_term_sentence_fails' depends on axioms: [propext] -/
 #guard_msgs in #print axioms VisitorAdjacency.ex_term_sentence_fails
+
+-- The escape shape is unreachable for a copy of the visitor's own router (and routing does NOT
+-- require the escape shape: `routing_without_escape`)
+#audit_clean RouterEscape.Sub.refl RouterEscape.Sub.left RouterEscape.Sub.right
+  RouterEscape.Sub_appL
+  RouterEscape.W.lf RouterEscape.W.ap RouterEscape.W_sub RouterEscape.W_stepL RouterEscape.W_iterL
+  RouterEscape.parent_of_copy RouterEscape.never_leaf_before_copy
+  RouterEscape.erase_labW RouterEscape.erase_labX RouterEscape.erase_startR
+  RouterEscape.hdOrigin_lift RouterEscape.hdOrigin_labW RouterEscape.hdOrigin_labX
+  RouterEscape.hdOrigin_cell RouterEscape.Q1_not_leaf RouterEscape.off_packet
+  RouterEscape.W_lift RouterEscape.lift_off RouterEscape.W_lift'
+  RouterEscape.W_labW RouterEscape.W_labX RouterEscape.W_startR
+  RouterEscape.startR_run RouterEscape.W_state
+  RouterEscape.copy_under_T3 RouterEscape.copy_parent_erases
+  RouterEscape.no_leaf_before_router RouterEscape.no_escape_state
+  RouterEscape.sl_appL RouterEscape.copy_item_index_one RouterEscape.copy_item_index_one_run
+  RouterEscape.copy_becomes_item
+  RouterEscape.w_pure RouterEscape.nn_w_pure
+  RouterEscape.diagonal_escapes RouterEscape.diagonal_closed_pure
+  RouterEscape.ex_escape_erase RouterEscape.ex_escape_not_W
+  RouterEscape.erase_eq_S RouterEscape.no_escape_term_of_reflection
+  RouterEscape.routing_without_escape RouterEscape.routing_without_escape_pure
+  RouterEscape.appL_app RouterEscape.spine_decomp RouterEscape.item_shape
+  RouterEscape.copy_index_one_items
+  RouterEscape.gap_erases RouterEscape.gap_is_W
+  RouterEscape.spL_acc RouterEscape.spL_app RouterEscape.spL_on
+  RouterEscape.zero_route_no_escape RouterEscape.nec_outside_false
+  RouterEscape.run_never_escapes
+
+/-- info: 'RouterEscape.W_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.W_stepL
+
+/-- info: 'RouterEscape.W_startR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.W_startR
+
+/-- info: 'RouterEscape.parent_of_copy' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterEscape.parent_of_copy
+
+/-- info: 'RouterEscape.no_escape_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.no_escape_state
+
+/-- info: 'RouterEscape.copy_item_index_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.copy_item_index_one
+
+/-- info: 'RouterEscape.copy_becomes_item' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.copy_becomes_item
+
+/-- info: 'RouterEscape.diagonal_escapes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.diagonal_escapes
+
+/-- info: 'RouterEscape.routing_without_escape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.routing_without_escape
+
+/-- info: 'RouterEscape.run_never_escapes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.run_never_escapes
+
+/-- info: 'RouterEscape.nec_outside_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.nec_outside_false
+
+/-- info: 'RouterEscape.copy_index_one_items' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.copy_index_one_items
+
+/-- info: 'RouterEscape.gap_is_W' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterEscape.gap_is_W
