@@ -638,6 +638,7 @@ import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.TwoStoreObstruction
 
 /-!
 # The audit manifest — build-enforced
@@ -20780,3 +20781,45 @@ open Ski.Audit
   LazyHolder.Bad.inert
   LazyHolder.Bad.two
   LazyHolder.Bad.more
+
+-- TwoStoreObstruction (Theorem G, W-INTRINSIC): hereditary `RightK` invariant under full
+-- (arbitrary-order) pure-`S` reduction (`FullS` / `FullSStar`, with `K` and `I` inert).
+-- Proves no 2-arg pure-`S` argument transformer under an inert head (`no_full_2arg_pureS_B`),
+-- no cross-store `hl` or `S(S S ·)` pair update (`no_full_cross_store_hl`, `no_full_cross_store_ss`),
+-- no full-reduction `B'` or Robin `R` combinator (`no_full_B_prime`, `no_full_R_combinator`),
+-- head-reduction corollaries, and the positive sharpness witness `rightK_contaminated_witness`.
+#audit_clean TwoStoreObstruction.fullS_of_step? TwoStoreObstruction.fullSStar_of_hd
+  TwoStoreObstruction.hasK_fullS TwoStoreObstruction.no_fullS_of_pureI
+  TwoStoreObstruction.rightK_fullS TwoStoreObstruction.rightK_fullSStar
+  TwoStoreObstruction.rightK_subterm TwoStoreObstruction.rightK_app_forbids
+  TwoStoreObstruction.no_full_2arg_pureS_B TwoStoreObstruction.no_full_cross_store_hl
+  TwoStoreObstruction.no_full_cross_store_ss TwoStoreObstruction.no_full_B_prime
+  TwoStoreObstruction.no_full_R_combinator TwoStoreObstruction.hd_no_2arg_pureS_B
+  TwoStoreObstruction.hd_no_cross_store_hl TwoStoreObstruction.rightK_contaminated_witness
+
+/-- info: 'TwoStoreObstruction.rightK_fullSStar' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.rightK_fullSStar
+
+/-- info: 'TwoStoreObstruction.no_full_2arg_pureS_B' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_2arg_pureS_B
+
+/-- info: 'TwoStoreObstruction.no_full_cross_store_hl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_cross_store_hl
+
+/-- info: 'TwoStoreObstruction.no_full_cross_store_ss' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_cross_store_ss
+
+/-- info: 'TwoStoreObstruction.no_full_B_prime' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_B_prime
+
+/-- info: 'TwoStoreObstruction.no_full_R_combinator' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_R_combinator
+
+/-- info: 'TwoStoreObstruction.hd_no_2arg_pureS_B' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.hd_no_2arg_pureS_B
+
+/-- info: 'TwoStoreObstruction.hd_no_cross_store_hl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.hd_no_cross_store_hl
+
+/-- info: 'TwoStoreObstruction.rightK_contaminated_witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.rightK_contaminated_witness
