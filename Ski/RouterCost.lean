@@ -86,7 +86,20 @@ def Route (α : Term) : Prop := ∀ R v : Term, ∀ rest : List Term, ∃ n l,
 
 /-- The cost law, as a statement: no closed pure-S `α` routes.  NOT PROVED -- this is the open half, and what
 `L-Lean.RouterEnum.1` records as a bounded search (α to 9-12 leaves, no hit).  `¬ Route α` reads "α fails for
-SOME reader and visitor", which is what the bounded sweeps measured. -/
+SOME reader and visitor", which is what the bounded sweeps measured.
+
+**A FLAW IN THIS DEFINITION, found 2026-12-23 and NOT fixed here, because changing a definition other sessions
+build on is the user's call.** `Route` demands routing for EVERY `R`, `v`, `rest`, and `Hd` demands `hdS` on the
+source of every step. So `¬ Route α` can be witnessed by an ADVERSARIAL pair rather than by any obstruction: pick
+a `v` whose material reaches the head with arguments -- `v := I` is the obvious try, since `T3 ⬝ v` hands `v` on
+-- and the run stalls on a non-`S` head for reasons that have nothing to do with routing.
+`RouterHead.not_route_hostI` demonstrates the mechanism in the one case now proved: `hostI` reaches `R ⬝ cv v`
+for every `R` and `v` and is STILL `¬ Route`, purely because its state 1 is `I`-headed. A host can route in the
+intended sense and fail this predicate.
+Consequence: `CostLaw` as written may be TRUE BUT HOLLOW -- satisfiable by a genuine router -- in which case
+proving it settles nothing. The faithful object is what the sweeps measure: `R` and `v` held as FRESH OPAQUE
+ATOMS, for which the run stays `S`-headed until it reaches the reader. Either restate `Route` that way, or keep
+this one and stop calling it the cost law. -/
 def CostLaw : Prop := ∀ α : Term, PureS α → ¬ Route α
 
 end Cost
