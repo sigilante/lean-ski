@@ -21047,3 +21047,21 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.costLaw_of_costLawH' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterProvenance.costLaw_of_costLawH
+
+-- And the Term-level provenance invariant does NOT get off the ground, for a structural reason.
+-- `Guarded R v t` ("every non-pure subterm descends from the packet") IS preserved -- `guarded_app`
+-- is the whole step induction -- but the START fails it: an arbitrary non-pure R has non-pure proper
+-- subterms of its own, guarded by nothing (`guarded_fails_at_start`, R := S ⬝ K).  It holds exactly
+-- when R has no proper non-pure subterm, i.e. R is the bare K or I (`guarded_K`) -- and there the
+-- statement stops being about routers.  Opacity wants the reader atomic; faithfulness wants it to be
+-- a reader; Term has no atoms.  That is the common cause of all four failed statements on this line,
+-- and it says the classification must be carried in the LABELLED calculus, where `lift o` already
+-- tags each leaf with its origin.
+#audit_clean RouterProvenance.sub_app_inv RouterProvenance.guarded_pureS RouterProvenance.guarded_app
+#audit_clean RouterProvenance.guarded_fails_at_start RouterProvenance.guarded_K
+
+/-- info: 'RouterProvenance.guarded_app' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.guarded_app
+
+/-- info: 'RouterProvenance.guarded_fails_at_start' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.guarded_fails_at_start

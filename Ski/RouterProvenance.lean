@@ -146,4 +146,95 @@ theorem costLaw_of_costLawH (h : CostLawH) : Cost.CostLaw :=
 This is the one line that separates the fourth attempt from the third. -/
 theorem costLawG_witness_excluded : PureS (S : Term) := .S
 
+
+/-! ## 6. Why the provenance invariant cannot be carried at the `Term` level
+
+The natural engine for a peeling classification is a conservation invariant: every non-pure subterm of every
+state descends from the packet.  Write it:
+
+    Guarded R v t  :=  ∀ s, Sub s t → ¬ PureS s → Sub R s ∨ Sub v s
+
+It is PRESERVED -- `guarded_app` below is the whole induction, since a step only rearranges and duplicates
+subterms and `PureS` is closed under application.  What fails is the START, and the reason is structural rather
+than incidental: `R` is an arbitrary non-pure term, so `R` may have non-pure PROPER subterms of its own, and
+those are guarded by nothing.  `guarded_fails_at_start` exhibits it with `R := S ⬝ K`, whose subterm `K` is
+non-pure and contains neither `R` nor `v`.
+
+The invariant holds at the start exactly when `R` has no proper non-pure subterm -- that is, when `R` is the
+bare leaf `K` or `I`.  And there the statement stops being about routers: a reader of `K` cannot use the visitor
+it is handed, which is the hollowness of §2 again.
+
+**So the two requirements pull against each other.**  Opacity wants the reader ATOMIC; faithfulness wants it to
+be a READER.  `Term` has no atoms -- it is `S`, `K`, `I` and application -- so every surrogate is either
+confusable with the host's own material (anything pure `S`, which killed `CostLawG`) or not a reader at all
+(`K`, `I`, which hollow out `CostLawF`).  That is the common cause of all four failed statements on this line:
+each tried to express a fresh opaque atom inside a type that has none.  The sweeps' `R` is a FREE VARIABLE in a
+tracer, not a term, and that is why they measure the right thing and no `Term`-level statement has.
+
+The consequence for the goal: the classification must be carried where origins already live -- the labelled
+calculus, whose `lift o` tags every leaf with where it came from (`startR` labels `α` with `0` and the visitor
+with `2`).  The second guard of the goal applies with full force: the join back to `Term` has to be designed
+first, because the labelled notion is the only one in which "descends from the packet" is even expressible. -/
+
+/-- `PureS` is structurally decidable, so the case split in `guarded_app` need not be classical.  Without this
+the gate rejects the file: `by_cases` on an undecidable `Prop` pulls in `Classical.choice`. -/
+instance decPureS : ∀ t : Term, Decidable (PureS t)
+  | .S => isTrue .S
+  | .K => isFalse PureS.not_K
+  | .I => isFalse PureS.not_I
+  | .app f x =>
+    match decPureS f, decPureS x with
+    | isTrue hf, isTrue hx => isTrue (.app hf hx)
+    | isFalse hf, _ => isFalse (fun h => hf h.app_inv.1)
+    | _, isFalse hx => isFalse (fun h => hx h.app_inv.2)
+
+/-- Every non-pure subterm descends from the packet. -/
+def Guarded (R v t : Term) : Prop :=
+  ∀ s, HnfB0.Sub s t → ¬ PureS s → HnfB0.Sub R s ∨ HnfB0.Sub v s
+
+/-- Subterm inversion at an application. -/
+theorem sub_app_inv {s f x : Term} (h : HnfB0.Sub s (f ⬝ x)) :
+    s = f ⬝ x ∨ HnfB0.Sub s f ∨ HnfB0.Sub s x := by
+  cases h with
+  | refl => exact .inl rfl
+  | left x h => exact .inr (.inl h)
+  | right f h => exact .inr (.inr h)
+
+/-- A pure-S term guards vacuously: all of its subterms are pure. -/
+theorem guarded_pureS {R v t : Term} (ht : PureS t) : Guarded R v t :=
+  fun _ hs hnp => absurd (pureS_of_sub hs ht) (by simpa using hnp)
+
+/-- **The invariant is preserved by application**, which is the whole of the step induction: a step rearranges
+and duplicates subterms and builds new ones only by application. -/
+theorem guarded_app {R v f x : Term} (hf : Guarded R v f) (hx : Guarded R v x) :
+    Guarded R v (f ⬝ x) := by
+  intro s hs hnp
+  rcases sub_app_inv hs with rfl | h | h
+  · by_cases hpf : PureS f
+    · by_cases hpx : PureS x
+      · exact absurd (PureS.app hpf hpx) hnp
+      · rcases hx x (.refl x) hpx with h' | h'
+        · exact .inl (.right _ h')
+        · exact .inr (.right _ h')
+    · rcases hf f (.refl f) hpf with h' | h'
+      · exact .inl (.left _ h')
+      · exact .inr (.left _ h')
+  · exact hf s h hnp
+  · exact hx s h hnp
+
+/-- **But the start does not satisfy it.**  With `R := S ⬝ K` -- non-pure, so a legitimate reader for
+`CostLawH` -- the subterm `K` of `R` is non-pure and contains neither `R` nor `v`. -/
+theorem guarded_fails_at_start (v : Term) (hv : ¬ HnfB0.Sub v K) :
+    ¬ Guarded (S ⬝ K) v (S ⬝ K) := by
+  intro h
+  rcases h K (.right _ (.refl K)) PureS.not_K with h' | h'
+  · cases h'
+  · exact hv h'
+
+/-- and the obstruction is exactly that `R` has a proper non-pure subterm: a bare `K` has none. -/
+theorem guarded_K {v : Term} : Guarded K v K := by
+  intro s hs _
+  cases hs
+  exact .inl (.refl _)
+
 end RouterProvenance
