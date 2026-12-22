@@ -993,4 +993,69 @@ theorem peel_z_slot_of_run (α R v : Term) {j o : Nat} {y z x : LTm}
     OrigIn (· = 4) z ∧ ¬ OrigIn (· = 4) x :=
   peel_is_z_slot hna (run_noLeafApp4 j ha) hnb
 
+
+/-! ## 19. A step cannot manufacture reader material
+
+Towards the head-position claim.  The naive form of this is FALSE: `R = K ⬝ S` makes `lift 4 R` equal to
+`.ap (.lf .cK 4) (.lf .cS 4)`, so `.ap (lift 4 R) (.lf .cS 0)` steps to `.lf .cS 4`, turning a state that is not
+reader material into one that is.  But that state is ITSELF a peeling, and under the two invariants the case
+cannot arise -- which is why both hypotheses appear below.
+
+With this, the recursive clause of `stepL` cannot create a peeling at the top node, which is the half of the
+head-position claim that was missing. -/
+
+/-- **Under both invariants, a step cannot turn non-reader material into reader material.** -/
+theorem not_origIn4_stepL : ∀ {t u : LTm}, NoApp4 t → NoLeafApp4 t → ¬ OrigIn (· = 4) t →
+    SpineOrder.stepL t = some u → ¬ OrigIn (· = 4) u
+  | .lf _ _, _, _, _, _, h => by simp [SpineOrder.stepL] at h
+  | .ap f x, u, hn, hl, h4, h => by
+    simp only [SpineOrder.stepL] at h
+    cases hf : SpineOrder.stepL f with
+    | some f' =>
+      rw [hf] at h
+      cases h
+      rintro ⟨h4f', h4x⟩
+      exact not_origIn4_stepL hn.1 hl.1 (fun hc => h4 ⟨hc, h4x⟩) hf h4f'
+    | none =>
+      rw [hf] at h
+      match f, hn, hl with
+      | .lf .cI o, _, hli =>
+        cases h
+        intro h4x
+        have ho : o = 4 := by
+          by_cases hc : o = 4
+          · exact hc
+          · exact absurd ⟨hc, h4x⟩ hli.2.2
+        exact h4 ⟨ho, h4x⟩
+      | .ap (.lf .cK o) y, hnk, hlk =>
+        cases h
+        intro h4y
+        have ho : o = 4 := by
+          by_cases hc : o = 4
+          · exact hc
+          · exact absurd ⟨hc, h4y⟩ hlk.1.2.2
+        by_cases h4x : OrigIn (· = 4) x
+        · exact h4 ⟨⟨ho, h4y⟩, h4x⟩
+        · exact hnk.2.2 ⟨⟨ho, h4y⟩, h4x⟩
+      | .ap (.ap (.lf .cS o) y) z, _, hls =>
+        cases h
+        rintro ⟨⟨h4y, h4x⟩, h4z, -⟩
+        have ho : o = 4 := by
+          by_cases hc : o = 4
+          · exact hc
+          · exact absurd ⟨hc, h4y⟩ hls.1.1.2.2
+        exact h4 ⟨⟨⟨ho, h4y⟩, h4z⟩, h4x⟩
+      | .lf .cS _, _, _ | .lf .cK _, _, _ => simp at h
+      | .ap (.lf .cS _) _, _, _ | .ap (.lf .cI _) _, _, _ => simp at h
+      | .ap (.ap (.lf .cI _) _) _, _, _ | .ap (.ap (.lf .cK _) _) _, _, _ => simp at h
+      | .ap (.ap (.ap _ _) _) _, _, _ => simp at h
+
+/-- **So the recursive clause cannot peel at the top node.**  If the head reduces and the argument is not reader
+material, the result is not a peeling there -- the peeling must come from an `S`-redex. -/
+theorem recursive_clause_no_top_peel {f x f' : LTm}
+    (hn : NoApp4 (.ap f x)) (hl : NoLeafApp4 (.ap f x))
+    (hf : SpineOrder.stepL f = some f') (h4x : ¬ OrigIn (· = 4) x) :
+    ¬ OrigIn (· = 4) f' :=
+  not_origIn4_stepL hn.1 hl.1 (fun hc => hn.2.2 ⟨hc, h4x⟩) hf
+
 end RouterProvenance

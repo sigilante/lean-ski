@@ -21212,3 +21212,15 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.peel_z_slot_of_run' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms RouterProvenance.peel_z_slot_of_run
+
+-- ### A step cannot manufacture reader material (2026-12-23)
+-- The NAIVE form is false: R = K ⬝ S makes `lift 4 R` equal `.ap (.lf .cK 4) (.lf .cS 4)`, so
+-- `.ap (lift 4 R) (.lf .cS 0)` steps to `.lf .cS 4` -- non-reader material becoming reader material.
+-- But that state is ITSELF a peeling, so under BOTH invariants the case cannot arise, which is why
+-- `not_origIn4_stepL` takes NoApp4 and NoLeafApp4.  `recursive_clause_no_top_peel` is the consequence
+-- that was missing: the recursive clause of stepL cannot create a peeling at the TOP node, so a
+-- peeling must come from an S-redex.
+#audit_clean RouterProvenance.not_origIn4_stepL RouterProvenance.recursive_clause_no_top_peel
+
+/-- info: 'RouterProvenance.not_origIn4_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.not_origIn4_stepL
