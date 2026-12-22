@@ -387,4 +387,87 @@ theorem host_ne_reader (α R : Term) : lift 0 α ≠ lift 4 R := by
   intro he
   exact origIn_disjoint (fun o h1 h2 => by omega) (he ▸ host_origin α) (reader_origin R)
 
+
+/-! ## 9. The peeling event, and the base case of its enumeration
+
+The event the classification must enumerate is READER MATERIAL APPLIED TO NON-READER MATERIAL: a node `A ⬝ B`
+with every leaf of `A` at origin `4` and some leaf of `B` elsewhere.  `NoApp4` says a state has no such node.
+
+`noApp4_startR4` is the base case: THE START HAS NONE, because `R` occurs there only as the ARGUMENT of
+`S ⬝ S ⬝ R`, inside each copy of `zz R`, and never in function position.  So the run's first violation is
+created by a step, and that step is the peeling. -/
+
+/-- No node applies reader material to non-reader material. -/
+def NoApp4 : LTm → Prop
+  | .lf _ _ => True
+  | .ap f x => NoApp4 f ∧ NoApp4 x ∧ ¬ (OrigIn (· = 4) f ∧ ¬ OrigIn (· = 4) x)
+
+/-- A leaf is reader material only at origin `4`. -/
+theorem not_origIn4_lf {c : SpineOrder.Comb} {o : Nat} (ho : o ≠ 4) : ¬ OrigIn (· = 4) (.lf c o) :=
+  fun h => ho h
+
+/-- A block at any origin but `4` carries no reader material. -/
+theorem not_origIn4_lift {o : Nat} (ho : o ≠ 4) (t : Term) : ¬ OrigIn (· = 4) (lift o t) := fun h =>
+  origIn_disjoint (P := (· = 4)) (Q := (· = o)) (fun _ h1 h2 => ho (h2 ▸ h1)) h
+    (origIn_lift (P := (· = o)) (o := o) rfl t)
+
+/-- and a node is reader material only if its function part is. -/
+theorem not_origIn4_ap {f x : LTm} (hf : ¬ OrigIn (· = 4) f) : ¬ OrigIn (· = 4) (.ap f x) :=
+  fun h => hf h.1
+
+/-- The first way a node fails to be a peeling: its function part is not reader material. -/
+theorem noApp4_ap_of_not4 {f x : LTm} (hf : NoApp4 f) (hx : NoApp4 x) (h4 : ¬ OrigIn (· = 4) f) :
+    NoApp4 (.ap f x) := ⟨hf, hx, fun h => h4 h.1⟩
+
+/-- and the second: BOTH parts are reader material, as inside `lift 4 R` itself. -/
+theorem noApp4_ap_of_both {f x : LTm} (hf : NoApp4 f) (hx : NoApp4 x) (h4 : OrigIn (· = 4) x) :
+    NoApp4 (.ap f x) := ⟨hf, hx, fun h => h.2 h4⟩
+
+/-- A uniformly-labelled block never peels, by one case or the other. -/
+theorem noApp4_lift (o : Nat) : ∀ t : Term, NoApp4 (lift o t)
+  | Term.S | Term.K | Term.I => trivial
+  | Term.app f x => by
+    by_cases ho : o = 4
+    · exact noApp4_ap_of_both (noApp4_lift o f) (noApp4_lift o x)
+        (origIn_lift (P := (· = 4)) (o := o) (show (o = 4) by simp [ho]) x)
+    · exact noApp4_ap_of_not4 (noApp4_lift o f) (noApp4_lift o x) (not_origIn4_lift ho f)
+
+theorem not_origIn4_labZZ4 (R : Term) : ¬ OrigIn (· = 4) (labZZ4 R) :=
+  not_origIn4_ap (not_origIn4_lf (by decide))
+
+/-- `zz R`: `R` is the ARGUMENT under `S ⬝ S`, so nothing here peels. -/
+theorem noApp4_labZZ4 (R : Term) : NoApp4 (labZZ4 R) :=
+  have n2 : NoApp4 (.ap (.lf .cS 1) (.lf (c := .cS) 1)) :=
+    noApp4_ap_of_not4 trivial trivial (not_origIn4_lf (by decide))
+  have n3 : NoApp4 (.ap (.ap (.lf .cS 1) (.lf (c := .cS) 1)) (lift 4 R)) :=
+    noApp4_ap_of_not4 n2 (noApp4_lift 4 R) (not_origIn4_ap (not_origIn4_lf (by decide)))
+  noApp4_ap_of_not4 trivial n3 (not_origIn4_lf (by decide))
+
+theorem noApp4_labHH4 (R : Term) : NoApp4 (labHH4 R) :=
+  have a : NoApp4 (.ap (lift 1 ReusedLoop.qf) (labZZ4 R)) :=
+    noApp4_ap_of_not4 (noApp4_lift 1 _) (noApp4_labZZ4 R) (not_origIn4_lift (by decide) _)
+  noApp4_ap_of_not4 (noApp4_labZZ4 R) a (not_origIn4_labZZ4 R)
+
+theorem noApp4_labW4 (R : Term) : NoApp4 (labW4 R) :=
+  have b : NoApp4 (.ap (.lf .cS 3) (lift 1 (S ⬝ Cost.k0))) :=
+    noApp4_ap_of_not4 trivial (noApp4_lift 1 _) (not_origIn4_lf (by decide))
+  have n2 : NoApp4 (.ap (.lf .cS 1) (.lf (c := .cS) 1)) :=
+    noApp4_ap_of_not4 trivial trivial (not_origIn4_lf (by decide))
+  have c : NoApp4 (.ap (.ap (.lf .cS 1) (.lf (c := .cS) 1)) (labHH4 R)) :=
+    noApp4_ap_of_not4 n2 (noApp4_labHH4 R) (not_origIn4_ap (not_origIn4_lf (by decide)))
+  noApp4_ap_of_not4 b c (not_origIn4_ap (not_origIn4_lf (by decide)))
+
+theorem noApp4_labX4 (R : Term) : NoApp4 (labX4 R) :=
+  have d : NoApp4 (.ap (.lf .cS 1) RouterEscape.Q1) :=
+    noApp4_ap_of_not4 trivial (noApp4_lift 1 (S ⬝ (S ⬝ S))) (not_origIn4_lf (by decide))
+  have e : NoApp4 (.ap (.ap (.lf .cS 1) RouterEscape.Q1) (labW4 R)) :=
+    noApp4_ap_of_not4 d (noApp4_labW4 R) (not_origIn4_ap (not_origIn4_lf (by decide)))
+  noApp4_ap_of_not4 trivial e (not_origIn4_lf (by decide))
+
+/-- **The base case of the enumeration: the start peels nothing.** -/
+theorem noApp4_startR4 (α R v : Term) : NoApp4 (startR4 α R v) :=
+  have g : NoApp4 (.ap (lift 0 α) (labX4 R)) :=
+    noApp4_ap_of_not4 (noApp4_lift 0 α) (noApp4_labX4 R) (not_origIn4_lift (by decide) α)
+  noApp4_ap_of_not4 g (noApp4_lift 2 (cv v)) (not_origIn4_ap (not_origIn4_lift (by decide) α))
+
 end RouterProvenance

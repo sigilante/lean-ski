@@ -21088,3 +21088,22 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.host_cannot_forge_reader' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms RouterProvenance.host_cannot_forge_reader
+
+-- ### The peeling event and its base case (2026-12-23)
+-- The event the classification enumerates is reader material applied to NON-reader material: a node
+-- A ⬝ B with every leaf of A at origin 4 and some leaf of B elsewhere.  `NoApp4` is its absence, and
+-- `noApp4_startR4` is the base case -- the START PEELS NOTHING, because R occurs there only as the
+-- ARGUMENT of S ⬝ S ⬝ R, inside each copy of zz R, and never in function position.  So the run's
+-- first violation is created by a step, and that step is the peeling.
+#audit_clean RouterProvenance.not_origIn4_lf RouterProvenance.not_origIn4_lift
+#audit_clean RouterProvenance.not_origIn4_ap RouterProvenance.noApp4_ap_of_not4
+#audit_clean RouterProvenance.noApp4_ap_of_both RouterProvenance.noApp4_lift
+#audit_clean RouterProvenance.noApp4_labZZ4 RouterProvenance.noApp4_labHH4
+#audit_clean RouterProvenance.noApp4_labW4 RouterProvenance.noApp4_labX4
+#audit_clean RouterProvenance.noApp4_startR4
+
+/-- info: 'RouterProvenance.noApp4_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.noApp4_startR4
+
+/-- info: 'RouterProvenance.not_origIn4_lift' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.not_origIn4_lift
