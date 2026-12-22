@@ -641,6 +641,7 @@ import Ski.RouterCost
 import Ski.VisitorAdjacency
 import Ski.RouterEscape
 import Ski.RouterHead
+import Ski.RouterFirstArg
 
 /-!
 # The audit manifest — build-enforced
@@ -20901,3 +20902,80 @@ open Ski.Audit
 
 /-- info: 'RouterHead.np_second' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms RouterHead.np_second
+
+-- The router's FIRST ARGUMENT.  The lemma itself (`FirstArg`, `FirstArgT`) is NAMED, not proved.
+-- What is proved: the OCCURRENCE form is false for the closed pure-S host `T3 ⬝ S`, which really
+-- does apply the deposit to the loop's visitor (`deposit_on_visitor`, `copy_on_visitor`,
+-- `occurrence_form_false`); the mechanism is the pair's ORDER, the router being handed over as the
+-- first half and a `cv`-term picking the second (`deposit_hands_pair`, `pair_picks_second`,
+-- `bypassed`); and the head form reduces to item 0 alone (`head_prefix_source` with
+-- `spine_transition`), both boundaries being closed (`wcv_not_long_prefix`,
+-- `copy_not_under_bare_S`) while the inductive clause fails -- item 0 does acquire the weaker
+-- prefix `w R`, so the copy heads the state with the visitor NOT first (`copy_heads_host0`,
+-- `visitor_not_first_host0`).
+#audit_clean RouterFirstArg.host0_pure
+  RouterFirstArg.deposit_on_visitor RouterFirstArg.deposit_on_visitor_items
+  RouterFirstArg.copy_on_visitor RouterFirstArg.copy_on_visitor_sub
+  RouterFirstArg.occurrence_form_false RouterFirstArg.still_no_escape_state
+  RouterFirstArg.deposit_hands_pair RouterFirstArg.pair_picks_second RouterFirstArg.bypassed
+  RouterFirstArg.hdPre_refl RouterFirstArg.hdPre_snoc RouterFirstArg.hdPre_of_app
+  RouterFirstArg.hdPre_app RouterFirstArg.hdPre_cons RouterFirstArg.on_eq_S
+  RouterFirstArg.hdPre_S RouterFirstArg.hdPre_on
+  RouterFirstArg.argsT_snoc RouterFirstArg.step_leading RouterFirstArg.spine_transition
+  RouterFirstArg.head_prefix_source RouterFirstArg.wcv_not_long_prefix
+  RouterFirstArg.copy_not_under_bare_S
+  RouterFirstArg.copy_heads_host0 RouterFirstArg.visitor_not_first_host0
+
+/-- info: 'RouterFirstArg.host0_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterFirstArg.host0_pure
+
+/-- info: 'RouterFirstArg.deposit_on_visitor' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.deposit_on_visitor
+
+/-- info: 'RouterFirstArg.copy_on_visitor' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.copy_on_visitor
+
+/-- info: 'RouterFirstArg.occurrence_form_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.occurrence_form_false
+
+/-- info: 'RouterFirstArg.deposit_hands_pair' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.deposit_hands_pair
+
+/-- info: 'RouterFirstArg.pair_picks_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.pair_picks_second
+
+/-- info: 'RouterFirstArg.bypassed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.bypassed
+
+/-- info: 'RouterFirstArg.spine_transition' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.spine_transition
+
+/-- info: 'RouterFirstArg.head_prefix_source' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterFirstArg.head_prefix_source
+
+/-- info: 'RouterFirstArg.wcv_not_long_prefix' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterFirstArg.wcv_not_long_prefix
+
+/-- info: 'RouterFirstArg.copy_not_under_bare_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.copy_not_under_bare_S
+
+/-- info: 'RouterFirstArg.copy_heads_host0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.copy_heads_host0
+
+/-- info: 'RouterFirstArg.visitor_not_first_host0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.visitor_not_first_host0
+
+-- and the reduction stated ON THE RUN: every `S`-headed state with three or more items steps to the
+-- analysed shape (`on_hdLeaf_argsT`, `step_decomp`), so the case analysis applies to the run
+-- (`head_prefix_step`) and leaves exactly two disjuncts for `w R ⬝ cv v` (`wcv_head_step`).
+#audit_clean RouterFirstArg.on_hdLeaf_argsT RouterFirstArg.step_decomp
+  RouterFirstArg.head_prefix_step RouterFirstArg.wcv_head_step
+
+/-- info: 'RouterFirstArg.step_decomp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.step_decomp
+
+/-- info: 'RouterFirstArg.head_prefix_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.head_prefix_step
+
+/-- info: 'RouterFirstArg.wcv_head_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.wcv_head_step
