@@ -21107,3 +21107,15 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.not_origIn4_lift' does not depend on any axioms -/
 #guard_msgs in #print axioms RouterProvenance.not_origIn4_lift
+
+-- ### Which clause peels: only S, and only one way (2026-12-23)
+-- stepL has three firing clauses and the two that DISCARD cannot peel: the I-clause returns the
+-- argument and the K-clause a subterm of the function, both already free of peelings.  Only the
+-- S-clause builds new nodes, and `peel_from_S` says a peeling built there is reader material from the
+-- y- or z-slot meeting the argument.  `S ⬝ S ⬝ R ⬝ A →¹ S ⬝ A ⬝ (R ⬝ A)` is that event with R in the
+-- z-slot -- zz R's own redex, one of INTERFACES.md's four shapes (zz R ⬝ A, 8 steps).  All three names
+-- are axiom-FREE; `decOrigIn4` keeps the case splits out of Classical.choice.
+#audit_clean RouterProvenance.noApp4_of_I RouterProvenance.noApp4_of_K RouterProvenance.peel_from_S
+
+/-- info: 'RouterProvenance.peel_from_S' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.peel_from_S

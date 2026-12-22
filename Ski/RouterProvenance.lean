@@ -470,4 +470,58 @@ theorem noApp4_startR4 (α R v : Term) : NoApp4 (startR4 α R v) :=
     noApp4_ap_of_not4 (noApp4_lift 0 α) (noApp4_labX4 R) (not_origIn4_lift (by decide) α)
   noApp4_ap_of_not4 g (noApp4_lift 2 (cv v)) (not_origIn4_ap (not_origIn4_lift (by decide) α))
 
+
+/-! ## 10. Which clause peels: only `S`, and only one way
+
+With the base case in hand the classification reduces to a single step.  `stepL` has three firing clauses, and
+the two that DISCARD cannot peel: the `I`-clause returns the argument and the `K`-clause returns a subterm of
+the function, both already free of peelings.  Only the `S`-clause builds new nodes, and `peel_from_S` says what
+a peeling built there must look like -- reader material in the `y`- or `z`-slot meeting the argument.
+
+`S ⬝ S ⬝ R ⬝ A →¹ S ⬝ A ⬝ (R ⬝ A)` is that event with `R` in the `z`-slot, and it is `zz R`'s own redex: one of
+`INTERFACES.md`'s four shapes, the 8-step one.  So the enumeration bottoms out where the interface sheet says
+it should, which is the first independent corroboration that the four-shape list is the right list. -/
+
+/-- Reader material is decidable, so the case splits below need no choice. -/
+instance decOrigIn4 : ∀ t : LTm, Decidable (OrigIn (· = 4) t)
+  | .lf _ o => inferInstanceAs (Decidable (o = 4))
+  | .ap f x =>
+    have := decOrigIn4 f
+    have := decOrigIn4 x
+    inferInstanceAs (Decidable (OrigIn (· = 4) f ∧ OrigIn (· = 4) x))
+
+/-- The `I`-clause returns the argument, which already had no peeling. -/
+theorem noApp4_of_I {o : Nat} {x : LTm} (h : NoApp4 (.ap (.lf .cI o) x)) : NoApp4 x := h.2.1
+
+/-- The `K`-clause returns a subterm of the function, which already had no peeling. -/
+theorem noApp4_of_K {o : Nat} {y x : LTm} (h : NoApp4 (.ap (.ap (.lf .cK o) y) x)) :
+    NoApp4 y := h.1.2.1
+
+/-- **Only the `S`-clause can peel, and a peeling built there is reader material from the `y`- or `z`-slot
+meeting the argument.**  This is the creation step of the enumeration. -/
+theorem peel_from_S {o : Nat} {y z x : LTm}
+    (h : NoApp4 (.ap (.ap (.ap (.lf .cS o) y) z) x))
+    (hu : ¬ NoApp4 (.ap (.ap y x) (.ap z x))) :
+    (¬ OrigIn (· = 4) x ∧ (OrigIn (· = 4) y ∨ OrigIn (· = 4) z)) ∨
+      (OrigIn (· = 4) y ∧ OrigIn (· = 4) x ∧ ¬ OrigIn (· = 4) z) := by
+  have hy : NoApp4 y := h.1.1.2.1
+  have hz : NoApp4 z := h.1.2.1
+  have hx : NoApp4 x := h.2.1
+  by_cases h4x : OrigIn (· = 4) x
+  · right
+    by_cases h4y : OrigIn (· = 4) y
+    · by_cases h4z : OrigIn (· = 4) z
+      · exact absurd ⟨⟨hy, hx, fun k => k.2 h4x⟩, ⟨hz, hx, fun k => k.2 h4x⟩,
+          fun k => k.2 ⟨h4z, h4x⟩⟩ hu
+      · exact ⟨h4y, h4x, h4z⟩
+    · exact absurd ⟨⟨hy, hx, fun k => k.2 h4x⟩, ⟨hz, hx, fun k => k.2 h4x⟩,
+        fun k => h4y k.1.1⟩ hu
+  · refine .inl ⟨h4x, ?_⟩
+    by_cases h4y : OrigIn (· = 4) y
+    · exact .inl h4y
+    · by_cases h4z : OrigIn (· = 4) z
+      · exact .inr h4z
+      · exact absurd ⟨⟨hy, hx, fun k => h4y k.1⟩, ⟨hz, hx, fun k => h4z k.1⟩,
+          fun k => h4y k.1.1⟩ hu
+
 end RouterProvenance
