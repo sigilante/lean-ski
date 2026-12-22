@@ -767,4 +767,53 @@ theorem start_clean (α R v : Term) :
     NoApp4 (startR4 α R v) ∧ NoLeafApp4 (startR4 α R v) :=
   ⟨noApp4_startR4 α R v, noLeafApp4_startR4 α R v⟩
 
+
+/-! ## 16. The y-slot is excluded, and the peeling is the z-slot case
+
+§15's predicate does the work directly, with no spine indices: the `y`-slot redex contains the node
+`.ap (.lf .cS o) y` with `y` reader material, which is exactly what `NoLeafApp4` forbids.  So wherever
+`NoLeafApp4` holds, `peel_from_S`'s disjunction collapses to ONE case -- reader material in the `z`-slot
+meeting a non-reader argument, which §13 identifies as `zz R`'s redex.
+
+The head leaf's own origin needs no hypothesis: if it were `4` the whole redex would be reader material, and
+then nothing it builds is a peeling at all. -/
+
+/-- **The `y`-slot is forbidden**: a non-reader `S` at the head cannot be applied to reader material. -/
+theorem no_y_slot {o : Nat} {y z x : LTm}
+    (hl : NoLeafApp4 (.ap (.ap (.ap (.lf .cS o) y) z) x)) (ho : o ≠ 4) :
+    ¬ OrigIn (· = 4) y := fun h4 => hl.1.1.2.2 ⟨ho, h4⟩
+
+/-- **So a peeling is the `z`-slot case.**  Given both invariants at the peeling state, the reader material sits
+in the `z`-slot and the argument is not reader material -- the shape `S ⬝ y ⬝ R ⬝ A`, which is `zz R`'s redex
+when `y` is the bare `S` leaf. -/
+theorem peel_is_z_slot {o : Nat} {y z x : LTm}
+    (hn : NoApp4 (.ap (.ap (.ap (.lf .cS o) y) z) x))
+    (hl : NoLeafApp4 (.ap (.ap (.ap (.lf .cS o) y) z) x))
+    (hu : ¬ NoApp4 (.ap (.ap y x) (.ap z x))) :
+    OrigIn (· = 4) z ∧ ¬ OrigIn (· = 4) x := by
+  have hy : NoApp4 y := hn.1.1.2.1
+  have hz : NoApp4 z := hn.1.2.1
+  have hx : NoApp4 x := hn.2.1
+  by_cases ho : o = 4
+  · subst ho
+    have h4y : OrigIn (· = 4) y := by
+      by_cases hcy : OrigIn (· = 4) y
+      · exact hcy
+      · exact absurd ⟨rfl, hcy⟩ hn.1.1.2.2
+    have h4z : OrigIn (· = 4) z := by
+      by_cases hcz : OrigIn (· = 4) z
+      · exact hcz
+      · exact absurd ⟨⟨rfl, h4y⟩, hcz⟩ hn.1.2.2
+    have h4x : OrigIn (· = 4) x := by
+      by_cases hcx : OrigIn (· = 4) x
+      · exact hcx
+      · exact absurd ⟨⟨⟨rfl, h4y⟩, h4z⟩, hcx⟩ hn.2.2
+    exact absurd (noApp4_ap_of_both (noApp4_ap_of_both hy hx h4x)
+      (noApp4_ap_of_both hz hx h4x) ⟨h4z, h4x⟩) hu
+  · rcases peel_from_S hn hu with ⟨hx4, hyz⟩ | ⟨h4y, -, -⟩
+    · rcases hyz with h4y | h4z
+      · exact absurd h4y (no_y_slot hl ho)
+      · exact ⟨h4z, hx4⟩
+    · exact absurd h4y (no_y_slot hl ho)
+
 end RouterProvenance

@@ -21173,3 +21173,16 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.noLeafApp4_startR4' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterProvenance.noLeafApp4_startR4
+
+-- ### The y-slot is excluded; the peeling is the z-slot case (2026-12-23)
+-- `no_y_slot`: the y-slot redex contains the node `.ap (.lf .cS o) y` with y reader material, which is
+-- exactly what NoLeafApp4 forbids -- so no spine indices are needed for the conditional form.
+-- `peel_is_z_slot`: given BOTH invariants at the peeling state, peel_from_S's disjunction collapses to
+-- ONE case, reader material in the z-slot with a non-reader argument -- the shape S ⬝ y ⬝ R ⬝ A, which
+-- §13 identifies as zz R's redex.  The head leaf's own origin needs no hypothesis: if it were 4 the
+-- whole redex is reader material and nothing it builds is a peeling.  Both AXIOM-FREE.
+-- WHAT IS STILL CONDITIONAL: NoLeafApp4 is proved only at the START, not preserved.
+#audit_clean RouterProvenance.no_y_slot RouterProvenance.peel_is_z_slot
+
+/-- info: 'RouterProvenance.peel_is_z_slot' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.peel_is_z_slot
