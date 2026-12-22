@@ -11,13 +11,16 @@ History: `notes/UNIV-STEP2-LOG.md` entry 92 (the question), entry 96 (checked at
 inert arguments, written to HUNT a counterexample, no witness).  This file replaces those bounds
 with a proof.
 
-What it bears on: the escape of log entry 91, carried as part of `notes/LAWS.md`
-L-Lean.RouterEnum.1 -- the deposit state `[w R, cv v, cv v]` routes if two copies of the loop's
-visitor sit ADJACENT in the item list -- which until now was excluded only by sweeps.  The link is
-NOT formal and nothing here establishes it: it holds only in so far as that run is an instance of
-the shape below, i.e. with the visitor `cv v` one of the run's own pairwise distinct inert
-arguments.  Whether it is, and what of the ledger entry that retires, is for the ledger to say; this
-file states and proves the general lemma only.
+What it bears on, AND WHY THAT BEARING IS NOT CLAIMED: the escape of log entry 91, carried as part of
+`notes/LAWS.md` L-Lean.RouterEnum.1 -- the deposit state `[w R, cv v, cv v]` routes if two copies of
+the loop's visitor sit ADJACENT in the item list.  This file does NOT retire that escape, and the
+ledger must not record it as retired on this file's strength.  The lemma speaks of two adjacent
+BARE ARGUMENTS of the run; the escape's pair is two copies of `cv v`, and `cv v` is a FIRING pure-S
+packet, not an inert argument (`notes/checks/p4/zero/front2.lean`, `launchT`: `cv (w R) ⬝ a ⬝ T`
+goes in 5 head steps).  Its copies are therefore CREATED items, which neither
+`no_adjacent_same_atom` nor even `no_origin_i_before_atom` forbids.  Log entry 96 ran two checks --
+the router runs for `X` and `cv v`, and the general shape; of those, only the general shape, the one
+entries 92 and 108 state, is proved here.  (Wizard, 2026-12-22, finding G3.)
 
 **The informal lemma.**  Let `C` be a closed term and run `C a₁ ⋯ a_k` by head reduction, with the
 `aᵢ` pairwise distinct INERT atoms (this program's idiom for a variable: a `K`-headed term, as in
@@ -36,8 +39,10 @@ keep their adjacency.  THE GAP: when `a` becomes the head its OWN spine argument
 increases STRICTLY immediately in front of a bare argument.  Then the gap case is immediate: the
 item in front of `c` inside `a` has `ro a`, and `ro a ≤ ro b < ro c = i` because `b` stood directly
 in front of the bare `c` in the OLD state.  The same one inequality settles the pair inside the new
-node `b ⬝ c`, and the pair `(b ⬝ c, r₀)` follows from `(c, r₀)`.  All four new pairs of a step are
-discharged from the strict clause at the previous state, so `Inv` propagates (`Inv_stepA`).
+node `b ⬝ c`.  The other two pairs need no strictness of their own: `(c, b ⬝ c)` because `b ⬝ c` is
+an application and so never a bare argument, and `(b ⬝ c, r₀)` because `ro (b ⬝ c) = ro c` exactly
+(`ro_stepA`), so whatever `(c, r₀)` had transports unchanged.  So `Inv` propagates (`Inv_stepA`),
+and the strict clause is consumed only at the two pairs that touch the third item.
 
 **What is reused from `Ski/SpineOrder.lean`.**  Its alphabet `SpineOrder.Comb` and `Comb.toTerm`
 verbatim; the design of the whole file (a labelled calculus plus an erasure simulation, which is
@@ -69,10 +74,14 @@ the repo's `iter m`.
   content; everything else reads it off.
 * `no_origin_i_before_atom`: at every state, nothing whose rightmost leaf comes from `aᵢ` stands
   directly in front of a bare `aᵢ`.  STRONGER than asked.
-* `no_adjacent_same_atom`, `adjacency_law_hd`: the lemma itself, for an arbitrary `C : Term` (`K`
-  and `I` admitted) and an arbitrary family of `K`-headed arguments, at every state of a `Hd` run.
+* `no_adjacent_same_atom`, `adjacency_law_hd`: the lemma about the LABELLED items, for an arbitrary
+  `C : Term` (`K` and `I` admitted) and any family of `K`-headed arguments, at every state of a `Hd`
+  run.  Distinctness is not a hypothesis there and is not needed: the arguments are distinct by
+  LABEL.  That also means it is the `Term` statement, not this one, that rules out two adjacent
+  items being the same TERM; see the bullets on `hAinj` below.
 * `adjacency_lemma`: the lemma about real `Term` spines (`HnfSound.spine`), for a pure-S `C` and
-  arguments `aᵢ = K ⬝ Wᵢ` pairwise distinct.
+  arguments `aᵢ = K ⬝ Wᵢ` pairwise distinct.  Both of those hypotheses are load-bearing; the bullets
+  below say why.
 * `ex_adjacency`: `adjacency_lemma` is not vacuous.  Its hypotheses hold together on a real run --
   `aᵢ = K ⬝ Sⁱ⁺¹` (`atomK_shape`, `atomK_inj`), `C = S (S S) S` (`exC_pureS`), five arguments, four
   `Hd` steps (`ex_hd`) -- and at state 3 two BARE arguments do stand side by side in the real spine
@@ -95,11 +104,37 @@ the repo's `iter m`.
   this reason).  Nothing here rules out `Wᵢ = A j` for some `j` -- a reader who wants the `Term`
   statement at a stalled state must also assume that no argument occurs inside another.  The
   LABELLED statement (`adjacency_law_hd`) holds at every state, stalled or not.
-* `stepA` has the `S` rule only.  Nothing here says what happens if a `K` or an `I` step fires; with
-  `K`-headed arguments such a step would reduce INSIDE an argument, which is precisely what "inert"
-  forbids.  `Hd` is the run this program means by head reduction (`Ski/LazyHolder.lean`).
+* THE COVERAGE ENDS AT THE FIRST STALL.  `stepA` has the `S` rule only, which is exactly `Hd`'s
+  discipline (`Hd.step` carries `hdS t = true`), and `Hd` is the run this program means by head
+  reduction (`Ski/LazyHolder.lean`).  But the repo's own `step?`/`iter` does NOT stop there: on this
+  file's own example, `ParityStack.runH 5 exStart = none` while `iter 5 exStart` is `some v` --
+  `step?` fires the `K` and keeps going.  Every state from the first stall on is outside every
+  `Hd n`, hence outside every theorem here, and those states are not all `hdK`-headed either, so the
+  `hdK v = false` side condition of `adjacency_lemma` is NOT what marks the boundary; `m ≤ n` for an
+  `Hd n` run is.  Nor is extending `stepA` a matter of adding two lines: a `K` step at the head of
+  `K ⬝ Wᵢ ⬝ u₁ ⬝ …` does not reduce inside an argument, it DISCARDS the item `u₁` and promotes the
+  argument's interior `Wᵢ` to the head -- which `ATm` cannot even express, since `atm i` is a leaf
+  with no interior.  The three `#guard`s under "The two scope limits" check this, so it is not
+  prose.  (An earlier version of this bullet said such a step "would reduce INSIDE an argument".
+  That was false, and it was offered as the justification for the restriction, which it is not: the
+  justification is that `Hd` is the run.  Wizard, 2026-12-22, finding G1.)
+* `adjacency_lemma` asks `A i = K ⬝ Wᵢ`, a `K` applied to EXACTLY ONE argument -- narrower than the
+  inert idiom it cites, which is `hdK (A i) = true` (`LazyHolder.Ok.inert`), and under which
+  `K ⬝ W ⬝ V` is inert too.  `adjacency_law_hd` does ask only `hdK`.  The narrowing is NECESSARY,
+  not a convenience: with arguments of differing spine length the reflection `erase_eq_atom` is
+  FALSE.  Take `A 1 = K ⬝ P` and `A 2 = K ⬝ P ⬝ Q`, distinct and both inert; then
+  `ATm.ap (.atm 1) g` with `g.erase = Q` erases to `A 2` and is `K`-free, yet is not `atm 2` -- so a
+  `Term` spine CAN counterfeit an argument out of another argument, and the labelled statement does
+  not see it.  That family is `badA` below and the four `#guard`s there check every clause of the
+  counterexample.  Asking every `A i` to have spine length 1 is what rules it out; a general
+  `hdK`-headed version would need the extra hypothesis that no argument is another applied to more
+  arguments.  (Raised as Wizard finding G2, 2026-12-22, with the guess that the narrowing was a
+  convenience of the shape match; `badA` is why it is not.)
 * The arguments get the distinct origins `1, …, k` in increasing order, as the lemma says; nothing
-  here covers a repeated or permuted origin.  `C`'s leaves all get origin `0`.
+  here covers a repeated or permuted origin.  `C`'s leaves all get origin `0`.  `hAinj` asks the
+  whole family `A : ℕ → Term` to be injective, not just the `k` arguments in play; for a run of `k`
+  arguments that is no restriction (extend any distinct `a₁ ⋯ a_k` arbitrarily), but it is what the
+  statement literally says.
 * "Pairwise distinct" is a hypothesis of `adjacency_lemma` (`hAinj`) ONLY.  `adjacency_law_hd` does
   not ask it and is not stronger for that: its items are items of `ATm`, where the arguments are
   distinct by LABEL whatever `A` does.  Two adjacent items could be `atm 2` and `atm 5` with
@@ -180,8 +215,8 @@ theorem stepA_redex : ∀ {f x t' : ATm}, stepA f = none → stepA (.ap f x) = s
 
 /-! ## The invariant -/
 
-/-- `ro` does not go down along any spine at any depth, and it goes down STRICTLY nowhere, but
-strictly UP just in front of an inert atom. -/
+/-- Along any spine at any depth `ro` does not go down, and in front of an inert atom it goes up
+STRICTLY.  The first clause is `SpineOrder.Ordered`; the second is what closes the gap. -/
 inductive Inv : ATm → Prop
   | lf (c : Comb) (o : Nat) : Inv (.lf c o)
   | atm (i : Nat) : Inv (.atm i)
@@ -959,6 +994,30 @@ theorem ex_adjacency (i : Nat) : ∀ {v : Term}, iter 3 exStart = some v →
 -- The run really does take four steps and really does stall at the fifth.
 #guard (ParityStack.runH 4 exStart).isSome
 #guard (ParityStack.runH 5 exStart).isNone
+
+
+/-! ### The two scope limits, kernel-checked rather than asserted -/
+
+-- COVERAGE ENDS AT THE FIRST STALL.  `Hd` stops after four steps, but the repo's own `step?` fires
+-- the argument's `K` and keeps going; state 5 is a real state of `iter` that no theorem here
+-- reaches, and its head is not even `K`.
+#guard (ParityStack.runH 5 exStart).isNone
+#guard (iter 5 exStart).isSome
+#guard (iter 5 exStart).map ParityReader.hdK = some false
+
+-- WHY `adjacency_lemma` ASKS `A i = K ⬝ Wᵢ` AND NOT MERELY `hdK (A i) = true`.  With arguments of
+-- differing spine length a `Term` spine can counterfeit one argument out of another, and
+-- `erase_eq_atom` fails: `badA 1 = K S` and `badA 2 = K S S` are distinct and both inert, yet the
+-- `K`-free item `a₁ ⬝ S⁰` erases to `badA 2` without being the atom `a₂`.
+def badA : Nat → Term
+  | 1 => Term.K ⬝ Term.S
+  | 2 => Term.K ⬝ Term.S ⬝ Term.S
+  | i => Term.K ⬝ tally (i + 2)
+
+#guard ParityReader.hdK (badA 1) && ParityReader.hdK (badA 2) && badA 1 ≠ badA 2
+#guard ATm.erase badA (.ap (.atm 1) (.lf .cS 0)) = badA 2
+#guard kFree (.ap (.atm 1) (.lf .cS 0))
+#guard (ATm.ap (.atm 1) (.lf .cS 0)) ≠ ATm.atm 2
 
 
 end BareAdjacency
