@@ -21154,3 +21154,22 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.zz_reduct_peels' does not depend on any axioms -/
 #guard_msgs in #print axioms RouterProvenance.zz_reduct_peels
+
+-- ### The leaf-application invariant, start case (2026-12-23)
+-- §14's y-slot argument needs one more predicate: no node applies a NON-READER LEAF to reader
+-- material, which is the node `.ap (.lf .cS o) (lift 4 R)` that the y-slot redex requires.
+-- `noLeafApp4_startR4` shows the start has none, and `start_clean` is the full base case.
+-- The qualification "non-reader" is load-bearing: inside `lift 4 R` itself a leaf IS applied to
+-- reader material whenever R is an application (R = S ⬝ S gives `.ap (.lf .cS 4) (.lf .cS 4)`), and
+-- the origin on the leaf is what tells those apart.  PRESERVATION IS NOT PROVED: it needs the reader
+-- never to be a bare spine item, for which the spine machinery is not built here.
+#audit_clean RouterProvenance.noLeafApp4_ap_of_ap RouterProvenance.noLeafApp4_ap_of_not4
+#audit_clean RouterProvenance.noLeafApp4_lift RouterProvenance.noLeafApp4_zz_inner
+#audit_clean RouterProvenance.noLeafApp4_labZZ4 RouterProvenance.noLeafApp4_labHH4
+#audit_clean RouterProvenance.noLeafApp4_labW4 RouterProvenance.noLeafApp4_labX4
+#audit_clean RouterProvenance.noLeafApp4_startR4 RouterProvenance.start_clean
+#audit_clean RouterProvenance.not_origIn4_labZZ4 RouterProvenance.not_origIn4_labHH4
+#audit_clean RouterProvenance.not_origIn4_labW4 RouterProvenance.not_origIn4_labX4
+
+/-- info: 'RouterProvenance.noLeafApp4_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.noLeafApp4_startR4

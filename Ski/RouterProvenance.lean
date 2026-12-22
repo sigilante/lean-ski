@@ -664,4 +664,107 @@ with one real subtlety: when `R` is itself a leaf (`R = K` is a legitimate reade
 material is a leaf too, so the invariant cannot be stated by a structural recursion that assumes reader blocks
 are applications.  Until it is proved, `peel_from_S`'s disjunction stands with both slots live. -/
 
+
+/-! ## 15. Towards the y-slot exclusion: the leaf-application invariant
+
+§14's argument needs one predicate: no node applies a NON-READER LEAF to reader material.  That is the node the
+`y`-slot redex requires -- `.ap (.lf .cS o) (lift 4 R)` -- and `noLeafApp4_startR4` shows the start has none.
+
+The qualification "non-reader" is not decoration.  Inside `lift 4 R` itself there are nodes applying a leaf to
+reader material whenever `R` is an application: `R = S ⬝ S` gives `.ap (.lf .cS 4) (.lf .cS 4)`.  Those are
+internal to the reader and harmless, and the origin on the leaf is exactly what tells them apart -- the same
+trick that made §7 work where §6 could not. -/
+
+/-- `t` is a leaf that is not reader material. -/
+def nonReaderLeaf : LTm → Prop
+  | .lf _ o => o ≠ 4
+  | .ap _ _ => False
+
+/-- No node applies a non-reader leaf to reader material. -/
+def NoLeafApp4 : LTm → Prop
+  | .lf _ _ => True
+  | .ap f x => NoLeafApp4 f ∧ NoLeafApp4 x ∧ ¬ (nonReaderLeaf f ∧ OrigIn (· = 4) x)
+
+/-- An application in function position is not a leaf, so the node is harmless. -/
+theorem noLeafApp4_ap_of_ap {f₁ f₂ x : LTm} (hf : NoLeafApp4 (.ap f₁ f₂)) (hx : NoLeafApp4 x) :
+    NoLeafApp4 (.ap (.ap f₁ f₂) x) := ⟨hf, hx, fun h => h.1⟩
+
+/-- and a non-reader argument makes it harmless whatever the function is. -/
+theorem noLeafApp4_ap_of_not4 {f x : LTm} (hf : NoLeafApp4 f) (hx : NoLeafApp4 x)
+    (h4 : ¬ OrigIn (· = 4) x) : NoLeafApp4 (.ap f x) := ⟨hf, hx, fun h => h4 h.2⟩
+
+/-- Inside a uniformly-labelled block: at origin `4` the leaves are reader material, so `nonReaderLeaf` fails;
+at any other origin the arguments are not reader material. -/
+theorem noLeafApp4_lift (o : Nat) : ∀ t : Term, NoLeafApp4 (lift o t)
+  | Term.S | Term.K | Term.I => trivial
+  | Term.app f x => by
+    by_cases ho : o = 4
+    · refine ⟨noLeafApp4_lift o f, noLeafApp4_lift o x, ?_⟩
+      rintro ⟨hl, -⟩
+      cases f with
+      | S | K | I => exact hl (by simp [ho])
+      | app _ _ => exact hl
+    · exact noLeafApp4_ap_of_not4 (noLeafApp4_lift o f) (noLeafApp4_lift o x)
+        (not_origIn4_lift ho x)
+
+theorem noLeafApp4_zz_inner (R : Term) : NoLeafApp4 (zz_inner R) :=
+  noLeafApp4_ap_of_ap
+    (noLeafApp4_ap_of_not4 trivial trivial (not_origIn4_lf (by decide)))
+    (noLeafApp4_lift 4 R)
+
+theorem noLeafApp4_labZZ4 (R : Term) : NoLeafApp4 (labZZ4 R) :=
+  noLeafApp4_ap_of_not4 trivial (noLeafApp4_zz_inner R)
+    (not_origIn4_ap (not_origIn4_ap (not_origIn4_lf (by decide))))
+
+
+theorem not_origIn4_labHH4 (R : Term) : ¬ OrigIn (· = 4) (labHH4 R) :=
+  not_origIn4_ap (not_origIn4_labZZ4 R)
+
+theorem not_origIn4_labW4 (R : Term) : ¬ OrigIn (· = 4) (labW4 R) :=
+  not_origIn4_ap (not_origIn4_ap (not_origIn4_lf (by decide)))
+
+theorem not_origIn4_labX4 (R : Term) : ¬ OrigIn (· = 4) (labX4 R) :=
+  not_origIn4_ap (not_origIn4_lf (by decide))
+
+theorem noLeafApp4_labHH4 (R : Term) : NoLeafApp4 (labHH4 R) :=
+  have a : NoLeafApp4 (.ap (lift 1 ReusedLoop.qf) (labZZ4 R)) :=
+    noLeafApp4_ap_of_not4 (noLeafApp4_lift 1 _) (noLeafApp4_labZZ4 R)
+      (not_origIn4_labZZ4 R)
+  noLeafApp4_ap_of_not4 (noLeafApp4_labZZ4 R) a
+    (not_origIn4_ap (not_origIn4_lift (by decide) ReusedLoop.qf))
+
+theorem noLeafApp4_labW4 (R : Term) : NoLeafApp4 (labW4 R) :=
+  have b : NoLeafApp4 (.ap (.lf .cS 3) (lift 1 (S ⬝ Cost.k0))) :=
+    noLeafApp4_ap_of_not4 trivial (noLeafApp4_lift 1 _) (not_origIn4_lift (by decide) _)
+  have c : NoLeafApp4 (.ap (.ap (.lf .cS 1) (.lf (c := .cS) 1)) (labHH4 R)) :=
+    noLeafApp4_ap_of_not4
+      (noLeafApp4_ap_of_not4 trivial trivial (not_origIn4_lf (by decide)))
+      (noLeafApp4_labHH4 R) (not_origIn4_labHH4 R)
+  noLeafApp4_ap_of_not4 b c (not_origIn4_ap (not_origIn4_ap (not_origIn4_lf (by decide))))
+
+theorem noLeafApp4_labX4 (R : Term) : NoLeafApp4 (labX4 R) :=
+  have d : NoLeafApp4 (.ap (.lf .cS 1) RouterEscape.Q1) :=
+    noLeafApp4_ap_of_not4 trivial (noLeafApp4_lift 1 (S ⬝ (S ⬝ S)))
+      (not_origIn4_lift (by decide) _)
+  have e : NoLeafApp4 (.ap (.ap (.lf .cS 1) RouterEscape.Q1) (labW4 R)) :=
+    noLeafApp4_ap_of_not4 d (noLeafApp4_labW4 R) (not_origIn4_labW4 R)
+  noLeafApp4_ap_of_not4 trivial e
+    (not_origIn4_ap (not_origIn4_ap (not_origIn4_lf (o := 1) (by decide))))
+
+/-- **The start applies no non-reader leaf to reader material** -- so the node the `y`-slot redex needs is
+absent at the start, which is §14's base case. -/
+theorem noLeafApp4_startR4 (α R v : Term) : NoLeafApp4 (startR4 α R v) :=
+  have g : NoLeafApp4 (.ap (lift 0 α) (labX4 R)) :=
+    noLeafApp4_ap_of_not4 (noLeafApp4_lift 0 α) (noLeafApp4_labX4 R) (not_origIn4_labX4 R)
+  noLeafApp4_ap_of_not4 g (noLeafApp4_lift 2 (cv v)) (not_origIn4_lift (by decide) (cv v))
+
+
+/-- **The full base case of §14**: the start neither peels nor applies a non-reader leaf to reader material.
+Both halves are needed -- the first says the reader is unexposed, the second says the node the `y`-slot redex
+would need is absent.  What is still missing is that the SECOND half is preserved, which needs the reader never
+to be a bare spine item; §14 gives the argument and the spine machinery for it is not built here. -/
+theorem start_clean (α R v : Term) :
+    NoApp4 (startR4 α R v) ∧ NoLeafApp4 (startR4 α R v) :=
+  ⟨noApp4_startR4 α R v, noLeafApp4_startR4 α R v⟩
+
 end RouterProvenance
