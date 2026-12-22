@@ -23,7 +23,11 @@ SECOND item.  So the route exists iff the loop's visitor `cv v` ever heads with 
 
 **Proved here.**
 * `escape_routes`: `nn (w R) ⬝ cv v ⬝ rest` comes to `R ⬝ cv v` in 45 steps, for every `R`, `v`, `rest`.  So the
-  escape term really is a router -- the law is an equivalence, not a one-way bound.
+  escape term really is a router.  That is the SUFFICIENT direction ONLY, and calling it an equivalence
+  (as this docstring did until 2026-12-23) was wrong: nothing here says a router must pass through that shape.
+  `RouterEscape.nec_outside_false` since refutes the per-pair converse outright, by the same diagonal that
+  refuted the first `CostLaw` below; the converse that matters -- that some well-chosen pair's run visits an
+  escape state -- is open, and is the bottleneck of this whole line.
 * `t3_deposits`: the spine arguments of `T3 ⬝ z` are `[S ⬝ (S ⬝ S), z]`.  This is the structural fact that puts
   `S ⬝ (S ⬝ S)` in front of a freshly deposited `w R`, and it is pure syntax -- nothing α does can change it.
 * `cv_spine`: the spine arguments of `cv z` are `[T3 ⬝ z]`, so the only way into `T3 ⬝ z` is through `cv z`'s
