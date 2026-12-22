@@ -20638,4 +20638,4 @@ open Ski.Audit
   SpineOrder.ordering_law_state
 
 -- The cost law: why the zero branch's visitor never picks the released router (UNIV-ROAD step 2)
-#audit_clean Cost.escape_routes Cost.t3_deposits Cost.cv_spine Necessity.zero_not_after Necessity.router_origins Necessity.alpha_item_first Necessity.le_after
+#audit_clean Cost.escape_routes Cost.t3_deposits Cost.cv_spine Necessity.zero_not_after Necessity.router_origins Necessity.alpha_item_first Necessity.le_after Cost.seed_picks

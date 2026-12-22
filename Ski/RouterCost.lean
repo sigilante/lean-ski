@@ -64,6 +64,14 @@ theorem t3_deposits (z : Term) : argsT (T3 ⬝ z) [] = [S ⬝ (S ⬝ S), z] := r
 /-- and the only way into `T3 ⬝ z` is `cv z`'s own unfolding. -/
 theorem cv_spine (z : Term) : argsT (cv z) [] = [T3 ⬝ z] := rfl
 
+set_option maxRecDepth 8000 in
+/-- **The constructive seed** (log entry 67): the continuation the crux needs EXISTS when it need not carry the
+visitor's own material -- `S (S S)` hands the visitor the pair `(P, Q)` with `Q` second, and a `cv`-term picks its
+second.  Parametric in `v`, `P`, `Q`.  What the bound of `L-Lean.RouterEnum.1` measures is therefore the cost of
+`α` having to pay for `X`, not the absence of the shape. -/
+theorem seed_picks (v P Q : Term) : Go 8 (S ⬝ (S ⬝ S) ⬝ cv v ⬝ P ⬝ Q) Q :=
+  go_of ⟨[_, _, _, _], .of_runH rfl⟩
+
 /-- The predicate the sweeps stand in for: `α` routes the loop's visitor back to the reader, FOR EVERY reader
 and visitor.  The quantifiers sit inside deliberately: with `R` and `v` outside, the diagonal `R := α`,
 `v := w α` satisfies the body in zero steps (the start already has the target shape), which made the first
