@@ -638,6 +638,7 @@ import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.PointwiseFixedPoint
 
 /-!
 # The audit manifest — build-enforced
@@ -20780,3 +20781,81 @@ open Ski.Audit
   LazyHolder.Bad.inert
   LazyHolder.Bad.two
   LazyHolder.Bad.more
+
+-- PointwiseFixedPoint (Open Question A6): pointwise fixed points f ⬝ t =_β t in closed pure S.
+-- Right-multiplication rank certificate eliminates 21/38 blocks of t for arbitrary left-application
+-- chains (no_left_chain_fp); link_wrap + ss_bound + no_S_p_p eliminates S ⬝ x ⬝ t =_β t for all
+-- 20 acyclic blocks of x including non-normalizing x (no_fp_S_acyclic) plus all normalizing 1-item
+-- HNFs (no_fp_hnf1_norm); lemma_TD + lemma_P3 + last_root + lemma_SS_sz eliminates t =_β S (S t) v
+-- for arbitrary (possibly hnf-less) v (no_S_St_v, no_fp_block7); together with blocks 0, 3, 6, 17
+-- this eliminates 13/38 blocks of f (no_fp_of_dead_f_block) and 35/38 blocks of t unconditionally
+-- (pointwise_fp_restricts_t: fold t ∈ {25, 31, 36}), plus the exact 12/26 HNF/hnf-less split.
+#audit_clean
+  PointwiseFixedPoint.rRankB_eq
+  PointwiseFixedPoint.rRank_le
+  PointwiseFixedPoint.rRank_lt
+  PointwiseFixedPoint.blk17B_eq
+  PointwiseFixedPoint.blk17_step
+  PointwiseFixedPoint.blk17SCC_closed
+  PointwiseFixedPoint.not_mem_17_scc
+  PointwiseFixedPoint.wrap_rRank_le
+  PointwiseFixedPoint.wrap_pure
+  PointwiseFixedPoint.wrap_rRank_lt
+  PointwiseFixedPoint.no_wrap_conv_of_acyclic
+  PointwiseFixedPoint.wrap_blk17SCC
+  PointwiseFixedPoint.wrap_17_is_iterS
+  PointwiseFixedPoint.iterS_shift
+  PointwiseFixedPoint.no_iterS_succ_conv
+  PointwiseFixedPoint.no_wrap_conv_17
+  PointwiseFixedPoint.no_left_chain_fp
+  PointwiseFixedPoint.link_wrap
+  PointwiseFixedPoint.nonlit_of_S_fp
+  PointwiseFixedPoint.sspath_of_S_acyclic
+  PointwiseFixedPoint.no_fp_S_acyclic
+  PointwiseFixedPoint.tower_nf
+  PointwiseFixedPoint.tower_normalizing
+  PointwiseFixedPoint.no_fp_S_norm
+  PointwiseFixedPoint.no_fp_S_tower
+  PointwiseFixedPoint.no_fp_hnf1_norm
+  PointwiseFixedPoint.sStvB_eq
+  PointwiseFixedPoint.fold_of_S_St_v
+  PointwiseFixedPoint.xqSSB_eq
+  PointwiseFixedPoint.xq_SS_is_1
+  PointwiseFixedPoint.no_S_St_v
+  PointwiseFixedPoint.blk7B_eq
+  PointwiseFixedPoint.shape7
+  PointwiseFixedPoint.no_fp_block3
+  PointwiseFixedPoint.no_fp_block6
+  PointwiseFixedPoint.no_fp_block7
+  PointwiseFixedPoint.deadHnf1B_eq
+  PointwiseFixedPoint.no_fp_of_dead_hnf1
+  PointwiseFixedPoint.no_fp_of_dead_f_block
+  PointwiseFixedPoint.botSplitB_eq
+  PointwiseFixedPoint.no_hnf_fp_of_bot_block
+  PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block
+  PointwiseFixedPoint.survivingTB_eq
+  PointwiseFixedPoint.pointwise_fp_restricts_t
+
+/-- info: 'PointwiseFixedPoint.no_left_chain_fp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_left_chain_fp
+
+/-- info: 'PointwiseFixedPoint.no_fp_S_acyclic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_fp_S_acyclic
+
+/-- info: 'PointwiseFixedPoint.no_fp_hnf1_norm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_fp_hnf1_norm
+
+/-- info: 'PointwiseFixedPoint.no_S_St_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_S_St_v
+
+/-- info: 'PointwiseFixedPoint.no_fp_of_dead_f_block' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_fp_of_dead_f_block
+
+/-- info: 'PointwiseFixedPoint.no_hnf_fp_of_bot_block' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_hnf_fp_of_bot_block
+
+/-- info: 'PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block
+
+/-- info: 'PointwiseFixedPoint.pointwise_fp_restricts_t' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.pointwise_fp_restricts_t
