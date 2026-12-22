@@ -638,6 +638,8 @@ import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.WeakNormBlocks
+import Ski.ActiveScalingObstruction
 
 /-!
 # The audit manifest — build-enforced
@@ -20780,3 +20782,85 @@ open Ski.Audit
   LazyHolder.Bad.inert
   LazyHolder.Bad.two
   LazyHolder.Bad.more
+
+-- WeakNormBlocks (Stage 1: exact 18/1/19 weak-normalization partition of S1's 38 blocks +
+-- recursive WN laws + 39-state HnfProd productivity rejection cls t = 37 → ¬ Normalizing t).
+#audit_clean
+  WeakNormBlocks.normal_S
+  WeakNormBlocks.normal_S1
+  WeakNormBlocks.normal_S2
+  WeakNormBlocks.norm_S
+  WeakNormBlocks.norm_of_conv
+  WeakNormBlocks.norm_S1_iff
+  WeakNormBlocks.norm_S2_iff
+  WeakNormBlocks.normal_isHnf
+  WeakNormBlocks.not_norm_of_bot
+  WeakNormBlocks.clsNormB_eq
+  WeakNormBlocks.cls_ne_37_of_normal
+  WeakNormBlocks.not_norm_of_cls_37
+  WeakNormBlocks.alwaysNormDecompB_eq
+  WeakNormBlocks.tower_normal
+  WeakNormBlocks.norm_of_fold_in_tower
+  WeakNormBlocks.shape2
+  WeakNormBlocks.shape4
+  WeakNormBlocks.shape5
+  WeakNormBlocks.shape7
+  WeakNormBlocks.shape8
+  WeakNormBlocks.shape15
+  WeakNormBlocks.shape19
+  WeakNormBlocks.normalizing_of_alwaysNormBlock
+  WeakNormBlocks.normal_of_isNormalB
+  WeakNormBlocks.pureS_of_isPureSB
+  WeakNormBlocks.mixedWitB_eq
+  WeakNormBlocks.mixedBlock_has_both
+  WeakNormBlocks.partitionB_eq
+  WeakNormBlocks.block_partition_complete
+
+/-- info: 'WeakNormBlocks.norm_of_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakNormBlocks.norm_of_conv
+
+/-- info: 'WeakNormBlocks.not_norm_of_cls_37' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.not_norm_of_cls_37
+
+/-- info: 'WeakNormBlocks.normalizing_of_alwaysNormBlock' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.normalizing_of_alwaysNormBlock
+
+/-- info: 'WeakNormBlocks.mixedBlock_has_both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.mixedBlock_has_both
+
+/-- info: 'WeakNormBlocks.block_partition_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.block_partition_complete
+
+-- ActiveScalingObstruction (Stage 2: zero-inert-atom arbitrary-order pure-S obstructions):
+-- Universal non-contraction (no_nonincreasing_on_nf_numerals, no_finite_readout_on_nf_numerals)
+-- and block-rigidity / wrapper-only collapse (35/38 blocks; tower_numeral_successor_only,
+-- unary_chain_successor_only).
+#audit_clean
+  ActiveScalingObstruction.nf_sz_ge_add
+  ActiveScalingObstruction.nf_sz_lt
+  ActiveScalingObstruction.no_nonincreasing_on_nf_numerals
+  ActiveScalingObstruction.sz_le_maxSz
+  ActiveScalingObstruction.no_finite_readout_on_nf_numerals
+  ActiveScalingObstruction.blockRigidB_eq
+  ActiveScalingObstruction.no_block_preserver_of_29
+  ActiveScalingObstruction.preserver_17_27_eq_S
+  ActiveScalingObstruction.preserver_4_eq_S1
+  ActiveScalingObstruction.fold_tower_ge4
+  ActiveScalingObstruction.tower_numeral_successor_only
+  ActiveScalingObstruction.uChain_pure
+  ActiveScalingObstruction.unary_chain_successor_only
+
+/-- info: 'ActiveScalingObstruction.no_nonincreasing_on_nf_numerals' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.no_nonincreasing_on_nf_numerals
+
+/-- info: 'ActiveScalingObstruction.no_finite_readout_on_nf_numerals' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.no_finite_readout_on_nf_numerals
+
+/-- info: 'ActiveScalingObstruction.no_block_preserver_of_29' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.no_block_preserver_of_29
+
+/-- info: 'ActiveScalingObstruction.tower_numeral_successor_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.tower_numeral_successor_only
+
+/-- info: 'ActiveScalingObstruction.unary_chain_successor_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.unary_chain_successor_only
