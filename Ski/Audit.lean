@@ -638,6 +638,7 @@ import Ski.BareAdjacency
 import Ski.Step2Reload
 import Ski.PureSObstructions
 import Ski.RouterCost
+import Ski.VisitorAdjacency
 
 /-!
 # The audit manifest — build-enforced
@@ -20739,3 +20740,53 @@ open Ski.Audit
 
 /-- info: 'PureSObstructions.three_channel_hl_obstruction' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PureSObstructions.three_channel_hl_obstruction
+
+-- No two adjacent copies of a deposited firing packet (the entry-91 escape's own object)
+#audit_clean VisitorAdjacency.IsPre.base VisitorAdjacency.IsPre.step
+  VisitorAdjacency.IsPre.of_ap VisitorAdjacency.szL_pos VisitorAdjacency.IsPre.szL_lt
+  VisitorAdjacency.IsPre.irrefl VisitorAdjacency.IsPre.hdOrigin_eq
+  VisitorAdjacency.Good.lf VisitorAdjacency.Good.ap VisitorAdjacency.Good.ordered
+  VisitorAdjacency.Good_stepL VisitorAdjacency.Good_iterL
+  VisitorAdjacency.AdjOk.nil VisitorAdjacency.AdjOk.one VisitorAdjacency.AdjOk.cons
+  VisitorAdjacency.AdjOk.tail VisitorAdjacency.adjOk_argsL VisitorAdjacency.AdjOk_items
+  VisitorAdjacency.adjOk_nb VisitorAdjacency.nothing_from_P_before_copy
+  VisitorAdjacency.no_adjacent_copies_nb VisitorAdjacency.no_adjacent_copies
+  VisitorAdjacency.adjOk_no_second_copy VisitorAdjacency.adjOk_at_most_one_copy
+  VisitorAdjacency.at_most_one_copy
+  VisitorAdjacency.erase_labP VisitorAdjacency.hdOrigin_lift VisitorAdjacency.hdOrigin_labP
+  VisitorAdjacency.ro_labP_le VisitorAdjacency.ro_labP_pos
+  VisitorAdjacency.Good_lift VisitorAdjacency.Good_labP
+  VisitorAdjacency.erase_startV VisitorAdjacency.Good_startV
+  VisitorAdjacency.items_are_spine VisitorAdjacency.deposit_states
+  VisitorAdjacency.no_two_adjacent_visitors VisitorAdjacency.loop_deposit
+  VisitorAdjacency.visitor_adjacency_spine
+  VisitorAdjacency.ex_state VisitorAdjacency.ex_erase VisitorAdjacency.ex_lemma_applies
+  VisitorAdjacency.ex_hard_not_good
+  VisitorAdjacency.ex_term_sentence_fails
+
+/-- info: 'VisitorAdjacency.Good_stepL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.Good_stepL
+
+/-- info: 'VisitorAdjacency.nothing_from_P_before_copy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.nothing_from_P_before_copy
+
+/-- info: 'VisitorAdjacency.no_adjacent_copies_nb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.no_adjacent_copies_nb
+
+/-- info: 'VisitorAdjacency.at_most_one_copy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.at_most_one_copy
+
+/-- info: 'VisitorAdjacency.ex_hard_not_good' does not depend on any axioms -/
+#guard_msgs in #print axioms VisitorAdjacency.ex_hard_not_good
+
+/-- info: 'VisitorAdjacency.no_two_adjacent_visitors' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.no_two_adjacent_visitors
+
+/-- info: 'VisitorAdjacency.loop_deposit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.loop_deposit
+
+/-- info: 'VisitorAdjacency.visitor_adjacency_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.visitor_adjacency_spine
+
+/-- info: 'VisitorAdjacency.ex_term_sentence_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms VisitorAdjacency.ex_term_sentence_fails
