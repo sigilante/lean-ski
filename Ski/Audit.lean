@@ -20697,6 +20697,13 @@ open Ski.Audit
   Step2Reload.tb_new_zv Step2Reload.tb_new_wp Step2Reload.a1_rule
   Step2Reload.full_pass Step2Reload.k_passes Step2Reload.endless
 
+-- `reload_o` was cited by S49 and sat outside the gate until 2026-12-23, contrary to this project's
+-- rule that every result goes behind `#audit_clean`.  Found by an adversarial review of that paper.
+#audit_clean Step2Reload.reload_o
+
+/-- info: 'Step2Reload.reload_o' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.reload_o
+
 /-- info: 'Step2Reload.c_zero_pure' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Step2Reload.c_zero_pure
 
