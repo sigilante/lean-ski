@@ -635,6 +635,8 @@ import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.SpineOrder
 import Ski.BareAdjacency
+import Ski.Step2Reload
+import Ski.PureSObstructions
 import Ski.RouterCost
 
 /-!
@@ -20682,3 +20684,58 @@ open Ski.Audit
 
 /-- info: 'BareAdjacency.ex_adjacency' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms BareAdjacency.ex_adjacency
+
+-- Independent Step 2 endless data-dependent pure-S reload machine (kiri)
+#audit_clean Step2Reload.c_zero_pure Step2Reload.d_pure Step2Reload.start_pure
+  Step2Reload.mk_wp_rule Step2Reload.c_zero_step Step2Reload.c_zero_rule
+  Step2Reload.hl_wp Step2Reload.vk_wp Step2Reload.rr_wp Step2Reload.nw_wp
+  Step2Reload.tb_new_zv Step2Reload.tb_new_wp Step2Reload.a1_rule
+  Step2Reload.full_pass Step2Reload.k_passes Step2Reload.endless
+
+/-- info: 'Step2Reload.c_zero_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Step2Reload.c_zero_pure
+
+/-- info: 'Step2Reload.start_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms Step2Reload.start_pure
+
+/-- info: 'Step2Reload.full_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.full_pass
+
+/-- info: 'Step2Reload.k_passes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.k_passes
+
+/-- info: 'Step2Reload.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.endless
+
+-- Pure-S inert-data obstruction theorems 1, A, B, C, D, E (kiri)
+#audit_clean PureSObstructions.sat_B_preserved_P PureSObstructions.sat_B_preserved
+  PureSObstructions.sat_B_no_bare_arg PureSObstructions.sat_B_no_apply_V
+  PureSObstructions.tag_first_S PureSObstructions.tag_first_SS
+  PureSObstructions.tag_first_unique_a PureSObstructions.tag_first_unique_b
+  PureSObstructions.tag_first_unique PureSObstructions.inert_pair_classification
+  PureSObstructions.no_distinct_inert_pair PureSObstructions.no_two_ignorer_app
+  PureSObstructions.hd_succ_not_atom PureSObstructions.hd_succ_not_one_arg_atom
+  PureSObstructions.hd_succ_two_arg_atom PureSObstructions.three_any_tail_free
+  PureSObstructions.no_two_branch_m2_SS PureSObstructions.no_two_branch_m3
+  PureSObstructions.three_channel_hl_obstruction
+
+/-- info: 'PureSObstructions.sat_B_preserved_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.sat_B_preserved_P
+
+/-- info: 'PureSObstructions.tag_first_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.tag_first_unique
+
+/-- info: 'PureSObstructions.inert_pair_classification' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.inert_pair_classification
+
+/-- info: 'PureSObstructions.no_two_ignorer_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.no_two_ignorer_app
+
+/-- info: 'PureSObstructions.no_two_branch_m2_SS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.no_two_branch_m2_SS
+
+/-- info: 'PureSObstructions.no_two_branch_m3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.no_two_branch_m3
+
+/-- info: 'PureSObstructions.three_channel_hl_obstruction' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.three_channel_hl_obstruction
