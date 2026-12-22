@@ -634,6 +634,7 @@ import Ski.RTail
 import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.SpineOrder
+import Ski.BareAdjacency
 import Ski.RouterCost
 
 /-!
@@ -20639,3 +20640,45 @@ open Ski.Audit
 
 -- The cost law: why the zero branch's visitor never picks the released router (UNIV-ROAD step 2)
 #audit_clean Cost.escape_routes Cost.t3_deposits Cost.cv_spine Necessity.zero_not_after Necessity.router_origins Necessity.alpha_item_first Necessity.le_after Cost.seed_picks
+
+-- The adjacency lemma: no two adjacent spine items are the same bare argument
+-- (UNIV-STEP2-LOG entries 92, 96, 108: the bounded searches those entries report, proved)
+#audit_clean BareAdjacency.stepA_ap BareAdjacency.stepA_redex BareAdjacency.ro_stepA
+  BareAdjacency.Inv.lf BareAdjacency.Inv.atm BareAdjacency.Inv.ap
+  BareAdjacency.Inv_stepA BareAdjacency.Inv_iterA BareAdjacency.argsA_erase
+  BareAdjacency.AdjOk.nil BareAdjacency.AdjOk.one BareAdjacency.AdjOk.cons
+  BareAdjacency.AdjOk.tail BareAdjacency.adjOk_argsA BareAdjacency.AdjOk_items
+  BareAdjacency.liftA_ne_atm BareAdjacency.erase_liftA BareAdjacency.ro_liftA
+  BareAdjacency.Inv_liftA BareAdjacency.Inv_appAtoms BareAdjacency.Inv_startA
+  BareAdjacency.erase_appAtoms BareAdjacency.erase_startA
+  BareAdjacency.Nb.here BareAdjacency.Nb.there BareAdjacency.Nb.of_append
+  BareAdjacency.Nb.mem_left BareAdjacency.Nb.mem_right BareAdjacency.nb_map
+  BareAdjacency.adjOk_nb BareAdjacency.step?_app BareAdjacency.hdAtom_of_hdS
+  BareAdjacency.erase_stepA BareAdjacency.run_states
+  BareAdjacency.no_origin_i_before_atom BareAdjacency.no_adjacent_same_atom
+  BareAdjacency.adjacency_law_hd BareAdjacency.items_are_spine
+  BareAdjacency.kFree_liftA BareAdjacency.kFree_appAtoms BareAdjacency.kFree_startA
+  BareAdjacency.kFree_stepA BareAdjacency.kFree_iterA BareAdjacency.kFree_mem_argsA
+  BareAdjacency.erase_ne_K BareAdjacency.erase_eq_atom BareAdjacency.hdK_of_hdAtom
+  BareAdjacency.no_adjacent_same_arg_spine BareAdjacency.adjacency_lemma
+  BareAdjacency.stepA_relab BareAdjacency.labels_stepA BareAdjacency.labels_iterA
+  BareAdjacency.atomK_shape BareAdjacency.tally_inj BareAdjacency.atomK_inj
+  BareAdjacency.exC_pureS BareAdjacency.ex_hd BareAdjacency.ex_adjacency
+
+/-- info: 'BareAdjacency.Inv_stepA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.Inv_stepA
+
+/-- info: 'BareAdjacency.no_origin_i_before_atom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.no_origin_i_before_atom
+
+/-- info: 'BareAdjacency.no_adjacent_same_atom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.no_adjacent_same_atom
+
+/-- info: 'BareAdjacency.adjacency_law_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.adjacency_law_hd
+
+/-- info: 'BareAdjacency.adjacency_lemma' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.adjacency_lemma
+
+/-- info: 'BareAdjacency.ex_adjacency' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.ex_adjacency
