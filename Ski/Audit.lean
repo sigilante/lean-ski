@@ -642,6 +642,7 @@ import Ski.VisitorAdjacency
 import Ski.RouterEscape
 import Ski.RouterHead
 import Ski.RouterFirstArg
+import Ski.RouterProvenance
 
 /-!
 # The audit manifest — build-enforced
@@ -21016,3 +21017,33 @@ open Ski.Audit
 
 /-- info: 'RouterFirstArg.routeF_not_route_hostI' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterFirstArg.routeF_not_route_hostI
+
+-- ### Provenance: freshness is free, and the third flaw in the law (2026-12-23)
+-- `fresh_of_not_pureS`: a reader and visitor with any K or I in them are fresh for EVERY closed
+-- pure-S host, since PureS admits only S and application and so every subterm of a pure-S term is
+-- pure S.  That makes `Cost.Fresh` free to satisfy -- and `costLawF_of_one_pair` shows the cost:
+-- `¬ Cost.RouteF α` asks for ONE failing pair, so the whole law follows from blocking `(K, K)`.
+-- The 2026-12-23 restatement fixed `Hd` and the diagonal and left the quantifier alone.
+#audit_clean RouterProvenance.pureS_of_sub RouterProvenance.pureS_of_w RouterProvenance.pureS_of_cv
+#audit_clean RouterProvenance.fresh_of_not_pureS RouterProvenance.fresh_K
+#audit_clean RouterProvenance.costLawF_of_one_pair
+
+-- And the universally-quantified repair `CostLawG` is FALSE, in one step, at `α := S ⬝ S` with
+-- `R := S`, `v := K`: the pair is fresh, and `S ⬝ S ⬝ cv (w S) ⬝ cv K` is just S with three
+-- arguments, so it becomes `on (S ⬝ cv K) [cv (w S) ⬝ cv K]` with nothing peeled.  FOURTH statement
+-- on this line killed by a degenerate instantiation.  Non-occurrence is not opacity.
+#audit_clean RouterProvenance.not_sub_wS RouterProvenance.not_sub_cvK RouterProvenance.fresh_SS
+#audit_clean RouterProvenance.ss_reaches RouterProvenance.costLawG_false
+
+-- `CostLawH` quantifies over NON-PURE pairs instead, which by `fresh_of_not_pureS` strengthens
+-- `Cost.Fresh` and excludes the bare-S reader that killed `CostLawG`.
+#audit_clean RouterProvenance.costLawF_of_costLawH RouterProvenance.costLaw_of_costLawH
+
+/-- info: 'RouterProvenance.fresh_of_not_pureS' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.fresh_of_not_pureS
+
+/-- info: 'RouterProvenance.costLawG_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLawG_false
+
+/-- info: 'RouterProvenance.costLaw_of_costLawH' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLaw_of_costLawH
