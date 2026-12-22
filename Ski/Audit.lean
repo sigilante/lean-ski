@@ -642,6 +642,8 @@ import Ski.VisitorAdjacency
 import Ski.RouterEscape
 import Ski.RouterHead
 import Ski.RouterFirstArg
+import Ski.ActiveGrow
+import Ski.ThirdArgObstruction
 
 /-!
 # The audit manifest — build-enforced
@@ -20997,3 +20999,51 @@ open Ski.Audit
 
 /-- info: 'RouterFirstArg.firstArgT_class_false' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterFirstArg.firstArgT_class_false
+
+-- ActiveGrow: 305-leaf closed pure-S machine with dynamically growing active tb_direct stack
+-- (`o_0 → o_1 → ...`, exact pass duration `384 + 597 * k`, strictly unbounded and non-periodic).
+#audit_clean ActiveGrow.d0_pure ActiveGrow.a_push_pure ActiveGrow.start_pure ActiveGrow.start_size
+  ActiveGrow.tb_direct_wp ActiveGrow.tb_direct_zv_hl ActiveGrow.a_push_rule
+  ActiveGrow.activeReg_o0 ActiveGrow.grow_pass ActiveGrow.k_grow_passes
+  ActiveGrow.unbounded_pass_growth ActiveGrow.endless
+
+/-- info: 'ActiveGrow.start_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms ActiveGrow.start_pure
+
+/-- info: 'ActiveGrow.start_size' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ActiveGrow.start_size
+
+/-- info: 'ActiveGrow.grow_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.grow_pass
+
+/-- info: 'ActiveGrow.k_grow_passes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.k_grow_passes
+
+/-- info: 'ActiveGrow.unbounded_pass_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.unbounded_pass_growth
+
+/-- info: 'ActiveGrow.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.endless
+
+-- ThirdArgObstruction (Theorem F, W-INTRINSIC): exact tower classification
+-- (`Hd n (P ⬝ a ⬝ b) (S ⬝ X ⬝ Y) → P = T n`), no 3rd-arg picker in pure S
+-- (`¬ Hd n (P ⬝ a ⬝ b ⬝ c) (on c l)`), and bare-3rd-arg-only under 2nd arg
+-- (`Hd n (P ⬝ a ⬝ b ⬝ c) (on b (M :: l)) → M = c`).
+#audit_clean ThirdArgObstruction.lastTwoKI_step ThirdArgObstruction.step?_eq_S_pair
+  ThirdArgObstruction.step?_eq_T_pair ThirdArgObstruction.exact_tower_general
+  ThirdArgObstruction.exact_tower_of_two_inert ThirdArgObstruction.T_pair_eval
+  ThirdArgObstruction.split_before_c ThirdArgObstruction.split_P_a_b_c
+  ThirdArgObstruction.no_third_arg_picker ThirdArgObstruction.second_arg_bare_third
+  ThirdArgObstruction.no_second_arg_transformed_third
+
+/-- info: 'ThirdArgObstruction.exact_tower_of_two_inert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.exact_tower_of_two_inert
+
+/-- info: 'ThirdArgObstruction.no_third_arg_picker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_third_arg_picker
+
+/-- info: 'ThirdArgObstruction.second_arg_bare_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.second_arg_bare_third
+
+/-- info: 'ThirdArgObstruction.no_second_arg_transformed_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_second_arg_transformed_third
