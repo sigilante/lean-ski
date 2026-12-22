@@ -21138,3 +21138,19 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.reader_forces_peel' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms RouterProvenance.reader_forces_peel
+
+-- ### Naming the z-slot case: it is zz R's own redex (2026-12-23)
+-- `peel_from_S` leaves two slots open; this pins the z-slot one to a NAMED shape, the first of the
+-- four pinned down rather than listed.  In the start R occurs only as the z-slot of S ⬝ S ⬝ R inside
+-- each copy of zz R.  `zz_peels` fires that redex, `zz_peels_to_target` shows that against the loop's
+-- visitor it produces the goal's target node verbatim, and `erase_zz_inner` is the join: the redex
+-- erases to S ⬝ S ⬝ R ⬝ A, the body of Cost.zz R -- INTERFACES.md's 8-step shape.  So the z-slot case
+-- is that shape and not some fifth thing.  The y-slot case is still open.
+#audit_clean RouterProvenance.labZZ4_eq RouterProvenance.zz_peels RouterProvenance.zz_peels_to_target
+#audit_clean RouterProvenance.zz_reduct_peels RouterProvenance.erase_zz_inner RouterProvenance.zz_body
+
+/-- info: 'RouterProvenance.zz_peels_to_target' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.zz_peels_to_target
+
+/-- info: 'RouterProvenance.zz_reduct_peels' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.zz_reduct_peels

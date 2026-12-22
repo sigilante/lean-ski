@@ -599,4 +599,44 @@ theorem reader_forces_peel (α R v : Term) (k : Nat) {s : LTm}
       SpineOrder.stepL a = some b ∧ NoApp4 a ∧ ¬ NoApp4 b :=
   first_peel k h (noApp4_startR4 α R v) (target_peels hsub)
 
+
+/-! ## 13. Naming the z-slot case: it is `zz R`'s own redex
+
+`peel_from_S` leaves two slots open.  This section identifies the `z`-slot one with a named shape, which is the
+first of the four to be pinned down rather than listed.
+
+In the start, `R` sits as the `z`-slot of `S ⬝ S ⬝ R` inside each copy of `zz R` -- that is the only place it
+occurs.  Firing that redex against an argument is `zz_peels`, and against the loop's visitor it produces the
+goal's target node verbatim (`zz_peels_to_target`).  `erase_zz_inner` is the join: the redex erases to
+`S ⬝ S ⬝ R ⬝ A`, which is `Cost.zz R`'s body, `INTERFACES.md`'s 8-step shape. -/
+
+/-- The node `S ⬝ S ⬝ R` inside `labZZ4 R` -- the only place `R` occurs in the start. -/
+def zz_inner (R : Term) : LTm := .ap (.ap (.lf .cS 1) (.lf .cS 1)) (lift 4 R)
+
+/-- it really is the node inside `labZZ4`. -/
+theorem labZZ4_eq (R : Term) : labZZ4 R = .ap (.lf .cS 1) (zz_inner R) := rfl
+
+/-- **Firing it is the peeling**: the reader meets the argument, in the `z`-slot case of `peel_from_S`. -/
+theorem zz_peels (R : Term) (x : LTm) :
+    SpineOrder.stepL (.ap (zz_inner R) x) = some (.ap (.ap (.lf .cS 1) x) (.ap (lift 4 R) x)) := rfl
+
+/-- **and against the loop's visitor it produces the goal's target node verbatim.** -/
+theorem zz_peels_to_target (R v : Term) :
+    SpineOrder.stepL (.ap (zz_inner R) (lift 2 (cv v)))
+      = some (.ap (.ap (.lf .cS 1) (lift 2 (cv v))) (.ap (lift 4 R) (lift 2 (cv v)))) := rfl
+
+/-- The reduct contains the target, so this step alone takes the run from peeling-free to peeled. -/
+theorem zz_reduct_peels (R v : Term) :
+    ¬ NoApp4 (.ap (.ap (.lf .cS 1) (lift 2 (cv v))) (.ap (lift 4 R) (lift 2 (cv v)))) :=
+  target_peels (.right (.refl _))
+
+/-- **The join**: the redex erases to `S ⬝ S ⬝ R ⬝ A`, the body of `Cost.zz R` -- `INTERFACES.md`'s 8-step
+shape.  So the `z`-slot case of the classification is that shape and not some fifth thing. -/
+theorem erase_zz_inner (R : Term) (x : LTm) :
+    (.ap (zz_inner R) x : LTm).erase = S ⬝ S ⬝ R ⬝ x.erase := by
+  simp [zz_inner, LTm.erase, SpineOrder.erase_lift, SpineOrder.Comb.toTerm]
+
+/-- and `Cost.zz R` is built from exactly that body. -/
+theorem zz_body (R : Term) : Cost.zz R = S ⬝ (S ⬝ S ⬝ R) := rfl
+
 end RouterProvenance
