@@ -21119,3 +21119,22 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.peel_from_S' does not depend on any axioms -/
 #guard_msgs in #print axioms RouterProvenance.peel_from_S
+
+-- ### The classification over a run (2026-12-23)
+-- `node_peels`/`target_peels`: the target node has reader material on the left and the loop's visitor
+-- (origin 2) on the right, so reaching the reader applied to the visitor IS a peeling, and NoApp4 is
+-- hereditary.  `first_peel`: a run that ends peeled has a FIRST peeling step (decNoApp4 keeps the
+-- minimality argument out of Classical.choice).  `reader_forces_peel` assembles base case, bridge and
+-- minimality: reaching `R ⬝ cv v` forces a STRICTLY EARLIER step that first exposes the reader, and
+-- `peel_from_S` says that step fires an S-redex with reader material in its y- or z-slot.
+-- WHAT IT DOES NOT DO: name WHICH of INTERFACES.md's four shapes.  It localises the peeling to one
+-- step and one clause; enumerating how R arrives in a y- or z-slot is still open.
+#audit_clean RouterProvenance.noApp4_sub RouterProvenance.node_peels RouterProvenance.target_peels
+#audit_clean RouterProvenance.start_lacks_target RouterProvenance.first_peel
+#audit_clean RouterProvenance.reader_forces_peel
+
+/-- info: 'RouterProvenance.node_peels' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.node_peels
+
+/-- info: 'RouterProvenance.reader_forces_peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.reader_forces_peel

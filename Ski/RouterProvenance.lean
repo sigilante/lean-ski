@@ -524,4 +524,79 @@ theorem peel_from_S {o : Nat} {y z x : LTm}
       · exact absurd ⟨⟨hy, hx, fun k => h4y k.1⟩, ⟨hz, hx, fun k => h4z k.1⟩,
           fun k => h4y k.1.1⟩ hu
 
+
+/-! ## 11. The bridge: reaching the reader IS a peeling
+
+The classification is about peelings; the goal is about reaching `R ⬝ cv v`.  These lemmas join the two.  The
+target node has reader material on the left and the loop's visitor -- origin `2` -- on the right, so it IS a
+peeling, and `NoApp4` is hereditary, so a state containing it has none. -/
+
+/-- `NoApp4` is hereditary: no subterm of a peeling-free state peels. -/
+theorem noApp4_sub : ∀ {u t : LTm}, RouterEscape.Sub u t → NoApp4 t → NoApp4 u
+  | _, _, .refl _, h => h
+  | _, _, .left hs, h => noApp4_sub hs h.1
+  | _, _, .right hs, h => noApp4_sub hs h.2.1
+
+/-- **The target node is a peeling.**  Reader material on the left, the loop's visitor at origin `2` on the
+right -- which is not reader material, so this is exactly the forbidden node. -/
+theorem node_peels (R v : Term) : ¬ NoApp4 (.ap (lift 4 R) (lift 2 (cv v))) :=
+  fun h => h.2.2 ⟨reader_origin R, not_origIn4_lift (by decide) (cv v)⟩
+
+/-- **So any state containing the reader applied to the visitor has peeled.**  With `noApp4_startR4` this says
+the run cannot reach the target without a peeling step somewhere between, and `peel_from_S` says what that step
+must have been. -/
+theorem target_peels {R v : Term} {s : LTm}
+    (hsub : RouterEscape.Sub (.ap (lift 4 R) (lift 2 (cv v))) s) : ¬ NoApp4 s :=
+  fun h => node_peels R v (noApp4_sub hsub h)
+
+/-- and in particular the start cannot contain it -- the `k = 0` base case the earlier attempts kept missing. -/
+theorem start_lacks_target (α R v : Term) :
+    ¬ RouterEscape.Sub (.ap (lift 4 R) (lift 2 (cv v))) (startR4 α R v) :=
+  fun hsub => target_peels hsub (noApp4_startR4 α R v)
+
+
+/-! ## 12. The classification, over a run
+
+Base case, creation step and bridge assemble into the goal's object: reaching the reader applied to the visitor
+forces an earlier step that peeled, and `peel_from_S` says what such a step is. -/
+
+/-- Peelings are decidable, so the minimality argument needs no choice. -/
+instance decNoApp4 : ∀ t : LTm, Decidable (NoApp4 t)
+  | .lf _ _ => inferInstanceAs (Decidable True)
+  | .ap f x =>
+    have := decNoApp4 f
+    have := decNoApp4 x
+    inferInstanceAs (Decidable (NoApp4 f ∧ NoApp4 x ∧ ¬ (OrigIn (· = 4) f ∧ ¬ OrigIn (· = 4) x)))
+
+/-- **A run that ends peeled has a FIRST peeling step.** -/
+theorem first_peel : ∀ (k : Nat) {t0 s : LTm}, SpineOrder.iterL k t0 = some s → NoApp4 t0 → ¬ NoApp4 s →
+    ∃ (j : Nat) (a b : LTm), j < k ∧ SpineOrder.iterL j t0 = some a ∧ SpineOrder.stepL a = some b ∧
+      NoApp4 a ∧ ¬ NoApp4 b
+  | 0, _, _, h, h0, hs => by cases h; exact absurd h0 hs
+  | k + 1, t0, s, h, h0, hs => by
+    simp only [SpineOrder.iterL, Option.bind_eq_some_iff] at h
+    obtain ⟨t1, h1, h2⟩ := h
+    by_cases hn : NoApp4 t1
+    · obtain ⟨j, a, b, hj, ha, hb, hna, hnb⟩ := first_peel k h2 hn hs
+      refine ⟨j + 1, a, b, Nat.succ_lt_succ hj, ?_, hb, hna, hnb⟩
+      simp only [SpineOrder.iterL, Option.bind_eq_some_iff]
+      exact ⟨t1, h1, ha⟩
+    · exact ⟨0, t0, t1, Nat.succ_pos k, rfl, h1, h0, hn⟩
+
+/-- **THE CLASSIFICATION, over a run.**  If any state of the run of `α ⬝ cv (w R) ⬝ cv v` contains the reader
+applied to the loop's visitor, then some STRICTLY EARLIER state takes the step that first exposes the reader --
+and `peel_from_S` says that step fires an `S`-redex with reader material in its `y`- or `z`-slot and the
+visitor as the argument, `noApp4_of_I` and `noApp4_of_K` saying the discarding clauses cannot do it.
+
+This is the goal's object.  What it does NOT yet do is name WHICH of the four shapes: it localises the peeling
+to one step and one clause, and the step from there to the four shapes of `INTERFACES.md` is the enumeration of
+how `R` arrives in a `y`- or `z`-slot, which remains open.  `S ⬝ S ⬝ R ⬝ A` is the `z`-slot case and is `zz R`'s
+own redex, the 8-step shape. -/
+theorem reader_forces_peel (α R v : Term) (k : Nat) {s : LTm}
+    (h : SpineOrder.iterL k (startR4 α R v) = some s)
+    (hsub : RouterEscape.Sub (.ap (lift 4 R) (lift 2 (cv v))) s) :
+    ∃ (j : Nat) (a b : LTm), j < k ∧ SpineOrder.iterL j (startR4 α R v) = some a ∧
+      SpineOrder.stepL a = some b ∧ NoApp4 a ∧ ¬ NoApp4 b :=
+  first_peel k h (noApp4_startR4 α R v) (target_peels hsub)
+
 end RouterProvenance
