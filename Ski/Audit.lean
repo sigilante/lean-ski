@@ -21000,8 +21000,9 @@ open Ski.Audit
 /-- info: 'RouterFirstArg.firstArgT_class_false' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterFirstArg.firstArgT_class_false
 
--- ActiveGrow: 305-leaf closed pure-S machine with dynamically growing active tb_direct stack
--- (`o_0 → o_1 → ...`, exact pass duration `384 + 597 * k`, strictly unbounded and non-periodic).
+-- ActiveGrow: 305-leaf closed pure-S active-register unwinding machine
+-- (exact `384 + 597 * k` checkpoint-to-checkpoint passes and `endless`; trace-level
+-- non-periodicity / first-return minimality is not claimed).
 #audit_clean ActiveGrow.d0_pure ActiveGrow.a_push_pure ActiveGrow.start_pure ActiveGrow.start_size
   ActiveGrow.tb_direct_wp ActiveGrow.tb_direct_zv_hl ActiveGrow.a_push_rule
   ActiveGrow.activeReg_o0 ActiveGrow.grow_pass ActiveGrow.k_grow_passes
@@ -21027,14 +21028,16 @@ open Ski.Audit
 
 -- ThirdArgObstruction (Theorem F, W-INTRINSIC): exact tower classification
 -- (`Hd n (P ⬝ a ⬝ b) (S ⬝ X ⬝ Y) → P = T n`), no 3rd-arg picker in pure S
--- (`¬ Hd n (P ⬝ a ⬝ b ⬝ c) (on c l)`), and bare-3rd-arg-only under 2nd arg
--- (`Hd n (P ⬝ a ⬝ b ⬝ c) (on b (M :: l)) → M = c`).
+-- (`¬ Hd n (P ⬝ a ⬝ b ⬝ c) (on c l)`), bare-3rd-arg-only under any atom `h`
+-- (`args h = []`, `hasI M = true`, `PureS P`, `hdK a`, `hdK b`, `hasI a = false`,
+-- `hasI b = false` → `M = c`), and no `B`/`C` combinators on inert args.
 #audit_clean ThirdArgObstruction.lastTwoKI_step ThirdArgObstruction.step?_eq_S_pair
   ThirdArgObstruction.step?_eq_T_pair ThirdArgObstruction.exact_tower_general
   ThirdArgObstruction.exact_tower_of_two_inert ThirdArgObstruction.T_pair_eval
   ThirdArgObstruction.split_before_c ThirdArgObstruction.split_P_a_b_c
-  ThirdArgObstruction.no_third_arg_picker ThirdArgObstruction.second_arg_bare_third
-  ThirdArgObstruction.no_second_arg_transformed_third
+  ThirdArgObstruction.no_third_arg_picker ThirdArgObstruction.atom_head_bare_third
+  ThirdArgObstruction.second_arg_bare_third ThirdArgObstruction.no_second_arg_transformed_third
+  ThirdArgObstruction.no_B_combinator ThirdArgObstruction.no_C_combinator
 
 /-- info: 'ThirdArgObstruction.exact_tower_of_two_inert' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ThirdArgObstruction.exact_tower_of_two_inert
@@ -21042,8 +21045,17 @@ open Ski.Audit
 /-- info: 'ThirdArgObstruction.no_third_arg_picker' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ThirdArgObstruction.no_third_arg_picker
 
+/-- info: 'ThirdArgObstruction.atom_head_bare_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.atom_head_bare_third
+
 /-- info: 'ThirdArgObstruction.second_arg_bare_third' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ThirdArgObstruction.second_arg_bare_third
 
 /-- info: 'ThirdArgObstruction.no_second_arg_transformed_third' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ThirdArgObstruction.no_second_arg_transformed_third
+
+/-- info: 'ThirdArgObstruction.no_B_combinator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_B_combinator
+
+/-- info: 'ThirdArgObstruction.no_C_combinator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_C_combinator

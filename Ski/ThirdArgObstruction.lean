@@ -6,15 +6,15 @@ open ParityStack (Hd)
 open SteeredLoop (on)
 
 /-!
-# Theorem F: Exact Tower Classification and No 3rd-Arg Picker in Pure `S`
+# Theorem F: Exact Tower Classification, No 3rd-Arg Picker, and No `B`/`C` in Pure `S`
 
-We prove three clean, representation-independent (`W-INTRINSIC`) theorems for `S`-only head
-reduction (`ParityStack.Hd`) of any closed pure-`S` term `P` applied to inert arguments `a, b, c`:
+We prove representation-independent (`W-INTRINSIC`) obstructions for `S`-only head reduction
+(`ParityStack.Hd`) of any closed pure-`S` term `P` applied to inert arguments `a, b, c`:
 
 1. **Exact Tower Classification (`exact_tower_of_two_inert`)**:
    Define `T 0 = S`, `T (k + 1) = S ⬝ T k`. For any `P, a, b` with `hasKI a = true`,
    `hasKI b = true`, `Hd n (P ⬝ a ⬝ b) (S ⬝ X ⬝ Y)` forces `P = T n`.
-   The proof uses a 6-line structural invariant `LastTwoKI`: the last two spine arguments both
+   The proof uses a structural invariant `LastTwoKI`: the last two spine arguments both
    contain `K` or `I`, which is preserved by every head `S`-step and rules out all non-tower
    predecessors of `T k ⬝ u ⬝ v`.
 
@@ -24,10 +24,15 @@ reduction (`ParityStack.Hd`) of any closed pure-`S` term `P` applied to inert ar
    whenever `PureS P`, `hdK a = true`, `hdK b = true`, `hasI a = false`, `hasI b = false`,
    and `hdI c = true`.
 
-3. **Theorem F2 (`second_arg_bare_third`, `no_second_arg_transformed_third`)**:
-   No closed pure-`S` term `P` can put a `K`-headed atom `b` at the head with a non-bare
-   `I`-containing term `M` as arg 0:
-   if `Hd n (P ⬝ a ⬝ b ⬝ c) (on b (M :: l))` with `hasI M = true`, then `M = c`.
+3. **Theorem F2 (`atom_head_bare_third`, `second_arg_bare_third`, `no_second_arg_transformed_third`)**:
+   If `Hd n (P ⬝ a ⬝ b ⬝ c) (on h (M :: l))` where `h` is a `K`-headed atom (`args h = []`)
+   and `hasI M = true`, then `M = c`.
+
+4. **Theorem F3 (`no_B_combinator`, `no_C_combinator`)**:
+   No closed pure-`S` term `P` realizes the `B` combinator (`P ⬝ K ⬝ g ⬝ x →* on (K ⬝ (g ⬝ x)) l`)
+   or the `C` combinator (`P ⬝ K ⬝ x ⬝ y →* on (K ⬝ y ⬝ x) l`) on inert arguments.
+   This rules out direct junk-λI (`B, C`) on opaque arguments and explains why opaque-tail
+   active-queue back-append (`P_1 ⬝ tail ⬝ junk ⬝ acc →* tail ⬝ (M acc)`) stalls.
 -/
 
 namespace ThirdArgObstruction
@@ -65,8 +70,6 @@ def hdI : Term → Bool
   | .app f _ => hdI f
 
 def hasKI (t : Term) : Bool := hasK t || hasI t
-
-def hdKI (t : Term) : Bool := hdK t || hdI t
 
 theorem on_nil (t : Term) : on t [] = t := rfl
 
@@ -145,6 +148,23 @@ theorem hd_of_hdI {t : Term} (h : hdI t = true) : hd t = I := by
   | K => simp [hdI] at h
   | I => rfl
   | app f x ih => simp only [hdI] at h; simpa [hd] using ih h
+
+theorem hasI_of_hdI {t : Term} (h : hdI t = true) : hasI t = true := by
+  induction t with
+  | S => simp [hdI] at h
+  | K => simp [hdI] at h
+  | I => rfl
+  | app f _ ih => simp only [hdI] at h; simp [hasI, ih h]
+
+theorem ne_app_right (g x : Term) : g ⬝ x ≠ x := by
+  induction x generalizing g with
+  | S => intro h; cases h
+  | K => intro h; cases h
+  | I => intro h; cases h
+  | app f y _ ihy =>
+    intro h
+    injection h with _ h2
+    exact ihy f h2
 
 theorem hdS_iff_hd_eq_S (t : Term) : hdS t = true ↔ hd t = S := by
   induction t with
@@ -436,17 +456,16 @@ theorem T_pair_eval : ∀ (n : Nat) (a b : Term),
 theorem split_before_c : ∀ (n : Nat) (l1 : List Term) (c target : Term),
     (∀ u ∈ l1, hasI u = false) →
     2 ≤ l1.length →
-    hdI c = true →
     Hd n (on S (l1 ++ [c])) target →
     (∃ h' m, hasI h' = false ∧ (∀ u ∈ m, hasI u = false) ∧ 2 ≤ m.length ∧
         target = on h' (m ++ [c])) ∨
     (∃ n1 n2 X Y, n = n1 + 1 + n2 ∧
         Hd n1 (on S l1) (S ⬝ X ⬝ Y) ∧
         Hd n2 (X ⬝ c ⬝ (Y ⬝ c)) target)
-  | 0, l1, c, target, hl1, hlen, _, h => by
+  | 0, l1, c, target, hl1, hlen, h => by
     cases h
     exact Or.inl ⟨S, l1, rfl, hl1, hlen, rfl⟩
-  | n + 1, l1, c, target, hl1, hlen, hc, h => by
+  | n + 1, l1, c, target, hl1, hlen, h => by
     cases l1 with
     | nil => simp at hlen
     | cons x r1 =>
@@ -495,7 +514,7 @@ theorem split_before_c : ∀ (n : Nat) (l1 : List Term) (c target : Term),
             cases hhx : hd x with
             | S =>
               rw [hm_eq, hhx] at hrest
-              rcases split_before_c n m c target hm_hasI hm_len hc hrest with hstay | hsplit
+              rcases split_before_c n m c target hm_hasI hm_len hrest with hstay | hsplit
               · exact Or.inl hstay
               · obtain ⟨n1, n2, X, Y, hn, h1, h2⟩ := hsplit
                 have hstep_l1 : step? (on S (x :: y :: z :: r3)) = some (on S m) := by
@@ -523,7 +542,7 @@ theorem split_before_c : ∀ (n : Nat) (l1 : List Term) (c target : Term),
 
 theorem split_P_a_b_c {n : Nat} {P a b c target : Term}
     (hP : PureS P) (ha : hdK a = true) (hb : hdK b = true)
-    (haI : hasI a = false) (hbI : hasI b = false) (hc : hdI c = true)
+    (haI : hasI a = false) (hbI : hasI b = false)
     (h : Hd n (P ⬝ a ⬝ b ⬝ c) target) :
     (∃ h' m, hasI h' = false ∧ (∀ u ∈ m, hasI u = false) ∧ 2 ≤ m.length ∧
         target = on h' (m ++ [c])) ∨
@@ -545,7 +564,7 @@ theorem split_P_a_b_c {n : Nat} {P a b c target : Term}
     · exact hbI
   have hl1_len : 2 ≤ l1.length := by simp [l1]
   rw [hstart] at h
-  rcases split_before_c n l1 c target hl1_I hl1_len hc h with hstay | hsplit
+  rcases split_before_c n l1 c target hl1_I hl1_len h with hstay | hsplit
   · exact Or.inl hstay
   · obtain ⟨n1, n2, X, Y, _, h1, h2⟩ := hsplit
     have hl1_eq : on S l1 = P ⬝ a ⬝ b := by
@@ -581,7 +600,7 @@ theorem no_third_arg_picker {n : Nat} {P a b c : Term} {l : List Term}
     (haI : hasI a = false) (hbI : hasI b = false) (hc : hdI c = true) :
     ¬ Hd n (P ⬝ a ⬝ b ⬝ c) (on c l) := by
   intro h
-  rcases split_P_a_b_c hP ha hb haI hbI hc h with
+  rcases split_P_a_b_c hP ha hb haI hbI h with
     ⟨h', m, hh'I, _, _, heq⟩ | ⟨_, X, Y, _, _, _, hhdX, heq⟩
   · have hhd := congrArg hd heq
     rw [hd_on, hd_on, hd_of_hdI hc] at hhd
@@ -593,18 +612,18 @@ theorem no_third_arg_picker {n : Nat} {P a b c : Term} {l : List Term}
     simp only [hd, hhdX] at hhd
     cases hhd
 
-/-- **Theorem F2 (Bare 3rd Arg Under 2nd Arg)**:
-If `P ⬝ a ⬝ b ⬝ c` reduces to `on b (M :: l)` where `b` is a `K`-headed atom (`args b = []`)
+/-- **Theorem F2 (Bare 3rd Arg Under Any `K`-Headed Atom)**:
+If `P ⬝ a ⬝ b ⬝ c` reduces to `on h (M :: l)` where `h` is an atom (`args h = []`)
 and `M` contains `I`, then `M` MUST be bare `c`. -/
-theorem second_arg_bare_third {n : Nat} {P a b c M : Term} {l : List Term}
-    (hP : PureS P) (ha : hdK a = true) (hb : hdK b = true) (hb_atom : args b = [])
-    (haI : hasI a = false) (hbI : hasI b = false) (hc : hdI c = true)
+theorem atom_head_bare_third {n : Nat} {P a b c h M : Term} {l : List Term}
+    (hP : PureS P) (ha : hdK a = true) (hb : hdK b = true) (hh_atom : args h = [])
+    (haI : hasI a = false) (hbI : hasI b = false)
     (hMI : hasI M = true)
-    (h : Hd n (P ⬝ a ⬝ b ⬝ c) (on b (M :: l))) : M = c := by
-  rcases split_P_a_b_c hP ha hb haI hbI hc h with
+    (hr : Hd n (P ⬝ a ⬝ b ⬝ c) (on h (M :: l))) : M = c := by
+  rcases split_P_a_b_c hP ha hb haI hbI hr with
     ⟨h', m, hh'I, hmI, hmlen, heq⟩ | ⟨_, X, Y, _, _, hXI, _, heq⟩
   · have hargs := congrArg args heq
-    rw [args_on, args_on, hb_atom] at hargs
+    rw [args_on, args_on, hh_atom] at hargs
     simp only [List.nil_append] at hargs
     cases hm : m with
     | nil => rw [hm] at hmlen; simp at hmlen
@@ -622,7 +641,7 @@ theorem second_arg_bare_third {n : Nat} {P a b c M : Term} {l : List Term}
         have hx0 : hasI x0 = false := hasI_of_mem_args hh'I (by rw [hargs_x]; simp)
         rw [hargs.1, hx0] at hMI; cases hMI
   · have hargs := congrArg args heq
-    rw [args_on, hb_atom] at hargs
+    rw [args_on, hh_atom] at hargs
     simp only [List.nil_append, args, List.append_assoc, List.singleton_append] at hargs
     cases hax : args X with
     | nil =>
@@ -636,11 +655,73 @@ theorem second_arg_bare_third {n : Nat} {P a b c M : Term} {l : List Term}
       rw [hargs.1, hx0] at hMI
       cases hMI
 
+theorem second_arg_bare_third {n : Nat} {P a b c M : Term} {l : List Term}
+    (hP : PureS P) (ha : hdK a = true) (hb : hdK b = true) (hb_atom : args b = [])
+    (haI : hasI a = false) (hbI : hasI b = false)
+    (hMI : hasI M = true)
+    (h : Hd n (P ⬝ a ⬝ b ⬝ c) (on b (M :: l))) : M = c :=
+  atom_head_bare_third hP ha hb hb_atom haI hbI hMI h
+
 theorem no_second_arg_transformed_third {n : Nat} {P a b c M : Term} {l : List Term}
     (hP : PureS P) (ha : hdK a = true) (hb : hdK b = true) (hb_atom : args b = [])
-    (haI : hasI a = false) (hbI : hasI b = false) (hc : hdI c = true)
+    (haI : hasI a = false) (hbI : hasI b = false)
     (hMI : hasI M = true) (hMne : M ≠ c) :
     ¬ Hd n (P ⬝ a ⬝ b ⬝ c) (on b (M :: l)) :=
-  fun h => hMne (second_arg_bare_third hP ha hb hb_atom haI hbI hc hMI h)
+  fun h => hMne (second_arg_bare_third hP ha hb hb_atom haI hbI hMI h)
+
+/-- **Theorem F3a (No `B` Combinator in Pure `S`)**:
+No closed pure-`S` term `P` satisfies `Hd n (P ⬝ K ⬝ g ⬝ x) (on (K ⬝ (g ⬝ x)) l)`
+for `K`-headed `I`-free `g` and `I`-headed `x`. -/
+theorem no_B_combinator {n : Nat} {P g x : Term} {l : List Term}
+    (hP : PureS P) (hg : hdK g = true) (hgI : hasI g = false) (hx : hdI x = true) :
+    ¬ Hd n (P ⬝ K ⬝ g ⬝ x) (on (K ⬝ (g ⬝ x)) l) := by
+  intro h
+  have hgxI : hasI (g ⬝ x) = true := by simp [hasI, hasI_of_hdI hx]
+  have heq : g ⬝ x = x :=
+    atom_head_bare_third (h := K) (M := g ⬝ x) (l := l) hP rfl hg rfl rfl hgI hgxI h
+  exact ne_app_right g x heq
+
+/-- **Theorem F3b (No `C` Combinator in Pure `S`)**:
+No closed pure-`S` term `P` satisfies `Hd n (P ⬝ K ⬝ x ⬝ y) (on (K ⬝ y ⬝ x) l)`
+for `K`-headed `I`-free `x` and `I`-headed `y`. -/
+theorem no_C_combinator {n : Nat} {P x y : Term} {l : List Term}
+    (hP : PureS P) (hx : hdK x = true) (hxI : hasI x = false) (hy : hdI y = true) :
+    ¬ Hd n (P ⬝ K ⬝ x ⬝ y) (on (K ⬝ y ⬝ x) l) := by
+  intro h
+  have hyI : hasI y = true := hasI_of_hdI hy
+  rcases split_P_a_b_c hP rfl hx rfl hxI h with
+    ⟨h', m, hh'I, hmI, hmlen, heq⟩ | ⟨_, X, Y, _, _, hXI, _, heq⟩
+  · have hargs := congrArg args heq
+    rw [args_on, args_on] at hargs
+    simp only [args, List.nil_append, List.cons_append] at hargs
+    cases hm : m with
+    | nil => rw [hm] at hmlen; simp at hmlen
+    | cons m0 m' =>
+      rw [hm] at hargs
+      cases hargs_x : args h' with
+      | nil =>
+        rw [hargs_x] at hargs
+        simp only [List.nil_append, List.cons_append, List.cons.injEq] at hargs
+        have hm0I : hasI m0 = false := hmI m0 (by rw [hm]; simp)
+        rw [hargs.1, hm0I] at hyI; cases hyI
+      | cons x0 xr =>
+        rw [hargs_x] at hargs
+        simp only [List.cons_append, List.cons.injEq] at hargs
+        have hx0 : hasI x0 = false := hasI_of_mem_args hh'I (by rw [hargs_x]; simp)
+        rw [hargs.1, hx0] at hyI; cases hyI
+  · have hargs := congrArg args heq
+    rw [args_on] at hargs
+    simp only [args, List.nil_append, List.cons_append, List.append_assoc] at hargs
+    cases hax : args X with
+    | nil =>
+      rw [hax] at hargs
+      simp only [List.nil_append, List.cons.injEq] at hargs
+      have hxy : hasI (Y ⬝ y) = true := by simp [hasI, hyI]
+      rw [hargs.2.1, hxy] at hxI; cases hxI
+    | cons x0 xr =>
+      rw [hax] at hargs
+      simp only [List.cons_append, List.cons.injEq] at hargs
+      have hx0 : hasI x0 = false := hasI_of_mem_args hXI (by rw [hax]; simp)
+      rw [hargs.1, hx0] at hyI; cases hyI
 
 end ThirdArgObstruction

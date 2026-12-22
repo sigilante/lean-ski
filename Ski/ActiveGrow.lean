@@ -2,18 +2,23 @@ import Ski.Step2Reload
 open Term HnfS LoopContract Step2Reload
 
 /-!
-# ActiveGrow: Unboundedly Growing, Strictly Non-Periodic Closed Pure-S Machine
+# ActiveGrow: Closed Pure-S Active-Register Unwinding Machine
 
-A 305-leaf closed pure-S machine whose active register `R_k` dynamically grows by one
-`tb_direct` layer on every pass (`R_0 → R_1 → R_2 → ...`).
+A 305-leaf closed pure-S term (`start_pure`, `start_size`) whose active register `R_k`
+accumulates one `tb_direct` layer per pass (`R_0 → R_1 → R_2 → ...`) under the two-channel
+unwinding contract `ActiveReg`.
 
-Each pass `k` executes:
-  `F1 ⬝ hl D0 R_k →* F1 ⬝ hl D0 R_{k+1}`
-in **exact** `384 + 597 * k` head-reduction steps:
-- Pass `k` adds `+450` steps on the `zv` channel (`368 + 11 + 60 + 1 + 10`) and
-  `+147` steps on the `wp_lin` channel (`61 + 9 + 68 + 1 + 8`), for a total of
-  `+597` steps per pass (`384, 981, 1578, 2175, 2772, ...`).
-- Therefore pass lengths grow strictly and unboundedly (never periodic).
+**What is proved.**
+- `k_grow_passes` & `unbounded_pass_growth`: for every `k : Nat`, starting from `start`,
+  the head run reaches checkpoint `F1 ⬝ hl D0 R_k` (with `ActiveReg (450 * k) (147 * k) R_k`)
+  in `totalSteps k` steps, and the `k`-th pass reaches `F1 ⬝ hl D0 R_{k+1}` in **exact**
+  `384 + 597 * k` head-reduction steps (`+450` on `zv` and `+147` on `wp_lin` per pass).
+- `endless`: `∀ N, ∃ n t, N ≤ n ∧ Hd n start t`.
+
+**What this is not.**
+This module does not formally prove trace-level non-periodicity, first-return minimality of
+`384 + 597 * k` to `F1 ⬝ hl D0 _`, or strict term-size growth `sz R_k < sz R_{k+1}`
+(since `Step2Reload.tb_new_wp` existentially hides the wrapped register `R'`).
 -/
 
 namespace ActiveGrow
