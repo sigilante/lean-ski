@@ -64,14 +64,18 @@ theorem t3_deposits (z : Term) : argsT (T3 ⬝ z) [] = [S ⬝ (S ⬝ S), z] := r
 /-- and the only way into `T3 ⬝ z` is `cv z`'s own unfolding. -/
 theorem cv_spine (z : Term) : argsT (cv z) [] = [T3 ⬝ z] := rfl
 
-/-- The predicate the sweeps stand in for: `α` routes the loop's visitor back to the reader. -/
-def Route (α R v : Term) : Prop := ∀ rest : List Term, ∃ n s,
-  ParityStack.Hd n (SteeredLoop.on (α ⬝ cv (w R) ⬝ cv v) rest) s ∧
-    ∃ l, s = SteeredLoop.on (R ⬝ cv v) l
+/-- The predicate the sweeps stand in for: `α` routes the loop's visitor back to the reader, FOR EVERY reader
+and visitor.  The quantifiers sit inside deliberately: with `R` and `v` outside, the diagonal `R := α`,
+`v := w α` satisfies the body in zero steps (the start already has the target shape), which made the first
+version of `CostLaw` below FALSE -- refuted in Lean by the 2026-12-22 review.  The sweeps hold `R` and `v`
+inert and generic, so the universal inside is also the faithful reading. -/
+def Route (α : Term) : Prop := ∀ R v : Term, ∀ rest : List Term, ∃ n l,
+  ParityStack.Hd n (SteeredLoop.on (α ⬝ cv (w R) ⬝ cv v) rest) (SteeredLoop.on (R ⬝ cv v) l)
 
 /-- The cost law, as a statement: no closed pure-S `α` routes.  NOT PROVED -- this is the open half, and what
-`L-Lean.RouterEnum.1` records as a bounded search (α to 9-12 leaves, no hit). -/
-def CostLaw : Prop := ∀ α : Term, PureS α → ∀ R v : Term, ¬ Route α R v
+`L-Lean.RouterEnum.1` records as a bounded search (α to 9-12 leaves, no hit).  `¬ Route α` reads "α fails for
+SOME reader and visitor", which is what the bounded sweeps measured. -/
+def CostLaw : Prop := ∀ α : Term, PureS α → ¬ Route α
 
 end Cost
 
@@ -80,8 +84,7 @@ open SpineOrder
 
 /-- The usable form: in a pairwise-ordered list, an entry of origin `0` cannot come after one of origin
 `≥ 1`.  This is the ordering law's entire contribution to the necessity argument. -/
-theorem zero_not_after {a b : Nat} {l₁ l₂ : List Nat} (h : Pw (l₁ ++ a :: l₂)) (hb : b ∈ l₂)
-    (ha : 1 ≤ a) : 1 ≤ b := by
+theorem le_after {a b : Nat} {l₁ l₂ : List Nat} (h : Pw (l₁ ++ a :: l₂)) (hb : b ∈ l₂) : a ≤ b := by
   have key : ∀ {l : List Nat}, Pw l → ∀ {x : Nat} {r : List Nat}, l = x :: r → ∀ y ∈ r, x ≤ y := by
     intro l hl x r hlr y hy
     cases hl with
@@ -95,15 +98,20 @@ theorem zero_not_after {a b : Nat} {l₁ l₂ : List Nat} (h : Pw (l₁ ++ a :: 
       intro hp
       cases hp with
       | cons _ hrest => exact ih hrest
-  exact Nat.le_trans ha (key (this h) rfl b hb)
+  exact key (this h) rfl b hb
 
-/-- **The law at the router setting.**  `α` closed, applied to the visitor the zero branch writes and to the
-loop's visitor: origins are `α = 0`, `cv (w R) = 1`, `cv v = 2`.  Every state of that head run has
-non-decreasing origins along the spine. -/
+/-- The ordering law for a TWO-ARGUMENT head run.  The router setting is the intended reading -- `X := cv (w R)`,
+`V := cv v`, so that origins are `α = 0`, the written visitor `1`, the loop's visitor `2` -- but this statement
+does not impose it: `X` and `V` are arbitrary terms (2026-12-22 review, finding F3). -/
 theorem router_origins (α X V : Term) (k : Nat) {s : LTm}
     (h : stateL α [X, V] k = some s) : NonDec (origins s) ∧ Pw (origins s) :=
   let ⟨_, h2, h3⟩ := ordering_law_state α [X, V] k h
   ⟨h2, h3⟩
+
+/-- The threshold form, for readers of the log: an entry of origin `0` cannot come after one of origin `≥ 1`.
+(Entry 93 of the log cites the `≥ 2` form; `le_after` gives `a ≤ b`, which yields both.) -/
+theorem zero_not_after {a b : Nat} {l₁ l₂ : List Nat} (h : Pw (l₁ ++ a :: l₂)) (hb : b ∈ l₂)
+    (ha : 1 ≤ a) : 1 ≤ b := Nat.le_trans ha (le_after h hb)
 
 /-- **What it forbids**: an item whose rightmost leaf descends from `α` (origin `0`) can never sit behind one
 whose rightmost leaf descends from an argument (origin `≥ 1`).  Stated for the router setting. -/

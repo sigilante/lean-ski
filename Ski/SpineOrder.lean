@@ -7,8 +7,9 @@ import Ski.HnfSound
 
 Library form of `notes/checks/p4/zero/ordering.lean`, whose history is `notes/UNIV-STEP2-LOG.md` entries
 52, 80 and 81: property-tested in `notes/checks/p4/zero/trace/t17.py` (378 runs), then proved, then reviewed
-(Wizard, 2026-12-22: SOUND-WITH-GAPS, every finding applied).  It is the spine of the negative reasoning in
-`notes/LAWS.md`, L-Lean.RouterEnum.1, escape (v).
+(Wizard, 2026-12-22: SOUND-WITH-GAPS, every finding applied).  It retires the property-test half of `notes/LAWS.md` L-Lean.RouterEnum.1, escape (v); that ledger entry
+also records what this law does NOT do -- it is silent at the crux, where the origins saturate, and so is not
+the spine of the item-counting argument.
 
 **The informal law.**  Let `C` be a closed term and run `C a₁ ⋯ a_k` by head reduction.  Give every leaf an
 *origin*: `0` for a leaf of `C`, `i` for a leaf of `a_i`.  Give every spine *item* the origin of its rightmost
@@ -76,7 +77,7 @@ included at the front of the chain, and the chain is hereditary inside every ite
 The definitions were cross-checked against an independent reference implementation of the law
 (`lift`-style labelling, `C = S (S S) S` with four arguments, ten states): the `origins` lists agree exactly.
 
-No `sorry`, no `native_decide`; `#print axioms` for every theorem is at the end.
+No `sorry`, no `native_decide`; every theorem is in the audit gate (`Ski/Audit.lean`, allow-list `{propext, Quot.sound}`).
 -/
 
 namespace SpineOrder
