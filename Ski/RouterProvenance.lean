@@ -332,8 +332,18 @@ def labX4 (R : Term) : LTm :=
 /-- and the start term. -/
 def startR4 (α R v : Term) : LTm := .ap (.ap (lift 0 α) (labX4 R)) (lift 2 (cv v))
 
-/-- **The join back to `Term`, written before it is used** rather than met at the end: the relabelling changes
-nothing observable, so every `Term`-level statement about the run transfers. -/
+/-- **The join back to `Term`**: the labelled start erases to the real start, so by `SpineOrder.erase_iterL`
+the labelled run erases to the real run.
+
+**THAT IS ONE DIRECTION ONLY, and the other is FALSE.**  What §11-§18 would need is the converse: that a
+`Term` state headed by `R ⬝ cv v` comes from a labelled state containing `.ap (lift 4 R) (lift 2 (cv v))`.
+It does not, and §4 of this file refutes it.  At `α := S ⬝ S`, `R := S`, `v := K`, one `stepL` from
+`startR4` gives `.ap (.ap (.lf .cS 0) (lift 2 (cv K))) (.ap (labX4 S) (lift 2 (cv K)))`, which ERASES to
+`on (S ⬝ cv K) [cv (w S) ⬝ cv K]` -- the `Term` target -- while no subterm of it is
+`.ap (lift 4 S) (lift 2 (cv K))`: that head `S` carries origin `0`, the host's, not `4`.  So "non-occurrence
+is not opacity" returns one level up, and the theorems of §11-§18 have a hypothesis STRICTLY STRONGER than
+the event the cost law is about.  This is a third open piece beside the two named in §14 and §18, and it is
+the one that stands between this module and `CostLawH`. -/
 theorem erase_startR4 (α R v : Term) : (startR4 α R v).erase = α ⬝ cv (Cost.w R) ⬝ cv v := by
   simp [startR4, labX4, labW4, labHH4, labZZ4, RouterEscape.Q1, LTm.erase, SpineOrder.erase_lift,
     cv, Launch.T3, Cost.w, Cost.hh, Cost.zz, SpineOrder.Comb.toTerm]
@@ -473,8 +483,8 @@ theorem noApp4_startR4 (α R v : Term) : NoApp4 (startR4 α R v) :=
 
 /-! ## 10. Which clause peels: only `S`, and only one way
 
-With the base case in hand the classification reduces to a single step.  `stepL` has three firing clauses, and
-the two that DISCARD cannot peel: the `I`-clause returns the argument and the `K`-clause returns a subterm of
+With the base case in hand the classification reduces to a single step.  `stepL`'s recursive clause builds `.ap f' x`, which is why §19 is needed; of its three FIRING clauses,
+the two that discard cannot peel: the `I`-clause returns the argument and the `K`-clause returns a subterm of
 the function, both already free of peelings.  Only the `S`-clause builds new nodes, and `peel_from_S` says what
 a peeling built there must look like -- reader material in the `y`- or `z`-slot meeting the argument.
 
@@ -977,15 +987,22 @@ theorem reader_forces_clean_peel (α R v : Term) (k : Nat) {s : LTm}
   obtain ⟨j, a, b, hj, ha, hb, hna, hnb⟩ := reader_forces_peel α R v k h hsub
   exact ⟨j, a, b, hj, ha, hb, hna, run_noLeafApp4 j ha, hnb⟩
 
-/-- **and when that step fires a head `S`-redex, the reader is in the `z`-slot.**  Unconditional in `α`, `R`,
-`v` and `j`: the `NoLeafApp4` hypothesis of `peel_is_z_slot` comes from the preserved invariant.
+/-- **and when that step fires a head `S`-redex at full arity, the reader is in the `z`-slot.**  The
+`NoLeafApp4` hypothesis of `peel_is_z_slot` comes from the preserved invariant rather than being assumed.
 
 The shape is `S ⬝ y ⬝ R' ⬝ A` with `R'` reader material and `A` not -- which `§13` identifies, when `y` is the
 bare `S` leaf, as `zz R`'s own redex and `INTERFACES.md`'s 8-step shape.
 
 **The caveat that remains**: this is about a peeling that fires the redex AT THE HEAD.  A peeling created by a
-step deeper in the head spine is not excluded here, and showing the first peeling is always at the head is the
-one piece still missing. -/
+step deeper in the head spine is not excluded here, and showing the first peeling is always at the head is
+one of the pieces still missing.
+
+**And two more limits, both in the hypothesis.**  It asks the state to BE the saturated redex -- exactly
+three spine arguments, nothing trailing -- so a head redex with trailing items does not match, and this does
+NOT compose with `reader_forces_clean_peel` in general, whose state `a` need not have that shape.
+"Unconditional" means unconditional in `α`, `R`, `v` and `j`, not in the state's arity.  And the whole chain
+is about the LABELLED target node; `erase_startR4`'s docstring records why that is strictly stronger than the
+`Term` event the cost law is about. -/
 theorem peel_z_slot_of_run (α R v : Term) {j o : Nat} {y z x : LTm}
     (ha : SpineOrder.iterL j (startR4 α R v) = some (.ap (.ap (.ap (.lf .cS o) y) z) x))
     (hna : NoApp4 (.ap (.ap (.ap (.lf .cS o) y) z) x))

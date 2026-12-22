@@ -21231,3 +21231,17 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.not_origIn4_stepL' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterProvenance.not_origIn4_stepL
+
+-- ### Three declarations that were outside the gate (2026-12-23)
+-- `costLawF_of_costLawG` is cited in RouterProvenance's own header as what places CostLawG above the
+-- other two forms, and it sat in no #audit_clean block -- the same defect as `reload_o` above, in a
+-- module of mine, on the branch where I fixed `reload_o`.  Found by a Wizard audit of PR 192.
+#audit_clean RouterProvenance.costLawF_of_costLawG RouterProvenance.costLaw_of_costLawG
+#audit_clean RouterProvenance.costLawG_witness_excluded
+#audit_clean RouterProvenance.origIn_lf RouterProvenance.origIn_ap
+
+/-- info: 'RouterProvenance.costLawF_of_costLawG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLawF_of_costLawG
+
+/-- info: 'RouterProvenance.costLawG_witness_excluded' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.costLawG_witness_excluded
