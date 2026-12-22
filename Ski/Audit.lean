@@ -20997,3 +20997,22 @@ open Ski.Audit
 
 /-- info: 'RouterFirstArg.firstArgT_class_false' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterFirstArg.firstArgT_class_false
+
+-- ### The faithful restatement of the route predicate (2026-12-23, kahuna's ruling)
+-- `Cost.Route` is kept unchanged; `Cost.RouteF` replaces `Hd` with plain `iter` and restricts the
+-- reader and visitor to pairs not built from the host (`Cost.Fresh`).  `costLaw_of_costLawF` shows
+-- the new law is STRONGER, so nothing built on `CostLaw` is lost.  `diag_not_fresh` records that the
+-- diagonal which refuted three statements on this line is excluded by construction, and
+-- `routeF_not_route_hostI` is the case for the change: one host, routing in the intended sense,
+-- accepted by `RouteF` and rejected by `Route`.
+#audit_clean Cost.routeF_of_route Cost.costLaw_of_costLawF Cost.diag_not_fresh
+#audit_clean RouterFirstArg.routeF_hostI RouterFirstArg.routeF_not_route_hostI
+
+/-- info: 'Cost.costLaw_of_costLawF' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cost.costLaw_of_costLawF
+
+/-- info: 'Cost.diag_not_fresh' does not depend on any axioms -/
+#guard_msgs in #print axioms Cost.diag_not_fresh
+
+/-- info: 'RouterFirstArg.routeF_not_route_hostI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.routeF_not_route_hostI
