@@ -634,6 +634,7 @@ import Ski.RTail
 import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.SpineOrder
+import Ski.RouterCost
 
 /-!
 # The audit manifest — build-enforced
@@ -20635,3 +20636,6 @@ open Ski.Audit
   SpineOrder.ordering_law_hd_last SpineOrder.erase_relab SpineOrder.stepL_relab SpineOrder.labels_stepL
   SpineOrder.labels_iterL SpineOrder.argsT_spine SpineOrder.origins_length SpineOrder.stateL_erase
   SpineOrder.ordering_law_state
+
+-- The cost law: why the zero branch's visitor never picks the released router (UNIV-ROAD step 2)
+#audit_clean Cost.escape_routes Cost.t3_deposits Cost.cv_spine Necessity.zero_not_after Necessity.router_origins Necessity.alpha_item_first
