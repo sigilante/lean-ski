@@ -639,6 +639,7 @@ import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.PointwiseFixedPoint
+import Ski.A6Frontier
 
 /-!
 # The audit manifest — build-enforced
@@ -20859,3 +20860,62 @@ open Ski.Audit
 
 /-- info: 'PointwiseFixedPoint.pointwise_fp_restricts_t' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PointwiseFixedPoint.pointwise_fp_restricts_t
+
+-- A6Frontier (Open Question A6 frontier extension beyond PointwiseFixedPoint):
+-- Closes S (S^{k+1} t) v for all k and arbitrary v (no_S_iterS_t_v), S (S S t) v for arbitrary v
+-- (no_S_SSt_v) and block 13 (no_fp_block13, 14/38 f-blocks unconditionally dead), sharp collapse
+-- of fold t = 25 to non-normalizing block-12 x with fold c ∈ blk17SCC (block25_exact), elimination
+-- of 36/38 t-blocks for normalizing f (norm_fp_restricts_t: fold t = 31 ∨ fold t = 36), and
+-- diagonal self-application for HNF terms (no_self_app_of_hnf).
+#audit_clean
+  A6Frontier.hnf1_iterS_conv
+  A6Frontier.sz_iterS
+  A6Frontier.no_S_iterS_t_v
+  A6Frontier.blk4_13_15B_eq
+  A6Frontier.shape2
+  A6Frontier.shape4
+  A6Frontier.shape13
+  A6Frontier.shape15
+  A6Frontier.sSStvB_eq
+  A6Frontier.fold_of_S_SSt_v
+  A6Frontier.beta1_not_sSStv
+  A6Frontier.beta13_of_sSStv
+  A6Frontier.fold_S_x_S_S_25
+  A6Frontier.no_S_SSt_v
+  A6Frontier.no_fp_block13
+  A6Frontier.blk12DecompB_eq
+  A6Frontier.wrap_12_is_SS
+  A6Frontier.no_fp_S_blk12_acyclic
+  A6Frontier.blk25B_eq
+  A6Frontier.no_fp_of_dead_f_block14
+  A6Frontier.block25_exact
+  A6Frontier.no_norm_fp_block25
+  A6Frontier.norm_fp_restricts_t
+  A6Frontier.no_self_app_of_hnf
+
+/-- info: 'A6Frontier.no_S_iterS_t_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_S_iterS_t_v
+
+/-- info: 'A6Frontier.no_S_SSt_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_S_SSt_v
+
+/-- info: 'A6Frontier.no_fp_block13' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_fp_block13
+
+/-- info: 'A6Frontier.no_fp_S_blk12_acyclic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_fp_S_blk12_acyclic
+
+/-- info: 'A6Frontier.no_fp_of_dead_f_block14' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_fp_of_dead_f_block14
+
+/-- info: 'A6Frontier.block25_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.block25_exact
+
+/-- info: 'A6Frontier.no_norm_fp_block25' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_norm_fp_block25
+
+/-- info: 'A6Frontier.norm_fp_restricts_t' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.norm_fp_restricts_t
+
+/-- info: 'A6Frontier.no_self_app_of_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_self_app_of_hnf
