@@ -23,10 +23,13 @@ method while opening another:
 
    (`deposit_on_visitor`), and at the labelled level the third item is the node
    `.ap (labW R) (lift 2 (cv v))` -- the CARRIED COPY of the router applied to the loop's visitor
-   (`copy_on_visitor`).  So the deposit really is applied to the loop's visitor by a pure-S host:
-   no hereditary invariant of `Ski/RouterEscape.lean`'s kind can prove the lemma, because the node
-   it would have to forbid is reachable (`occurrence_form_false`).  `RouterHead.W_router_shape`
-   already showed `W` permits that node; this shows a pure-S run BUILDS it.
+   (`copy_on_visitor`).  So the deposit really is applied to the loop's visitor by a pure-S host,
+   and `occurrence_form_false` is that sentence's negation as a theorem.  `RouterHead.W_router_shape`
+   already showed the invariant `W` permits that node; this shows a pure-S run BUILDS it.  What
+   follows is that no hereditary invariant FORBIDDING THAT NODE'S OCCURRENCE can prove the lemma; an
+   invariant constraining the node's PARENT, as `W` constrains the packet's, is NOT excluded -- `W`
+   is one such and permits the node.  Even that narrower sentence is a reading: nothing here
+   quantifies over invariants.
 
 2. **The mechanism is the pair's order, not the node's absence** (`deposit_hands_pair`,
    `pair_picks_second`).  `T3 ⬝ (w R) ⬝ x` steps to `S ⬝ (S ⬝ S) ⬝ x ⬝ (w R ⬝ x)` -- pure syntax,
@@ -42,28 +45,37 @@ method while opening another:
    items, then `b2`, then `b1 ⬝ b2`, the rest untouched -- and `on_hdLeaf_argsT` with `step_decomp`
    show that EVERY state the repo's `step?` produces from an `S`-headed state with three or more
    items has that shape, so the analysis is about the run and not about a displayed term.
-   `head_prefix_source` and `head_prefix_step` then give the complete case analysis: a state's head
-   acquires a prefix `P` only from item 0 of the state before it, or as item 0 applied to item 2, or
-   with the whole new head a prefix of `P`.  For `P = w R ⬝ cv v` the third case is impossible by
+   `head_prefix_source` and `head_prefix_step` then give the complete case analysis, FOR AN
+   `S`-HEADED PREDECESSOR WITH THREE OR MORE ITEMS: such a state's successor acquires a head prefix
+   `P` only from item 0 of the state before it, or as item 0 applied to item 2, or with the whole
+   new head itself a prefix of `P`.  States whose head leaf is `K` or `I` are NOT covered, and they
+   are reachable, since `R` and `v` are arbitrary `Term`s.  For `P = w R ⬝ cv v` the third case is impossible by
    syntax (`wcv_not_long_prefix`), so `wcv_head_step` leaves exactly two: **`w R ⬝ cv v` is already
    a head prefix of item 0**, or item 0 is `w R` and item 2 is `cv v`.  The second is impossible for
    the CARRIED COPY (`copy_not_under_bare_S`, from `Ski/RouterEscape.lean`'s parent law), but see
    the limits: that exclusion is a statement about the labelled copy and the disjunct is a `Term`
    equation, and THE JOIN BETWEEN THEM IS NOT FORMALISED HERE.
-   So the whole of the lemma is the inductive clause "item 0 never has the prefix `w R ⬝ cv v`", and
-   that is where the induction fails to close: for `host0` and every `R` and `v`, item 0 DOES
-   acquire the weaker prefix `w R`, so that at step 25 the copy HEADS the state
-   (`copy_heads_host0`) -- with the visitor NOT its first argument (`visitor_not_first_host0`).
-   That is the measured phenomenon ("heading is common and harmless") as a theorem over a closed
-   pure-S host, generic in `R` and `v`.  `copy_heads_host0` is a statement about the STATE at step
-   25; that the state's head prefix comes from item 0 at step 24 is `head_prefix_step`'s content and
-   is not separately asserted for that step.
+   So, for `S`-headed steps and modulo that join, the lemma REDUCES TO the inductive clause "item 0
+   never has the prefix `w R ⬝ cv v`"; the induction over `iter` and the `k = 0` base case are NOT
+   formalised here, and `not_firstArgT_diag` shows the base case is where the `Term` form dies.
+   What the clause runs into: for `host0` and every `R` and `v` the STATE at step 25 is `w R`
+   applied to ten arguments, so the copy HEADS it (`copy_heads_host0`) -- with the visitor NOT its
+   first argument (`visitor_not_first_host0`).  That is the measured phenomenon ("heading is common
+   and harmless") as a theorem over a closed pure-S host, generic in `R` and `v`.  It is a claim
+   about the STATE and not about item 0: at `P = w R` the middle disjunct of `head_prefix_step` is
+   satisfiable and nothing here excludes it, so which disjunct delivers the prefix at step 24 is
+   undetermined.
 
 ## What is NOT proved, and one correction to the measurements
 
-* **`FirstArg` / `FirstArgT` are not proved and not refuted.**  No claim here says a pure-S host
-  cannot reach `w R ⬝ cv v ⬝ args`.  Nothing here touches `Cost.Route` or `Cost.CostLaw`, which are
-  untouched and still carry the formulation flaw `Ski/RouterCost.lean` records.
+* **`FirstArg host0` and `FirstArgT host0` are neither proved nor refuted**, and no claim here says
+  a pure-S host cannot reach `w R ⬝ cv v ⬝ args`.  But the CLASS forms are not both open: both fail
+  for the non-pure `hostI` (`not_firstArgT_hostI`, and `RouterHead.copy_heads_state` for
+  `FirstArg`), and `FirstArgT` fails even for the closed pure-S `α := w S` (`not_firstArgT_diag`,
+  `firstArgT_class_false`) -- `Ski/RouterEscape.lean`'s diagonal, which puts the target shape in the
+  start term.  So the open statement is the COPY form `FirstArg`, or `FirstArgT` restricted to hosts
+  that do not contain `w R`.  Nothing here touches `Cost.Route` or `Cost.CostLaw`, which still carry
+  the formulation flaw `Ski/RouterCost.lean` records.
 * **The zeros of `t47.py`, `t48.py` and `t50.py` are measured largely on runs that STALLED.**  Those
   sweeps instantiate the loop's visitor as the opaque atom `v'`, and the tracer halts at an atom
   head.  Over the 197 closed pure-S `α` to 7 leaves, 126 of the runs (64%) die with head `v'`, at a
@@ -73,8 +85,13 @@ method while opening another:
   400) still reports zero states whose head is `w R` with `cv v` first -- so the zero survives the
   correction, on that smaller rig.  Both are samples and neither is a theorem; the scripts and their
   `.out` are in the scratchpad and are not landed in `notes/`.
-* `host0` is pure `S` and closed, but the claims about it are claims about ONE host.  Nothing here
-  quantifies over the class, in either direction.
+* `host0` is pure `S` and closed, but the claims of sections 1 and 4 about it are claims about ONE
+  host.  Two statements do quantify over the class, both NEGATIVELY: `occurrence_form_false` negates
+  a `∀ α, PureS α → ⋯` sentence, and so does `firstArgT_class_false`.  No positive claim about the
+  class is made here.
+* `copy_heads_host0` is a `Term` statement; unlike `RouterHead.copy_heads_state` there is no
+  labelled analogue at step 25, so "the copy heads the state" there carries the copy-versus-term
+  caveat as well as the ancestor one.
 * The copy reading of `labW R` carries the same ancestor caveat as `Ski/RouterEscape.lean` and
   `Ski/RouterHead.lean`: label `3` occurs once in `startR`, `stepL` consults no label and invents
   none, and a formal ancestor statement still has no counterpart.  By step 25 the state carries
@@ -109,11 +126,37 @@ def FirstArg (α : Term) : Prop :=
   ∀ (R v : Term) (k : Nat) (s : LTm) (args : List LTm),
     iterL k (startR α R v) = some s → s ≠ appL (.ap (labW R) (lift 2 (cv v))) args
 
-/-- **the same over `Term` and the repo's own `iter`**, which is the form
+/-- **the `Term` form**, over the repo's own `iter`.  It is STRICTLY STRONGER than `FirstArg`, not
+the same: a labelled state that is the copy applied to the visitor erases to a `Term` state of this
+shape, so `FirstArgT α → FirstArg α`, and the converse fails -- `not_firstArgT_diag` below refutes
+`FirstArgT` for a closed pure-S host while leaving `FirstArg` open for it.  This is the form
 `RouterHead.router_shape_reachable` refutes for the non-pure `hostI`. -/
 def FirstArgT (α : Term) : Prop :=
   ∀ (R v : Term) (k : Nat) (u : Term) (l : List Term),
     iter k (α ⬝ cv (Cost.w R) ⬝ cv v) = some u → u ≠ on (Cost.w R ⬝ cv v) l
+
+/-- **`FirstArgT` is the intended object and is not vacuous**: it is exactly what
+`RouterHead.router_shape_reachable` refutes for the non-pure `hostI`. -/
+theorem not_firstArgT_hostI : ¬ FirstArgT RouterHead.hostI := by
+  intro h
+  obtain ⟨r₁, r₂, r₃, hs⟩ := RouterHead.router_shape_reachable S S
+  exact h S S 16 _ [r₁, r₂, r₃] hs rfl
+
+/-- **and `FirstArgT` is FALSE for a CLOSED PURE-S host** -- `Ski/RouterEscape.lean`'s own diagonal,
+at `k = 0`, with nothing to run.  Take `α := w S`, closed and pure `S` by `RouterEscape.w_pure`,
+with `R := S` and `v := w S`: the start term `w S ⬝ cv (w S) ⬝ cv (w S)` ALREADY has
+`w S ⬝ cv (w S)` as a head prefix.  (Found by the Wizard, 2026-12-23; the first version of this file
+said `FirstArgT` was neither proved nor refuted, and that was wrong.) -/
+theorem not_firstArgT_diag : PureS (Cost.w S) ∧ ¬ FirstArgT (Cost.w S) := by
+  refine ⟨RouterEscape.w_pure .S, ?_⟩
+  intro h
+  exact h S (Cost.w S) 0 _ [cv (Cost.w S)] rfl rfl
+
+/-- **so the class form of `FirstArgT` is refuted outright.**  What stays open is the COPY form
+`FirstArg`, which the diagonal does not touch (`α`'s leaves carry label `0`, so the diagonal's
+`w R` is not `labW R`), or `FirstArgT` restricted to hosts that do not contain `w R`. -/
+theorem firstArgT_class_false : ¬ ∀ α : Term, PureS α → FirstArgT α :=
+  fun h => not_firstArgT_diag.2 (h _ not_firstArgT_diag.1)
 
 /-! ## 1. The occurrence form is FALSE for a closed pure-S host
 
@@ -298,7 +341,7 @@ theorem head_prefix_source {P b0 b1 b2 : Term} {l : List Term}
 
 /-! ### and the shape really is the run's
 
-`head_prefix_source` analyses one displayed shape; `hdLeaf` and `step_decomp` show that every state
+`head_prefix_source` analyses one displayed shape; `on_hdLeaf_argsT` and `step_decomp` show that every state
 the repo's own `step?` produces from an `S`-headed state with three or more items HAS that shape, so
 the analysis applies to the run (`head_prefix_step`). -/
 
@@ -343,7 +386,7 @@ theorem head_prefix_step {P t u b0 b1 b2 : Term} {l : List Term}
     HdPre P b0 ∨ P = b0 ⬝ b2 ∨ HdPre (b0 ⬝ b2 ⬝ (b1 ⬝ b2)) P :=
   head_prefix_source (step_decomp hhd hit h ▸ hP)
 
-/-! ### Both boundaries are closed for `P = w R ⬝ cv v` -/
+/-! ### One boundary is closed outright, the other only for the labelled copy -/
 
 /-- **The third disjunct is impossible.**  `b0 ⬝ b2 ⬝ (b1 ⬝ b2)` is never a head prefix of
 `w R ⬝ cv v`: the four head prefixes of that term are itself, `w R`, `S ⬝ (S ⬝ k0)` and `S`, and
@@ -396,8 +439,11 @@ boundary is gone by `wcv_not_long_prefix`.  For the CARRIED COPY the second disj
 too (`copy_not_under_bare_S`), but note what that costs: the disjunct is a `Term` equation and the
 exclusion is a statement about the labelled copy, so the step from one to the other is the same
 copy-versus-term reading `Ski/RouterEscape.lean` takes, and for an `α` that contains `w R` itself
-the `Term` form is outright false (`RouterEscape.diagonal_escapes`).  THE JOIN IS NOT FORMALISED
-HERE: these are two theorems, not one. -/
+the `Term` form is outright false -- `α := S ⬝ (w R)` has that subterm at step 0, and
+`not_firstArgT_diag` refutes the whole `Term` statement for `α := w S`.  (NOT
+`RouterEscape.diagonal_escapes`, which this file cited here until 2026-12-23: that diagonal's parent
+is `S ⬝ S`, not a bare leaf, so it exhibits no `S ⬝ (w R)`.)  THE JOIN IS NOT FORMALISED HERE: these
+are two theorems, not one. -/
 theorem wcv_head_step {R v t u b0 b1 b2 : Term} {l : List Term}
     (hhd : hdLeaf t = S) (hit : argsT t [] = b0 :: b1 :: b2 :: l) (h : step? t = some u)
     (hP : HdPre (Cost.w R ⬝ cv v) u) :
@@ -410,18 +456,28 @@ theorem wcv_head_step {R v t u b0 b1 b2 : Term} {l : List Term}
 
 /-! ## 4. Where the induction fails: item 0 does acquire the weaker prefix
 
-By `head_prefix_source` and the two boundary lemmas the lemma is exactly the inductive clause "item
-0 never has the prefix `w R ⬝ cv v`".  It is not closed, and the reason is not slack in the
-boundaries: for `host0` and every `R` and `v`, item 0 acquires the prefix `w R`, so that the copy
-HEADS the state five steps after the pair is offered.  The visitor is not its first argument there,
-which is the measured phenomenon of entry 119 -- heading is common and harmless -- but it shows that
-no argument from the positions alone will close the clause. -/
+By `head_prefix_step` and `wcv_head_step`, for `S`-headed steps and modulo the unformalised
+`Term`/label join above, the lemma REDUCES TO the inductive clause "item 0 never has the prefix
+`w R ⬝ cv v`".  That reduction is not an equivalence and is not proved as one, and neither the
+induction over `iter` nor its `k = 0` base case is formalised here -- `not_firstArgT_diag` shows the
+base case is where the `Term` form dies.
+What the clause runs into is below: for `host0` and every `R` and `v` the STATE at step 25 has `w R`
+as a head prefix, the visitor not being its first argument.  Note what that does and does not say.
+It does NOT say item 0 acquired `w R` at step 24: at `P = w R` the middle disjunct of
+`head_prefix_step` is satisfiable (`b0 = S ⬝ Cost.k0`, `b2 = S ⬝ S ⬝ Cost.hh R`) and nothing here
+excludes it, so which disjunct delivers the prefix is undetermined (Wizard, 2026-12-23).  What it
+does say is that the weaker prefix is delivered at all -- the measured phenomenon of entry 119,
+heading being common and harmless -- so no argument from the positions alone will close the
+clause. -/
 
-set_option maxRecDepth 200000 in
-/-- **The copy heads the state**, for `host0` and every `R` and `v`: at step 25 the leading two
-spine items are `w R`'s own, so `w R` is a head prefix of the state. -/
+set_option maxRecDepth 400000 in
+/-- **The copy heads the state**, for `host0` and every `R` and `v`: at step 25 the state IS `w R`
+applied to ten further arguments -- so `w R` is a head prefix of it, which `HdPre` states and the
+`argsT` clause alone would NOT give (`argsT` discards the head leaf, so a `K`- or `I`-headed state
+would satisfy that clause too). -/
 theorem copy_heads_host0 (R v : Term) : ∃ s, iter 25 (host0 ⬝ cv (Cost.w R) ⬝ cv v) = some s ∧
-    (argsT s []).take 2 = [S ⬝ Cost.k0, S ⬝ S ⬝ Cost.hh R] := ⟨_, rfl, rfl⟩
+    HdPre (Cost.w R) s ∧ (argsT s []).take 2 = [S ⬝ Cost.k0, S ⬝ S ⬝ Cost.hh R] :=
+  ⟨_, rfl, ⟨[_, _, _, _, _, _, _, _, _, _], rfl⟩, rfl⟩
 
 set_option maxRecDepth 200000 in
 /-- **and the visitor is NOT its first argument** there: the third spine item is not `cv v`. -/

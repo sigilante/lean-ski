@@ -20979,3 +20979,21 @@ open Ski.Audit
 
 /-- info: 'RouterFirstArg.wcv_head_step' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms RouterFirstArg.wcv_head_step
+
+-- and `FirstArgT` is not vacuous: `RouterHead.router_shape_reachable` refutes it for `hostI`.
+#audit_clean RouterFirstArg.not_firstArgT_hostI
+
+/-- info: 'RouterFirstArg.not_firstArgT_hostI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.not_firstArgT_hostI
+
+-- and `FirstArgT` -- the `Term` form, strictly stronger than the copy form `FirstArg` -- is FALSE
+-- for a CLOSED PURE-S host, by RouterEscape's own diagonal at k = 0: `α := w S`, `R := S`,
+-- `v := w S` puts the target shape in the start term.  So the class form of `FirstArgT` is refuted
+-- outright and only the copy form `FirstArg` stays open (Wizard, 2026-12-23).
+#audit_clean RouterFirstArg.not_firstArgT_diag RouterFirstArg.firstArgT_class_false
+
+/-- info: 'RouterFirstArg.not_firstArgT_diag' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.not_firstArgT_diag
+
+/-- info: 'RouterFirstArg.firstArgT_class_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.firstArgT_class_false
