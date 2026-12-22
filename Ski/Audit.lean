@@ -638,6 +638,7 @@ import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.ChurchObstruction
 
 /-!
 # The audit manifest — build-enforced
@@ -20780,3 +20781,39 @@ open Ski.Audit
   LazyHolder.Bad.inert
   LazyHolder.Bad.two
   LazyHolder.Bad.more
+
+-- ChurchObstruction (Theorem H, W-INTRINSIC): hereditary `NoKAppK` and `NoKAppKI` invariants
+-- under full (arbitrary-order) pure-`S` reduction (`FullS` / `FullSStar`, with `K` and `I` inert).
+-- Proves no Mockingbird (`K ⬝ K`) and no Church numerals `c_n` (`iterK (n + 2) I`) for any `n ≥ 2`
+-- as subterms of any full-`S` reduct of `P ⬝ K` / `P ⬝ K ⬝ I`, with `ParityStack.Hd` corollaries
+-- and exactness witnesses `church_zero_witness` (`c_0`) and `church_one_witness` (`c_1`).
+#audit_clean ChurchObstruction.fullS_of_step? ChurchObstruction.fullSStar_of_hd
+  ChurchObstruction.hasK_fullS ChurchObstruction.no_fullS_to_K
+  ChurchObstruction.no_fullS_to_I ChurchObstruction.no_fullS_to_KI
+  ChurchObstruction.noKAppK_fullS ChurchObstruction.noKAppK_fullSStar
+  ChurchObstruction.no_full_mockingbird ChurchObstruction.no_full_K_app_K_2arg
+  ChurchObstruction.noKAppKI_fullS ChurchObstruction.noKAppKI_fullSStar
+  ChurchObstruction.no_full_church_two ChurchObstruction.no_full_church_ge_two
+  ChurchObstruction.hd_no_mockingbird ChurchObstruction.hd_no_church_ge_two
+  ChurchObstruction.church_zero_witness ChurchObstruction.church_one_witness
+
+/-- info: 'ChurchObstruction.no_full_mockingbird' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.no_full_mockingbird
+
+/-- info: 'ChurchObstruction.no_full_church_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.no_full_church_two
+
+/-- info: 'ChurchObstruction.no_full_church_ge_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.no_full_church_ge_two
+
+/-- info: 'ChurchObstruction.hd_no_mockingbird' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.hd_no_mockingbird
+
+/-- info: 'ChurchObstruction.hd_no_church_ge_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.hd_no_church_ge_two
+
+/-- info: 'ChurchObstruction.church_zero_witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.church_zero_witness
+
+/-- info: 'ChurchObstruction.church_one_witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.church_one_witness
