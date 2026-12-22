@@ -21065,3 +21065,26 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.guarded_fails_at_start' does not depend on any axioms -/
 #guard_msgs in #print axioms RouterProvenance.guarded_fails_at_start
+
+-- ### The labelled provenance engine, which DOES start (2026-12-23)
+-- Labels ride on leaves instead of being inferred from shape, so "descends from the packet" needs no
+-- atom and no non-occurrence hypothesis.  `origIn_stepL` is the engine (stepL never invents an
+-- origin; every clause only rearranges existing subterms), `origIn_startR4` is the start case that
+-- `guarded_fails_at_start` shows is unreachable at the Term level, and `erase_startR4` is the join
+-- back to Term, written before anything rests on it.  `labW4` gives R the fresh origin 4;
+-- `RouterEscape.labW` puts R at 1, the wrapper's own origin, so it cannot trace the reader.
+#audit_clean RouterProvenance.origIn_mono RouterProvenance.origIn_lift RouterProvenance.origIn_disjoint
+#audit_clean RouterProvenance.origIn_stepL RouterProvenance.origIn_iterL
+#audit_clean RouterProvenance.erase_startR4 RouterProvenance.origIn_startR4
+#audit_clean RouterProvenance.run_origins RouterProvenance.host_origin RouterProvenance.reader_origin
+#audit_clean RouterProvenance.origIn_sub RouterProvenance.host_cannot_forge_reader
+#audit_clean RouterProvenance.host_ne_reader
+
+/-- info: 'RouterProvenance.origIn_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.origIn_stepL
+
+/-- info: 'RouterProvenance.erase_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.erase_startR4
+
+/-- info: 'RouterProvenance.host_cannot_forge_reader' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.host_cannot_forge_reader

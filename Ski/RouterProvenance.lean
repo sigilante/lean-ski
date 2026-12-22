@@ -20,6 +20,7 @@ form with no escape hatch, and `costLawF_of_costLawG` places it above the other 
 namespace RouterProvenance
 
 open Term HnfS SteeredLoop Launch LastingPair
+open SpineOrder (LTm lift stepL iterL)
 
 /-! ## 1. Freshness is free -/
 
@@ -236,5 +237,154 @@ theorem guarded_K {v : Term} : Guarded K v K := by
   intro s hs _
   cases hs
   exact .inl (.refl _)
+
+
+/-! ## 7. The labelled engine, which does start
+
+§6 is a negative method result; this is the positive one it points at.  Labels are attached to LEAVES, not
+inferred from shape, so "descends from the packet" needs no subterm reasoning and no atom: it is a property of
+the leaf itself.  `stepL` never creates a leaf -- every clause of it rearranges existing subterms -- so an
+origin predicate is preserved, and unlike `Guarded` it HOLDS AT THE START.
+
+One thing had to be fixed first.  `RouterEscape.labW` labels `R`'s own leaves `1`, the same origin as the
+wrapper around it, so the existing labelling cannot trace the reader at all.  `labW4` below gives `R` the fresh
+origin `4` and leaves every other label as it was, and `erase_startR4` is the join back to `Term`, written
+before anything is proved with it rather than after. -/
+
+/-- Every leaf of `t` has an origin satisfying `P`. -/
+def OrigIn (P : Nat → Prop) : LTm → Prop
+  | .lf _ o => P o
+  | .ap f x => OrigIn P f ∧ OrigIn P x
+
+theorem origIn_mono {P Q : Nat → Prop} (hpq : ∀ o, P o → Q o) : ∀ {t : LTm}, OrigIn P t → OrigIn Q t
+  | .lf _ _, h => hpq _ h
+  | .ap _ _, h => ⟨origIn_mono hpq h.1, origIn_mono hpq h.2⟩
+
+/-- `lift o` puts origin `o` on every leaf. -/
+theorem origIn_lift {P : Nat → Prop} {o : Nat} (ho : P o) : ∀ t : Term, OrigIn P (SpineOrder.lift o t)
+  | Term.S | Term.K | Term.I => ho
+  | Term.app f x => ⟨origIn_lift ho f, origIn_lift ho x⟩
+
+/-- **Two disjoint origin predicates cannot both hold**, because every `LTm` has a leaf.  This is the
+separation that `Term` could not provide: it needs no atom and no non-occurrence hypothesis. -/
+theorem origIn_disjoint {P Q : Nat → Prop} (hpq : ∀ o, P o → Q o → False) :
+    ∀ {t : LTm}, OrigIn P t → OrigIn Q t → False
+  | .lf _ _, hp, hq => hpq _ hp hq
+  | .ap _ _, hp, hq => origIn_disjoint hpq hp.1 hq.1
+
+/-- **The engine: `stepL` never invents an origin.** -/
+theorem origIn_stepL {P : Nat → Prop} : ∀ {t u : LTm}, OrigIn P t → SpineOrder.stepL t = some u →
+    OrigIn P u
+  | .lf _ _, _, _, h => by simp [SpineOrder.stepL] at h
+  | .ap f x, u, ht, h => by
+    simp only [SpineOrder.stepL] at h
+    cases hf : SpineOrder.stepL f with
+    | some f' =>
+      rw [hf] at h
+      cases h
+      exact ⟨origIn_stepL ht.1 hf, ht.2⟩
+    | none =>
+      rw [hf] at h
+      match f, ht.1 with
+      | .lf .cI _, _ => cases h; exact ht.2
+      | .ap (.lf .cK _) y, hfy => cases h; exact hfy.2
+      | .ap (.ap (.lf .cS _) y) z, hfy =>
+        cases h; exact ⟨⟨hfy.1.2, ht.2⟩, ⟨hfy.2, ht.2⟩⟩
+      | .lf .cS _, _ | .lf .cK _, _ => simp at h
+      | .ap (.lf .cS _) _, _ | .ap (.lf .cI _) _, _ => simp at h
+      | .ap (.ap (.lf .cI _) _) _, _ | .ap (.ap (.lf .cK _) _) _, _ => simp at h
+      | .ap (.ap (.ap _ _) _) _, _ => simp at h
+
+/-- and so no origin is invented over a whole run. -/
+theorem origIn_iterL {P : Nat → Prop} : ∀ (k : Nat) {t u : LTm}, OrigIn P t → SpineOrder.iterL k t = some u →
+    OrigIn P u
+  | 0, _, _, ht, h => by cases h; exact ht
+  | k + 1, t, u, ht, h => by
+    simp only [SpineOrder.iterL, Option.bind_eq_some_iff] at h
+    obtain ⟨t', h1, h2⟩ := h
+    exact origIn_iterL k (origIn_stepL ht h1) h2
+
+
+@[simp] theorem origIn_lf {P : Nat → Prop} (c : SpineOrder.Comb) (o : Nat) :
+    OrigIn P (.lf c o) ↔ P o := Iff.rfl
+
+@[simp] theorem origIn_ap {P : Nat → Prop} (f x : LTm) :
+    OrigIn P (.ap f x) ↔ (OrigIn P f ∧ OrigIn P x) := Iff.rfl
+
+/-! ## 8. The reader gets its own origin, and the provenance law for the run -/
+
+/-- `zz R = S ⬝ (S ⬝ S ⬝ R)` with `R`'s leaves at the fresh origin `4`. -/
+def labZZ4 (R : Term) : LTm :=
+  .ap (.lf .cS 1) (.ap (.ap (.lf .cS 1) (.lf .cS 1)) (lift 4 R))
+
+/-- `hh R = zz R ⬝ (qf ⬝ zz R)`. -/
+def labHH4 (R : Term) : LTm := .ap (labZZ4 R) (.ap (lift 1 ReusedLoop.qf) (labZZ4 R))
+
+/-- `w R` with the head leaf at `3`, the wrapper at `1`, and `R` at `4`.  `RouterEscape.labW` puts `R` at `1`,
+the wrapper's own origin, which is why the existing labelling cannot trace the reader at all. -/
+def labW4 (R : Term) : LTm :=
+  .ap (.ap (.lf .cS 3) (lift 1 (S ⬝ Cost.k0))) (.ap (.ap (.lf .cS 1) (.lf .cS 1)) (labHH4 R))
+
+/-- the written visitor `cv (w R)`. -/
+def labX4 (R : Term) : LTm :=
+  .ap (.lf .cS 1) (.ap (.ap (.lf .cS 1) RouterEscape.Q1) (labW4 R))
+
+/-- and the start term. -/
+def startR4 (α R v : Term) : LTm := .ap (.ap (lift 0 α) (labX4 R)) (lift 2 (cv v))
+
+/-- **The join back to `Term`, written before it is used** rather than met at the end: the relabelling changes
+nothing observable, so every `Term`-level statement about the run transfers. -/
+theorem erase_startR4 (α R v : Term) : (startR4 α R v).erase = α ⬝ cv (Cost.w R) ⬝ cv v := by
+  simp [startR4, labX4, labW4, labHH4, labZZ4, RouterEscape.Q1, LTm.erase, SpineOrder.erase_lift,
+    cv, Launch.T3, Cost.w, Cost.hh, Cost.zz, SpineOrder.Comb.toTerm]
+
+/-- every origin in the start is at most `4`. -/
+theorem origIn_startR4 (α R v : Term) : OrigIn (· ≤ 4) (startR4 α R v) := by
+  simp only [startR4, labX4, labW4, labHH4, labZZ4, RouterEscape.Q1, origIn_lf, origIn_ap]
+  repeat' first
+    | exact (by decide : (0:Nat) ≤ 4)
+    | exact (by decide : (1:Nat) ≤ 4)
+    | exact (by decide : (2:Nat) ≤ 4)
+    | exact (by decide : (3:Nat) ≤ 4)
+    | exact (by decide : (4:Nat) ≤ 4)
+    | exact origIn_lift (by decide) _
+    | constructor
+
+/-- **No origin is invented over the run**: the engine that §6 shows cannot be built at the `Term` level. -/
+theorem run_origins {α R v : Term} (k : Nat) {s : LTm}
+    (h : SpineOrder.iterL k (startR4 α R v) = some s) : OrigIn (· ≤ 4) s :=
+  origIn_iterL k (origIn_startR4 α R v) h
+
+/-- The host's material carries origin `0`. -/
+theorem host_origin (α : Term) : OrigIn (· = 0) (lift 0 α) :=
+  origIn_lift (P := (· = 0)) (o := 0) rfl α
+
+/-- The reader's material carries origin `4`. -/
+theorem reader_origin (R : Term) : OrigIn (· = 4) (lift 4 R) :=
+  origIn_lift (P := (· = 4)) (o := 4) rfl R
+
+/-- A subterm inherits an origin predicate. -/
+theorem origIn_sub {P : Nat → Prop} : ∀ {u t : LTm}, RouterEscape.Sub u t → OrigIn P t → OrigIn P u
+  | _, _, .refl _, h => h
+  | _, _, .left hs, h => origIn_sub hs h.1
+  | _, _, .right hs, h => origIn_sub hs h.2
+
+/-- **THE PROVENANCE LAW, base case: the host cannot forge the reader.**  In the run of
+`α ⬝ cv (w R) ⬝ cv v`, no subterm of any state that is built entirely from the host's own material is the
+reader -- for EVERY `α` and `R`, with no freshness hypothesis and no restriction on `R`, because origins ride
+on the leaves instead of being inferred from shape.  This is precisely the statement §6 proves unreachable at
+the `Term` level, and the contrast is the point: there it needed `R` to have no proper non-pure subterm, here
+it needs nothing. -/
+theorem host_cannot_forge_reader {α R v : Term} (k : Nat) {s u : LTm}
+    (_h : SpineOrder.iterL k (startR4 α R v) = some s)
+    (hsub : RouterEscape.Sub u s) (h0 : OrigIn (· = 0) u) : u ≠ lift 4 R := by
+  intro he
+  subst he
+  exact origIn_disjoint (fun o h1 h2 => by omega) h0 (reader_origin R)
+
+/-- and the separation in the form the classification will use. -/
+theorem host_ne_reader (α R : Term) : lift 0 α ≠ lift 4 R := by
+  intro he
+  exact origIn_disjoint (fun o h1 h2 => by omega) (he ▸ host_origin α) (reader_origin R)
 
 end RouterProvenance
