@@ -640,6 +640,7 @@ import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.PointwiseFixedPoint
 import Ski.A6Frontier
+import Ski.A6Close
 
 /-!
 # The audit manifest — build-enforced
@@ -20919,3 +20920,45 @@ open Ski.Audit
 
 /-- info: 'A6Frontier.no_self_app_of_hnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Frontier.no_self_app_of_hnf
+
+-- A6Close (Open Question A6 Wall 1 & Wall 3):
+-- Unbounded first-item comb t =_β S ⬝ t ⬝ v eliminates 34/38 blocks of v unconditionally
+-- (no_S_t_v_restricts_v: fold v ∈ {25, 31, 34, 36}, no_S_t_v_of_not_col31); closes block 12
+-- (f →* S ⬝ S ⬝ y) for all normalizing 1-item HNF y (no_fp_SS_hnf1_norm) and 9 unconditional
+-- y-blocks (no_fp_SS_dead_y_blocks); and isolates the exact root-step structural wall for
+-- hnf-less self-application p ⬝ p =_β p (firstStable_root_step, self_app_minimal_root).
+#audit_clean
+  A6Close.chain_of_S_t_v
+  A6Close.fold_of_S_t_v
+  A6Close.nonlit_of_S_t_v
+  A6Close.no_S_t_Snt
+  A6Close.col31B_eq
+  A6Close.tower_eq_S_norm
+  A6Close.no_S_t_v_restricts_v
+  A6Close.no_S_t_v_of_not_col31
+  A6Close.no_fp_SS_hnf1_norm
+  A6Close.blk5_11_19B_eq
+  A6Close.shape5
+  A6Close.shape11
+  A6Close.shape19
+  A6Close.no_fp_SS_dead_y_blocks
+  A6Close.firstStable_root_step
+  A6Close.self_app_minimal_root
+
+/-- info: 'A6Close.no_S_t_v_restricts_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_S_t_v_restricts_v
+
+/-- info: 'A6Close.no_S_t_v_of_not_col31' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_S_t_v_of_not_col31
+
+/-- info: 'A6Close.no_fp_SS_hnf1_norm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_fp_SS_hnf1_norm
+
+/-- info: 'A6Close.no_fp_SS_dead_y_blocks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_fp_SS_dead_y_blocks
+
+/-- info: 'A6Close.firstStable_root_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.firstStable_root_step
+
+/-- info: 'A6Close.self_app_minimal_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.self_app_minimal_root
