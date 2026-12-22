@@ -633,6 +633,7 @@ import Ski.ConstClock
 import Ski.RTail
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.SpineOrder
 
 /-!
 # The audit manifest — build-enforced
@@ -20623,3 +20624,14 @@ open Ski.Audit
   LazyHolder.Bad.inert
   LazyHolder.Bad.two
   LazyHolder.Bad.more
+
+-- The ordering law: origins are non-decreasing along the spine (UNIV-ROAD step 2's negative track)
+#audit_clean SpineOrder.NonDec.pw SpineOrder.whnfL_of_none SpineOrder.ro_stepL SpineOrder.Ordered_stepL
+  SpineOrder.argsL_erase SpineOrder.spAux_eq SpineOrder.origins_eq SpineOrder.nd_spAux
+  SpineOrder.NonDec_origins SpineOrder.Pw_origins SpineOrder.erase_stepL SpineOrder.erase_iterL
+  SpineOrder.Ordered_iterL SpineOrder.erase_lift SpineOrder.ro_lift SpineOrder.Ordered_lift
+  SpineOrder.erase_startFrom SpineOrder.erase_startL SpineOrder.Ordered_startFrom SpineOrder.Ordered_startL
+  SpineOrder.iter_le SpineOrder.ordering_law_gen SpineOrder.ordering_law SpineOrder.ordering_law_hd
+  SpineOrder.ordering_law_hd_last SpineOrder.erase_relab SpineOrder.stepL_relab SpineOrder.labels_stepL
+  SpineOrder.labels_iterL SpineOrder.argsT_spine SpineOrder.origins_length SpineOrder.stateL_erase
+  SpineOrder.ordering_law_state
