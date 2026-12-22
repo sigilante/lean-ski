@@ -21186,3 +21186,29 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.peel_is_z_slot' does not depend on any axioms -/
 #guard_msgs in #print axioms RouterProvenance.peel_is_z_slot
+
+-- ### Wrapped: the invariant that IS preserved, and the unconditional classification (2026-12-23)
+-- Preservation of NoLeafApp4 alone is FALSE (a reduct can be a non-reader leaf: `.ap (.lf .cI 1)
+-- (.lf .cS 1)` reduces to `.lf .cS 1`).  `Wrapped` is the fix: reader material appears as an argument
+-- only under zzPrefix = S ⬝ S, or inside the reader itself.  All three alternatives are load-bearing;
+-- the third covers nodes INTERNAL to the reader, since `lift 4 (S ⬝ S)` applies a leaf to reader
+-- material.  Preservation turns on one syntactic fact: a saturated S-redex's function is
+-- `.ap (.ap (.lf .cS o) y) z`, structurally NOT zzPrefix, and in the recursive case f reduces while
+-- zzPrefix does not (`stepL_zzPrefix`).
+-- `run_noLeafApp4` then discharges §16's hypothesis at EVERY state, making `peel_z_slot_of_run`
+-- unconditional in α, R, v and j.  CAVEAT, recorded in the docstring: it covers a peeling that fires
+-- the redex AT THE HEAD; a peeling created deeper in the head spine is not excluded.
+#audit_clean RouterProvenance.stepL_zzPrefix RouterProvenance.zz_inner_eq
+#audit_clean RouterProvenance.wrapped_stepL RouterProvenance.wrapped_iterL
+#audit_clean RouterProvenance.noLeafApp4_of_wrapped RouterProvenance.wrapped_lift
+#audit_clean RouterProvenance.wrapped_zz_inner RouterProvenance.wrapped_labZZ4
+#audit_clean RouterProvenance.wrapped_labHH4 RouterProvenance.wrapped_labW4
+#audit_clean RouterProvenance.wrapped_labX4 RouterProvenance.wrapped_startR4
+#audit_clean RouterProvenance.run_noLeafApp4 RouterProvenance.reader_forces_clean_peel
+#audit_clean RouterProvenance.peel_z_slot_of_run
+
+/-- info: 'RouterProvenance.wrapped_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.wrapped_stepL
+
+/-- info: 'RouterProvenance.peel_z_slot_of_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.peel_z_slot_of_run

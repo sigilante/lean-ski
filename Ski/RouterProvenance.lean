@@ -816,4 +816,181 @@ theorem peel_is_z_slot {o : Nat} {y z x : LTm}
       · exact ⟨h4z, hx4⟩
     · exact absurd h4y (no_y_slot hl ho)
 
+
+/-! ## 17. `Wrapped`: the invariant that is actually preserved
+
+§16 left one gap, and §15's predicate cannot close it: preservation of `NoLeafApp4` ALONE IS FALSE, because in
+the recursive case a reduct can be a non-reader leaf -- `.ap (.lf .cI 1) (.lf .cS 1)` reduces to `.lf .cS 1` --
+so a bad node appears the moment the argument is reader material.  Both failing cases reduce to the same
+condition: the argument of the head redex must not be reader material.  `Wrapped` says exactly that, with the
+two exceptions that make it true.
+
+The three alternatives are each load-bearing.  The first is the generic case.  The second is the one legitimate
+place reader material sits as an argument -- `zz_inner`, whose function is `zzPrefix`.  The THIRD is for nodes
+INTERNAL to the reader: `lift 4 (S ⬝ S)` is `.ap (.lf .cS 4) (.lf .cS 4)`, whose argument is reader material and
+whose function is not `zzPrefix`, so without it `Wrapped` fails inside `R` itself.  That is the same trap as
+§6 and §15, met a third time.
+
+Preservation then turns on one syntactic fact: a saturated `S`-redex has function `.ap (.ap (.lf .cS o) y) z`,
+which is STRUCTURALLY NOT `zzPrefix`, and in the recursive case `f` reduces while `zzPrefix` does not. -/
+
+/-- `S ⬝ S`: the function part of `zz_inner`, and the one place reader material may sit as an argument. -/
+def zzPrefix : LTm := .ap (.lf .cS 1) (.lf (c := .cS) 1)
+
+theorem stepL_zzPrefix : SpineOrder.stepL zzPrefix = none := rfl
+
+theorem zz_inner_eq (R : Term) : zz_inner R = .ap zzPrefix (lift 4 R) := rfl
+
+/-- Reader material appears as an argument only under `zzPrefix`, or inside the reader itself. -/
+def Wrapped : LTm → Prop
+  | .lf _ _ => True
+  | .ap f x => Wrapped f ∧ Wrapped x ∧
+      (¬ OrigIn (· = 4) x ∨ f = zzPrefix ∨ OrigIn (· = 4) f)
+
+/-- **`Wrapped` is preserved by a step.** -/
+theorem wrapped_stepL : ∀ {t u : LTm}, Wrapped t → SpineOrder.stepL t = some u → Wrapped u
+  | .lf _ _, _, _, h => by simp [SpineOrder.stepL] at h
+  | .ap f x, u, ht, h => by
+    simp only [SpineOrder.stepL] at h
+    cases hf : SpineOrder.stepL f with
+    | some f' =>
+      rw [hf] at h
+      cases h
+      have hne : f ≠ zzPrefix := by
+        intro he; rw [he, stepL_zzPrefix] at hf; cases hf
+      refine ⟨wrapped_stepL ht.1 hf, ht.2.1, ?_⟩
+      rcases ht.2.2 with h1 | h2 | h3
+      · exact .inl h1
+      · exact absurd h2 hne
+      · exact .inr (.inr (origIn_stepL h3 hf))
+    | none =>
+      rw [hf] at h
+      match f, ht.1 with
+      | .lf .cI _, _ => cases h; exact ht.2.1
+      | .ap (.lf .cK _) y, hfy => cases h; exact hfy.2.1
+      | .ap (.ap (.lf .cS o) y) z, hfy =>
+        cases h
+        have hne : (.ap (.ap (.lf .cS o) y) z : LTm) ≠ zzPrefix := by
+          intro he; cases he
+        have hy : Wrapped y := hfy.1.2.1
+        have hz : Wrapped z := hfy.2.1
+        have hx : Wrapped x := ht.2.1
+        rcases ht.2.2 with h1 | h2 | h3
+        · exact ⟨⟨hy, hx, .inl h1⟩, ⟨hz, hx, .inl h1⟩, .inl (fun k => h1 k.2)⟩
+        · exact absurd h2 hne
+        · refine ⟨⟨hy, hx, .inr (.inr h3.1.2)⟩, ⟨hz, hx, .inr (.inr h3.2)⟩, ?_⟩
+          by_cases h4x : OrigIn (· = 4) x
+          · exact .inr (.inr ⟨h3.1.2, h4x⟩)
+          · exact .inl (fun k => h4x k.2)
+      | .lf .cS _, _ | .lf .cK _, _ => simp at h
+      | .ap (.lf .cS _) _, _ | .ap (.lf .cI _) _, _ => simp at h
+      | .ap (.ap (.lf .cI _) _) _, _ | .ap (.ap (.lf .cK _) _) _, _ => simp at h
+      | .ap (.ap (.ap _ _) _) _, _ => simp at h
+
+/-- and so over a whole run. -/
+theorem wrapped_iterL : ∀ (k : Nat) {t u : LTm}, Wrapped t → SpineOrder.iterL k t = some u → Wrapped u
+  | 0, _, _, ht, h => by cases h; exact ht
+  | k + 1, t, u, ht, h => by
+    simp only [SpineOrder.iterL, Option.bind_eq_some_iff] at h
+    obtain ⟨t', h1, h2⟩ := h
+    exact wrapped_iterL k (wrapped_stepL ht h1) h2
+
+
+/-- **`Wrapped` implies `NoLeafApp4`**, so §16's hypothesis follows from the preserved invariant.  A non-reader
+leaf in function position is neither `zzPrefix` (an application) nor reader material (its origin is not `4`),
+so the only alternative left is that the argument is not reader material. -/
+theorem noLeafApp4_of_wrapped : ∀ {t : LTm}, Wrapped t → NoLeafApp4 t
+  | .lf _ _, _ => trivial
+  | .ap f x, h => by
+    refine ⟨noLeafApp4_of_wrapped h.1, noLeafApp4_of_wrapped h.2.1, ?_⟩
+    rintro ⟨hlf, h4x⟩
+    rcases h.2.2 with h1 | h2 | h3
+    · exact h1 h4x
+    · cases f with
+      | lf c o => cases h2
+      | ap _ _ => exact hlf
+    · cases f with
+      | lf c o => exact hlf h3
+      | ap _ _ => exact hlf
+
+/-- Inside a uniformly-labelled block: at origin `4` the function is reader material, at any other origin the
+argument is not. -/
+theorem wrapped_lift (o : Nat) : ∀ t : Term, Wrapped (lift o t)
+  | Term.S | Term.K | Term.I => trivial
+  | Term.app f x => by
+    by_cases ho : o = 4
+    · exact ⟨wrapped_lift o f, wrapped_lift o x,
+        .inr (.inr (origIn_lift (P := (· = 4)) (o := o) (show (o = 4) by simp [ho]) f))⟩
+    · exact ⟨wrapped_lift o f, wrapped_lift o x, .inl (not_origIn4_lift ho x)⟩
+
+/-- `zz_inner` is the legitimate case: its function IS `zzPrefix`. -/
+theorem wrapped_zz_inner (R : Term) : Wrapped (zz_inner R) :=
+  ⟨⟨trivial, trivial, .inl (not_origIn4_lf (by decide))⟩, wrapped_lift 4 R, .inr (.inl rfl)⟩
+
+theorem wrapped_labZZ4 (R : Term) : Wrapped (labZZ4 R) :=
+  ⟨trivial, wrapped_zz_inner R, .inl (not_origIn4_ap (not_origIn4_ap (not_origIn4_lf (by decide))))⟩
+
+theorem wrapped_labHH4 (R : Term) : Wrapped (labHH4 R) :=
+  have a : Wrapped (.ap (lift 1 ReusedLoop.qf) (labZZ4 R)) :=
+    ⟨wrapped_lift 1 _, wrapped_labZZ4 R, .inl (not_origIn4_labZZ4 R)⟩
+  ⟨wrapped_labZZ4 R, a, .inl (not_origIn4_ap (not_origIn4_lift (by decide) ReusedLoop.qf))⟩
+
+theorem wrapped_labW4 (R : Term) : Wrapped (labW4 R) :=
+  have b : Wrapped (.ap (.lf .cS 3) (lift 1 (S ⬝ Cost.k0))) :=
+    ⟨trivial, wrapped_lift 1 _, .inl (not_origIn4_lift (by decide) _)⟩
+  have c : Wrapped (.ap (.ap (.lf .cS 1) (.lf (c := .cS) 1)) (labHH4 R)) :=
+    ⟨⟨trivial, trivial, .inl (not_origIn4_lf (by decide))⟩, wrapped_labHH4 R,
+      .inl (not_origIn4_labHH4 R)⟩
+  ⟨b, c, .inl (not_origIn4_ap (not_origIn4_ap (not_origIn4_lf (by decide))))⟩
+
+theorem wrapped_labX4 (R : Term) : Wrapped (labX4 R) :=
+  have d : Wrapped (.ap (.lf .cS 1) RouterEscape.Q1) :=
+    ⟨trivial, wrapped_lift 1 (S ⬝ (S ⬝ S)), .inl (not_origIn4_lift (by decide) _)⟩
+  have e : Wrapped (.ap (.ap (.lf .cS 1) RouterEscape.Q1) (labW4 R)) :=
+    ⟨d, wrapped_labW4 R, .inl (not_origIn4_labW4 R)⟩
+  ⟨trivial, e, .inl (not_origIn4_ap (not_origIn4_ap (not_origIn4_lf (o := 1) (by decide))))⟩
+
+/-- **The start is `Wrapped`.** -/
+theorem wrapped_startR4 (α R v : Term) : Wrapped (startR4 α R v) :=
+  have g : Wrapped (.ap (lift 0 α) (labX4 R)) :=
+    ⟨wrapped_lift 0 α, wrapped_labX4 R, .inl (not_origIn4_labX4 R)⟩
+  ⟨g, wrapped_lift 2 (cv v), .inl (not_origIn4_lift (by decide) (cv v))⟩
+
+/-- **So every state of the run is `Wrapped`, and therefore satisfies `NoLeafApp4`.**  §16's hypothesis is
+discharged: the `y`-slot is excluded at every state, not merely at the start. -/
+theorem run_noLeafApp4 {α R v : Term} (k : Nat) {s : LTm}
+    (h : SpineOrder.iterL k (startR4 α R v) = some s) : NoLeafApp4 s :=
+  noLeafApp4_of_wrapped (wrapped_iterL k (wrapped_startR4 α R v) h)
+
+
+/-! ## 18. The classification, unconditional
+
+`run_noLeafApp4` discharges §16's hypothesis at every state, so the `y`-slot exclusion holds throughout the run
+and not merely at the start. -/
+
+/-- **Reaching the reader forces a peeling step at which BOTH invariants hold.** -/
+theorem reader_forces_clean_peel (α R v : Term) (k : Nat) {s : LTm}
+    (h : SpineOrder.iterL k (startR4 α R v) = some s)
+    (hsub : RouterEscape.Sub (.ap (lift 4 R) (lift 2 (cv v))) s) :
+    ∃ (j : Nat) (a b : LTm), j < k ∧ SpineOrder.iterL j (startR4 α R v) = some a ∧
+      SpineOrder.stepL a = some b ∧ NoApp4 a ∧ NoLeafApp4 a ∧ ¬ NoApp4 b := by
+  obtain ⟨j, a, b, hj, ha, hb, hna, hnb⟩ := reader_forces_peel α R v k h hsub
+  exact ⟨j, a, b, hj, ha, hb, hna, run_noLeafApp4 j ha, hnb⟩
+
+/-- **and when that step fires a head `S`-redex, the reader is in the `z`-slot.**  Unconditional in `α`, `R`,
+`v` and `j`: the `NoLeafApp4` hypothesis of `peel_is_z_slot` comes from the preserved invariant.
+
+The shape is `S ⬝ y ⬝ R' ⬝ A` with `R'` reader material and `A` not -- which `§13` identifies, when `y` is the
+bare `S` leaf, as `zz R`'s own redex and `INTERFACES.md`'s 8-step shape.
+
+**The caveat that remains**: this is about a peeling that fires the redex AT THE HEAD.  A peeling created by a
+step deeper in the head spine is not excluded here, and showing the first peeling is always at the head is the
+one piece still missing. -/
+theorem peel_z_slot_of_run (α R v : Term) {j o : Nat} {y z x : LTm}
+    (ha : SpineOrder.iterL j (startR4 α R v) = some (.ap (.ap (.ap (.lf .cS o) y) z) x))
+    (hna : NoApp4 (.ap (.ap (.ap (.lf .cS o) y) z) x))
+    (hnb : ¬ NoApp4 (.ap (.ap y x) (.ap z x))) :
+    OrigIn (· = 4) z ∧ ¬ OrigIn (· = 4) x :=
+  peel_is_z_slot hna (run_noLeafApp4 j ha) hnb
+
 end RouterProvenance
