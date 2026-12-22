@@ -640,6 +640,7 @@ import Ski.PureSObstructions
 import Ski.RouterCost
 import Ski.VisitorAdjacency
 import Ski.RouterEscape
+import Ski.RouterHead
 
 /-!
 # The audit manifest — build-enforced
@@ -20855,3 +20856,48 @@ open Ski.Audit
 
 /-- info: 'RouterEscape.gap_is_W' does not depend on any axioms -/
 #guard_msgs in #print axioms RouterEscape.gap_is_W
+
+-- The head case of the router obstruction is FALSE: the copy of the visitor's router CAN head a
+-- spine, the router shape `w R ⬝ cv v` is a reachable state, and the run reaches the reader.
+-- (Not a counterexample to `Cost.CostLaw`: `hostI` is not `PureS`, and `Cost.Route`'s `Hd` never
+-- leaves the `S` heads -- `no_hd_two`.)  Plus the two promoted scratch router facts.
+#audit_clean RouterHead.W_head_allowed RouterHead.W_router_shape
+  RouterHead.copy_heads_state RouterHead.copy_heads_sub RouterHead.head_case_false
+  RouterHead.router_shape_reachable RouterHead.still_no_escape_state
+  RouterHead.w_routes RouterHead.reaches_reader
+  RouterHead.hdS_second RouterHead.head_not_S RouterHead.no_hd_two
+  RouterHead.argsT_on RouterHead.Hd_zero RouterHead.Hd_one RouterHead.not_route_hostI
+  RouterHead.zz_reader RouterHead.hh_reader RouterHead.np_second
+
+/-- info: 'RouterHead.copy_heads_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.copy_heads_state
+
+/-- info: 'RouterHead.head_case_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.head_case_false
+
+/-- info: 'RouterHead.router_shape_reachable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.router_shape_reachable
+
+/-- info: 'RouterHead.W_router_shape' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterHead.W_router_shape
+
+/-- info: 'RouterHead.still_no_escape_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.still_no_escape_state
+
+/-- info: 'RouterHead.w_routes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.w_routes
+
+/-- info: 'RouterHead.reaches_reader' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.reaches_reader
+
+/-- info: 'RouterHead.no_hd_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.no_hd_two
+
+/-- info: 'RouterHead.not_route_hostI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.not_route_hostI
+
+/-- info: 'RouterHead.zz_reader' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.zz_reader
+
+/-- info: 'RouterHead.np_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.np_second
