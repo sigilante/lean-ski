@@ -639,6 +639,7 @@ import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.FireDecidable
+import Ski.FireUnbounded
 
 /-!
 # The audit manifest — build-enforced
@@ -20872,3 +20873,86 @@ open Ski.Audit
 
 /-- info: 'FireDecidable.no_package_of_depth_obs' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireDecidable.no_package_of_depth_obs
+
+#audit_clean
+  FireUnbounded.allFin
+  FireUnbounded.allFin_eq_true
+  FireUnbounded.encFn
+  FireUnbounded.decFn
+  FireUnbounded.decFn_encFn
+  FireUnbounded.actL
+  FireUnbounded.actL_nil
+  FireUnbounded.actL_snoc
+  FireUnbounded.eval_apps
+  FireUnbounded.OutConst
+  FireUnbounded.outConst_comp
+  FireUnbounded.aut_N_pos
+  FireUnbounded.colN
+  FireUnbounded.colN_pos
+  FireUnbounded.colSink
+  FireUnbounded.colBelow
+  FireUnbounded.colBot
+  FireUnbounded.colFold
+  FireUnbounded.colEval
+  FireUnbounded.colPhi
+  FireUnbounded.colBelow_ne_zero
+  FireUnbounded.colBelow_lt
+  FireUnbounded.colFold_below
+  FireUnbounded.colEval_below
+  FireUnbounded.colBot_ge
+  FireUnbounded.colBot_ne_zero
+  FireUnbounded.colBot_not_lt
+  FireUnbounded.colFold_bot
+  FireUnbounded.colEval_bot
+  FireUnbounded.colPhi_bot
+  FireUnbounded.isOutConstB
+  FireUnbounded.isOutConstB_eq_true
+  FireUnbounded.collapseAut
+  FireUnbounded.collapseAut_spec
+  FireUnbounded.collapseAut_sound
+  FireUnbounded.collapseAut_complete_aux
+  FireUnbounded.collapseAut_complete
+  FireUnbounded.stopCollapseAut
+  FireUnbounded.cert_stopCollapse_sound
+  FireUnbounded.witnesses_needs_non_collapsing_eternal
+  FireUnbounded.no_package_of_eventual_outconst
+  FireUnbounded.no_package_of_bounded_collapse
+  FireUnbounded.no_package_of_resetting_right
+  FireUnbounded.spineLen
+  FireUnbounded.spineLen_apps
+  FireUnbounded.tsize
+  FireUnbounded.tsize_pos
+  FireUnbounded.tsize_apps_ge
+  FireUnbounded.spineLen_step_ge_two
+  FireUnbounded.spineLen_steps_pos_ge_two
+  FireUnbounded.decompose_non_hnf
+  FireUnbounded.iterS
+  FireUnbounded.strip_leading_S
+  FireUnbounded.strip_S_steps
+  FireUnbounded.spine_len_parity_both
+  FireUnbounded.spineMod2Aut
+  FireUnbounded.spineMod2Aut_eval
+  FireUnbounded.spineMod2Aut_obs
+  FireUnbounded.no_package_of_spine_mod2
+  FireUnbounded.no_package_of_spineMod2Aut
+
+/-- info: 'FireUnbounded.witnesses_needs_non_collapsing_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.witnesses_needs_non_collapsing_eternal
+
+/-- info: 'FireUnbounded.no_package_of_eventual_outconst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_eventual_outconst
+
+/-- info: 'FireUnbounded.no_package_of_bounded_collapse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_bounded_collapse
+
+/-- info: 'FireUnbounded.no_package_of_resetting_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_resetting_right
+
+/-- info: 'FireUnbounded.spine_len_parity_both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.spine_len_parity_both
+
+/-- info: 'FireUnbounded.no_package_of_spine_mod2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_spine_mod2
+
+/-- info: 'FireUnbounded.no_package_of_spineMod2Aut' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_spineMod2Aut
