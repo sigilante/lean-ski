@@ -478,5 +478,7 @@ import Ski.Univwild
 import Ski.FireSemidec
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.FireDecidable
+import Ski.FireUnbounded
 import Ski.PointwiseFixedPoint
 import Ski.A6Frontier

@@ -638,6 +638,8 @@ import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.FireDecidable
+import Ski.FireUnbounded
 import Ski.PointwiseFixedPoint
 import Ski.A6Frontier
 
@@ -20783,6 +20785,179 @@ open Ski.Audit
   LazyHolder.Bad.two
   LazyHolder.Bad.more
 
+#audit_clean
+  FireDecidable.Cert
+  FireDecidable.certBody
+  FireDecidable.certStep
+  FireDecidable.certT
+  FireDecidable.certT_unroll
+  FireDecidable.certT_case
+  FireDecidable.certT_loop
+  FireDecidable.certT_halt
+  FireDecidable.certT_next
+  FireDecidable.certT_complete
+  FireDecidable.cert_sound
+  FireDecidable.cert_semidec
+  FireDecidable.hdS_of_pureS
+  FireDecidable.step?_of_step
+  FireDecidable.step?_none_of_hnf
+  FireDecidable.step_of_step?_some
+  FireDecidable.nxt_of_hnf
+  FireDecidable.orb_add
+  FireDecidable.orb_const_of_hnf
+  FireDecidable.steps_to_hd
+  FireDecidable.hd_to_steps
+  FireDecidable.orb_to_steps
+  FireDecidable.orb_pure
+  FireDecidable.IsSModel
+  FireDecidable.eval_step_smodel
+  FireDecidable.eval_steps_smodel
+  FireDecidable.fire_smodel_iff_init
+  FireDecidable.pureSAut
+  FireDecidable.pureSAut_eval_app
+  FireDecidable.pureSAut_iff
+  FireDecidable.no_package_of_smodel
+  FireDecidable.fire_bounded_of_hnf
+  FireDecidable.pureHnfAut
+  FireDecidable.pureHnfAut_eval_app
+  FireDecidable.pureHnfAut_spec
+  FireDecidable.pureHnfAut_iff
+  FireDecidable.witnesses_needs_bot_eternal
+  FireDecidable.cut_apps_indep
+  FireDecidable.pure_args_of_apps
+  FireDecidable.steps_bot_apps
+  FireDecidable.reach_bot_depth
+  FireDecidable.cut_eventually_const
+  FireDecidable.fire_bounded_of_depth_obs
+  FireDecidable.prodIdx
+  FireDecidable.fstIdx
+  FireDecidable.sndIdx
+  FireDecidable.fstIdx_prod
+  FireDecidable.sndIdx_prod
+  FireDecidable.orAut
+  FireDecidable.orAut_eval
+  FireDecidable.orAut_obs
+  FireDecidable.botDepthAut
+  FireDecidable.botDepthAut_eval_app
+  FireDecidable.botDepthAut_eval_app_err_left
+  FireDecidable.botDepthAut_eval_app_err_right
+  FireDecidable.botDepthAut_eval_app_36_pos
+  FireDecidable.botDepthAut_eval_app_36_zero
+  FireDecidable.botDepthAut_eval_app_ge38_inc
+  FireDecidable.botDepthAut_eval_app_ge38_cap
+  FireDecidable.botDepthAut_eval_app_lt38
+  FireDecidable.botDepthAut_spec
+  FireDecidable.botDepthAut_sound
+  FireDecidable.botDepthAut_complete
+  FireDecidable.stopAut
+  FireDecidable.no_package_of_depth_obs
+
+/-- info: 'FireDecidable.cert_semidec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.cert_semidec
+
+/-- info: 'FireDecidable.fire_smodel_iff_init' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_smodel_iff_init
+
+/-- info: 'FireDecidable.no_package_of_smodel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.no_package_of_smodel
+
+/-- info: 'FireDecidable.fire_bounded_of_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_bounded_of_hnf
+
+/-- info: 'FireDecidable.witnesses_needs_bot_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.witnesses_needs_bot_eternal
+
+/-- info: 'FireDecidable.cut_eventually_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.cut_eventually_const
+
+/-- info: 'FireDecidable.fire_bounded_of_depth_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_bounded_of_depth_obs
+
+/-- info: 'FireDecidable.no_package_of_depth_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.no_package_of_depth_obs
+
+#audit_clean
+  FireUnbounded.allFin
+  FireUnbounded.allFin_eq_true
+  FireUnbounded.encFn
+  FireUnbounded.decFn
+  FireUnbounded.decFn_encFn
+  FireUnbounded.actL
+  FireUnbounded.actL_nil
+  FireUnbounded.actL_snoc
+  FireUnbounded.eval_apps
+  FireUnbounded.OutConst
+  FireUnbounded.outConst_comp
+  FireUnbounded.aut_N_pos
+  FireUnbounded.colN
+  FireUnbounded.colN_pos
+  FireUnbounded.colSink
+  FireUnbounded.colBelow
+  FireUnbounded.colBot
+  FireUnbounded.colFold
+  FireUnbounded.colEval
+  FireUnbounded.colPhi
+  FireUnbounded.colBelow_ne_zero
+  FireUnbounded.colBelow_lt
+  FireUnbounded.colFold_below
+  FireUnbounded.colEval_below
+  FireUnbounded.colBot_ge
+  FireUnbounded.colBot_ne_zero
+  FireUnbounded.colBot_not_lt
+  FireUnbounded.colFold_bot
+  FireUnbounded.colEval_bot
+  FireUnbounded.colPhi_bot
+  FireUnbounded.isOutConstB
+  FireUnbounded.isOutConstB_eq_true
+  FireUnbounded.collapseAut
+  FireUnbounded.collapseAut_spec
+  FireUnbounded.collapseAut_sound
+  FireUnbounded.collapseAut_complete_aux
+  FireUnbounded.collapseAut_complete
+  FireUnbounded.stopCollapseAut
+  FireUnbounded.cert_stopCollapse_sound
+  FireUnbounded.witnesses_needs_non_collapsing_eternal
+  FireUnbounded.no_package_of_eventual_outconst
+  FireUnbounded.no_package_of_bounded_collapse
+  FireUnbounded.no_package_of_resetting_right
+  FireUnbounded.spineLen
+  FireUnbounded.spineLen_apps
+  FireUnbounded.tsize
+  FireUnbounded.tsize_pos
+  FireUnbounded.tsize_apps_ge
+  FireUnbounded.spineLen_step_ge_two
+  FireUnbounded.spineLen_steps_pos_ge_two
+  FireUnbounded.decompose_non_hnf
+  FireUnbounded.iterS
+  FireUnbounded.strip_leading_S
+  FireUnbounded.strip_S_steps
+  FireUnbounded.spine_len_parity_both
+  FireUnbounded.spineMod2Aut
+  FireUnbounded.spineMod2Aut_eval
+  FireUnbounded.spineMod2Aut_obs
+  FireUnbounded.no_package_of_spine_mod2
+  FireUnbounded.no_package_of_spineMod2Aut
+
+/-- info: 'FireUnbounded.witnesses_needs_non_collapsing_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.witnesses_needs_non_collapsing_eternal
+
+/-- info: 'FireUnbounded.no_package_of_eventual_outconst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_eventual_outconst
+
+/-- info: 'FireUnbounded.no_package_of_bounded_collapse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_bounded_collapse
+
+/-- info: 'FireUnbounded.no_package_of_resetting_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_resetting_right
+
+/-- info: 'FireUnbounded.spine_len_parity_both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.spine_len_parity_both
+
+/-- info: 'FireUnbounded.no_package_of_spine_mod2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_spine_mod2
+
+/-- info: 'FireUnbounded.no_package_of_spineMod2Aut' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_spineMod2Aut
 -- PointwiseFixedPoint (Open Question A6): pointwise fixed points f ⬝ t =_β t in closed pure S.
 -- Right-multiplication rank certificate eliminates 21/38 blocks of t for arbitrary left-application
 -- chains (no_left_chain_fp); link_wrap + ss_bound + no_S_p_p eliminates S ⬝ x ⬝ t =_β t for all
@@ -20861,6 +21036,13 @@ open Ski.Audit
 /-- info: 'PointwiseFixedPoint.pointwise_fp_restricts_t' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PointwiseFixedPoint.pointwise_fp_restricts_t
 
+#audit_clean
+  PointwiseFixedPoint.rRankTable PointwiseFixedPoint.rRank PointwiseFixedPoint.rRankB
+  PointwiseFixedPoint.blk17SCC PointwiseFixedPoint.blk17B PointwiseFixedPoint.iterS
+  PointwiseFixedPoint.sStvB PointwiseFixedPoint.xqSSB PointwiseFixedPoint.blk7B
+  PointwiseFixedPoint.deadHnf1Blocks PointwiseFixedPoint.deadHnf1B
+  PointwiseFixedPoint.deadFBlocks PointwiseFixedPoint.botOnlyBlocks
+  PointwiseFixedPoint.botSplitB PointwiseFixedPoint.survivingTB
 -- A6Frontier (Open Question A6 frontier extension beyond PointwiseFixedPoint):
 -- Closes S (S^{k+1} t) v for all k and arbitrary v (no_S_iterS_t_v), S (S S t) v for arbitrary v
 -- (no_S_SSt_v) and block 13 (no_fp_block13, 14/38 f-blocks unconditionally dead), sharp collapse
