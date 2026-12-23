@@ -21059,3 +21059,22 @@ open Ski.Audit
 
 /-- info: 'ThirdArgObstruction.no_C_combinator' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ThirdArgObstruction.no_C_combinator
+
+#audit_clean
+  ActiveGrow.D0 ActiveGrow.tb_direct ActiveGrow.A_push ActiveGrow.o0 ActiveGrow.start
+  ActiveGrow.ActiveReg ActiveGrow.passDur ActiveGrow.totalSteps
+  ThirdArgObstruction.T ThirdArgObstruction.hd ThirdArgObstruction.args
+  ThirdArgObstruction.hasK ThirdArgObstruction.hasI ThirdArgObstruction.hdI
+  ThirdArgObstruction.hasKI ThirdArgObstruction.ListLastTwoKI ThirdArgObstruction.LastTwoKI
+  ThirdArgObstruction.on_nil ThirdArgObstruction.on_cons ThirdArgObstruction.on_append
+  ThirdArgObstruction.on_hd_args ThirdArgObstruction.hd_not_app ThirdArgObstruction.hd_on
+  ThirdArgObstruction.args_on ThirdArgObstruction.hasKI_app ThirdArgObstruction.hasKI_T
+  ThirdArgObstruction.hd_of_pureS ThirdArgObstruction.hasI_of_pureS
+  ThirdArgObstruction.hasKI_of_hdK ThirdArgObstruction.hd_of_hdK
+  ThirdArgObstruction.hd_of_hdI ThirdArgObstruction.hasI_of_hdI
+  ThirdArgObstruction.ne_app_right ThirdArgObstruction.hdS_iff_hd_eq_S
+  ThirdArgObstruction.hd_stuck_eq ThirdArgObstruction.hd_det
+  ThirdArgObstruction.step?_on_S ThirdArgObstruction.step?_inv
+  ThirdArgObstruction.hasI_on ThirdArgObstruction.hasI_step ThirdArgObstruction.hasI_hd
+  ThirdArgObstruction.hasI_of_mem_args ThirdArgObstruction.listLastTwoKI_append
+  ThirdArgObstruction.listLastTwoKI_step ThirdArgObstruction.lastTwoKI_app2
