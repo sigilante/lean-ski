@@ -638,6 +638,7 @@ import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.FireDecidable
 
 /-!
 # The audit manifest — build-enforced
@@ -20780,3 +20781,94 @@ open Ski.Audit
   LazyHolder.Bad.inert
   LazyHolder.Bad.two
   LazyHolder.Bad.more
+
+#audit_clean
+  FireDecidable.Cert
+  FireDecidable.certBody
+  FireDecidable.certStep
+  FireDecidable.certT
+  FireDecidable.certT_unroll
+  FireDecidable.certT_case
+  FireDecidable.certT_loop
+  FireDecidable.certT_halt
+  FireDecidable.certT_next
+  FireDecidable.certT_complete
+  FireDecidable.cert_sound
+  FireDecidable.cert_semidec
+  FireDecidable.hdS_of_pureS
+  FireDecidable.step?_of_step
+  FireDecidable.step?_none_of_hnf
+  FireDecidable.step_of_step?_some
+  FireDecidable.nxt_of_hnf
+  FireDecidable.orb_add
+  FireDecidable.orb_const_of_hnf
+  FireDecidable.steps_to_hd
+  FireDecidable.hd_to_steps
+  FireDecidable.orb_to_steps
+  FireDecidable.orb_pure
+  FireDecidable.IsSModel
+  FireDecidable.eval_step_smodel
+  FireDecidable.eval_steps_smodel
+  FireDecidable.fire_smodel_iff_init
+  FireDecidable.pureSAut
+  FireDecidable.pureSAut_eval_app
+  FireDecidable.pureSAut_iff
+  FireDecidable.no_package_of_smodel
+  FireDecidable.fire_bounded_of_hnf
+  FireDecidable.pureHnfAut
+  FireDecidable.pureHnfAut_eval_app
+  FireDecidable.pureHnfAut_spec
+  FireDecidable.pureHnfAut_iff
+  FireDecidable.witnesses_needs_bot_eternal
+  FireDecidable.cut_apps_indep
+  FireDecidable.pure_args_of_apps
+  FireDecidable.steps_bot_apps
+  FireDecidable.reach_bot_depth
+  FireDecidable.cut_eventually_const
+  FireDecidable.fire_bounded_of_depth_obs
+  FireDecidable.prodIdx
+  FireDecidable.fstIdx
+  FireDecidable.sndIdx
+  FireDecidable.fstIdx_prod
+  FireDecidable.sndIdx_prod
+  FireDecidable.orAut
+  FireDecidable.orAut_eval
+  FireDecidable.orAut_obs
+  FireDecidable.botDepthAut
+  FireDecidable.botDepthAut_eval_app
+  FireDecidable.botDepthAut_eval_app_err_left
+  FireDecidable.botDepthAut_eval_app_err_right
+  FireDecidable.botDepthAut_eval_app_36_pos
+  FireDecidable.botDepthAut_eval_app_36_zero
+  FireDecidable.botDepthAut_eval_app_ge38_inc
+  FireDecidable.botDepthAut_eval_app_ge38_cap
+  FireDecidable.botDepthAut_eval_app_lt38
+  FireDecidable.botDepthAut_spec
+  FireDecidable.botDepthAut_sound
+  FireDecidable.botDepthAut_complete
+  FireDecidable.stopAut
+  FireDecidable.no_package_of_depth_obs
+
+/-- info: 'FireDecidable.cert_semidec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.cert_semidec
+
+/-- info: 'FireDecidable.fire_smodel_iff_init' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_smodel_iff_init
+
+/-- info: 'FireDecidable.no_package_of_smodel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.no_package_of_smodel
+
+/-- info: 'FireDecidable.fire_bounded_of_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_bounded_of_hnf
+
+/-- info: 'FireDecidable.witnesses_needs_bot_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.witnesses_needs_bot_eternal
+
+/-- info: 'FireDecidable.cut_eventually_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.cut_eventually_const
+
+/-- info: 'FireDecidable.fire_bounded_of_depth_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_bounded_of_depth_obs
+
+/-- info: 'FireDecidable.no_package_of_depth_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.no_package_of_depth_obs
