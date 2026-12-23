@@ -484,3 +484,4 @@ import Ski.PointwiseFixedPoint
 import Ski.A6Frontier
 import Ski.A6Close
 import Ski.TwoStoreObstruction
+import Ski.ChurchObstruction
