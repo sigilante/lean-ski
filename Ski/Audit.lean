@@ -643,6 +643,8 @@ import Ski.RouterEscape
 import Ski.RouterHead
 import Ski.RouterFirstArg
 import Ski.RouterProvenance
+import Ski.ActiveGrow
+import Ski.ThirdArgObstruction
 
 /-!
 # The audit manifest — build-enforced
@@ -21245,3 +21247,81 @@ open Ski.Audit
 
 /-- info: 'RouterProvenance.costLawG_witness_excluded' does not depend on any axioms -/
 #guard_msgs in #print axioms RouterProvenance.costLawG_witness_excluded
+-- ActiveGrow: 305-leaf closed pure-S active-register unwinding machine
+-- (exact `384 + 597 * k` checkpoint-to-checkpoint passes and `endless`; trace-level
+-- non-periodicity / first-return minimality is not claimed).
+#audit_clean ActiveGrow.d0_pure ActiveGrow.a_push_pure ActiveGrow.start_pure ActiveGrow.start_size
+  ActiveGrow.tb_direct_wp ActiveGrow.tb_direct_zv_hl ActiveGrow.a_push_rule
+  ActiveGrow.activeReg_o0 ActiveGrow.grow_pass ActiveGrow.k_grow_passes
+  ActiveGrow.unbounded_pass_growth ActiveGrow.endless
+
+/-- info: 'ActiveGrow.start_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms ActiveGrow.start_pure
+
+/-- info: 'ActiveGrow.start_size' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ActiveGrow.start_size
+
+/-- info: 'ActiveGrow.grow_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.grow_pass
+
+/-- info: 'ActiveGrow.k_grow_passes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.k_grow_passes
+
+/-- info: 'ActiveGrow.unbounded_pass_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.unbounded_pass_growth
+
+/-- info: 'ActiveGrow.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.endless
+
+-- ThirdArgObstruction (Theorem F, W-INTRINSIC): exact tower classification
+-- (`Hd n (P ⬝ a ⬝ b) (S ⬝ X ⬝ Y) → P = T n`), no 3rd-arg picker in pure S
+-- (`¬ Hd n (P ⬝ a ⬝ b ⬝ c) (on c l)`), bare-3rd-arg-only under any atom `h`
+-- (`args h = []`, `hasI M = true`, `PureS P`, `hdK a`, `hdK b`, `hasI a = false`,
+-- `hasI b = false` → `M = c`), and no `B`/`C` combinators on inert args.
+#audit_clean ThirdArgObstruction.lastTwoKI_step ThirdArgObstruction.step?_eq_S_pair
+  ThirdArgObstruction.step?_eq_T_pair ThirdArgObstruction.exact_tower_general
+  ThirdArgObstruction.exact_tower_of_two_inert ThirdArgObstruction.T_pair_eval
+  ThirdArgObstruction.split_before_c ThirdArgObstruction.split_P_a_b_c
+  ThirdArgObstruction.no_third_arg_picker ThirdArgObstruction.atom_head_bare_third
+  ThirdArgObstruction.second_arg_bare_third ThirdArgObstruction.no_second_arg_transformed_third
+  ThirdArgObstruction.no_B_combinator ThirdArgObstruction.no_C_combinator
+
+/-- info: 'ThirdArgObstruction.exact_tower_of_two_inert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.exact_tower_of_two_inert
+
+/-- info: 'ThirdArgObstruction.no_third_arg_picker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_third_arg_picker
+
+/-- info: 'ThirdArgObstruction.atom_head_bare_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.atom_head_bare_third
+
+/-- info: 'ThirdArgObstruction.second_arg_bare_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.second_arg_bare_third
+
+/-- info: 'ThirdArgObstruction.no_second_arg_transformed_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_second_arg_transformed_third
+
+/-- info: 'ThirdArgObstruction.no_B_combinator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_B_combinator
+
+/-- info: 'ThirdArgObstruction.no_C_combinator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_C_combinator
+
+#audit_clean
+  ActiveGrow.D0 ActiveGrow.tb_direct ActiveGrow.A_push ActiveGrow.o0 ActiveGrow.start
+  ActiveGrow.ActiveReg ActiveGrow.passDur ActiveGrow.totalSteps
+  ThirdArgObstruction.T ThirdArgObstruction.hd ThirdArgObstruction.args
+  ThirdArgObstruction.hasK ThirdArgObstruction.hasI ThirdArgObstruction.hdI
+  ThirdArgObstruction.hasKI ThirdArgObstruction.ListLastTwoKI ThirdArgObstruction.LastTwoKI
+  ThirdArgObstruction.on_nil ThirdArgObstruction.on_cons ThirdArgObstruction.on_append
+  ThirdArgObstruction.on_hd_args ThirdArgObstruction.hd_not_app ThirdArgObstruction.hd_on
+  ThirdArgObstruction.args_on ThirdArgObstruction.hasKI_app ThirdArgObstruction.hasKI_T
+  ThirdArgObstruction.hd_of_pureS ThirdArgObstruction.hasI_of_pureS
+  ThirdArgObstruction.hasKI_of_hdK ThirdArgObstruction.hd_of_hdK
+  ThirdArgObstruction.hd_of_hdI ThirdArgObstruction.hasI_of_hdI
+  ThirdArgObstruction.ne_app_right ThirdArgObstruction.hdS_iff_hd_eq_S
+  ThirdArgObstruction.hd_stuck_eq ThirdArgObstruction.hd_det
+  ThirdArgObstruction.step?_on_S ThirdArgObstruction.step?_inv
+  ThirdArgObstruction.hasI_on ThirdArgObstruction.hasI_step ThirdArgObstruction.hasI_hd
+  ThirdArgObstruction.hasI_of_mem_args ThirdArgObstruction.listLastTwoKI_append
+  ThirdArgObstruction.listLastTwoKI_step ThirdArgObstruction.lastTwoKI_app2
