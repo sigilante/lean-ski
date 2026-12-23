@@ -20919,3 +20919,7 @@ open Ski.Audit
 
 /-- info: 'A6Frontier.no_self_app_of_hnf' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Frontier.no_self_app_of_hnf
+
+#audit_clean
+  A6Frontier.blk4_13_15B A6Frontier.sSStvB A6Frontier.blk12DecompB
+  A6Frontier.blk25B A6Frontier.deadFBlocks14
