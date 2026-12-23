@@ -20859,3 +20859,11 @@ open Ski.Audit
 
 /-- info: 'PointwiseFixedPoint.pointwise_fp_restricts_t' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms PointwiseFixedPoint.pointwise_fp_restricts_t
+
+#audit_clean
+  PointwiseFixedPoint.rRankTable PointwiseFixedPoint.rRank PointwiseFixedPoint.rRankB
+  PointwiseFixedPoint.blk17SCC PointwiseFixedPoint.blk17B PointwiseFixedPoint.iterS
+  PointwiseFixedPoint.sStvB PointwiseFixedPoint.xqSSB PointwiseFixedPoint.blk7B
+  PointwiseFixedPoint.deadHnf1Blocks PointwiseFixedPoint.deadHnf1B
+  PointwiseFixedPoint.deadFBlocks PointwiseFixedPoint.botOnlyBlocks
+  PointwiseFixedPoint.botSplitB PointwiseFixedPoint.survivingTB
