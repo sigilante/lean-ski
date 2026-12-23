@@ -651,6 +651,7 @@ import Ski.FireTwoState
 import Ski.FireTwoStateComplete
 import Ski.FireGlobal
 import Ski.FireNonCollapsing
+import Ski.FireSubgrammar
 
 /-!
 # The audit manifest — build-enforced
@@ -21607,3 +21608,53 @@ open Ski.Audit
 
 /-- info: 'FireNonCollapsing.gEvenAut_certifies_w10' depends on axioms: [propext] -/
 #guard_msgs in #print axioms FireNonCollapsing.gEvenAut_certifies_w10
+
+-- FireSubgrammar (Upgraded 4-state gEvenAut2 & GEven2Frozen closure for Aperiodic3,
+-- plus 13-leaf non-periodic counting loop t13 eternal for 2-state XNOR target true)
+#audit_clean
+  FireSubgrammar.gEvenAut2
+  FireSubgrammar.gEvenAut2_eval_pure
+  FireSubgrammar.gEvenAut2_eval_ap3
+  FireSubgrammar.gEvenAut2_app_11
+  FireSubgrammar.gEvenAut2_app_21
+  FireSubgrammar.gEvenAut2_eval_0_eq_S
+  FireSubgrammar.gEvenAut2_step_closed
+  FireSubgrammar.gEvenAut2_steps_closed
+  FireSubgrammar.gEvenAut2_eternal
+  FireSubgrammar.gEvenAut2_sound_cert
+  FireSubgrammar.GEven2Frozen
+  FireSubgrammar.actL_ap3_id
+  FireSubgrammar.GEven2Frozen.ap3_eternal
+  FireSubgrammar.C
+  FireSubgrammar.C_pure
+  FireSubgrammar.C_leaves_odd
+  FireSubgrammar.loop_zero_steps
+  FireSubgrammar.loop_succ_steps
+  FireSubgrammar.loop_preserves_leaves_mod2
+  FireSubgrammar.t13
+  FireSubgrammar.t13_pure
+  FireSubgrammar.t13_fold
+  FireSubgrammar.t13_leaf_parity_odd
+  FireSubgrammar.t13_xnor_eternal
+  FireSubgrammar.t13_non_collapsing
+
+/-- info: 'FireSubgrammar.gEvenAut2_step_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.gEvenAut2_step_closed
+
+/-- info: 'FireSubgrammar.gEvenAut2_sound_cert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.gEvenAut2_sound_cert
+
+/-- info: 'FireSubgrammar.GEven2Frozen.ap3_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.GEven2Frozen.ap3_eternal
+
+/-- info: 'FireSubgrammar.loop_preserves_leaves_mod2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.loop_preserves_leaves_mod2
+
+/-- info: 'FireSubgrammar.t13_leaf_parity_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.t13_leaf_parity_odd
+
+/-- info: 'FireSubgrammar.t13_xnor_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.t13_xnor_eternal
+
+/-- info: 'FireSubgrammar.t13_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.t13_non_collapsing
