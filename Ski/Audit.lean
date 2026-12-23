@@ -649,6 +649,7 @@ import Ski.WeakNormBlocks
 import Ski.ActiveScalingObstruction
 import Ski.FireTwoState
 import Ski.FireTwoStateComplete
+import Ski.FireGlobal
 
 /-!
 # The audit manifest — build-enforced
@@ -21473,3 +21474,48 @@ open Ski.Audit
 
 /-- info: 'FireTwoStateComplete.xnor_delta1_even_y' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireTwoStateComplete.xnor_delta1_even_y
+
+-- FireGlobal (Global algebraic theory of Univwild.Fire impossibility for arbitrary finite TreeAut α:
+-- rational-certificate lifting, unreachable sub-algebra, step-invariant observers, homomorphism/quotient
+-- transfer, left-ideal reset collapse, constructive pigeonhole & periodic-tail classification)
+#audit_clean
+  FireGlobal.no_package_of_bot_cert_aut
+  FireGlobal.eval_mem_subalgebra
+  FireGlobal.no_package_of_unreachable_subalgebra
+  FireGlobal.no_package_of_step_invariant_obs
+  FireGlobal.eval_hom
+  FireGlobal.fire_iff_of_hom
+  FireGlobal.no_package_of_hom
+  FireGlobal.ideal_reset_collapses_aux
+  FireGlobal.ideal_reset_collapses
+  FireGlobal.ideal_reset_outConst
+  FireGlobal.hasPrevMatch
+  FireGlobal.hasPrevMatch_true
+  FireGlobal.hasPrevMatch_false
+  FireGlobal.fin_pigeonhole
+  FireGlobal.left_only_eventually_periodic
+  FireGlobal.no_package_of_left_only_size_le_2
+
+/-- info: 'FireGlobal.no_package_of_bot_cert_aut' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_bot_cert_aut
+
+/-- info: 'FireGlobal.no_package_of_unreachable_subalgebra' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_unreachable_subalgebra
+
+/-- info: 'FireGlobal.no_package_of_step_invariant_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_step_invariant_obs
+
+/-- info: 'FireGlobal.no_package_of_hom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_hom
+
+/-- info: 'FireGlobal.ideal_reset_outConst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.ideal_reset_outConst
+
+/-- info: 'FireGlobal.fin_pigeonhole' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.fin_pigeonhole
+
+/-- info: 'FireGlobal.left_only_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.left_only_eventually_periodic
+
+/-- info: 'FireGlobal.no_package_of_left_only_size_le_2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_left_only_size_le_2
