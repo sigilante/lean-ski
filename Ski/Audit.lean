@@ -652,6 +652,7 @@ import Ski.FireTwoStateComplete
 import Ski.FireGlobal
 import Ski.FireNonCollapsing
 import Ski.FireSubgrammar
+import Ski.FireCertComplete
 
 /-!
 # The audit manifest — build-enforced
@@ -21658,3 +21659,94 @@ open Ski.Audit
 
 /-- info: 'FireSubgrammar.t13_non_collapsing' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireSubgrammar.t13_non_collapsing
+
+-- FireCertComplete (Parametric Aperiodic3 shielding refuting gEvenAut2 completeness +
+-- two-parameter t13 counter breakout firing 2-state XNOR at exact step 6*(k+m)+16)
+#audit_clean
+  FireCertComplete.ap3_apps_ones
+  FireCertComplete.ap3_app_11
+  FireCertComplete.ap3_S_1
+  FireCertComplete.ap3_S_11
+  FireCertComplete.ap3_S_111
+  FireCertComplete.shY
+  FireCertComplete.shX
+  FireCertComplete.shA
+  FireCertComplete.shield
+  FireCertComplete.shY_pure
+  FireCertComplete.shY_ap3
+  FireCertComplete.shX_pure
+  FireCertComplete.shX_ap3
+  FireCertComplete.shA_pure
+  FireCertComplete.shA_ap3
+  FireCertComplete.shield_pure
+  FireCertComplete.gEvenAut2_app_err_left
+  FireCertComplete.gEvenAut2_app_err_right
+  FireCertComplete.gEvenAut2_apps_err
+  FireCertComplete.shY_err
+  FireCertComplete.shX_err
+  FireCertComplete.shA_err
+  FireCertComplete.shield_phase_A_succ
+  FireCertComplete.shield_phase_A_zero
+  FireCertComplete.shield_phase_Y
+  FireCertComplete.shield_phase_X
+  FireCertComplete.shield_countdown
+  FireCertComplete.shield_full_cycle
+  FireCertComplete.shield_loop_never_2
+  FireCertComplete.shield_preamble
+  FireCertComplete.shield_ap3_eternal
+  FireCertComplete.shield_never_gEvenAut2
+  FireCertComplete.uBomb
+  FireCertComplete.uBomb_pure
+  FireCertComplete.uBomb_ap3
+  FireCertComplete.uBomb_fires_one
+  FireCertComplete.shieldBomb
+  FireCertComplete.shieldBomb_pure
+  FireCertComplete.shieldBomb_fold
+  FireCertComplete.shieldBomb_eternal
+  FireCertComplete.gEvenAut2_eval_uBomb
+  FireCertComplete.shieldBomb_not_cert_gEvenAut2
+  FireCertComplete.shieldBomb_not_gEven2Frozen_0
+  FireCertComplete.D
+  FireCertComplete.D_pure
+  FireCertComplete.D_leaves_odd
+  FireCertComplete.breakout
+  FireCertComplete.breakout_pure
+  FireCertComplete.C_fold
+  FireCertComplete.D_fold
+  FireCertComplete.breakout_fold
+  FireCertComplete.ss_countdown_steps
+  FireCertComplete.D_eq_SS
+  FireCertComplete.breakout_k_countdown
+  FireCertComplete.breakout_m_launch
+  FireCertComplete.breakout_d_countdown
+  FireCertComplete.breakout_d0_fires
+  FireCertComplete.breakout_leaves_odd_0
+  FireCertComplete.breakout_exact
+  FireCertComplete.breakout_odd_before
+  FireCertComplete.breakout_fires_exact
+  FireCertComplete.breakout_xnor_fires
+  FireCertComplete.no_bounded_step_xnor_bot
+
+/-- info: 'FireCertComplete.shield_ap3_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shield_ap3_eternal
+
+/-- info: 'FireCertComplete.shieldBomb_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shieldBomb_eternal
+
+/-- info: 'FireCertComplete.shieldBomb_not_cert_gEvenAut2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shieldBomb_not_cert_gEvenAut2
+
+/-- info: 'FireCertComplete.shieldBomb_not_gEven2Frozen_0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shieldBomb_not_gEven2Frozen_0
+
+/-- info: 'FireCertComplete.breakout_fold' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireCertComplete.breakout_fold
+
+/-- info: 'FireCertComplete.breakout_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.breakout_exact
+
+/-- info: 'FireCertComplete.breakout_xnor_fires' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.breakout_xnor_fires
+
+/-- info: 'FireCertComplete.no_bounded_step_xnor_bot' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.no_bounded_step_xnor_bot
