@@ -650,6 +650,7 @@ import Ski.ActiveScalingObstruction
 import Ski.FireTwoState
 import Ski.FireTwoStateComplete
 import Ski.FireGlobal
+import Ski.FireNonCollapsing
 
 /-!
 # The audit manifest — build-enforced
@@ -21519,3 +21520,90 @@ open Ski.Audit
 
 /-- info: 'FireGlobal.no_package_of_left_only_size_le_2' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireGlobal.no_package_of_left_only_size_le_2
+
+-- FireNonCollapsing (Non-collapsing eternal fold=36 witnesses for 2-state XNOR/LEAF-MOD2,
+-- 4-state LeafMod4 Z/4, 3-state Aperiodic3, plus 4-state rational certifier gEvenAut beyond OutConst)
+#audit_clean
+  FireNonCollapsing.list_snoc_cases
+  FireNonCollapsing.IsG1
+  FireNonCollapsing.IsG1.pure
+  FireNonCollapsing.IsG1.leaves_even
+  FireNonCollapsing.IsOdd
+  FireNonCollapsing.IsOdd.pure
+  FireNonCollapsing.IsOdd.leaves_odd
+  FireNonCollapsing.orb_one_S_apps
+  FireNonCollapsing.odd_frame_preserves_leaves_mod2
+  FireNonCollapsing.xnorAut
+  FireNonCollapsing.xnorAut_eval
+  FireNonCollapsing.xnorAut_never_outConst
+  FireNonCollapsing.w18
+  FireNonCollapsing.w18_pure
+  FireNonCollapsing.w18_fold
+  FireNonCollapsing.w18_leaf_parity_const
+  FireNonCollapsing.w18_xnor_eternal
+  FireNonCollapsing.w18_non_collapsing
+  FireNonCollapsing.leafMod4Aut
+  FireNonCollapsing.leafMod4Aut_eval
+  FireNonCollapsing.leafMod4Aut_never_outConst
+  FireNonCollapsing.w9
+  FireNonCollapsing.w9_pure
+  FireNonCollapsing.w9_fold
+  FireNonCollapsing.w9_orb6
+  FireNonCollapsing.w9_leaves_ne_3_mod4
+  FireNonCollapsing.w9_leafMod4_eternal
+  FireNonCollapsing.w9_non_collapsing
+  FireNonCollapsing.ap3Aut
+  FireNonCollapsing.SSMag
+  FireNonCollapsing.SSMag.pure
+  FireNonCollapsing.SSMag.eval_ap3
+  FireNonCollapsing.SSMag.to_apps
+  FireNonCollapsing.GEven
+  FireNonCollapsing.GEven.pure
+  FireNonCollapsing.actL_ap3_ssmag
+  FireNonCollapsing.eval_apps_ap3
+  FireNonCollapsing.GEven.eval_ap3_ne_2
+  FireNonCollapsing.GEven.orb_one
+  FireNonCollapsing.GEven.orb_n
+  FireNonCollapsing.GEven.ap3_eternal
+  FireNonCollapsing.GEven.apps_args_ssmag
+  FireNonCollapsing.w10
+  FireNonCollapsing.w10_pure
+  FireNonCollapsing.w10_fold
+  FireNonCollapsing.w10_geeven
+  FireNonCollapsing.w10_ap3_eternal
+  FireNonCollapsing.w10_ap3_non_collapsing
+  FireNonCollapsing.gEvenAut
+  FireNonCollapsing.gEvenAut_spec
+  FireNonCollapsing.gEvenAut_sound_geeven
+  FireNonCollapsing.gEvenAut_sound_cert
+  FireNonCollapsing.gEvenAut_certifies_w10
+
+/-- info: 'FireNonCollapsing.w18_leaf_parity_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w18_leaf_parity_const
+
+/-- info: 'FireNonCollapsing.w18_xnor_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w18_xnor_eternal
+
+/-- info: 'FireNonCollapsing.w18_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w18_non_collapsing
+
+/-- info: 'FireNonCollapsing.w9_leaves_ne_3_mod4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w9_leaves_ne_3_mod4
+
+/-- info: 'FireNonCollapsing.w9_leafMod4_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w9_leafMod4_eternal
+
+/-- info: 'FireNonCollapsing.w9_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w9_non_collapsing
+
+/-- info: 'FireNonCollapsing.w10_ap3_eternal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireNonCollapsing.w10_ap3_eternal
+
+/-- info: 'FireNonCollapsing.w10_ap3_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w10_ap3_non_collapsing
+
+/-- info: 'FireNonCollapsing.gEvenAut_sound_cert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.gEvenAut_sound_cert
+
+/-- info: 'FireNonCollapsing.gEvenAut_certifies_w10' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireNonCollapsing.gEvenAut_certifies_w10
