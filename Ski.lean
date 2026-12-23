@@ -487,3 +487,4 @@ import Ski.TwoStoreObstruction
 import Ski.ChurchObstruction
 import Ski.WeakNormBlocks
 import Ski.ActiveScalingObstruction
+import Ski.FireTwoState
