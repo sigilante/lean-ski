@@ -20817,3 +20817,13 @@ open Ski.Audit
 
 /-- info: 'ChurchObstruction.church_one_witness' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ChurchObstruction.church_one_witness
+
+#audit_clean
+  ChurchObstruction.FullS ChurchObstruction.FullSStar ChurchObstruction.Subterm
+  ChurchObstruction.hasK ChurchObstruction.NoKAppK ChurchObstruction.NoKAppKI
+  ChurchObstruction.iterK ChurchObstruction.subterm_trans
+  ChurchObstruction.subterm_on_head ChurchObstruction.hasK_of_pureS
+  ChurchObstruction.noKAppK_of_pureS ChurchObstruction.noKAppK_P_K
+  ChurchObstruction.noKAppK_P_K_I ChurchObstruction.noKAppK_subterm
+  ChurchObstruction.noKAppKI_of_pureS ChurchObstruction.noKAppKI_P_K_I
+  ChurchObstruction.noKAppKI_subterm ChurchObstruction.subterm_c2_iterK
