@@ -20823,3 +20823,13 @@ open Ski.Audit
 
 /-- info: 'TwoStoreObstruction.rightK_contaminated_witness' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TwoStoreObstruction.rightK_contaminated_witness
+
+#audit_clean
+  TwoStoreObstruction.FullS TwoStoreObstruction.FullSStar TwoStoreObstruction.Subterm
+  TwoStoreObstruction.hasK TwoStoreObstruction.hasS TwoStoreObstruction.pureI
+  TwoStoreObstruction.RightK TwoStoreObstruction.T3 TwoStoreObstruction.hl
+  TwoStoreObstruction.FullSStar.single TwoStoreObstruction.FullSStar.trans
+  TwoStoreObstruction.fullS_on TwoStoreObstruction.subterm_on_head
+  TwoStoreObstruction.hasK_of_pureS TwoStoreObstruction.hasS_of_pureS
+  TwoStoreObstruction.hasS_false_of_pureI TwoStoreObstruction.rightK_of_pureS
+  TwoStoreObstruction.rightK_P_K_I TwoStoreObstruction.rightK_P_g_K_I
