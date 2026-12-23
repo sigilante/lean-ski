@@ -478,5 +478,12 @@ import Ski.Univwild
 import Ski.FireSemidec
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.FireDecidable
+import Ski.FireUnbounded
+import Ski.PointwiseFixedPoint
+import Ski.A6Frontier
+import Ski.A6Close
+import Ski.TwoStoreObstruction
+import Ski.ChurchObstruction
 import Ski.WeakNormBlocks
 import Ski.ActiveScalingObstruction
