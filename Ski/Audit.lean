@@ -647,6 +647,7 @@ import Ski.TwoStoreObstruction
 import Ski.ChurchObstruction
 import Ski.WeakNormBlocks
 import Ski.ActiveScalingObstruction
+import Ski.FireTwoState
 
 /-!
 # The audit manifest — build-enforced
@@ -21340,3 +21341,70 @@ open Ski.Audit
   WeakNormBlocks.alwaysNormDecompB WeakNormBlocks.botTerm WeakNormBlocks.nfWit
   WeakNormBlocks.nonNormWit WeakNormBlocks.isNormalB WeakNormBlocks.isPureSB
   WeakNormBlocks.mixedWitB WeakNormBlocks.partitionB
+
+-- FireTwoState (Two-state TreeAut classification, general left-only period-1/2 impossibility,
+-- absorbing right-reset collapse, IMP2 target-true impossibility, and NOR/NAND/IMP1 delta-1 walls)
+#audit_clean
+  FireTwoState.IsLeftOnly
+  FireTwoState.iterL
+  FireTwoState.eval_left_only
+  FireTwoState.iterL_add
+  FireTwoState.actL_left_only
+  FireTwoState.out_period2_eq
+  FireTwoState.no_package_of_left_only_period_2
+  FireTwoState.no_package_of_left_only_period_1
+  FireTwoState.max_bot_strip
+  FireTwoState.first_stable_root_of_bot
+  FireTwoState.hnf2_of_app_bot
+  FireTwoState.absorbing_reset_collapses_aux
+  FireTwoState.absorbing_reset_collapses
+  FireTwoState.evalTab
+  FireTwoState.evalTab_app
+  FireTwoState.other2
+  FireTwoState.other2_ne
+  FireTwoState.fin2_cases
+  FireTwoState.normBit
+  FireTwoState.normBit_spec
+  FireTwoState.eval_eq_normTab
+  FireTwoState.no_package_of_const_out
+  FireTwoState.no_package_of_one_state
+  FireTwoState.no_package_of_two_state_trivial
+  FireTwoState.eternal_const_evalTab
+  FireTwoState.no_package_of_two_state_unreachable_a
+  FireTwoState.evalTab_apps_inj
+  FireTwoState.outConst_of_mem_reset
+  FireTwoState.imp2_hits_true_in_one_step
+  FireTwoState.no_package_of_two_state_imp2_target_true
+  FireTwoState.no_package_of_two_state_11
+  FireTwoState.nor_forbids_delta1
+  FireTwoState.nand_forbids_delta1
+  FireTwoState.imp1Aut
+  FireTwoState.imp1Aut_eval
+  FireTwoState.imp1_forbids_delta1
+
+/-- info: 'FireTwoState.no_package_of_left_only_period_1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_left_only_period_1
+
+/-- info: 'FireTwoState.no_package_of_left_only_period_2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_left_only_period_2
+
+/-- info: 'FireTwoState.absorbing_reset_collapses' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.absorbing_reset_collapses
+
+/-- info: 'FireTwoState.no_package_of_one_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_one_state
+
+/-- info: 'FireTwoState.no_package_of_two_state_11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_two_state_11
+
+/-- info: 'FireTwoState.no_package_of_two_state_imp2_target_true' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_two_state_imp2_target_true
+
+/-- info: 'FireTwoState.nor_forbids_delta1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.nor_forbids_delta1
+
+/-- info: 'FireTwoState.nand_forbids_delta1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.nand_forbids_delta1
+
+/-- info: 'FireTwoState.imp1_forbids_delta1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.imp1_forbids_delta1
