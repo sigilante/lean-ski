@@ -648,6 +648,7 @@ import Ski.ChurchObstruction
 import Ski.WeakNormBlocks
 import Ski.ActiveScalingObstruction
 import Ski.FireTwoState
+import Ski.FireTwoStateComplete
 
 /-!
 # The audit manifest — build-enforced
@@ -21408,3 +21409,67 @@ open Ski.Audit
 
 /-- info: 'FireTwoState.imp1_forbids_delta1' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireTwoState.imp1_forbids_delta1
+
+-- FireTwoStateComplete (Arbitrary-size/period left-only tail-miss & tail-parity impossibility,
+-- NOR/NAND/IMP1 root-parity collapse & even-jump FirstStable walls, IMP2 mirror wall,
+-- and LEAF-MOD2 exact OddThird characterization)
+#audit_clean
+  FireTwoStateComplete.apps_append
+  FireTwoStateComplete.fold_app_36
+  FireTwoStateComplete.pure_head_of_apps
+  FireTwoStateComplete.spine_len_diverges
+  FireTwoStateComplete.no_package_of_left_only_eventually_ne
+  FireTwoStateComplete.no_package_of_left_only_tail_parity
+  FireTwoStateComplete.evalTab_apps_flip_parity
+  FireTwoStateComplete.nor_forbids_false_root
+  FireTwoStateComplete.nand_forbids_true_root
+  FireTwoStateComplete.imp1_forbids_true_root
+  FireTwoStateComplete.nor_even_jump_wall
+  FireTwoStateComplete.nand_even_jump_wall
+  FireTwoStateComplete.imp1_even_jump_wall
+  FireTwoStateComplete.imp2_forbids_fold_a_36
+  FireTwoStateComplete.imp2_delta1_forces_reset_w
+  FireTwoStateComplete.leaves
+  FireTwoStateComplete.evalTab_xnor_eq_leaves
+  FireTwoStateComplete.leaves_apps
+  FireTwoStateComplete.xnor_step_iff_odd_third
+  FireTwoStateComplete.xnor_delta1_even_y
+
+/-- info: 'FireTwoStateComplete.spine_len_diverges' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.spine_len_diverges
+
+/-- info: 'FireTwoStateComplete.no_package_of_left_only_eventually_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.no_package_of_left_only_eventually_ne
+
+/-- info: 'FireTwoStateComplete.no_package_of_left_only_tail_parity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.no_package_of_left_only_tail_parity
+
+/-- info: 'FireTwoStateComplete.nor_forbids_false_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nor_forbids_false_root
+
+/-- info: 'FireTwoStateComplete.nand_forbids_true_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nand_forbids_true_root
+
+/-- info: 'FireTwoStateComplete.imp1_forbids_true_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp1_forbids_true_root
+
+/-- info: 'FireTwoStateComplete.nor_even_jump_wall' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nor_even_jump_wall
+
+/-- info: 'FireTwoStateComplete.nand_even_jump_wall' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nand_even_jump_wall
+
+/-- info: 'FireTwoStateComplete.imp1_even_jump_wall' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp1_even_jump_wall
+
+/-- info: 'FireTwoStateComplete.imp2_forbids_fold_a_36' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp2_forbids_fold_a_36
+
+/-- info: 'FireTwoStateComplete.imp2_delta1_forces_reset_w' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp2_delta1_forces_reset_w
+
+/-- info: 'FireTwoStateComplete.xnor_step_iff_odd_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.xnor_step_iff_odd_third
+
+/-- info: 'FireTwoStateComplete.xnor_delta1_even_y' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.xnor_delta1_even_y
