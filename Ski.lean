@@ -489,3 +489,4 @@ import Ski.WeakNormBlocks
 import Ski.ActiveScalingObstruction
 import Ski.FireTwoState
 import Ski.FireTwoStateComplete
+import Ski.FireGlobal
