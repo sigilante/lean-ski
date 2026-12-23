@@ -20962,3 +20962,6 @@ open Ski.Audit
 
 /-- info: 'A6Close.self_app_minimal_root' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Close.self_app_minimal_root
+
+#audit_clean
+  A6Close.col31B A6Close.blk5_11_19B A6Close.deadSSYBlocks
