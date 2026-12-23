@@ -487,4 +487,24 @@ theorem visitor_not_first_host0 (R v : Term) :
   intro h
   simp [argsT, cv, T3, Cost.w, Cost.k0] at h
 
+
+/-! ## 5. The restated predicate accepts the host the old one rejected
+
+`Cost.RouteF` (2026-12-23) replaces `Hd` with plain `iter` and restricts to fresh pairs.  `hostI` is the one
+host now proved to route in the intended sense, and `RouterHead.not_route_hostI` proves it fails `Cost.Route`
+anyway, on the `hdS` technicality.  Under the restatement it routes, as it should. -/
+
+/-- **`hostI` satisfies the faithful predicate** -- for every `R` and `v`, fresh or not, since
+`RouterHead.reaches_reader` is already stated over `iter`. -/
+theorem routeF_hostI : Cost.RouteF RouterHead.hostI := by
+  intro R v _
+  obtain ⟨l, hl⟩ := RouterHead.reaches_reader R v
+  exact ⟨54, l, hl⟩
+
+/-- **and it fails the old one.**  The two together are the case for the restatement: one host, routing in the
+intended sense, accepted by `RouteF` and rejected by `Route`. -/
+theorem routeF_not_route_hostI :
+    Cost.RouteF RouterHead.hostI ∧ ¬ Cost.Route RouterHead.hostI :=
+  ⟨routeF_hostI, RouterHead.not_route_hostI⟩
+
 end RouterFirstArg

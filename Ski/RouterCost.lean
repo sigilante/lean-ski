@@ -102,6 +102,48 @@ ATOMS, for which the run stays `S`-headed until it reaches the reader. Either re
 this one and stop calling it the cost law. -/
 def CostLaw : Prop := ∀ α : Term, PureS α → ¬ Route α
 
+
+/-! ### The faithful restatement (2026-12-23)
+
+`Route` above is KEPT, and unchanged, because several sessions build on it; `costLaw_of_costLawF` below shows
+that nothing is lost by proving the new law instead, because the new law is STRONGER.  One change per flaw
+recorded above.
+
+* **`Hd` becomes `iter`.**  `Hd` demands `hdS` on the source of EVERY step, so a host that routes in the intended
+  sense can fail `Route` purely by passing through a non-`S` head -- `RouterHead.not_route_hostI` is exactly that,
+  and `RouterFirstArg.routeF_hostI` shows the same host DOES satisfy the predicate below.  Plain `iter` asks only
+  that the run reach the reader.
+* **`R` and `v` must be FRESH.**  In a type with no atoms, "fresh opaque atom" means the host does not contain the
+  material: that is `Fresh`.  It is what kills the diagonal that has now refuted three statements on this line --
+  the first `CostLaw`, `RouterEscape.nec_outside_false`, and `RouterFirstArg.not_firstArgT_diag` -- every one of
+  which takes `R` or `v` to be built from `α` itself and then routes in zero steps with nothing run. -/
+
+/-- `R` and `v` are not built from the host: the Lean reading of the sweeps' fresh opaque atoms. -/
+def Fresh (α R v : Term) : Prop := ¬ HnfB0.Sub (w R) α ∧ ¬ HnfB0.Sub (cv v) α
+
+/-- **The faithful route predicate**: for every FRESH reader and visitor, the run of the deposit state reaches
+a state headed by the reader applied to the visitor.  Plain head reduction, no `hdS` side condition. -/
+def RouteF (α : Term) : Prop := ∀ R v : Term, Fresh α R v →
+  ∃ n l, iter n (α ⬝ cv (w R) ⬝ cv v) = some (SteeredLoop.on (R ⬝ cv v) l)
+
+/-- **The faithful cost law.**  Still NOT PROVED; this is the open half, restated. -/
+def CostLawF : Prop := ∀ α : Term, PureS α → ¬ RouteF α
+
+/-- Routing in the old sense implies routing in the new: drop `rest`, forget the `hdS` conditions, and weaken
+to fresh pairs only. -/
+theorem routeF_of_route {α : Term} (h : Route α) : RouteF α := by
+  intro R v _
+  obtain ⟨n, l, hn⟩ := h R v []
+  exact ⟨n, l, (ParityStack.Hd.iter hn).1⟩
+
+/-- **So the restatement loses nothing**: the new law implies the old one.  Anything built on `CostLaw` still
+follows from a proof of `CostLawF`, which is why `Route` need not be touched. -/
+theorem costLaw_of_costLawF (h : CostLawF) : CostLaw :=
+  fun α hα hr => h α hα (routeF_of_route hr)
+
+/-- and the diagonal is excluded by construction: `α := w S` with `R := S` is not a fresh pair. -/
+theorem diag_not_fresh : ¬ Fresh (w S) S (w S) :=
+  fun h => h.1 (.refl _)
 end Cost
 
 namespace Necessity

@@ -482,5 +482,6 @@ import Ski.VisitorAdjacency
 import Ski.RouterEscape
 import Ski.RouterHead
 import Ski.RouterFirstArg
+import Ski.RouterProvenance
 import Ski.ActiveGrow
 import Ski.ThirdArgObstruction

@@ -642,6 +642,7 @@ import Ski.VisitorAdjacency
 import Ski.RouterEscape
 import Ski.RouterHead
 import Ski.RouterFirstArg
+import Ski.RouterProvenance
 import Ski.ActiveGrow
 import Ski.ThirdArgObstruction
 
@@ -20698,6 +20699,13 @@ open Ski.Audit
   Step2Reload.tb_new_zv Step2Reload.tb_new_wp Step2Reload.a1_rule
   Step2Reload.full_pass Step2Reload.k_passes Step2Reload.endless
 
+-- `reload_o` was cited by S49 and sat outside the gate until 2026-12-23, contrary to this project's
+-- rule that every result goes behind `#audit_clean`.  Found by an adversarial review of that paper.
+#audit_clean Step2Reload.reload_o
+
+/-- info: 'Step2Reload.reload_o' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.reload_o
+
 /-- info: 'Step2Reload.c_zero_pure' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Step2Reload.c_zero_pure
 
@@ -21000,6 +21008,245 @@ open Ski.Audit
 /-- info: 'RouterFirstArg.firstArgT_class_false' depends on axioms: [propext] -/
 #guard_msgs in #print axioms RouterFirstArg.firstArgT_class_false
 
+-- ### The faithful restatement of the route predicate (2026-12-23, kahuna's ruling)
+-- `Cost.Route` is kept unchanged; `Cost.RouteF` replaces `Hd` with plain `iter` and restricts the
+-- reader and visitor to pairs not built from the host (`Cost.Fresh`).  `costLaw_of_costLawF` shows
+-- the new law is STRONGER, so nothing built on `CostLaw` is lost.  `diag_not_fresh` records that the
+-- diagonal which refuted three statements on this line is excluded by construction, and
+-- `routeF_not_route_hostI` is the case for the change: one host, routing in the intended sense,
+-- accepted by `RouteF` and rejected by `Route`.
+#audit_clean Cost.routeF_of_route Cost.costLaw_of_costLawF Cost.diag_not_fresh
+#audit_clean RouterFirstArg.routeF_hostI RouterFirstArg.routeF_not_route_hostI
+
+/-- info: 'Cost.costLaw_of_costLawF' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cost.costLaw_of_costLawF
+
+/-- info: 'Cost.diag_not_fresh' does not depend on any axioms -/
+#guard_msgs in #print axioms Cost.diag_not_fresh
+
+/-- info: 'RouterFirstArg.routeF_not_route_hostI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.routeF_not_route_hostI
+
+-- ### Provenance: freshness is free, and the third flaw in the law (2026-12-23)
+-- `fresh_of_not_pureS`: a reader and visitor with any K or I in them are fresh for EVERY closed
+-- pure-S host, since PureS admits only S and application and so every subterm of a pure-S term is
+-- pure S.  That makes `Cost.Fresh` free to satisfy -- and `costLawF_of_one_pair` shows the cost:
+-- `¬ Cost.RouteF α` asks for ONE failing pair, so the whole law follows from blocking `(K, K)`.
+-- The 2026-12-23 restatement fixed `Hd` and the diagonal and left the quantifier alone.
+#audit_clean RouterProvenance.pureS_of_sub RouterProvenance.pureS_of_w RouterProvenance.pureS_of_cv
+#audit_clean RouterProvenance.fresh_of_not_pureS RouterProvenance.fresh_K
+#audit_clean RouterProvenance.costLawF_of_one_pair
+
+-- And the universally-quantified repair `CostLawG` is FALSE, in one step, at `α := S ⬝ S` with
+-- `R := S`, `v := K`: the pair is fresh, and `S ⬝ S ⬝ cv (w S) ⬝ cv K` is just S with three
+-- arguments, so it becomes `on (S ⬝ cv K) [cv (w S) ⬝ cv K]` with nothing peeled.  FOURTH statement
+-- on this line killed by a degenerate instantiation.  Non-occurrence is not opacity.
+#audit_clean RouterProvenance.not_sub_wS RouterProvenance.not_sub_cvK RouterProvenance.fresh_SS
+#audit_clean RouterProvenance.ss_reaches RouterProvenance.costLawG_false
+
+-- `CostLawH` quantifies over NON-PURE pairs instead, which by `fresh_of_not_pureS` strengthens
+-- `Cost.Fresh` and excludes the bare-S reader that killed `CostLawG`.
+#audit_clean RouterProvenance.costLawF_of_costLawH RouterProvenance.costLaw_of_costLawH
+
+/-- info: 'RouterProvenance.fresh_of_not_pureS' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.fresh_of_not_pureS
+
+/-- info: 'RouterProvenance.costLawG_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLawG_false
+
+/-- info: 'RouterProvenance.costLaw_of_costLawH' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLaw_of_costLawH
+
+-- And the Term-level provenance invariant does NOT get off the ground, for a structural reason.
+-- `Guarded R v t` ("every non-pure subterm descends from the packet") IS preserved -- `guarded_app`
+-- is the whole step induction -- but the START fails it: an arbitrary non-pure R has non-pure proper
+-- subterms of its own, guarded by nothing (`guarded_fails_at_start`, R := S ⬝ K).  It holds exactly
+-- when R has no proper non-pure subterm, i.e. R is the bare K or I (`guarded_K`) -- and there the
+-- statement stops being about routers.  Opacity wants the reader atomic; faithfulness wants it to be
+-- a reader; Term has no atoms.  That is the common cause of all four failed statements on this line,
+-- and it says the classification must be carried in the LABELLED calculus, where `lift o` already
+-- tags each leaf with its origin.
+#audit_clean RouterProvenance.sub_app_inv RouterProvenance.guarded_pureS RouterProvenance.guarded_app
+#audit_clean RouterProvenance.guarded_fails_at_start RouterProvenance.guarded_K
+
+/-- info: 'RouterProvenance.guarded_app' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.guarded_app
+
+/-- info: 'RouterProvenance.guarded_fails_at_start' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.guarded_fails_at_start
+
+-- ### The labelled provenance engine, which DOES start (2026-12-23)
+-- Labels ride on leaves instead of being inferred from shape, so "descends from the packet" needs no
+-- atom and no non-occurrence hypothesis.  `origIn_stepL` is the engine (stepL never invents an
+-- origin; every clause only rearranges existing subterms), `origIn_startR4` is the start case that
+-- `guarded_fails_at_start` shows is unreachable at the Term level, and `erase_startR4` is the join
+-- back to Term, written before anything rests on it.  `labW4` gives R the fresh origin 4;
+-- `RouterEscape.labW` puts R at 1, the wrapper's own origin, so it cannot trace the reader.
+#audit_clean RouterProvenance.origIn_mono RouterProvenance.origIn_lift RouterProvenance.origIn_disjoint
+#audit_clean RouterProvenance.origIn_stepL RouterProvenance.origIn_iterL
+#audit_clean RouterProvenance.erase_startR4 RouterProvenance.origIn_startR4
+#audit_clean RouterProvenance.run_origins RouterProvenance.host_origin RouterProvenance.reader_origin
+#audit_clean RouterProvenance.origIn_sub RouterProvenance.host_cannot_forge_reader
+#audit_clean RouterProvenance.host_ne_reader
+
+/-- info: 'RouterProvenance.origIn_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.origIn_stepL
+
+/-- info: 'RouterProvenance.erase_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.erase_startR4
+
+/-- info: 'RouterProvenance.host_cannot_forge_reader' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.host_cannot_forge_reader
+
+-- ### The peeling event and its base case (2026-12-23)
+-- The event the classification enumerates is reader material applied to NON-reader material: a node
+-- A ⬝ B with every leaf of A at origin 4 and some leaf of B elsewhere.  `NoApp4` is its absence, and
+-- `noApp4_startR4` is the base case -- the START PEELS NOTHING, because R occurs there only as the
+-- ARGUMENT of S ⬝ S ⬝ R, inside each copy of zz R, and never in function position.  So the run's
+-- first violation is created by a step, and that step is the peeling.
+#audit_clean RouterProvenance.not_origIn4_lf RouterProvenance.not_origIn4_lift
+#audit_clean RouterProvenance.not_origIn4_ap RouterProvenance.noApp4_ap_of_not4
+#audit_clean RouterProvenance.noApp4_ap_of_both RouterProvenance.noApp4_lift
+#audit_clean RouterProvenance.noApp4_labZZ4 RouterProvenance.noApp4_labHH4
+#audit_clean RouterProvenance.noApp4_labW4 RouterProvenance.noApp4_labX4
+#audit_clean RouterProvenance.noApp4_startR4
+
+/-- info: 'RouterProvenance.noApp4_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.noApp4_startR4
+
+/-- info: 'RouterProvenance.not_origIn4_lift' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.not_origIn4_lift
+
+-- ### Which clause peels: only S, and only one way (2026-12-23)
+-- stepL has three firing clauses and the two that DISCARD cannot peel: the I-clause returns the
+-- argument and the K-clause a subterm of the function, both already free of peelings.  Only the
+-- S-clause builds new nodes, and `peel_from_S` says a peeling built there is reader material from the
+-- y- or z-slot meeting the argument.  `S ⬝ S ⬝ R ⬝ A →¹ S ⬝ A ⬝ (R ⬝ A)` is that event with R in the
+-- z-slot -- zz R's own redex, one of INTERFACES.md's four shapes (zz R ⬝ A, 8 steps).  All three names
+-- are axiom-FREE; `decOrigIn4` keeps the case splits out of Classical.choice.
+#audit_clean RouterProvenance.noApp4_of_I RouterProvenance.noApp4_of_K RouterProvenance.peel_from_S
+
+/-- info: 'RouterProvenance.peel_from_S' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.peel_from_S
+
+-- ### The classification over a run (2026-12-23)
+-- `node_peels`/`target_peels`: the target node has reader material on the left and the loop's visitor
+-- (origin 2) on the right, so reaching the reader applied to the visitor IS a peeling, and NoApp4 is
+-- hereditary.  `first_peel`: a run that ends peeled has a FIRST peeling step (decNoApp4 keeps the
+-- minimality argument out of Classical.choice).  `reader_forces_peel` assembles base case, bridge and
+-- minimality: reaching `R ⬝ cv v` forces a STRICTLY EARLIER step that first exposes the reader, and
+-- `peel_from_S` says that step fires an S-redex with reader material in its y- or z-slot.
+-- WHAT IT DOES NOT DO: name WHICH of INTERFACES.md's four shapes.  It localises the peeling to one
+-- step and one clause; enumerating how R arrives in a y- or z-slot is still open.
+#audit_clean RouterProvenance.noApp4_sub RouterProvenance.node_peels RouterProvenance.target_peels
+#audit_clean RouterProvenance.start_lacks_target RouterProvenance.first_peel
+#audit_clean RouterProvenance.reader_forces_peel
+
+/-- info: 'RouterProvenance.node_peels' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.node_peels
+
+/-- info: 'RouterProvenance.reader_forces_peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.reader_forces_peel
+
+-- ### Naming the z-slot case: it is zz R's own redex (2026-12-23)
+-- `peel_from_S` leaves two slots open; this pins the z-slot one to a NAMED shape, the first of the
+-- four pinned down rather than listed.  In the start R occurs only as the z-slot of S ⬝ S ⬝ R inside
+-- each copy of zz R.  `zz_peels` fires that redex, `zz_peels_to_target` shows that against the loop's
+-- visitor it produces the goal's target node verbatim, and `erase_zz_inner` is the join: the redex
+-- erases to S ⬝ S ⬝ R ⬝ A, the body of Cost.zz R -- INTERFACES.md's 8-step shape.  So the z-slot case
+-- is that shape and not some fifth thing.  The y-slot case is still open.
+#audit_clean RouterProvenance.labZZ4_eq RouterProvenance.zz_peels RouterProvenance.zz_peels_to_target
+#audit_clean RouterProvenance.zz_reduct_peels RouterProvenance.erase_zz_inner RouterProvenance.zz_body
+
+/-- info: 'RouterProvenance.zz_peels_to_target' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.zz_peels_to_target
+
+/-- info: 'RouterProvenance.zz_reduct_peels' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.zz_reduct_peels
+
+-- ### The leaf-application invariant, start case (2026-12-23)
+-- §14's y-slot argument needs one more predicate: no node applies a NON-READER LEAF to reader
+-- material, which is the node `.ap (.lf .cS o) (lift 4 R)` that the y-slot redex requires.
+-- `noLeafApp4_startR4` shows the start has none, and `start_clean` is the full base case.
+-- The qualification "non-reader" is load-bearing: inside `lift 4 R` itself a leaf IS applied to
+-- reader material whenever R is an application (R = S ⬝ S gives `.ap (.lf .cS 4) (.lf .cS 4)`), and
+-- the origin on the leaf is what tells those apart.  PRESERVATION IS NOT PROVED: it needs the reader
+-- never to be a bare spine item, for which the spine machinery is not built here.
+#audit_clean RouterProvenance.noLeafApp4_ap_of_ap RouterProvenance.noLeafApp4_ap_of_not4
+#audit_clean RouterProvenance.noLeafApp4_lift RouterProvenance.noLeafApp4_zz_inner
+#audit_clean RouterProvenance.noLeafApp4_labZZ4 RouterProvenance.noLeafApp4_labHH4
+#audit_clean RouterProvenance.noLeafApp4_labW4 RouterProvenance.noLeafApp4_labX4
+#audit_clean RouterProvenance.noLeafApp4_startR4 RouterProvenance.start_clean
+#audit_clean RouterProvenance.not_origIn4_labZZ4 RouterProvenance.not_origIn4_labHH4
+#audit_clean RouterProvenance.not_origIn4_labW4 RouterProvenance.not_origIn4_labX4
+
+/-- info: 'RouterProvenance.noLeafApp4_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.noLeafApp4_startR4
+
+-- ### The y-slot is excluded; the peeling is the z-slot case (2026-12-23)
+-- `no_y_slot`: the y-slot redex contains the node `.ap (.lf .cS o) y` with y reader material, which is
+-- exactly what NoLeafApp4 forbids -- so no spine indices are needed for the conditional form.
+-- `peel_is_z_slot`: given BOTH invariants at the peeling state, peel_from_S's disjunction collapses to
+-- ONE case, reader material in the z-slot with a non-reader argument -- the shape S ⬝ y ⬝ R ⬝ A, which
+-- §13 identifies as zz R's redex.  The head leaf's own origin needs no hypothesis: if it were 4 the
+-- whole redex is reader material and nothing it builds is a peeling.  Both AXIOM-FREE.
+-- WHAT IS STILL CONDITIONAL: NoLeafApp4 is proved only at the START, not preserved.
+#audit_clean RouterProvenance.no_y_slot RouterProvenance.peel_is_z_slot
+
+/-- info: 'RouterProvenance.peel_is_z_slot' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.peel_is_z_slot
+
+-- ### Wrapped: the invariant that IS preserved, and the unconditional classification (2026-12-23)
+-- Preservation of NoLeafApp4 alone is FALSE (a reduct can be a non-reader leaf: `.ap (.lf .cI 1)
+-- (.lf .cS 1)` reduces to `.lf .cS 1`).  `Wrapped` is the fix: reader material appears as an argument
+-- only under zzPrefix = S ⬝ S, or inside the reader itself.  All three alternatives are load-bearing;
+-- the third covers nodes INTERNAL to the reader, since `lift 4 (S ⬝ S)` applies a leaf to reader
+-- material.  Preservation turns on one syntactic fact: a saturated S-redex's function is
+-- `.ap (.ap (.lf .cS o) y) z`, structurally NOT zzPrefix, and in the recursive case f reduces while
+-- zzPrefix does not (`stepL_zzPrefix`).
+-- `run_noLeafApp4` then discharges §16's hypothesis at EVERY state, making `peel_z_slot_of_run`
+-- unconditional in α, R, v and j.  CAVEAT, recorded in the docstring: it covers a peeling that fires
+-- the redex AT THE HEAD; a peeling created deeper in the head spine is not excluded.
+#audit_clean RouterProvenance.stepL_zzPrefix RouterProvenance.zz_inner_eq
+#audit_clean RouterProvenance.wrapped_stepL RouterProvenance.wrapped_iterL
+#audit_clean RouterProvenance.noLeafApp4_of_wrapped RouterProvenance.wrapped_lift
+#audit_clean RouterProvenance.wrapped_zz_inner RouterProvenance.wrapped_labZZ4
+#audit_clean RouterProvenance.wrapped_labHH4 RouterProvenance.wrapped_labW4
+#audit_clean RouterProvenance.wrapped_labX4 RouterProvenance.wrapped_startR4
+#audit_clean RouterProvenance.run_noLeafApp4 RouterProvenance.reader_forces_clean_peel
+#audit_clean RouterProvenance.peel_z_slot_of_run
+
+/-- info: 'RouterProvenance.wrapped_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.wrapped_stepL
+
+/-- info: 'RouterProvenance.peel_z_slot_of_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.peel_z_slot_of_run
+
+-- ### A step cannot manufacture reader material (2026-12-23)
+-- The NAIVE form is false: R = K ⬝ S makes `lift 4 R` equal `.ap (.lf .cK 4) (.lf .cS 4)`, so
+-- `.ap (lift 4 R) (.lf .cS 0)` steps to `.lf .cS 4` -- non-reader material becoming reader material.
+-- But that state is ITSELF a peeling, so under BOTH invariants the case cannot arise, which is why
+-- `not_origIn4_stepL` takes NoApp4 and NoLeafApp4.  `recursive_clause_no_top_peel` is the consequence
+-- that was missing: the recursive clause of stepL cannot create a peeling at the TOP node, so a
+-- peeling must come from an S-redex.
+#audit_clean RouterProvenance.not_origIn4_stepL RouterProvenance.recursive_clause_no_top_peel
+
+/-- info: 'RouterProvenance.not_origIn4_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.not_origIn4_stepL
+
+-- ### Three declarations that were outside the gate (2026-12-23)
+-- `costLawF_of_costLawG` is cited in RouterProvenance's own header as what places CostLawG above the
+-- other two forms, and it sat in no #audit_clean block -- the same defect as `reload_o` above, in a
+-- module of mine, on the branch where I fixed `reload_o`.  Found by a Wizard audit of PR 192.
+#audit_clean RouterProvenance.costLawF_of_costLawG RouterProvenance.costLaw_of_costLawG
+#audit_clean RouterProvenance.costLawG_witness_excluded
+#audit_clean RouterProvenance.origIn_lf RouterProvenance.origIn_ap
+
+/-- info: 'RouterProvenance.costLawF_of_costLawG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLawF_of_costLawG
+
+/-- info: 'RouterProvenance.costLawG_witness_excluded' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.costLawG_witness_excluded
 -- ActiveGrow: 305-leaf closed pure-S active-register unwinding machine
 -- (exact `384 + 597 * k` checkpoint-to-checkpoint passes and `endless`; trace-level
 -- non-periodicity / first-return minimality is not claimed).
