@@ -485,3 +485,5 @@ import Ski.A6Frontier
 import Ski.A6Close
 import Ski.TwoStoreObstruction
 import Ski.ChurchObstruction
+import Ski.WeakNormBlocks
+import Ski.ActiveScalingObstruction
