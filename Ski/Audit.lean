@@ -20864,3 +20864,12 @@ open Ski.Audit
 
 /-- info: 'ActiveScalingObstruction.unary_chain_successor_only' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ActiveScalingObstruction.unary_chain_successor_only
+
+#audit_clean
+  ActiveScalingObstruction.maxSz ActiveScalingObstruction.wrapperOnlyBlocks
+  ActiveScalingObstruction.activeBlocks ActiveScalingObstruction.blockRigidB
+  ActiveScalingObstruction.uChain
+  WeakNormBlocks.clsNormB WeakNormBlocks.alwaysNormBlocks WeakNormBlocks.mixedBlocks
+  WeakNormBlocks.alwaysNormDecompB WeakNormBlocks.botTerm WeakNormBlocks.nfWit
+  WeakNormBlocks.nonNormWit WeakNormBlocks.isNormalB WeakNormBlocks.isPureSB
+  WeakNormBlocks.mixedWitB WeakNormBlocks.partitionB
