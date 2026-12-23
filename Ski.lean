@@ -480,3 +480,4 @@ import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.FireDecidable
 import Ski.FireUnbounded
+import Ski.PointwiseFixedPoint
