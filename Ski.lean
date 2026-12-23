@@ -482,3 +482,4 @@ import Ski.FireDecidable
 import Ski.FireUnbounded
 import Ski.PointwiseFixedPoint
 import Ski.A6Frontier
+import Ski.A6Close
