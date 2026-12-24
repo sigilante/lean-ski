@@ -667,6 +667,7 @@ import Ski.FireSubgrammar
 import Ski.FireCertComplete
 import Ski.FireTwoState27
 import Ski.FireStep3
+import Ski.Step2Count
 
 /-!
 # The audit manifest — build-enforced
@@ -22529,3 +22530,21 @@ open Ski.Audit
 #audit_clean FireStep3.eval_shY_of_zero FireStep3.eval_orb_zero FireStep3.eval_orb_one
   FireStep3.eval_orb_two FireStep3.shield_not_fires_before_3 FireStep3.shield_first_fire_eq_3
   FireStep3.shield_sPow_first_fire_eq_3
+
+-- Step2Count (2026-12-25): Step2Reload's run with the count in the statements.
+#audit_clean Step2Count.decT_closed Step2Count.passLen_lt Step2Count.dec_step_lit
+  Step2Count.decs_exact Step2Count.zero_reload_exact Step2Count.pass_exact
+  Step2Count.run_exact Step2Count.run_countdown Step2Count.decT_lt
+  Step2Count.decT_lt_passLen Step2Count.pass_len_closed Step2Count.pass_len_lt
+
+/-- info: 'Step2Count.pass_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Count.pass_exact
+
+/-- info: 'Step2Count.run_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Count.run_exact
+
+/-- info: 'Step2Count.run_countdown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Count.run_countdown
+
+/-- info: 'Step2Count.pass_len_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Count.pass_len_lt
