@@ -494,3 +494,4 @@ import Ski.FireNonCollapsing
 import Ski.FireSubgrammar
 import Ski.FireCertComplete
 import Ski.FireTwoState27
+import Ski.FireStep3
