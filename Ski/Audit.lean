@@ -638,6 +638,18 @@ import Ski.StoredMaterial
 import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
+import Ski.SpineOrder
+import Ski.BareAdjacency
+import Ski.Step2Reload
+import Ski.PureSObstructions
+import Ski.RouterCost
+import Ski.VisitorAdjacency
+import Ski.RouterEscape
+import Ski.RouterHead
+import Ski.RouterFirstArg
+import Ski.RouterProvenance
+import Ski.ActiveGrow
+import Ski.ThirdArgObstruction
 import Ski.FireDecidable
 import Ski.FireUnbounded
 import Ski.PointwiseFixedPoint
@@ -20798,6 +20810,695 @@ open Ski.Audit
   LazyHolder.Bad.two
   LazyHolder.Bad.more
 
+-- The ordering law: origins are non-decreasing along the spine (UNIV-ROAD step 2's negative track)
+#audit_clean SpineOrder.NonDec.pw SpineOrder.whnfL_of_none SpineOrder.ro_stepL SpineOrder.Ordered_stepL
+  SpineOrder.argsL_erase SpineOrder.spAux_eq SpineOrder.origins_eq SpineOrder.nd_spAux
+  SpineOrder.NonDec_origins SpineOrder.Pw_origins SpineOrder.erase_stepL SpineOrder.erase_iterL
+  SpineOrder.Ordered_iterL SpineOrder.erase_lift SpineOrder.ro_lift SpineOrder.Ordered_lift
+  SpineOrder.erase_startFrom SpineOrder.erase_startL SpineOrder.Ordered_startFrom SpineOrder.Ordered_startL
+  SpineOrder.iter_le SpineOrder.ordering_law_gen SpineOrder.ordering_law SpineOrder.ordering_law_hd
+  SpineOrder.ordering_law_hd_last SpineOrder.erase_relab SpineOrder.stepL_relab SpineOrder.labels_stepL
+  SpineOrder.labels_iterL SpineOrder.argsT_spine SpineOrder.origins_length SpineOrder.stateL_erase
+  SpineOrder.ordering_law_state
+
+-- The cost law: why the zero branch's visitor never picks the released router (UNIV-ROAD step 2)
+#audit_clean Cost.escape_routes Cost.t3_deposits Cost.cv_spine Necessity.zero_not_after Necessity.router_origins Necessity.alpha_item_first Necessity.le_after Cost.seed_picks
+
+-- The adjacency lemma: no two adjacent spine items are the same bare argument
+-- (UNIV-STEP2-LOG entries 92, 96, 108: the bounded searches those entries report, proved)
+#audit_clean BareAdjacency.stepA_ap BareAdjacency.stepA_redex BareAdjacency.ro_stepA
+  BareAdjacency.Inv.lf BareAdjacency.Inv.atm BareAdjacency.Inv.ap
+  BareAdjacency.Inv_stepA BareAdjacency.Inv_iterA BareAdjacency.argsA_erase
+  BareAdjacency.AdjOk.nil BareAdjacency.AdjOk.one BareAdjacency.AdjOk.cons
+  BareAdjacency.AdjOk.tail BareAdjacency.adjOk_argsA BareAdjacency.AdjOk_items
+  BareAdjacency.liftA_ne_atm BareAdjacency.erase_liftA BareAdjacency.ro_liftA
+  BareAdjacency.Inv_liftA BareAdjacency.Inv_appAtoms BareAdjacency.Inv_startA
+  BareAdjacency.erase_appAtoms BareAdjacency.erase_startA
+  BareAdjacency.Nb.here BareAdjacency.Nb.there BareAdjacency.Nb.of_append
+  BareAdjacency.Nb.mem_left BareAdjacency.Nb.mem_right BareAdjacency.nb_map
+  BareAdjacency.adjOk_nb BareAdjacency.step?_app BareAdjacency.hdAtom_of_hdS
+  BareAdjacency.erase_stepA BareAdjacency.run_states
+  BareAdjacency.no_origin_i_before_atom BareAdjacency.no_adjacent_same_atom
+  BareAdjacency.adjacency_law_hd BareAdjacency.items_are_spine
+  BareAdjacency.kFree_liftA BareAdjacency.kFree_appAtoms BareAdjacency.kFree_startA
+  BareAdjacency.kFree_stepA BareAdjacency.kFree_iterA BareAdjacency.kFree_mem_argsA
+  BareAdjacency.erase_ne_K BareAdjacency.erase_eq_atom BareAdjacency.hdK_of_hdAtom
+  BareAdjacency.no_adjacent_same_arg_spine BareAdjacency.adjacency_lemma
+  BareAdjacency.stepA_relab BareAdjacency.labels_stepA BareAdjacency.labels_iterA
+  BareAdjacency.atomK_shape BareAdjacency.tally_inj BareAdjacency.atomK_inj
+  BareAdjacency.exC_pureS BareAdjacency.ex_hd BareAdjacency.ex_adjacency
+
+/-- info: 'BareAdjacency.Inv_stepA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.Inv_stepA
+
+/-- info: 'BareAdjacency.no_origin_i_before_atom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.no_origin_i_before_atom
+
+/-- info: 'BareAdjacency.no_adjacent_same_atom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.no_adjacent_same_atom
+
+/-- info: 'BareAdjacency.adjacency_law_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.adjacency_law_hd
+
+/-- info: 'BareAdjacency.adjacency_lemma' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.adjacency_lemma
+
+/-- info: 'BareAdjacency.ex_adjacency' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms BareAdjacency.ex_adjacency
+
+-- Independent Step 2 endless data-dependent pure-S reload machine (kiri)
+#audit_clean Step2Reload.c_zero_pure Step2Reload.d_pure Step2Reload.start_pure
+  Step2Reload.mk_wp_rule Step2Reload.c_zero_step Step2Reload.c_zero_rule
+  Step2Reload.hl_wp Step2Reload.vk_wp Step2Reload.rr_wp Step2Reload.nw_wp
+  Step2Reload.tb_new_zv Step2Reload.tb_new_wp Step2Reload.a1_rule
+  Step2Reload.full_pass Step2Reload.k_passes Step2Reload.endless
+
+-- `reload_o` was cited by S49 and sat outside the gate until 2026-12-23, contrary to this project's
+-- rule that every result goes behind `#audit_clean`.  Found by an adversarial review of that paper.
+#audit_clean Step2Reload.reload_o
+
+/-- info: 'Step2Reload.reload_o' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.reload_o
+
+/-- info: 'Step2Reload.c_zero_pure' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Step2Reload.c_zero_pure
+
+/-- info: 'Step2Reload.start_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms Step2Reload.start_pure
+
+/-- info: 'Step2Reload.full_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.full_pass
+
+/-- info: 'Step2Reload.k_passes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.k_passes
+
+/-- info: 'Step2Reload.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Step2Reload.endless
+
+-- Pure-S inert-data obstruction theorems 1, A, B, C, D, E (kiri)
+#audit_clean PureSObstructions.sat_B_preserved_P PureSObstructions.sat_B_preserved
+  PureSObstructions.sat_B_no_bare_arg PureSObstructions.sat_B_no_apply_V
+  PureSObstructions.tag_first_S PureSObstructions.tag_first_SS
+  PureSObstructions.tag_first_unique_a PureSObstructions.tag_first_unique_b
+  PureSObstructions.tag_first_unique PureSObstructions.inert_pair_classification
+  PureSObstructions.no_distinct_inert_pair PureSObstructions.no_two_ignorer_app
+  PureSObstructions.hd_succ_not_atom PureSObstructions.hd_succ_not_one_arg_atom
+  PureSObstructions.hd_succ_two_arg_atom PureSObstructions.three_any_tail_free
+  PureSObstructions.no_two_branch_m2_SS PureSObstructions.no_two_branch_m3
+  PureSObstructions.three_channel_hl_obstruction
+
+/-- info: 'PureSObstructions.sat_B_preserved_P' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.sat_B_preserved_P
+
+/-- info: 'PureSObstructions.tag_first_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.tag_first_unique
+
+/-- info: 'PureSObstructions.inert_pair_classification' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.inert_pair_classification
+
+/-- info: 'PureSObstructions.no_two_ignorer_app' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.no_two_ignorer_app
+
+/-- info: 'PureSObstructions.no_two_branch_m2_SS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.no_two_branch_m2_SS
+
+/-- info: 'PureSObstructions.no_two_branch_m3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.no_two_branch_m3
+
+/-- info: 'PureSObstructions.three_channel_hl_obstruction' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PureSObstructions.three_channel_hl_obstruction
+
+-- No two adjacent copies of a deposited firing packet (the entry-91 escape's own object)
+#audit_clean VisitorAdjacency.IsPre.base VisitorAdjacency.IsPre.step
+  VisitorAdjacency.IsPre.of_ap VisitorAdjacency.szL_pos VisitorAdjacency.IsPre.szL_lt
+  VisitorAdjacency.IsPre.irrefl VisitorAdjacency.IsPre.hdOrigin_eq
+  VisitorAdjacency.Good.lf VisitorAdjacency.Good.ap VisitorAdjacency.Good.ordered
+  VisitorAdjacency.Good_stepL VisitorAdjacency.Good_iterL
+  VisitorAdjacency.AdjOk.nil VisitorAdjacency.AdjOk.one VisitorAdjacency.AdjOk.cons
+  VisitorAdjacency.AdjOk.tail VisitorAdjacency.adjOk_argsL VisitorAdjacency.AdjOk_items
+  VisitorAdjacency.adjOk_nb VisitorAdjacency.nothing_from_P_before_copy
+  VisitorAdjacency.no_adjacent_copies_nb VisitorAdjacency.no_adjacent_copies
+  VisitorAdjacency.adjOk_no_second_copy VisitorAdjacency.adjOk_at_most_one_copy
+  VisitorAdjacency.at_most_one_copy
+  VisitorAdjacency.erase_labP VisitorAdjacency.hdOrigin_lift VisitorAdjacency.hdOrigin_labP
+  VisitorAdjacency.ro_labP_le VisitorAdjacency.ro_labP_pos
+  VisitorAdjacency.Good_lift VisitorAdjacency.Good_labP
+  VisitorAdjacency.erase_startV VisitorAdjacency.Good_startV
+  VisitorAdjacency.items_are_spine VisitorAdjacency.deposit_states
+  VisitorAdjacency.no_two_adjacent_visitors VisitorAdjacency.loop_deposit
+  VisitorAdjacency.visitor_adjacency_spine
+  VisitorAdjacency.ex_state VisitorAdjacency.ex_erase VisitorAdjacency.ex_lemma_applies
+  VisitorAdjacency.ex_hard_not_good
+  VisitorAdjacency.ex_term_sentence_fails
+
+/-- info: 'VisitorAdjacency.Good_stepL' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.Good_stepL
+
+/-- info: 'VisitorAdjacency.nothing_from_P_before_copy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.nothing_from_P_before_copy
+
+/-- info: 'VisitorAdjacency.no_adjacent_copies_nb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.no_adjacent_copies_nb
+
+/-- info: 'VisitorAdjacency.at_most_one_copy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.at_most_one_copy
+
+/-- info: 'VisitorAdjacency.ex_hard_not_good' does not depend on any axioms -/
+#guard_msgs in #print axioms VisitorAdjacency.ex_hard_not_good
+
+/-- info: 'VisitorAdjacency.no_two_adjacent_visitors' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.no_two_adjacent_visitors
+
+/-- info: 'VisitorAdjacency.loop_deposit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.loop_deposit
+
+/-- info: 'VisitorAdjacency.visitor_adjacency_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms VisitorAdjacency.visitor_adjacency_spine
+
+/-- info: 'VisitorAdjacency.ex_term_sentence_fails' depends on axioms: [propext] -/
+#guard_msgs in #print axioms VisitorAdjacency.ex_term_sentence_fails
+
+-- The escape shape is unreachable for a copy of the visitor's own router (and routing does NOT
+-- require the escape shape: `routing_without_escape`)
+#audit_clean RouterEscape.Sub.refl RouterEscape.Sub.left RouterEscape.Sub.right
+  RouterEscape.Sub_appL
+  RouterEscape.W.lf RouterEscape.W.ap RouterEscape.W_sub RouterEscape.W_stepL RouterEscape.W_iterL
+  RouterEscape.parent_of_copy RouterEscape.never_leaf_before_copy
+  RouterEscape.erase_labW RouterEscape.erase_labX RouterEscape.erase_startR
+  RouterEscape.hdOrigin_lift RouterEscape.hdOrigin_labW RouterEscape.hdOrigin_labX
+  RouterEscape.hdOrigin_cell RouterEscape.Q1_not_leaf RouterEscape.off_packet
+  RouterEscape.W_lift RouterEscape.lift_off RouterEscape.W_lift'
+  RouterEscape.W_labW RouterEscape.W_labX RouterEscape.W_startR
+  RouterEscape.startR_run RouterEscape.W_state
+  RouterEscape.copy_under_T3 RouterEscape.copy_parent_erases
+  RouterEscape.no_leaf_before_router RouterEscape.no_escape_state
+  RouterEscape.sl_appL RouterEscape.copy_item_index_one RouterEscape.copy_item_index_one_run
+  RouterEscape.copy_becomes_item
+  RouterEscape.w_pure RouterEscape.nn_w_pure
+  RouterEscape.diagonal_escapes RouterEscape.diagonal_closed_pure
+  RouterEscape.ex_escape_erase RouterEscape.ex_escape_not_W
+  RouterEscape.erase_eq_S RouterEscape.no_escape_term_of_reflection
+  RouterEscape.routing_without_escape RouterEscape.routing_without_escape_pure
+  RouterEscape.appL_app RouterEscape.spine_decomp RouterEscape.item_shape
+  RouterEscape.copy_index_one_items
+  RouterEscape.gap_erases RouterEscape.gap_is_W
+  RouterEscape.spL_acc RouterEscape.spL_app RouterEscape.spL_on
+  RouterEscape.zero_route_no_escape RouterEscape.nec_outside_false
+  RouterEscape.run_never_escapes
+
+/-- info: 'RouterEscape.W_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.W_stepL
+
+/-- info: 'RouterEscape.W_startR' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.W_startR
+
+/-- info: 'RouterEscape.parent_of_copy' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterEscape.parent_of_copy
+
+/-- info: 'RouterEscape.no_escape_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.no_escape_state
+
+/-- info: 'RouterEscape.copy_item_index_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.copy_item_index_one
+
+/-- info: 'RouterEscape.copy_becomes_item' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.copy_becomes_item
+
+/-- info: 'RouterEscape.diagonal_escapes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.diagonal_escapes
+
+/-- info: 'RouterEscape.routing_without_escape' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterEscape.routing_without_escape
+
+/-- info: 'RouterEscape.run_never_escapes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.run_never_escapes
+
+/-- info: 'RouterEscape.nec_outside_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.nec_outside_false
+
+/-- info: 'RouterEscape.copy_index_one_items' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterEscape.copy_index_one_items
+
+/-- info: 'RouterEscape.gap_is_W' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterEscape.gap_is_W
+
+-- The head case of the router obstruction is FALSE: the copy of the visitor's router CAN head a
+-- spine, the router shape `w R ⬝ cv v` is a reachable state, and the run reaches the reader.
+-- (Not a counterexample to `Cost.CostLaw`: `hostI` is not `PureS`, and `Cost.Route`'s `Hd` never
+-- leaves the `S` heads -- `no_hd_two`.)  Plus the two promoted scratch router facts.
+#audit_clean RouterHead.W_head_allowed RouterHead.W_router_shape
+  RouterHead.copy_heads_state RouterHead.copy_heads_sub RouterHead.head_case_false
+  RouterHead.router_shape_reachable RouterHead.still_no_escape_state
+  RouterHead.w_routes RouterHead.reaches_reader
+  RouterHead.hdS_second RouterHead.head_not_S RouterHead.no_hd_two
+  RouterHead.argsT_on RouterHead.Hd_zero RouterHead.Hd_one RouterHead.not_route_hostI
+  RouterHead.zz_reader RouterHead.hh_reader RouterHead.np_second
+
+/-- info: 'RouterHead.copy_heads_state' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.copy_heads_state
+
+/-- info: 'RouterHead.head_case_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.head_case_false
+
+/-- info: 'RouterHead.router_shape_reachable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.router_shape_reachable
+
+/-- info: 'RouterHead.W_router_shape' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterHead.W_router_shape
+
+/-- info: 'RouterHead.still_no_escape_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.still_no_escape_state
+
+/-- info: 'RouterHead.w_routes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.w_routes
+
+/-- info: 'RouterHead.reaches_reader' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.reaches_reader
+
+/-- info: 'RouterHead.no_hd_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.no_hd_two
+
+/-- info: 'RouterHead.not_route_hostI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterHead.not_route_hostI
+
+/-- info: 'RouterHead.zz_reader' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.zz_reader
+
+/-- info: 'RouterHead.np_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterHead.np_second
+
+-- The router's FIRST ARGUMENT.  The lemma itself (`FirstArg`, `FirstArgT`) is NAMED, not proved.
+-- What is proved: the OCCURRENCE form is false for the closed pure-S host `T3 ⬝ S`, which really
+-- does apply the deposit to the loop's visitor (`deposit_on_visitor`, `copy_on_visitor`,
+-- `occurrence_form_false`); the mechanism is the pair's ORDER, the router being handed over as the
+-- first half and a `cv`-term picking the second (`deposit_hands_pair`, `pair_picks_second`,
+-- `bypassed`); and the head form reduces to item 0 alone (`head_prefix_source` with
+-- `spine_transition`), both boundaries being closed (`wcv_not_long_prefix`,
+-- `copy_not_under_bare_S`) while the inductive clause fails -- item 0 does acquire the weaker
+-- prefix `w R`, so the copy heads the state with the visitor NOT first (`copy_heads_host0`,
+-- `visitor_not_first_host0`).
+#audit_clean RouterFirstArg.host0_pure
+  RouterFirstArg.deposit_on_visitor RouterFirstArg.deposit_on_visitor_items
+  RouterFirstArg.copy_on_visitor RouterFirstArg.copy_on_visitor_sub
+  RouterFirstArg.occurrence_form_false RouterFirstArg.still_no_escape_state
+  RouterFirstArg.deposit_hands_pair RouterFirstArg.pair_picks_second RouterFirstArg.bypassed
+  RouterFirstArg.hdPre_refl RouterFirstArg.hdPre_snoc RouterFirstArg.hdPre_of_app
+  RouterFirstArg.hdPre_app RouterFirstArg.hdPre_cons RouterFirstArg.on_eq_S
+  RouterFirstArg.hdPre_S RouterFirstArg.hdPre_on
+  RouterFirstArg.argsT_snoc RouterFirstArg.step_leading RouterFirstArg.spine_transition
+  RouterFirstArg.head_prefix_source RouterFirstArg.wcv_not_long_prefix
+  RouterFirstArg.copy_not_under_bare_S
+  RouterFirstArg.copy_heads_host0 RouterFirstArg.visitor_not_first_host0
+
+/-- info: 'RouterFirstArg.host0_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterFirstArg.host0_pure
+
+/-- info: 'RouterFirstArg.deposit_on_visitor' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.deposit_on_visitor
+
+/-- info: 'RouterFirstArg.copy_on_visitor' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.copy_on_visitor
+
+/-- info: 'RouterFirstArg.occurrence_form_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.occurrence_form_false
+
+/-- info: 'RouterFirstArg.deposit_hands_pair' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.deposit_hands_pair
+
+/-- info: 'RouterFirstArg.pair_picks_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.pair_picks_second
+
+/-- info: 'RouterFirstArg.bypassed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.bypassed
+
+/-- info: 'RouterFirstArg.spine_transition' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.spine_transition
+
+/-- info: 'RouterFirstArg.head_prefix_source' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterFirstArg.head_prefix_source
+
+/-- info: 'RouterFirstArg.wcv_not_long_prefix' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterFirstArg.wcv_not_long_prefix
+
+/-- info: 'RouterFirstArg.copy_not_under_bare_S' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.copy_not_under_bare_S
+
+/-- info: 'RouterFirstArg.copy_heads_host0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.copy_heads_host0
+
+/-- info: 'RouterFirstArg.visitor_not_first_host0' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.visitor_not_first_host0
+
+-- and the reduction stated ON THE RUN: every `S`-headed state with three or more items steps to the
+-- analysed shape (`on_hdLeaf_argsT`, `step_decomp`), so the case analysis applies to the run
+-- (`head_prefix_step`) and leaves exactly two disjuncts for `w R ⬝ cv v` (`wcv_head_step`).
+#audit_clean RouterFirstArg.on_hdLeaf_argsT RouterFirstArg.step_decomp
+  RouterFirstArg.head_prefix_step RouterFirstArg.wcv_head_step
+
+/-- info: 'RouterFirstArg.step_decomp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.step_decomp
+
+/-- info: 'RouterFirstArg.head_prefix_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.head_prefix_step
+
+/-- info: 'RouterFirstArg.wcv_head_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterFirstArg.wcv_head_step
+
+-- and `FirstArgT` is not vacuous: `RouterHead.router_shape_reachable` refutes it for `hostI`.
+#audit_clean RouterFirstArg.not_firstArgT_hostI
+
+/-- info: 'RouterFirstArg.not_firstArgT_hostI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.not_firstArgT_hostI
+
+-- and `FirstArgT` -- the `Term` form, strictly stronger than the copy form `FirstArg` -- is FALSE
+-- for a CLOSED PURE-S host, by RouterEscape's own diagonal at k = 0: `α := w S`, `R := S`,
+-- `v := w S` puts the target shape in the start term.  So the class form of `FirstArgT` is refuted
+-- outright and only the copy form `FirstArg` stays open (Wizard, 2026-12-23).
+#audit_clean RouterFirstArg.not_firstArgT_diag RouterFirstArg.firstArgT_class_false
+
+/-- info: 'RouterFirstArg.not_firstArgT_diag' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.not_firstArgT_diag
+
+/-- info: 'RouterFirstArg.firstArgT_class_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.firstArgT_class_false
+
+-- ### The faithful restatement of the route predicate (2026-12-23, kahuna's ruling)
+-- `Cost.Route` is kept unchanged; `Cost.RouteF` replaces `Hd` with plain `iter` and restricts the
+-- reader and visitor to pairs not built from the host (`Cost.Fresh`).  `costLaw_of_costLawF` shows
+-- the new law is STRONGER, so nothing built on `CostLaw` is lost.  `diag_not_fresh` records that the
+-- diagonal which refuted three statements on this line is excluded by construction, and
+-- `routeF_not_route_hostI` is the case for the change: one host, routing in the intended sense,
+-- accepted by `RouteF` and rejected by `Route`.
+#audit_clean Cost.routeF_of_route Cost.costLaw_of_costLawF Cost.diag_not_fresh
+#audit_clean RouterFirstArg.routeF_hostI RouterFirstArg.routeF_not_route_hostI
+
+/-- info: 'Cost.costLaw_of_costLawF' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cost.costLaw_of_costLawF
+
+/-- info: 'Cost.diag_not_fresh' does not depend on any axioms -/
+#guard_msgs in #print axioms Cost.diag_not_fresh
+
+/-- info: 'RouterFirstArg.routeF_not_route_hostI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterFirstArg.routeF_not_route_hostI
+
+-- ### Provenance: freshness is free, and the third flaw in the law (2026-12-23)
+-- `fresh_of_not_pureS`: a reader and visitor with any K or I in them are fresh for EVERY closed
+-- pure-S host, since PureS admits only S and application and so every subterm of a pure-S term is
+-- pure S.  That makes `Cost.Fresh` free to satisfy -- and `costLawF_of_one_pair` shows the cost:
+-- `¬ Cost.RouteF α` asks for ONE failing pair, so the whole law follows from blocking `(K, K)`.
+-- The 2026-12-23 restatement fixed `Hd` and the diagonal and left the quantifier alone.
+#audit_clean RouterProvenance.pureS_of_sub RouterProvenance.pureS_of_w RouterProvenance.pureS_of_cv
+#audit_clean RouterProvenance.fresh_of_not_pureS RouterProvenance.fresh_K
+#audit_clean RouterProvenance.costLawF_of_one_pair
+
+-- And the universally-quantified repair `CostLawG` is FALSE, in one step, at `α := S ⬝ S` with
+-- `R := S`, `v := K`: the pair is fresh, and `S ⬝ S ⬝ cv (w S) ⬝ cv K` is just S with three
+-- arguments, so it becomes `on (S ⬝ cv K) [cv (w S) ⬝ cv K]` with nothing peeled.  FOURTH statement
+-- on this line killed by a degenerate instantiation.  Non-occurrence is not opacity.
+#audit_clean RouterProvenance.not_sub_wS RouterProvenance.not_sub_cvK RouterProvenance.fresh_SS
+#audit_clean RouterProvenance.ss_reaches RouterProvenance.costLawG_false
+
+-- `CostLawH` quantifies over NON-PURE pairs instead, which by `fresh_of_not_pureS` strengthens
+-- `Cost.Fresh` and excludes the bare-S reader that killed `CostLawG`.
+#audit_clean RouterProvenance.costLawF_of_costLawH RouterProvenance.costLaw_of_costLawH
+
+/-- info: 'RouterProvenance.fresh_of_not_pureS' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.fresh_of_not_pureS
+
+/-- info: 'RouterProvenance.costLawG_false' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLawG_false
+
+/-- info: 'RouterProvenance.costLaw_of_costLawH' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLaw_of_costLawH
+
+-- And the Term-level provenance invariant does NOT get off the ground, for a structural reason.
+-- `Guarded R v t` ("every non-pure subterm descends from the packet") IS preserved -- `guarded_app`
+-- is the whole step induction -- but the START fails it: an arbitrary non-pure R has non-pure proper
+-- subterms of its own, guarded by nothing (`guarded_fails_at_start`, R := S ⬝ K).  It holds exactly
+-- when R has no proper non-pure subterm, i.e. R is the bare K or I (`guarded_K`) -- and there the
+-- statement stops being about routers.  Opacity wants the reader atomic; faithfulness wants it to be
+-- a reader; Term has no atoms.  That is the common cause of all four failed statements on this line,
+-- and it says the classification must be carried in the LABELLED calculus, where `lift o` already
+-- tags each leaf with its origin.
+#audit_clean RouterProvenance.sub_app_inv RouterProvenance.guarded_pureS RouterProvenance.guarded_app
+#audit_clean RouterProvenance.guarded_fails_at_start RouterProvenance.guarded_K
+
+/-- info: 'RouterProvenance.guarded_app' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.guarded_app
+
+/-- info: 'RouterProvenance.guarded_fails_at_start' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.guarded_fails_at_start
+
+-- ### The labelled provenance engine, which DOES start (2026-12-23)
+-- Labels ride on leaves instead of being inferred from shape, so "descends from the packet" needs no
+-- atom and no non-occurrence hypothesis.  `origIn_stepL` is the engine (stepL never invents an
+-- origin; every clause only rearranges existing subterms), `origIn_startR4` is the start case that
+-- `guarded_fails_at_start` shows is unreachable at the Term level, and `erase_startR4` is the join
+-- back to Term, written before anything rests on it.  `labW4` gives R the fresh origin 4;
+-- `RouterEscape.labW` puts R at 1, the wrapper's own origin, so it cannot trace the reader.
+#audit_clean RouterProvenance.origIn_mono RouterProvenance.origIn_lift RouterProvenance.origIn_disjoint
+#audit_clean RouterProvenance.origIn_stepL RouterProvenance.origIn_iterL
+#audit_clean RouterProvenance.erase_startR4 RouterProvenance.origIn_startR4
+#audit_clean RouterProvenance.run_origins RouterProvenance.host_origin RouterProvenance.reader_origin
+#audit_clean RouterProvenance.origIn_sub RouterProvenance.host_cannot_forge_reader
+#audit_clean RouterProvenance.host_ne_reader
+
+/-- info: 'RouterProvenance.origIn_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.origIn_stepL
+
+/-- info: 'RouterProvenance.erase_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.erase_startR4
+
+/-- info: 'RouterProvenance.host_cannot_forge_reader' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.host_cannot_forge_reader
+
+-- ### The peeling event and its base case (2026-12-23)
+-- The event the classification enumerates is reader material applied to NON-reader material: a node
+-- A ⬝ B with every leaf of A at origin 4 and some leaf of B elsewhere.  `NoApp4` is its absence, and
+-- `noApp4_startR4` is the base case -- the START PEELS NOTHING, because R occurs there only as the
+-- ARGUMENT of S ⬝ S ⬝ R, inside each copy of zz R, and never in function position.  So the run's
+-- first violation is created by a step, and that step is the peeling.
+#audit_clean RouterProvenance.not_origIn4_lf RouterProvenance.not_origIn4_lift
+#audit_clean RouterProvenance.not_origIn4_ap RouterProvenance.noApp4_ap_of_not4
+#audit_clean RouterProvenance.noApp4_ap_of_both RouterProvenance.noApp4_lift
+#audit_clean RouterProvenance.noApp4_labZZ4 RouterProvenance.noApp4_labHH4
+#audit_clean RouterProvenance.noApp4_labW4 RouterProvenance.noApp4_labX4
+#audit_clean RouterProvenance.noApp4_startR4
+
+/-- info: 'RouterProvenance.noApp4_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.noApp4_startR4
+
+/-- info: 'RouterProvenance.not_origIn4_lift' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.not_origIn4_lift
+
+-- ### Which clause peels: only S, and only one way (2026-12-23)
+-- stepL has three firing clauses and the two that DISCARD cannot peel: the I-clause returns the
+-- argument and the K-clause a subterm of the function, both already free of peelings.  Only the
+-- S-clause builds new nodes, and `peel_from_S` says a peeling built there is reader material from the
+-- y- or z-slot meeting the argument.  `S ⬝ S ⬝ R ⬝ A →¹ S ⬝ A ⬝ (R ⬝ A)` is that event with R in the
+-- z-slot -- zz R's own redex, one of INTERFACES.md's four shapes (zz R ⬝ A, 8 steps).  All three names
+-- are axiom-FREE; `decOrigIn4` keeps the case splits out of Classical.choice.
+#audit_clean RouterProvenance.noApp4_of_I RouterProvenance.noApp4_of_K RouterProvenance.peel_from_S
+
+/-- info: 'RouterProvenance.peel_from_S' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.peel_from_S
+
+-- ### The classification over a run (2026-12-23)
+-- `node_peels`/`target_peels`: the target node has reader material on the left and the loop's visitor
+-- (origin 2) on the right, so reaching the reader applied to the visitor IS a peeling, and NoApp4 is
+-- hereditary.  `first_peel`: a run that ends peeled has a FIRST peeling step (decNoApp4 keeps the
+-- minimality argument out of Classical.choice).  `reader_forces_peel` assembles base case, bridge and
+-- minimality: reaching `R ⬝ cv v` forces a STRICTLY EARLIER step that first exposes the reader, and
+-- `peel_from_S` says that step fires an S-redex with reader material in its y- or z-slot.
+-- WHAT IT DOES NOT DO: name WHICH of INTERFACES.md's four shapes.  It localises the peeling to one
+-- step and one clause; enumerating how R arrives in a y- or z-slot is still open.
+#audit_clean RouterProvenance.noApp4_sub RouterProvenance.node_peels RouterProvenance.target_peels
+#audit_clean RouterProvenance.start_lacks_target RouterProvenance.first_peel
+#audit_clean RouterProvenance.reader_forces_peel
+
+/-- info: 'RouterProvenance.node_peels' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.node_peels
+
+/-- info: 'RouterProvenance.reader_forces_peel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.reader_forces_peel
+
+-- ### Naming the z-slot case: it is zz R's own redex (2026-12-23)
+-- `peel_from_S` leaves two slots open; this pins the z-slot one to a NAMED shape, the first of the
+-- four pinned down rather than listed.  In the start R occurs only as the z-slot of S ⬝ S ⬝ R inside
+-- each copy of zz R.  `zz_peels` fires that redex, `zz_peels_to_target` shows that against the loop's
+-- visitor it produces the goal's target node verbatim, and `erase_zz_inner` is the join: the redex
+-- erases to S ⬝ S ⬝ R ⬝ A, the body of Cost.zz R -- INTERFACES.md's 8-step shape.  So the z-slot case
+-- is that shape and not some fifth thing.  The y-slot case is still open.
+#audit_clean RouterProvenance.labZZ4_eq RouterProvenance.zz_peels RouterProvenance.zz_peels_to_target
+#audit_clean RouterProvenance.zz_reduct_peels RouterProvenance.erase_zz_inner RouterProvenance.zz_body
+
+/-- info: 'RouterProvenance.zz_peels_to_target' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.zz_peels_to_target
+
+/-- info: 'RouterProvenance.zz_reduct_peels' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.zz_reduct_peels
+
+-- ### The leaf-application invariant, start case (2026-12-23)
+-- §14's y-slot argument needs one more predicate: no node applies a NON-READER LEAF to reader
+-- material, which is the node `.ap (.lf .cS o) (lift 4 R)` that the y-slot redex requires.
+-- `noLeafApp4_startR4` shows the start has none, and `start_clean` is the full base case.
+-- The qualification "non-reader" is load-bearing: inside `lift 4 R` itself a leaf IS applied to
+-- reader material whenever R is an application (R = S ⬝ S gives `.ap (.lf .cS 4) (.lf .cS 4)`), and
+-- the origin on the leaf is what tells those apart.  PRESERVATION IS NOT PROVED: it needs the reader
+-- never to be a bare spine item, for which the spine machinery is not built here.
+#audit_clean RouterProvenance.noLeafApp4_ap_of_ap RouterProvenance.noLeafApp4_ap_of_not4
+#audit_clean RouterProvenance.noLeafApp4_lift RouterProvenance.noLeafApp4_zz_inner
+#audit_clean RouterProvenance.noLeafApp4_labZZ4 RouterProvenance.noLeafApp4_labHH4
+#audit_clean RouterProvenance.noLeafApp4_labW4 RouterProvenance.noLeafApp4_labX4
+#audit_clean RouterProvenance.noLeafApp4_startR4 RouterProvenance.start_clean
+#audit_clean RouterProvenance.not_origIn4_labZZ4 RouterProvenance.not_origIn4_labHH4
+#audit_clean RouterProvenance.not_origIn4_labW4 RouterProvenance.not_origIn4_labX4
+
+/-- info: 'RouterProvenance.noLeafApp4_startR4' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.noLeafApp4_startR4
+
+-- ### The y-slot is excluded; the peeling is the z-slot case (2026-12-23)
+-- `no_y_slot`: the y-slot redex contains the node `.ap (.lf .cS o) y` with y reader material, which is
+-- exactly what NoLeafApp4 forbids -- so no spine indices are needed for the conditional form.
+-- `peel_is_z_slot`: given BOTH invariants at the peeling state, peel_from_S's disjunction collapses to
+-- ONE case, reader material in the z-slot with a non-reader argument -- the shape S ⬝ y ⬝ R ⬝ A, which
+-- §13 identifies as zz R's redex.  The head leaf's own origin needs no hypothesis: if it were 4 the
+-- whole redex is reader material and nothing it builds is a peeling.  Both AXIOM-FREE.
+-- WHAT IS STILL CONDITIONAL: NoLeafApp4 is proved only at the START, not preserved.
+#audit_clean RouterProvenance.no_y_slot RouterProvenance.peel_is_z_slot
+
+/-- info: 'RouterProvenance.peel_is_z_slot' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.peel_is_z_slot
+
+-- ### Wrapped: the invariant that IS preserved, and the unconditional classification (2026-12-23)
+-- Preservation of NoLeafApp4 alone is FALSE (a reduct can be a non-reader leaf: `.ap (.lf .cI 1)
+-- (.lf .cS 1)` reduces to `.lf .cS 1`).  `Wrapped` is the fix: reader material appears as an argument
+-- only under zzPrefix = S ⬝ S, or inside the reader itself.  All three alternatives are load-bearing;
+-- the third covers nodes INTERNAL to the reader, since `lift 4 (S ⬝ S)` applies a leaf to reader
+-- material.  Preservation turns on one syntactic fact: a saturated S-redex's function is
+-- `.ap (.ap (.lf .cS o) y) z`, structurally NOT zzPrefix, and in the recursive case f reduces while
+-- zzPrefix does not (`stepL_zzPrefix`).
+-- `run_noLeafApp4` then discharges §16's hypothesis at EVERY state, making `peel_z_slot_of_run`
+-- unconditional in α, R, v and j.  CAVEAT, recorded in the docstring: it covers a peeling that fires
+-- the redex AT THE HEAD; a peeling created deeper in the head spine is not excluded.
+#audit_clean RouterProvenance.stepL_zzPrefix RouterProvenance.zz_inner_eq
+#audit_clean RouterProvenance.wrapped_stepL RouterProvenance.wrapped_iterL
+#audit_clean RouterProvenance.noLeafApp4_of_wrapped RouterProvenance.wrapped_lift
+#audit_clean RouterProvenance.wrapped_zz_inner RouterProvenance.wrapped_labZZ4
+#audit_clean RouterProvenance.wrapped_labHH4 RouterProvenance.wrapped_labW4
+#audit_clean RouterProvenance.wrapped_labX4 RouterProvenance.wrapped_startR4
+#audit_clean RouterProvenance.run_noLeafApp4 RouterProvenance.reader_forces_clean_peel
+#audit_clean RouterProvenance.peel_z_slot_of_run
+
+/-- info: 'RouterProvenance.wrapped_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.wrapped_stepL
+
+/-- info: 'RouterProvenance.peel_z_slot_of_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms RouterProvenance.peel_z_slot_of_run
+
+-- ### A step cannot manufacture reader material (2026-12-23)
+-- The NAIVE form is false: R = K ⬝ S makes `lift 4 R` equal `.ap (.lf .cK 4) (.lf .cS 4)`, so
+-- `.ap (lift 4 R) (.lf .cS 0)` steps to `.lf .cS 4` -- non-reader material becoming reader material.
+-- But that state is ITSELF a peeling, so under BOTH invariants the case cannot arise, which is why
+-- `not_origIn4_stepL` takes NoApp4 and NoLeafApp4.  `recursive_clause_no_top_peel` is the consequence
+-- that was missing: the recursive clause of stepL cannot create a peeling at the TOP node, so a
+-- peeling must come from an S-redex.
+#audit_clean RouterProvenance.not_origIn4_stepL RouterProvenance.recursive_clause_no_top_peel
+
+/-- info: 'RouterProvenance.not_origIn4_stepL' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.not_origIn4_stepL
+
+-- ### Three declarations that were outside the gate (2026-12-23)
+-- `costLawF_of_costLawG` is cited in RouterProvenance's own header as what places CostLawG above the
+-- other two forms, and it sat in no #audit_clean block -- the same defect as `reload_o` above, in a
+-- module of mine, on the branch where I fixed `reload_o`.  Found by a Wizard audit of PR 192.
+#audit_clean RouterProvenance.costLawF_of_costLawG RouterProvenance.costLaw_of_costLawG
+#audit_clean RouterProvenance.costLawG_witness_excluded
+#audit_clean RouterProvenance.origIn_lf RouterProvenance.origIn_ap
+
+/-- info: 'RouterProvenance.costLawF_of_costLawG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms RouterProvenance.costLawF_of_costLawG
+
+/-- info: 'RouterProvenance.costLawG_witness_excluded' does not depend on any axioms -/
+#guard_msgs in #print axioms RouterProvenance.costLawG_witness_excluded
+-- ActiveGrow: 305-leaf closed pure-S active-register unwinding machine
+-- (exact `384 + 597 * k` checkpoint-to-checkpoint passes and `endless`; trace-level
+-- non-periodicity / first-return minimality is not claimed).
+#audit_clean ActiveGrow.d0_pure ActiveGrow.a_push_pure ActiveGrow.start_pure ActiveGrow.start_size
+  ActiveGrow.tb_direct_wp ActiveGrow.tb_direct_zv_hl ActiveGrow.a_push_rule
+  ActiveGrow.activeReg_o0 ActiveGrow.grow_pass ActiveGrow.k_grow_passes
+  ActiveGrow.unbounded_pass_growth ActiveGrow.endless
+
+/-- info: 'ActiveGrow.start_pure' does not depend on any axioms -/
+#guard_msgs in #print axioms ActiveGrow.start_pure
+
+/-- info: 'ActiveGrow.start_size' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ActiveGrow.start_size
+
+/-- info: 'ActiveGrow.grow_pass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.grow_pass
+
+/-- info: 'ActiveGrow.k_grow_passes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.k_grow_passes
+
+/-- info: 'ActiveGrow.unbounded_pass_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.unbounded_pass_growth
+
+/-- info: 'ActiveGrow.endless' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveGrow.endless
+
+-- ThirdArgObstruction (Theorem F, W-INTRINSIC): exact tower classification
+-- (`Hd n (P ⬝ a ⬝ b) (S ⬝ X ⬝ Y) → P = T n`), no 3rd-arg picker in pure S
+-- (`¬ Hd n (P ⬝ a ⬝ b ⬝ c) (on c l)`), bare-3rd-arg-only under any atom `h`
+-- (`args h = []`, `hasI M = true`, `PureS P`, `hdK a`, `hdK b`, `hasI a = false`,
+-- `hasI b = false` → `M = c`), and no `B`/`C` combinators on inert args.
+#audit_clean ThirdArgObstruction.lastTwoKI_step ThirdArgObstruction.step?_eq_S_pair
+  ThirdArgObstruction.step?_eq_T_pair ThirdArgObstruction.exact_tower_general
+  ThirdArgObstruction.exact_tower_of_two_inert ThirdArgObstruction.T_pair_eval
+  ThirdArgObstruction.split_before_c ThirdArgObstruction.split_P_a_b_c
+  ThirdArgObstruction.no_third_arg_picker ThirdArgObstruction.atom_head_bare_third
+  ThirdArgObstruction.second_arg_bare_third ThirdArgObstruction.no_second_arg_transformed_third
+  ThirdArgObstruction.no_B_combinator ThirdArgObstruction.no_C_combinator
+
+/-- info: 'ThirdArgObstruction.exact_tower_of_two_inert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.exact_tower_of_two_inert
+
+/-- info: 'ThirdArgObstruction.no_third_arg_picker' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_third_arg_picker
+
+/-- info: 'ThirdArgObstruction.atom_head_bare_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.atom_head_bare_third
+
+/-- info: 'ThirdArgObstruction.second_arg_bare_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.second_arg_bare_third
+
+/-- info: 'ThirdArgObstruction.no_second_arg_transformed_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_second_arg_transformed_third
+
+/-- info: 'ThirdArgObstruction.no_B_combinator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_B_combinator
+
+/-- info: 'ThirdArgObstruction.no_C_combinator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ThirdArgObstruction.no_C_combinator
+
+#audit_clean
+  ActiveGrow.D0 ActiveGrow.tb_direct ActiveGrow.A_push ActiveGrow.o0 ActiveGrow.start
+  ActiveGrow.ActiveReg ActiveGrow.passDur ActiveGrow.totalSteps
+  ThirdArgObstruction.T ThirdArgObstruction.hd ThirdArgObstruction.args
+  ThirdArgObstruction.hasK ThirdArgObstruction.hasI ThirdArgObstruction.hdI
+  ThirdArgObstruction.hasKI ThirdArgObstruction.ListLastTwoKI ThirdArgObstruction.LastTwoKI
+  ThirdArgObstruction.on_nil ThirdArgObstruction.on_cons ThirdArgObstruction.on_append
+  ThirdArgObstruction.on_hd_args ThirdArgObstruction.hd_not_app ThirdArgObstruction.hd_on
+  ThirdArgObstruction.args_on ThirdArgObstruction.hasKI_app ThirdArgObstruction.hasKI_T
+  ThirdArgObstruction.hd_of_pureS ThirdArgObstruction.hasI_of_pureS
+  ThirdArgObstruction.hasKI_of_hdK ThirdArgObstruction.hd_of_hdK
+  ThirdArgObstruction.hd_of_hdI ThirdArgObstruction.hasI_of_hdI
+  ThirdArgObstruction.ne_app_right ThirdArgObstruction.hdS_iff_hd_eq_S
+  ThirdArgObstruction.hd_stuck_eq ThirdArgObstruction.hd_det
+  ThirdArgObstruction.step?_on_S ThirdArgObstruction.step?_inv
+  ThirdArgObstruction.hasI_on ThirdArgObstruction.hasI_step ThirdArgObstruction.hasI_hd
+  ThirdArgObstruction.hasI_of_mem_args ThirdArgObstruction.listLastTwoKI_append
+  ThirdArgObstruction.listLastTwoKI_step ThirdArgObstruction.lastTwoKI_app2
 #audit_clean
   FireDecidable.Cert
   FireDecidable.certBody
