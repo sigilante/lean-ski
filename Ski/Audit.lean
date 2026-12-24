@@ -654,6 +654,7 @@ import Ski.FireNonCollapsing
 import Ski.FireSubgrammar
 import Ski.FireCertComplete
 import Ski.FireTwoState27
+import Ski.FireStep3
 
 /-!
 # The audit manifest — build-enforced
@@ -21800,3 +21801,30 @@ open Ski.Audit
 
 /-- info: 'FireTwoState27.shield_parity_fire_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireTwoState27.shield_parity_fire_iff
+
+/-! ### `Ski.FireStep3`: first-firing minimality for the `Aperiodic3` shield -/
+
+/-- info: 'FireStep3.eval_shY_of_zero' does not depend on any axioms -/
+#guard_msgs in #print axioms FireStep3.eval_shY_of_zero
+
+/-- info: 'FireStep3.eval_orb_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireStep3.eval_orb_zero
+
+/-- info: 'FireStep3.eval_orb_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireStep3.eval_orb_one
+
+/-- info: 'FireStep3.eval_orb_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.eval_orb_two
+
+/-- info: 'FireStep3.shield_not_fires_before_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.shield_not_fires_before_3
+
+/-- info: 'FireStep3.shield_first_fire_eq_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.shield_first_fire_eq_3
+
+/-- info: 'FireStep3.shield_sPow_first_fire_eq_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.shield_sPow_first_fire_eq_3
+
+#audit_clean FireStep3.eval_shY_of_zero FireStep3.eval_orb_zero FireStep3.eval_orb_one
+  FireStep3.eval_orb_two FireStep3.shield_not_fires_before_3 FireStep3.shield_first_fire_eq_3
+  FireStep3.shield_sPow_first_fire_eq_3
