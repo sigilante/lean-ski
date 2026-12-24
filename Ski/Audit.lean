@@ -631,6 +631,11 @@ import Ski.TrapModelAll
 import Ski.RFed
 import Ski.ConstClock
 import Ski.RTail
+import Ski.B1Spec
+import Ski.LayerShape
+import Ski.TowerFreeze
+import Ski.StoredMaterial
+import Ski.NoSelfRebuild
 import Ski.LoopContract
 import Ski.LazyHolder
 import Ski.SpineOrder
@@ -645,6 +650,23 @@ import Ski.RouterFirstArg
 import Ski.RouterProvenance
 import Ski.ActiveGrow
 import Ski.ThirdArgObstruction
+import Ski.FireDecidable
+import Ski.FireUnbounded
+import Ski.PointwiseFixedPoint
+import Ski.A6Frontier
+import Ski.A6Close
+import Ski.TwoStoreObstruction
+import Ski.ChurchObstruction
+import Ski.WeakNormBlocks
+import Ski.ActiveScalingObstruction
+import Ski.FireTwoState
+import Ski.FireTwoStateComplete
+import Ski.FireGlobal
+import Ski.FireNonCollapsing
+import Ski.FireSubgrammar
+import Ski.FireCertComplete
+import Ski.FireTwoState27
+import Ski.FireStep3
 
 /-!
 # The audit manifest — build-enforced
@@ -20507,6 +20529,158 @@ open Ski.Audit
 /-- info: 'NoLetter.ord_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms NoLetter.ord_start
 
+-- B1Spec (2026-12-21): interface of a genuinely coupled, doubling certificate (blueprint B1); no instance built
+#audit_clean
+  B1Spec.B1
+  B1Spec.ph_all
+  B1Spec.genuine
+  B1Spec.not_degree1
+  B1Spec.visible
+  B1Spec.not_conserve
+
+/-- info: 'B1Spec.genuine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms B1Spec.genuine
+
+/-- info: 'B1Spec.not_degree1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms B1Spec.not_degree1
+
+-- LayerShape (2026-12-21): law P (no closed argument behind a function part holding the marked variable) is kept by head runs; written one-hole layers are right-spine
+#audit_clean
+  LayerShape.hI
+  LayerShape.hI_app
+  LayerShape.noI_of_closed
+  LayerShape.P
+  LayerShape.hI_on_mono
+  LayerShape.p_step
+  LayerShape.p_hd
+  LayerShape.OneHole
+  LayerShape.RightSpine
+  LayerShape.oneHole_hI
+  LayerShape.p_sub
+  LayerShape.right_spine
+  LayerShape.layer_right_spine
+
+/-- info: 'LayerShape.p_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LayerShape.p_hd
+
+/-- info: 'LayerShape.layer_right_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LayerShape.layer_right_spine
+
+-- TowerFreeze (2026-12-21): behind a non-tower guard the marked argument is never consumed; blueprint B1.1 block impossible
+#audit_clean
+  TowerFreeze.tower
+  TowerFreeze.IsTower
+  TowerFreeze.Anch
+  TowerFreeze.anch_not_tower
+  TowerFreeze.NoI
+  TowerFreeze.Inv
+  TowerFreeze.hI_args
+  TowerFreeze.args_xsg
+  TowerFreeze.tower_of_args
+  TowerFreeze.tower_of_args1
+  TowerFreeze.inv_step
+  TowerFreeze.freeze
+  TowerFreeze.M
+  TowerFreeze.A11
+  TowerFreeze.a11_no_tower
+  TowerFreeze.b11_freeze
+  TowerFreeze.no_b11
+  TowerFreeze.b11_router
+  TowerFreeze.no_b11_from_start
+  TowerFreeze.no_b11_all
+
+/-- info: 'TowerFreeze.freeze' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.freeze
+
+/-- info: 'TowerFreeze.no_b11_from_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.no_b11_from_start
+
+/-- info: 'TowerFreeze.no_b11_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TowerFreeze.no_b11_all
+
+-- StoredMaterial (2026-12-21): closed material behind variables is built from the stored item; blueprint B1.2 dies
+#audit_clean
+  StoredMaterial.VT
+  StoredMaterial.IV
+  StoredMaterial.hK
+  StoredMaterial.J
+  StoredMaterial.tb_app
+  StoredMaterial.hK_app
+  StoredMaterial.on_mono
+  StoredMaterial.acbc_S
+  StoredMaterial.hK_le_tb
+  StoredMaterial.iv_step
+  StoredMaterial.j_step
+  StoredMaterial.ivj_hd
+  StoredMaterial.no_b12
+  StoredMaterial.closed_node
+  StoredMaterial.closed_arg
+  StoredMaterial.start_iv_j
+  StoredMaterial.not_vt_b12
+  StoredMaterial.no_b12_start
+  StoredMaterial.j_step_or_break
+  StoredMaterial.must_break
+  StoredMaterial.target_not_j
+  StoredMaterial.break_from_start
+
+/-- info: 'StoredMaterial.ivj_hd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.ivj_hd
+
+/-- info: 'StoredMaterial.no_b12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.no_b12
+
+/-- info: 'StoredMaterial.no_b12_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.no_b12_start
+
+/-- info: 'StoredMaterial.must_break' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms StoredMaterial.must_break
+-- NoSelfRebuild (2026-12-20): S46 Question 7 answered NO from S34's descent invariant (NoQuine.run) and Waldmann
+#audit_clean
+  NoSelfRebuild.occ_of_sub
+  NoSelfRebuild.occ_eq_of_sz
+  NoSelfRebuild.only_self
+  NoSelfRebuild.Opaque
+  NoSelfRebuild.inert_ok
+  NoSelfRebuild.start_ok
+  NoSelfRebuild.only_self_on
+  NoSelfRebuild.pure_fm
+  NoSelfRebuild.pure_mu
+  NoSelfRebuild.pure_ba
+  NoSelfRebuild.pure_mus
+  NoSelfRebuild.pure_cb
+  NoSelfRebuild.occ_ba
+  NoSelfRebuild.occ_mu
+  NoSelfRebuild.occ_mus
+  NoSelfRebuild.occ_cb
+  NoSelfRebuild.store_big
+  NoSelfRebuild.no_self_rebuilder
+  NoSelfRebuild.no_self_rebuilder_on
+  NoSelfRebuild.no_fix
+  NoSelfRebuild.sz_mem_on
+  NoSelfRebuild.on_split
+  NoSelfRebuild.not_occ_inert
+  NoSelfRebuild.gone_one
+  NoSelfRebuild.keep
+  NoSelfRebuild.gone
+  NoSelfRebuild.no_return
+
+/-- info: 'NoSelfRebuild.only_self' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.only_self
+
+/-- info: 'NoSelfRebuild.no_self_rebuilder' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_self_rebuilder
+
+/-- info: 'NoSelfRebuild.no_self_rebuilder_on' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_self_rebuilder_on
+
+/-- info: 'NoSelfRebuild.no_fix' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_fix
+
+/-- info: 'NoSelfRebuild.gone' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.gone
+
+/-- info: 'NoSelfRebuild.no_return' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms NoSelfRebuild.no_return
 -- LoopContract (UNIV-ROAD step 1): the reload loop up to behaviour, by sufficient contracts. PairC, StoreC (exposes u by a predicate), HoldC, the weaker HoldB / HoldW, WriteC (a program writes a holder; asked at one u and R; the letter fm y is one). Closure: rh q t H for any HoldW holder, nw a case. reload_of_holdB: 122 + 5k + 2i steps. HoldC, HoldB not necessary (reload_other, other_not_holdB, for all step counts); ss_hold: a holder other than hl. visit, zero, round; pass names the reloaded store. round_lq, zero_lq, pass_lq: the statements of ReloadBase.round, ReloadBase.zero, ReloadRun.pass. two_passes: pass twice on literal stores. endless_of_chain: conditional, no instance known.
 #audit_clean
   LoopContract.Go
@@ -21325,3 +21499,1033 @@ open Ski.Audit
   ThirdArgObstruction.hasI_on ThirdArgObstruction.hasI_step ThirdArgObstruction.hasI_hd
   ThirdArgObstruction.hasI_of_mem_args ThirdArgObstruction.listLastTwoKI_append
   ThirdArgObstruction.listLastTwoKI_step ThirdArgObstruction.lastTwoKI_app2
+#audit_clean
+  FireDecidable.Cert
+  FireDecidable.certBody
+  FireDecidable.certStep
+  FireDecidable.certT
+  FireDecidable.certT_unroll
+  FireDecidable.certT_case
+  FireDecidable.certT_loop
+  FireDecidable.certT_halt
+  FireDecidable.certT_next
+  FireDecidable.certT_complete
+  FireDecidable.cert_sound
+  FireDecidable.cert_semidec
+  FireDecidable.hdS_of_pureS
+  FireDecidable.step?_of_step
+  FireDecidable.step?_none_of_hnf
+  FireDecidable.step_of_step?_some
+  FireDecidable.nxt_of_hnf
+  FireDecidable.orb_add
+  FireDecidable.orb_const_of_hnf
+  FireDecidable.steps_to_hd
+  FireDecidable.hd_to_steps
+  FireDecidable.orb_to_steps
+  FireDecidable.orb_pure
+  FireDecidable.IsSModel
+  FireDecidable.eval_step_smodel
+  FireDecidable.eval_steps_smodel
+  FireDecidable.fire_smodel_iff_init
+  FireDecidable.pureSAut
+  FireDecidable.pureSAut_eval_app
+  FireDecidable.pureSAut_iff
+  FireDecidable.no_package_of_smodel
+  FireDecidable.fire_bounded_of_hnf
+  FireDecidable.pureHnfAut
+  FireDecidable.pureHnfAut_eval_app
+  FireDecidable.pureHnfAut_spec
+  FireDecidable.pureHnfAut_iff
+  FireDecidable.witnesses_needs_bot_eternal
+  FireDecidable.cut_apps_indep
+  FireDecidable.pure_args_of_apps
+  FireDecidable.steps_bot_apps
+  FireDecidable.reach_bot_depth
+  FireDecidable.cut_eventually_const
+  FireDecidable.fire_bounded_of_depth_obs
+  FireDecidable.prodIdx
+  FireDecidable.fstIdx
+  FireDecidable.sndIdx
+  FireDecidable.fstIdx_prod
+  FireDecidable.sndIdx_prod
+  FireDecidable.orAut
+  FireDecidable.orAut_eval
+  FireDecidable.orAut_obs
+  FireDecidable.botDepthAut
+  FireDecidable.botDepthAut_eval_app
+  FireDecidable.botDepthAut_eval_app_err_left
+  FireDecidable.botDepthAut_eval_app_err_right
+  FireDecidable.botDepthAut_eval_app_36_pos
+  FireDecidable.botDepthAut_eval_app_36_zero
+  FireDecidable.botDepthAut_eval_app_ge38_inc
+  FireDecidable.botDepthAut_eval_app_ge38_cap
+  FireDecidable.botDepthAut_eval_app_lt38
+  FireDecidable.botDepthAut_spec
+  FireDecidable.botDepthAut_sound
+  FireDecidable.botDepthAut_complete
+  FireDecidable.stopAut
+  FireDecidable.no_package_of_depth_obs
+
+/-- info: 'FireDecidable.cert_semidec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.cert_semidec
+
+/-- info: 'FireDecidable.fire_smodel_iff_init' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_smodel_iff_init
+
+/-- info: 'FireDecidable.no_package_of_smodel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.no_package_of_smodel
+
+/-- info: 'FireDecidable.fire_bounded_of_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_bounded_of_hnf
+
+/-- info: 'FireDecidable.witnesses_needs_bot_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.witnesses_needs_bot_eternal
+
+/-- info: 'FireDecidable.cut_eventually_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.cut_eventually_const
+
+/-- info: 'FireDecidable.fire_bounded_of_depth_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.fire_bounded_of_depth_obs
+
+/-- info: 'FireDecidable.no_package_of_depth_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireDecidable.no_package_of_depth_obs
+
+#audit_clean
+  FireUnbounded.allFin
+  FireUnbounded.allFin_eq_true
+  FireUnbounded.encFn
+  FireUnbounded.decFn
+  FireUnbounded.decFn_encFn
+  FireUnbounded.actL
+  FireUnbounded.actL_nil
+  FireUnbounded.actL_snoc
+  FireUnbounded.eval_apps
+  FireUnbounded.OutConst
+  FireUnbounded.outConst_comp
+  FireUnbounded.aut_N_pos
+  FireUnbounded.colN
+  FireUnbounded.colN_pos
+  FireUnbounded.colSink
+  FireUnbounded.colBelow
+  FireUnbounded.colBot
+  FireUnbounded.colFold
+  FireUnbounded.colEval
+  FireUnbounded.colPhi
+  FireUnbounded.colBelow_ne_zero
+  FireUnbounded.colBelow_lt
+  FireUnbounded.colFold_below
+  FireUnbounded.colEval_below
+  FireUnbounded.colBot_ge
+  FireUnbounded.colBot_ne_zero
+  FireUnbounded.colBot_not_lt
+  FireUnbounded.colFold_bot
+  FireUnbounded.colEval_bot
+  FireUnbounded.colPhi_bot
+  FireUnbounded.isOutConstB
+  FireUnbounded.isOutConstB_eq_true
+  FireUnbounded.collapseAut
+  FireUnbounded.collapseAut_spec
+  FireUnbounded.collapseAut_sound
+  FireUnbounded.collapseAut_complete_aux
+  FireUnbounded.collapseAut_complete
+  FireUnbounded.stopCollapseAut
+  FireUnbounded.cert_stopCollapse_sound
+  FireUnbounded.witnesses_needs_non_collapsing_eternal
+  FireUnbounded.no_package_of_eventual_outconst
+  FireUnbounded.no_package_of_bounded_collapse
+  FireUnbounded.no_package_of_resetting_right
+  FireUnbounded.spineLen
+  FireUnbounded.spineLen_apps
+  FireUnbounded.tsize
+  FireUnbounded.tsize_pos
+  FireUnbounded.tsize_apps_ge
+  FireUnbounded.spineLen_step_ge_two
+  FireUnbounded.spineLen_steps_pos_ge_two
+  FireUnbounded.decompose_non_hnf
+  FireUnbounded.iterS
+  FireUnbounded.strip_leading_S
+  FireUnbounded.strip_S_steps
+  FireUnbounded.spine_len_parity_both
+  FireUnbounded.spineMod2Aut
+  FireUnbounded.spineMod2Aut_eval
+  FireUnbounded.spineMod2Aut_obs
+  FireUnbounded.no_package_of_spine_mod2
+  FireUnbounded.no_package_of_spineMod2Aut
+
+/-- info: 'FireUnbounded.witnesses_needs_non_collapsing_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.witnesses_needs_non_collapsing_eternal
+
+/-- info: 'FireUnbounded.no_package_of_eventual_outconst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_eventual_outconst
+
+/-- info: 'FireUnbounded.no_package_of_bounded_collapse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_bounded_collapse
+
+/-- info: 'FireUnbounded.no_package_of_resetting_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_resetting_right
+
+/-- info: 'FireUnbounded.spine_len_parity_both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.spine_len_parity_both
+
+/-- info: 'FireUnbounded.no_package_of_spine_mod2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_spine_mod2
+
+/-- info: 'FireUnbounded.no_package_of_spineMod2Aut' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireUnbounded.no_package_of_spineMod2Aut
+-- PointwiseFixedPoint (Open Question A6): pointwise fixed points f ⬝ t =_β t in closed pure S.
+-- Right-multiplication rank certificate eliminates 21/38 blocks of t for arbitrary left-application
+-- chains (no_left_chain_fp); link_wrap + ss_bound + no_S_p_p eliminates S ⬝ x ⬝ t =_β t for all
+-- 20 acyclic blocks of x including non-normalizing x (no_fp_S_acyclic) plus all normalizing 1-item
+-- HNFs (no_fp_hnf1_norm); lemma_TD + lemma_P3 + last_root + lemma_SS_sz eliminates t =_β S (S t) v
+-- for arbitrary (possibly hnf-less) v (no_S_St_v, no_fp_block7); together with blocks 0, 3, 6, 17
+-- this eliminates 13/38 blocks of f (no_fp_of_dead_f_block) and 35/38 blocks of t unconditionally
+-- (pointwise_fp_restricts_t: fold t ∈ {25, 31, 36}), plus the exact 12/26 HNF/hnf-less split.
+#audit_clean
+  PointwiseFixedPoint.rRankB_eq
+  PointwiseFixedPoint.rRank_le
+  PointwiseFixedPoint.rRank_lt
+  PointwiseFixedPoint.blk17B_eq
+  PointwiseFixedPoint.blk17_step
+  PointwiseFixedPoint.blk17SCC_closed
+  PointwiseFixedPoint.not_mem_17_scc
+  PointwiseFixedPoint.wrap_rRank_le
+  PointwiseFixedPoint.wrap_pure
+  PointwiseFixedPoint.wrap_rRank_lt
+  PointwiseFixedPoint.no_wrap_conv_of_acyclic
+  PointwiseFixedPoint.wrap_blk17SCC
+  PointwiseFixedPoint.wrap_17_is_iterS
+  PointwiseFixedPoint.iterS_shift
+  PointwiseFixedPoint.no_iterS_succ_conv
+  PointwiseFixedPoint.no_wrap_conv_17
+  PointwiseFixedPoint.no_left_chain_fp
+  PointwiseFixedPoint.link_wrap
+  PointwiseFixedPoint.nonlit_of_S_fp
+  PointwiseFixedPoint.sspath_of_S_acyclic
+  PointwiseFixedPoint.no_fp_S_acyclic
+  PointwiseFixedPoint.tower_nf
+  PointwiseFixedPoint.tower_normalizing
+  PointwiseFixedPoint.no_fp_S_norm
+  PointwiseFixedPoint.no_fp_S_tower
+  PointwiseFixedPoint.no_fp_hnf1_norm
+  PointwiseFixedPoint.sStvB_eq
+  PointwiseFixedPoint.fold_of_S_St_v
+  PointwiseFixedPoint.xqSSB_eq
+  PointwiseFixedPoint.xq_SS_is_1
+  PointwiseFixedPoint.no_S_St_v
+  PointwiseFixedPoint.blk7B_eq
+  PointwiseFixedPoint.shape7
+  PointwiseFixedPoint.no_fp_block3
+  PointwiseFixedPoint.no_fp_block6
+  PointwiseFixedPoint.no_fp_block7
+  PointwiseFixedPoint.deadHnf1B_eq
+  PointwiseFixedPoint.no_fp_of_dead_hnf1
+  PointwiseFixedPoint.no_fp_of_dead_f_block
+  PointwiseFixedPoint.botSplitB_eq
+  PointwiseFixedPoint.no_hnf_fp_of_bot_block
+  PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block
+  PointwiseFixedPoint.survivingTB_eq
+  PointwiseFixedPoint.pointwise_fp_restricts_t
+
+/-- info: 'PointwiseFixedPoint.no_left_chain_fp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_left_chain_fp
+
+/-- info: 'PointwiseFixedPoint.no_fp_S_acyclic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_fp_S_acyclic
+
+/-- info: 'PointwiseFixedPoint.no_fp_hnf1_norm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_fp_hnf1_norm
+
+/-- info: 'PointwiseFixedPoint.no_S_St_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_S_St_v
+
+/-- info: 'PointwiseFixedPoint.no_fp_of_dead_f_block' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_fp_of_dead_f_block
+
+/-- info: 'PointwiseFixedPoint.no_hnf_fp_of_bot_block' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_hnf_fp_of_bot_block
+
+/-- info: 'PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block
+
+/-- info: 'PointwiseFixedPoint.pointwise_fp_restricts_t' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms PointwiseFixedPoint.pointwise_fp_restricts_t
+
+#audit_clean
+  PointwiseFixedPoint.rRankTable PointwiseFixedPoint.rRank PointwiseFixedPoint.rRankB
+  PointwiseFixedPoint.blk17SCC PointwiseFixedPoint.blk17B PointwiseFixedPoint.iterS
+  PointwiseFixedPoint.sStvB PointwiseFixedPoint.xqSSB PointwiseFixedPoint.blk7B
+  PointwiseFixedPoint.deadHnf1Blocks PointwiseFixedPoint.deadHnf1B
+  PointwiseFixedPoint.deadFBlocks PointwiseFixedPoint.botOnlyBlocks
+  PointwiseFixedPoint.botSplitB PointwiseFixedPoint.survivingTB
+-- A6Frontier (Open Question A6 frontier extension beyond PointwiseFixedPoint):
+-- Closes S (S^{k+1} t) v for all k and arbitrary v (no_S_iterS_t_v), S (S S t) v for arbitrary v
+-- (no_S_SSt_v) and block 13 (no_fp_block13, 14/38 f-blocks unconditionally dead), sharp collapse
+-- of fold t = 25 to non-normalizing block-12 x with fold c ∈ blk17SCC (block25_exact), elimination
+-- of 36/38 t-blocks for normalizing f (norm_fp_restricts_t: fold t = 31 ∨ fold t = 36), and
+-- diagonal self-application for HNF terms (no_self_app_of_hnf).
+#audit_clean
+  A6Frontier.hnf1_iterS_conv
+  A6Frontier.sz_iterS
+  A6Frontier.no_S_iterS_t_v
+  A6Frontier.blk4_13_15B_eq
+  A6Frontier.shape2
+  A6Frontier.shape4
+  A6Frontier.shape13
+  A6Frontier.shape15
+  A6Frontier.sSStvB_eq
+  A6Frontier.fold_of_S_SSt_v
+  A6Frontier.beta1_not_sSStv
+  A6Frontier.beta13_of_sSStv
+  A6Frontier.fold_S_x_S_S_25
+  A6Frontier.no_S_SSt_v
+  A6Frontier.no_fp_block13
+  A6Frontier.blk12DecompB_eq
+  A6Frontier.wrap_12_is_SS
+  A6Frontier.no_fp_S_blk12_acyclic
+  A6Frontier.blk25B_eq
+  A6Frontier.no_fp_of_dead_f_block14
+  A6Frontier.block25_exact
+  A6Frontier.no_norm_fp_block25
+  A6Frontier.norm_fp_restricts_t
+  A6Frontier.no_self_app_of_hnf
+
+/-- info: 'A6Frontier.no_S_iterS_t_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_S_iterS_t_v
+
+/-- info: 'A6Frontier.no_S_SSt_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_S_SSt_v
+
+/-- info: 'A6Frontier.no_fp_block13' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_fp_block13
+
+/-- info: 'A6Frontier.no_fp_S_blk12_acyclic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_fp_S_blk12_acyclic
+
+/-- info: 'A6Frontier.no_fp_of_dead_f_block14' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_fp_of_dead_f_block14
+
+/-- info: 'A6Frontier.block25_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.block25_exact
+
+/-- info: 'A6Frontier.no_norm_fp_block25' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_norm_fp_block25
+
+/-- info: 'A6Frontier.norm_fp_restricts_t' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.norm_fp_restricts_t
+
+/-- info: 'A6Frontier.no_self_app_of_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Frontier.no_self_app_of_hnf
+
+#audit_clean
+  A6Frontier.blk4_13_15B A6Frontier.sSStvB A6Frontier.blk12DecompB
+  A6Frontier.blk25B A6Frontier.deadFBlocks14
+-- A6Close (Open Question A6 Wall 1 & Wall 3):
+-- Unbounded first-item comb t =_β S ⬝ t ⬝ v eliminates 34/38 blocks of v unconditionally
+-- (no_S_t_v_restricts_v: fold v ∈ {25, 31, 34, 36}, no_S_t_v_of_not_col31); closes block 12
+-- (f →* S ⬝ S ⬝ y) for all normalizing 1-item HNF y (no_fp_SS_hnf1_norm) and 9 unconditional
+-- y-blocks (no_fp_SS_dead_y_blocks); and isolates the exact root-step structural wall for
+-- hnf-less self-application p ⬝ p =_β p (firstStable_root_step, self_app_minimal_root).
+#audit_clean
+  A6Close.chain_of_S_t_v
+  A6Close.fold_of_S_t_v
+  A6Close.nonlit_of_S_t_v
+  A6Close.no_S_t_Snt
+  A6Close.col31B_eq
+  A6Close.tower_eq_S_norm
+  A6Close.no_S_t_v_restricts_v
+  A6Close.no_S_t_v_of_not_col31
+  A6Close.no_fp_SS_hnf1_norm
+  A6Close.blk5_11_19B_eq
+  A6Close.shape5
+  A6Close.shape11
+  A6Close.shape19
+  A6Close.no_fp_SS_dead_y_blocks
+  A6Close.firstStable_root_step
+  A6Close.self_app_minimal_root
+
+/-- info: 'A6Close.no_S_t_v_restricts_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_S_t_v_restricts_v
+
+/-- info: 'A6Close.no_S_t_v_of_not_col31' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_S_t_v_of_not_col31
+
+/-- info: 'A6Close.no_fp_SS_hnf1_norm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_fp_SS_hnf1_norm
+
+/-- info: 'A6Close.no_fp_SS_dead_y_blocks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.no_fp_SS_dead_y_blocks
+
+/-- info: 'A6Close.firstStable_root_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.firstStable_root_step
+
+/-- info: 'A6Close.self_app_minimal_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close.self_app_minimal_root
+
+#audit_clean
+  A6Close.col31B A6Close.blk5_11_19B A6Close.deadSSYBlocks
+-- TwoStoreObstruction (Theorem G, W-INTRINSIC): hereditary `RightK` invariant under full
+-- (arbitrary-order) pure-`S` reduction (`FullS` / `FullSStar`, with `K` and `I` inert).
+-- Proves no 2-arg pure-`S` argument transformer under an inert head (`no_full_2arg_pureS_B`),
+-- no cross-store `hl` or `S(S S ·)` pair update (`no_full_cross_store_hl`, `no_full_cross_store_ss`),
+-- no full-reduction `B'` or Robin `R` combinator (`no_full_B_prime`, `no_full_R_combinator`),
+-- head-reduction corollaries, and the positive sharpness witness `rightK_contaminated_witness`.
+#audit_clean TwoStoreObstruction.fullS_of_step? TwoStoreObstruction.fullSStar_of_hd
+  TwoStoreObstruction.hasK_fullS TwoStoreObstruction.no_fullS_of_pureI
+  TwoStoreObstruction.rightK_fullS TwoStoreObstruction.rightK_fullSStar
+  TwoStoreObstruction.rightK_subterm TwoStoreObstruction.rightK_app_forbids
+  TwoStoreObstruction.no_full_2arg_pureS_B TwoStoreObstruction.no_full_cross_store_hl
+  TwoStoreObstruction.no_full_cross_store_ss TwoStoreObstruction.no_full_B_prime
+  TwoStoreObstruction.no_full_R_combinator TwoStoreObstruction.hd_no_2arg_pureS_B
+  TwoStoreObstruction.hd_no_cross_store_hl TwoStoreObstruction.rightK_contaminated_witness
+
+/-- info: 'TwoStoreObstruction.rightK_fullSStar' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.rightK_fullSStar
+
+/-- info: 'TwoStoreObstruction.no_full_2arg_pureS_B' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_2arg_pureS_B
+
+/-- info: 'TwoStoreObstruction.no_full_cross_store_hl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_cross_store_hl
+
+/-- info: 'TwoStoreObstruction.no_full_cross_store_ss' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_cross_store_ss
+
+/-- info: 'TwoStoreObstruction.no_full_B_prime' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_B_prime
+
+/-- info: 'TwoStoreObstruction.no_full_R_combinator' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.no_full_R_combinator
+
+/-- info: 'TwoStoreObstruction.hd_no_2arg_pureS_B' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.hd_no_2arg_pureS_B
+
+/-- info: 'TwoStoreObstruction.hd_no_cross_store_hl' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.hd_no_cross_store_hl
+
+/-- info: 'TwoStoreObstruction.rightK_contaminated_witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TwoStoreObstruction.rightK_contaminated_witness
+
+#audit_clean
+  TwoStoreObstruction.FullS TwoStoreObstruction.FullSStar TwoStoreObstruction.Subterm
+  TwoStoreObstruction.hasK TwoStoreObstruction.hasS TwoStoreObstruction.pureI
+  TwoStoreObstruction.RightK TwoStoreObstruction.T3 TwoStoreObstruction.hl
+  TwoStoreObstruction.FullSStar.single TwoStoreObstruction.FullSStar.trans
+  TwoStoreObstruction.fullS_on TwoStoreObstruction.subterm_on_head
+  TwoStoreObstruction.hasK_of_pureS TwoStoreObstruction.hasS_of_pureS
+  TwoStoreObstruction.hasS_false_of_pureI TwoStoreObstruction.rightK_of_pureS
+  TwoStoreObstruction.rightK_P_K_I TwoStoreObstruction.rightK_P_g_K_I
+-- ChurchObstruction (Theorem H, W-INTRINSIC): hereditary `NoKAppK` and `NoKAppKI` invariants
+-- under full (arbitrary-order) pure-`S` reduction (`FullS` / `FullSStar`, with `K` and `I` inert).
+-- Proves no Mockingbird (`K ⬝ K`) and no Church numerals `c_n` (`iterK (n + 2) I`) for any `n ≥ 2`
+-- as subterms of any full-`S` reduct of `P ⬝ K` / `P ⬝ K ⬝ I`, with `ParityStack.Hd` corollaries
+-- and exactness witnesses `church_zero_witness` (`c_0`) and `church_one_witness` (`c_1`).
+#audit_clean ChurchObstruction.fullS_of_step? ChurchObstruction.fullSStar_of_hd
+  ChurchObstruction.hasK_fullS ChurchObstruction.no_fullS_to_K
+  ChurchObstruction.no_fullS_to_I ChurchObstruction.no_fullS_to_KI
+  ChurchObstruction.noKAppK_fullS ChurchObstruction.noKAppK_fullSStar
+  ChurchObstruction.no_full_mockingbird ChurchObstruction.no_full_K_app_K_2arg
+  ChurchObstruction.noKAppKI_fullS ChurchObstruction.noKAppKI_fullSStar
+  ChurchObstruction.no_full_church_two ChurchObstruction.no_full_church_ge_two
+  ChurchObstruction.hd_no_mockingbird ChurchObstruction.hd_no_church_ge_two
+  ChurchObstruction.church_zero_witness ChurchObstruction.church_one_witness
+
+/-- info: 'ChurchObstruction.no_full_mockingbird' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.no_full_mockingbird
+
+/-- info: 'ChurchObstruction.no_full_church_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.no_full_church_two
+
+/-- info: 'ChurchObstruction.no_full_church_ge_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.no_full_church_ge_two
+
+/-- info: 'ChurchObstruction.hd_no_mockingbird' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.hd_no_mockingbird
+
+/-- info: 'ChurchObstruction.hd_no_church_ge_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.hd_no_church_ge_two
+
+/-- info: 'ChurchObstruction.church_zero_witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.church_zero_witness
+
+/-- info: 'ChurchObstruction.church_one_witness' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ChurchObstruction.church_one_witness
+
+#audit_clean
+  ChurchObstruction.FullS ChurchObstruction.FullSStar ChurchObstruction.Subterm
+  ChurchObstruction.hasK ChurchObstruction.NoKAppK ChurchObstruction.NoKAppKI
+  ChurchObstruction.iterK ChurchObstruction.subterm_trans
+  ChurchObstruction.subterm_on_head ChurchObstruction.hasK_of_pureS
+  ChurchObstruction.noKAppK_of_pureS ChurchObstruction.noKAppK_P_K
+  ChurchObstruction.noKAppK_P_K_I ChurchObstruction.noKAppK_subterm
+  ChurchObstruction.noKAppKI_of_pureS ChurchObstruction.noKAppKI_P_K_I
+  ChurchObstruction.noKAppKI_subterm ChurchObstruction.subterm_c2_iterK
+-- WeakNormBlocks (Stage 1: exact 18/1/19 weak-normalization partition of S1's 38 blocks +
+-- recursive WN laws + 39-state HnfProd productivity rejection cls t = 37 → ¬ Normalizing t).
+#audit_clean
+  WeakNormBlocks.normal_S
+  WeakNormBlocks.normal_S1
+  WeakNormBlocks.normal_S2
+  WeakNormBlocks.norm_S
+  WeakNormBlocks.norm_of_conv
+  WeakNormBlocks.norm_S1_iff
+  WeakNormBlocks.norm_S2_iff
+  WeakNormBlocks.normal_isHnf
+  WeakNormBlocks.not_norm_of_bot
+  WeakNormBlocks.clsNormB_eq
+  WeakNormBlocks.cls_ne_37_of_normal
+  WeakNormBlocks.not_norm_of_cls_37
+  WeakNormBlocks.alwaysNormDecompB_eq
+  WeakNormBlocks.tower_normal
+  WeakNormBlocks.norm_of_fold_in_tower
+  WeakNormBlocks.shape2
+  WeakNormBlocks.shape4
+  WeakNormBlocks.shape5
+  WeakNormBlocks.shape7
+  WeakNormBlocks.shape8
+  WeakNormBlocks.shape15
+  WeakNormBlocks.shape19
+  WeakNormBlocks.normalizing_of_alwaysNormBlock
+  WeakNormBlocks.normal_of_isNormalB
+  WeakNormBlocks.pureS_of_isPureSB
+  WeakNormBlocks.mixedWitB_eq
+  WeakNormBlocks.mixedBlock_has_both
+  WeakNormBlocks.partitionB_eq
+  WeakNormBlocks.block_partition_complete
+
+/-- info: 'WeakNormBlocks.norm_of_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakNormBlocks.norm_of_conv
+
+/-- info: 'WeakNormBlocks.not_norm_of_cls_37' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.not_norm_of_cls_37
+
+/-- info: 'WeakNormBlocks.normalizing_of_alwaysNormBlock' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.normalizing_of_alwaysNormBlock
+
+/-- info: 'WeakNormBlocks.mixedBlock_has_both' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.mixedBlock_has_both
+
+/-- info: 'WeakNormBlocks.block_partition_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakNormBlocks.block_partition_complete
+
+-- ActiveScalingObstruction (Stage 2: zero-inert-atom arbitrary-order pure-S obstructions):
+-- Universal non-contraction (no_nonincreasing_on_nf_numerals, no_finite_readout_on_nf_numerals)
+-- and block-rigidity / wrapper-only collapse (35/38 blocks; tower_numeral_successor_only,
+-- unary_chain_successor_only).
+#audit_clean
+  ActiveScalingObstruction.nf_sz_ge_add
+  ActiveScalingObstruction.nf_sz_lt
+  ActiveScalingObstruction.no_nonincreasing_on_nf_numerals
+  ActiveScalingObstruction.sz_le_maxSz
+  ActiveScalingObstruction.no_finite_readout_on_nf_numerals
+  ActiveScalingObstruction.blockRigidB_eq
+  ActiveScalingObstruction.no_block_preserver_of_29
+  ActiveScalingObstruction.preserver_17_27_eq_S
+  ActiveScalingObstruction.preserver_4_eq_S1
+  ActiveScalingObstruction.fold_tower_ge4
+  ActiveScalingObstruction.tower_numeral_successor_only
+  ActiveScalingObstruction.uChain_pure
+  ActiveScalingObstruction.unary_chain_successor_only
+
+/-- info: 'ActiveScalingObstruction.no_nonincreasing_on_nf_numerals' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.no_nonincreasing_on_nf_numerals
+
+/-- info: 'ActiveScalingObstruction.no_finite_readout_on_nf_numerals' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.no_finite_readout_on_nf_numerals
+
+/-- info: 'ActiveScalingObstruction.no_block_preserver_of_29' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.no_block_preserver_of_29
+
+/-- info: 'ActiveScalingObstruction.tower_numeral_successor_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.tower_numeral_successor_only
+
+/-- info: 'ActiveScalingObstruction.unary_chain_successor_only' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ActiveScalingObstruction.unary_chain_successor_only
+
+#audit_clean
+  ActiveScalingObstruction.maxSz ActiveScalingObstruction.wrapperOnlyBlocks
+  ActiveScalingObstruction.activeBlocks ActiveScalingObstruction.blockRigidB
+  ActiveScalingObstruction.uChain
+  WeakNormBlocks.clsNormB WeakNormBlocks.alwaysNormBlocks WeakNormBlocks.mixedBlocks
+  WeakNormBlocks.alwaysNormDecompB WeakNormBlocks.botTerm WeakNormBlocks.nfWit
+  WeakNormBlocks.nonNormWit WeakNormBlocks.isNormalB WeakNormBlocks.isPureSB
+  WeakNormBlocks.mixedWitB WeakNormBlocks.partitionB
+
+-- FireTwoState (Two-state TreeAut classification, general left-only period-1/2 impossibility,
+-- absorbing right-reset collapse, IMP2 target-true impossibility, and NOR/NAND/IMP1 delta-1 walls)
+#audit_clean
+  FireTwoState.IsLeftOnly
+  FireTwoState.iterL
+  FireTwoState.eval_left_only
+  FireTwoState.iterL_add
+  FireTwoState.actL_left_only
+  FireTwoState.out_period2_eq
+  FireTwoState.no_package_of_left_only_period_2
+  FireTwoState.no_package_of_left_only_period_1
+  FireTwoState.max_bot_strip
+  FireTwoState.first_stable_root_of_bot
+  FireTwoState.hnf2_of_app_bot
+  FireTwoState.absorbing_reset_collapses_aux
+  FireTwoState.absorbing_reset_collapses
+  FireTwoState.evalTab
+  FireTwoState.evalTab_app
+  FireTwoState.other2
+  FireTwoState.other2_ne
+  FireTwoState.fin2_cases
+  FireTwoState.normBit
+  FireTwoState.normBit_spec
+  FireTwoState.eval_eq_normTab
+  FireTwoState.no_package_of_const_out
+  FireTwoState.no_package_of_one_state
+  FireTwoState.no_package_of_two_state_trivial
+  FireTwoState.eternal_const_evalTab
+  FireTwoState.no_package_of_two_state_unreachable_a
+  FireTwoState.evalTab_apps_inj
+  FireTwoState.outConst_of_mem_reset
+  FireTwoState.imp2_hits_true_in_one_step
+  FireTwoState.no_package_of_two_state_imp2_target_true
+  FireTwoState.no_package_of_two_state_11
+  FireTwoState.nor_forbids_delta1
+  FireTwoState.nand_forbids_delta1
+  FireTwoState.imp1Aut
+  FireTwoState.imp1Aut_eval
+  FireTwoState.imp1_forbids_delta1
+
+/-- info: 'FireTwoState.no_package_of_left_only_period_1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_left_only_period_1
+
+/-- info: 'FireTwoState.no_package_of_left_only_period_2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_left_only_period_2
+
+/-- info: 'FireTwoState.absorbing_reset_collapses' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.absorbing_reset_collapses
+
+/-- info: 'FireTwoState.no_package_of_one_state' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_one_state
+
+/-- info: 'FireTwoState.no_package_of_two_state_11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_two_state_11
+
+/-- info: 'FireTwoState.no_package_of_two_state_imp2_target_true' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.no_package_of_two_state_imp2_target_true
+
+/-- info: 'FireTwoState.nor_forbids_delta1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.nor_forbids_delta1
+
+/-- info: 'FireTwoState.nand_forbids_delta1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.nand_forbids_delta1
+
+/-- info: 'FireTwoState.imp1_forbids_delta1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState.imp1_forbids_delta1
+
+-- FireTwoStateComplete (Arbitrary-size/period left-only tail-miss & tail-parity impossibility,
+-- NOR/NAND/IMP1 root-parity collapse & even-jump FirstStable walls, IMP2 mirror wall,
+-- and LEAF-MOD2 exact OddThird characterization)
+#audit_clean
+  FireTwoStateComplete.apps_append
+  FireTwoStateComplete.fold_app_36
+  FireTwoStateComplete.pure_head_of_apps
+  FireTwoStateComplete.spine_len_diverges
+  FireTwoStateComplete.no_package_of_left_only_eventually_ne
+  FireTwoStateComplete.no_package_of_left_only_tail_parity
+  FireTwoStateComplete.evalTab_apps_flip_parity
+  FireTwoStateComplete.nor_forbids_false_root
+  FireTwoStateComplete.nand_forbids_true_root
+  FireTwoStateComplete.imp1_forbids_true_root
+  FireTwoStateComplete.nor_even_jump_wall
+  FireTwoStateComplete.nand_even_jump_wall
+  FireTwoStateComplete.imp1_even_jump_wall
+  FireTwoStateComplete.imp2_forbids_fold_a_36
+  FireTwoStateComplete.imp2_delta1_forces_reset_w
+  FireTwoStateComplete.leaves
+  FireTwoStateComplete.evalTab_xnor_eq_leaves
+  FireTwoStateComplete.leaves_apps
+  FireTwoStateComplete.xnor_step_iff_odd_third
+  FireTwoStateComplete.xnor_delta1_even_y
+
+/-- info: 'FireTwoStateComplete.spine_len_diverges' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.spine_len_diverges
+
+/-- info: 'FireTwoStateComplete.no_package_of_left_only_eventually_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.no_package_of_left_only_eventually_ne
+
+/-- info: 'FireTwoStateComplete.no_package_of_left_only_tail_parity' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.no_package_of_left_only_tail_parity
+
+/-- info: 'FireTwoStateComplete.nor_forbids_false_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nor_forbids_false_root
+
+/-- info: 'FireTwoStateComplete.nand_forbids_true_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nand_forbids_true_root
+
+/-- info: 'FireTwoStateComplete.imp1_forbids_true_root' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp1_forbids_true_root
+
+/-- info: 'FireTwoStateComplete.nor_even_jump_wall' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nor_even_jump_wall
+
+/-- info: 'FireTwoStateComplete.nand_even_jump_wall' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.nand_even_jump_wall
+
+/-- info: 'FireTwoStateComplete.imp1_even_jump_wall' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp1_even_jump_wall
+
+/-- info: 'FireTwoStateComplete.imp2_forbids_fold_a_36' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp2_forbids_fold_a_36
+
+/-- info: 'FireTwoStateComplete.imp2_delta1_forces_reset_w' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.imp2_delta1_forces_reset_w
+
+/-- info: 'FireTwoStateComplete.xnor_step_iff_odd_third' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.xnor_step_iff_odd_third
+
+/-- info: 'FireTwoStateComplete.xnor_delta1_even_y' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoStateComplete.xnor_delta1_even_y
+
+-- FireGlobal (Global algebraic theory of Univwild.Fire impossibility for arbitrary finite TreeAut α:
+-- rational-certificate lifting, unreachable sub-algebra, step-invariant observers, homomorphism/quotient
+-- transfer, left-ideal reset collapse, constructive pigeonhole & periodic-tail classification)
+#audit_clean
+  FireGlobal.no_package_of_bot_cert_aut
+  FireGlobal.eval_mem_subalgebra
+  FireGlobal.no_package_of_unreachable_subalgebra
+  FireGlobal.no_package_of_step_invariant_obs
+  FireGlobal.eval_hom
+  FireGlobal.fire_iff_of_hom
+  FireGlobal.no_package_of_hom
+  FireGlobal.ideal_reset_collapses_aux
+  FireGlobal.ideal_reset_collapses
+  FireGlobal.ideal_reset_outConst
+  FireGlobal.hasPrevMatch
+  FireGlobal.hasPrevMatch_true
+  FireGlobal.hasPrevMatch_false
+  FireGlobal.fin_pigeonhole
+  FireGlobal.left_only_eventually_periodic
+  FireGlobal.no_package_of_left_only_size_le_2
+
+/-- info: 'FireGlobal.no_package_of_bot_cert_aut' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_bot_cert_aut
+
+/-- info: 'FireGlobal.no_package_of_unreachable_subalgebra' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_unreachable_subalgebra
+
+/-- info: 'FireGlobal.no_package_of_step_invariant_obs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_step_invariant_obs
+
+/-- info: 'FireGlobal.no_package_of_hom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_hom
+
+/-- info: 'FireGlobal.ideal_reset_outConst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.ideal_reset_outConst
+
+/-- info: 'FireGlobal.fin_pigeonhole' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.fin_pigeonhole
+
+/-- info: 'FireGlobal.left_only_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.left_only_eventually_periodic
+
+/-- info: 'FireGlobal.no_package_of_left_only_size_le_2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireGlobal.no_package_of_left_only_size_le_2
+
+-- FireNonCollapsing (Non-collapsing eternal fold=36 witnesses for 2-state XNOR/LEAF-MOD2,
+-- 4-state LeafMod4 Z/4, 3-state Aperiodic3, plus 4-state rational certifier gEvenAut beyond OutConst)
+#audit_clean
+  FireNonCollapsing.list_snoc_cases
+  FireNonCollapsing.IsG1
+  FireNonCollapsing.IsG1.pure
+  FireNonCollapsing.IsG1.leaves_even
+  FireNonCollapsing.IsOdd
+  FireNonCollapsing.IsOdd.pure
+  FireNonCollapsing.IsOdd.leaves_odd
+  FireNonCollapsing.orb_one_S_apps
+  FireNonCollapsing.odd_frame_preserves_leaves_mod2
+  FireNonCollapsing.xnorAut
+  FireNonCollapsing.xnorAut_eval
+  FireNonCollapsing.xnorAut_never_outConst
+  FireNonCollapsing.w18
+  FireNonCollapsing.w18_pure
+  FireNonCollapsing.w18_fold
+  FireNonCollapsing.w18_leaf_parity_const
+  FireNonCollapsing.w18_xnor_eternal
+  FireNonCollapsing.w18_non_collapsing
+  FireNonCollapsing.leafMod4Aut
+  FireNonCollapsing.leafMod4Aut_eval
+  FireNonCollapsing.leafMod4Aut_never_outConst
+  FireNonCollapsing.w9
+  FireNonCollapsing.w9_pure
+  FireNonCollapsing.w9_fold
+  FireNonCollapsing.w9_orb6
+  FireNonCollapsing.w9_leaves_ne_3_mod4
+  FireNonCollapsing.w9_leafMod4_eternal
+  FireNonCollapsing.w9_non_collapsing
+  FireNonCollapsing.ap3Aut
+  FireNonCollapsing.SSMag
+  FireNonCollapsing.SSMag.pure
+  FireNonCollapsing.SSMag.eval_ap3
+  FireNonCollapsing.SSMag.to_apps
+  FireNonCollapsing.GEven
+  FireNonCollapsing.GEven.pure
+  FireNonCollapsing.actL_ap3_ssmag
+  FireNonCollapsing.eval_apps_ap3
+  FireNonCollapsing.GEven.eval_ap3_ne_2
+  FireNonCollapsing.GEven.orb_one
+  FireNonCollapsing.GEven.orb_n
+  FireNonCollapsing.GEven.ap3_eternal
+  FireNonCollapsing.GEven.apps_args_ssmag
+  FireNonCollapsing.w10
+  FireNonCollapsing.w10_pure
+  FireNonCollapsing.w10_fold
+  FireNonCollapsing.w10_geeven
+  FireNonCollapsing.w10_ap3_eternal
+  FireNonCollapsing.w10_ap3_non_collapsing
+  FireNonCollapsing.gEvenAut
+  FireNonCollapsing.gEvenAut_spec
+  FireNonCollapsing.gEvenAut_sound_geeven
+  FireNonCollapsing.gEvenAut_sound_cert
+  FireNonCollapsing.gEvenAut_certifies_w10
+
+/-- info: 'FireNonCollapsing.w18_leaf_parity_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w18_leaf_parity_const
+
+/-- info: 'FireNonCollapsing.w18_xnor_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w18_xnor_eternal
+
+/-- info: 'FireNonCollapsing.w18_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w18_non_collapsing
+
+/-- info: 'FireNonCollapsing.w9_leaves_ne_3_mod4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w9_leaves_ne_3_mod4
+
+/-- info: 'FireNonCollapsing.w9_leafMod4_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w9_leafMod4_eternal
+
+/-- info: 'FireNonCollapsing.w9_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w9_non_collapsing
+
+/-- info: 'FireNonCollapsing.w10_ap3_eternal' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireNonCollapsing.w10_ap3_eternal
+
+/-- info: 'FireNonCollapsing.w10_ap3_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.w10_ap3_non_collapsing
+
+/-- info: 'FireNonCollapsing.gEvenAut_sound_cert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireNonCollapsing.gEvenAut_sound_cert
+
+/-- info: 'FireNonCollapsing.gEvenAut_certifies_w10' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireNonCollapsing.gEvenAut_certifies_w10
+
+-- FireSubgrammar (Upgraded 4-state gEvenAut2 & GEven2Frozen closure for Aperiodic3,
+-- plus 13-leaf non-periodic counting loop t13 eternal for 2-state XNOR target true)
+#audit_clean
+  FireSubgrammar.gEvenAut2
+  FireSubgrammar.gEvenAut2_eval_pure
+  FireSubgrammar.gEvenAut2_eval_ap3
+  FireSubgrammar.gEvenAut2_app_11
+  FireSubgrammar.gEvenAut2_app_21
+  FireSubgrammar.gEvenAut2_eval_0_eq_S
+  FireSubgrammar.gEvenAut2_step_closed
+  FireSubgrammar.gEvenAut2_steps_closed
+  FireSubgrammar.gEvenAut2_eternal
+  FireSubgrammar.gEvenAut2_sound_cert
+  FireSubgrammar.GEven2Frozen
+  FireSubgrammar.actL_ap3_id
+  FireSubgrammar.GEven2Frozen.ap3_eternal
+  FireSubgrammar.C
+  FireSubgrammar.C_pure
+  FireSubgrammar.C_leaves_odd
+  FireSubgrammar.loop_zero_steps
+  FireSubgrammar.loop_succ_steps
+  FireSubgrammar.loop_preserves_leaves_mod2
+  FireSubgrammar.t13
+  FireSubgrammar.t13_pure
+  FireSubgrammar.t13_fold
+  FireSubgrammar.t13_leaf_parity_odd
+  FireSubgrammar.t13_xnor_eternal
+  FireSubgrammar.t13_non_collapsing
+
+/-- info: 'FireSubgrammar.gEvenAut2_step_closed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.gEvenAut2_step_closed
+
+/-- info: 'FireSubgrammar.gEvenAut2_sound_cert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.gEvenAut2_sound_cert
+
+/-- info: 'FireSubgrammar.GEven2Frozen.ap3_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.GEven2Frozen.ap3_eternal
+
+/-- info: 'FireSubgrammar.loop_preserves_leaves_mod2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.loop_preserves_leaves_mod2
+
+/-- info: 'FireSubgrammar.t13_leaf_parity_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.t13_leaf_parity_odd
+
+/-- info: 'FireSubgrammar.t13_xnor_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.t13_xnor_eternal
+
+/-- info: 'FireSubgrammar.t13_non_collapsing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireSubgrammar.t13_non_collapsing
+
+-- FireCertComplete (Parametric Aperiodic3 shielding refuting gEvenAut2 completeness +
+-- two-parameter t13 counter breakout firing 2-state XNOR at exact step 6*(k+m)+16)
+#audit_clean
+  FireCertComplete.ap3_apps_ones
+  FireCertComplete.ap3_app_11
+  FireCertComplete.ap3_S_1
+  FireCertComplete.ap3_S_11
+  FireCertComplete.ap3_S_111
+  FireCertComplete.shY
+  FireCertComplete.shX
+  FireCertComplete.shA
+  FireCertComplete.shield
+  FireCertComplete.shY_pure
+  FireCertComplete.shY_ap3
+  FireCertComplete.shX_pure
+  FireCertComplete.shX_ap3
+  FireCertComplete.shA_pure
+  FireCertComplete.shA_ap3
+  FireCertComplete.shield_pure
+  FireCertComplete.gEvenAut2_app_err_left
+  FireCertComplete.gEvenAut2_app_err_right
+  FireCertComplete.gEvenAut2_apps_err
+  FireCertComplete.shY_err
+  FireCertComplete.shX_err
+  FireCertComplete.shA_err
+  FireCertComplete.shield_phase_A_succ
+  FireCertComplete.shield_phase_A_zero
+  FireCertComplete.shield_phase_Y
+  FireCertComplete.shield_phase_X
+  FireCertComplete.shield_countdown
+  FireCertComplete.shield_full_cycle
+  FireCertComplete.shield_loop_never_2
+  FireCertComplete.shield_preamble
+  FireCertComplete.shield_ap3_eternal
+  FireCertComplete.shield_never_gEvenAut2
+  FireCertComplete.uBomb
+  FireCertComplete.uBomb_pure
+  FireCertComplete.uBomb_ap3
+  FireCertComplete.uBomb_fires_one
+  FireCertComplete.shieldBomb
+  FireCertComplete.shieldBomb_pure
+  FireCertComplete.shieldBomb_fold
+  FireCertComplete.shieldBomb_eternal
+  FireCertComplete.gEvenAut2_eval_uBomb
+  FireCertComplete.shieldBomb_not_cert_gEvenAut2
+  FireCertComplete.shieldBomb_not_gEven2Frozen_0
+  FireCertComplete.D
+  FireCertComplete.D_pure
+  FireCertComplete.D_leaves_odd
+  FireCertComplete.breakout
+  FireCertComplete.breakout_pure
+  FireCertComplete.C_fold
+  FireCertComplete.D_fold
+  FireCertComplete.breakout_fold
+  FireCertComplete.ss_countdown_steps
+  FireCertComplete.D_eq_SS
+  FireCertComplete.breakout_k_countdown
+  FireCertComplete.breakout_m_launch
+  FireCertComplete.breakout_d_countdown
+  FireCertComplete.breakout_d0_fires
+  FireCertComplete.breakout_leaves_odd_0
+  FireCertComplete.breakout_exact
+  FireCertComplete.breakout_odd_before
+  FireCertComplete.breakout_fires_exact
+  FireCertComplete.breakout_xnor_fires
+  FireCertComplete.no_bounded_step_xnor_bot
+
+/-- info: 'FireCertComplete.shield_ap3_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shield_ap3_eternal
+
+/-- info: 'FireCertComplete.shieldBomb_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shieldBomb_eternal
+
+/-- info: 'FireCertComplete.shieldBomb_not_cert_gEvenAut2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shieldBomb_not_cert_gEvenAut2
+
+/-- info: 'FireCertComplete.shieldBomb_not_gEven2Frozen_0' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.shieldBomb_not_gEven2Frozen_0
+
+/-- info: 'FireCertComplete.breakout_fold' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireCertComplete.breakout_fold
+
+/-- info: 'FireCertComplete.breakout_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.breakout_exact
+
+/-- info: 'FireCertComplete.breakout_xnor_fires' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.breakout_xnor_fires
+
+/-- info: 'FireCertComplete.no_bounded_step_xnor_bot' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireCertComplete.no_bounded_step_xnor_bot
+
+-- FireTwoState27 (Complete unconditional NOR & NAND impossibility: 13/16 tables = 27/32 pairs,
+-- plus exact parity-conditional firing shield (sPow k (S S)) for Aperiodic3 target 2)
+#audit_clean
+  FireTwoState27.tsize
+  FireTwoState27.tsize_le_apps
+  FireTwoState27.step_ne_S
+  FireTwoState27.step_ne_S_app
+  FireTwoState27.nor_no_step_to_S_ab
+  FireTwoState27.nor_no_pred_S_abc
+  FireTwoState27.nor_steps_eq_S_abc
+  FireTwoState27.nor_no_uncollapsed_const
+  FireTwoState27.nand_no_step_to_S_ab
+  FireTwoState27.nand_no_pred_S_abc
+  FireTwoState27.nand_steps_eq_S_abc
+  FireTwoState27.nand_no_uncollapsed_const
+  FireTwoState27.outConst_of_right_reset
+  FireTwoState27.evalTab_const_of_eternal_two_state
+  FireTwoState27.no_package_of_two_state_trivial_out
+  FireTwoState27.no_package_of_two_state_nor
+  FireTwoState27.no_package_of_two_state_nand
+  FireTwoState27.no_package_of_two_state_13
+  FireTwoState27.sPow
+  FireTwoState27.sPow_pure
+  FireTwoState27.sPow_SS_ap3
+  FireTwoState27.shield_sPow_fold
+  FireTwoState27.shield_fires_3_of_ap3_zero
+  FireTwoState27.shield_parity_fire_iff
+
+/-- info: 'FireTwoState27.nor_no_uncollapsed_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.nor_no_uncollapsed_const
+
+/-- info: 'FireTwoState27.nand_no_uncollapsed_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.nand_no_uncollapsed_const
+
+/-- info: 'FireTwoState27.no_package_of_two_state_nor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.no_package_of_two_state_nor
+
+/-- info: 'FireTwoState27.no_package_of_two_state_nand' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.no_package_of_two_state_nand
+
+/-- info: 'FireTwoState27.no_package_of_two_state_13' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.no_package_of_two_state_13
+
+/-- info: 'FireTwoState27.shield_sPow_fold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.shield_sPow_fold
+
+/-- info: 'FireTwoState27.shield_parity_fire_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.shield_parity_fire_iff
+
+/-! ### `Ski.FireStep3`: first-firing minimality for the `Aperiodic3` shield -/
+
+/-- info: 'FireStep3.eval_shY_of_zero' does not depend on any axioms -/
+#guard_msgs in #print axioms FireStep3.eval_shY_of_zero
+
+/-- info: 'FireStep3.eval_orb_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireStep3.eval_orb_zero
+
+/-- info: 'FireStep3.eval_orb_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms FireStep3.eval_orb_one
+
+/-- info: 'FireStep3.eval_orb_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.eval_orb_two
+
+/-- info: 'FireStep3.shield_not_fires_before_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.shield_not_fires_before_3
+
+/-- info: 'FireStep3.shield_first_fire_eq_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.shield_first_fire_eq_3
+
+/-- info: 'FireStep3.shield_sPow_first_fire_eq_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireStep3.shield_sPow_first_fire_eq_3
+
+#audit_clean FireStep3.eval_shY_of_zero FireStep3.eval_orb_zero FireStep3.eval_orb_one
+  FireStep3.eval_orb_two FireStep3.shield_not_fires_before_3 FireStep3.shield_first_fire_eq_3
+  FireStep3.shield_sPow_first_fire_eq_3
