@@ -653,6 +653,7 @@ import Ski.FireGlobal
 import Ski.FireNonCollapsing
 import Ski.FireSubgrammar
 import Ski.FireCertComplete
+import Ski.FireTwoState27
 
 /-!
 # The audit manifest — build-enforced
@@ -21750,3 +21751,52 @@ open Ski.Audit
 
 /-- info: 'FireCertComplete.no_bounded_step_xnor_bot' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireCertComplete.no_bounded_step_xnor_bot
+
+-- FireTwoState27 (Complete unconditional NOR & NAND impossibility: 13/16 tables = 27/32 pairs,
+-- plus exact parity-conditional firing shield (sPow k (S S)) for Aperiodic3 target 2)
+#audit_clean
+  FireTwoState27.tsize
+  FireTwoState27.tsize_le_apps
+  FireTwoState27.step_ne_S
+  FireTwoState27.step_ne_S_app
+  FireTwoState27.nor_no_step_to_S_ab
+  FireTwoState27.nor_no_pred_S_abc
+  FireTwoState27.nor_steps_eq_S_abc
+  FireTwoState27.nor_no_uncollapsed_const
+  FireTwoState27.nand_no_step_to_S_ab
+  FireTwoState27.nand_no_pred_S_abc
+  FireTwoState27.nand_steps_eq_S_abc
+  FireTwoState27.nand_no_uncollapsed_const
+  FireTwoState27.outConst_of_right_reset
+  FireTwoState27.evalTab_const_of_eternal_two_state
+  FireTwoState27.no_package_of_two_state_trivial_out
+  FireTwoState27.no_package_of_two_state_nor
+  FireTwoState27.no_package_of_two_state_nand
+  FireTwoState27.no_package_of_two_state_13
+  FireTwoState27.sPow
+  FireTwoState27.sPow_pure
+  FireTwoState27.sPow_SS_ap3
+  FireTwoState27.shield_sPow_fold
+  FireTwoState27.shield_fires_3_of_ap3_zero
+  FireTwoState27.shield_parity_fire_iff
+
+/-- info: 'FireTwoState27.nor_no_uncollapsed_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.nor_no_uncollapsed_const
+
+/-- info: 'FireTwoState27.nand_no_uncollapsed_const' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.nand_no_uncollapsed_const
+
+/-- info: 'FireTwoState27.no_package_of_two_state_nor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.no_package_of_two_state_nor
+
+/-- info: 'FireTwoState27.no_package_of_two_state_nand' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.no_package_of_two_state_nand
+
+/-- info: 'FireTwoState27.no_package_of_two_state_13' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.no_package_of_two_state_13
+
+/-- info: 'FireTwoState27.shield_sPow_fold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.shield_sPow_fold
+
+/-- info: 'FireTwoState27.shield_parity_fire_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireTwoState27.shield_parity_fire_iff
