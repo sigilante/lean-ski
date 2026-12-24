@@ -19,7 +19,8 @@ count exposed.  Write `b = ba S C_zero`.
   `mus b k`; these steps lie strictly between milestones `j` and `j + 1`, in the order `k = m - 1, …, 0`.
 * `pass_len_closed`, `pass_len_lt`: the distance between milestones `j` and `j + 1` is
   `456 + 412 m + 65 m² + j (78 m² + 244 m + 168)`, strictly increasing in `m` for every `j`.
-* `nw_o_inj`, `nw_o_ne_hl`: the pair term determines its first side, and a countdown pair is not a reloaded pair.
+* `nw_o_inj`, `nw_o_ne_hl`: a countdown pair term determines its first side, and is not a reloaded pair; with
+  `ReusedLoop.mus_inj`, countdown pairs for different `k` are different terms.
 
 Head reduction is deterministic (`FirstCall.hd_det`), so each `Hd n (start m) t` determines `t`.
 
@@ -178,12 +179,12 @@ theorem pass_exact (m : Nat) {f s_z s_w : Nat} {q : Term}
 
 /-! ## The run from `start m` -/
 
-/-- Contract cost on the `zv` channel at the `j`-th reload. -/
+/-- Contract cost on the `zv` channel at milestone `j`. -/
 def szAt (m j : Nat) : Nat := 10 + j * (78 * m + 82)
-/-- Contract cost on the `wp` channel at the `j`-th reload. -/
+/-- Contract cost on the `wp` channel at milestone `j`. -/
 def swAt (m j : Nat) : Nat := 8 + j * (84 * m + 86)
 
-/-- The step at which `start m` reaches its `j`-th reload milestone. -/
+/-- A step at which `start m` is at milestone `j` (`j = 0`: the initial load). -/
 def passT (m : Nat) : Nat → Nat
   | 0 => 26
   | j + 1 => passT m j + passLen m 5 (szAt m j) (swAt m j)
@@ -209,7 +210,7 @@ theorem run_exact (m : Nat) : ∀ j : Nat,
     rw [e1, e2] at hp
     exact ⟨R', r₂, hp, h1.trans h2⟩
 
-/-- **The countdown inside pass `j`**, indexed by `m = k + i + 1`; `countdown` is the same with `m` free. -/
+/-- **The countdown inside pass `j`**, indexed by `m = k + i + 1`; `countdown` is the same with `m` free and the contract costs left existential. -/
 theorem run_countdown (k i j : Nat) :
     ∃ o u r', Pair2 (Z (D (k + i + 1))) 10 (szAt (k + i + 1) j + 78 * (i + 1)) (swAt (k + i + 1) j + 84 * (i + 1))
         (mus (ba S C_zero) k) (nw_o o (mus (ba S C_zero) k) u) ∧
@@ -257,7 +258,8 @@ theorem pass_len_lt {m m' : Nat} (h : m < m') (j : Nat) :
 
 /-! ## The countdown in order -/
 
-/-- The step at which pass `j` of `start m` has first side `mus b k`. -/
+/-- For `k < m`, a step at which pass `j` of `start m` is at a pair with first side `mus b k` (`countdown`); no meaning
+for `k ≥ m`. -/
 def cdT (m j k : Nat) : Nat := passT m j + decT (m - 1 - k) k 5 (szAt m j)
 
 /-- **The countdown.**  For `k < m`, at step `cdT m j k` the run of `start m` is at a pair whose first side is
