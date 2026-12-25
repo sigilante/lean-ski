@@ -668,6 +668,7 @@ import Ski.FireCertComplete
 import Ski.FireTwoState27
 import Ski.FireStep3
 import Ski.Step2Count
+import Ski.A2Parts
 
 /-!
 # The audit manifest — build-enforced
@@ -22555,3 +22556,8 @@ open Ski.Audit
 
 /-- info: 'Step2Count.order' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Step2Count.order
+
+-- A2Parts (2026-12-25): the parts of a changing reload, each one head run.
+#audit_clean A2Parts.hf_pair A2Parts.fac_rule A2Parts.delta_zv A2Parts.px_launches A2Parts.delta_pair
+  A2Parts.lazy_create A2Parts.lazy_zv A2Parts.half_create A2Parts.half_launch A2Parts.half_delivers
+  A2Parts.half_zv_lands A2Parts.sdelta_zv A2Parts.sdelta_cv A2Parts.beta_delivers A2Parts.rd_proxy A2Parts.closed
