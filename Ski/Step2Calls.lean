@@ -14,21 +14,28 @@ the mark is a visit of a generation pair by some visitor.
 
 * **The marked run is the run of `start m`** (`same_run`): with the text put for the mark, every marked run from
   `startK` is the head run of `Step2Reload.start m`, with as many steps.
-* **One trip** (`trip`, and the field `second_zv` of `Pair2T`): after `j` reloads, a loop visitor started on the top
-  pair comes to the dispatcher with exactly `j + 1` calls.  The same number holds for the zero visitor; a picker
-  on a generation pair makes one call and on a countdown pair none.
+* **One trip** (`trip`, `all_trips`): after `k` reloads, a loop visitor started on the first pair of pass `k`
+  comes to the dispatcher with exactly `k + 1` calls (`trip`), and so does every later loop visitor of the pass and
+  the zero visitor: after any number `i` of decrements the pair on top still has `k + 1` calls a trip
+  (`all_trips`; `Pair2T.second_zv` for loop visitors, `Pair2T.second_wp` for the zero visitor).  A picker makes one
+  call on a generation pair (`Pair2T.gen0`, `Pair2T.reload`) and none on a countdown pair (`Pair2T.nw_o`).
 * **One pass** (`pass`): from the arrival of the first loop visitor of a pass to that of the next pass there are
-  `(m + 2) c + 2` calls, `c` the number for one trip.
-* **All passes** (`calls`): the run from `startK m` reaches, for every `k`, the dispatcher on the first loop visitor
+  `(m + 2) c + 2` calls, `c` the number for one trip of this pass: one call of a picker, `m` trips of loop visitors
+  and the zero visitor's trip with `c` each, and the first trip of the next pass with `c + 1`.
+* **All passes** (`calls`): the run from `startK` reaches, for every `k`, the dispatcher on the first loop visitor
   of pass `k` with exactly `tot m k` calls, `tot m 0 = 1`, `tot m (k + 1) = tot m k + (m + 2) (k + 1) + 2`
   (`tot_closed`: `2 tot m k = (m + 2) k (k + 1) + 4 k + 2`).
 
 **What this is not.**  The reloaded store does not change; a picker reads `m` letters in every pass.  The count is
-of visits of generation pairs by ALL visitors (loop visitors, the zero visitor, pickers); `trip` isolates the loop
-visitor.  The numbers of steps are left existential here (they are exact in `Step2Count`).  "Exactly" for a count
-means: the marked run named has this list of calls; that another marked run from the same term cannot have a
-different list is `CounterTransfer.Tr.only` (prefix-comparable), not restated here.  The only mark is `K`; `I` does
-not occur.
+of visits of generation pairs by ALL visitors (loop visitors, the zero visitor, pickers).  That a call of the mark
+is a visit of a generation pair, and that the text occurs in `start m` only in the two marked places, is seen by
+inspection of the definitions (every call in the proofs is `GoT.call` on `K ⬝ X ⬝ W`); it is not a theorem here.
+The pairs `q` of `calls`, `trip` and `all_trips` are given by their contract `Pair2T`, not as literal terms.
+The numbers of steps are left existential (they are exact in `Step2Count`).  "Exactly" for a count means: the
+marked run named has this list of calls.  A marked run may stop anywhere, so other runs from the same term have
+other lists; the lists of two marked runs from one term are prefix-comparable (`CounterTransfer.Tr.only`), and a
+run with fewer steps has a prefix of the list.  Nothing here says that the same end term cannot occur again later
+with a larger count.  The only mark is `K`; `I` does not occur.
 -/
 
 namespace Step2Calls
@@ -216,6 +223,33 @@ theorem trip (m k : Nat) : ∃ q s_z, (∃ n r', Tr (tx m) (List.replicate (tot 
     ∀ q', GoT (tx m) (k + 1) s_z (q ⬝ zv q') (ZK ⬝ zv q') := by
   obtain ⟨q, _, s_z, _, n, r', hq, h⟩ := calls m k
   exact ⟨q, s_z, ⟨n, r', h⟩, hq.second_zv⟩
+
+/-- The countdown, stopped anywhere: after `i` decrements from a pair with `j + i` letters. -/
+theorem dec_to (m j : Nat) : ∀ (i : Nat) {f s_z s_w c cf : Nat} {q : Term},
+    Pair2T (tx m) ZK f s_z s_w c cf (mus (ba S C_zero) (j + i)) q →
+    ∃ q' f' s_z' s_w' cf' e n, e + cf' = cf + i * c ∧ (0 < i → cf' = 0) ∧
+      Pair2T (tx m) ZK f' s_z' s_w' c cf' (mus (ba S C_zero) j) q' ∧
+      GoT (tx m) e n (ZK ⬝ zv q) (ZK ⬝ zv q')
+  | 0, f, s_z, s_w, c, cf, q, hq => ⟨q, f, s_z, s_w, cf, 0, 0, by omega, by omega, hq, .of_go (Go.refl _)⟩
+  | i + 1, _, _, _, c, cf, _, hq => by
+    obtain ⟨q₁, n₁, hq₁, h1⟩ := dec_step (nu_mus (ba S C_zero) (j + i)).ln hq
+    obtain ⟨q', f', s_z', s_w', cf', e, n, he, h0, hq', h2⟩ := dec_to m j i hq₁
+    refine ⟨q', f', s_z', s_w', cf', cf + c + e, _, by rw [Nat.succ_mul]; omega, fun _ => ?_, hq', h1.trans h2⟩
+    by_cases hi : 0 < i
+    · exact h0 hi
+    · have : i = 0 := by omega
+      subst this; omega
+/-- **EVERY trip of pass `k`**: after `i` decrements of pass `k` (store `j + i` letters, `j` left) the marked run is
+at the dispatcher on a loop visitor of a pair `q` that still has `k + 1` calls a trip (the `Pair2T` with `k + 1`:
+its `second_zv` for loop visitors, its `second_wp` for the zero visitor).  The calls so far are `tot (j+i) k + e`,
+`e + cf = 1 + i (k + 1)`, `cf` the calls a picker makes on `q` (one on the generation pair, none after). -/
+theorem all_trips (i j k : Nat) : ∃ q f s_z s_w cf e n r', e + cf = 1 + i * (k + 1) ∧ (0 < i → cf = 0) ∧
+    Pair2T (tx (j + i)) ZK f s_z s_w (k + 1) cf (mus (ba S C_zero) j) q ∧
+    Tr (tx (j + i)) (List.replicate (tot (j + i) k + e) true) n startK (on (ZK ⬝ zv q) r') := by
+  obtain ⟨q, _, _, _, _, r, hq, h⟩ := calls (j + i) k
+  obtain ⟨q', _, _, _, cf, e, _, he, h0, hq', h2⟩ := dec_to (j + i) j i hq
+  obtain ⟨r', h2⟩ := h2 r
+  exact ⟨q', _, _, _, cf, e, _, r', he, h0, hq', by rw [← rep_add]; exact h.trans h2⟩
 
 /-! ### The marked run is the run of `Step2Reload.start m` -/
 theorem tx_pure (m : Nat) : PureS (tx m) := .app .S (.app (by repeat constructor) (d_pure m))

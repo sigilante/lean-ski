@@ -22568,4 +22568,4 @@ open Ski.Audit
 #audit_clean Step2Calls.rep_add Step2Calls.GoT.of_go Step2Calls.GoT.trans Step2Calls.GoT.cast Step2Calls.GoT.call
   Step2Calls.Pair2T.gen0 Step2Calls.Pair2T.nw_o Step2Calls.Pair2T.reload Step2Calls.a1K_rule
   Step2Calls.dec_step Step2Calls.dec_steps Step2Calls.zero_reload Step2Calls.pass Step2Calls.tot_closed
-  Step2Calls.calls Step2Calls.trip Step2Calls.tx_pure Step2Calls.er_startK Step2Calls.erase Step2Calls.same_run
+  Step2Calls.calls Step2Calls.trip Step2Calls.dec_to Step2Calls.all_trips Step2Calls.tx_pure Step2Calls.er_startK Step2Calls.erase Step2Calls.same_run
