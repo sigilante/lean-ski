@@ -669,6 +669,7 @@ import Ski.FireTwoState27
 import Ski.FireStep3
 import Ski.Step2Count
 import Ski.A2Parts
+import Ski.FireXnorShield
 
 /-!
 # The audit manifest — build-enforced
@@ -22562,3 +22563,56 @@ open Ski.Audit
   A2Parts.lazy_create A2Parts.lazy_zv A2Parts.half_create A2Parts.half_launch A2Parts.half_delivers
   A2Parts.half_zv_lands A2Parts.sdelta_zv A2Parts.sdelta_cv A2Parts.beta_delivers A2Parts.rd_proxy A2Parts.closed
   A2Parts.sdelta_cv_last A2Parts.sdelta_launch A2Parts.lazy_launch
+
+-- FireXnorShield (IMP1/IMP2 structural walls + parametric shielding & parity dispatch for BOTH targets of 2-state XNOR)
+#audit_clean
+  FireXnorShield.imp1_pred_S_abc_form
+  FireXnorShield.imp2_eval_apps_S_iff
+  FireXnorShield.imp2_eval_apps_S_false_iff
+  FireXnorShield.imp2_two_step_wall
+  FireXnorShield.loop_zero_steps_u
+  FireXnorShield.loop_succ_steps_u
+  FireXnorShield.loop_preserves_leaves_mod2_u
+  FireXnorShield.xnorShieldOdd
+  FireXnorShield.xnorShieldEven
+  FireXnorShield.xnorShieldOdd_pure
+  FireXnorShield.xnorShieldEven_pure
+  FireXnorShield.xnorShieldOdd_fold
+  FireXnorShield.xnorShieldEven_fold
+  FireXnorShield.xnorShieldOdd_eternal
+  FireXnorShield.xnorShieldEven_eternal
+  FireXnorShield.xnorBomb
+  FireXnorShield.xnorBomb_pure
+  FireXnorShield.xnorBomb_leaves_odd
+  FireXnorShield.xnorBomb_fires_one
+  FireXnorShield.xnorShieldOddBomb
+  FireXnorShield.xnorShieldEvenBomb
+  FireXnorShield.xnorShieldOddBomb_eternal
+  FireXnorShield.xnorShieldEvenBomb_eternal
+  FireXnorShield.xnorShieldOddBomb_non_collapsing
+  FireXnorShield.xnorShieldEvenBomb_non_collapsing
+  FireXnorShield.xnorShield_parity_fire_iff
+
+/-- info: 'FireXnorShield.imp1_pred_S_abc_form' does not depend on any axioms -/
+#guard_msgs in #print axioms FireXnorShield.imp1_pred_S_abc_form
+
+/-- info: 'FireXnorShield.imp2_eval_apps_S_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireXnorShield.imp2_eval_apps_S_iff
+
+/-- info: 'FireXnorShield.imp2_two_step_wall' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireXnorShield.imp2_two_step_wall
+
+/-- info: 'FireXnorShield.xnorShieldOdd_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireXnorShield.xnorShieldOdd_eternal
+
+/-- info: 'FireXnorShield.xnorShieldEven_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireXnorShield.xnorShieldEven_eternal
+
+/-- info: 'FireXnorShield.xnorShieldOddBomb_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireXnorShield.xnorShieldOddBomb_eternal
+
+/-- info: 'FireXnorShield.xnorShieldEvenBomb_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireXnorShield.xnorShieldEvenBomb_eternal
+
+/-- info: 'FireXnorShield.xnorShield_parity_fire_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FireXnorShield.xnorShield_parity_fire_iff
