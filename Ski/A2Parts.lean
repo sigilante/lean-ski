@@ -8,9 +8,9 @@ Notes: `notes/A2-STEP1.md`; tracer scripts `notes/checks/p6/a2/v03a.py`, `v04.py
 
 A *generation pair* is `hl A X`: a first-picker gets the store `A`, a second-picker (a `cv` visitor) gets the second
 side `X`.  Every statement below is ONE head run of a fixed number of steps, for ALL terms in the places of the
-variables (`A`, `q`, `y`, `X`, `z`, `k`, `o`, `J`); `on t l` is `t` applied to the items `l`, which the run leaves
-behind the named ones.  Each proof is the run itself (`.of_runH rfl`); there is no induction here and no claim
-about a whole machine.
+variables (`A`, `q`, `y`, `X`, `z`, `k`, `o`, `J`), except `hf_pair` (an equality) and `closed` (purity); `on t l` is
+`t` applied to the items `l`, which the run leaves behind the named ones.  Each proof is the run itself
+(`.of_runH rfl`); there is no induction here and no claim about a whole machine.
 
 * `Delta = hl rd (S rd)` is a closed term that tells a pair from a loop visitor:
   `delta_pair` launches a pair on a picker, `delta_zv` restarts the loop visitor `zv q`.
@@ -19,9 +19,11 @@ about a whole machine.
 * The HALF-PAIR second side `hl rd (hf A)`, `hf A = S (T3 A)`: `half_create` builds and launches the pair from ONE
   occurrence of `hf A`; `half_delivers` hands the payload of ANY `cv` visitor an unapplied holder `hl A _` of the
   whole store as its first argument.
-* The conflict, as two runs: on the half-pair side the loop visitor is NOT restarted on a picker, its payload
-  launches `q` on the store applied to a proxy (`half_zv_lands`); on `S Delta (hf A)` the loop is restarted
-  (`sdelta_zv`) and a `cv` payload gets a launcher and a picker, not the holder (`sdelta_cv`).
+* The conflict, as two ARRIVALS (not impossibilities): on the half-pair side the payload of the loop visitor
+  launches `q` on `A ⬝ (…)`, the store applied to a proxy, which is not syntactically a picker
+  (`half_zv_lands`); on `S Delta (hf A)` the loop is restarted (`sdelta_zv`), a pair is launched
+  (`sdelta_launch`), and the first two arguments of a `cv` payload are a launcher and a picker, while the
+  unapplied holder is the LAST of its 22 arguments (`sdelta_cv`, `sdelta_cv_last`).
 * `beta_delivers`: the side `S S S (Fac A)` hands a `cv` payload an item and then the holder.
 * `rd_proxy`: the second stage of `rd` launches the proxy `o` on its own picker whatever the next item is.
 
@@ -97,6 +99,17 @@ theorem sdelta_zv (A q : Term) : ∃ l, Hd 51 (S ⬝ Delta ⬝ hf A ⬝ zv q) (o
 theorem sdelta_cv (A z : Term) :
     ∃ l, Hd 50 (S ⬝ Delta ⬝ hf A ⬝ cv z) (on (z ⬝ (S ⬝ rd ⬝ cv z) ⬝ vk qf (z ⬝ (S ⬝ rd ⬝ cv z))) l) :=
   ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
+
+/-- The holder is there, as the last of the payload's 22 arguments. -/
+theorem sdelta_cv_last (A z : Term) :
+    ∃ l, Hd 50 (S ⬝ Delta ⬝ hf A ⬝ cv z)
+      (on (z ⬝ (S ⬝ rd ⬝ cv z) ⬝ vk qf (z ⬝ (S ⬝ rd ⬝ cv z))) l ⬝ hl A (cv z)) ∧ l.length = 19 :=
+  ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl, rfl⟩
+/-- The dispatcher over the half-pair, and over the factory, launches a pair. -/
+theorem sdelta_launch (A y X : Term) : ∃ l, Hd 58 (S ⬝ Delta ⬝ hf A ⬝ hl y X) (on (y ⬝ vk qf (hl y X)) l) :=
+  ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
+theorem lazy_launch (A y X : Term) : ∃ l, Hd 58 (S ⬝ Delta ⬝ Fac A ⬝ hl y X) (on (y ⬝ vk qf (hl y X)) l) :=
+  ⟨[_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _], .of_runH rfl⟩
 
 /-- The side `S S S (Fac A)`: the payload gets one item and then the holder. -/
 theorem beta_delivers (A z : Term) :

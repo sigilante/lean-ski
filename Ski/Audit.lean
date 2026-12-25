@@ -22561,3 +22561,4 @@ open Ski.Audit
 #audit_clean A2Parts.hf_pair A2Parts.fac_rule A2Parts.delta_zv A2Parts.px_launches A2Parts.delta_pair
   A2Parts.lazy_create A2Parts.lazy_zv A2Parts.half_create A2Parts.half_launch A2Parts.half_delivers
   A2Parts.half_zv_lands A2Parts.sdelta_zv A2Parts.sdelta_cv A2Parts.beta_delivers A2Parts.rd_proxy A2Parts.closed
+  A2Parts.sdelta_cv_last A2Parts.sdelta_launch A2Parts.lazy_launch
