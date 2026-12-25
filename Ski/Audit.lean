@@ -670,6 +670,7 @@ import Ski.FireStep3
 import Ski.Step2Count
 import Ski.A2Parts
 import Ski.FireXnorShield
+import Ski.A6Walls
 
 /-!
 # The audit manifest — build-enforced
@@ -22616,3 +22617,59 @@ open Ski.Audit
 
 /-- info: 'FireXnorShield.xnorShield_parity_fire_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FireXnorShield.xnorShield_parity_fire_iff
+
+-- A6Walls (Universal tower first-item obstruction, blocks 14/29/30 collapse, block-12 y=3, blocks 16/24 spine)
+#audit_clean
+  A6Walls.steps_left
+  A6Walls.lemma_S_SSS_sz
+  A6Walls.steps_S_x_S_eq
+  A6Walls.steps_S_x_S_S_eq
+  A6Walls.steps_S_x_S_t1_eq
+  A6Walls.lemma_S_SS_forms
+  A6Walls.lemma_S_SS_sz
+  A6Walls.blk8_16_24B_eq
+  A6Walls.shape8
+  A6Walls.shape16
+  A6Walls.shape24
+  A6Walls.sSSStvB_eq
+  A6Walls.fold_of_S_S_SS_t_v
+  A6Walls.no_S_S_SS_t_v
+  A6Walls.fold_tower_mem
+  A6Walls.sSTowerB_eq
+  A6Walls.no_S_S_tower_succ_t_v
+  A6Walls.no_S_S_tower_t_v
+  A6Walls.iterS_succ_S
+  A6Walls.no_S_S_iterS_S_t_v
+  A6Walls.no_fp_S_SS_tower
+  A6Walls.blk14_29B_eq
+  A6Walls.block14_exact
+  A6Walls.block29_exact
+  A6Walls.no_fp_SS_y3
+  A6Walls.no_fp_SS_dead_y_blocks10
+  A6Walls.blk16_24BotB_eq
+  A6Walls.block16_spine
+  A6Walls.block24_spine
+
+/-- info: 'A6Walls.no_S_S_SS_t_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.no_S_S_SS_t_v
+
+/-- info: 'A6Walls.no_S_S_iterS_S_t_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.no_S_S_iterS_S_t_v
+
+/-- info: 'A6Walls.no_fp_S_SS_tower' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.no_fp_S_SS_tower
+
+/-- info: 'A6Walls.block14_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.block14_exact
+
+/-- info: 'A6Walls.block29_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.block29_exact
+
+/-- info: 'A6Walls.no_fp_SS_dead_y_blocks10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.no_fp_SS_dead_y_blocks10
+
+/-- info: 'A6Walls.block16_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.block16_spine
+
+/-- info: 'A6Walls.block24_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Walls.block24_spine
