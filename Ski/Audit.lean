@@ -673,6 +673,7 @@ import Ski.FireXnorShield
 import Ski.A6Walls
 import Ski.SDynamics
 import Ski.ClassicOpen
+import Ski.WeakBases
 
 /-!
 # The audit manifest — build-enforced
@@ -22764,3 +22765,122 @@ open Ski.Audit
 
 /-- info: 'ClassicOpen.block24_tooth2_fold' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ClassicOpen.block24_tooth2_fold
+
+-- WeakBases (Sharp phase transitions in weak combinator bases extending S)
+#audit_clean
+  WeakBases.pureSI_of_pureS
+  WeakBases.pureSI_step
+  WeakBases.pureSI_steps
+  WeakBases.pureSI_wstep
+  WeakBases.pureSI_wsteps
+  WeakBases.pureSI_pointwise_fp
+  WeakBases.pureSI_M
+  WeakBases.mockingbird_wsteps
+  WeakBases.pureSI_omega
+  WeakBases.omega_wstep_cycle
+  WeakBases.mockingbird_conv
+  WeakBases.ofTermSI_inBasis
+  WeakBases.BSteps.single
+  WeakBases.BSteps.trans
+  WeakBases.BSteps.appL
+  WeakBases.BSteps.appR
+  WeakBases.ofTermSI_wstep
+  WeakBases.ofTermSI_wsteps
+  WeakBases.bconv_of_bsteps
+  WeakBases.varCount_of_inBasis
+  WeakBases.varCount_mono_step
+  WeakBases.varCount_mono
+  WeakBases.no_K_in_nonerasing
+  WeakBases.no_c0_in_nonerasing
+  WeakBases.isApp_bstep
+  WeakBases.isApp_bconv
+  WeakBases.no_I_without_I
+  WeakBases.evalM2_bstep
+  WeakBases.evalM2_bconv
+  WeakBases.no_C_in_SBWI
+  WeakBases.no_T_in_SBWI
+  WeakBases.no_J_in_SBWI
+  WeakBases.varCountAll_of_inBasis
+  WeakBases.varCountAll_mono_step
+  WeakBases.rightVarLe1_of_inBasis
+  WeakBases.rightVarLe1_bstep_eq
+  WeakBases.noLinRightNest_bsteps
+  WeakBases.no_B_in_SCWTI
+  WeakBases.appM3_I
+  WeakBases.appM3_S
+  WeakBases.evalM3_closed
+  WeakBases.evalM3_bstep
+  WeakBases.evalM3_bconv
+  WeakBases.no_W_in_SI
+  WeakBases.no_B_in_SI
+  WeakBases.no_C_in_SI
+  WeakBases.no_T_in_SI
+  WeakBases.no_K_in_SI
+  WeakBases.no_c0_in_SI
+  WeakBases.no_c2_in_SI
+  WeakBases.no_J_in_SI
+  WeakBases.siOnlyRightX_step
+  WeakBases.siOnlyRightX_bsteps
+  WeakBases.varCount_iterApp_1
+  WeakBases.no_church_ge_two_in_SI
+  WeakBases.W_st_inBasis
+  WeakBases.M_st_inBasis
+  WeakBases.W_st_spec
+  WeakBases.M_st_spec
+  WeakBases.churchSBI_inBasis
+  WeakBases.churchSBI_spec
+  WeakBases.W_sbci_inBasis
+  WeakBases.T_sbci_inBasis
+  WeakBases.Y_sbci_inBasis
+  WeakBases.W_sbci_spec
+  WeakBases.T_sbci_spec
+  WeakBases.Y_sbci_conv
+  WeakBases.sbci_minimal_phase_transition
+  WeakBases.T_ij_inBasis
+  WeakBases.Q_ij_inBasis
+  WeakBases.R_ij_inBasis
+  WeakBases.C_ij_inBasis
+  WeakBases.B_ij_inBasis
+  WeakBases.W_ij_inBasis
+  WeakBases.S_ij_inBasis
+  WeakBases.T_ij_spec
+  WeakBases.Q_ij_spec
+  WeakBases.R_ij_spec
+  WeakBases.C_ij_spec
+  WeakBases.B_ij_spec
+  WeakBases.W_ij_spec
+  WeakBases.S_ij_spec
+  WeakBases.rosser_IJ_lambdaI_complete
+
+/-- info: 'WeakBases.pureSI_pointwise_fp' does not depend on any axioms -/
+#guard_msgs in #print axioms WeakBases.pureSI_pointwise_fp
+
+/-- info: 'WeakBases.no_K_in_nonerasing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_K_in_nonerasing
+
+/-- info: 'WeakBases.no_I_without_I' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.no_I_without_I
+
+/-- info: 'WeakBases.no_C_in_SBWI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.no_C_in_SBWI
+
+/-- info: 'WeakBases.no_B_in_SCWTI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_B_in_SCWTI
+
+/-- info: 'WeakBases.no_W_in_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_W_in_SI
+
+/-- info: 'WeakBases.no_church_ge_two_in_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_church_ge_two_in_SI
+
+/-- info: 'WeakBases.churchSBI_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.churchSBI_spec
+
+/-- info: 'WeakBases.Y_sbci_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.Y_sbci_conv
+
+/-- info: 'WeakBases.sbci_minimal_phase_transition' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.sbci_minimal_phase_transition
+
+/-- info: 'WeakBases.rosser_IJ_lambdaI_complete' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.rosser_IJ_lambdaI_complete
