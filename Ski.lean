@@ -513,3 +513,6 @@ import Ski.FireXnorShield
 import Ski.A6Walls
 import Ski.SDynamics
 import Ski.ClassicOpen
+-- the paper map: every declaration cited by papers S1–S54, under the axiom gate (generated from
+-- papermap/theorem-map.json; the table of statements is PAPERS.md)
+import Ski.PaperMap

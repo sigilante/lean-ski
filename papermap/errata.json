@@ -1,0 +1,6 @@
+[
+ {"paper": "S51", "text": "cites `A6Frontier.no_fp_hnf1_norm` and `Ncfp.last_root`. The declarations are `PointwiseFixedPoint.no_fp_hnf1_norm` and `HeadRec.last_root`; the namespaces `A6Frontier` and `Ncfp` open those modules but do not declare the names."},
+ {"paper": "S8 (combs)", "text": "the header map names `Ncfp.ncfp_fcomb` and `first_combs_conv`. Neither exists in `Ski/`."},
+ {"paper": "S6", "text": "the header comment says Lemma `lem:decide` and the proof of the main theorem are by pencil; the Data availability section says every result is proved in Lean. The paper names no declaration for either."},
+ {"paper": "S48", "text": "about forty cited names (`P5t.*`, `P5c.*`, `P5p.*`, `P5g.*`) are in scratch files outside this repository, as the paper says. Declarations in `Ski/` with the same short names are unrelated."}
+]

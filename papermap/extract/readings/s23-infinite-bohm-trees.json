@@ -1,0 +1,24 @@
+{
+  "paper": "s23-infinite-bohm-trees",
+  "statements": [
+    {
+      "label": "lem:finbt",
+      "number": "3",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 230: \"Not mechanized: the well-definedness of $\\BT$ (Section~\\ref{sec:fin}); Lemma~\\ref{lem:finbt}, hence the second sentence of Theorem~\\ref{thm:main}\"",
+      "note": ""
+    },
+    {
+      "label": "prop:census",
+      "number": "9",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 232: \"Remark~\\ref{rem:path}; Example~\\ref{ex:t0}; Proposition~\\ref{prop:census};\" (in the list opened by \"Not mechanized:\" on line 230)",
+      "note": "Computed by scripts check_finite.py and check_rejects.py; the proposition is conditional on their correctness (line 180)."
+    }
+  ],
+  "paper_level": "Lean (lean-ski 1.31.0, Ski/FinBT*.lean, Ski/FinBTK/) checks thm:s1, lem:cert, lem:inv and the first sentence of thm:main (MD.half_a). Not mechanized: well-definedness of BT, lem:finbt (hence second sentence of thm:main), rem:path, ex:t0, prop:census, r.e.-ness of FINBT; lem:inv(c) 'head reduction reaches one' is composed by hand."
+}
