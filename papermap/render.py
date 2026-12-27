@@ -24,7 +24,7 @@ def tex(t):
     t = re.sub(r'\\(?:lean|texttt|label)\{(?:[^{}]|\{[^{}]*\})*\}', '', t)
     t = re.sub(r'\\cite[a-z]*\*?(?:\[[^\]]*\])*\{[^{}]*\}', '', t)
     t = re.sub(r'\\texorpdfstring\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}', r'\2', t)
-    for a, b in (('\\"o', 'ö'), ('\\"{o}', 'ö'), ("\\'e", 'é'), ('\\{', '(('), ('\\}', '))'), ('\\\\', ': '),
+    for a, b in (('\\"o', 'ö'), ('\\"{o}', 'ö'), ("\\'e", 'é'), ('\\{', '(('), ('\\}', '))'), (':\\\\', ': '), ('\\\\', ' '),
                  ('~', ' '), ('\\,', ' '), ('\\ ', ' '), ('--', '–'), ('``', '"'), ("''", '"')):
         t = t.replace(a, b)
     t = re.sub(r'\\[A-Za-z]+\*?\s*', '', t); t = re.sub(r'[{}$]', '', t)
@@ -34,7 +34,10 @@ def tex(t):
     t = re.sub(r'\s+', ' ', t); t = re.sub(r'\s+([,;:.])', r'\1', t)
     t = re.sub(r'(\s*[,;]\s*)+', ', ', t).strip(' ,;:-')
     return t
-def label_of(st): return ('%s %s' % (st['printed'], st['number'])).strip()
+def label_of(st):
+    pr, nu = st['printed'].strip(), str(st['number']).strip()
+    if not nu or pr.split(' ')[-1] == nu: return pr
+    return pr + ' ' + nu
 def names_of(p):
     s = [x['name'] for st in p['statements'] for x in st['decls']] + [x['name'] for x in p['also_cited']]
     return list(dict.fromkeys(s))
@@ -120,7 +123,7 @@ for p in P:
         if tt: lab += ' (%s)' % tt
         a = ', '.join(code(x['name']) + dag(x) for x in st['decls'] if x['role'] == 'states') or '—'
         b = ', '.join(code(x['name']) + dag(x) for x in st['decls'] if x['role'] == 'supports') or '—'
-        note = st['note']
+        note = re.sub(r'\s*\((?:source |tex )?lines? \d[\d ,–-]*(?: and \d+)?\)', '', st['note'])
         if st['missing']:
             note = (note + ' ' if note else '') + 'Names the paper gives that are not in `Ski/`: ' + ', '.join(code(m) for m in st['missing']) + '.'
         s.append('| %s | %s | %s | %s | %s |' % (lab.replace('|', '\\|'), WORD[st['status']], a, b, note.replace('|', '/').replace('\n', ' ')))
@@ -154,8 +157,8 @@ H = ['# Papers S1–S54 and their Lean declarations', '',
  '- **Coverage:** %d paper sources: S1–S54, with two papers numbered S8 and none numbered S47 (%s).' % (len(P), D['absorbed']['S47']), '',
  '## What is checked, and by what', '',
  '1. **Existence and axioms, by the Lean kernel.** `Ski/PaperMap.lean` runs `#audit_clean` on each of the %d distinct declarations listed below. `lake build` fails if one of them no longer resolves or depends on an axiom other than `propext` and `Quot.sound`. The root module imports it, so the default build and CI enforce it.' % len(alld),
- '2. **Status and links, by reading the papers.** The column "The paper says" records the paper\'s own account of each statement: in Lean, in Lean in part, not in Lean, machine-checked outside this repository, or not said. It was settled by a reader who went through each paper, including its scope sentences ("everything else is by hand", "all results are proved in Lean"), and recorded a line and a quotation for every statement in `papermap/extract/status/`. A declaration appears under "state it" only where the paper presents it as the statement or a part of it, and under "cited in support" where the paper cites it there as something the proof uses or the statement is about. The presence of a name never decides the status.',
- '3. **Theorem numbers** come from building each paper from its source at the commit above.',
+ '2. **Status and links, by reading the papers.** The column "The paper says" records the paper\'s own account of each statement: in Lean, in Lean in part, not in Lean, machine-checked outside this repository, or not said. It was settled by a reader who went through each paper, including its scope sentences ("everything else is by hand", "all results are proved in Lean"), and recorded a line and a quotation for every statement in `papermap/extract/status/`. A declaration appears under "state it" where the paper (its text, its source comments, or the README shipped with it) gives it as the Lean counterpart of the statement or of a part of it, and under "cited in support" where the paper cites it there as something the proof uses or the statement is about. Where a paper lists several names for a statement without telling them apart, the reader told them apart by reading the Lean statements, and the note on the row says so. The presence of a name never decides the status.',
+ '3. **Theorem numbers** come from building each paper from its source: at the commit above, or at the head of its pull-request branch for the three papers read from one.',
  '4. **Names that could not be mapped** are listed under each paper with the reason, when the paper writes them as Lean names in its text. Tokens in source comments that match no declaration are not listed.', '',
  '## What this map does not claim', '',
  '- **Not statement fidelity.** Nothing here proves that a Lean declaration states what the paper\'s statement says. Each paper was audited for that when it was written; this map does not repeat the audit. A name can outlive a change of its statement.',

@@ -9,7 +9,7 @@
            {"name": "Conv.conv_iff_join", "role": "supports"}],
    "missing": [],
    "evidence": "line 570: \"is \\texttt{S11.ct\\_pK},\"; lines 574-575: \"(CR) and (Std) are \\texttt{church\\_rosser} and \\texttt{wsteps\\_split}; (F2) is \\texttt{Full.run\\_total}\"",
-   "note": "The added declarations are the Lean forms of the assumptions the proof uses (Church-Rosser, standardization, totality of the head run) and the lemma that weak convertibility over SKI agrees with convertibility on S-terms, which is how the Lean statement reads the paper's convertibility."},
+   "note": "The declarations cited in support are the Lean forms of the assumptions the proof uses (Church-Rosser, standardization, totality of the head run) and the lemma that weak convertibility over SKI agrees with convertibility on S-terms, which is how the Lean statement reads the paper's convertibility."},
   {"label": "cor:rests", "number": "2", "status": "mechanized",
    "names": [{"name": "S11.ct_pK_rest", "role": "states"}],
    "add": [], "missing": [],

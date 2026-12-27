@@ -172,6 +172,7 @@ import Ski.SteeredLoop
 import Ski.Step2Reload
 import Ski.Subtract
 import Ski.TagAfter
+import Ski.Taint
 import Ski.TapeCell
 import Ski.TapeHead
 import Ski.TopTerm
@@ -491,10 +492,10 @@ open Ski.Audit
 
 /-! ## S13 — Tree Equality Is a Congruence for the Combinator S (`s13-tree-congruence`) -/
 
--- Theorem C C ((unlabelled theorem 1))
+-- Theorem C ((unlabelled theorem 1))
 #audit_clean Congruence.eqv_ctx Congruence.cong_nf Congruence.cong_eqv Congruence.eqv_app
   Congruence.Ctx Congruence.Ctx.plug Congruence.cong_ctx
--- Theorem F F ((unlabelled theorem 2))
+-- Theorem F ((unlabelled theorem 2))
 #audit_clean FFBlock.fold_eqv FFBlock.ff_core FFBlock.ff_step FFBlock.ff_le
 -- Definition 1 (def:eqv)
 #audit_clean Congruence.Eqv Congruence.Eqv.refl Congruence.Eqv.symm Congruence.Eqv.trans
@@ -513,7 +514,7 @@ open Ski.Audit
 #audit_clean Congruence.cong_fold
 -- Lemma 7 (lem:split)
 #audit_clean Congruence.cong_split Congruence.head_target
--- Lemma B B ((unlabelled lemma 10))
+-- Lemma B ((unlabelled lemma 10))
 #audit_clean FFBlock.eq_tower FFBlock.eqv_tower FFBlock.eqv_towerSet FFBlock.tower
 -- Corollary 13 (cor:lock)
 #audit_clean WordProblem.Lock1
@@ -586,7 +587,7 @@ open Ski.Audit
 -- Lemma 3 (lem:cp)
 #audit_clean Routing.shape Routing.shape_item
 -- Theorem 5 (thm:W)
-#audit_clean Routing.Good Routing.good_reach Routing.theorem_W Routing.nob Routing.Hungry
+#audit_clean Routing.good_reach Routing.theorem_W Routing.nob Routing.Good Routing.Hungry
 -- Lemma 6 (lem:mono)
 #audit_clean Routing.mono
 -- Corollary 7 (cor:noB)
@@ -742,6 +743,15 @@ open Ski.Audit
 -- Theorem 1 (thm:main)
 #audit_clean ReusedLoop.called_lit ReusedLoop.loop ReusedLoop.loop_calls ReusedLoop.cl_closed
   ReusedLoop.start_closed ReusedLoop.calls_all
+-- Lemma 2 (lem:visit)
+#audit_clean SameCopy.base_rule FirstReader.at_letter MuPair.nu_mus
+-- Lemma 4 (lem:pair)
+#audit_clean ReusedLoop.Lp.first ReusedLoop.Lp.second ReusedLoop.Lp.go ReusedLoop.again
+  ReusedLoop.Lp
+-- Lemma 6 (lem:round)
+#audit_clean ReusedLoop.round
+-- Lemma 7 (lem:end)
+#audit_clean ReusedLoop.finish ReusedLoop.leave ReusedLoop.deliver
 -- also cited in the paper
 #audit_clean TwoStateLoop.called
 
@@ -750,8 +760,19 @@ open Ski.Audit
 -- Theorem 1 (thm:main)
 #audit_clean CounterTransfer.loop CounterTransfer.calls CounterTransfer.at_call
   CounterTransfer.calls_before CounterTransfer.calls_all CounterTransfer.closed
-  CounterTransfer.start_size CounterTransfer.start_pure CounterTransfer.same_run
-  CounterTransfer.more
+  CounterTransfer.start_size CounterTransfer.start_pure CounterTransfer.at_empty
+  CounterTransfer.same_run CounterTransfer.more
+-- Lemma 2 (lem:visit)
+#audit_clean CounterTransfer.there FirstReader.at_letter CounterTransfer.nu_A EndOfPass.at_base
+-- Lemma 4 (lem:pair)
+#audit_clean CounterTransfer.Pr.side CounterTransfer.Sys.walk CounterTransfer.Sys.walkB
+  CounterTransfer.Pr
+-- Lemma 5 (lem:fetch)
+#audit_clean CounterTransfer.fetch
+-- Lemma 6 (lem:round)
+#audit_clean CounterTransfer.round
+-- Lemma 7 (lem:end)
+#audit_clean CounterTransfer.finish
 -- also cited in the paper
 #audit_clean CounterTransfer.at_unit CounterTransfer.control CounterTransfer.passes_lu
   CounterTransfer.pr_unique CounterTransfer.units
@@ -759,7 +780,11 @@ open Ski.Audit
 /-! ## S32 — Subtract and Compare in Pure S (`s32-subtract-compare`) -/
 
 -- Theorem 1 (thm:main)
-#audit_clean Subtract.compare Subtract.handed Subtract.verdict Subtract.first
+#audit_clean Subtract.compare Subtract.handed Subtract.verdict Subtract.first Subtract.st
+  Subtract.se Subtract.subs0 Subtract.subs1 Subtract.st_values Subtract.se_values Subtract.sb
+  Subtract.sb_hd
+-- Lemma 2 (lem:visit)
+#audit_clean Subtract.letter FirstReader.Ms.trip MuPair.nu_mus
 -- Lemma 4 (lem:letter)
 #audit_clean Subtract.nu_pop
 -- Lemma 5 (lem:empty)
@@ -792,6 +817,10 @@ open Ski.Audit
 
 /-! ## S34 — A Pure S Term Is Not Reborn in a Head Run on Opaque Inputs (`s34-no-rebirth`) -/
 
+-- Lemma 1 (lem:prefix)
+#audit_clean Taint.good_step Taint.good_hd
+-- Theorem 2 (thm:W)
+#audit_clean HeadRec.no_ground_loop HeadRec.Sub
 -- Theorem 3 (thm:main)
 #audit_clean NoQuine.never_arg NoQuine.no_pure_birth
 -- Corollary 4 (cor:opaque)
@@ -934,18 +963,18 @@ open Ski.Audit
 -- Lemma 6 (lem:absorb)
 #audit_clean NoDec.gB_step NoDec.absorbed_no_dec NoDec3.gBp_step NoDec3.gBp_first
 -- Lemma 8 (lem:wrap)
-#audit_clean NoDec.J_step NoDec.J_final NoDec.whole_good NoDec.wrap_wrapN NoDec.dec_needs_wrapN
+#audit_clean NoDec.dec_needs_wrapN NoDec.J_step NoDec.J_final NoDec.whole_good NoDec.wrap_wrapN
   NoDec.main' NoDec2.start_J_r
 -- Lemma 9 (lem:touch)
-#audit_clean PassengerTouch.inv_step PassengerTouch.first_touch PassengerTouch.first_touch_next
+#audit_clean PassengerTouch.first_touch PassengerTouch.first_touch_next PassengerTouch.inv_step
 -- Theorem 10 (thm:atom)
-#audit_clean NoDec.thd_vfree NoDec.start_full NoDec.noWrapN NoDec.full_step NoDec.reach
-  NoDec.no_wrap_reach NoDec.no_dec NoDec2.no_dec_trail
+#audit_clean NoDec.no_wrap_reach NoDec.no_dec NoDec2.no_dec_trail NoDec.thd_vfree NoDec.start_full
+  NoDec.noWrapN NoDec.full_step NoDec.reach
 -- Lemma 11 (lem:count)
-#audit_clean NoDec3.sub_ne_lt NoDec3.sub_ne_num NoDec3.notbad NoDec4.rs_ne_lt NoDec4.notbadZ
+#audit_clean NoDec3.sub_ne_lt NoDec3.notbad NoDec4.rs_ne_lt NoDec4.notbadZ NoDec3.sub_ne_num
 -- Theorem 12 (thm:real)
-#audit_clean NoDec3.tstep_sub NoDec3.gB_sub NoDec3.real_no_dec NoDec3.real_no_dec_trail
-  NoDec3.real_no_dec_closed_trail NoDec3.sim_step
+#audit_clean NoDec3.real_no_dec NoDec3.real_no_dec_trail NoDec3.real_no_dec_closed_trail
+  NoDec3.tstep_sub NoDec3.gB_sub NoDec3.sim_step
 -- Theorem 14 (thm:concrete)
 #audit_clean NoDec4.concrete_no_dec NoDec4.concrete_no_dec_noP NoDec4.concrete_no_dec_closed_trail
 -- also cited in the paper
@@ -956,20 +985,20 @@ open Ski.Audit
 /-! ## S41 — Which Laws of Head Reduction over S Survive the Rules of K and I: A Control Experiment (`s41-k-control`) -/
 
 -- Lemma 1 (lem:embed)
-#audit_clean OrbitImage.KControl.kstep_of_tstep OrbitImage.KControl.krun_of_trun
+#audit_clean OrbitImage.KControl.krun_of_trun OrbitImage.KControl.kstep_of_tstep
 -- Theorem 2 (thm:frozen)
-#audit_clean OrbitImage.KControl.good_or_fire_K OrbitImage.KControl.good_krun
-  OrbitImage.KControl.frozen_arg1_K
+#audit_clean OrbitImage.KControl.frozen_arg1_K OrbitImage.KControl.good_or_fire_K
+  OrbitImage.KControl.good_krun
 -- Theorem 3 (thm:order)
-#audit_clean OrbitImage.KControl.ord_kstep OrbitImage.KControl.ord_krun
-  OrbitImage.KControl.order_law_K
+#audit_clean OrbitImage.KControl.order_law_K OrbitImage.KControl.ord_kstep
+  OrbitImage.KControl.ord_krun
 -- Theorem 5 (thm:templates)
-#audit_clean OrbitImage.KControl.w_kstep OrbitImage.KControl.w_frame
-  OrbitImage.KControl.bare_law_K OrbitImage.KControl.flip_law_K OrbitImage.KControl.arg0_kstep
-  OrbitImage.KControl.bareg_law_K OrbitImage.KControl.run_good_or_fire_K
-  OrbitImage.KControl.noReturn_M_K OrbitImage.KControl.reentryM_law_K
+#audit_clean OrbitImage.KControl.bare_law_K OrbitImage.KControl.flip_law_K
+  OrbitImage.KControl.bareg_law_K OrbitImage.KControl.reentryM_law_K OrbitImage.KControl.w_kstep
+  OrbitImage.KControl.w_frame OrbitImage.KControl.arg0_kstep
+  OrbitImage.KControl.run_good_or_fire_K OrbitImage.KControl.noReturn_M_K
 -- Theorem 6 (thm:towers)
-#audit_clean ProtectedTower.step_inv ProtectedTower.iter_inv
+#audit_clean ProtectedTower.iter_inv ProtectedTower.step_inv
 -- Theorem 7 (thm:fail)
 #audit_clean NoDec.no_dec OrbitImage.KControl.dec_run_K OrbitImage.KControl.no_dec_fails_K
   OrbitImage.OrbitNestS.lastOcc_trun OrbitImage.KControl.lastOcc_fails_K
@@ -977,13 +1006,15 @@ open Ski.Audit
   Forget.exit_heads RaceForget.exit_K RaceForget.exit_parallel_fails_K
   OrbitImage.OrbitNestS.baton_law OrbitImage.KControl.batonK_frame
   OrbitImage.KControl.baton_law_fails_K UnitLaw.tg_no_step Ledger.hasTwin_of_pair
+  OrbitImage.KControl.tDec OrbitImage.KControl.cBatonK
 -- Proposition 10 (prop:unitK)
-#audit_clean UnitLaw.tK_run UnitLaw.aK_run UnitLaw.unit_K
+#audit_clean UnitLaw.tK_run UnitLaw.aK_run UnitLaw.unit_K UnitLaw.UnitSpec UnitLaw.tK UnitLaw.aK
 -- Proposition 11 (prop:round)
-#audit_clean UnitProtocol.entry1 UnitProtocol.fire1 UnitProtocol.entry2 UnitProtocol.round_of_spec
+#audit_clean UnitProtocol.round_of_spec UnitProtocol.entry1 UnitProtocol.fire1 UnitProtocol.entry2
+  UnitProtocol.Spec
 -- Proposition 12 (prop:bounds)
-#audit_clean SpecBound.step_inv SpecBound.run_inv SpecBound.start_P0 SpecBound.needs_copy
-  SpecBound.q_run SpecBound.no_SSLAB
+#audit_clean SpecBound.no_SSLAB SpecBound.step_inv SpecBound.run_inv SpecBound.start_P0
+  SpecBound.needs_copy SpecBound.q_run
 -- also cited in the paper
 #audit_clean Forget.to_exit_le FreeInput.start3 Ledger.batonI_run Ledger.dec_run_I
   Ledger.exit_I_parallel Ledger.kcnt_I Ledger.kcnt_K Ledger.kcnt_S Ledger.kcnt_noK Ledger.kcnt_run
@@ -1097,7 +1128,7 @@ open Ski.Audit
   RenewCell.branch0 RenewCell.branch0_chain RenewCell.branch1 RoutingLaw.routing_fails_K
   StallLaw.trun TagAfter.rd0 TapeCell.no_wrapped_first
 
-/-! ## S45 — The Zero Exit Cannot Reinstall a Store:: A Seven-Element Trap Model for Pure S (`s45-no-installer`) -/
+/-! ## S45 — The Zero Exit Cannot Reinstall a Store: A Seven-Element Trap Model for Pure S (`s45-no-installer`) -/
 
 -- Proposition 1 (prop:two)
 #audit_clean ReloadRun.two_reloads ReloadRun.start2_pure ReusedLoop.cy FirstReader.Ms
@@ -1125,7 +1156,7 @@ open Ski.Audit
   ReloadFamily.chain ReloadRun.pass ReusedLoop.cl SameCopy.ba SameCopy.base_rule SameCopy.nn
   StackTable.fm StackTable.mu SteeredLoop.J
 
-/-! ## S46 — What a Pure-S Zero Test Needs:: Clocks, the Right-End Law and a Self-Rebuilder (`s46-zero-tests`) -/
+/-! ## S46 — What a Pure-S Zero Test Needs: Clocks, the Right-End Law and a Self-Rebuilder (`s46-zero-tests`) -/
 
 -- Theorem 1 (thm:vary)
 #audit_clean VaryTest.zero_periodic VaryTest.zero_res MultiCounter.KCert.PhaseOk
@@ -1152,7 +1183,7 @@ open Ski.Audit
   ParityStack.Hd PushPop.Ln RFed.no_tie RFed.ord_step ReloadBase.Lq ReloadBase.cb ReusedLoop.cl
   Subtract.nu
 
-/-! ## S48 — The Zero Branch of a Pure-S Reload Loop: Reduces to One Routing Term (`s48-router-reduction`) -/
+/-! ## S48 — The Zero Branch of a Pure-S Reload Loop Reduces to One Routing Term (`s48-router-reduction`) -/
 
 -- Proposition 5 (prop:front)
 #audit_clean FirstReader.pk_vb LastingPair.hl_second LoopContract.PairC.hl
@@ -1173,7 +1204,7 @@ open Ski.Audit
   ParityStack.Hd RaceRound.U ReusedLoop.cl ReusedLoop.cl_closed ReusedLoop.qf ReusedLoop.rd
   ReusedLoop.zv SameCopy.ba SameCopy.nn SpineOrder.argsT_spine StackTable.mu
 
-/-! ## S49 — A Store-in-Front Pair of Pure S Cannot Serve Two Channels at Once: Two Obstructions to Carrying a Second Counter as Passive Data (`s49-third-channel`) -/
+/-! ## S49 — A Store-in-Front Pair of Pure S Cannot Serve Two Channels at Once Two Obstructions to Carrying a Second Counter as Passive Data (`s49-third-channel`) -/
 
 -- Definition 2 (def:passive)
 #audit_clean ParityReader.hdK PureSObstructions.hasI
@@ -1207,7 +1238,7 @@ open Ski.Audit
   PureSObstructions.on_ne_of_incomp PureSObstructions.subst2_of_hasI_false
   PureSObstructions.tag_first_unique Step2Reload.endless Step2Reload.reload_o
 
-/-! ## S50 — Hereditary Invariants for Arbitrary-Order Pure-S Reduction: One-Way Taint, Cross-Store Pairs, and Inert Towers (`s50-full-reduction`) -/
+/-! ## S50 — Hereditary Invariants for Arbitrary-Order Pure-S Reduction One-Way Taint, Cross-Store Pairs, and Inert Towers (`s50-full-reduction`) -/
 
 -- Lemma 2 (lem:bridge)
 #audit_clean TwoStoreObstruction.fullSStar_of_hd TwoStoreObstruction.fullS_of_step?
@@ -1241,7 +1272,7 @@ open Ski.Audit
   ChurchObstruction.no_fullS_to_K ChurchObstruction.no_fullS_to_KI ParityStack.Hd
   TwoStoreObstruction.hd_no_2arg_pureS_B TwoStoreObstruction.hd_no_cross_store_hl
 
-/-! ## S51 — Pointwise Fixed Points in Closed Pure S: Thirty-Five of Thirty-Eight Blocks Excluded, and a Diagonal Without Head Normal Form (`s51-pointwise-fixed-points`) -/
+/-! ## S51 — Pointwise Fixed Points in Closed Pure S Thirty-Five of Thirty-Eight Blocks Excluded, and a Diagonal Without Head Normal Form (`s51-pointwise-fixed-points`) -/
 
 -- Definition 2 (def:fold)
 #audit_clean Ncfp.fold_conv Conv.stable_iff HnfS.fold
@@ -1283,11 +1314,11 @@ open Ski.Audit
   A6Close.no_fp_SS_hnf1_norm A6Frontier.block25_exact A6Frontier.no_norm_fp_block25
   A6Walls.block14_exact A6Walls.block16_spine A6Walls.block24_spine A6Walls.block29_exact
   A6Walls.no_fp_SS_dead_y_blocks10 A6Walls.shape16 A6Walls.shape24 Conv.FirstStable HnfS.fold_lt
-  Ncfp.fold_apps Ncfp.mixed_combs OWSteps.app OWSteps.right
-  PointwiseFixedPoint.no_hnf_fp_of_bot_block PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block
-  PointwiseFixedPoint.rRank_lt PointwiseFixedPoint.wrap_rRank_lt WStep WSteps
+  Ncfp.fold_apps Ncfp.mixed_combs OWSteps.right PointwiseFixedPoint.no_hnf_fp_of_bot_block
+  PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block PointwiseFixedPoint.rRank_lt
+  PointwiseFixedPoint.wrap_rRank_lt WStep WSteps
 
-/-! ## S52 — Pure S Cannot Shrink a Normal Form: A Weak-Normalization Partition of the Thirty-Eight Blocks, and Successor-Only Scaling (`s52-active-scaling`) -/
+/-! ## S52 — Pure S Cannot Shrink a Normal Form A Weak-Normalization Partition of the Thirty-Eight Blocks, and Successor-Only Scaling (`s52-active-scaling`) -/
 
 -- Lemma 1 (lem:normlaws)
 #audit_clean WeakNormBlocks.norm_S WeakNormBlocks.norm_S1_iff WeakNormBlocks.norm_S2_iff
@@ -1335,7 +1366,7 @@ open Ski.Audit
   FireSubgrammar.t13_xnor_eternal FireUnbounded.spine_len_parity_both
   SDynamics.spineMod3Aut_has_non_collapsing_eternal SDynamics.w12_leaves SDynamics.w12_pure
 
-/-! ## S54 — What a Finite Observer of a Head Run of Pure S Cannot Certify:: the Collapse Criterion and Where It Stops (`s54-rational-observers`) -/
+/-! ## S54 — What a Finite Observer of a Head Run of Pure S Cannot Certify: the Collapse Criterion and Where It Stops (`s54-rational-observers`) -/
 
 -- Theorem 3 (thm:method)
 #audit_clean Univwild.not_universal_of_certifiable Univwild.co_halts_not_semidec

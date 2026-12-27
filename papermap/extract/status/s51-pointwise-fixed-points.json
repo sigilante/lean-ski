@@ -5,7 +5,7 @@
    "names": [{"name": "Ncfp.fold_conv", "role": "states"}, {"name": "Conv.stable_iff", "role": "states"}, {"name": "HnfS.fold", "role": "states"}, {"name": "OWSteps.app", "role": "wrong"}],
    "add": [], "missing": [],
    "evidence": "line 154: \"\\textup{(\\lean{Ncfp.fold\\_conv}, \\lean{Conv.stable\\_iff}; (M3) is \\lean{HnfS.fold}'s own \\lean{app} clause.)}\"",
-   "note": "(M1) is fold_conv, (M2) is stable_iff, and (M3) holds by the definition HnfS.fold, in its clause for an application. The word app in the paper refers to that clause; OWSteps.app is an unrelated theorem."},
+   "note": "(M1) is fold_conv, (M2) is stable_iff, and (M3) holds by the definition HnfS.fold, in its clause for an application. The word app in the paper refers to that clause."},
   {"label": "def:rank", "number": "3", "status": "mechanized",
    "names": [{"name": "PointwiseFixedPoint.rRank", "role": "states"}],
    "add": [{"name": "PointwiseFixedPoint.rRankB", "role": "supports"}], "missing": [],

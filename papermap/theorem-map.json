@@ -543,7 +543,7 @@
      "number": "2",
      "kind": "theorem",
      "title": "\\citep{s1}",
-     "status": "unstated",
+     "status": "mechanized",
      "decls": [
       {
        "name": "HnfSound.sound_head",
@@ -554,8 +554,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 136: \"\\begin{theorem}[\\citep{s1}]\\label{thm:s1}\"; header comment line 4: \"head reduction ->h*, hnf of t ...... HnfSound.HeadChain, sound_head, headChain_uniq\"; read the abstract, the introduction, the header map and the Mechanization section (lines 392-404)",
-     "note": "This theorem is quoted from a companion paper and this paper does not say which declaration states it. The header comments name HnfSound.sound_head under head reduction; it gives one direction only (a term whose block is not 36 head-reduces to a head normal form)."
+     "evidence": "line 393: \"All results except the reading of $P_k$ through B\\\"ohm trees ... are proved\"; line 136: \"\\begin{theorem}[\\citep{s1}]\\label{thm:s1}\"; header comment line 4: \"head reduction ->h*, hnf of t ...... HnfSound.HeadChain, sound_head, headChain_uniq\"; read the abstract, the introduction, the header map and the Mechanization section (lines 392-404)",
+     "note": "Quoted from the companion paper S1. The scope sentence of this paper covers all its results, and the paper names no declaration as this theorem; the source header lists HnfSound.sound_head, which gives one direction, under head reduction."
     },
     {
      "label": "lem:table",
@@ -4468,7 +4468,7 @@
      ],
      "missing": [],
      "evidence": "line 570: \"is \\texttt{S11.ct\\_pK},\"; lines 574-575: \"(CR) and (Std) are \\texttt{church\\_rosser} and \\texttt{wsteps\\_split}; (F2) is \\texttt{Full.run\\_total}\"",
-     "note": "The added declarations are the Lean forms of the assumptions the proof uses (Church-Rosser, standardization, totality of the head run) and the lemma that weak convertibility over SKI agrees with convertibility on S-terms, which is how the Lean statement reads the paper's convertibility."
+     "note": "The declarations cited in support are the Lean forms of the assumptions the proof uses (Church-Rosser, standardization, totality of the head run) and the lemma that weak convertibility over SKI agrees with convertibility on S-terms, which is how the Lean statement reads the paper's convertibility."
     },
     {
      "label": "cor:rests",
@@ -6194,7 +6194,7 @@
    "title": "Convertible Teeth Determine $\\bm{p_K}$ over $\\bm{S}$ but Not over $\\bm{\\{S,B,C\\}}$",
    "source": "master@506038c",
    "lean_pin_in_paper": "",
-   "paper_says": "The paper says its proofs are by hand, except that a Python script computes three head runs. Three results of its last section are mechanized in Lean 4 in Ski/PureSBasics.lean: the cancellation law (Theorem 10), the leaf-count remark (Remark 11) and the absolute form of the remark that S has no fixed-point combinator (Remark 14). It says the main theorem, Lemma 9 in general, Lemmas 12 and 14, the spare-argument form of Remark 14 and Proposition 15 are not mechanized.",
+   "paper_says": "The paper says its proofs are by hand, except that a Python script computes three head runs. Three results of its last section are mechanized in Lean 4 in Ski/PureSBasics.lean: the cancellation law (Theorem 10), the leaf-count remark (Remark 8) and the absolute form of the remark that S has no fixed-point combinator (Remark 13). It says the main theorem, Lemma 9 in general, Lemmas 12 and 14, the spare-argument form of Remark 13 and Proposition 15 are not mechanized.",
    "statements": [
     {
      "label": "thm:main",
@@ -6218,7 +6218,7 @@
      "decls": [],
      "missing": [],
      "evidence": "lines 131-133: \"which our script \\texttt{check\\_qbc.py} performs exactly; every other step is proved by hand.\"",
-     "note": "Covered by the paper's scope sentences: the proofs are by hand, and the only Lean results listed are Theorem 10 and Remarks 11 and 14."
+     "note": "Covered by the paper's scope sentences: the proofs are by hand, and the only Lean results listed are Theorem 10 and Remarks 8 and 13."
     },
     {
      "label": "lem:pass",
@@ -6254,7 +6254,7 @@
      "decls": [],
      "missing": [],
      "evidence": "lines 131-133: \"every other step is proved by hand.\"",
-     "note": "Covered by the paper's scope sentences: the proofs are by hand, and the only Lean results listed are Theorem 10 and Remarks 11 and 14."
+     "note": "Covered by the paper's scope sentences: the proofs are by hand, and the only Lean results listed are Theorem 10 and Remarks 8 and 13."
     },
     {
      "label": "(unlabelled corollary 7)",
@@ -6551,8 +6551,8 @@
      "status": "unstated",
      "decls": [],
      "missing": [],
-     "evidence": "Read the abstract, 'Assumptions and status' (lines 108-119), the proof (lines 179-184) and 'Data availability' (lines 425-441); none mentions this lemma.",
-     "note": "The lemma (normality, the size formula and the two occurrences) is not among the items the paper lists as mechanized, and it is proved by hand in the text."
+     "evidence": "Read the abstract, \"Assumptions and status\" (lines 108-119), the proof (lines 179-184), \"Data availability\" (lines 425-441) and the README (its section Lean, lines 73-78); none says this lemma is in Lean. README line 34 has a script check of the size formula for j < 200.",
+     "note": "The lemma (normality, the size formula and the two occurrences) is not among the items the paper lists as mechanized, and it is proved by hand in the text. A script checks the size formula for j < 200."
     },
     {
      "label": "lem:three",
@@ -6563,8 +6563,8 @@
      "status": "partial",
      "decls": [],
      "missing": [],
-     "evidence": "lines 433-434: \"It also mechanizes the three head runs of Lemma~\\ref{lem:three} for every term $z$\"; line 116: \"It does not mechanize the split into moves\"",
-     "note": "The paper says the three head runs are mechanized for every z, without naming the declarations. It does not say the last sentence (every stem reaches a head normal form in at most two head steps) is mechanized; that sentence serves the split into moves, which the paper says is not mechanized. A script also checks the lemma with z a variable."
+     "evidence": "lines 433-434: \"It also mechanizes the three head runs of Lemma~\\ref{lem:three} for every term $z$\"; line 116: \"It does not mechanize the split into moves\"; README line 26: \"Lemma 3 (the three head runs) on a variable `z`, every intermediate term as printed and every\"",
+     "note": "The paper says the three head runs are mechanized for every z, without naming the declarations. It does not say the last sentence (every stem reaches a head normal form in at most two head steps) is mechanized; that sentence serves the split into moves, which the paper says is not mechanized. A script checks the lemma, including the last sentence, with z a variable."
     },
     {
      "label": "thm:wb",
@@ -6617,7 +6617,7 @@
       }
      ],
      "missing": [],
-     "evidence": "lines 114-116: \"mechanizes the head runs behind Theorem~\\ref{thm:wb}, [...] and Corollary~\\ref{cor:nohnf}\"; line 436: \"and \\lean{B\\_no\\_nf}, \\lean{SAB\\_no\\_nf} and \\lean{W\\_no\\_nf}\"",
+     "evidence": "lines 114-116: \"mechanizes the head runs behind Theorem~\\ref{thm:wb}, [...] and Corollary~\\ref{cor:nohnf}\"; line 436: \"and \\lean{B\\_no\\_nf}, \\lean{SAB\\_no\\_nf} and \\lean{W\\_no\\_nf}\"; README line 78: \"the block facts of Theorem 4 and Corollary 5 (`B_no_nf`, `SAB_no_nf`, `W_no_nf`)\"",
      "note": "The three named declarations are the second sentence (no normal form for B, S A B and W). The paper says the first sentence (B has no head normal form) is mechanized too, but names no declaration for it."
     },
     {
@@ -6629,7 +6629,7 @@
      "status": "unstated",
      "decls": [],
      "missing": [],
-     "evidence": "Read the abstract, 'Assumptions and status' (lines 108-119), the proof (lines 333-342) and 'Data availability' (lines 425-441); none mentions this lemma.",
+     "evidence": "Read the abstract, \"Assumptions and status\" (lines 108-119), the proof (lines 333-342), \"Data availability\" (lines 425-441) and the README (its section Lean, lines 73-78); none mentions this lemma.",
      "note": "The lemma is not among the items the paper lists as mechanized; it is proved by hand in the text and serves Theorem 7, which the paper says is not mechanized."
     },
     {
@@ -6675,7 +6675,7 @@
      "status": "unstated",
      "decls": [],
      "missing": [],
-     "evidence": "Read the abstract, 'Assumptions and status' (lines 108-119), the proof (lines 405-407) and 'Data availability' (lines 425-441); none mentions this corollary.",
+     "evidence": "Read the abstract, \"Assumptions and status\" (lines 108-119), the proof (lines 405-407), \"Data availability\" (lines 425-441) and the README (its section Lean, lines 73-78); none says whether this corollary is in Lean.",
      "note": "The corollary is not among the items the paper lists as mechanized, and its proof is by Theorem 7, which the paper says is not mechanized."
     }
    ],
@@ -6700,7 +6700,7 @@
      "status": "unstated",
      "decls": [],
      "missing": [],
-     "evidence": "Read the abstract (lines 50-53), the Lean notes after each statement, and 'Data availability' (lines 477-500); neither the list of mechanized results nor the list of results not mechanized names this lemma.",
+     "evidence": "Read the abstract (lines 50-53), the Lean notes after each statement, \"Data availability\" (lines 477-500) and the README table (lines 8-20); neither the mechanized results nor the results listed as not mechanized include this lemma.",
      "note": "The paper cites Lean declarations (PureSBasics.Open.no_rel_I and its companions for B, C, T) for the consequence that exact realization is impossible, not for this lemma."
     },
     {
@@ -6727,7 +6727,7 @@
       }
      ],
      "missing": [],
-     "evidence": "line 166: \"\\noindent Lean: \\lean{Routing.shape}, \\lean{Routing.shape\\_item}.\"; lines 478-480: \"mechanizes [...] Lemma~\\ref{lem:cp}\"",
+     "evidence": "line 166: \"\\noindent Lean: \\lean{Routing.shape}, \\lean{Routing.shape\\_item}.\"; lines 478-480: \"mechanizes [...] Lemma~\\ref{lem:cp}\"; README line 10: \"Lemma 3 (closed prefix), Theorem 5 (W and NOB), Corollary 7 (no B) | Lean (`Routing.shape`, `Routing.shape_item`,\"",
      "note": ""
     },
     {
@@ -6738,13 +6738,6 @@
      "title": "W and NOB",
      "status": "mechanized",
      "decls": [
-      {
-       "name": "Routing.Good",
-       "module": "Routing",
-       "kind": "structure",
-       "role": "states",
-       "gate": "Audit.lean"
-      },
       {
        "name": "Routing.good_reach",
        "module": "Routing",
@@ -6767,6 +6760,13 @@
        "gate": "Audit.lean"
       },
       {
+       "name": "Routing.Good",
+       "module": "Routing",
+       "kind": "structure",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
        "name": "Routing.Hungry",
        "module": "Routing",
        "kind": "inductive",
@@ -6775,8 +6775,8 @@
       }
      ],
      "missing": [],
-     "evidence": "lines 481-484: \"Theorem~\\ref{thm:W} is mechanized as the node invariant \\lean{Routing.Good}, with the closed-prefix condition as a fifth clause, which \\lean{Routing.good\\_reach} establishes\"",
-     "note": "In Lean the theorem is the node invariant Good (the four clauses plus the closed-prefix condition) together with good_reach, which proves it at every node of every reduct; clauses W and N are also exported separately as theorem_W and nob. Hungry is the Lean form of the notion 'hungry' used in clause E."
+     "evidence": "line 196: \"Lean: \\lean{Routing.theorem\\_W} (clause \\cl{W}) and \\lean{Routing.nob} (clause \\cl{N}).\"; lines 481-483: \"Theorem~\\ref{thm:W} is mechanized as the node invariant \\lean{Routing.Good}, with the closed-prefix condition as a fifth clause\"; README line 10: \"all four clauses as the invariant `Routing.Good`, established at every node of every reduct by `Routing.good_reach`\"",
+     "note": "In Lean the theorem is good_reach: every node of every reduct satisfies the invariant Good, a definition with the four clauses and the closed-prefix condition as a fifth. Clauses W and N are also separate theorems, theorem_W and nob. Hungry is the Lean definition of the notion \"hungry\" in clause E."
     },
     {
      "label": "lem:mono",
@@ -6795,7 +6795,7 @@
       }
      ],
      "missing": [],
-     "evidence": "lines 221-222: \"Lean: \\lean{Routing.mono}, under the stronger hypothesis that every node of $e$ satisfies the full invariant \\lean{Routing.Good}\"",
+     "evidence": "lines 221-222: \"Lean: \\lean{Routing.mono}, under the stronger hypothesis that every node of $e$ satisfies the full invariant \\lean{Routing.Good}\"; README line 11: \"Lean (`Routing.mono`), under the full invariant `Good` rather than the closed-prefix condition alone\"",
      "note": "Lean proves the lemma under a stronger hypothesis than the paper states: every node satisfies the full five-clause invariant, not only the closed-prefix condition. The paper says this is the form its proof of Theorem W uses."
     },
     {
@@ -6815,7 +6815,7 @@
       }
      ],
      "missing": [],
-     "evidence": "line 291: \"\\noindent Lean: \\lean{Routing.no\\_B}.\"; lines 490-491: \"Not mechanized: Definition~\\ref{def:junk} and the readings of the results as realization statements\"",
+     "evidence": "line 291: \"\\noindent Lean: \\lean{Routing.no\\_B}.\"; lines 490-491: \"Not mechanized: Definition~\\ref{def:junk} and the readings of the results as realization statements\"; README lines 35-36: \"Lean states the theorems as \\\"no subterm of a reduct has the form ...\\\"; the reading as realization statements (Definition 2) is not mechanized.\"",
      "note": "Lean proves the first sentence (no reduct contains x (y z)). The second sentence, that no closed term realizes B up to junk anywhere, is a reading as a realization statement, which the paper says is not mechanized."
     },
     {
@@ -6842,7 +6842,7 @@
       }
      ],
      "missing": [],
-     "evidence": "lines 329-331: \"Lean: \\lean{Routing.ord} (the node form, for a list sorted by $\\le$) and \\lean{Routing.no\\_order\\_break} (the spine form for items); the head case\"",
+     "evidence": "lines 329-331: \"Lean: \\lean{Routing.ord} (the node form, for a list sorted by $\\le$) and \\lean{Routing.no\\_order\\_break} (the spine form for items); the head case\"; README line 12: \"Lean (`Routing.ord`; `Routing.no_order_break` for items, the head case by `ord`)\"",
      "note": "ord is the node form and no_order_break the spine form for items; the paper says the head case of the spine form is ord at the node of the head and first item. The data availability section speaks only of the node form."
     },
     {
@@ -6883,8 +6883,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 367: \"Lean: \\lean{Routing.no\\_C}, \\lean{Routing.no\\_junk\\_C}, \\lean{Routing.no\\_T}, \\lean{Routing.no\\_T\\_var}.\"; lines 490-491: \"Not mechanized: [...] the readings of the results as realization statements\"",
-     "note": "Lean proves the statements that no reduct contains the forbidden subterms; the paper lists the four declarations together without saying which clause each is. The last sentence, that no closed term realizes C or T up to junk anywhere, is a reading as a realization statement, which the paper says is not mechanized."
+     "evidence": "line 367: \"Lean: \\lean{Routing.no\\_C}, \\lean{Routing.no\\_junk\\_C}, \\lean{Routing.no\\_T}, \\lean{Routing.no\\_T\\_var}.\"; lines 490-491: \"Not mechanized: [...] the readings of the results as realization statements\"; README line 13: \"Lean (`Routing.no_C`, `no_junk_C`, `no_T`, `no_T_var`)\"",
+     "note": "Lean proves the statements that no reduct contains the forbidden subterms. The paper lists the four declarations together; reading their Lean statements, no_C is the clause on P z y, no_junk_C its instance with a variable for P and further variables after it, no_T_var the clause on y x, and no_T the general clause on y q. The last sentence, that no closed term realizes C or T up to junk anywhere, is a reading as a realization statement, which the paper says is not mechanized."
     },
     {
      "label": "thm:noI",
@@ -6895,7 +6895,7 @@
      "status": "not-mechanized",
      "decls": [],
      "missing": [],
-     "evidence": "lines 490-491: \"Not mechanized: Definition~\\ref{def:junk} and the readings of the results as realization statements, Theorem~\\ref{thm:noI},\"",
+     "evidence": "lines 490-491: \"Not mechanized: Definition~\\ref{def:junk} and the readings of the results as realization statements, Theorem~\\ref{thm:noI},\"; README line 14: \"Theorem 11 (no realizer of I up to tail junk with m >= 3) | Pencil\"",
      "note": "Proved on paper from a result of Visser and van Oostrom."
     },
     {
@@ -6907,8 +6907,8 @@
      "status": "not-mechanized",
      "decls": [],
      "missing": [],
-     "evidence": "lines 490-492: \"Not mechanized: [...] the readings of the results as realization statements, Theorem~\\ref{thm:noI}, Theorem~\\ref{thm:class}(a)\"; line 499: \"checks the three head runs of Theorem~\\ref{thm:class}(a) literally\"",
-     "note": "Part (a) is not mechanized (a script checks its three head runs); part (b) is Theorem 11, not mechanized; part (c) is a realization statement, which the paper says is not mechanized, although the statements about subterms behind it (Corollaries 7 and 10) are in Lean."
+     "evidence": "lines 490-492: \"Not mechanized: [...] the readings of the results as realization statements, Theorem~\\ref{thm:noI}, Theorem~\\ref{thm:class}(a)\"; README lines 15-17: \"Theorem 12(a) [...] | Pencil, and checked by `census.py`\", \"Theorem 12(b) [...] | Theorem 11 (pencil)\", \"Theorem 12(c) [...] | From Corollaries 7 and 10 (Lean)\"",
+     "note": "Part (a) is proved by hand, and a script checks its three head runs; part (b) is Theorem 11, proved by hand. Part (c) is a realization statement: the statements about subterms behind it (Corollaries 7 and 10) are in Lean, but the paper says the reading as realization statements is not mechanized."
     },
     {
      "label": "cor:sbi",
@@ -6919,8 +6919,8 @@
      "status": "not-mechanized",
      "decls": [],
      "missing": [],
-     "evidence": "lines 490-492: \"Not mechanized: [...] Example~\\ref{ex:launder} and Corollary~\\ref{cor:sbi}.\"",
-     "note": ""
+     "evidence": "lines 490-492: \"Not mechanized: [...] Example~\\ref{ex:launder} and Corollary~\\ref{cor:sbi}.\"; README line 19: \"Corollary 15, App. A [...] | Pencil: Lemma 9's proof extended to the B and I steps\"",
+     "note": "Proved by hand, by extending the proof of Lemma 9 to the B and I steps."
     }
    ],
    "also_cited": [
@@ -9282,7 +9282,7 @@
    "title": "A Loop with Two Stores in Pure $\\bm S$",
    "source": "master@506038c",
    "lean_pin_in_paper": "branch pure-s-launch",
-   "paper_says": "The paper says its one theorem is proved in Lean, in the module ReusedLoop, and names the declarations for each of its three parts; it adds that part (1) is proved for a Lean class of pairs that has the first property of the paper's definition only for the terms the loop needs. For the four lemmas the paper names no Lean declaration and says only that the README beside it lists the Lean names of all parts and lemmas; a Python script checks the rules of the table and the theorem for small values. One paragraph (two round programs in turn) is said to be proved only in Lean, in the module TwoStateLoop.",
+   "paper_says": "The paper says its one theorem is proved in Lean, in the module ReusedLoop of lean-ski (branch pure-s-launch, commit 3fa9f03), and names the declarations for each of its three parts; it adds that part (1) is proved for a Lean class of pairs that has the first property of the paper's definition of a pair only for the terms the loop needs. For the lemmas the paper refers to the README beside it, which lists the Lean declarations for each lemma and repeats that limit on the class of pairs. A Python script that shares no code with Lean checks the rules of the table and the theorem for small values; one paragraph (two round programs in turn) is said to be proved only in Lean, in the module TwoStateLoop.",
    "statements": [
     {
      "label": "thm:main",
@@ -9336,8 +9336,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 238: \"Theorem~\\ref{thm:main} is proved in Lean~4 ... Part~(1) is \\lean{called\\_lit}; it is proved in Lean for the class \\lean{Lp}, which has the first property ... only for the terms the loop needs\"",
-     "note": "The paper says the theorem is proved in Lean: part (1) is called_lit, part (2) is loop and loop_calls, part (3) is cl_closed and start_closed. Part (1) is stated in Lean for a class of pairs that has the first property of the paper's definition of a pair only for the terms the loop needs, so the Lean form of part (1) differs from the printed one. calls_all is a further fact, not part of the theorem: for an inert constant in place of the handed-over program, the loop program is not called again afterwards."
+     "evidence": "line 238: \"Part~(1) is \\lean{called\\_lit}; it is proved in Lean for the class \\lean{Lp}, which has the first property of Definition~\\ref{def:pair} only for the terms the loop needs\"; README line 27: \"Theorem 1 (1); (2); (3) | `ReusedLoop.called_lit`; `loop`, `loop_calls` (and `calls_all` for an inert D); `cl_closed`, `start_closed`\"",
+     "note": "The paper says the theorem is proved in Lean: part (1) is called_lit, part (2) is loop and loop_calls, part (3) is cl_closed and start_closed. Part (1) is stated in Lean for a class of pairs that has the first property of Definition 3 only for the terms the loop needs, so the Lean form of part (1) differs from the printed one. calls_all is a further fact, not part of the theorem: for an inert constant in place of D, the loop program is not called again afterwards."
     },
     {
      "label": "lem:visit",
@@ -9345,11 +9345,33 @@
      "number": "2",
      "kind": "lemma",
      "title": "",
-     "status": "unstated",
-     "decls": [],
+     "status": "mechanized",
+     "decls": [
+      {
+       "name": "SameCopy.base_rule",
+       "module": "SameCopy",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "FirstReader.at_letter",
+       "module": "FirstReader",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "MuPair.nu_mus",
+       "module": "MuPair",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract, the remark after the table (line 138) and the section on the Lean development (line 238): \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"",
-     "note": "The paper names no Lean declaration for this lemma; it says only that the README beside the paper lists the Lean names of all parts and lemmas. A script checks the rules of the table the proof uses."
+     "evidence": "line 238: \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"; README line 22: \"| Lemma 2 | `SameCopy.base_rule`; `MuPair.nu_mus` with `FirstReader.at_letter` |\"",
+     "note": "The README beside the paper gives these declarations for the lemma. The roles were told apart by reading the Lean statements: base_rule is the first claim (the visit to the base), at_letter is the second claim (the visit to a letter) for any store that satisfies a counting hypothesis, and nu_mus proves that hypothesis for a store of n letters, which gives the 62+52n steps. In the second claim Lean gives the term nu as S S u for some u, without the form of u that the lemma prints."
     },
     {
      "label": "lem:pair",
@@ -9357,11 +9379,47 @@
      "number": "4",
      "kind": "lemma",
      "title": "",
-     "status": "unstated",
-     "decls": [],
+     "status": "partial",
+     "decls": [
+      {
+       "name": "ReusedLoop.Lp.first",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "ReusedLoop.Lp.second",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "ReusedLoop.Lp.go",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "ReusedLoop.again",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "ReusedLoop.Lp",
+       "module": "ReusedLoop",
+       "kind": "inductive",
+       "role": "supports",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract, the remark after the table (line 138) and the section on the Lean development (line 238): \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"",
-     "note": "The paper names no Lean declaration for this lemma; it says only that the README beside the paper lists the Lean names of all parts and lemmas, and that the Lean class of pairs has the first property of the definition only for the terms the loop needs."
+     "evidence": "README line 23: \"| Definition 3; Lemma 4 | `ReusedLoop.Lp` (an inductive class); `Lp.go`, `Lp.first`, `Lp.second`, `again`. The first property of Definition 3 is in Lean only for the terms the loop needs |\"",
+     "note": "In Lean the pairs are the inductive class Lp, whose two rules build the pair of depth 0 of part (1) and the new pair of part (2). Lp.second proves the second property of a pair for every member of the class, with the printed number of steps; Lp.first and Lp.go prove the first property only for the visitors the loop sends, not for every term as Definition 3 asks. The roles were told apart by reading the Lean statements: again is the first 60 steps of the last run of part (2), the one that brings a visitor back from the reader to the old pair, and that run as a whole is not a separate declaration."
     },
     {
      "label": "lem:round",
@@ -9369,11 +9427,19 @@
      "number": "6",
      "kind": "lemma",
      "title": "One round",
-     "status": "unstated",
-     "decls": [],
+     "status": "partial",
+     "decls": [
+      {
+       "name": "ReusedLoop.round",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract, the remark after the table (line 138) and the section on the Lean development (line 238): \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"",
-     "note": "The paper names no Lean declaration for this lemma; it says only that the README beside the paper lists the Lean names of all parts and lemmas."
+     "evidence": "README line 26: \"| Lemma 6; Lemma 7 | `ReusedLoop.round`; `finish`, `leave`, `deliver` |\"; README line 23: \"The first property of Definition 3 is in Lean only for the terms the loop needs\"",
+     "note": "The README beside the paper gives round as the lemma, with the same number of steps. Lean states it for the pairs of its inductive class Lp, the pairs the loop builds, and not for every pair in the sense of Definition 3; the README says that this class has the first property of the definition only for the terms the loop needs."
     },
     {
      "label": "lem:end",
@@ -9381,11 +9447,33 @@
      "number": "7",
      "kind": "lemma",
      "title": "The end",
-     "status": "unstated",
-     "decls": [],
+     "status": "partial",
+     "decls": [
+      {
+       "name": "ReusedLoop.finish",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "ReusedLoop.leave",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "ReusedLoop.deliver",
+       "module": "ReusedLoop",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract, the remark after the table (line 138) and the section on the Lean development (line 238): \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"",
-     "note": "The paper names no Lean declaration for this lemma; it says only that the README beside the paper lists the Lean names of all parts and lemmas."
+     "evidence": "README line 26: \"| Lemma 6; Lemma 7 | `ReusedLoop.round`; `finish`, `leave`, `deliver` |\"; line 238: \"Lean states part~(2) with the class $\\mathcal S_k$; the form $\\pr{\\mu^k\\beta_D}X$ appears only in the proof.\"",
+     "note": "The README beside the paper gives three declarations for the lemma. Reading their Lean statements, they are three consecutive stretches of the run: finish goes from the call of the loop program to the second side with the visitor of the end program, leave is the 135 steps in which the loop program lets that visitor through, and deliver takes one letter off the second store and calls D on a packet. Their steps, with the one step between the first two, add up to the printed number. Lean states them for the pairs of its class Lp and gives the store handed over as a member of the class of stores with k letters, not in the printed form; that the loop program is called once more on the way is not in these three statements."
     }
    ],
    "also_cited": [
@@ -9429,7 +9517,7 @@
    "title": "Adding One Counter to Another in Pure $\\bm S$",
    "source": "master@506038c",
    "lean_pin_in_paper": "branch pure-s-launch",
-   "paper_says": "The paper says its one theorem is proved in Lean 4 in the module CounterTransfer of lean-ski (branch pure-s-launch, commit 3fa9f03), with no axioms beyond propext and Quot.sound, and it names the declarations for each part; the sentence about a constant exit is in Lean only for the exit I. It does not say whether the lemmas of the hand proof are Lean declarations; it says only that a README lists the Lean names of all parts. A separate script checks every rule of the table of rules and the theorem for small parameters; one comparison (a loop that writes no unit) is said to be proved only in Lean.",
+   "paper_says": "The paper says its one theorem is proved in Lean 4 in the module CounterTransfer of lean-ski (branch pure-s-launch, commit 3fa9f03), with no axioms beyond propext and Quot.sound, and it names the declarations for each part; the sentence about a constant exit is in Lean only for the exit I. For the lemmas the paper names no declaration; the README beside it lists the Lean declarations for each lemma and says that the Lean class of pairs fixes one particular term where the paper's definition allows any. A separate script checks every rule of the table of rules and the theorem for small parameters; the number of calls of the larger text D is checked by the script only, and one comparison (a loop that writes no unit) is said to be proved only in Lean.",
    "statements": [
     {
      "label": "thm:main",
@@ -9496,6 +9584,13 @@
        "gate": "Audit.lean"
       },
       {
+       "name": "CounterTransfer.at_empty",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
        "name": "CounterTransfer.same_run",
        "module": "CounterTransfer",
        "kind": "theorem",
@@ -9511,8 +9606,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 266: \"Theorem~\\ref{thm:main} is proved in Lean~4 [...] The number of steps and the calls in their order are \\LNtwo.\"; line 85: \"these are all the calls (in Lean for $e=I$)\" (\\LNtwo etc. are defined at lines 14-24)",
-     "note": "The paper says the theorem is proved in Lean: loop and calls give the number of steps and the calls in order, at_call is part (1), calls_before and calls_all are part (2), and closed, start_size and start_pure are part (3). The one sentence of part (2) about an exit that is a constant is in Lean only for the exit I, which is why this is marked partial. same_run justifies the way calls are counted (a marked run is the run of the machine after substitution), and more is the remark that an exit which runs on may make further calls."
+     "evidence": "line 266: \"Theorem~\\ref{thm:main} is proved in Lean~4 [...] The number of steps and the calls in their order are \\LNtwo.\"; line 85: \"these are all the calls (in Lean for $e=I$)\"; README line 26: \"| Theorem 1 (1); (2); (3) | `at_call` (every i; the last one also `at_empty`); `loop`, `calls`; `closed`, `start_size`, `start_pure` |\" (the macros \\LNtwo etc. are defined at lines 14-24)",
+     "note": "The paper says the theorem is proved in Lean: loop and calls give the number of steps and the calls in their order, at_call is part (1) for each call (the README adds at_empty for the last one), calls_before and calls_all belong to part (2), and closed, start_size and start_pure are part (3). The one sentence of part (2) about an exit that is a constant is in Lean only for the exit I, which is why this is marked partial. same_run justifies the way calls are counted (a marked run is the run of the machine after substitution), and more is the remark after the theorem that an exit which runs on may make further calls."
     },
     {
      "label": "lem:visit",
@@ -9520,11 +9615,40 @@
      "number": "2",
      "kind": "lemma",
      "title": "",
-     "status": "unstated",
-     "decls": [],
+     "status": "partial",
+     "decls": [
+      {
+       "name": "CounterTransfer.there",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "FirstReader.at_letter",
+       "module": "FirstReader",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "CounterTransfer.nu_A",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "EndOfPass.at_base",
+       "module": "EndOfPass",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract (line 60), the remarks after the theorem (lines 90-100), the paragraph on the table of rules (line 165) and 'The Lean development' (line 266); none says whether this lemma is a Lean declaration.",
-     "note": "The paper says the theorem is proved in Lean and names declarations for its parts only. It says a script checks the rules of the table that this lemma's proof uses."
+     "evidence": "line 266: \"The \\texttt{README} file lists the Lean names of all parts.\"; README line 22: \"| Lemma 2 | `there`, `nu_A`, `FirstReader.at_letter`, `EndOfPass.at_base` |\"",
+     "note": "The README beside the paper gives four declarations for the lemma, and no one of them is the lemma as printed. The roles were told apart by reading the Lean statements: there is the run with the printed form of nu but with the second argument of V left unspecified, and with nu_A, which supplies the counts for the counter A_n, it has the printed 21+52n steps; at_letter gives the second argument for a counter with at least one letter; at_base is the rule by which a reader at the bottom calls the program there. That the second argument begins with X when the counter is empty is not a statement of any of the four."
     },
     {
      "label": "lem:pair",
@@ -9532,11 +9656,40 @@
      "number": "4",
      "kind": "lemma",
      "title": "",
-     "status": "unstated",
-     "decls": [],
+     "status": "partial",
+     "decls": [
+      {
+       "name": "CounterTransfer.Pr.side",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "CounterTransfer.Sys.walk",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "CounterTransfer.Sys.walkB",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "CounterTransfer.Pr",
+       "module": "CounterTransfer",
+       "kind": "inductive",
+       "role": "supports",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract (line 60), the remarks after the theorem (lines 90-100) and 'The Lean development' (line 266): \"That units are counted is \\LNunit, and that the pair determines their number is \\LNthree.\"",
-     "note": "The paper does not say that this lemma is a Lean declaration. It names Lean declarations for two nearby remarks (that the calls count units, and that a pair determines its number of units), without attaching them to the lemma."
+     "evidence": "README line 23: \"| Definition 3; Lemma 4 | `Pr` (with the x of the loop); `Pr.side` (parts 1 and 2), `Sys.walk`, `Sys.walkB` |\"; README line 19: \"`op` (one particular x)\"",
+     "note": "The README beside the paper gives Pr.side as parts (1) and (2); reading the Lean statements, Sys.walk is the first sentence of part (3) and Sys.walkB the second, each with the printed number of steps and of calls. Lean proves them for its inductive class Pr of pairs, in which the term x of Definition 3 is the one particular term the loop makes, where the definition allows any term."
     },
     {
      "label": "lem:fetch",
@@ -9544,11 +9697,19 @@
      "number": "5",
      "kind": "lemma",
      "title": "The program is fetched",
-     "status": "unstated",
-     "decls": [],
+     "status": "mechanized",
+     "decls": [
+      {
+       "name": "CounterTransfer.fetch",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract (line 60), the remarks after the theorem (lines 90-100), the paragraph on the table of rules (line 165) and 'The Lean development' (line 266); none says whether this lemma is a Lean declaration.",
-     "note": "The paper says the theorem is proved in Lean and names declarations for its parts only."
+     "evidence": "README line 24: \"| Lemmas 5, 6, 7 | `fetch`, `round`, `finish` |\"",
+     "note": "The README beside the paper gives fetch as the lemma. Lean states it for any term with the two properties of Lemma 4 (1) and (2) in place of a pair, and for any counter with a counting hypothesis that the counter A_n satisfies; it gives the packet without stating that the term nu in it has the form S S u."
     },
     {
      "label": "lem:round",
@@ -9556,11 +9717,19 @@
      "number": "6",
      "kind": "lemma",
      "title": "One round",
-     "status": "unstated",
-     "decls": [],
+     "status": "partial",
+     "decls": [
+      {
+       "name": "CounterTransfer.round",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract (line 60), the remarks after the theorem (lines 90-100), the paragraph on the table of rules (line 165) and 'The Lean development' (line 266); none says whether this lemma is a Lean declaration.",
-     "note": "The paper says the theorem is proved in Lean and names declarations for its parts only."
+     "evidence": "README line 24: \"| Lemmas 5, 6, 7 | `fetch`, `round`, `finish` |\"; README line 23: \"`Pr` (with the x of the loop)\"",
+     "note": "The README beside the paper gives round as the lemma, with the same number of steps. Lean states it for the pairs of its inductive class Pr, in which the term x of Definition 3 is the one particular term the loop makes, where the definition allows any term; the new pair it produces is again in that class."
     },
     {
      "label": "lem:end",
@@ -9568,11 +9737,19 @@
      "number": "7",
      "kind": "lemma",
      "title": "The end",
-     "status": "unstated",
-     "decls": [],
+     "status": "mechanized",
+     "decls": [
+      {
+       "name": "CounterTransfer.finish",
+       "module": "CounterTransfer",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract (line 60), the remarks after the theorem (lines 90-100), the paragraph on the table of rules (line 165) and 'The Lean development' (line 266); none says whether this lemma is a Lean declaration.",
-     "note": "The paper says the theorem is proved in Lean and names declarations for its parts only."
+     "evidence": "README line 24: \"| Lemmas 5, 6, 7 | `fetch`, `round`, `finish` |\"",
+     "note": "The README beside the paper gives finish as the lemma. Lean states it for any term with the two properties of Lemma 4 (1) and (2) in place of a pair, and with the number of steps of one passage as a parameter; for the loader of the paper that number is 199, which gives the printed 324."
     }
    ],
    "also_cited": [
@@ -9629,7 +9806,7 @@
    "title": "Subtract and Compare in Pure $\\bm S$",
    "source": "master@506038c",
    "lean_pin_in_paper": "branch pure-s-launch",
-   "paper_says": "The paper says its theorem is proved in Lean, in the module Subtract, and names the declarations for its parts; it also says that the explicit forms of the store N printed in the theorem are not all in the Lean statements (in part (2) Lean names no form of N) and come from the hand proof, confirmed by a script for small values. Lemmas 4 and 5 are said to be cases of more general Lean statements. The paper does not say whether Lemma 2 is in Lean; the script checks it for small values. Some sizes and counts in the surrounding text are computed by the script only.",
+   "paper_says": "The paper says its theorem is proved in Lean, in the module Subtract, and names the declarations for its parts; it also says that the explicit forms of the store N printed in the theorem are not all in the Lean statements (in part (2) Lean names no form of N) and come from the hand proof, confirmed by a script for small values. Lemmas 4 and 5 are said to be cases of more general Lean statements, and the README beside the paper, which the paper says lists the Lean names of all parts, gives the Lean declarations for Lemma 2 as well, in a form for every store of a class. Some sizes and counts in the surrounding text are computed by the script only.",
    "statements": [
     {
      "label": "thm:main",
@@ -9666,11 +9843,67 @@
        "kind": "theorem",
        "role": "states",
        "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.st",
+       "module": "Subtract",
+       "kind": "def",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.se",
+       "module": "Subtract",
+       "kind": "def",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.subs0",
+       "module": "Subtract",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.subs1",
+       "module": "Subtract",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.st_values",
+       "module": "Subtract",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.se_values",
+       "module": "Subtract",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.sb",
+       "module": "Subtract",
+       "kind": "def",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Subtract.sb_hd",
+       "module": "Subtract",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 212: \"In~(2) Lean names no form of $N$. The forms of $N$ in Theorem~\\ref{thm:main} come from the proof above, and the script confirms them\"",
-     "note": "The paper says the theorem is proved in Lean: parts (1) and (2) with their step counts are compare, with handed adding the shape of the store in part (1), and part (3) is verdict (any e) and first (e = S). The explicit forms of the store N are not all in Lean: in part (1) Lean gives membership in a class of stores and one of four wrapper orders, and in part (2) no form at all; the printed forms come from the hand proof and a script confirms them for a, b up to 12."
+     "evidence": "line 212: \"In~(2) Lean names no form of $N$. The forms of $N$ in Theorem~\\ref{thm:main} come from the proof above, and the script confirms them\"; README line 28: \"Theorem 1 (1), (2), numbers of steps | `compare` with `st`, `se` (also `subs0`, `subs1`, `st_values`, `se_values`)\"; README line 30: \"Lean's `compare` says only \\\"some N\\\"\"",
+     "note": "The paper says the theorem is proved in Lean: parts (1) and (2) with their step counts are compare, with handed adding the shape of the store in part (1), and part (3) is verdict (any e) and first (e = S). The explicit forms of the store N are not all in Lean: in part (1) Lean gives membership in a class of stores and one of four wrapper orders, and in part (2) no form at all; the printed forms come from the hand proof and a script confirms them for a, b up to 12. The README also names the definitions of the two step counts (st, se), two lemmas behind compare, two tables of values, and the substitution used by first; these are given as supporting declarations."
     },
     {
      "label": "lem:visit",
@@ -9678,11 +9911,33 @@
      "number": "2",
      "kind": "lemma",
      "title": "The visit",
-     "status": "unstated",
-     "decls": [],
+     "status": "mechanized",
+     "decls": [
+      {
+       "name": "Subtract.letter",
+       "module": "Subtract",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "FirstReader.Ms.trip",
+       "module": "FirstReader",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "MuPair.nu_mus",
+       "module": "MuPair",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract and the section on the Lean development (lines 212-214); only line 214 mentions it: \"Lemmas~\\ref{lem:visit}--\\ref{lem:empty} for $k\\le10$\" (checked by the script)",
-     "note": "The paper names no Lean declaration for this lemma and does not say whether it is in Lean; it says a script checks it for k up to 10, and that the README beside the paper lists the Lean names of all parts."
+     "evidence": "README line 25: \"Lemma 2 (the visit) | `letter` with `FirstReader.Ms.trip`, `MuPair.nu_mus` (for every store of the class)\"; line 214: \"The \\texttt{README} file lists the Lean names of all parts.\"",
+     "note": "The paper itself names no Lean declaration at this lemma; its README gives letter, with two further declarations, and says the Lean form holds for every store of a class of stores rather than for the plain stack only. The Lean statement differs in form from the printed lemma: letter is stated for a store with at least one letter and for visitors that call their first argument, with the number of steps expressed through the parameters of the class, and the README names the passage to the base (Ms.trip) and the fact that the plain stack is in the class (nu_mus) alongside it."
     },
     {
      "label": "lem:letter",
@@ -9701,7 +9956,7 @@
       }
      ],
      "missing": [],
-     "evidence": "line 212: \"Lemma~\\ref{lem:letter} is a case of \\LNpop, which holds on every store of the class\" (\\LNpop is \\lean{nu\\_pop}, line 24)",
+     "evidence": "line 212: \"Lemma~\\ref{lem:letter} is a case of \\LNpop, which holds on every store of the class\" (\\LNpop is \\lean{nu\\_pop}, line 24); README line 27: \"Lemma 4; Lemma 5 | `nu_pop` (124 + (w + f) + 9 j + o steps); `FirstReader.pop_empty` (55 + 9 j + o)\"",
      "note": "The paper says the lemma is a case of a more general Lean statement that holds on every store of a class of stores; the Lean declaration is that general statement, not the lemma in its printed form."
     },
     {
@@ -9721,7 +9976,7 @@
       }
      ],
      "missing": [],
-     "evidence": "line 212: \"and Lemma~\\ref{lem:empty} a case of \\LNempty\" (\\LNempty is \\lean{FirstReader.pop\\_empty}, line 25)",
+     "evidence": "line 212: \"and Lemma~\\ref{lem:empty} a case of \\LNempty\" (\\LNempty is \\lean{FirstReader.pop\\_empty}, line 25); README line 27: \"Lemma 4; Lemma 5 | `nu_pop` (...); `FirstReader.pop_empty` (55 + 9 j + o)\"",
      "note": "The paper says the lemma is a case of a more general Lean statement from the library; the Lean declaration is that general statement, not the lemma in its printed form."
     }
    ],
@@ -10203,7 +10458,7 @@
    "title": "A Pure $\\bm S$ Term Is Not Reborn in a Head Run on Opaque Inputs",
    "source": "master@506038c",
    "lean_pin_in_paper": "486f91d",
-   "paper_says": "The paper says that Theorem 3, Corollary 4 and the runs of its three counterexamples are proved in Lean 4, in the module NoQuine, with no axioms beyond propext and Quot.sound; it gives six declaration names for them together, without saying which name is which statement. It does not say whether Lemma 1 is in Lean. Theorem 2 is Waldmann's theorem, cited from the literature; the paper says only that in Lean its reduction also has rules for K and I, and names no declaration for it.",
+   "paper_says": "The paper says that Theorem 3, Corollary 4 and the runs of its three counterexamples are proved in Lean 4, in the module NoQuine, with no axioms beyond propext and Quot.sound, and lists six declaration names for them together; the README beside the paper says which name is which statement, and also gives the Lean declarations for Lemma 1 and for Theorem 2 (Waldmann's theorem, cited from the literature). For Theorem 2 the paper notes that the Lean reduction also has rules for K and I, which never fire in terms built from S alone. For the three counterexamples Lean proves only the runs; that the conditions hold or fail at the start terms is read off the terms.",
    "statements": [
     {
      "label": "lem:prefix",
@@ -10211,11 +10466,26 @@
      "number": "1",
      "kind": "lemma",
      "title": "",
-     "status": "unstated",
-     "decls": [],
+     "status": "mechanized",
+     "decls": [
+      {
+       "name": "Taint.good_step",
+       "module": "Taint",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "Taint.good_hd",
+       "module": "Taint",
+       "kind": "theorem",
+       "role": "supports",
+       "gate": "Audit.lean"
+      }
+     ],
      "missing": [],
-     "evidence": "Read the abstract (line 32), the section 'The Lean development' (lines 109-113) and the text around the lemma (lines 59-67); line 111 names only \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples\".",
-     "note": "The paper's account of its Lean development names the theorem, the corollary and the examples, and does not mention this lemma."
+     "evidence": "README line 18: \"| Lemma 1 | `Taint.good_step` (along a run: `Taint.good_hd`) |\"; README line 17: \"the prefix condition (i) | `Taint.Good (fun t => tb t = true)`\"",
+     "note": "The paper's own account of its Lean development does not mention this lemma; its README gives the Lean declaration for it, and a second declaration for the same fact along a whole run, which is given here as supporting. The Lean lemma is stated for any property of terms that holds of an application exactly when it holds of one of its two parts; the paper's case is the property of containing K or I."
     },
     {
      "label": "thm:W",
@@ -10223,11 +10493,26 @@
      "number": "2",
      "kind": "theorem",
      "title": "{\\citep[Cor.~17",
-     "status": "partial",
-     "decls": [],
+     "status": "mechanized",
+     "decls": [
+      {
+       "name": "HeadRec.no_ground_loop",
+       "module": "HeadRec",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "HeadRec.Sub",
+       "module": "HeadRec",
+       "kind": "inductive",
+       "role": "supports",
+       "gate": ""
+      }
+     ],
      "missing": [],
-     "evidence": "line 111: \"In Lean the reduction of Theorem~\\ref{thm:W} also has rules for $K$ and $I$, which never fire in pure terms.\"; line 41: \"proved constructively in~\\citep{s7}\"",
-     "note": "This is Waldmann's theorem, cited from the literature and from an earlier paper of the series. The paper says the Lean form is stated for a reduction that also has rules for K and I, and it names no declaration, so no declaration is linked here."
+     "evidence": "README line 19: \"| Theorem 2 (Waldmann, Cor. 17) | `HeadRec.no_ground_loop` (with `HeadRec.Sub`) |\"; line 111: \"In Lean the reduction of Theorem~\\ref{thm:W} also has rules for $K$ and $I$, which never fire in pure terms.\"",
+     "note": "This is Waldmann's theorem, cited from the literature and from an earlier paper of the series; the README gives its Lean declaration, with the definition of subterm it uses. The paper says the Lean form is stated for a reduction that also has rules for K and I; these never fire in a term built from S alone, which is what the theorem is about."
     },
     {
      "label": "thm:main",
@@ -10241,20 +10526,20 @@
        "name": "NoQuine.never_arg",
        "module": "NoQuine",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "NoQuine.no_pure_birth",
        "module": "NoQuine",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4 [...] (\\lean{never\\_arg}, \\lean{no\\_pure\\_birth}, \\lean{opaqueArgs}, ...\"",
-     "note": "The paper says the theorem is proved in Lean and lists six declarations for the theorem, the corollary and the three examples together, without saying which declaration is which statement; the two given here are the first two of that list."
+     "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4\"; README lines 21-22: \"| Theorem 3 (1) | `NoQuine.never_arg` |\", \"| Theorem 3 (2) | `NoQuine.no_pure_birth` |\"",
+     "note": "The paper says the theorem is proved in Lean, and its README gives one declaration for each of the two parts. The README adds that the paper proves part (1) from part (2), whereas Lean proves part (1) directly."
     },
     {
      "label": "cor:opaque",
@@ -10268,13 +10553,13 @@
        "name": "NoQuine.opaqueArgs",
        "module": "NoQuine",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4 [...] (\\lean{never\\_arg}, \\lean{no\\_pure\\_birth}, \\lean{opaqueArgs}, ...\"",
-     "note": "The paper says the corollary is proved in Lean and lists six declarations for the theorem, the corollary and the three examples together, without saying which declaration is which statement; the one given here is the third of that list."
+     "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4\"; README line 23: \"| opaque for w; Corollary 4 | the hypothesis `hx` of `NoQuine.opaqueArgs`; `NoQuine.opaqueArgs` |\"",
+     "note": "The paper says the corollary is proved in Lean, and its README gives the declaration; the notion of an input opaque for w is the hypothesis of that declaration."
     }
    ],
    "also_cited": [
@@ -12348,7 +12633,7 @@
    "title": "A Closed Loop Body over $\\bm S$ Cannot Take an $\\bm S$-Coded Letter Off and Return",
    "source": "master@506038c",
    "lean_pin_in_paper": "17d3912",
-   "paper_says": "The paper says every numbered result is proved in Lean 4 in the repository, or is a two-line composition of named Lean results, except the one-line argument and the example of Remark 15, which are by hand. It names the Lean declarations in a list at the end of each proof, without saying which declaration in a list is the statement and which are steps of its proof. Every named declaration is said to be in the axiom gate, which admits only propext and Quot.sound.",
+   "paper_says": "The paper says every numbered result is proved in Lean 4 in the repository, or is a two-line composition of named Lean results, except the one-line argument and the example of Remark 15, which are by hand. It names the Lean declarations in a list at the end of each proof, and its README repeats these lists per statement; neither says which declaration in a list is the statement and which are steps of its proof, so here that is settled by reading the Lean statements. Every named declaration is said to be in the axiom gate, which admits only propext and Quot.sound.",
    "statements": [
     {
      "label": "lem:track",
@@ -12362,27 +12647,27 @@
        "name": "TwinLaw.trk_deep",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "TwinLaw.trk_left",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "TwinLaw.twin",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 80: \"(\\lean{TwinLaw.trk\\_deep}, \\lean{trk\\_left}, \\lean{twin}.)\"; line 220: \"Every numbered result is proved in Lean~4 ... or is a two-line composition of named Lean results\"",
-     "note": "The paper lists these declarations together at the end of the proof as the Lean counterpart of the lemma, without saying which of them states which clause."
+     "evidence": "line 80: \"(\\lean{TwinLaw.trk\\_deep}, \\lean{trk\\_left}, \\lean{twin}.)\"; README line 13: \"Lemma 2 (count, left neighbour, twin law) | Lean: `TwinLaw.trk_deep`, `trk_left`, `twin`\"; line 220: \"Every numbered result is proved in Lean~4\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. The three declarations are the three clauses of the lemma: the bound on the index, the law for the item to the left, and the twin law."
     },
     {
      "label": "prop:frozen",
@@ -12396,27 +12681,27 @@
        "name": "TwinLaw.frozen_run",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "TwinLaw.dec_frozen",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "TwinLaw.dprime_frozen",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 88: \"(\\lean{TwinLaw.frozen\\_run}, \\lean{dec\\_frozen}, \\lean{dprime\\_frozen}.)\"; line 220: \"Every numbered result is proved in Lean~4 ... or is a two-line composition of named Lean results\"",
-     "note": "The paper lists these declarations together at the end of the proof as the Lean counterpart of the proposition, without saying which of them states which clause."
+     "evidence": "line 88: \"(\\lean{TwinLaw.frozen\\_run}, \\lean{dec\\_frozen}, \\lean{dprime\\_frozen}.)\"; README line 14: \"Proposition 3 (frozen nodes) | Lean: `TwinLaw.frozen_run`, `dec_frozen`, `dprime_frozen`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. The first declaration is the general statement; the other two are its two named instances in the last sentence of the proposition."
     },
     {
      "label": "lem:order",
@@ -12430,27 +12715,27 @@
        "name": "TwinLaw.ord_step",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "TwinLaw.order_law",
        "module": "TwinLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "NoDec2.ord_init_r",
        "module": "NoDec2",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 96: \"(\\lean{TwinLaw.ord\\_step}, \\lean{order\\_law}; with trailing items \\lean{NoDec2.ord\\_init\\_r}.)\"; line 220: \"Every numbered result is proved in Lean~4 ...\"",
-     "note": "The paper lists these declarations together at the end of the proof, saying only that the last one is the form with trailing items; it does not say which of them states which clause."
+     "evidence": "line 96: \"(\\lean{TwinLaw.ord\\_step}, \\lean{order\\_law}; with trailing items \\lean{NoDec2.ord\\_init\\_r}.)\"; README line 15: \"Lemma 4 (order law) | Lean: `TwinLaw.ord_step`, `order_law`; trailing items `NoDec2.ord_init_r`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration says that a step keeps a term ordered, one that the start term with admissible trailing items is ordered, and one is the conclusion about items along the run; the last is stated in Lean for the start without trailing items."
     },
     {
      "label": "lem:absorb",
@@ -12464,21 +12749,21 @@
        "name": "NoDec.gB_step",
        "module": "NoDec",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "NoDec.absorbed_no_dec",
        "module": "NoDec",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "NoDec3.gBp_step",
        "module": "NoDec3",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
@@ -12490,8 +12775,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 108: \"(\\lean{NoDec.gB\\_step}, \\lean{absorbed\\_no\\_dec}; any $F$: \\lean{NoDec3.gBp\\_step}, \\lean{gBp\\_first}.)\"; line 220: \"Every numbered result is proved in Lean~4 ...\"",
-     "note": "The paper lists these declarations together at the end of the proof: the first two for the set of N-headed terms, the last two for an arbitrary set F, which is the generality of the printed lemma. It does not say which declaration states which clause."
+     "evidence": "line 108: \"(\\lean{NoDec.gB\\_step}, \\lean{absorbed\\_no\\_dec}; any $F$: \\lean{NoDec3.gBp\\_step}, \\lean{gBp\\_first}.)\"; README line 16: \"Lemma 6 (Z-absorption) | Lean: `NoDec.gB_step`, `absorbed_no_dec`; any forbidden set `NoDec3.gBp_step`, `gBp_first`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. For the set of N-headed terms, one declaration is the first sentence of the lemma and one the second. For an arbitrary set F, the first sentence is one declaration; the second sentence is not a single declaration but follows from that one and a lemma about one absorbed term with Z at its head, which is given here as supporting."
     },
     {
      "label": "lem:wrap",
@@ -12501,6 +12786,13 @@
      "title": "$Z$-wrap reduction",
      "status": "partial",
      "decls": [
+      {
+       "name": "NoDec.dec_needs_wrapN",
+       "module": "NoDec",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "NoDec.J_step",
        "module": "NoDec",
@@ -12530,13 +12822,6 @@
        "gate": "Audit.lean"
       },
       {
-       "name": "NoDec.dec_needs_wrapN",
-       "module": "NoDec",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
        "name": "NoDec.main'",
        "module": "NoDec",
        "kind": "theorem",
@@ -12559,8 +12844,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 126: \"with trailing items, \\lean{NoDec.main'} composed with \\lean{NoDec2.start\\_J\\_r} and \\lean{NoDec2.ord\\_init\\_r}\"; line 220: \"or is a two-line composition of named Lean results\"",
-     "note": "The printed lemma allows trailing items. The paper gives a list of Lean declarations for the lemma and says that the form with trailing items is obtained by composing three named Lean results; it names no single declaration that states the lemma with trailing items, and does not say which declaration states the form without them."
+     "evidence": "line 126: \"with trailing items, \\lean{NoDec.main'} composed with \\lean{NoDec2.start\\_J\\_r} and \\lean{NoDec2.ord\\_init\\_r}\"; line 220: \"or is a two-line composition of named Lean results\"; README line 17",
+     "note": "The printed lemma allows trailing items. In Lean the lemma is one declaration only for the start without trailing items; the paper says the form with trailing items is obtained by composing three named Lean results, and names no single declaration for it. The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements."
     },
     {
      "label": "lem:touch",
@@ -12571,21 +12856,21 @@
      "status": "mechanized",
      "decls": [
       {
-       "name": "PassengerTouch.inv_step",
-       "module": "PassengerTouch",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
        "name": "PassengerTouch.first_touch",
        "module": "PassengerTouch",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "PassengerTouch.first_touch_next",
+       "module": "PassengerTouch",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "PassengerTouch.inv_step",
        "module": "PassengerTouch",
        "kind": "theorem",
        "role": "supports",
@@ -12593,8 +12878,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 141: \"(\\lean{PassengerTouch.inv\\_step}, \\lean{first\\_touch}, \\lean{first\\_touch\\_next}.)\"; line 220: \"Every numbered result is proved in Lean~4 ...\"",
-     "note": "The paper lists these declarations together at the end of the proof as the Lean counterpart of the lemma, without saying which of them states which clause."
+     "evidence": "line 141: \"(\\lean{PassengerTouch.inv\\_step}, \\lean{first\\_touch}, \\lean{first\\_touch\\_next}.)\"; README line 18: \"Lemma 9 (first touch) | Lean: `PassengerTouch.inv_step`, `first_touch`, `first_touch_next`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration is the alternative in the lemma and one is its last clause about the next step; the third says that a step keeps the invariant used in the proof."
     },
     {
      "label": "thm:atom",
@@ -12604,6 +12889,27 @@
      "title": "",
      "status": "mechanized",
      "decls": [
+      {
+       "name": "NoDec.no_wrap_reach",
+       "module": "NoDec",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "NoDec.no_dec",
+       "module": "NoDec",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "NoDec2.no_dec_trail",
+       "module": "NoDec2",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "NoDec.thd_vfree",
        "module": "NoDec",
@@ -12638,32 +12944,11 @@
        "kind": "theorem",
        "role": "supports",
        "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec.no_wrap_reach",
-       "module": "NoDec",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec.no_dec",
-       "module": "NoDec",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec2.no_dec_trail",
-       "module": "NoDec2",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 167: \"(\\lean{NoDec.start\\_full}, \\lean{noWrapN}, \\lean{full\\_step}, \\lean{reach}, \\lean{no\\_wrap\\_reach}, \\lean{no\\_dec}; with trailing items \\lean{NoDec2.no\\_dec\\_trail}.)\"; line 220",
-     "note": "The paper lists these declarations together at the end of the proof, saying only that the last one is the form with trailing items; it does not say which of them is the statement. NoDec.thd_vfree is cited inside the proof for the case that the body is K or I."
+     "evidence": "line 167: \"(\\lean{NoDec.start\\_full}, \\lean{noWrapN}, \\lean{full\\_step}, \\lean{reach}, \\lean{no\\_wrap\\_reach}, \\lean{no\\_dec}; with trailing items \\lean{NoDec2.no\\_dec\\_trail}.)\"; README line 20",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. The theorem is three declarations: no N-headed argument at a return without trailing items, the same with admissible trailing items, and that no term of the run without trailing items is a Z-wrap. The others are the steps of the proof: the invariant at the start, its preservation, and that no state is a Z-wrap; one is cited inside the proof for a closed term never having Z at its head."
     },
     {
      "label": "lem:count",
@@ -12677,7 +12962,28 @@
        "name": "NoDec3.sub_ne_lt",
        "module": "NoDec3",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "NoDec3.notbad",
+       "module": "NoDec3",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "NoDec4.rs_ne_lt",
+       "module": "NoDec4",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "NoDec4.notbadZ",
+       "module": "NoDec4",
+       "kind": "theorem",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
@@ -12686,32 +12992,11 @@
        "kind": "theorem",
        "role": "supports",
        "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec3.notbad",
-       "module": "NoDec3",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec4.rs_ne_lt",
-       "module": "NoDec4",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec4.notbadZ",
-       "module": "NoDec4",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 181: \"(\\lean{NoDec3.sub\\_ne\\_lt}, \\lean{sub\\_ne\\_num}, \\lean{notbad}; \\lean{NoDec4.rs\\_ne\\_lt}, \\lean{notbadZ}.)\"; line 220: \"Every numbered result is proved in Lean~4 ...\"",
-     "note": "The paper lists these declarations together at the end of the proof as the Lean counterpart of the lemma, without saying which of them states which of its three parts."
+     "evidence": "line 181: \"(\\lean{NoDec3.sub\\_ne\\_lt}, \\lean{sub\\_ne\\_num}, \\lean{notbad}; \\lean{NoDec4.rs\\_ne\\_lt}, \\lean{notbadZ}.)\"; README line 21: \"Lemma 11 (letter count) | Lean: `NoDec3.sub_ne_lt`, `sub_ne_num`, `notbad`; `NoDec4.rs_ne_lt`, `notbadZ`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. Parts (i) and (ii) are one declaration each, and part (iii) is two, one for each of (i) and (ii) after the second substitution; the remaining declaration is the half of part (ii) that excludes the number itself, a step towards it."
     },
     {
      "label": "thm:real",
@@ -12721,6 +13006,27 @@
      "title": "",
      "status": "mechanized",
      "decls": [
+      {
+       "name": "NoDec3.real_no_dec",
+       "module": "NoDec3",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "NoDec3.real_no_dec_trail",
+       "module": "NoDec3",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "NoDec3.real_no_dec_closed_trail",
+       "module": "NoDec3",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "NoDec3.tstep_sub",
        "module": "NoDec3",
@@ -12736,27 +13042,6 @@
        "gate": "Audit.lean"
       },
       {
-       "name": "NoDec3.real_no_dec",
-       "module": "NoDec3",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec3.real_no_dec_trail",
-       "module": "NoDec3",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "NoDec3.real_no_dec_closed_trail",
-       "module": "NoDec3",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
        "name": "NoDec3.sim_step",
        "module": "NoDec3",
        "kind": "theorem",
@@ -12765,8 +13050,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 189: \"(\\lean{NoDec3.tstep\\_sub}, \\lean{gB\\_sub}, \\lean{sim\\_step}, \\lean{real\\_no\\_dec}, \\lean{real\\_no\\_dec\\_trail}, \\lean{real\\_no\\_dec\\_closed\\_trail}.)\"; line 220",
-     "note": "The paper lists these six declarations together at the end of the proof as the Lean counterpart of the theorem, without saying which of them is the statement."
+     "evidence": "line 189: \"(\\lean{NoDec3.tstep\\_sub}, \\lean{gB\\_sub}, \\lean{sim\\_step}, \\lean{real\\_no\\_dec}, \\lean{real\\_no\\_dec\\_trail}, \\lean{real\\_no\\_dec\\_closed\\_trail}.)\"; README line 22",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. The theorem is three declarations: without trailing items, with the images of admissible trailing items, and with closed trailing items. The other three are steps of the proof: the substitution commutes with the head step, it carries absorbed terms to absorbed terms, and a step keeps the relation between the two runs."
     },
     {
      "label": "thm:concrete",
@@ -12780,27 +13065,27 @@
        "name": "NoDec4.concrete_no_dec",
        "module": "NoDec4",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "NoDec4.concrete_no_dec_noP",
        "module": "NoDec4",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "NoDec4.concrete_no_dec_closed_trail",
        "module": "NoDec4",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 207: \"(\\lean{NoDec4.concrete\\_no\\_dec}, \\lean{concrete\\_no\\_dec\\_noP}, \\lean{concrete\\_no\\_dec\\_closed\\_trail}.)\"; line 220: \"Every numbered result is proved in Lean~4 ...\"",
-     "note": "The paper lists these declarations together at the end of the proof as the Lean counterpart of the theorem, without saying which of them states which of its cases."
+     "evidence": "line 207: \"(\\lean{NoDec4.concrete\\_no\\_dec}, \\lean{concrete\\_no\\_dec\\_noP}, \\lean{concrete\\_no\\_dec\\_closed\\_trail}.)\"; README line 24: \"Theorem 14 (concrete continuation, first hand-over) | Lean: `NoDec4.concrete_no_dec`, `concrete_no_dec_noP`, `concrete_no_dec_closed_trail`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. The three declarations are the three cases of the theorem: a closed continuation, any continuation without the marker atom, and a closed continuation with closed trailing items."
     }
    ],
    "also_cited": [
@@ -12886,7 +13171,7 @@
    "title": "Which Laws of Head Reduction over $\\bm S$ Survive the Rules of $\\bm K$ and $\\bm I$: A Control Experiment",
    "source": "master@506038c",
    "lean_pin_in_paper": "f551810",
-   "paper_says": "The paper says every numbered statement is proved in Lean 4 in the repository, and that the printed proofs summarize the Lean proofs; Proposition 12(1) is said to be a composition of two named Lean results. It says Lean does not check the two readings in Remark 9, the reading of one run after Theorem 7, or the reading of the proof of Proposition 12(1). Declarations are named in lists at the end of proofs; for the surviving laws the paper also names the original law for the rule of S alone, which is a different statement from the one printed.",
+   "paper_says": "The paper says every numbered statement is proved in Lean 4 in the repository, and that the printed proofs summarize the Lean proofs; Proposition 12(1) is said to be a composition of two named Lean results. It says Lean does not check the two readings in Remark 8, the reading of one run after Theorem 7, or the reading of the proof of Proposition 12(1). Declarations are named in lists at the end of proofs and, per statement, in the README; for the surviving laws the paper also names the original law for the rule of S alone, which is a different statement from the one printed.",
    "statements": [
     {
      "label": "lem:embed",
@@ -12897,14 +13182,14 @@
      "status": "mechanized",
      "decls": [
       {
-       "name": "OrbitImage.KControl.kstep_of_tstep",
+       "name": "OrbitImage.KControl.krun_of_trun",
        "module": "KControl",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
-       "name": "OrbitImage.KControl.krun_of_trun",
+       "name": "OrbitImage.KControl.kstep_of_tstep",
        "module": "KControl",
        "kind": "theorem",
        "role": "supports",
@@ -12912,8 +13197,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 70: \"(\\lean{KControl.kstep\\_of\\_tstep}, \\lean{krun\\_of\\_trun}.)\"; line 250: \"Every numbered statement is proved in Lean~4\"",
-     "note": "The paper lists the two declarations together at the end of the proof, without saying which of them is the statement."
+     "evidence": "line 70: \"(\\lean{KControl.kstep\\_of\\_tstep}, \\lean{krun\\_of\\_trun}.)\"; README line 15: \"Lemma 1 (embedding: an S-run is an SKI-run) | Lean: `KControl.kstep_of_tstep`, `krun_of_trun`, `trun_ne_of_krun_ne`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration is the lemma for runs; the other is the same fact for a single step, from which it follows. The README also lists a corollary that the paper cites after the lemma, not as the lemma."
     },
     {
      "label": "thm:frozen",
@@ -12923,6 +13208,13 @@
      "title": "frozen first argument",
      "status": "mechanized",
      "decls": [
+      {
+       "name": "OrbitImage.KControl.frozen_arg1_K",
+       "module": "KControl",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "OrbitImage.KControl.good_or_fire_K",
        "module": "KControl",
@@ -12936,18 +13228,11 @@
        "kind": "theorem",
        "role": "supports",
        "gate": "Audit.lean"
-      },
-      {
-       "name": "OrbitImage.KControl.frozen_arg1_K",
-       "module": "KControl",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 84: \"(\\lean{KControl.good\\_or\\_fire\\_K}, \\lean{good\\_krun}, \\lean{frozen\\_arg1\\_K}; the law for $S$ is \\lean{OrbitCouple.frozen\\_arg1}.)\"; line 250",
-     "note": "The paper lists the first three declarations together at the end of the proof, without saying which of them is the statement. OrbitCouple.frozen_arg1 is the original law for the rule of S alone, not the theorem printed here, which is about runs with the rules of S, K and I."
+     "evidence": "line 84: \"(\\lean{KControl.good\\_or\\_fire\\_K}, \\lean{good\\_krun}, \\lean{frozen\\_arg1\\_K}; the law for $S$ is \\lean{OrbitCouple.frozen\\_arg1}.)\"; README line 16",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration is the theorem; two are the steps of its proof, that a step and a run keep a term good. OrbitCouple.frozen_arg1 is the original law for the rule of S alone, which the paper names beside it; it is not the statement printed here, which is about runs with the rules of S, K and I."
     },
     {
      "label": "thm:order",
@@ -12957,6 +13242,13 @@
      "title": "order law",
      "status": "mechanized",
      "decls": [
+      {
+       "name": "OrbitImage.KControl.order_law_K",
+       "module": "KControl",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "OrbitImage.KControl.ord_kstep",
        "module": "KControl",
@@ -12970,18 +13262,11 @@
        "kind": "theorem",
        "role": "supports",
        "gate": "Audit.lean"
-      },
-      {
-       "name": "OrbitImage.KControl.order_law_K",
-       "module": "KControl",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 94: \"(\\lean{KControl.ord\\_kstep}, \\lean{ord\\_krun}, \\lean{order\\_law\\_K}; the law for $S$ is \\lean{TwinLaw.order\\_law}.)\"; line 250",
-     "note": "The paper lists the first three declarations together at the end of the proof, without saying which of them is the statement. TwinLaw.order_law is the original law for the rule of S alone, not the theorem printed here."
+     "evidence": "line 94: \"(\\lean{KControl.ord\\_kstep}, \\lean{ord\\_krun}, \\lean{order\\_law\\_K}; the law for $S$ is \\lean{TwinLaw.order\\_law}.)\"; README line 17",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration is the theorem; two are the steps of its proof, that a step and a run keep a term ordered. TwinLaw.order_law is the original law for the rule of S alone, which the paper names beside it; it is not the statement printed here, which is about runs with the rules of S, K and I."
     },
     {
      "label": "thm:templates",
@@ -12991,6 +13276,34 @@
      "title": "template laws",
      "status": "mechanized",
      "decls": [
+      {
+       "name": "OrbitImage.KControl.bare_law_K",
+       "module": "KControl",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "OrbitImage.KControl.flip_law_K",
+       "module": "KControl",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "OrbitImage.KControl.bareg_law_K",
+       "module": "KControl",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "OrbitImage.KControl.reentryM_law_K",
+       "module": "KControl",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "OrbitImage.KControl.w_kstep",
        "module": "KControl",
@@ -13006,28 +13319,7 @@
        "gate": "Audit.lean"
       },
       {
-       "name": "OrbitImage.KControl.bare_law_K",
-       "module": "KControl",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "OrbitImage.KControl.flip_law_K",
-       "module": "KControl",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
        "name": "OrbitImage.KControl.arg0_kstep",
-       "module": "KControl",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
-      },
-      {
-       "name": "OrbitImage.KControl.bareg_law_K",
        "module": "KControl",
        "kind": "theorem",
        "role": "supports",
@@ -13046,18 +13338,11 @@
        "kind": "theorem",
        "role": "supports",
        "gate": "Audit.lean"
-      },
-      {
-       "name": "OrbitImage.KControl.reentryM_law_K",
-       "module": "KControl",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 116: \"(\\lean{KControl.w\\_kstep}, \\lean{w\\_frame}, \\lean{bare\\_law\\_K}, \\lean{flip\\_law\\_K}; ... The laws for $S$ are \\lean{OrbitNestS.bare\\_law}, \\lean{bareg\\_law} and \\lean{reentryM\\_law}\"; line 250",
-     "note": "The paper lists nine declarations in three groups at the end of the proof, without saying which of them state the four cases and which are steps of their proofs. The three OrbitNestS declarations are the original laws for the rule of S alone, not the cases printed here."
+     "evidence": "README line 19: \"Lean: (1) `KControl.bare_law_K`; (2) `bareg_law_K`; (3) `flip_law_K`, ...; (4) `reentryM_law_K`, ...; invariants `w_kstep`, `w_frame`, `arg0_kstep`, ...\"; line 116: \"The laws for $S$ are \\lean{OrbitNestS.bare\\_law}, \\lean{bareg\\_law} and \\lean{reentryM\\_law}\"",
+     "note": "The paper lists nine declarations at the end of the proof; its README says which one is each of the four cases and calls the other five invariants, that is, steps of the proofs. The three OrbitNestS declarations are the original laws for the rule of S alone, which the paper names beside them; they are not the cases printed here."
     },
     {
      "label": "thm:towers",
@@ -13068,14 +13353,14 @@
      "status": "mechanized",
      "decls": [
       {
-       "name": "ProtectedTower.step_inv",
+       "name": "ProtectedTower.iter_inv",
        "module": "ProtectedTower",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
-       "name": "ProtectedTower.iter_inv",
+       "name": "ProtectedTower.step_inv",
        "module": "ProtectedTower",
        "kind": "theorem",
        "role": "supports",
@@ -13083,8 +13368,8 @@
       }
      ],
      "missing": [],
-     "evidence": "line 128: \"(\\lean{ProtectedTower.step\\_inv}, \\lean{iter\\_inv}; the law for $S$ is \\lean{ProtectedTower.hd\\_inv}.)\"; line 250: \"Every numbered statement is proved in Lean~4\"",
-     "note": "The paper lists the first two declarations together at the end of the proof, without saying which of them is the statement. ProtectedTower.hd_inv is the original law for the rule of S alone, not the theorem printed here."
+     "evidence": "line 128: \"(\\lean{ProtectedTower.step\\_inv}, \\lean{iter\\_inv}; the law for $S$ is \\lean{ProtectedTower.hd\\_inv}.)\"; README line 20: \"Theorem 6 (protected towers; survives) | Lean: `ProtectedTower.step_inv`, `iter_inv`; law for S `hd_inv`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration is the theorem for runs; the other is the same fact for a single step, from which it follows. ProtectedTower.hd_inv is the original law for the rule of S alone, which the paper names beside it; it is not the statement printed here, which is about runs with the rules of S, K and I."
     },
     {
      "label": "thm:fail",
@@ -13212,11 +13497,25 @@
        "kind": "theorem",
        "role": "supports",
        "gate": "Audit.lean"
+      },
+      {
+       "name": "OrbitImage.KControl.tDec",
+       "module": "KControl",
+       "kind": "def",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "OrbitImage.KControl.cBatonK",
+       "module": "KControl",
+       "kind": "def",
+       "role": "supports",
+       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "lines 162-168: \"The Lean kernel checks the witnesses, which are finite runs. We name the law for $S$ and then the witness. (1) \\lean{NoDec.no\\_dec}; \\lean{KControl.dec\\_run\\_K} and \\lean{no\\_dec\\_fails\\_K}.\"",
-     "note": "Each of the five parts says that a law holds for the rule of S alone and fails with the rules of K and I by a witness; for each part the paper names first the Lean declaration of the law for S and then the declarations of the witness. In part (3), Ledger.tg_no_twin is the clause that the witness term has no twin pair, proved with the help of Ledger.hasTwin_of_pair; UnitLaw.tg_no_step is a further fact (no step of S has the witness term as its result) that the theorem does not state."
+     "evidence": "lines 162-168: \"The Lean kernel checks the witnesses, which are finite runs. We name the law for $S$ and then the witness. (1) \\lean{NoDec.no\\_dec}; \\lean{KControl.dec\\_run\\_K} and \\lean{no\\_dec\\_fails\\_K}.\"; README lines 21-25",
+     "note": "Each of the five parts says that a law holds for the rule of S alone and fails with the rules of K and I by a witness; for each part the paper names first the Lean declaration of the law for S and then the declarations of the witness. In part (3), Ledger.tg_no_twin is the clause that the witness term has no twin pair, proved with the help of Ledger.hasTwin_of_pair; UnitLaw.tg_no_step is a further fact (no step of S has the witness term as its result) that the theorem does not state. The README, which predates that Lean lemma, still says the clause is read off by hand. The README also names the Lean definitions of the witness term of part (1) and of the witness frame of part (5)."
     },
     {
      "label": "prop:unitK",
@@ -13230,27 +13529,48 @@
        "name": "UnitLaw.tK_run",
        "module": "UnitLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "UnitLaw.aK_run",
        "module": "UnitLaw",
        "kind": "theorem",
-       "role": "supports",
+       "role": "states",
        "gate": "Audit.lean"
       },
       {
        "name": "UnitLaw.unit_K",
        "module": "UnitLaw",
        "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "UnitLaw.UnitSpec",
+       "module": "UnitLaw",
+       "kind": "def",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "UnitLaw.tK",
+       "module": "UnitLaw",
+       "kind": "def",
+       "role": "supports",
+       "gate": "Audit.lean"
+      },
+      {
+       "name": "UnitLaw.aK",
+       "module": "UnitLaw",
+       "kind": "def",
        "role": "supports",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 214: \"The Lean kernel checks the two runs (\\lean{UnitLaw.tK\\_run}, \\lean{aK\\_run}, \\lean{unit\\_K}).\"",
-     "note": "The paper gives the three declarations together as the Lean check of the two runs of the proposition, without saying which declaration is which run or which is the statement as a whole."
+     "evidence": "line 214: \"The Lean kernel checks the two runs (\\lean{UnitLaw.tK\\_run}, \\lean{aK\\_run}, \\lean{unit\\_K}).\"; README line 28: \"Definition 9, Proposition 10 (the unit, with K) | Lean: `UnitLaw.UnitSpec`, `tK`, `aK`, `tK_run`, `aK_run`, `unit_K`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. Two declarations are the two runs of the proposition, and the third says that the term is a unit of a driver tower in the sense of Definition 9. The README also names the Lean definitions of that notion, of the term and of its slot."
     },
     {
      "label": "prop:round",
@@ -13260,6 +13580,13 @@
      "title": "a round from the routing specification",
      "status": "mechanized",
      "decls": [
+      {
+       "name": "UnitProtocol.round_of_spec",
+       "module": "UnitProtocol",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "UnitProtocol.entry1",
        "module": "UnitProtocol",
@@ -13282,16 +13609,16 @@
        "gate": "Audit.lean"
       },
       {
-       "name": "UnitProtocol.round_of_spec",
+       "name": "UnitProtocol.Spec",
        "module": "UnitProtocol",
-       "kind": "theorem",
+       "kind": "def",
        "role": "supports",
        "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 226: \"(\\lean{UnitProtocol.entry1}, \\lean{fire1}, \\lean{entry2}, \\lean{round\\_of\\_spec}.)\"; line 250: \"Every numbered statement is proved in Lean~4\"",
-     "note": "The paper lists the four declarations together at the end of the proof, without saying which of them is the statement."
+     "evidence": "line 226: \"(\\lean{UnitProtocol.entry1}, \\lean{fire1}, \\lean{entry2}, \\lean{round\\_of\\_spec}.)\"; README line 30: \"Proposition 11 (...) | Lean: `UnitProtocol.Spec`, `entry1`, `fire1`, `entry2`, `round_of_spec`\"",
+     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration is the proposition; the other three are the finite runs its proof puts together. The README also names the Lean definition of the routing specification."
     },
     {
      "label": "prop:bounds",
@@ -13301,6 +13628,13 @@
      "title": "two bounds on routing",
      "status": "partial",
      "decls": [
+      {
+       "name": "SpecBound.no_SSLAB",
+       "module": "SpecBound",
+       "kind": "theorem",
+       "role": "states",
+       "gate": "Audit.lean"
+      },
       {
        "name": "SpecBound.step_inv",
        "module": "SpecBound",
@@ -13335,18 +13669,11 @@
        "kind": "theorem",
        "role": "supports",
        "gate": "Audit.lean"
-      },
-      {
-       "name": "SpecBound.no_SSLAB",
-       "module": "SpecBound",
-       "kind": "theorem",
-       "role": "supports",
-       "gate": "Audit.lean"
       }
      ],
      "missing": [],
-     "evidence": "line 239: \"Part (1) composes \\lean{start\\_P0} with \\lean{needs\\_copy}.\"; line 250: \"Proposition~\\ref{prop:bounds}(1) is a composition of two named Lean results.\"",
-     "note": "The paper says every numbered statement is proved in Lean, but for part (1) it names no single declaration: part (1) is obtained by composing two named Lean results. The declarations are listed in two groups at the end of the proof, the first for part (1) and the second for part (2), without saying which one is the statement of part (2)."
+     "evidence": "line 239: \"Part (1) composes \\lean{start\\_P0} with \\lean{needs\\_copy}.\"; line 250: \"Proposition~\\ref{prop:bounds}(1) is a composition of two named Lean results.\"; README line 31: \"(2) `SpecBound.q_run`, `no_SSLAB`\"",
+     "note": "Part (2) is one Lean declaration, proved with an invariant of runs that is given here as supporting. Part (1) is not a single declaration: the paper says it is obtained by composing two named Lean results, one about the start term and one about runs from such a term, which rest on two lemmas saying that a step and a run keep one of three shapes. Which declaration is part (2) was settled by reading the Lean statements."
     }
    ],
    "also_cited": [
@@ -13759,7 +14086,7 @@
      ],
      "missing": [],
      "evidence": "lines 121-129: each of the four parts ends with its Lean names, e.g. line 122: \"(\\lean{InverseTable.steps\\_coeff}, \\lean{OrbitTimes.steps\\_qpoly})\"; line 228: \"The declarations named with each result are proved in Lean~4\"",
-     "note": "Part 1 is steps_coeff and steps_qpoly, part 2 times_quadratic_union, part 3 C_eq, B_eq and A_eq, part 4 phi_coeffs. The added declarations are cited in the proof. The remark after the theorem that three cut times fix the quadratic is by hand."
+     "note": "Part 1 is steps_coeff and steps_qpoly, part 2 times_quadratic_union, part 3 C_eq, B_eq and A_eq, part 4 phi_coeffs. The declarations cited in support are named in the proof. The remark after the theorem that three cut times fix the quadratic is by hand."
     },
     {
      "label": "cor:pow",
@@ -13841,7 +14168,7 @@
      ],
      "missing": [],
      "evidence": "line 198: \"and none is $\\equiv3\\pmod 7$ (\\lean{OrbitTimes.missed21})\"; lines 204-206: \"Lean proves that a passing test certifies that the class is missed; it does not prove the converse\"",
-     "note": "The added declarations are the periodicity and soundness lemmas that the paper cites for the finite check behind the corollary."
+     "note": "The declarations cited in support are the periodicity and soundness lemmas that the paper cites for the finite check behind the corollary."
     },
     {
      "label": "cor:dens",
@@ -15493,7 +15820,7 @@
      ],
      "missing": [],
      "evidence": "line 286: \"\\textup{(\\lean{TrapModelAll.no\\_installer\\_all}; the case $m=0$ is \\lean{TrapModel.no\\_installer})}\"; line 320: \"Lean states only Theorem~\\ref{thm:main}\"",
-     "note": "no_installer_all is the theorem and no_installer its case of store depth 0. The other names are the steps cited in the proof; the four added ones are the finite conditions (T1) to (T4) on the model, stated before the theorem and used in its proof, which Lean checks by kernel evaluation. The extensions read off the proof in Remark 8 are by hand."
+     "note": "no_installer_all is the theorem and no_installer its case of store depth 0. The other names are the steps cited in the proof; four of them are the finite conditions (T1) to (T4) on the model, stated before the theorem and used in its proof, which Lean checks by kernel evaluation. The extensions read off the proof in Remark 8 are by hand."
     }
    ],
    "also_cited": [
@@ -16421,7 +16748,7 @@
      ],
      "missing": [],
      "evidence": "line 626: \"The proof is in Lean, in the gated module \\lean{Ski/SpineOrder.lean}\"; lines 646-647: \"The full ancestor statement---that each leaf's label is its ancestor's label in the start---has no formal counterpart.\"",
-     "note": "Lean proves the law for a second reduction whose leaves carry number labels, kept in step with the real one. That those labels are the origins of the printed lemma (each leaf's label is its ancestor's label in the start) has no formal counterpart: two Lean facts narrow it and the rest is certified by inspection, by hand. The added declarations are the steps of the method that the paper names after the lemma."
+     "note": "Lean proves the law for a second reduction whose leaves carry number labels, kept in step with the real one. That those labels are the origins of the printed lemma (each leaf's label is its ancestor's label in the start) has no formal counterpart: two Lean facts narrow it and the rest is certified by inspection, by hand. The declarations cited in support are the steps of the method that the paper names after the lemma."
     },
     {
      "label": "cor:alphafirst",
@@ -17764,7 +18091,7 @@
      ],
      "missing": [],
      "evidence": "line 154: \"\\textup{(\\lean{Ncfp.fold\\_conv}, \\lean{Conv.stable\\_iff}; (M3) is \\lean{HnfS.fold}'s own \\lean{app} clause.)}\"",
-     "note": "(M1) is fold_conv, (M2) is stable_iff, and (M3) holds by the definition HnfS.fold, in its clause for an application. The word app in the paper refers to that clause; OWSteps.app is an unrelated theorem."
+     "note": "(M1) is fold_conv, (M2) is stable_iff, and (M3) holds by the definition HnfS.fold, in its clause for an application. The word app in the paper refers to that clause."
     },
     {
      "label": "def:rank",
@@ -18512,12 +18839,6 @@
     {
      "name": "Ncfp.mixed_combs",
      "module": "Ncfp",
-     "kind": "theorem",
-     "gate": "Audit.lean"
-    },
-    {
-     "name": "OWSteps.app",
-     "module": "Open",
      "kind": "theorem",
      "gate": "Audit.lean"
     },

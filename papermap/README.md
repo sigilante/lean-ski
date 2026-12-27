@@ -36,7 +36,7 @@ declaration is renamed, the build fails at its line in `Ski/PaperMap.lean`: upda
 `theorem-map.json` and add a line to `errata.json` saying what the paper still calls it. Do not
 repoint a paper's citation silently.
 
-## How the data was produced (2026-12-27 and 28)
+## How the data was produced (December 2026)
 
 The extraction was run once, on a snapshot of `Ski/` and of the paper sources at the commits named
 in `theorem-map.json`. Its scripts and the readers' records are kept so that the method can be
@@ -83,8 +83,12 @@ the presence of a Lean name.** Steps 1–5 only propose candidate names; step 6 
    mentioned only to disclaim it; wrong), names the paper attaches that the candidates lacked,
    and a line and a quotation as evidence. The brief told the readers to read the paper's scope
    passages first, not to link by similarity of names, and to choose the weaker claim when
-   unsure. `extract/final.py` writes `theorem-map.json` from these records alone: a statement
-   without a record is an error, and a name marked disclaimed or wrong is attached to nothing.
+   unsure. `extract/final.py` takes status, roles, evidence and notes from these records alone
+   (the list of statements, their numbers and titles, and the names attached to no statement
+   come from step 5). A statement without a record is an error. A name marked disclaimed is
+   attached to no statement; a name marked wrong that no statement uses is dropped from the map.
+   The README shipped with a paper (S18–S50 have one) counts as the paper's word; a first pass
+   did not read them, and the eight papers it affected were read again with them.
 
 Limits of the method, stated plainly:
 
@@ -92,9 +96,9 @@ Limits of the method, stated plainly:
   recorded with evidence so that each can be checked; they are not proofs, and an independent
   hostile review of an earlier draft found a status column that contradicted its sources, which
   is why step 6 exists.
-- Where a paper lists several names for several statements without saying which is which, the
-  reader either listed them as support or, in a few papers (S8, S8-combs), read the Lean
-  statements to assign roles. The note on the row says so.
+- Where a paper lists several names for a statement without telling them apart, the reader read
+  the Lean statements to decide which state the result and which support it. The note on the row
+  says so. Where it lists names for several statements together, they are given as support.
 - A header comment (`%%`) in a paper's source counts as the paper's word; the evidence says when
   a link rests on a comment alone. Where the header and the printed text disagree (S6), the
   printed text was followed and the disagreement is in `errata.json`.

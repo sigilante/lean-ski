@@ -64,5 +64,5 @@
     {"name": "TrapModel.sink", "role": "supports"}],
    "missing": [],
    "evidence": "line 286: \"\\textup{(\\lean{TrapModelAll.no\\_installer\\_all}; the case $m=0$ is \\lean{TrapModel.no\\_installer})}\"; line 320: \"Lean states only Theorem~\\ref{thm:main}\"",
-   "note": "no_installer_all is the theorem and no_installer its case of store depth 0. The other names are the steps cited in the proof; the four added ones are the finite conditions (T1) to (T4) on the model, stated before the theorem and used in its proof, which Lean checks by kernel evaluation. The extensions read off the proof in Remark 8 are by hand."}
+   "note": "no_installer_all is the theorem and no_installer its case of store depth 0. The other names are the steps cited in the proof; four of them are the finite conditions (T1) to (T4) on the model, stated before the theorem and used in its proof, which Lean checks by kernel evaluation. The extensions read off the proof in Remark 8 are by hand."}
  ]}
