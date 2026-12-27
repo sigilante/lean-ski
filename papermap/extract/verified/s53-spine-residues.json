@@ -1,0 +1,27 @@
+{"paper": "s53-spine-residues",
+ "checks": [
+  {"label": "lem:six", "name": "SDynamics.state_step11", "verdict": "elsewhere", "to": "lem:entry", "evidence": "line 277: \"\\lean{state\\_step11}, \\lean{peel\\_step10} and \\lean{peel\\_all} (Lemma~\\ref{lem:entry}),\""},
+  {"label": "lem:six", "name": "SDynamics.peel_step10", "verdict": "elsewhere", "to": "lem:entry", "evidence": "line 277: \"\\lean{state\\_step11}, \\lean{peel\\_step10} and \\lean{peel\\_all} (Lemma~\\ref{lem:entry}),\""},
+  {"label": "lem:six", "name": "SDynamics.peel_all", "verdict": "elsewhere", "to": "lem:entry", "evidence": "line 277: \"\\lean{state\\_step11}, \\lean{peel\\_step10} and \\lean{peel\\_all} (Lemma~\\ref{lem:entry}),\""},
+  {"label": "lem:entry", "name": "SDynamics.w12_stage", "verdict": "elsewhere", "to": "thm:stage", "evidence": "line 278: \"\\lean{w12\\_stage}, \\lean{w12\\_init12} and \\lean{w12\\_at\\_stage} (Theorem~\\ref{thm:stage}),\""},
+  {"label": "lem:entry", "name": "SDynamics.w12_init12", "verdict": "elsewhere", "to": "thm:stage", "evidence": "line 278: \"\\lean{w12\\_stage}, \\lean{w12\\_init12} and \\lean{w12\\_at\\_stage} (Theorem~\\ref{thm:stage}),\""},
+  {"label": "lem:entry", "name": "SDynamics.w12_at_stage", "verdict": "elsewhere", "to": "thm:stage", "evidence": "line 278: \"\\lean{w12\\_stage}, \\lean{w12\\_init12} and \\lean{w12\\_at\\_stage} (Theorem~\\ref{thm:stage}),\""},
+  {"label": "thm:stage", "name": "SDynamics.w12_avoids_mod3", "verdict": "elsewhere", "to": "thm:mod3", "evidence": "line 279: \"\\lean{w12\\_avoids\\_mod3} and \\lean{w12\\_avoids\\_mod6} (Theorem~\\ref{thm:mod3}),\""},
+  {"label": "thm:stage", "name": "SDynamics.w12_avoids_mod6", "verdict": "elsewhere", "to": "thm:mod3", "evidence": "line 279: \"\\lean{w12\\_avoids\\_mod3} and \\lean{w12\\_avoids\\_mod6} (Theorem~\\ref{thm:mod3}),\""},
+  {"label": "thm:mod3", "name": "SDynamics.w12_avoids_mod3_all_residues", "verdict": "elsewhere", "to": "cor:all", "evidence": "line 280: \"\\lean{w12\\_avoids\\_mod3\\_all\\_residues} (Corollary~\\ref{cor:all}), and\""},
+  {"label": "cor:all", "name": "SDynamics.w12_isStageStart_at", "verdict": "elsewhere", "to": "thm:aperiodic", "evidence": "line 281: \"\\lean{w12\\_isStageStart\\_at}, \\lean{w12\\_not\\_isStageStart\\_between} and \\lean{w12\\_not\\_eventually\\_periodic} (Theorem~\\ref{thm:aperiodic})\""},
+  {"label": "cor:all", "name": "SDynamics.w12_not_isStageStart_between", "verdict": "elsewhere", "to": "thm:aperiodic", "evidence": "line 281: \"\\lean{w12\\_isStageStart\\_at}, \\lean{w12\\_not\\_isStageStart\\_between} and \\lean{w12\\_not\\_eventually\\_periodic} (Theorem~\\ref{thm:aperiodic})\""},
+  {"label": "cor:all", "name": "SDynamics.w12_not_eventually_periodic", "verdict": "elsewhere", "to": "thm:aperiodic", "evidence": "line 282: \"\\lean{w12\\_not\\_eventually\\_periodic} (Theorem~\\ref{thm:aperiodic}).\""},
+  {"label": "cor:all", "name": "SDynamics.w12_avoids_mod3", "verdict": "elsewhere", "to": "thm:mod3", "evidence": "line 279: \"\\lean{w12\\_avoids\\_mod3} and \\lean{w12\\_avoids\\_mod6} (Theorem~\\ref{thm:mod3}),\" (line 307 only lists it among the five with #guard_msgs)"},
+  {"label": "cor:all", "name": "SDynamics.w12_avoids_mod6", "verdict": "elsewhere", "to": "thm:mod3", "evidence": "line 279: \"\\lean{w12\\_avoids\\_mod3} and \\lean{w12\\_avoids\\_mod6} (Theorem~\\ref{thm:mod3}),\" (line 307 only lists it among the five with #guard_msgs)"},
+  {"label": "cor:all", "name": "SDynamics.spineMod3Aut_has_non_collapsing_eternal", "verdict": "attached", "to": "", "evidence": "line 309: \"the fourth restates Corollary~\\ref{cor:all} for a tree automaton and is not used here\" (a restatement in another form; absent from the Correspondence list at lines 276-282)"}
+ ],
+ "extra": [
+  {"label": "lem:six", "names": ["SDynamics.macro6"], "missing": [], "evidence": "line 276: \"The declarations are \\lean{macro6} (Lemma~\\ref{lem:six}),\""},
+  {"label": "lem:entry", "names": ["SDynamics.state_step11", "SDynamics.peel_step10", "SDynamics.peel_all"], "missing": [], "evidence": "line 277: \"\\lean{state\\_step11}, \\lean{peel\\_step10} and \\lean{peel\\_all} (Lemma~\\ref{lem:entry}),\""},
+  {"label": "thm:stage", "names": ["SDynamics.w12_stage", "SDynamics.w12_init12", "SDynamics.w12_at_stage"], "missing": [], "evidence": "line 278: \"\\lean{w12\\_stage}, \\lean{w12\\_init12} and \\lean{w12\\_at\\_stage} (Theorem~\\ref{thm:stage}),\""},
+  {"label": "thm:mod3", "names": ["SDynamics.w12_avoids_mod3", "SDynamics.w12_avoids_mod6"], "missing": [], "evidence": "line 279: \"\\lean{w12\\_avoids\\_mod3} and \\lean{w12\\_avoids\\_mod6} (Theorem~\\ref{thm:mod3}),\""},
+  {"label": "cor:all", "names": ["SDynamics.w12_avoids_mod3_all_residues"], "missing": [], "evidence": "line 280: \"\\lean{w12\\_avoids\\_mod3\\_all\\_residues} (Corollary~\\ref{cor:all}), and\""},
+  {"label": "thm:aperiodic", "names": ["SDynamics.w12_isStageStart_at", "SDynamics.w12_not_isStageStart_between", "SDynamics.w12_not_eventually_periodic"], "missing": [], "evidence": "line 281: \"\\lean{w12\\_isStageStart\\_at}, \\lean{w12\\_not\\_isStageStart\\_between} and \\lean{w12\\_not\\_eventually\\_periodic} (Theorem~\\ref{thm:aperiodic})\""}
+ ],
+ "new": []}

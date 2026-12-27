@@ -1,0 +1,8 @@
+{"paper": "s18-smallest-divergent",
+ "checks": [
+  {"label": "lem:three", "name": "SmallestDivergent.B_no_nf", "verdict": "unattached", "to": "", "evidence": "line 436: \"no-hnf for $B$ from its block, and \\lean{B\\_no\\_nf}, \\lean{SAB\\_no\\_nf} and \\lean{W\\_no\\_nf}.\" (separate list item, no statement named; Lemma three is an earlier item of the list)"},
+  {"label": "lem:three", "name": "SmallestDivergent.SAB_no_nf", "verdict": "unattached", "to": "", "evidence": "line 436: \"no-hnf for $B$ from its block, and \\lean{B\\_no\\_nf}, \\lean{SAB\\_no\\_nf} and \\lean{W\\_no\\_nf}.\" (no statement named)"},
+  {"label": "lem:three", "name": "SmallestDivergent.W_no_nf", "verdict": "unattached", "to": "", "evidence": "line 436: \"no-hnf for $B$ from its block, and \\lean{B\\_no\\_nf}, \\lean{SAB\\_no\\_nf} and \\lean{W\\_no\\_nf}.\" (no statement named)"}
+ ],
+ "extra": [],
+ "new": []}

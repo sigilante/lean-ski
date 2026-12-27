@@ -2,13 +2,16 @@
 """Render papermap/theorem-map.json into Ski/PaperMap.lean and PAPERS.md.
 
 Usage: python3 papermap/render.py [OUTDIR]      (default: the repository root)
-Reads only papermap/theorem-map.json and papermap/errata.json.  Deterministic.
+Reads only papermap/theorem-map.json, papermap/errata.json and papermap/expect.json.  Deterministic.
+Refuses to render if a linked or partial row has lost its declarations, or if the counts differ
+from papermap/expect.json (so the map cannot shrink without a deliberate edit of that file).
 """
 import json, os, sys, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else ROOT
 D = json.load(open(os.path.join(ROOT, 'papermap', 'theorem-map.json'), encoding='utf-8'))
 ERR = json.load(open(os.path.join(ROOT, 'papermap', 'errata.json'), encoding='utf-8'))
+EXPECT = json.load(open(os.path.join(ROOT, 'papermap', 'expect.json'), encoding='utf-8'))
 P = D['papers']
 ENV = {'theorem': 'Theorem', 'lemma': 'Lemma', 'proposition': 'Proposition', 'corollary': 'Corollary',
        'definition': 'Definition', 'conjecture': 'Conjecture', 'question': 'Question', 'claim': 'Claim',
@@ -46,27 +49,33 @@ for p in P:
         ns = [x['name'] for x in st['decls'] if x['name'] not in seen]
         if not ns: continue
         seen |= set(ns)
-        L.append('-- %s (%s)' % (('%s %s' % (ENV[st['kind']], st['number'])).strip(), st['label']))
+        L.append('-- %s (%s)' % (('%s %s' % (st.get('printed') or ENV[st['kind']], st['number'])).strip(), st['label']))
         L += emit(ns)
     ns = [x['name'] for x in p['also_cited'] if x['name'] not in seen]
     if ns:
         L.append('-- also cited in the paper'); L += emit(ns)
     L.append('')
-open(os.path.join(OUT, 'Ski', 'PaperMap.lean'), 'w', encoding='utf-8').write('\n'.join(L))
+open(os.path.join(OUT, 'Ski', 'PaperMap.lean'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 # ---------------------------------------------------------------- Markdown
 def code(n): return '`' + n + '`'
 def dag(x): return '' if x['gate'] else ' †'
+def label_of(st):
+    return ('%s %s' % (st.get('printed') or ENV[st['kind']], st['number'])).strip()
 def clean_title(t):
     t = re.sub(r'\\(?:lean|texttt|citep?|cite)\{(?:[^{}]|\{[^{}]*\})*\}', '', t)
     t = re.sub(r'\\[A-Za-z]+\s*|[{}$~]', ' ', t); t = re.sub(r'\s+', ' ', t).strip(' ,;')
     return re.sub(r'(\s*[,;]\s*)+', ', ', t).strip(' ,;')
 tot = dict.fromkeys(STATUSES, 0); nstm = 0; alld = set(); rows = []; secs = []; gaps = []
+kinds = {}
 ung = set()
 for p in P:
     th = [s for s in p['statements'] if s['kind'] in THM]
     c = {k: sum(1 for s in th if s['status'] == k) for k in STATUSES}
     nd = names_of(p); alld |= set(nd); nstm += len(th)
+    for st in p['statements']:
+        for x in st['decls']: kinds[x['name']] = x['kind']
+    for x in p['also_cited']: kinds[x['name']] = x['kind']
     for k in STATUSES: tot[k] += c[k]
     for st in p['statements']:
         ung |= {x['name'] for x in st['decls'] if not x['gate']}
@@ -81,23 +90,36 @@ for p in P:
         s += ['', 'What the paper says of its mechanization (a reader\'s summary): ' + p['paper_says']]
     s += ['', '| Statement | Lean declarations | Link |', '|---|---|---|']
     for st in p['statements']:
-        lab = ('%s %s' % (ENV[st['kind']], st['number'])).strip()
+        lab = label_of(st)
         tt = clean_title(st['title'])
         if tt: lab += ' (%s)' % tt
         ds = ', '.join(code(x['name']) + dag(x) for x in st['decls']) or '—'
         k = st['status']
+        thm_here = any(x['kind'] in ('theorem', 'lemma') for x in st['decls'])
+        if k == 'linked' and not st['decls']:
+            sys.exit('render.py: %s %s is marked linked and has no declarations' % (p['id'], st['label']))
+        roles = {x['role'] for x in st['decls']}
         if k == 'linked':
-            how = 'named in the statement or the paper\'s map' if any(x['role'] == 'statement' for x in st['decls']) \
-                else ('named in the paper\'s prose (read by hand)' if st['evidence'] else 'named in the proof or the verification section')
-        elif k == 'partial': how = 'partial: ' + (st['note'] or 'see the paper')
+            parts = []
+            if 'statement' in roles: parts.append('named in the statement or on its row of the paper\'s map')
+            if 'proof' in roles: parts.append('named in its proof')
+            if 'hand' in roles: parts.append('named for it elsewhere in the paper (checked by hand)')
+            how = '; '.join(parts)
+            if st['note'] and 'hand' in roles: how += '. Reader\'s note: ' + st['note']
+        elif k == 'partial': how = 'partial (checked by hand): ' + (st['note'] or 'see the paper')
         elif k == 'not-mechanized': how = 'not mechanized (the paper says so)'
         elif k == 'claimed-unnamed': how = 'the paper says it is mechanized and names no declaration'
         elif k == 'cited-missing': how = 'the paper cites names that are not in `Ski/`: ' + ', '.join(code(x) for x in st['missing'])
         else: how = 'the paper names no declaration'
+        if k == 'linked' and not thm_here: how += '; the declarations named are definitions, not theorems'
         s.append('| %s | %s | %s |' % (lab.replace('|', '\\|'), ds, how.replace('|', '/')))
     if p['also_cited']:
         s += ['', 'Also cited in the paper (%d): %s.' % (len(p['also_cited']),
               ', '.join(code(x['name']) + dag(x) for x in p['also_cited']))]
+    if p.get('unmapped'):
+        s += ['', 'Written as Lean names in the paper and not mapped: ' + '; '.join(
+            code(u['token']) + ' (' + u['reason'] + ((': ' + ', '.join(code(c) for c in u['candidates'])) if u.get('candidates') else '') + ')'
+            for u in p['unmapped']) + '.']
     if p['not_in_repo']:
         s += ['', 'Cited by the paper but not in `Ski/` at this commit:'] + \
              ['- %s: %s' % (code(x['name']) if ' ' not in x['name'] else x['name'], x['why']) for x in p['not_in_repo']]
@@ -108,27 +130,37 @@ for p in P:
                     ('claimed-unnamed', 'said to be mechanized, no declaration named'),
                     ('cited-missing', 'cited names not in `Ski/`'),
                     ('silent', 'no declaration named')):
-        xs = [('%s %s' % (ENV[s2['kind']], s2['number'])).strip() for s2 in th if s2['status'] == k]
+        xs = [label_of(s2) for s2 in th if s2['status'] == k]
         if xs: g.append('%s: %s' % (word, ', '.join(xs)))
     if g: gaps.append('- **[%s](#%s)** — %s.' % (p['id'], p['dir'], '; '.join(g)))
 
+nthm = sum(1 for v in kinds.values() if v in ('theorem', 'lemma'))
+nhand = sum(1 for p in P for st in p['statements'] for x in st['decls'] if x['role'] == 'hand')
+nhandst = sum(1 for p in P for st in p['statements'] if any(x['role'] == 'hand' for x in st['decls']))
+got = {'papers': len(P), 'statements': nstm, 'declarations': len(alld), 'theorems': nthm}
+got.update(tot)
+if got != EXPECT:
+    sys.exit('render.py: counts differ from papermap/expect.json\n  got      %s\n  expected %s' % (json.dumps(got, sort_keys=True), json.dumps(EXPECT, sort_keys=True)))
 H = []
 H += ['# Papers S1–S54 and their Lean declarations', '',
  'Generated by `papermap/render.py` from `papermap/theorem-map.json`; do not edit by hand.', '',
  'This file maps the numbered statements of the papers of the *Combinator S* series to the Lean 4',
  'declarations in `Ski/` that the papers cite for them.', '',
- '- **lean-ski commit:** `%s`.' % D['lean_ski_commit'],
- '- **Papers:** [paper-combinators](https://github.com/sigilante/paper-combinators), `master` at `%s`, except the three papers marked as on open pull requests.' % D['paper_repo_commit'],
+ '- **lean-ski snapshot read:** `%s`. The names were collected from `Ski/` at that commit; `Ski/PaperMap.lean` re-checks them in whatever tree it is built in.' % D['snapshot_lean_ski_commit'],
+ '- **Papers:** [paper-combinators](https://github.com/sigilante/paper-combinators), `master` at `%s`, except the three papers marked as on open pull requests.' % D['snapshot_paper_commit'],
  '- **Date of the reading:** %s.' % D['generated'],
  '- **Coverage:** %d paper sources: S1–S54, with two papers numbered S8 and none numbered S47 (%s).' % (len(P), D['absorbed']['S47']), '',
  '## What is checked, and by what', '',
  '1. **Existence and axioms, by the Lean kernel.** `Ski/PaperMap.lean` runs `#audit_clean` on each of the %d distinct declarations listed below. `lake build` fails if one of them no longer resolves or depends on an axiom other than `propext` and `Quot.sound`. The root module imports it, so the default build and CI enforce it.' % len(alld),
- '2. **The links, from the papers\' own words.** A declaration is attached to a statement only where the paper attaches it: inside the statement, in its proof, in the paper\'s own paper-to-Lean map (a header comment or a table), or in its verification section. Most links were extracted mechanically from `\\lean{…}`, `\\texttt{…}` and header comments. For 169 statements with no mechanical link, a reader went through the paper; each such entry in `papermap/extract/readings/` carries the line and a quotation.',
- '3. **Theorem numbers** come from building each paper from its source at the commit above.', '',
+ '2. **The links, from the papers\' own words.** A declaration is attached to a statement in one of three ways, shown in the Link column. *Mechanically*, when the name stands inside the statement, on the statement\'s row of the paper\'s own paper-to-Lean map (a header comment), or inside the proof that immediately follows it; a name in a proof may be a lemma the proof uses and not the statement itself. *By hand*, when the paper attaches the name somewhere else (a verification section, a table, a later sentence): %d such links, on %d statements, were each checked against the paper by a reader, and the files in `papermap/extract/readings/` and `papermap/extract/verified/` give the line and a quotation for each. Every other Lean name a paper cites is listed under "Also cited" and attached to no statement.' % (nhand, nhandst),
+ '3. **Theorem numbers** come from building each paper from its source at the commit above; a statement that LaTeX does not number is shown by its printed name alone.',
+ '4. **Nothing is dropped silently.** A token that a paper writes as a Lean name and that could not be mapped (not found, or several candidates) is listed under the paper with the reason.', '',
  '## What this map does not claim', '',
  '- **Not statement fidelity.** Nothing here proves that a Lean declaration states what the paper\'s statement says. Each paper was audited for that when it was written; this map does not repeat the audit. A name can outlive a change of its statement.',
  '- **Not one-to-one.** A linked statement may rest on several declarations, and the paper\'s statement may be stronger or more general than any one of them. "Partial" rows say what the paper says is covered.',
- '- **Not the papers\' own commits.** Each paper states the lean-ski release or commit it was written against (shown per paper). Names are resolved here at the single commit above, not at those.',
+ '- **Not the papers\' own commits.** A paper states the lean-ski release or commit it was written against; it is shown under the paper where the source gives it in a form the extraction recognised (%d of %d papers). Names are resolved in the current tree, not at those commits.' % (sum(1 for p in P if p['lean_pin_in_paper']), len(P)),
+ '- **Not theoremhood.** The gate accepts any constant. Of the %d declarations, %d are theorems; the other %d are definitions, inductive types and structures that the papers cite, which carry no proof by themselves.' % (len(alld), nthm, len(alld) - nthm),
+ '- **Not its own completeness.** The build cannot tell whether a row is missing or a status is wrong; `papermap/expect.json` pins the counts, and the rest is review of the diff.',
  '- **Not complete for unnamed results.** Where a paper says "everything is mechanized" and names no declaration for a lemma, the row says so and attaches nothing. No link was guessed from a similar name.',
  '- **Not the scratch files.** S48 reports results proved in files outside this repository; they are listed as such and are not checked here.',
  '- **Three papers may still change:** S53, S54 and the revision of S51 are read from open pull requests.', '',

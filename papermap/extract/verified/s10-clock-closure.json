@@ -1,0 +1,491 @@
+{
+  "paper": "s10-clock-closure",
+  "checks": [
+    {
+      "label": "thm:main",
+      "name": "S10.reader_fires_term",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.captures_fire",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.reader_fires_append",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.reader_fires",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.reader",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.prog",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.lam",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.reg",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.cap",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:main",
+      "name": "S10.readerClock",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.fstep",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.frun",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.seat",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.FiresAt",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.Silent",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.Eternal",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.Quiet",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.QuietD",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.args",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.tw",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:fire",
+      "name": "S10.F",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.frun_append",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.Quiet.of_nil",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.Quiet.trans",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.Quiet.fires",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.FiresAt.append",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.FiresAt.not_silent",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.FiresAt.unique",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.Quiet.silent_eternal",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:frame",
+      "name": "S10.silent_eternal_append",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:bridge",
+      "name": "S10.iter_eq_frun",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:bridge",
+      "name": "S10.TFiresAt.of_firesAt",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:bridge",
+      "name": "S10.qrun",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:bridge",
+      "name": "S10.Quiet.of_qrun",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:bridge",
+      "name": "S10.Quiet.of_qrun_take",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:bridge",
+      "name": "S10.firesAt_of_qrun",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "def:clock",
+      "name": "S10.Clock",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:closure",
+      "name": "S10.clock_closure",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:closure",
+      "name": "S10.Clock.seq",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:closure",
+      "name": "S10.Clock.iter",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:closure",
+      "name": "S10.Clock.cond",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:closure",
+      "name": "S10.Clock.reindex",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:closure",
+      "name": "S10.iter_fires",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:closure",
+      "name": "S10.loop_silent_eternal",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "cor:iff",
+      "name": "S10.Clock.fires_iff",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "cor:iff",
+      "name": "S10.Clock.firesAt_T",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:k4",
+      "name": "S10.k4_rev",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:k4",
+      "name": "S10.k4_exit",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.k4_fires",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.c6_fires",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.c6_rev",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.c6_exit",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.k4_fires_term",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.c6_fires_term",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.k4Clock",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.c6Clock",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.capsule",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "thm:capsules",
+      "name": "S10.creg",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:layer",
+      "name": "S10.layer",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:segments",
+      "name": "S10.prefix28",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:segments",
+      "name": "S10.zero21",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:segments",
+      "name": "S10.head7",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:segments",
+      "name": "S10.tail11",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:segments",
+      "name": "S10.exit4",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:segments",
+      "name": "S10.rev0",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:segments",
+      "name": "S10.exit0",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:rev",
+      "name": "S10.layers",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:rev",
+      "name": "S10.revolution",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    },
+    {
+      "label": "lem:rev",
+      "name": "S10.exit_fires",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "lines 504-535: the description list introduced by \"The list gives the Lean names\"; this name stands in the item headed by this statement"
+    }
+  ],
+  "extra": [],
+  "new": [],
+  "note": "The reader session for this paper failed before writing quotations. The list is a description list with one item per statement, so the pairing is unambiguous; the counts per item (10, 11, 9, 6, 1, 7, 2, 2, 10, 1, 7, 3 = 69) were checked against it by the session that assembled the map."
+}

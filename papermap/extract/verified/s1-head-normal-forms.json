@@ -1,0 +1,9 @@
+{"paper": "s1-head-normal-forms",
+ "checks": [
+  {"label": "lem:facts", "name": "HnfSound.sound", "verdict": "elsewhere", "to": "thm:soundness", "evidence": "line 318 (and source-comment map, line 33): \"Both are proved in Lean~4 inside an axiom gate ... (\\lean{HnfSound.sound}, \\lean{HnfSound.q10} in\""},
+  {"label": "lem:facts", "name": "HnfSound.q10", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 34 (source comment): \"thm:main ........................ HnfSound.q10  (HasHnf t <-> dance t ≠ P)\"; body line 318 names it for 'settles Question 10'"}
+ ],
+ "extra": [
+  {"label": "lem:facts", "names": ["HnfSound.beta_ne_zero", "HnfSound.fold_eq_zero", "HnfSound.tower_entry", "HnfSound.towerB_eq"], "missing": [], "evidence": "lines 28-29 (source comment only; the body, line 319-320, says only 'checked by kernel evaluation'): \"lem:facts (i) / (ii) ............ HnfSound.beta_ne_zero, fold_eq_zero / HnfSound.tower_entry (towerB_eq)\""}
+ ],
+ "new": []}

@@ -1,0 +1,17 @@
+{"paper": "s40-no-frozen-decrement",
+ "checks": [
+  {"label": "lem:wrap", "name": "NoDec.start_full", "verdict": "elsewhere", "to": "thm:atom", "evidence": "line 167 (end of proof of thm:atom): \"Lemma~\\ref{lem:wrap} gives the rest. (\\lean{NoDec.start\\_full}, \\lean{noWrapN}, \\lean{full\\_step}, \\lean{reach},\""},
+  {"label": "lem:wrap", "name": "NoDec.noWrapN", "verdict": "elsewhere", "to": "thm:atom", "evidence": "line 167 (end of proof of thm:atom): \"(\\lean{NoDec.start\\_full}, \\lean{noWrapN}, \\lean{full\\_step}, \\lean{reach},\""},
+  {"label": "lem:wrap", "name": "NoDec.full_step", "verdict": "elsewhere", "to": "thm:atom", "evidence": "line 167 (end of proof of thm:atom): \"(\\lean{NoDec.start\\_full}, \\lean{noWrapN}, \\lean{full\\_step}, \\lean{reach},\""},
+  {"label": "lem:wrap", "name": "NoDec.reach", "verdict": "elsewhere", "to": "thm:atom", "evidence": "line 167 (end of proof of thm:atom): \"(\\lean{NoDec.start\\_full}, \\lean{noWrapN}, \\lean{full\\_step}, \\lean{reach},\""},
+  {"label": "lem:wrap", "name": "NoDec.no_wrap_reach", "verdict": "elsewhere", "to": "thm:atom", "evidence": "line 167 (end of proof of thm:atom): \"\\lean{no\\_wrap\\_reach}, \\lean{no\\_dec}; with trailing items \\lean{NoDec2.no\\_dec\\_trail}.)\""},
+  {"label": "lem:wrap", "name": "NoDec.no_dec", "verdict": "elsewhere", "to": "thm:atom", "evidence": "line 167 (end of proof of thm:atom): \"\\lean{no\\_wrap\\_reach}, \\lean{no\\_dec}; with trailing items \\lean{NoDec2.no\\_dec\\_trail}.)\""},
+  {"label": "lem:wrap", "name": "NoDec2.no_dec_trail", "verdict": "elsewhere", "to": "thm:atom", "evidence": "line 167 (end of proof of thm:atom): \"\\lean{no\\_dec}; with trailing items \\lean{NoDec2.no\\_dec\\_trail}.)\""},
+  {"label": "lem:wrap", "name": "NoDec2.nhead_witness", "verdict": "unattached", "to": "", "evidence": "line 170 (unnumbered paragraph after the proof of thm:atom): \"reaches $N\\,(S\\,e\\,(S\\,S\\,e))\\cdots$ at step $15$ (\\lean{NoDec2.nhead\\_witness}, \\lean{nhead\\_before\\_Z}).\""},
+  {"label": "lem:wrap", "name": "NoDec2.nhead_before_Z", "verdict": "unattached", "to": "", "evidence": "line 170 (unnumbered paragraph after the proof of thm:atom): \"at step $15$ (\\lean{NoDec2.nhead\\_witness}, \\lean{nhead\\_before\\_Z}).\""}
+ ],
+ "extra": [
+  {"label": "lem:wrap", "names": ["NoDec.J_step", "NoDec.J_final", "NoDec.whole_good", "NoDec.wrap_wrapN", "NoDec.dec_needs_wrapN", "NoDec.main'", "NoDec2.start_J_r", "NoDec2.ord_init_r"], "missing": [], "evidence": "line 126 (end of proof of lem:wrap): \"(\\lean{NoDec.J\\_step}, \\lean{J\\_final}, \\lean{whole\\_good}, \\lean{wrap\\_wrapN}, \\lean{dec\\_needs\\_wrapN}; with trailing items, \\lean{NoDec.main'} composed with\""},
+  {"label": "thm:atom", "names": ["NoDec.thd_vfree"], "missing": [], "evidence": "line 161 (proof of thm:atom): \"or no step when $t$ is $K$ or $I$ (\\lean{NoDec.thd\\_vfree})\""}
+ ],
+ "new": []}

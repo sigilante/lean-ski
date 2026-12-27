@@ -44,20 +44,29 @@ for f in sorted(glob.glob(W+'/papers/*.tex'), key=lambda x:(num(os.path.basename
         s_=s_.replace('\\_','_').replace('{','').replace('}','')
         for m in TOK.finditer(s_): cand_macro.add(m.group(0).rstrip('.'))
     res={}; amb={}; unres=set(); weak={}
+    unm=[]
+    FILEEXT=('.py','.tex','.lean','.md','.pdf','.bib','.json','.csv','.out','.txt','.awk','.dvi','.sty','.cls')
     for c in cand:
         if c in STOP or len(c)<3: continue
         c2=c.rstrip('.')
+        inmacro = c2 in cand_macro
         hits=bysuffix.get(c2,set())
         if not hits:
-            if ('_' in c2 or '.' in c2) and not c2.startswith('FILE'): unres.add(c2)
+            if ('_' in c2 or '.' in c2) and not c2.startswith('FILE'):
+                unres.add(c2)
+                if inmacro and not c2.endswith(FILEEXT) and not c2.endswith('_') and not c2.startswith('_') and c2 not in ('audit_clean','guard_msgs','refs.bib','Quot.sound','lean-ski'):
+                    unm.append({'token':c2,'reason':'not found in Ski/'})
             continue
         if c2 in ns and c2 not in decl: continue
         if len(hits)>1:
             # prefer namespaces / files the paper mentions
             pref={h for h in hits if any(h.startswith(n+'.') for n in nsmention) or any(x[:-5] in nsmention for x in decl[h])}
             if len(pref)==1: hits=pref
-            elif '_' not in c2 and '.' not in c2: continue   # bare common word
-            else: amb[c2]=sorted(hits); continue
+            elif '_' not in c2 and '.' not in c2:
+                if inmacro: unm.append({'token':c2,'reason':'a bare word with several candidate declarations','candidates':sorted(hits)[:6]})
+                continue
+            else:
+                amb[c2]=sorted(hits); unm.append({'token':c2,'reason':'several candidate declarations','candidates':sorted(hits)[:6]}); continue
         h=next(iter(hits))
         if '_' not in c2 and '.' not in c2 and kind[h] not in('theorem','lemma') and c2 not in decl: continue
         if '.' not in c2 and '_' not in c2 and c2 not in cand_macro: continue
@@ -65,6 +74,6 @@ for f in sorted(glob.glob(W+'/papers/*.tex'), key=lambda x:(num(os.path.basename
         if '.' not in c2 and not (any(h.startswith(n+'.') for n in nsmention) or any(x[:-5] in nsmention for x in decl[h])): weak[c2]=h
     thm=[h for h in res.values() if kind[h] in('theorem','lemma')]
     ung=[h for h in thm if h not in gated]
-    out[d]={'weak':weak,'resolved':res,'ambiguous':amb,'unresolved':sorted(unres),'ungated':ung}
+    out[d]={'unmapped':sorted(unm,key=lambda x:x['token']),'weak':weak,'resolved':res,'ambiguous':amb,'unresolved':sorted(unres),'ungated':ung}
     print(f"{d:32s} resolved={len(res):3d} (thm {len(thm):3d}, ungated {len(ung):2d}) weak={len(weak):3d} ambiguous={len(amb):2d} unresolved={len(unres):3d}")
 json.dump(out,open(W+'/papers.json','w'),indent=1)

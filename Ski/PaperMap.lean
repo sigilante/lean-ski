@@ -223,15 +223,16 @@ open Ski.Audit
 -- Lemma 7 (lem:pot)
 #audit_clean HnfSound.wt_le_pot HnfSound.wt_append
 -- Lemma 8 (lem:facts)
+#audit_clean HnfSound.beta_ne_zero HnfSound.fold_eq_zero HnfSound.tower_entry HnfSound.towerB_eq
+-- Theorem 9 (thm:soundness)
 #audit_clean HnfSound.sound
 -- also cited in the paper
 #audit_clean HnfS.HasHnf HnfS.IsHnf HnfS.P HnfS.PureS HnfS.blockTable HnfS.blockToDance HnfS.dance
   HnfS.dance_fold HnfS.fold HnfS.fold_hnf HnfS.fold_lt HnfS.hom HnfS.ontoB_eq HnfS.phi_onto
-  HnfS.reject HnfS.wstep_pure HnfSound.AllH HnfSound.allH_of_walk HnfSound.allH_spine
-  HnfSound.beta_ne_zero HnfSound.cw HnfSound.fold_eq_zero HnfSound.isHnf_of_short
-  HnfSound.measure_dec HnfSound.piTable HnfSound.pot HnfSound.potB_eq HnfSound.pure_eq_foldl
-  HnfSound.root_step HnfSound.spine HnfSound.towerB_eq HnfSound.tower_entry HnfSound.wTable
-  HnfSound.walk HnfSound.walk_append HnfSound.walk_bot HnfSound.walk_spine
+  HnfS.reject HnfS.wstep_pure HnfSound.AllH HnfSound.allH_of_walk HnfSound.allH_spine HnfSound.cw
+  HnfSound.isHnf_of_short HnfSound.measure_dec HnfSound.piTable HnfSound.pot HnfSound.potB_eq
+  HnfSound.pure_eq_foldl HnfSound.root_step HnfSound.spine HnfSound.wTable HnfSound.walk
+  HnfSound.walk_append HnfSound.walk_bot HnfSound.walk_spine
 
 /-! ## S2 — Productive Terms of the Combinator S (`s2-productive-terms`) -/
 
@@ -274,7 +275,7 @@ open Ski.Audit
 -- Theorem 3 (thm:tt)
 #audit_clean TopTerm.top_termination
 -- Lemma 4 (lem:bridge)
-#audit_clean TopTerm.bridge TopTerm.not_perpetual TopTerm.reach_all
+#audit_clean TopTerm.bridge TopTerm.not_perpetual
 -- Lemma 5 (lem:qblocks)
 #audit_clean TopTerm.qB TopTerm.q_app TopTerm.qAppB_eq TopTerm.qqq TopTerm.qqqB_eq TopTerm.qqq_bot
   TopTerm.rc_of_not_qt TopTerm.qt_S TopTerm.qt_app_ne TopTerm.qt_app_right
@@ -292,9 +293,9 @@ open Ski.Audit
 -- also cited in the paper
 #audit_clean Step.det TopTerm.Fin TopTerm.fin_of_reach TopTerm.inv_steps TopTerm.last2_step
   TopTerm.reach_L1 TopTerm.reach_L4 TopTerm.reach_R1 TopTerm.reach_R2 TopTerm.reach_T
-  TopTerm.reach_hnf2 TopTerm.reach_of_bot_fun TopTerm.reach_of_fold TopTerm.reach_of_hnf
-  TopTerm.reach_of_steps TopTerm.reach_q2 TopTerm.reach_qqq TopTerm.reach_qqq_qq TopTerm.reach_rc
-  TopTerm.root_next TopTerm.seg TopTerm.steps_T TopTerm.stp2
+  TopTerm.reach_all TopTerm.reach_hnf2 TopTerm.reach_of_bot_fun TopTerm.reach_of_fold
+  TopTerm.reach_of_hnf TopTerm.reach_of_steps TopTerm.reach_q2 TopTerm.reach_qqq
+  TopTerm.reach_qqq_qq TopTerm.reach_rc TopTerm.root_next TopTerm.seg TopTerm.steps_T TopTerm.stp2
 
 /-! ## S4 — Join Bounds and the Word Problem for the Combinator S (`s4-word-problem`) -/
 
@@ -421,9 +422,7 @@ open Ski.Audit
 #audit_clean Ncfp.lemma_L Ncfp.lemma_L' Ncfp.hnf1_literal Ncfp.last_item_step HeadRec.step_inv
   Steps.left
 -- Lemma 5 (lem:ss)
-#audit_clean Ncfp.lemma_SS Ncfp.lemma_SS_sz Ncfp.cor_SS1 Ncfp.ss_link Ncfp.ss_bound Ncfp.hnf2_conv
-  Ncfp.lemma_T Conv.reach_frame HeadRec.no_ground_loop Ncfp.fold_conv Conv.stable_iff
-  Phi.hasHnf_iff_head HnfSound.absorb Ncfp.fold_eq_zero
+#audit_clean Ncfp.lemma_SS Ncfp.lemma_SS_sz Ncfp.cor_SS1 Ncfp.ss_link Ncfp.ss_bound
 -- Lemma 6 (lem:moves)
 #audit_clean Ncfp.lemma_A Ncfp.bmove
 -- Theorem 7 (thm:teeth)
@@ -434,8 +433,10 @@ open Ski.Audit
 -- Lemma 9 (lem:walk)
 #audit_clean Ncfp.comb_walk Ncfp.thm_C Ncfp.thm_C_hnf Ncfp.cor_C Ncfp.cor_C_sub Ncfp.cor_C_block
 -- also cited in the paper
-#audit_clean Conv.FirstStable Conv.conv_iff_join Conv.run_hnf_hnf HeadRec.no_head_recurrence
-  HnfS.compat HnfS.fold_hnf HnfS.fold_wsteps HnfSound.sound Ncfp.firstStable_exists Ncfp.fold_apps
+#audit_clean Conv.FirstStable Conv.conv_iff_join Conv.reach_frame Conv.run_hnf_hnf Conv.stable_iff
+  HeadRec.no_ground_loop HeadRec.no_head_recurrence HnfS.compat HnfS.fold_hnf HnfS.fold_wsteps
+  HnfSound.absorb HnfSound.sound Ncfp.firstStable_exists Ncfp.fold_apps Ncfp.fold_conv
+  Ncfp.fold_eq_zero Ncfp.hnf2_conv Ncfp.lemma_T Phi.hasHnf_iff_head
 
 /-! ## S10 — Clock Closure on Head Runs of the Combinator S, and a Uniform Countdown (`s10-clock-closure`) -/
 
@@ -490,6 +491,10 @@ open Ski.Audit
 
 /-! ## S13 — Tree Equality Is a Congruence for the Combinator S (`s13-tree-congruence`) -/
 
+-- Theorem C ((unlabelled theorem 1))
+#audit_clean Congruence.eqv_ctx
+-- Theorem F ((unlabelled theorem 2))
+#audit_clean FFBlock.fold_eqv FFBlock.ff_core FFBlock.ff_step FFBlock.ff_le
 -- Definition 1 (def:eqv)
 #audit_clean Congruence.Eqv Congruence.Eqv.refl Congruence.Eqv.symm Congruence.Eqv.trans
   WordProblem.InfEq WordProblem.infEq_of_conv
@@ -502,30 +507,27 @@ open Ski.Audit
 #audit_clean Congruence.Cong Congruence.Cong.symm Congruence.Cong.pure Congruence.Cong.S
   Congruence.cong_S_inv
 -- Lemma 5 (lem:sim)
-#audit_clean Congruence.cong_hnf
+#audit_clean Congruence.cong_hnf Congruence.cong_step Congruence.cong_steps
 -- Lemma 6 (lem:fold)
 #audit_clean Congruence.cong_fold
 -- Lemma 7 (lem:split)
-#audit_clean Congruence.cong_step Congruence.cong_steps Congruence.cong_split
-  Congruence.head_target
--- Corollary 11 (cor:c)
-#audit_clean Congruence.eqv_ctx
+#audit_clean Congruence.cong_split Congruence.head_target
+-- Lemma B ((unlabelled lemma 10))
+#audit_clean FFBlock.eq_tower FFBlock.eqv_tower FFBlock.eqv_towerSet FFBlock.tower
 -- also cited in the paper
 #audit_clean Congruence.Ctx Congruence.Ctx.plug Congruence.cong_ctx Congruence.cong_eqv
   Congruence.cong_nf Congruence.eqv_app Congruence.node_inv FFBlock.base_cert FFBlock.eq_S_of_fold
-  FFBlock.eq_tower FFBlock.eqv_tower FFBlock.eqv_towerSet FFBlock.ff_core FFBlock.ff_le
-  FFBlock.ff_step FFBlock.fold_eqv FFBlock.fold_ne_zero FFBlock.img0 FFBlock.img0_mem
-  FFBlock.k1_cert FFBlock.k2_cert FFBlock.rank FFBlock.rankTable FFBlock.tower FFBlock.towerB_eq
-  FFBlock.towerSet FFBlock.tower_cert HnfS.fold_hnf HnfS.fold_wsteps HnfS.no_hnf_of_bot
-  HnfSound.sound_head InfNF.NF InfNF.Stable InfNF.leftInf_iff InfNF.nf_bwd InfNF.nf_exists
-  InfNF.nf_unique InfNF.nf_wsteps TopTerm.reach_all WordProblem.Lock1
+  FFBlock.fold_ne_zero FFBlock.img0 FFBlock.img0_mem FFBlock.k1_cert FFBlock.k2_cert FFBlock.rank
+  FFBlock.rankTable FFBlock.towerB_eq FFBlock.towerSet FFBlock.tower_cert HnfS.fold_hnf
+  HnfS.fold_wsteps HnfS.no_hnf_of_bot HnfSound.sound_head InfNF.NF InfNF.Stable InfNF.leftInf_iff
+  InfNF.nf_bwd InfNF.nf_exists InfNF.nf_unique InfNF.nf_wsteps TopTerm.reach_all WordProblem.Lock1
 
 /-! ## S14 — A Family of S-Terms Determined by Their Infinite Trees (`s14-rigid-trees`) -/
 
 -- Theorem 1 (thm:main)
 #audit_clean NoImp.noimp
 -- Corollary 2 (cor:lock)
-#audit_clean NoImp.lock1_G
+#audit_clean NoImp.lock1_G NoImp.lock1_G_conv NoImp.lock1_N
 -- Lemma 3 (lem:K)
 #audit_clean Congruence.factK Congruence.eqv_bot
 -- Lemma 4 (lem:nf)
@@ -533,13 +535,13 @@ open Ski.Audit
 -- Lemma 5 (lem:head)
 #audit_clean NoImp.last_step NoImp.comb
 -- Lemma 6 (lem:family)
-#audit_clean NoImp.G_hnf Congruence.eqv_parts
+#audit_clean NoImp.G_hnf
 -- Lemma 7 (lem:table)
 #audit_clean FFBlock.tower_cert NoImp.pre1 NoImp.pre2 NoImp.pre13 NoImp.B3 NoImp.B4_two
   NoImp.fold_G_succ NoImp.fold_GG FFBlock.eq_S_of_fold NoImp.rig13
 -- also cited in the paper
-#audit_clean Congruence.Eqv Congruence.eqv_app Conv.conv_iff_join FFBlock.fold_eqv InfNF.NF
-  InfNF.nf_exists InfNF.nf_unique InfNF.nf_wsteps NoImp.eqv_G NoImp.lock1_G_conv NoImp.lock1_N
+#audit_clean Congruence.Eqv Congruence.eqv_app Congruence.eqv_parts Conv.conv_iff_join
+  FFBlock.fold_eqv InfNF.NF InfNF.nf_exists InfNF.nf_unique InfNF.nf_wsteps NoImp.eqv_G
   church_rosser
 
 /-! ## S15 — Convertibility of Tree-Equal S-Terms Splits into Spines and Turns (`s15-spines-and-turns`) -/
@@ -568,10 +570,10 @@ open Ski.Audit
 
 -- Lemma 1 (lem:lift)
 #audit_clean Phi.hasHnf_iff_head
--- Lemma 3 (lem:three)
-#audit_clean SmallestDivergent.B_no_nf SmallestDivergent.SAB_no_nf SmallestDivergent.W_no_nf
 -- Theorem 4 (thm:wb)
 #audit_clean HnfS.no_hnf_of_bot
+-- Corollary 5 (cor:nohnf)
+#audit_clean SmallestDivergent.B_no_nf SmallestDivergent.SAB_no_nf SmallestDivergent.W_no_nf
 -- Theorem 7 (thm:freeze)
 #audit_clean HnfSound.sound InfSN.not_weakInf
 
@@ -580,7 +582,9 @@ open Ski.Audit
 -- Lemma 3 (lem:cp)
 #audit_clean Routing.shape Routing.shape_item
 -- Theorem 5 (thm:W)
-#audit_clean Routing.mono Routing.Good Routing.good_reach Routing.theorem_W Routing.nob
+#audit_clean Routing.Good Routing.good_reach Routing.theorem_W Routing.nob
+-- Lemma 6 (lem:mono)
+#audit_clean Routing.mono
 -- Corollary 7 (cor:noB)
 #audit_clean Routing.no_B
 -- Lemma 9 (thm:ord)
@@ -605,13 +609,15 @@ open Ski.Audit
 -- Lemma 6 (lem:C)
 #audit_clean FireSkip.chain
 -- Theorem 7 (thm:T)
-#audit_clean FireSkip.skip_deposit FireSkip.trans FireSkip.tl_ne_nil
+#audit_clean FireSkip.trans FireSkip.tl_ne_nil
 -- Corollary 12 (cor:step)
 #audit_clean FireSkip.fire_not_step_closed
 -- Corollary 13 (cor:inv)
-#audit_clean HnfS.fold_wsteps FireSkip.not_step_invariant
+#audit_clean FireSkip.not_step_invariant
 -- Corollary 14 (cor:fold)
-#audit_clean FireSkip.no_fold_recognizer
+#audit_clean HnfS.fold_wsteps FireSkip.no_fold_recognizer
+-- also cited in the paper
+#audit_clean FireSkip.skip_deposit
 
 /-! ## S21 — Pure S on Closed Data: Unfired Inputs Are Variables (`s21-closed-data`) -/
 
@@ -627,14 +633,14 @@ open Ski.Audit
 /-! ## S22 — A Context Sees a Term Without Head Normal Form Through One Bit (`s22-opaque`) -/
 
 -- Theorem 3 (thm:opaque)
-#audit_clean Opaque.opaque_lemma Opaque.fire_frame
+#audit_clean Opaque.opaque_lemma Opaque.fire_frame Opaque.cstep_fill Opaque.crun_fill
 -- Corollary 6 (cor:nerode)
-#audit_clean Opaque.nerode Opaque.eternal_of_no_hnf Opaque.fireM_append Opaque.cstep_fill
-  Opaque.crun_fill Opaque.sub_hasHnf Opaque.fill_ne Opaque.exists_pure_no_hnf Opaque.fire_F_iff
+#audit_clean Opaque.nerode
 -- Lemma 10 (lem:T)
 #audit_clean FireSkip.skip_silent_eternal FireSkip.skip_deposit
 -- also cited in the paper
-#audit_clean Lock1Tables.Ufam
+#audit_clean Lock1Tables.Ufam Opaque.eternal_of_no_hnf Opaque.exists_pure_no_hnf Opaque.fill_ne
+  Opaque.fireM_append Opaque.fire_F_iff Opaque.sub_hasHnf
 
 /-! ## S23 — Rejection by a 226-State S-Algebra Certifies an Infinite B\"ohm Tree (`s23-infinite-bohm-trees`) -/
 
@@ -645,7 +651,9 @@ open Ski.Audit
 -- Lemma 5 (lem:inv)
 #audit_clean MD.md_wsteps MD.md_block MD.rejected_hasHnf
 -- Theorem 6 (thm:main)
-#audit_clean MD.half_a MD.FinBT
+#audit_clean MD.half_a
+-- also cited in the paper
+#audit_clean MD.FinBT
 
 /-! ## S24 — Pure S Counts Mod 2 and Keeps Reading (`s24-parity-reader`) -/
 
@@ -654,8 +662,9 @@ open Ski.Audit
 -- Lemma 3 (lem:bridge)
 #audit_clean ParityReader.Run.terms ParityReader.Run.firstK
 -- Lemma 6 (lem:closure)
-#audit_clean ParityReader.closure_even ParityReader.closure_odd ParityReader.probes_even
-  ParityReader.probes_odd
+#audit_clean ParityReader.closure_even ParityReader.closure_odd
+-- Lemma 7 (lem:probes)
+#audit_clean ParityReader.probes_even ParityReader.probes_odd
 -- Lemma 8 (lem:base)
 #audit_clean ParityReader.base_even ParityReader.base_odd
 -- Theorem 9 (thm:main)
@@ -667,10 +676,8 @@ open Ski.Audit
 
 -- Theorem 6 (thm:lean)
 #audit_clean HnfDeath.D_fold HnfDeath.liveS_fold HnfDeath.depth2 HnfDeath.fold_InL_four
--- Lemma 7 (lem:hnf)
-#audit_clean HnfDeath.ex_drain
 -- also cited in the paper
-#audit_clean HnfDeath.InL HnfS.HasHnf HnfS.fold HnfS.no_hnf_of_bot
+#audit_clean HnfDeath.InL HnfDeath.ex_drain HnfS.HasHnf HnfS.fold HnfS.no_hnf_of_bot
 
 /-! ## S26 — Sixty-Four Uniform Readings That Lose the Parity Reader's Count (`s26-n-uniform`) -/
 
@@ -695,19 +702,21 @@ open Ski.Audit
 -- Lemma 6 (lem:probe)
 #audit_clean ParitySwitch.probes
 -- Proposition 10 (prop:horizon)
-#audit_clean Launch.launch Horizon.horizon Horizon.horizon_total
+#audit_clean Horizon.horizon Horizon.horizon_total WriteOnlyMono.hnf_head
 -- Proposition 11 (prop:last)
 #audit_clean FifthArg.run_inv FifthArg.last_kept FifthArg.first_ne FifthArg.run_rest
 -- also cited in the paper
 #audit_clean FifthArg.ce_a FifthArg.ce_leaf FifthArg.control_K Horizon.third_after_open
-  ParityReader.FirstK RoutingQ.ce_SS WriteOnlyMono.hnf_head step?
+  ParityReader.FirstK RoutingQ.ce_SS step?
 
 /-! ## S29 — No Finite Automaton Decides Whether Head Reduction of S with One Constant Stops (`s29-one-constant`) -/
 
 -- Theorem 1 (thm:main)
-#audit_clean Race.endless_O
+#audit_clean Race.no_table_stops Race.no_table_K
 -- Lemma 2 (lem:race)
 #audit_clean Race.race_le Race.race_lt
+-- Lemma 3 (lem:omega)
+#audit_clean Race.endless_O
 -- Theorem 5 (thm:counter)
 #audit_clean Divide.counter_stops Divide.counter
 -- Corollary 6 (cor:div)
@@ -715,98 +724,98 @@ open Ski.Audit
 -- Theorem 8 (thm:types)
 #audit_clean HeadTypes.hits_iff HeadTypes.stops_iff
 -- Corollary 10 (cor:union)
-#audit_clean HeadTypes.tab
+#audit_clean HeadTypes.stops_union HeadTypes.no_single
 -- Theorem 11 (thm:periodic)
 #audit_clean HeadTypes.stops_bounded
+-- Proposition 12 (prop:converse)
+#audit_clean HeadTypes.self_hits HeadTypes.no_bound
 -- Proposition 15 (prop:diff)
 #audit_clean Forget.diff_any
+-- Proposition 16 (prop:exp)
+#audit_clean DoubleLetter.doubles
 -- also cited in the paper
-#audit_clean Divide.restore Divide.sz_T DoubleLetter.doubles HeadTypes.no_bound
-  HeadTypes.no_single HeadTypes.self_hits HeadTypes.stops_union Launch.launch Race.L
-  Race.hd_of_firstK Race.no_table_K Race.no_table_stops
+#audit_clean Divide.restore Divide.sz_T HeadTypes.tab Race.L Race.hd_of_firstK
 
 /-! ## S30 — A Loop with Two Stores in Pure S (`s30-two-store-loop`) -/
 
 -- Theorem 1 (thm:main)
-#audit_clean Launch.launch
--- Definition 3 (def:pair)
-#audit_clean ReusedLoop.called_lit
+#audit_clean ReusedLoop.called_lit ReusedLoop.loop ReusedLoop.loop_calls ReusedLoop.cl_closed
+  ReusedLoop.start_closed ReusedLoop.calls_all
 -- also cited in the paper
-#audit_clean ReusedLoop.calls_all ReusedLoop.cl_closed ReusedLoop.loop ReusedLoop.loop_calls
-  ReusedLoop.start_closed TwoStateLoop.called
+#audit_clean TwoStateLoop.called
 
 /-! ## S31 — Adding One Counter to Another in Pure S (`s31-two-counters`) -/
 
 -- Theorem 1 (thm:main)
-#audit_clean Launch.launch
--- Lemma 4 (lem:pair)
-#audit_clean CounterTransfer.pr_unique
+#audit_clean CounterTransfer.loop CounterTransfer.calls CounterTransfer.same_run
+  CounterTransfer.at_call CounterTransfer.calls_before CounterTransfer.calls_all
+  CounterTransfer.more CounterTransfer.closed CounterTransfer.start_size
+  CounterTransfer.start_pure
 -- also cited in the paper
-#audit_clean CounterTransfer.at_call CounterTransfer.at_unit CounterTransfer.calls
-  CounterTransfer.calls_all CounterTransfer.calls_before CounterTransfer.closed
-  CounterTransfer.control CounterTransfer.loop CounterTransfer.more CounterTransfer.passes_lu
-  CounterTransfer.same_run CounterTransfer.start_pure CounterTransfer.start_size
-  CounterTransfer.units
+#audit_clean CounterTransfer.at_unit CounterTransfer.control CounterTransfer.passes_lu
+  CounterTransfer.pr_unique CounterTransfer.units
 
 /-! ## S32 — Subtract and Compare in Pure S (`s32-subtract-compare`) -/
 
 -- Theorem 1 (thm:main)
-#audit_clean Launch.launch
+#audit_clean Subtract.compare Subtract.handed Subtract.verdict Subtract.first
 -- Lemma 4 (lem:letter)
 #audit_clean Subtract.nu_pop
 -- Lemma 5 (lem:empty)
 #audit_clean FirstReader.pop_empty
 -- also cited in the paper
 #audit_clean FirstReader.pop ReusedLoop.ms_unique ReusedLoop.ms_unique2 StackTable.mu_push
-  StackTable.mu_size Subtract.both Subtract.compare Subtract.compare_ms Subtract.first
-  Subtract.handed Subtract.nu_size Subtract.nus_closed Subtract.nus_unique Subtract.put_closed
-  Subtract.put_rule Subtract.puts_rule Subtract.verdict
+  StackTable.mu_size Subtract.both Subtract.compare_ms Subtract.nu_size Subtract.nus_closed
+  Subtract.nus_unique Subtract.put_closed Subtract.put_rule Subtract.puts_rule
 
 /-! ## S33 — A Loop in Pure S That Finds Its Program Again, and a Countdown (`s33-bottom-loop`) -/
 
 -- Theorem 1 (thm:bottom)
 #audit_clean PausedCounter.loop_at PausedCounter.loop_never PausedCounter.loop_endless
+  PausedCounter.loop PausedCounter.loop_pure PausedCounter.loop_same PausedCounter.ct_fire
+  PausedCounter.loop_closed PausedCounter.ct_size PausedCounter.ct_marks
 -- Lemma 3 (lem:round)
-#audit_clean PausedCounter.add_rule PausedCounter.round_parts PausedCounter.round_rule
-  PausedCounter.round
+#audit_clean PausedCounter.round_parts PausedCounter.round_rule
 -- Lemma 4 (lem:carry)
 #audit_clean PausedCounter.uz_calls_gen PausedCounter.uz_calls PausedCounter.tz_handle
 -- Theorem 5 (thm:countdown)
-#audit_clean PausedCounter.countdown_at PausedCounter.countdown_at_all
+#audit_clean PausedCounter.countdown_at PausedCounter.countdown_at_all PausedCounter.countdown
+  PausedCounter.countdown_all_gen PausedCounter.countdown_all PausedCounter.countdown_no_more
+  PausedCounter.countdown_pure PausedCounter.countdown_at_pure PausedCounter.countdown_same
+  PausedCounter.countdown_closed
 -- also cited in the paper
-#audit_clean Launch.launch PausedCounter.any_order PausedCounter.at_call PausedCounter.countdown
-  PausedCounter.countdown_all PausedCounter.countdown_all_gen PausedCounter.countdown_at_pure
-  PausedCounter.countdown_closed PausedCounter.countdown_no_more PausedCounter.countdown_pure
-  PausedCounter.countdown_same PausedCounter.ct_fire PausedCounter.ct_marks PausedCounter.ct_size
-  PausedCounter.fire PausedCounter.loop_closed PausedCounter.loop_pure PausedCounter.loop_same
-  PausedCounter.lst_eq PausedCounter.resume PausedCounter.ssw_applies PausedCounter.uz_rule
-  PausedCounter.wrap_rule PausedCounter.wv_rule PausedCounter.zc_rule RaceRound.U_rule
+#audit_clean PausedCounter.add_rule PausedCounter.any_order PausedCounter.at_call
+  PausedCounter.fire PausedCounter.lst_eq PausedCounter.resume PausedCounter.round
+  PausedCounter.ssw_applies PausedCounter.uz_rule PausedCounter.wrap_rule PausedCounter.wv_rule
+  PausedCounter.zc_rule RaceRound.U_rule
 
 /-! ## S34 — A Pure S Term Is Not Reborn in a Head Run on Opaque Inputs (`s34-no-rebirth`) -/
 
 -- Theorem 3 (thm:main)
 #audit_clean NoQuine.never_arg NoQuine.no_pure_birth
 -- Corollary 4 (cor:opaque)
-#audit_clean NoQuine.opaqueArgs NoQuine.pure_parts_needed NoQuine.opaque_needed
-  NoQuine.prefix_needed
+#audit_clean NoQuine.opaqueArgs
 -- also cited in the paper
-#audit_clean Adjacency.aocc_step Adjacency.born
+#audit_clean Adjacency.aocc_step Adjacency.born NoQuine.opaque_needed NoQuine.prefix_needed
+  NoQuine.pure_parts_needed
 
 /-! ## S35 — A Two-Outcome Test in Pure S (`s35-two-outcome-test`) -/
 
 -- Lemma 1 (lem:lay)
-#audit_clean SlotLaw.lay SlotLaw.lay_exit SlotLaw.walk
+#audit_clean SlotLaw.lay SlotLaw.lay_exit
 -- Lemma 2 (lem:cmp)
-#audit_clean ReaderCompare.compare_le ReaderCompare.compare_gt Rebase.cond_lt Rebase.cond_ge
-  Rebase.cond_zero
+#audit_clean ReaderCompare.compare_le ReaderCompare.compare_gt
 -- Lemma 3 (lem:rebase)
 #audit_clean Rebase.rebase
+-- Theorem 4 (thm:cond)
+#audit_clean Rebase.cond_lt Rebase.cond_ge Rebase.cond_zero
 -- Theorem 5 (thm:slot)
-#audit_clean SlotLaw.up21 SlotLaw.up24 SlotLaw.chain SlotLaw.unwind_one SlotLaw.unwind_succ
-  SlotLaw.slot_law SlotLaw.exit_law SlotRound.round SlotRound.exit
+#audit_clean SlotLaw.walk SlotLaw.up21 SlotLaw.up24 SlotLaw.chain SlotLaw.unwind_one
+  SlotLaw.unwind_succ SlotLaw.slot_law SlotLaw.exit_law
 -- Theorem 6 (thm:round)
-#audit_clean SlotRound.lead_start SlotRound.fire_vis SlotRound.fall SlotRound.rounds
-  SlotRound.search_r
+#audit_clean SlotRound.lead_start SlotRound.fire_vis SlotRound.fall SlotRound.round SlotRound.exit
+-- Corollary 7 (cor:search)
+#audit_clean SlotRound.rounds SlotRound.search_r
 -- also cited in the paper
 #audit_clean NoQuine.no_open_piece NoQuine.no_step7
 
@@ -854,13 +863,12 @@ open Ski.Audit
 #audit_clean OrbitAlg.check_seq OrbitAlg.drift_seq OrbitAlg.cycLen_seq MultiCert.MCert.cnt_add
   OrbitAlg.check_pow OrbitAlg.steps_pow OrbitAlg.nAt_pow OrbitAlg.cycLen_pow OrbitAlg.drift_pow
   OrbitAlg.check_conj OrbitAlg.steps_conj OrbitAlg.nAt_conj OrbitAlg.drift_conj
-  OrbitPrim.check_prim
 -- Lemma 9 (lem:words)
 #audit_clean OrbitPrim.root_factor OrbitPrim.root_primitive OrbitPrim.wexpo_pos
-  OrbitPrim.eq_of_rep_eq OrbitPrim.root_rotateLeft OrbitPrim.pow_prim OrbitPrim.pow_inj
-  OrbitPrim.prim_unique
+  OrbitPrim.eq_of_rep_eq OrbitPrim.root_rotateLeft
 -- Theorem 10 (thm:main)
-#audit_clean OrbitPrim.passing_factor
+#audit_clean OrbitPrim.passing_factor OrbitPrim.pow_prim OrbitPrim.check_prim OrbitPrim.pow_inj
+  OrbitPrim.prim_unique
 -- Corollary 11 (cor:main)
 #audit_clean OrbitPrim.steps_prim OrbitPrim.nAt_prim OrbitPrim.zAt_prim OrbitPrim.len_prim
   OrbitPrim.drift_prim OrbitPrim.cycLen_sum OrbitPrim.prim_conj OrbitPrim.prim_conj_comm
@@ -885,21 +893,22 @@ open Ski.Audit
 -- Lemma 2 (lem:H)
 #audit_clean OrbitHeis.Heis.mul_assoc OrbitHeis.Heis.one_mul OrbitHeis.Heis.mul_one
   OrbitHeis.Heis.len_mul OrbitHeis.Heis.eq_of_len OrbitHeis.Heis.pow_formula
-  OrbitHeis.Heis.pow_add_z OrbitHeis.Heis.mul_comm_iff OrbitHeis.cnt_seg OrbitHeis.lenK_seg
+  OrbitHeis.Heis.pow_add_z OrbitHeis.Heis.mul_comm_iff
 -- Definition 3 (def:phi)
-#audit_clean OrbitHeis.Phi_seg OrbitHeis.drift_phi
+#audit_clean OrbitHeis.gPhi OrbitHeis.wPhi OrbitHeis.Phi
 -- Theorem 4 (thm:hom)
 #audit_clean OrbitHeis.wPhi_append OrbitHeis.Phi_seq OrbitHeis.Phi_pow OrbitHeis.gensOf_seq
   OrbitHeis.gensOf_pow
 -- Theorem 5 (thm:meaning)
-#audit_clean OrbitHeis.cycLen_phi OrbitHeis.phaseLen_phi OrbitHeis.nxt_phi OrbitAlg.cycLen_pow
-  OrbitPrim.lenK_cycSum OrbitAlg.phaseOk_pow
+#audit_clean OrbitHeis.drift_phi OrbitHeis.cycLen_phi OrbitHeis.phaseLen_phi OrbitHeis.nxt_phi
+  OrbitHeis.cnt_seg OrbitHeis.lenK_seg OrbitHeis.Phi_seg
 -- Corollary 6 (cor:pow)
-#audit_clean OrbitHeis.cycSum_closed OrbitHeis.ret_closed OrbitHeis.hd_det MultiCert.run
+#audit_clean OrbitHeis.cycSum_closed OrbitHeis.ret_closed OrbitAlg.cycLen_pow
+  OrbitPrim.lenK_cycSum OrbitAlg.phaseOk_pow
 -- Proposition 9 (prop:pol)
 #audit_clean OrbitArith.ret_add OrbitArith.mul_def OrbitArith.ret_eq OrbitArith.tri_add
 -- Proposition 10 (prop:det)
-#audit_clean OrbitHeis.run_det OrbitHeis.run_invariants
+#audit_clean OrbitHeis.run_det OrbitHeis.run_invariants OrbitHeis.hd_det MultiCert.run
 -- Proposition 11 (prop:oneloop)
 #audit_clean OrbitHeis.det_common OrbitHeis.det_prim OrbitHeis.det_prim_eq OrbitPrim.pow_prim
   OrbitHeis.walk_prefix OrbitHeis.root_common
@@ -924,12 +933,12 @@ open Ski.Audit
 #audit_clean NoDec.gB_step NoDec.absorbed_no_dec NoDec3.gBp_step NoDec3.gBp_first
 -- Lemma 8 (lem:wrap)
 #audit_clean NoDec.J_step NoDec.J_final NoDec.whole_good NoDec.wrap_wrapN NoDec.dec_needs_wrapN
-  NoDec.main' NoDec2.start_J_r NoDec.start_full NoDec.noWrapN NoDec.full_step NoDec.reach
-  NoDec.no_wrap_reach NoDec.no_dec NoDec2.no_dec_trail NoDec2.nhead_witness NoDec2.nhead_before_Z
+  NoDec.main' NoDec2.start_J_r
 -- Lemma 9 (lem:touch)
 #audit_clean PassengerTouch.inv_step PassengerTouch.first_touch PassengerTouch.first_touch_next
 -- Theorem 10 (thm:atom)
-#audit_clean NoDec.thd_vfree
+#audit_clean NoDec.thd_vfree NoDec.start_full NoDec.noWrapN NoDec.full_step NoDec.reach
+  NoDec.no_wrap_reach NoDec.no_dec NoDec2.no_dec_trail
 -- Lemma 11 (lem:count)
 #audit_clean NoDec3.sub_ne_lt NoDec3.sub_ne_num NoDec3.notbad NoDec4.rs_ne_lt NoDec4.notbadZ
 -- Theorem 12 (thm:real)
@@ -938,20 +947,18 @@ open Ski.Audit
 -- Theorem 14 (thm:concrete)
 #audit_clean NoDec4.concrete_no_dec NoDec4.concrete_no_dec_noP NoDec4.concrete_no_dec_closed_trail
 -- also cited in the paper
-#audit_clean NoDec.inv_step' NoDec.wrap_to_dec NoDec2.marker_l0 NoDec3.real_wrap_l1
-  NoDec3.real_wrap_l2 NoDec3.sim_step NoDec4.concrete_before NoDec4.event_unique
-  NoDec4.generic_hit_l1 NoDec4.trun_rho TwinLaw.dprime_run
+#audit_clean NoDec.inv_step' NoDec.wrap_to_dec NoDec2.marker_l0 NoDec2.nhead_before_Z
+  NoDec2.nhead_witness NoDec3.real_wrap_l1 NoDec3.real_wrap_l2 NoDec3.sim_step
+  NoDec4.concrete_before NoDec4.event_unique NoDec4.generic_hit_l1 NoDec4.trun_rho
+  TwinLaw.dprime_run
 
 /-! ## S41 — Which Laws of Head Reduction over S Survive the Rules of K and I: A Control Experiment (`s41-k-control`) -/
 
 -- Lemma 1 (lem:embed)
 #audit_clean OrbitImage.KControl.kstep_of_tstep OrbitImage.KControl.krun_of_trun
-  OrbitImage.OrbitNestS.bare_law OrbitImage.OrbitNestS.bareg_law
-  OrbitImage.OrbitNestS.reentryM_law
 -- Theorem 2 (thm:frozen)
 #audit_clean OrbitImage.KControl.good_or_fire_K OrbitImage.KControl.good_krun
-  OrbitImage.KControl.frozen_arg1_K OrbitImage.OrbitCouple.frozen_arg1 StallLaw.trun
-  OrbitImage.KControl.krun
+  OrbitImage.KControl.frozen_arg1_K OrbitImage.OrbitCouple.frozen_arg1
 -- Theorem 3 (thm:order)
 #audit_clean OrbitImage.KControl.ord_kstep OrbitImage.KControl.ord_krun
   OrbitImage.KControl.order_law_K TwinLaw.order_law
@@ -960,9 +967,10 @@ open Ski.Audit
   OrbitImage.KControl.bare_law_K OrbitImage.KControl.flip_law_K OrbitImage.KControl.arg0_kstep
   OrbitImage.KControl.bareg_law_K OrbitImage.KControl.run_good_or_fire_K
   OrbitImage.KControl.noReturn_M_K OrbitImage.KControl.reentryM_law_K
+  OrbitImage.OrbitNestS.bare_law OrbitImage.OrbitNestS.bareg_law
+  OrbitImage.OrbitNestS.reentryM_law
 -- Theorem 6 (thm:towers)
-#audit_clean ProtectedTower.step_inv ProtectedTower.iter_inv ProtectedTower.hd_inv ParityStack.Hd
-  iter
+#audit_clean ProtectedTower.step_inv ProtectedTower.iter_inv ProtectedTower.hd_inv
 -- Theorem 7 (thm:fail)
 #audit_clean NoDec.no_dec OrbitImage.KControl.dec_run_K OrbitImage.KControl.no_dec_fails_K
   OrbitImage.OrbitNestS.lastOcc_trun OrbitImage.KControl.lastOcc_fails_K
@@ -981,12 +989,12 @@ open Ski.Audit
 #audit_clean Forget.to_exit_le FreeInput.start3 Ledger.batonI_run Ledger.dec_run_I
   Ledger.exit_I_parallel Ledger.kcnt_I Ledger.kcnt_K Ledger.kcnt_S Ledger.kcnt_noK Ledger.kcnt_run
   Ledger.kcnt_step Ledger.kstep_noK Ledger.lastOcc_noK Ledger.tg_I_ledger Ledger.tg_step_I
-  Ledger.twin_pair_fails_I OrbitImage.KControl.lastOcc_I OrbitImage.KControl.lastOcc_drop_K
-  OrbitImage.KControl.noReturn_baton_fails_K OrbitImage.KControl.reentryE_law_K
-  OrbitImage.KControl.trun_ne_of_krun_ne OrbitImage.KControl.try_no_frame'_K
-  OrbitImage.KControl.try_no_frame_K OrbitNest.NCert ProtectedTower.no_restart
-  ProtectedTower.no_restart_iter ProtectedTower.rs_ok RaceForget.exit_parallel
-  UnitLaw.neighbour_fails_K UnitLaw.tg_no_run
+  Ledger.twin_pair_fails_I OrbitImage.KControl.krun OrbitImage.KControl.lastOcc_I
+  OrbitImage.KControl.lastOcc_drop_K OrbitImage.KControl.noReturn_baton_fails_K
+  OrbitImage.KControl.reentryE_law_K OrbitImage.KControl.trun_ne_of_krun_ne
+  OrbitImage.KControl.try_no_frame'_K OrbitImage.KControl.try_no_frame_K OrbitNest.NCert
+  ParityStack.Hd ProtectedTower.no_restart ProtectedTower.no_restart_iter ProtectedTower.rs_ok
+  RaceForget.exit_parallel StallLaw.trun UnitLaw.neighbour_fails_K UnitLaw.tg_no_run iter
 
 /-! ## S42 — The Cut Times of a Certified Cycle of Pure S Are Quadratic Progressions (`s42-cycle-times`) -/
 
@@ -996,7 +1004,6 @@ open Ski.Audit
 -- Theorem 2 (thm:main)
 #audit_clean InverseTable.steps_coeff OrbitTimes.steps_qpoly OrbitTimes.times_quadratic_union
   InverseTable.C_eq InverseTable.B_eq InverseTable.A_eq InverseTable.phi_coeffs
-  OrbitTimes.phi_powers
 -- Corollary 4 (cor:pow)
 #audit_clean OrbitTimes.pow_same_times InverseTable.pow_A InverseTable.pow_B
   InverseTable.pow_C_steps
@@ -1012,43 +1019,43 @@ open Ski.Audit
   InverseTable.table InverseTable.table_pow MultiCert.MCert MultiCert.MCert.nAt
   MultiCert.MCert.phaseLen MultiCert.MCert.steps MultiCert.run OrbitArith.arith21
   OrbitArith.len_pos_of_ok OrbitArith.nAt_closed OrbitArith.steps_closed OrbitHeis.ret_closed
-  OrbitTimes.A_pos_iff OrbitTimes.coeffs OrbitTimes.phi_table OrbitTimes.qpoly_eq_stepsAt
-  OrbitTimes.quad_mod_periodic OrbitTimes.steps_misses_sound OrbitTimes.steps_mod_periodic
-  OrbitTimes.two_qpoly
+  OrbitTimes.A_pos_iff OrbitTimes.coeffs OrbitTimes.phi_powers OrbitTimes.phi_table
+  OrbitTimes.qpoly_eq_stepsAt OrbitTimes.quad_mod_periodic OrbitTimes.steps_misses_sound
+  OrbitTimes.steps_mod_periodic OrbitTimes.two_qpoly
 
 /-! ## S43 — An Uncoupled Certified Cycle of Pure S Acts as One Heisenberg Element (`s43-class-two`) -/
 
 -- Lemma 1 (lem:conserve)
-#audit_clean Conserve.uncoupled_of_conserve Conserve.conserve_iff Conserve.conserve15
-  Conserve.conserve39 Conserve.conserve21
+#audit_clean Conserve.uncoupled_of_conserve Conserve.conserve_iff
 -- Definition 2 (def:Hk)
 #audit_clean ClassTwoK.HeisK ClassTwoK.dot ClassTwoK.HeisK.act ClassTwoK.HeisK.N
 -- Lemma 3 (lem:Hk)
 #audit_clean ClassTwoK.HeisK.mul_assoc ClassTwoK.HeisK.one_mul ClassTwoK.HeisK.mul_one
   ClassTwoK.HeisK.act_mul ClassTwoK.HeisK.pow_formula ClassTwoK.HeisK.act_pow
   ClassTwoK.HeisK.comm_central ClassTwoK.HeisK.mul_comm_iff ClassTwoK.HeisK.N_sq
-  ClassTwoK.HeisK.N_cube ClassTwoK.HeisK.N_sq_eq_zero_iff MultiCounter.KCert.phaseLen_eq
-  MultiCounter.KCert.tseg_len MultiCounter.KCert.steps_tcyc ClassTwoK.lin_eq_dot
-  MultiCounter.KCert.tseg_len_per MultiCounter.KCert.steps_second_diff_K
+  ClassTwoK.HeisK.N_cube ClassTwoK.HeisK.N_sq_eq_zero_iff
 -- Theorem 4 (thm:main)
 #audit_clean MultiCounter.KCert.phaseOk_all MultiCounter.KCert.eventual_heis
-  MultiCounter.KCert.area_eq MultiCounter.KCert.eventual_heis_of_conserve
-  MultiCounter.KCert.nAt_per
+  MultiCounter.KCert.area_eq MultiCounter.KCert.steps_second_diff_K
+  MultiCounter.KCert.eventual_heis_of_conserve MultiCounter.KCert.nAt_per
+  MultiCounter.KCert.phaseLen_eq MultiCounter.KCert.tseg_len MultiCounter.KCert.steps_tcyc
+  ClassTwoK.lin_eq_dot MultiCounter.KCert.tseg_len_per
 -- Corollary 6 (cor)
 #audit_clean MultiCounter.KCert.eventual_heis_pow MultiCounter.KCert.steps_heis_pow
   MultiCounter.KCert.no_cubic_K MultiCounter.KCert.no_cubic_of_conserve
 -- also cited in the paper
 #audit_clean ClassTwoK.Inst.area15 ClassTwoK.Inst.heis15 ClassTwoK.Inst.heis21
   ClassTwoK.Inst.heis39 ClassTwoK.Inst.nsq15 ClassTwoK.Inst.nsq21 ClassTwoK.Inst.nsq39
-  ClassTwoK.Inst.steps15_heis Conserve.Conserve Conserve.phantom_witness Conserve.visible15
-  MultiCounter.Ex15.check15 MultiCounter.Ex21.check21K MultiCounter.Ex39.check39
-  MultiCounter.KCert MultiCounter.KCert.CoupledAt MultiCounter.KCert.Dk
-  MultiCounter.KCert.IsPeriod MultiCounter.KCert.PhaseOk MultiCounter.KCert.Uncoupled
-  MultiCounter.KCert.Visible MultiCounter.KCert.cycLen_per MultiCounter.KCert.drift
-  MultiCounter.KCert.heisK MultiCounter.KCert.nAt MultiCounter.KCert.nxt_ap
-  MultiCounter.KCert.period_exists MultiCounter.KCert.st MultiCounter.KCert.steps
-  MultiCounter.KCert.tcyc MultiCounter.KCert.tcyc_len MultiCounter.check MultiCounter.endless
-  MultiCounter.run MultiCounter.sound OrbitImage.VarLaw.coupledAt_iff OrbitJordan.Inst.isPeriod15
+  ClassTwoK.Inst.steps15_heis Conserve.Conserve Conserve.conserve15 Conserve.conserve21
+  Conserve.conserve39 Conserve.phantom_witness Conserve.visible15 MultiCounter.Ex15.check15
+  MultiCounter.Ex21.check21K MultiCounter.Ex39.check39 MultiCounter.KCert
+  MultiCounter.KCert.CoupledAt MultiCounter.KCert.Dk MultiCounter.KCert.IsPeriod
+  MultiCounter.KCert.PhaseOk MultiCounter.KCert.Uncoupled MultiCounter.KCert.Visible
+  MultiCounter.KCert.cycLen_per MultiCounter.KCert.drift MultiCounter.KCert.heisK
+  MultiCounter.KCert.nAt MultiCounter.KCert.nxt_ap MultiCounter.KCert.period_exists
+  MultiCounter.KCert.st MultiCounter.KCert.steps MultiCounter.KCert.tcyc
+  MultiCounter.KCert.tcyc_len MultiCounter.check MultiCounter.endless MultiCounter.run
+  MultiCounter.sound OrbitImage.VarLaw.coupledAt_iff OrbitJordan.Inst.isPeriod15
   OrbitJordan.Inst.steps15 OrbitJordan.Inst.uncoupled15 VaryTest.zero_periodic VaryTest.zero_res
 
 /-! ## S44 — Six Layouts in Which Pure S Cannot Read a Stored Tape (`s44-stored-tape`) -/
@@ -1058,19 +1065,18 @@ open Ski.Audit
   FifthArg.last_kept FifthArg.run_rest
 -- Lemma 2 (lem:persist)
 #audit_clean HeadPersist.persist HeadPersist.count_step HeadPersist.count_run
-  HeadPersist.persist_var
 -- Lemma 3 (lem:fresh)
 #audit_clean HeadPersist.fresh_shape HeadPersist.nV_pre HeadPersist.nV_contact
   HeadPersist.fresh_one TagAfter.tstep_last OrbitImage.VarLaw.occ_tstep
 -- Theorem 5 (thm:main)
 #audit_clean HeadPersist.one_k1_arg_of_laws TagAfter.one_k1_arg TagAfter.tag1_after_k1_obstructed
-  HeadPersist.rd_contact
+  HeadPersist.persist_var HeadPersist.rd_contact
 -- Lemma 6 (lem:zero)
 #audit_clean LaterRead.tag_after_loose TagAfter.tag_after_k1_obstructed LaterRead.badL_run
   LaterRead.not_badL_rd
 -- Lemma 7 (lem:later)
 #audit_clean LaterRead.rest_read LaterRead.one_k1_rest LaterRead.tag1_after_rest
-  LaterRead.tag_after_rest LaterRead.rd_steps LaterRead.run_lift LaterRead.rest_mid
+  LaterRead.tag_after_rest LaterRead.rd_steps LaterRead.run_lift
 -- Lemma 9 (lem:tapefirst)
 #audit_clean TapeCell.trun_arg TapeCell.no_store_first TapeCell.no_store_prog
   TapeCell.no_tape_cell_first TapeCell.no_tape_cell_prog
@@ -1080,13 +1086,13 @@ open Ski.Audit
 -- Lemma 11 (lem:closed)
 #audit_clean ChainGate.closed_cont_dead
 -- Lemma 12 (lem:fold)
-#audit_clean RenewCell.no_renew RenewCell.first_arg_fixed RenewCell.lv_run RenewCell.branch0_chain
+#audit_clean RenewCell.no_renew RenewCell.first_arg_fixed RenewCell.lv_run
 -- Lemma 13 (lem:before)
 #audit_clean Interleave.read_S Interleave.tag_before_k1_obstructed Interleave.second_read
 -- also cited in the paper
-#audit_clean FifthArg.chain HeadPersist.fresh_two HeadPersist.fresh_two_count RenewCell.branch0
-  RenewCell.branch1 RoutingLaw.routing_fails_K StallLaw.trun TagAfter.rd0
-  TapeCell.no_wrapped_first
+#audit_clean FifthArg.chain HeadPersist.fresh_two HeadPersist.fresh_two_count LaterRead.rest_mid
+  RenewCell.branch0 RenewCell.branch0_chain RenewCell.branch1 RoutingLaw.routing_fails_K
+  StallLaw.trun TagAfter.rd0 TapeCell.no_wrapped_first
 
 /-! ## S45 — The Zero Exit Cannot Reinstall a Store: A Seven-Element Trap Model for Pure S (`s45-no-installer`) -/
 
@@ -1118,7 +1124,7 @@ open Ski.Audit
 /-! ## S46 — What a Pure-S Zero Test Needs: Clocks, the Right-End Law and a Self-Rebuilder (`s46-zero-tests`) -/
 
 -- Theorem 1 (thm:vary)
-#audit_clean MultiCounter.KCert.PhaseOk VaryTest.zero_periodic VaryTest.zero_res MultiCounter.run
+#audit_clean MultiCounter.KCert.PhaseOk VaryTest.zero_periodic VaryTest.zero_res
 -- Proposition 2 (prop:clock)
 #audit_clean ConstClock.clock ConstClock.pat_length ConstClock.pat_get
 -- Proposition 3 (prop:wrapped)
@@ -1133,11 +1139,11 @@ open Ski.Audit
 #audit_clean ConstClock.Call ConstClock.Tr ConstClock.nest ConstClock.seg_dec ConstClock.seg_rel
   FirstReader.Ms Forget.Exit Forget.Tl Forget.exit_gt Forget.exit_le HeadRec.no_ground_loop
   LoopBody.second MultiCounter.KCert MultiCounter.KCert.Uncoupled MultiCounter.KCert.nAt
-  MultiCounter.KCert.nAt_per_res MultiCounter.KCert.period_exists MultiCounter.sound NoQuine.run
-  NoSelfRebuild.gone NoSelfRebuild.no_fix NoSelfRebuild.no_return NoSelfRebuild.only_self
-  NoSelfRebuild.only_self_on NoSelfRebuild.pure_ba NoSelfRebuild.pure_cb NoSelfRebuild.pure_mus
-  NoSelfRebuild.store_big ParityStack.Hd PushPop.Ln RFed.no_tie RFed.ord_step RTail.RL RTail.rl
-  ReloadBase.Lq ReloadBase.cb ReusedLoop.cl Subtract.nu
+  MultiCounter.KCert.nAt_per_res MultiCounter.KCert.period_exists MultiCounter.run
+  MultiCounter.sound NoQuine.run NoSelfRebuild.gone NoSelfRebuild.no_fix NoSelfRebuild.no_return
+  NoSelfRebuild.only_self NoSelfRebuild.only_self_on NoSelfRebuild.pure_ba NoSelfRebuild.pure_cb
+  NoSelfRebuild.pure_mus NoSelfRebuild.store_big ParityStack.Hd PushPop.Ln RFed.no_tie
+  RFed.ord_step RTail.RL RTail.rl ReloadBase.Lq ReloadBase.cb ReusedLoop.cl Subtract.nu
 
 /-! ## S48 — The Zero Branch of a Pure-S Reload Loop Reduces to One Routing Term (`s48-router-reduction`) -/
 
@@ -1149,15 +1155,16 @@ open Ski.Audit
 #audit_clean SpineOrder.ordering_law_hd SpineOrder.ordering_law_state
 -- Corollary 14 (cor:alphafirst)
 #audit_clean Necessity.zero_not_after Necessity.router_origins Necessity.alpha_item_first
-  Necessity.le_after Launch.L1_launch LoopContract.hl_hold LoopContract.chain_mus
-  ReusedLoop.cl_closed LoopContract.Go LoopContract.front LoopContract.Chain
+  Necessity.le_after
 -- also cited in the paper
 #audit_clean Cost.CostLaw Cost.Route FirstReader.hl FirstReader.vk HnfS.PureS LastingPair.cv
-  LastingPair.cv_picks Launch.F1 Launch.T3 LoopContract.PairC MuPair.mus ParityStack.Hd
-  RaceRound.U ReusedLoop.cl ReusedLoop.qf ReusedLoop.rd ReusedLoop.zv SameCopy.ba SameCopy.nn
-  SpineOrder.NonDec_origins SpineOrder.Ordered_startL SpineOrder.Ordered_stepL
-  SpineOrder.argsL_erase SpineOrder.argsT_spine SpineOrder.erase_stepL SpineOrder.labels_iterL
-  SpineOrder.labels_stepL SpineOrder.origins_length SpineOrder.stepL_relab StackTable.mu
+  LastingPair.cv_picks Launch.F1 Launch.L1_launch Launch.T3 LoopContract.Chain LoopContract.Go
+  LoopContract.PairC LoopContract.chain_mus LoopContract.front LoopContract.hl_hold MuPair.mus
+  ParityStack.Hd RaceRound.U ReusedLoop.cl ReusedLoop.cl_closed ReusedLoop.qf ReusedLoop.rd
+  ReusedLoop.zv SameCopy.ba SameCopy.nn SpineOrder.NonDec_origins SpineOrder.Ordered_startL
+  SpineOrder.Ordered_stepL SpineOrder.argsL_erase SpineOrder.argsT_spine SpineOrder.erase_stepL
+  SpineOrder.labels_iterL SpineOrder.labels_stepL SpineOrder.origins_length SpineOrder.stepL_relab
+  StackTable.mu
 
 /-! ## S49 — A Store-in-Front Pair of Pure S Cannot Serve Two Channels at Once Two Obstructions to Carrying a Second Counter as Passive Data (`s49-third-channel`) -/
 
@@ -1173,7 +1180,6 @@ open Ski.Audit
 #audit_clean PureSObstructions.no_two_ignorer_app
 -- Theorem 11 (thm:m2SS)
 #audit_clean PureSObstructions.no_two_branch_m2_SS PureSObstructions.no_two_ignorer_app_gen
-  PureSObstructions.tag_first_unique
 -- Theorem 12 (thm:m3)
 #audit_clean PureSObstructions.no_two_branch_m3
 -- Lemma 14 (lem:subst)
@@ -1191,17 +1197,18 @@ open Ski.Audit
   PureSObstructions.hl_o PureSObstructions.hl_o_step PureSObstructions.inert_pair_classification
   PureSObstructions.nn_o PureSObstructions.nn_o_hl_step PureSObstructions.no_distinct_inert_pair
   PureSObstructions.on_eq_prefix PureSObstructions.on_ne_of_incomp
-  PureSObstructions.subst2_of_hasI_false Step2Reload.endless Step2Reload.reload_o
+  PureSObstructions.subst2_of_hasI_false PureSObstructions.tag_first_unique Step2Reload.endless
+  Step2Reload.reload_o
 
 /-! ## S50 — Hereditary Invariants for Arbitrary-Order Pure-S Reduction One-Way Taint, Cross-Store Pairs, and Inert Towers (`s50-full-reduction`) -/
 
 -- Lemma 2 (lem:bridge)
-#audit_clean TwoStoreObstruction.hd_no_2arg_pureS_B TwoStoreObstruction.hd_no_cross_store_hl
+#audit_clean TwoStoreObstruction.fullS_of_step? TwoStoreObstruction.fullSStar_of_hd
 -- Theorem 4 (thm:rightk)
 #audit_clean TwoStoreObstruction.rightK_P_K_I TwoStoreObstruction.rightK_P_g_K_I
   TwoStoreObstruction.no_fullS_of_pureI TwoStoreObstruction.rightK_fullS
   TwoStoreObstruction.rightK_fullSStar TwoStoreObstruction.rightK_subterm
-  ChurchObstruction.no_fullS_to_K ChurchObstruction.no_fullS_to_I ChurchObstruction.no_fullS_to_KI
+  TwoStoreObstruction.hasK_fullS
 -- Theorem 5 (thm:G1)
 #audit_clean TwoStoreObstruction.rightK_app_forbids
 -- Theorem 6 (thm:G2)
@@ -1211,7 +1218,7 @@ open Ski.Audit
 -- Theorem 8 (thm:G4)
 #audit_clean TwoStoreObstruction.no_full_B_prime TwoStoreObstruction.no_full_R_combinator
 -- Proposition 10 (prop:sharp)
-#audit_clean TwoStoreObstruction.rightK_contaminated_witness ParityStack.Hd
+#audit_clean TwoStoreObstruction.rightK_contaminated_witness
 -- Theorem 11 (thm:H1)
 #audit_clean ChurchObstruction.noKAppK_fullSStar ChurchObstruction.no_full_mockingbird
   ChurchObstruction.no_full_K_app_K_2arg
@@ -1223,8 +1230,9 @@ open Ski.Audit
 -- also cited in the paper
 #audit_clean ActiveScalingObstruction.no_finite_readout_on_nf_numerals
   ActiveScalingObstruction.no_nonincreasing_on_nf_numerals ChurchObstruction.hd_no_mockingbird
-  ChurchObstruction.noKAppKI_fullSStar TwoStoreObstruction.fullSStar_of_hd
-  TwoStoreObstruction.fullS_of_step? TwoStoreObstruction.hasK_fullS
+  ChurchObstruction.noKAppKI_fullSStar ChurchObstruction.no_fullS_to_I
+  ChurchObstruction.no_fullS_to_K ChurchObstruction.no_fullS_to_KI ParityStack.Hd
+  TwoStoreObstruction.hd_no_2arg_pureS_B TwoStoreObstruction.hd_no_cross_store_hl
 
 /-! ## S51 — Pointwise Fixed Points in Closed Pure S Thirty-Five of Thirty-Eight Blocks Excluded, and a Diagonal Without Head Normal Form (`s51-pointwise-fixed-points`) -/
 
@@ -1237,7 +1245,7 @@ open Ski.Audit
   PointwiseFixedPoint.no_fp_of_dead_f_block PointwiseFixedPoint.no_fp_S_acyclic
   PointwiseFixedPoint.no_fp_hnf1_norm A6Frontier.no_fp_S_blk12_acyclic
 -- Theorem 7 (thm:norm)
-#audit_clean A6Frontier.norm_fp_restricts_t Ncfp.ncfp_gcomb
+#audit_clean A6Frontier.norm_fp_restricts_t
 -- Theorem 9 (thm:deadf)
 #audit_clean A6Frontier.no_fp_of_dead_f_block14 A6Frontier.deadFBlocks14
   PointwiseFixedPoint.deadFBlocks
@@ -1247,10 +1255,7 @@ open Ski.Audit
 -- Theorem 11 (thm:main)
 #audit_clean A6Frontier.no_S_iterS_t_v PointwiseFixedPoint.no_S_St_v
   PointwiseFixedPoint.fold_of_S_St_v Ncfp.hnf2_conv Ncfp.hnf1_conv Ncfp.lemma_TD Ncfp.lemma_P3
-  PointwiseFixedPoint.xq_SS_is_1 Ncfp.ncfp_S PointwiseFixedPoint.no_fp_of_dead_hnf1 Ncfp.no_SSS_p
-  Ncfp.ncfp_depth2
--- Lemma 12 (lem:frames)
-#audit_clean InfNF.steps_from_hnf Ncfp.lemma_SS_sz
+  PointwiseFixedPoint.xq_SS_is_1
 -- Theorem 15 (thm:ss)
 #audit_clean A6Frontier.no_S_SSt_v A6Frontier.shape13 A6Frontier.no_fp_block13
 -- Theorem 16 (thm:tower)
@@ -1258,7 +1263,7 @@ open Ski.Audit
   A6Walls.no_S_S_tower_succ_t_v PointwiseFixedPoint.iterS
 -- Theorem 17 (thm:comb)
 #audit_clean A6Close.no_S_t_v_restricts_v A6Close.fold_of_S_t_v A6Close.nonlit_of_S_t_v
-  Ncfp.no_S_p_Sp A6Close.no_S_t_Snt A6Close.no_S_t_v_of_not_col31 Ncfp.lemma_L'
+  Ncfp.no_S_p_Sp A6Close.no_S_t_Snt A6Close.no_S_t_v_of_not_col31 Ncfp.lemma_L' Ncfp.ncfp_depth2
 -- Theorem 18 (thm:diag)
 #audit_clean A6Frontier.no_self_app_of_hnf Ncfp.thm_NC_hnf
 -- Theorem 19 (thm:wall)
@@ -1267,9 +1272,11 @@ open Ski.Audit
 #audit_clean A6Close.no_fp_SS_dead_y_blocks A6Close.no_fp_SS_hnf1_norm A6Frontier.block25_exact
   A6Frontier.no_norm_fp_block25 A6Walls.block14_exact A6Walls.block16_spine A6Walls.block24_spine
   A6Walls.block29_exact A6Walls.no_fp_SS_dead_y_blocks10 A6Walls.shape16 A6Walls.shape24
-  Conv.FirstStable HeadRec.last_root HnfS.fold_lt Ncfp.fold_apps Ncfp.mixed_combs OWSteps.right
-  PointwiseFixedPoint.no_hnf_fp_of_bot_block PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block
-  PointwiseFixedPoint.rRank_lt PointwiseFixedPoint.wrap_rRank_lt WStep WSteps
+  Conv.FirstStable HeadRec.last_root HnfS.fold_lt InfNF.steps_from_hnf Ncfp.fold_apps
+  Ncfp.lemma_SS_sz Ncfp.mixed_combs Ncfp.ncfp_S Ncfp.ncfp_gcomb Ncfp.no_SSS_p OWSteps.right
+  PointwiseFixedPoint.no_fp_of_dead_hnf1 PointwiseFixedPoint.no_hnf_fp_of_bot_block
+  PointwiseFixedPoint.no_hnfless_fp_of_nonbot_block PointwiseFixedPoint.rRank_lt
+  PointwiseFixedPoint.wrap_rRank_lt WStep WSteps
 
 /-! ## S52 — Pure S Cannot Shrink a Normal Form A Weak-Normalization Partition of the Thirty-Eight Blocks, and Successor-Only Scaling (`s52-active-scaling`) -/
 
@@ -1302,17 +1309,19 @@ open Ski.Audit
 /-! ## S53 — A Twelve-Leaf Term of the Combinator S Whose Spine Length Avoids a Residue Mod 3 (`s53-spine-residues`) -/
 
 -- Lemma 1 (lem:six)
-#audit_clean SDynamics.macro6 SDynamics.state_step11 SDynamics.peel_step10 SDynamics.peel_all
+#audit_clean SDynamics.macro6
 -- Lemma 2 (lem:entry)
-#audit_clean SDynamics.w12_stage SDynamics.w12_init12 SDynamics.w12_at_stage
+#audit_clean SDynamics.state_step11 SDynamics.peel_step10 SDynamics.peel_all
 -- Theorem 3 (thm:stage)
-#audit_clean SDynamics.w12_avoids_mod3 SDynamics.w12_avoids_mod6
+#audit_clean SDynamics.w12_stage SDynamics.w12_init12 SDynamics.w12_at_stage
 -- Theorem 4 (thm:mod3)
-#audit_clean SDynamics.w12_avoids_mod3_all_residues
+#audit_clean SDynamics.w12_avoids_mod3 SDynamics.w12_avoids_mod6
 -- Corollary 5 (cor:all)
-#audit_clean SDynamics.orb_app_frozen SDynamics.w12_isStageStart_at
-  SDynamics.w12_not_isStageStart_between SDynamics.w12_not_eventually_periodic
+#audit_clean SDynamics.w12_avoids_mod3_all_residues SDynamics.orb_app_frozen
   SDynamics.spineMod3Aut_has_non_collapsing_eternal
+-- Theorem 6 (thm:aperiodic)
+#audit_clean SDynamics.w12_isStageStart_at SDynamics.w12_not_isStageStart_between
+  SDynamics.w12_not_eventually_periodic
 -- also cited in the paper
 #audit_clean FireSubgrammar.t13_leaf_parity_odd FireSubgrammar.t13_non_collapsing
   FireSubgrammar.t13_xnor_eternal FireUnbounded.spine_len_parity_both SDynamics.w12_fold
@@ -1323,11 +1332,6 @@ open Ski.Audit
 -- Theorem 3 (thm:method)
 #audit_clean Univwild.not_universal_of_certifiable Univwild.co_halts_not_semidec
   Univwild.semidec_comp
--- Definition 4 (def:cert)
-#audit_clean FireNonCollapsing.gEvenAut_sound_geeven FireNonCollapsing.GEven.ap3_eternal
-  FireSubgrammar.gEvenAut2_eternal FireNonCollapsing.gEvenAut_certifies_w10
-  FireCertComplete.shieldBomb_fold FireCertComplete.shieldBomb_eternal
-  FireCertComplete.shieldBomb_not_cert_gEvenAut2
 -- Theorem 5 (thm:engine)
 #audit_clean FireDecidable.cert_semidec FireDecidable.fire_bounded_of_hnf
   FireGlobal.no_package_of_bot_cert_aut
@@ -1339,7 +1343,6 @@ open Ski.Audit
   FireUnbounded.cert_stopCollapse_sound Univwild.uncertifiable
 -- Theorem 10 (thm:other)
 #audit_clean FireDecidable.no_package_of_depth_obs FireGlobal.no_package_of_step_invariant_obs
-  FireDecidable.no_package_of_smodel
 -- Proposition 11 (thm:spine)
 #audit_clean FireUnbounded.spine_len_parity_both FireUnbounded.no_package_of_spine_mod2
 -- Theorem 12 (thm:two)
@@ -1354,9 +1357,15 @@ open Ski.Audit
   FireNonCollapsing.w10_fold FireNonCollapsing.w10_ap3_eternal
   FireNonCollapsing.w10_ap3_non_collapsing
 -- Theorem 15 (thm:beyond)
-#audit_clean FireNonCollapsing.gEvenAut_sound_cert FireSubgrammar.gEvenAut2_sound_cert
+#audit_clean FireNonCollapsing.gEvenAut_sound_cert FireNonCollapsing.gEvenAut_certifies_w10
+  FireSubgrammar.gEvenAut2_sound_cert FireCertComplete.shieldBomb_fold
+  FireCertComplete.shieldBomb_eternal FireCertComplete.shieldBomb_not_cert_gEvenAut2
+  FireNonCollapsing.gEvenAut_sound_geeven FireNonCollapsing.GEven.ap3_eternal
+  FireSubgrammar.gEvenAut2_eternal
 -- Theorem 16 (thm:late)
 #audit_clean FireCertComplete.breakout_fold FireCertComplete.breakout_exact
   FireCertComplete.no_bounded_step_xnor_bot
 -- also cited in the paper
-#audit_clean FireTwoStateComplete.nand_even_jump_wall Lock1Tables.hnfless_iff
+#audit_clean FireDecidable.no_package_of_smodel FireTwoStateComplete.nand_even_jump_wall
+  Lock1Tables.hnfless_iff
+

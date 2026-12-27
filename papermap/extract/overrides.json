@@ -1,90 +1,108 @@
 {
- "suffix": {
-  "s8-combs": " (combs)",
-  "s8-plain-contexts": " (plain contexts)"
- },
- "absorbed": {
-  "S47": "absorbed into S48 before publication (paper-combinators PR #55 closed, #56 merged)"
- },
- "source": {
-  "s51-pointwise-fixed-points": "branch `s51-a6walls` (paper-combinators PR #68, open)",
-  "s53-spine-residues": "branch `s53-spine-residues` (paper-combinators PR #65, open)",
-  "s54-rational-observers": "branch `s54-rational-observers` (paper-combinators PR #66, open)"
- },
- "ambiguous": {
-  "s2-productive-terms": {
-   "run_sound": "HnfCert.run_sound"
+  "suffix": {
+    "s8-combs": " (combs)",
+    "s8-plain-contexts": " (plain contexts)"
   },
-  "s14-rigid-trees": {
-   "nf_exists": "InfNF.nf_exists",
-   "nf_unique": "InfNF.nf_unique"
+  "absorbed": {
+    "S47": "absorbed into S48 before publication (paper-combinators PR #55 closed, #56 merged)"
   },
-  "s29-one-constant": {
-   "sz_T": "Divide.sz_T"
+  "source": {
+    "s51-pointwise-fixed-points": "branch `s51-a6walls` (paper-combinators PR #68, open)",
+    "s53-spine-residues": "branch `s53-spine-residues` (paper-combinators PR #65, open)",
+    "s54-rational-observers": "branch `s54-rational-observers` (paper-combinators PR #66, open)"
   },
-  "s33-bottom-loop": {
-   "at_call": "PausedCounter.at_call"
+  "ambiguous": {
+    "s2-productive-terms": {
+      "run_sound": "HnfCert.run_sound"
+    },
+    "s14-rigid-trees": {
+      "nf_exists": "InfNF.nf_exists",
+      "nf_unique": "InfNF.nf_unique"
+    },
+    "s29-one-constant": {
+      "sz_T": "Divide.sz_T"
+    },
+    "s33-bottom-loop": {
+      "at_call": "PausedCounter.at_call"
+    },
+    "s37-backward-chain": {
+      "pre_stable": "Koopman.pre_stable",
+      "pre_iff": "Koopman.pre_iff",
+      "pre_mono": "Koopman.pre_mono"
+    },
+    "s40-no-frozen-decrement": {
+      "sim_step": "NoDec3.sim_step"
+    },
+    "s50-full-reduction": {
+      "hasK_fullS": "TwoStoreObstruction.hasK_fullS",
+      "fullSStar_of_hd": "TwoStoreObstruction.fullSStar_of_hd",
+      "fullS_of_step?": "TwoStoreObstruction.fullS_of_step?"
+    },
+    "s51-pointwise-fixed-points": {
+      "no_fp_hnf1_norm": "PointwiseFixedPoint.no_fp_hnf1_norm",
+      "last_root": "HeadRec.last_root"
+    }
   },
-  "s37-backward-chain": {
-   "pre_stable": "Koopman.pre_stable",
-   "pre_iff": "Koopman.pre_iff",
-   "pre_mono": "Koopman.pre_mono"
+  "exclude": {
+    "s50-full-reduction": [
+      "reduction"
+    ],
+    "s48-router-reduction": [
+      "trace",
+      "C_pure",
+      "w_routes"
+    ],
+    "s8-combs": [
+      "update"
+    ],
+    "*": [
+      "let_"
+    ],
+    "s28-one-bit": [
+      "launch"
+    ],
+    "s29-one-constant": [
+      "launch"
+    ],
+    "s30-two-store-loop": [
+      "launch"
+    ],
+    "s31-two-counters": [
+      "launch"
+    ],
+    "s32-subtract-compare": [
+      "launch"
+    ],
+    "s33-bottom-loop": [
+      "launch"
+    ]
   },
-  "s40-no-frozen-decrement": {
-   "sim_step": "NoDec3.sim_step"
-  },
-  "s50-full-reduction": {
-   "hasK_fullS": "TwoStoreObstruction.hasK_fullS",
-   "fullSStar_of_hd": "TwoStoreObstruction.fullSStar_of_hd",
-   "fullS_of_step?": "TwoStoreObstruction.fullS_of_step?"
-  },
-  "s51-pointwise-fixed-points": {
-   "no_fp_hnf1_norm": "PointwiseFixedPoint.no_fp_hnf1_norm",
-   "last_root": "HeadRec.last_root"
+  "notfound": {
+    "s8-combs": [
+      {
+        "name": "Ncfp.ncfp_fcomb",
+        "why": "named in the paper's header map for first-entry combs; no such declaration exists (the mixed form is `Ncfp.ncfp_gcomb`)"
+      },
+      {
+        "name": "first_combs_conv",
+        "why": "named in the paper's header map; no such declaration exists (`Ncfp.first_combs`, `Ncfp.first_combs_seq` and `Ncfp.mixed_combs_conv` do)"
+      }
+    ],
+    "s48-router-reduction": [
+      {
+        "name": "P5t.*, P5c.*, P5p.*, P5g.* (about forty names)",
+        "why": "the paper says these are proved in scratch files of the research notes (`notes/checks/p4/zero/compose.lean`, `split.lean`, `front2.lean`), machine-checked but not gated and not public; they are not part of this repository"
+      }
+    ],
+    "s51-pointwise-fixed-points": [
+      {
+        "name": "A6Frontier.no_fp_hnf1_norm",
+        "why": "wrong namespace in the paper: the declaration is `PointwiseFixedPoint.no_fp_hnf1_norm` (listed above)"
+      },
+      {
+        "name": "Ncfp.last_root",
+        "why": "wrong namespace in the paper: the declaration is `HeadRec.last_root` (listed above)"
+      }
+    ]
   }
- },
- "exclude": {
-  "s50-full-reduction": [
-   "reduction"
-  ],
-  "s48-router-reduction": [
-   "trace",
-   "C_pure",
-   "w_routes"
-  ],
-  "s8-combs": [
-   "update"
-  ],
-  "*": [
-   "let_"
-  ]
- },
- "notfound": {
-  "s8-combs": [
-   {
-    "name": "Ncfp.ncfp_fcomb",
-    "why": "named in the paper's header map for first-entry combs; no such declaration exists (the mixed form is `Ncfp.ncfp_gcomb`)"
-   },
-   {
-    "name": "first_combs_conv",
-    "why": "named in the paper's header map; no such declaration exists (`Ncfp.first_combs`, `Ncfp.first_combs_seq` and `Ncfp.mixed_combs_conv` do)"
-   }
-  ],
-  "s48-router-reduction": [
-   {
-    "name": "P5t.*, P5c.*, P5p.*, P5g.* (about forty names)",
-    "why": "the paper says these are proved in scratch files of the research notes (`notes/checks/p4/zero/compose.lean`, `split.lean`, `front2.lean`), machine-checked but not gated and not public; they are not part of this repository"
-   }
-  ],
-  "s51-pointwise-fixed-points": [
-   {
-    "name": "A6Frontier.no_fp_hnf1_norm",
-    "why": "wrong namespace in the paper: the declaration is `PointwiseFixedPoint.no_fp_hnf1_norm` (listed above)"
-   },
-   {
-    "name": "Ncfp.last_root",
-    "why": "wrong namespace in the paper: the declaration is `HeadRec.last_root` (listed above)"
-   }
-  ]
- }
 }

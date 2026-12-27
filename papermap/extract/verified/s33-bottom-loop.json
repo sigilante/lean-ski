@@ -1,0 +1,20 @@
+{"paper": "s33-bottom-loop",
+ "checks": [
+  {"label": "thm:bottom", "name": "PausedCounter.loop_at", "verdict": "attached", "to": "", "evidence": "line 286: \"Theorem~\\ref{thm:bottom}(1) is \\LNloop\\ (...), \\LNloopat\\ (every marked run from the start with $n$ calls ... has $s_n$ steps)\" (\\LNloopat = loop_at, line 30)"},
+  {"label": "thm:bottom", "name": "PausedCounter.loop_never", "verdict": "attached", "to": "", "evidence": "line 286: \"\\LNnever\\ (no marked run from the start ends at a term whose head is neither $S$ nor $K$)\" (in the list for thm:bottom(1); \\LNnever = loop_never, line 32)"},
+  {"label": "thm:bottom", "name": "PausedCounter.loop_endless", "verdict": "attached", "to": "", "evidence": "line 286: \"and \\LNendless\\ (for every $n$ a marked run with $n+1$ calls)\" (in the list for thm:bottom(1); \\LNendless = loop_endless, line 31)"},
+  {"label": "lem:round", "name": "PausedCounter.add_rule", "verdict": "unattached", "to": "", "evidence": "line 286: \"The add is \\LNadd, Lemma~\\ref{lem:round} is \\LNparts\" (add_rule is the rule 'the add' of the rules table, named apart from the lemma)"},
+  {"label": "lem:round", "name": "PausedCounter.round_parts", "verdict": "attached", "to": "", "evidence": "line 286: \"Lemma~\\ref{lem:round} is \\LNparts\\ (and \\LNroundrule\\ in one piece)\" (\\LNparts = round_parts, line 26)"},
+  {"label": "lem:round", "name": "PausedCounter.round_rule", "verdict": "attached", "to": "", "evidence": "line 286: \"Lemma~\\ref{lem:round} is \\LNparts\\ (and \\LNroundrule\\ in one piece)\" (\\LNroundrule = round_rule, line 27)"},
+  {"label": "lem:round", "name": "PausedCounter.round", "verdict": "unattached", "to": "", "evidence": "line 286: \"and~\\eqref{eq:round} is \\LNround.\" (attached to the displayed equation (*) eq:round at line 187, which is not a numbered statement)"},
+  {"label": "lem:carry", "name": "PausedCounter.uz_calls_gen", "verdict": "attached", "to": "", "evidence": "line 288: \"Lemma~\\ref{lem:carry}(1) is \\LNuzgen\\ and \\LNuzcalls, (2) is \\LNtzhandle.\" (\\LNuzgen = uz_calls_gen, line 46)"},
+  {"label": "lem:carry", "name": "PausedCounter.uz_calls", "verdict": "attached", "to": "", "evidence": "line 288: \"Lemma~\\ref{lem:carry}(1) is \\LNuzgen\\ and \\LNuzcalls, (2) is \\LNtzhandle.\" (\\LNuzcalls = uz_calls, line 48)"},
+  {"label": "lem:carry", "name": "PausedCounter.tz_handle", "verdict": "attached", "to": "", "evidence": "line 288: \"Lemma~\\ref{lem:carry}(1) is \\LNuzgen\\ and \\LNuzcalls, (2) is \\LNtzhandle.\" (\\LNtzhandle = tz_handle, line 50)"},
+  {"label": "thm:countdown", "name": "PausedCounter.countdown_at", "verdict": "attached", "to": "", "evidence": "line 288: \"Theorem~\\ref{thm:countdown}(1) is \\LNcdat\\ (a marked run with $j$ calls to the handle, in $12+13(j-1)$ steps)\" (\\LNcdat = countdown_at, line 52)"},
+  {"label": "thm:countdown", "name": "PausedCounter.countdown_at_all", "verdict": "attached", "to": "", "evidence": "line 288: \"and \\LNcdatall\\ (every marked run from the start with $n\\le k$ calls that ends with $K$ at the head has $0$ steps if $n=0$ ...)\" (\\LNcdatall = countdown_at_all, line 59)"}
+ ],
+ "extra": [
+  {"label": "thm:bottom", "names": ["PausedCounter.loop", "PausedCounter.loop_pure", "PausedCounter.loop_same", "PausedCounter.ct_fire", "PausedCounter.loop_closed", "PausedCounter.ct_size", "PausedCounter.ct_marks"], "missing": [], "evidence": "line 286: \"Theorem~\\ref{thm:bottom}(1) is \\LNloop ... Part~(2) is \\LNpure\\ and \\LNsame; ... Part~(3) is \\LNctfire, part~(4) is \\LNclosed, \\LNctsize\\ and \\LNctmarks.\""},
+  {"label": "thm:countdown", "names": ["PausedCounter.countdown", "PausedCounter.countdown_all_gen", "PausedCounter.countdown_all", "PausedCounter.countdown_no_more", "PausedCounter.countdown_pure", "PausedCounter.countdown_at_pure", "PausedCounter.countdown_same", "PausedCounter.countdown_closed"], "missing": [], "evidence": "line 288: \"Part~(2) is \\LNcd ..., \\LNcdallgen\\ (...; \\LNcdall\\ is the case $M=I$) and \\LNcdnomore ... Part~(3) is \\LNcdpure, \\LNcdatpure\\ and \\LNcdsame ... Part~(4) and the sizes are \\LNcdclosed.\""}
+ ],
+ "new": []}

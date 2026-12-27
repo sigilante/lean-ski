@@ -1,0 +1,8 @@
+{"paper": "s3-infinitary-normal-forms",
+ "checks": [
+  {"label": "lem:bridge", "name": "TopTerm.reach_all", "verdict": "unattached", "to": "", "evidence": "line 404-405: \"or head-reduces to an hnf or to a root redex (\\lean{reach\\_all}), and Lemma~\\ref{lem:bridge} gives Theorem~\\ref{thm:tt}\" (unnumbered text of appendix app:waldmann; the source comment at line 16-17 files it under 'Appendix A, 7.3'; it is a step toward thm:tt, not lem:bridge)"}
+ ],
+ "extra": [
+  {"label": "lem:bridge", "names": ["TopTerm.bridge", "TopTerm.not_perpetual"], "missing": [], "evidence": "line 6: \"%%   lem:bridge ............................. TopTerm.bridge, TopTerm.not_perpetual\" (a LaTeX comment in the source header map, not printed text)"}
+ ],
+ "new": []}

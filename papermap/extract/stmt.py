@@ -38,11 +38,18 @@ for f in sorted(glob.glob(W+'/papers/*.tex'), key=lambda x:(num(os.path.basename
     hdr=[l for l in raw.split('\n') if l.startswith('%%')]
     body='\n'.join(re.sub(r'(?<!\\)%.*$','',l) for l in raw.split('\n') if not l.startswith('%%'))
     stm={}; order=[]
-    for m in re.finditer(r'\\begin\{('+ENVS+r')\}(\[[^\]]*\])?(.*?)\\end\{\1\}',body,re.S):
-        env,title,b=m.group(1),m.group(2) or '',m.group(3)
+    envkind={}
+    for m in re.finditer(r'\\newtheorem\*?\{([A-Za-z*]+)\}(?:\[[^\]]*\])?\{([^}]*)\}',raw):
+        w0=m.group(2).strip().split(' ')[0].lower()
+        if w0 in ENVS.split('|'): envkind[m.group(1)]=(w0,m.group(2).strip())
+    for e in ENVS.split('|'): envkind.setdefault(e,(e,e.capitalize()))
+    envre='|'.join(re.escape(e) for e in sorted(envkind,key=len,reverse=True))
+    for m in re.finditer(r'\\begin\{('+envre+r')\}(\[[^\]]*\])?(.*?)\\end\{\1\}',body,re.S):
+        env0,title,b=m.group(1),m.group(2) or '',m.group(3)
+        env,printed=envkind[env0]
         lm=re.search(r'\\label\{([^}]*)\}',b)
         lab=lm.group(1) if lm else f'(unlabelled {env} {len(order)+1})'
-        stm[lab]={'env':env,'title':title.strip('[]'),'num':nums.get(lab,''),'headline':names_in(title+b,res),'support':[]}
+        stm[lab]={'printed':printed,'env':env,'title':title.strip('[]'),'num':nums.get(lab,''),'headline':names_in(title+b,res),'support':[],'near':[]}
         tail=body[m.end():m.end()+20000]
         pm=re.match(r'\s*\\begin\{proof\}(.*?)\\end\{proof\}',tail,re.S)
         if pm:
@@ -68,7 +75,7 @@ for f in sorted(glob.glob(W+'/papers/*.tex'), key=lambda x:(num(os.path.basename
                     c=t.group(0).rstrip('.')
                     if c in res and res[c] not in stm[key]['headline']: stm[key]['headline'].append(res[c])
     # ref sentences outside statements
-    outside=re.sub(r'\\begin\{('+ENVS+r')\}.*?\\end\{\1\}','',body,flags=re.S)
+    outside=re.sub(r'\\begin\{('+envre+r')\}.*?\\end\{\1\}','',body,flags=re.S)
     for sent in re.split(r'(?<=[.;])\s+(?=[A-Z\\])|\\\\|\\item\b',outside):
         refs=[(m.start(),m.group(1)) for m in re.finditer(r'\\(?:ref|cref|Cref|autoref)\{([^}]*)\}',sent) if m.group(1) in stm]
         if not refs: continue
@@ -77,13 +84,13 @@ for f in sorted(glob.glob(W+'/papers/*.tex'), key=lambda x:(num(os.path.basename
             lab=(prev[-1] if prev else refs[0])[1]
             for t in TOK.finditer(clean(m.group(1)).replace('{','').replace('}','')):
                 c=t.group(0).rstrip('.')
-                if c in res and res[c] not in stm[lab]['headline'] and res[c] not in stm[lab]['support']:
-                    stm[lab]['support'].append(res[c])
-    used={x for s in stm.values() for x in s['headline']+s['support']}
+                if c in res and res[c] not in stm[lab]['headline'] and res[c] not in stm[lab]['support'] and res[c] not in stm[lab]['near']:
+                    stm[lab]['near'].append(res[c])
+    used={x for s in stm.values() for x in s['headline']+s['support']+s['near']}
     other=sorted(set(res.values())-used)
     out[d]={'statements':[dict(label=l,**stm[l]) for l in order],'other':other}
-    n=len(order); w=sum(1 for l in order if stm[l]['headline'] or stm[l]['support']); nn=sum(1 for l in order if stm[l]['num'])
+    n=len(order); w=sum(1 for l in order if stm[l]['headline'] or stm[l]['support'] or stm[l]['near']); nn=sum(1 for l in order if stm[l]['num'])
     thmlike=[l for l in order if stm[l]['env'] in('theorem','lemma','proposition','corollary')]
-    wt=sum(1 for l in thmlike if stm[l]['headline'] or stm[l]['support'])
+    wt=sum(1 for l in thmlike if stm[l]['headline'] or stm[l]['support'] or stm[l]['near'])
     print(f"{d:30s} stmts={n:3d} numbered={nn:3d} thm-like={len(thmlike):3d} linked={wt:3d} other-cited={len(other):3d}")
 json.dump(out,open(W+'/stmt.json','w'),indent=1)

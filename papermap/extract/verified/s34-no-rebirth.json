@@ -1,0 +1,13 @@
+{"paper": "s34-no-rebirth",
+ "checks": [
+  {"label": "cor:opaque", "name": "NoQuine.never_arg", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4\" (one collective list; never_arg is first, and its Lean statement is thm:main(1))"},
+  {"label": "cor:opaque", "name": "NoQuine.no_pure_birth", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 111: \"(\\lean{never\\_arg}, \\lean{no\\_pure\\_birth}, \\lean{opaqueArgs}, \\lean{pure\\_parts\\_needed}, ...\" (collective list; its Lean statement is thm:main(2))"},
+  {"label": "cor:opaque", "name": "NoQuine.opaqueArgs", "verdict": "attached", "to": "", "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4 ... \\lean{opaqueArgs}\" (collective list, third name)"},
+  {"label": "cor:opaque", "name": "NoQuine.pure_parts_needed", "verdict": "unattached", "to": "", "evidence": "line 111: \"the runs of the three examples are proved in Lean~4 ... \\lean{pure\\_parts\\_needed}\" (example \"Without (ii)\", line 105, unnumbered)"},
+  {"label": "cor:opaque", "name": "NoQuine.opaque_needed", "verdict": "unattached", "to": "", "evidence": "line 111: \"the runs of the three examples are proved in Lean~4 ... \\lean{opaque\\_needed}\" (second example of \"Without (ii)\", line 105, unnumbered)"},
+  {"label": "cor:opaque", "name": "NoQuine.prefix_needed", "verdict": "unattached", "to": "", "evidence": "line 111: \"the runs of the three examples are proved in Lean~4 ... \\lean{prefix\\_needed}\" (example \"Without (i)\", line 107, unnumbered)"}
+ ],
+ "extra": [
+  {"label": "thm:main", "names": ["NoQuine.never_arg", "NoQuine.no_pure_birth"], "missing": [], "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4 ... (\\lean{never\\_arg}, \\lean{no\\_pure\\_birth}, ...\" (the paper gives one list of six names for three items; the split follows the order and the Lean statements)"}
+ ],
+ "new": []}

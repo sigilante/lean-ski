@@ -1,0 +1,29 @@
+{"paper": "s14-rigid-trees",
+ "checks": [
+  {"label": "thm:main", "name": "NoImp.noimp", "verdict": "attached", "to": "", "evidence": "line 301: \"Theorem~\\ref{thm:main}: \\texttt{NoImp.noimp}\""},
+  {"label": "cor:lock", "name": "NoImp.lock1_G", "verdict": "attached", "to": "", "evidence": "line 302: \"Corollary~\\ref{cor:lock}: \\texttt{NoImp.lock1\\_G}, which gives a common reduct of $u$ and\""},
+  {"label": "lem:K", "name": "Congruence.factK", "verdict": "attached", "to": "", "evidence": "line 306: \"Lemma~\\ref{lem:K}: its second sentence is \\texttt{Congruence.factK}\""},
+  {"label": "lem:K", "name": "Congruence.eqv_bot", "verdict": "attached", "to": "", "evidence": "line 307: \"its first sentence follows from \\texttt{Congruence.eqv\\_bot}\" (also named for rem:bot, line 320-321)"},
+  {"label": "lem:nf", "name": "NoImp.nf_reduces", "verdict": "attached", "to": "", "evidence": "line 308: \"Lemma~\\ref{lem:nf}: \\texttt{NoImp.nf\\_reduces}\""},
+  {"label": "lem:nf", "name": "NoImp.G_eqv_inj", "verdict": "attached", "to": "", "evidence": "line 308-309: \"its second sentence is mechanized for the $G_i$ only (\\texttt{NoImp.G\\_eqv\\_inj}), which is the case used\""},
+  {"label": "lem:head", "name": "NoImp.last_step", "verdict": "attached", "to": "", "evidence": "line 310: \"Lemma~\\ref{lem:head}: (a) \\texttt{NoImp.last\\_step}, (b) \\texttt{NoImp.comb}\""},
+  {"label": "lem:head", "name": "NoImp.comb", "verdict": "attached", "to": "", "evidence": "line 310: \"Lemma~\\ref{lem:head}: (a) \\texttt{NoImp.last\\_step}, (b) \\texttt{NoImp.comb}\""},
+  {"label": "lem:family", "name": "NoImp.G_hnf", "verdict": "attached", "to": "", "evidence": "line 311: \"Lemma~\\ref{lem:family}(a): \\texttt{NoImp.G\\_hnf}\" (part (a) only; line 319 says (b) is not mechanized)"},
+  {"label": "lem:family", "name": "Congruence.eqv_parts", "verdict": "elsewhere", "to": "rem:bot", "evidence": "line 320: \"sketch in Remark~\\ref{rem:bot}, whose forward direction is \\texttt{Congruence.eqv\\_parts} with\" (remark itself listed as not mechanized)"},
+  {"label": "lem:family", "name": "Congruence.eqv_bot", "verdict": "elsewhere", "to": "rem:bot", "evidence": "line 320-321: \"whose forward direction is \\texttt{Congruence.eqv\\_parts} with \\texttt{Congruence.eqv\\_bot}\" (also attached to lem:K, line 307)"},
+  {"label": "lem:table", "name": "FFBlock.tower_cert", "verdict": "attached", "to": "", "evidence": "line 312: \"Lemma~\\ref{lem:table}: (T1) is \\texttt{FFBlock.tower\\_cert} (its first conjunct: no entry is\""},
+  {"label": "lem:table", "name": "NoImp.pre1", "verdict": "attached", "to": "", "evidence": "line 313: \"$0$) and \\texttt{NoImp.pre1}, \\texttt{pre2}, \\texttt{pre13}; (T3) is \\texttt{NoImp.B3}\" (clause T1)"},
+  {"label": "lem:table", "name": "NoImp.pre2", "verdict": "attached", "to": "", "evidence": "line 313: \"$0$) and \\texttt{NoImp.pre1}, \\texttt{pre2}, \\texttt{pre13}; (T3) is \\texttt{NoImp.B3}\" (clause T1)"},
+  {"label": "lem:table", "name": "NoImp.pre13", "verdict": "attached", "to": "", "evidence": "line 313: \"$0$) and \\texttt{NoImp.pre1}, \\texttt{pre2}, \\texttt{pre13}; (T3) is \\texttt{NoImp.B3}\" (clause T1)"},
+  {"label": "lem:table", "name": "NoImp.B3", "verdict": "attached", "to": "", "evidence": "line 313: \"(T3) is \\texttt{NoImp.B3}\""},
+  {"label": "lem:table", "name": "NoImp.B4_two", "verdict": "attached", "to": "", "evidence": "line 313-314: \"(T4) is \\texttt{NoImp.B4\\_two}\""},
+  {"label": "lem:table", "name": "NoImp.fold_G_succ", "verdict": "attached", "to": "", "evidence": "line 314: \"(T2) is evaluated inside \\texttt{NoImp.fold\\_G\\_succ} and \\texttt{NoImp.fold\\_GG}, which are~(b)\""},
+  {"label": "lem:table", "name": "NoImp.fold_GG", "verdict": "attached", "to": "", "evidence": "line 314-315: \"(T2) is evaluated inside \\texttt{NoImp.fold\\_G\\_succ} and \\texttt{NoImp.fold\\_GG}, which are~(b)\""},
+  {"label": "lem:table", "name": "FFBlock.eq_S_of_fold", "verdict": "attached", "to": "", "evidence": "line 315: \"and (a) is \\texttt{FFBlock.eq\\_S\\_of\\_fold} and \\texttt{NoImp.rig13}\""},
+  {"label": "lem:table", "name": "NoImp.rig13", "verdict": "attached", "to": "", "evidence": "line 315-316: \"and (a) is \\texttt{FFBlock.eq\\_S\\_of\\_fold} and \\texttt{NoImp.rig13}\""}
+ ],
+ "extra": [
+  {"label": "rem:congr", "names": ["NoImp.eqv_G"], "missing": [], "evidence": "line 301: \"Remark~\\ref{rem:congr}: \\texttt{NoImp.eqv\\_G}\""},
+  {"label": "cor:lock", "names": ["NoImp.lock1_G_conv", "NoImp.lock1_N"], "missing": [], "evidence": "line 303: \"\\texttt{NoImp.lock1\\_G\\_conv}, convertibility; and \\texttt{NoImp.lock1\\_N}, for $N(n,j)$\""}
+ ],
+ "new": []}

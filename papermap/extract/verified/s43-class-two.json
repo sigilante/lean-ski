@@ -1,0 +1,18 @@
+{"paper": "s43-class-two",
+ "checks": [
+  {"label": "lem:conserve", "name": "Conserve.conserve15", "verdict": "elsewhere", "to": "ex:c15", "evidence": "line 302-303: \"the three certificates of Example~\\ref{ex:c15} conserve layers by computation (\\lean{Conserve.conserve15}, ...\"; also line 267 inside the example"},
+  {"label": "lem:conserve", "name": "Conserve.conserve39", "verdict": "elsewhere", "to": "ex:c15", "evidence": "line 302-303: \"the three certificates of Example~\\ref{ex:c15} conserve layers by computation (..., \\lean{Conserve.conserve39}, ...\""},
+  {"label": "lem:conserve", "name": "Conserve.conserve21", "verdict": "elsewhere", "to": "ex:c15", "evidence": "line 302-303: \"the three certificates of Example~\\ref{ex:c15} conserve layers by computation (..., \\lean{Conserve.conserve21}).\""},
+  {"label": "lem:Hk", "name": "MultiCounter.KCert.phaseLen_eq", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 229: \"(\\lean{KCert.phaseLen\\_eq}), and the copies compose\" (proof of thm:main, part (1))"},
+  {"label": "lem:Hk", "name": "MultiCounter.KCert.tseg_len", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 229: \"and the copies compose (\\lean{KCert.tseg\\_len}, \\lean{KCert.steps\\_tcyc});\" (proof of thm:main, part (1))"},
+  {"label": "lem:Hk", "name": "MultiCounter.KCert.steps_tcyc", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 229: \"and the copies compose (\\lean{KCert.tseg\\_len}, \\lean{KCert.steps\\_tcyc});\" (proof of thm:main, part (1); also cited in setup, line 119)"},
+  {"label": "lem:Hk", "name": "ClassTwoK.lin_eq_dot", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 230: \"the sum over $j<k$ is the dot product (\\lean{ClassTwoK.lin\\_eq\\_dot}).\" (proof of thm:main, part (1))"},
+  {"label": "lem:Hk", "name": "MultiCounter.KCert.tseg_len_per", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 231: \"grows by $y\\cdot\\delta_\\ell$ over $\\ell$ cycles (\\lean{KCert.tseg\\_len\\_per});\" (proof of thm:main, part (2))"},
+  {"label": "lem:Hk", "name": "MultiCounter.KCert.steps_second_diff_K", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 217: \"\\textup{(\\lean{KCert.steps\\_second\\_diff\\_K})};\" (thm:main clause (2); again in its proof, line 232)"}
+ ],
+ "extra": [
+  {"label": "lem:conserve", "names": ["Conserve.uncoupled_of_conserve", "Conserve.conserve_iff"], "missing": [], "evidence": "line 131: \"\\textup{(\\lean{Conserve.uncoupled\\_of\\_conserve})}.\"; line 133: \"layers \\textup{(\\lean{Conserve.conserve\\_iff})}.\""},
+  {"label": "lem:Hk", "names": ["ClassTwoK.HeisK.mul_assoc", "ClassTwoK.HeisK.one_mul", "ClassTwoK.HeisK.mul_one", "ClassTwoK.HeisK.act_mul", "ClassTwoK.HeisK.pow_formula", "ClassTwoK.HeisK.act_pow", "ClassTwoK.HeisK.comm_central", "ClassTwoK.HeisK.mul_comm_iff", "ClassTwoK.HeisK.N_sq", "ClassTwoK.HeisK.N_cube", "ClassTwoK.HeisK.N_sq_eq_zero_iff"], "missing": [], "evidence": "lines 164-174: \"\\textup{(\\lean{HeisK.mul\\_assoc}, \\lean{HeisK.one\\_mul}, \\lean{HeisK.mul\\_one})};\" ... \"\\textup{(\\lean{HeisK.N\\_sq\\_eq\\_zero\\_iff})}.\"; prefix rule at line 86"},
+  {"label": "thm:main", "names": ["MultiCounter.KCert.nAt_per"], "missing": [], "evidence": "line 226: \"(1) The slots: from cycle $k+1$ on, $\\ell$ cycles add the drift (\\lean{KCert.nAt\\_per}).\" (proof of thm:main; same sentences as the moved candidates)"}
+ ],
+ "new": []}

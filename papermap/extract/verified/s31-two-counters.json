@@ -1,0 +1,13 @@
+{"paper": "s31-two-counters",
+ "checks": [
+  {"label": "thm:main", "name": "Launch.launch", "verdict": "unattached", "to": "", "evidence": "line 12: \"\\newcommand{\\leanrelease}{branch \\texttt{pure-s-launch}, commit \\texttt{3fa9f03}}\" (a branch name; the paper never cites a declaration named launch)"},
+  {"label": "lem:pair", "name": "CounterTransfer.pr_unique", "verdict": "unattached", "to": "", "evidence": "line 90: \"and the term $q_i$ determines $i$ and both sides (\\LNthree\\ in Lean)\"; line 266: \"that the pair determines their number is \\LNthree\" (a remark after thm:main, not a clause of lem:pair)"}
+ ],
+ "extra": [
+  {"label": "thm:main", "names": ["CounterTransfer.loop", "CounterTransfer.calls"], "missing": [], "evidence": "line 266: \"Theorem~\\ref{thm:main} is proved in Lean~4 ... The number of steps and the calls in their order are \\LNtwo.\" (\\LNtwo = loop, calls, line 19)"},
+  {"label": "thm:main", "names": ["CounterTransfer.same_run"], "missing": [], "evidence": "line 266: \"For an $S$-term $e$, \\LNsame\\ says that every marked run, whole or partial, is the run of $M_{a,b}(e)$ after the substitution.\""},
+  {"label": "thm:main", "names": ["CounterTransfer.at_call"], "missing": [], "evidence": "line 266: \"Part~(1) is \\LNone, for each of the $a+1$ calls\" (\\LNone = at\\_call, line 15)"},
+  {"label": "thm:main", "names": ["CounterTransfer.calls_before", "CounterTransfer.calls_all", "CounterTransfer.more"], "missing": [], "evidence": "line 266: \"in part~(2), \\LNall\\ excludes other calls before $e$, \\LNinert\\ bounds the number of calls ..., and \\LNmore\\ is the remark on $\\ep\\,e$\""},
+  {"label": "thm:main", "names": ["CounterTransfer.closed", "CounterTransfer.start_size", "CounterTransfer.start_pure"], "missing": [], "evidence": "line 266: \"part~(3) is \\LNfour.\" (\\LNfour = closed, start\\_size, start\\_pure, line 23)"}
+ ],
+ "new": []}

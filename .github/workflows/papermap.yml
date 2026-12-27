@@ -1,0 +1,23 @@
+name: Paper map
+# CI skips a change that touches only .md files.  PAPERS.md is generated from
+# papermap/theorem-map.json, so a change to it, to its data or to the generated
+# Lean module is checked here.  No Lean is built: the axiom check of the cited
+# declarations is Ski/PaperMap.lean, which the CI workflow builds.
+on:
+  push:
+    branches: [master]
+    paths: ["PAPERS.md", "papermap/**", "Ski/PaperMap.lean"]
+  pull_request:
+    paths: ["PAPERS.md", "papermap/**", "Ski/PaperMap.lean"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: PAPERS.md and Ski/PaperMap.lean match the renderer
+        run: |
+          tmp=$(mktemp -d); mkdir -p "$tmp/Ski"
+          python3 papermap/render.py "$tmp"
+          cmp "$tmp/PAPERS.md" PAPERS.md
+          cmp "$tmp/Ski/PaperMap.lean" Ski/PaperMap.lean

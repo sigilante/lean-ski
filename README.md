@@ -382,7 +382,7 @@ has its entries in the axiom gate of `Ski/Audit.lean` (only `propext` and `Quot.
 
 #### Modules that back papers S28–S37
 
-`PAPERS-S34-S36.md` maps the statements of S34–S36 to their Lean names. The papers also use, through imports, modules of
+`PAPERS.md` maps the numbered statements of every paper of the series, S1–S54, to the Lean declarations the paper cites, and `Ski/PaperMap.lean` holds those declarations under the axiom gate (see `papermap/README.md`). `PAPERS-S34-S36.md` is an earlier hand-made index of S34–S36 with notes on what those modules do not say. The papers also use, through imports, modules of
 the second table.
 
 | module | contents |

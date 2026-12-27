@@ -1,0 +1,11 @@
+{"paper": "s21-closed-data",
+ "checks": [
+  {"label": "thm:prefix", "name": "ColourOrd.prefix_proj", "verdict": "attached", "to": "", "evidence": "line 449: \"mechanizes Theorem~\\ref{thm:prefix} (\\lean{ColourOrd.prefix\\_proj}),\""},
+  {"label": "lem:step", "name": "ColourOrd.prefix_proj", "verdict": "elsewhere", "to": "thm:prefix", "evidence": "line 174: \"Lean: \\lean{ColourOrd.prefix\\_proj}, with Lemma~\\ref{lem:step} as \\lean{ColourOrd.proj\\_step}\" (after the proof of thm:prefix; cf. line 449)"},
+  {"label": "lem:step", "name": "ColourOrd.proj_step", "verdict": "attached", "to": "", "evidence": "line 450: \"Lemma~\\ref{lem:step} (\\lean{ColourOrd.proj\\_step}, \\lean{ColourOrd.proj\\_steps}) and\""},
+  {"label": "lem:step", "name": "ColourOrd.proj_steps", "verdict": "attached", "to": "", "evidence": "line 175: \"and its iteration \\lean{ColourOrd.proj\\_steps}\"; line 450: \"Lemma~\\ref{lem:step} (\\lean{ColourOrd.proj\\_step}, \\lean{ColourOrd.proj\\_steps})\""},
+  {"label": "cor:prefix", "name": "ColourOrd.prefix_good", "verdict": "attached", "to": "", "evidence": "line 451: \"Corollary~\\ref{cor:prefix} (\\lean{ColourOrd.prefix\\_good}, \\lean{ColourOrd.prefix\\_w\\_nob})\""},
+  {"label": "cor:prefix", "name": "ColourOrd.prefix_w_nob", "verdict": "attached", "to": "", "evidence": "line 192: \"and \\lean{ColourOrd.prefix\\_w\\_nob} (\\cl{W} and \\cl{NOB} in the form above).\""}
+ ],
+ "extra": [],
+ "new": []}
