@@ -675,6 +675,7 @@ import Ski.SDynamics
 import Ski.ClassicOpen
 import Ski.WeakBases
 import Ski.CubeInterior
+import Ski.SI3Decidability
 
 /-!
 # The audit manifest — build-enforced
@@ -22985,3 +22986,65 @@ open Ski.Audit
 
 /-- info: 'CubeInterior.cube_interior_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CubeInterior.cube_interior_summary
+
+-- SI3Decidability ({S,B,W,I} Church lower bound phi(n)>=n, sharp {S,B,C,I} crossings, {S,I} DivSI)
+#audit_clean
+  SI3Decidability.cnCount_of_sbwi
+  SI3Decidability.cnCount_iterApp_vars
+  SI3Decidability.varCount_iterApp_0
+  SI3Decidability.varCount_iterApp_general
+  SI3Decidability.cnCount_iterApp_general
+  SI3Decidability.cnStep_varCount_mono
+  SI3Decidability.noClosedRightOfCn_of_zero
+  SI3Decidability.noClosedRightOfCn_iterApp
+  SI3Decidability.hasActive_of_noClosed_cnStep
+  SI3Decidability.cnCount_zero_step
+  SI3Decidability.noClosedRightOfCn_step
+  SI3Decidability.sbwiChurchInv_step
+  SI3Decidability.sbwiChurchInv_steps
+  SI3Decidability.sbwi_church_lower_bound
+  SI3Decidability.no_pred_in_SBWI
+  SI3Decidability.no_bounded_test_in_SBWI
+  SI3Decidability.noClosedRightOfX_sbwi_step
+  SI3Decidability.noClosedRightOfX_sbwi_bsteps
+  SI3Decidability.no_absorb_in_SBWI
+  SI3Decidability.absorb_sbci_inBasis
+  SI3Decidability.pair_sbci_inBasis
+  SI3Decidability.absorb_sbci_spec
+  SI3Decidability.pair_sbci_spec
+  SI3Decidability.church_absorb_spec
+  SI3Decidability.siState_app_ge1
+  SI3Decidability.siState_div_of_ge1
+  SI3Decidability.divSI_no_whnf_aux
+  SI3Decidability.divSI_no_whnf
+  SI3Decidability.iterSI_3_S_I_eval
+  SI3Decidability.iterSI_4_S_I_no_whnf
+  SI3Decidability.si_five_adjacent_hnf_separations
+  SI3Decidability.si3_summary
+
+/-- info: 'SI3Decidability.sbwi_church_lower_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.sbwi_church_lower_bound
+
+/-- info: 'SI3Decidability.no_pred_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.no_pred_in_SBWI
+
+/-- info: 'SI3Decidability.no_bounded_test_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.no_bounded_test_in_SBWI
+
+/-- info: 'SI3Decidability.no_absorb_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.no_absorb_in_SBWI
+
+/-- info: 'SI3Decidability.absorb_sbci_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI3Decidability.absorb_sbci_spec
+
+/-- info: 'SI3Decidability.pair_sbci_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI3Decidability.pair_sbci_spec
+
+/-- info: 'SI3Decidability.divSI_no_whnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.divSI_no_whnf
+
+/-- info: 'SI3Decidability.si_five_adjacent_hnf_separations' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.si_five_adjacent_hnf_separations
+
+/-- info: 'SI3Decidability.si3_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.si3_summary
