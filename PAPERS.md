@@ -89,7 +89,7 @@ Statements that are not fully in Lean with a named declaration. A paper absent f
 
 Defects in the papers' citations of Lean, recorded here and not silently corrected.
 
-- **S51** — cites `A6Frontier.no_fp_hnf1_norm` and `Ncfp.last_root`. The declarations are `PointwiseFixedPoint.no_fp_hnf1_norm` and `HeadRec.last_root`; the namespaces `A6Frontier` and `Ncfp` open those modules but do not declare the names.
+- **S51** — at the commit read, the paper cited `A6Frontier.no_fp_hnf1_norm` and `Ncfp.last_root`. The declarations are `PointwiseFixedPoint.no_fp_hnf1_norm` and `HeadRec.last_root`; the namespaces `A6Frontier` and `Ncfp` open those modules but do not declare the names. The paper's branch has since been corrected.
 - **S8 (combs)** — the header map names `Ncfp.ncfp_fcomb` and `first_combs_conv`. Neither exists in `Ski/`.
 - **S6** — the header comment says Lemma `lem:decide` and the proof of the main theorem are by pencil; the Data availability section says every result is proved in Lean. The paper names no declaration for either.
 - **S48** — about forty cited names (`P5t.*`, `P5c.*`, `P5p.*`, `P5g.*`) are in scratch files outside this repository, as the paper says. Declarations in `Ski/` with the same short names are unrelated.

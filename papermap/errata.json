@@ -1,7 +1,7 @@
 [
   {
     "paper": "S51",
-    "text": "cites `A6Frontier.no_fp_hnf1_norm` and `Ncfp.last_root`. The declarations are `PointwiseFixedPoint.no_fp_hnf1_norm` and `HeadRec.last_root`; the namespaces `A6Frontier` and `Ncfp` open those modules but do not declare the names."
+    "text": "at the commit read, the paper cited `A6Frontier.no_fp_hnf1_norm` and `Ncfp.last_root`. The declarations are `PointwiseFixedPoint.no_fp_hnf1_norm` and `HeadRec.last_root`; the namespaces `A6Frontier` and `Ncfp` open those modules but do not declare the names. The paper's branch has since been corrected."
   },
   {
     "paper": "S8 (combs)",
