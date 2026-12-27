@@ -7,12 +7,30 @@
       "number": "1",
       "status": "partial",
       "names": [
-        {"name": "ReusedLoop.called_lit", "role": "states"},
-        {"name": "ReusedLoop.loop", "role": "states"},
-        {"name": "ReusedLoop.loop_calls", "role": "states"},
-        {"name": "ReusedLoop.cl_closed", "role": "states"},
-        {"name": "ReusedLoop.start_closed", "role": "states"},
-        {"name": "ReusedLoop.calls_all", "role": "supports"}
+        {
+          "name": "ReusedLoop.called_lit",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.loop",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.loop_calls",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.cl_closed",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.start_closed",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.calls_all",
+          "role": "supports"
+        }
       ],
       "add": [],
       "missing": [],
@@ -22,16 +40,25 @@
     {
       "label": "lem:visit",
       "number": "2",
-      "status": "mechanized",
+      "status": "partial",
       "names": [],
       "add": [
-        {"name": "SameCopy.base_rule", "role": "states"},
-        {"name": "FirstReader.at_letter", "role": "states"},
-        {"name": "MuPair.nu_mus", "role": "supports"}
+        {
+          "name": "SameCopy.base_rule",
+          "role": "states"
+        },
+        {
+          "name": "FirstReader.at_letter",
+          "role": "states"
+        },
+        {
+          "name": "MuPair.nu_mus",
+          "role": "supports"
+        }
       ],
       "missing": [],
       "evidence": "line 238: \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"; README line 22: \"| Lemma 2 | `SameCopy.base_rule`; `MuPair.nu_mus` with `FirstReader.at_letter` |\"",
-      "note": "The README beside the paper gives these declarations for the lemma. The roles were told apart by reading the Lean statements: base_rule is the first claim (the visit to the base), at_letter is the second claim (the visit to a letter) for any store that satisfies a counting hypothesis, and nu_mus proves that hypothesis for a store of n letters, which gives the 62+52n steps. In the second claim Lean gives the term nu as S S u for some u, without the form of u that the lemma prints."
+      "note": "Marked in part because the Lean form is narrower than the printed statement in the way this note describes. The README beside the paper gives these declarations for the lemma. The roles were told apart by reading the Lean statements: base_rule is the first claim (the visit to the base), at_letter is the second claim (the visit to a letter) for any store that satisfies a counting hypothesis, and nu_mus proves that hypothesis for a store of n letters, which gives the 62+52n steps. In the second claim Lean gives the term nu as S S u for some u, without the form of u that the lemma prints."
     },
     {
       "label": "lem:pair",
@@ -39,11 +66,26 @@
       "status": "partial",
       "names": [],
       "add": [
-        {"name": "ReusedLoop.Lp.first", "role": "states"},
-        {"name": "ReusedLoop.Lp.second", "role": "states"},
-        {"name": "ReusedLoop.Lp.go", "role": "states"},
-        {"name": "ReusedLoop.again", "role": "supports"},
-        {"name": "ReusedLoop.Lp", "role": "supports"}
+        {
+          "name": "ReusedLoop.Lp.first",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.Lp.second",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.Lp.go",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.again",
+          "role": "supports"
+        },
+        {
+          "name": "ReusedLoop.Lp",
+          "role": "supports"
+        }
       ],
       "missing": [],
       "evidence": "README line 23: \"| Definition 3; Lemma 4 | `ReusedLoop.Lp` (an inductive class); `Lp.go`, `Lp.first`, `Lp.second`, `again`. The first property of Definition 3 is in Lean only for the terms the loop needs |\"",
@@ -55,7 +97,10 @@
       "status": "partial",
       "names": [],
       "add": [
-        {"name": "ReusedLoop.round", "role": "states"}
+        {
+          "name": "ReusedLoop.round",
+          "role": "states"
+        }
       ],
       "missing": [],
       "evidence": "README line 26: \"| Lemma 6; Lemma 7 | `ReusedLoop.round`; `finish`, `leave`, `deliver` |\"; README line 23: \"The first property of Definition 3 is in Lean only for the terms the loop needs\"",
@@ -67,9 +112,18 @@
       "status": "partial",
       "names": [],
       "add": [
-        {"name": "ReusedLoop.finish", "role": "states"},
-        {"name": "ReusedLoop.leave", "role": "states"},
-        {"name": "ReusedLoop.deliver", "role": "states"}
+        {
+          "name": "ReusedLoop.finish",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.leave",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.deliver",
+          "role": "states"
+        }
       ],
       "missing": [],
       "evidence": "README line 26: \"| Lemma 6; Lemma 7 | `ReusedLoop.round`; `finish`, `leave`, `deliver` |\"; line 238: \"Lean states part~(2) with the class $\\mathcal S_k$; the form $\\pr{\\mu^k\\beta_D}X$ appears only in the proof.\"",

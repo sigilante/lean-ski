@@ -96,9 +96,12 @@ Limits of the method, stated plainly:
   recorded with evidence so that each can be checked; they are not proofs, and an independent
   hostile review of an earlier draft found a status column that contradicted its sources, which
   is why step 6 exists.
-- Where a paper lists several names for a statement without telling them apart, the reader read
-  the Lean statements to decide which state the result and which support it. The note on the row
-  says so. Where it lists names for several statements together, they are given as support.
+- Where a paper lists several names for a statement without telling them apart, in some papers
+  the reader read the Lean statements to decide which state the result and which support it;
+  elsewhere they are listed together as stating the result. The note on the row says which.
+  Where a paper lists names for several statements together, they are given as support.
+- "In part" is used both where the paper says so and where the reader, having read the Lean
+  statement the paper names, found it narrower than the printed statement; the note says which.
 - A header comment (`%%`) in a paper's source counts as the paper's word; the evidence says when
   a link rests on a comment alone. Where the header and the printed text disagree (S6), the
   printed text was followed and the disagreement is in `errata.json`.

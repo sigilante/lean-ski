@@ -7,19 +7,52 @@
       "number": "1",
       "status": "partial",
       "names": [
-        {"name": "CounterTransfer.loop", "role": "states"},
-        {"name": "CounterTransfer.calls", "role": "states"},
-        {"name": "CounterTransfer.same_run", "role": "supports"},
-        {"name": "CounterTransfer.at_call", "role": "states"},
-        {"name": "CounterTransfer.calls_before", "role": "states"},
-        {"name": "CounterTransfer.calls_all", "role": "states"},
-        {"name": "CounterTransfer.more", "role": "supports"},
-        {"name": "CounterTransfer.closed", "role": "states"},
-        {"name": "CounterTransfer.start_size", "role": "states"},
-        {"name": "CounterTransfer.start_pure", "role": "states"}
+        {
+          "name": "CounterTransfer.loop",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.calls",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.same_run",
+          "role": "supports"
+        },
+        {
+          "name": "CounterTransfer.at_call",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.calls_before",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.calls_all",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.more",
+          "role": "supports"
+        },
+        {
+          "name": "CounterTransfer.closed",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.start_size",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.start_pure",
+          "role": "states"
+        }
       ],
       "add": [
-        {"name": "CounterTransfer.at_empty", "role": "states"}
+        {
+          "name": "CounterTransfer.at_empty",
+          "role": "states"
+        }
       ],
       "missing": [],
       "evidence": "line 266: \"Theorem~\\ref{thm:main} is proved in Lean~4 [...] The number of steps and the calls in their order are \\LNtwo.\"; line 85: \"these are all the calls (in Lean for $e=I$)\"; README line 26: \"| Theorem 1 (1); (2); (3) | `at_call` (every i; the last one also `at_empty`); `loop`, `calls`; `closed`, `start_size`, `start_pure` |\" (the macros \\LNtwo etc. are defined at lines 14-24)",
@@ -31,10 +64,22 @@
       "status": "partial",
       "names": [],
       "add": [
-        {"name": "CounterTransfer.there", "role": "states"},
-        {"name": "FirstReader.at_letter", "role": "states"},
-        {"name": "CounterTransfer.nu_A", "role": "supports"},
-        {"name": "EndOfPass.at_base", "role": "supports"}
+        {
+          "name": "CounterTransfer.there",
+          "role": "states"
+        },
+        {
+          "name": "FirstReader.at_letter",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.nu_A",
+          "role": "supports"
+        },
+        {
+          "name": "EndOfPass.at_base",
+          "role": "supports"
+        }
       ],
       "missing": [],
       "evidence": "line 266: \"The \\texttt{README} file lists the Lean names of all parts.\"; README line 22: \"| Lemma 2 | `there`, `nu_A`, `FirstReader.at_letter`, `EndOfPass.at_base` |\"",
@@ -46,10 +91,22 @@
       "status": "partial",
       "names": [],
       "add": [
-        {"name": "CounterTransfer.Pr.side", "role": "states"},
-        {"name": "CounterTransfer.Sys.walk", "role": "states"},
-        {"name": "CounterTransfer.Sys.walkB", "role": "states"},
-        {"name": "CounterTransfer.Pr", "role": "supports"}
+        {
+          "name": "CounterTransfer.Pr.side",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.Sys.walk",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.Sys.walkB",
+          "role": "states"
+        },
+        {
+          "name": "CounterTransfer.Pr",
+          "role": "supports"
+        }
       ],
       "missing": [],
       "evidence": "README line 23: \"| Definition 3; Lemma 4 | `Pr` (with the x of the loop); `Pr.side` (parts 1 and 2), `Sys.walk`, `Sys.walkB` |\"; README line 19: \"`op` (one particular x)\"",
@@ -58,14 +115,17 @@
     {
       "label": "lem:fetch",
       "number": "5",
-      "status": "mechanized",
+      "status": "partial",
       "names": [],
       "add": [
-        {"name": "CounterTransfer.fetch", "role": "states"}
+        {
+          "name": "CounterTransfer.fetch",
+          "role": "states"
+        }
       ],
       "missing": [],
       "evidence": "README line 24: \"| Lemmas 5, 6, 7 | `fetch`, `round`, `finish` |\"",
-      "note": "The README beside the paper gives fetch as the lemma. Lean states it for any term with the two properties of Lemma 4 (1) and (2) in place of a pair, and for any counter with a counting hypothesis that the counter A_n satisfies; it gives the packet without stating that the term nu in it has the form S S u."
+      "note": "Marked in part because the Lean form is narrower than the printed statement in the way this note describes. The README beside the paper gives fetch as the lemma. Lean states it for any term with the two properties of Lemma 4 (1) and (2) in place of a pair, and for any counter with a counting hypothesis that the counter A_n satisfies; it gives the packet without stating that the term nu in it has the form S S u."
     },
     {
       "label": "lem:round",
@@ -73,7 +133,10 @@
       "status": "partial",
       "names": [],
       "add": [
-        {"name": "CounterTransfer.round", "role": "states"}
+        {
+          "name": "CounterTransfer.round",
+          "role": "states"
+        }
       ],
       "missing": [],
       "evidence": "README line 24: \"| Lemmas 5, 6, 7 | `fetch`, `round`, `finish` |\"; README line 23: \"`Pr` (with the x of the loop)\"",
@@ -85,7 +148,10 @@
       "status": "mechanized",
       "names": [],
       "add": [
-        {"name": "CounterTransfer.finish", "role": "states"}
+        {
+          "name": "CounterTransfer.finish",
+          "role": "states"
+        }
       ],
       "missing": [],
       "evidence": "README line 24: \"| Lemmas 5, 6, 7 | `fetch`, `round`, `finish` |\"",

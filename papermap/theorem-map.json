@@ -9345,7 +9345,7 @@
      "number": "2",
      "kind": "lemma",
      "title": "",
-     "status": "mechanized",
+     "status": "partial",
      "decls": [
       {
        "name": "SameCopy.base_rule",
@@ -9371,7 +9371,7 @@
      ],
      "missing": [],
      "evidence": "line 238: \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"; README line 22: \"| Lemma 2 | `SameCopy.base_rule`; `MuPair.nu_mus` with `FirstReader.at_letter` |\"",
-     "note": "The README beside the paper gives these declarations for the lemma. The roles were told apart by reading the Lean statements: base_rule is the first claim (the visit to the base), at_letter is the second claim (the visit to a letter) for any store that satisfies a counting hypothesis, and nu_mus proves that hypothesis for a store of n letters, which gives the 62+52n steps. In the second claim Lean gives the term nu as S S u for some u, without the form of u that the lemma prints."
+     "note": "Marked in part because the Lean form is narrower than the printed statement in the way this note describes. The README beside the paper gives these declarations for the lemma. The roles were told apart by reading the Lean statements: base_rule is the first claim (the visit to the base), at_letter is the second claim (the visit to a letter) for any store that satisfies a counting hypothesis, and nu_mus proves that hypothesis for a store of n letters, which gives the 62+52n steps. In the second claim Lean gives the term nu as S S u for some u, without the form of u that the lemma prints."
     },
     {
      "label": "lem:pair",
@@ -9697,7 +9697,7 @@
      "number": "5",
      "kind": "lemma",
      "title": "The program is fetched",
-     "status": "mechanized",
+     "status": "partial",
      "decls": [
       {
        "name": "CounterTransfer.fetch",
@@ -9709,7 +9709,7 @@
      ],
      "missing": [],
      "evidence": "README line 24: \"| Lemmas 5, 6, 7 | `fetch`, `round`, `finish` |\"",
-     "note": "The README beside the paper gives fetch as the lemma. Lean states it for any term with the two properties of Lemma 4 (1) and (2) in place of a pair, and for any counter with a counting hypothesis that the counter A_n satisfies; it gives the packet without stating that the term nu in it has the form S S u."
+     "note": "Marked in part because the Lean form is narrower than the printed statement in the way this note describes. The README beside the paper gives fetch as the lemma. Lean states it for any term with the two properties of Lemma 4 (1) and (2) in place of a pair, and for any counter with a counting hypothesis that the counter A_n satisfies; it gives the packet without stating that the term nu in it has the form S S u."
     },
     {
      "label": "lem:round",
@@ -9911,7 +9911,7 @@
      "number": "2",
      "kind": "lemma",
      "title": "The visit",
-     "status": "mechanized",
+     "status": "partial",
      "decls": [
       {
        "name": "Subtract.letter",
@@ -9937,7 +9937,7 @@
      ],
      "missing": [],
      "evidence": "README line 25: \"Lemma 2 (the visit) | `letter` with `FirstReader.Ms.trip`, `MuPair.nu_mus` (for every store of the class)\"; line 214: \"The \\texttt{README} file lists the Lean names of all parts.\"",
-     "note": "The paper itself names no Lean declaration at this lemma; its README gives letter, with two further declarations, and says the Lean form holds for every store of a class of stores rather than for the plain stack only. The Lean statement differs in form from the printed lemma: letter is stated for a store with at least one letter and for visitors that call their first argument, with the number of steps expressed through the parameters of the class, and the README names the passage to the base (Ms.trip) and the fact that the plain stack is in the class (nu_mus) alongside it."
+     "note": "Marked in part because the Lean form is narrower than the printed statement in the way this note describes. The paper itself names no Lean declaration at this lemma; its README gives letter, with two further declarations, and says the Lean form holds for every store of a class of stores rather than for the plain stack only. The Lean statement differs in form from the printed lemma: letter is stated for a store with at least one letter and for visitors that call their first argument, with the number of steps expressed through the parameters of the class, and the README names the passage to the base (Ms.trip) and the fact that the plain stack is in the class (nu_mus) alongside it."
     },
     {
      "label": "lem:letter",
@@ -12709,7 +12709,7 @@
      "number": "4",
      "kind": "lemma",
      "title": "order law",
-     "status": "mechanized",
+     "status": "partial",
      "decls": [
       {
        "name": "TwinLaw.ord_step",
@@ -12735,7 +12735,7 @@
      ],
      "missing": [],
      "evidence": "line 96: \"(\\lean{TwinLaw.ord\\_step}, \\lean{order\\_law}; with trailing items \\lean{NoDec2.ord\\_init\\_r}.)\"; README line 15: \"Lemma 4 (order law) | Lean: `TwinLaw.ord_step`, `order_law`; trailing items `NoDec2.ord_init_r`\"",
-     "note": "The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration says that a step keeps a term ordered, one that the start term with admissible trailing items is ordered, and one is the conclusion about items along the run; the last is stated in Lean for the start without trailing items."
+     "note": "Marked in part because the Lean form is narrower than the printed statement in the way this note describes. The paper and its README list the declarations for this statement together; the roles were told apart by reading the Lean statements. One declaration says that a step keeps a term ordered, one that the start term with admissible trailing items is ordered, and one is the conclusion about items along the run; the last is stated in Lean for the start without trailing items."
     },
     {
      "label": "lem:absorb",
