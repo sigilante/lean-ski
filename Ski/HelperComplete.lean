@@ -12,16 +12,18 @@ combinator's right-hand side.
 
 - `complete_iff`: a basis containing `S` is complete if and only if it contains `I`, and
   either `J`, or `B` together with one of `C`, `T`.
-- `criterion_count`: of the 64 sets of helpers among `B, C, W, T, I, J`, the criterion
-  holds for 22.
+- `complete_iff_criterion`, `criterion_count`: the criterion as a Boolean function of the six
+  helpers `B, C, W, T, I, J`; it holds for 22 of the 64 assignments.
 - `C_bt_spec`: `C` from `B` and `T` alone, as `B (T R) R` with `R = B B T`.
-- `no_B_without_BJ`: `no_B_in_SCWTI` for every basis without `B` and `J`.
+- `no_B_without_BJ`, `no_C_without_CTJ`, `W_sci_spec`: three `WeakBases` results restated for
+  every basis with the stated members or omissions.
 
 ## What this is not
 
 Completeness here is the definability of four combinators, by reduction. That `B, C, W, I`
-generate every `λI`-term is the classical theorem and is not proved here. The failures of
-`I` and `C` are refuted up to conversion; the failure of `B` is refuted for reduction only.
+generate every `λI`-term is the classical theorem and is not proved here. `complete_iff`
+concerns reduction. Among its ingredients, `I` and `C` are excluded up to conversion and `B`
+for reduction only.
 -/
 
 namespace HelperComplete
@@ -177,17 +179,45 @@ theorem complete_iff (bs : Basis) (hS : bs .S = true) :
         ⟨W_st, inBasis_mono hsub W_st_inBasis, fun x y => bsteps_mono hsub (W_st_spec x y)⟩,
         hDefI⟩
 
+/-! ## Generic forms of two `WeakBases` results -/
+
+/-- `WeakBases.no_C_in_SBWI` for every basis that omits `C`, `T` and `J`, and every term `F`. -/
+theorem no_C_without_CTJ {bs : Basis} (hC : bs .C = false) (hT : bs .T = false)
+    (hJ : bs .J = false) (F : BTerm) :
+    ¬ BConv bs (F ⋄ vx ⋄ vy ⋄ vz) ((vx ⋄ vz) ⋄ vy) := by
+  intro h
+  have heq := evalM2_bconv hC hT hJ (fun n => match n with | 2 => 1 | _ => 0) h
+  simp [evalM2] at heq
+
+/-- `W = C S I` in every basis with `S`, `C` and `I` (`WeakBases.W_sbci_spec` without `B`). -/
+theorem W_sci_spec {bs : Basis} (hS : bs .S = true) (hC : bs .C = true) (hI : bs .I = true)
+    (x y : BTerm) : BSteps bs (W_sbci ⋄ x ⋄ y) ((x ⋄ y) ⋄ y) :=
+  .step (.appL y (.C cS cI x hC))
+    (.step (.S x cI y hS)
+      (.step (.appR (x ⋄ y) (.I y hI)) (.refl _)))
+
 /-! ## Counting -/
 
-/-- The criterion of `complete_iff` as a Boolean function of the six helpers. -/
-def criterion (b c t i j : Bool) : Bool := i && (j || (b && (c || t)))
+/-- The criterion of `complete_iff` as a Boolean function of the six helpers
+`B, C, W, T, I, J`, in that order. It does not depend on `W`. -/
+def criterion (b c _w t i j : Bool) : Bool := i && (j || (b && (c || t)))
 
-/-- Of the 64 sets of helpers among `B, C, W, T, I, J`, the criterion holds for 22.
-(`W` does not occur in the criterion, so each solution in the other five counts twice.) -/
+/-- `complete_iff` in terms of the Boolean criterion. -/
+theorem complete_iff_criterion (bs : Basis) (hS : bs .S = true) :
+    Complete bs ↔ criterion (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) = true := by
+  rw [complete_iff bs hS]
+  simp [criterion]
+
+/-- The 64 assignments of the six helpers. -/
+def helperSets : List (Bool × Bool × Bool × Bool × Bool × Bool) :=
+  [false, true].flatMap fun b => [false, true].flatMap fun c => [false, true].flatMap fun w =>
+    [false, true].flatMap fun t => [false, true].flatMap fun i => [false, true].map fun j =>
+      (b, c, w, t, i, j)
+
+/-- There are 64 helper sets, and the criterion holds for 22 of them. -/
 theorem criterion_count :
-    2 * ((List.flatMap (fun b => List.flatMap (fun c => List.flatMap (fun t =>
-      List.flatMap (fun i => List.map (fun j => criterion b c t i j) [false, true])
-        [false, true]) [false, true]) [false, true]) [false, true]).count true) = 22 := by
+    helperSets.length = 64 ∧
+    (helperSets.filter fun (b, c, w, t, i, j) => criterion b c w t i j).length = 22 := by
   decide
 
 end HelperComplete

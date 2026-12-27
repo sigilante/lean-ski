@@ -23064,6 +23064,9 @@ open Ski.Audit
   HelperComplete.sub_ST
   HelperComplete.sub_SBCI
   HelperComplete.complete_iff
+  HelperComplete.no_C_without_CTJ
+  HelperComplete.W_sci_spec
+  HelperComplete.complete_iff_criterion
   HelperComplete.criterion_count
 
 /-- info: 'HelperComplete.complete_iff' depends on axioms: [propext, Quot.sound] -/
