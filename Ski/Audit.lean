@@ -674,6 +674,7 @@ import Ski.A6Walls
 import Ski.SDynamics
 import Ski.ClassicOpen
 import Ski.WeakBases
+import Ski.CubeInterior
 
 /-!
 # The audit manifest — build-enforced
@@ -22884,3 +22885,103 @@ open Ski.Audit
 
 /-- info: 'WeakBases.rosser_IJ_lambdaI_complete' depends on axioms: [propext] -/
 #guard_msgs in #print axioms WeakBases.rosser_IJ_lambdaI_complete
+
+-- CubeInterior (Decidability & computational power on the 3-axis cube interior)
+#audit_clean
+  CubeInterior.appsL_step
+  CubeInterior.appsL_steps
+  CubeInterior.steps_of_step_eval
+  CubeInterior.stepsN_of_steps
+  CubeInterior.stepsN_det_step
+  CubeInterior.stepsN_det_steps
+  CubeInterior.div_M_of_steps_M_aux
+  CubeInterior.div_M_of_steps_M
+  CubeInterior.omega_no_whnf
+  CubeInterior.pureSI_iterSI
+  CubeInterior.fib_shift
+  CubeInterior.iterSI_steps_fib
+  CubeInterior.pureS_fib
+  CubeInterior.wstep_of_step
+  CubeInterior.wsteps_of_steps
+  CubeInterior.pureS_wstep
+  CubeInterior.pureS_wsteps
+  CubeInterior.no_eval_of_wsteps_bot
+  CubeInterior.stepH?_sound
+  CubeInterior.whnf_of_isWhnfB
+  CubeInterior.eval_of_runWhnfB
+  CubeInterior.iterSI_0_I_M_eval
+  CubeInterior.iterSI_1_I_M_no_whnf
+  CubeInterior.iterSI_4_S_SS_eval
+  CubeInterior.iterSI_5_S_SS_no_whnf
+  CubeInterior.iterSI_5_S_S_eval
+  CubeInterior.iterSI_6_S_S_no_whnf
+  CubeInterior.fib_wsteps_congr
+  CubeInterior.iterSI_6_I_S_eval
+  CubeInterior.iterSI_7_I_S_no_whnf
+  CubeInterior.si_breaks_C4_tower_collapse
+  CubeInterior.succ_sbi_inBasis
+  CubeInterior.add_sbi_inBasis
+  CubeInterior.mul_sbi_inBasis
+  CubeInterior.Theta_sbi_inBasis
+  CubeInterior.iterApp_add
+  CubeInterior.succ_sbi_spec
+  CubeInterior.add_sbi_spec
+  CubeInterior.iterApp_churchSBI
+  CubeInterior.mul_sbi_spec
+  CubeInterior.Theta_sbi_spec
+  CubeInterior.no_pair_in_SBWI
+  CubeInterior.noClosedRightOfX_of_var0_zero
+  CubeInterior.noClosedRightOfX_bstep
+  CubeInterior.yBeforeX_bstep
+  CubeInterior.doubleYFreeOfX_bstep
+  CubeInterior.noW_SBI_step
+  CubeInterior.noW_SBI_bsteps
+  CubeInterior.no_W_in_SBI
+  CubeInterior.appMSB_S
+  CubeInterior.appMSB_B
+  CubeInterior.evalMSB_closed
+  CubeInterior.evalMSB_bstep
+  CubeInterior.evalMSB_bconv
+  CubeInterior.no_W_in_SB
+  CubeInterior.no_T_in_SB
+  CubeInterior.appMSBCWJ_S
+  CubeInterior.appMSBCWJ_B
+  CubeInterior.appMSBCWJ_C
+  CubeInterior.appMSBCWJ_W
+  CubeInterior.appMSBCWJ_J
+  CubeInterior.evalMSBCWJ_closed
+  CubeInterior.evalMSBCWJ_bstep
+  CubeInterior.evalMSBCWJ_bconv
+  CubeInterior.no_T_in_SBCWJ
+  CubeInterior.no_M_in_SBCWJ
+  CubeInterior.cube_interior_summary
+
+/-- info: 'CubeInterior.omega_no_whnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.omega_no_whnf
+
+/-- info: 'CubeInterior.si_breaks_C4_tower_collapse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.si_breaks_C4_tower_collapse
+
+/-- info: 'CubeInterior.add_sbi_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.add_sbi_spec
+
+/-- info: 'CubeInterior.mul_sbi_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.mul_sbi_spec
+
+/-- info: 'CubeInterior.Theta_sbi_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CubeInterior.Theta_sbi_spec
+
+/-- info: 'CubeInterior.no_pair_in_SBWI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CubeInterior.no_pair_in_SBWI
+
+/-- info: 'CubeInterior.no_W_in_SBI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.no_W_in_SBI
+
+/-- info: 'CubeInterior.no_W_in_SB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.no_W_in_SB
+
+/-- info: 'CubeInterior.no_T_in_SBCWJ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.no_T_in_SBCWJ
+
+/-- info: 'CubeInterior.cube_interior_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.cube_interior_summary
