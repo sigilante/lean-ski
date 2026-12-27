@@ -512,3 +512,4 @@ import Ski.A2Parts
 import Ski.FireXnorShield
 import Ski.A6Walls
 import Ski.SDynamics
+import Ski.ClassicOpen
