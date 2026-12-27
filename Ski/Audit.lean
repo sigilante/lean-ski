@@ -672,6 +672,7 @@ import Ski.A2Parts
 import Ski.FireXnorShield
 import Ski.A6Walls
 import Ski.SDynamics
+import Ski.ClassicOpen
 
 /-!
 # The audit manifest — build-enforced
@@ -22720,3 +22721,46 @@ open Ski.Audit
 
 /-- info: 'SDynamics.w12_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamics.w12_not_eventually_periodic
+
+-- ClassicOpen (A6 Block 29 collapse + non-normalizing Word Problem via InfNF / FirstStable tooth-fold separation)
+#audit_clean
+  ClassicOpen.lemma_S_SSS_forms
+  ClassicOpen.blk29CertB_eq
+  ClassicOpen.not_conv_hnf2_first_fold
+  ClassicOpen.no_S_S_SSS_t_v
+  ClassicOpen.no_S_S_SSSS_t_v
+  ClassicOpen.block29_exact_12
+  ClassicOpen.infNF_cut_conv
+  ClassicOpen.firstStable?_sound
+  ClassicOpen.toothFold?_conv
+  ClassicOpen.not_conv_of_toothFold?_ne
+  ClassicOpen.W8_pure
+  ClassicOpen.XT_pure
+  ClassicOpen.canonTeethB_eq
+  ClassicOpen.canonical_fold36_pairwise_not_conv
+  ClassicOpen.block16_tooth2_fold
+  ClassicOpen.block24_tooth2_fold
+
+/-- info: 'ClassicOpen.no_S_S_SSS_t_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.no_S_S_SSS_t_v
+
+/-- info: 'ClassicOpen.no_S_S_SSSS_t_v' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.no_S_S_SSSS_t_v
+
+/-- info: 'ClassicOpen.block29_exact_12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.block29_exact_12
+
+/-- info: 'ClassicOpen.infNF_cut_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.infNF_cut_conv
+
+/-- info: 'ClassicOpen.not_conv_of_toothFold?_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.not_conv_of_toothFold?_ne
+
+/-- info: 'ClassicOpen.canonical_fold36_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.canonical_fold36_pairwise_not_conv
+
+/-- info: 'ClassicOpen.block16_tooth2_fold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.block16_tooth2_fold
+
+/-- info: 'ClassicOpen.block24_tooth2_fold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen.block24_tooth2_fold
