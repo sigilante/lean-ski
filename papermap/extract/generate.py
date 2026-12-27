@@ -20,11 +20,7 @@ def title_of(d):
         if t[j]=='{': depth+=1
         elif t[j]=='}': depth-=1
         j+=1
-    s=t[i:j-1]
-    s=re.sub(r'\\texorpdfstring\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}',r'\2',s)
-    s=re.sub(r'\\(?:bm|textup|emph|mathrm|boldsymbol)\s*\{?','',s); s=s.replace('\\\\',' ').replace('~',' ').replace('\\,',' ')
-    s=re.sub(r'[{}$]','',s); s=re.sub(r'\\[A-Za-z]+\s*','',s); s=re.sub(r'\s+',' ',s).strip()
-    return s
+    return re.sub(r'\s+',' ',t[i:j-1]).strip()
 def pins(d):
     t=open(W+'/papers/'+d+'.tex',encoding='utf-8').read()
     v=re.findall(r'newcommand\{\\leancommit[A-Za-z]*\}\{([^}]*)\}',t)+re.findall(r'newcommand\{\\leanrelease\}\{([^}]*)\}',t)

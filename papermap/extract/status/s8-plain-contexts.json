@@ -1,0 +1,436 @@
+{
+  "paper": "s8-plain-contexts",
+  "scope": "The paper says Theorems 1, 2, 10 and 16, Corollaries 17 and 18 and Lemmas 4-9, 13 and 15 are proved in lean-ski (modules Ncfp*, axioms propext and Quot.sound only), with some differences of form: Lemma 3 only for head normal forms with one or two items, Lemma 4 for sets only, and the context form of Corollary 12 for two of its three kinds of second entry. Lemmas 11 and 14 are not separate Lean statements; they are proved inside the proofs that use them. Nothing in the closing section is mechanized. A paper-to-Lean map in the comment header of the source gives the declaration names; the text itself names none.",
+  "statements": [
+    {
+      "label": "thm:main",
+      "number": "1",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.ncfp_depth2",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.plain1_cases",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 579-582: \"Theorems~\\ref{thm:main}, \\ref{thm:two}, \\ref{thm:xplus} and~\\ref{thm:leafless}, ... are proved in the Lean~4 ... development\"; header line 6: \"thm:main ....... ncfp_depth2 (Ski/NcfpPlain.lean; PlainD, plain1_cases)\"",
+      "note": "ncfp_depth2 is the theorem; the source header lists plain1_cases beside it in parentheses, as an auxiliary case analysis of plain contexts. The paper adds that the six shapes of its last section are proved in Lean by other routes than the printed proof."
+    },
+    {
+      "label": "thm:two",
+      "number": "2",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.right_combs",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.right_combs_seq",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.right_combs_conv",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 585-586: \"Theorem~\\ref{thm:two} is stated there for sets as well as for sequences; the form for sets avoids choice\"; header line 7: \"thm:two ........ right_combs, right_combs_seq, right_combs_conv\"",
+      "note": "The source header lists the three declarations for this theorem without saying which is which. In the Lean source right_combs_seq is the form for sequences, as printed, right_combs the form for sets, and right_combs_conv a form for sets up to conversion."
+    },
+    {
+      "label": "lem:invariant",
+      "number": "3",
+      "status": "partial",
+      "names": [
+        {
+          "name": "Ncfp.hnf1_conv",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.hnf2_conv",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 583-585: \"Lemma~\\ref{lem:invariant}, for hnfs with one or two items, and the absence of ground loops are proved there\"; header line 8: \"lem:invariant .. hnf1_conv, hnf2_conv; S6: Conv\"",
+      "note": "The lemma is cited from an earlier paper; Lean proves it for head normal forms with one item (hnf1_conv) and with two items (hnf2_conv) only."
+    },
+    {
+      "label": "lem:distinct",
+      "number": "4",
+      "status": "partial",
+      "names": [
+        {
+          "name": "Ncfp.Desc.irrefl",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.desc_finite",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.finite_descent",
+          "role": "states"
+        },
+        {
+          "name": "HeadRec.no_ground_loop",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "line 586: \"Lemma~\\ref{lem:distinct} is proved there in the form for sets only\"; header line 9: \"lem:distinct ... Desc.irrefl, desc_finite, finite_descent (from HeadRec.no_ground_loop)\"",
+      "note": "Lean proves the lemma in a form for sets of terms, not for sequences as printed. The source header lists three declarations for it without saying which part each one is, and names the absence of ground loops (no_ground_loop) as what they are derived from."
+    },
+    {
+      "label": "lem:frames",
+      "number": "5",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.lemma_L",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_L'",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.hnf1_literal",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.last_item_step",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.fact_LI",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_P",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_P3",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 10: \"lem:frames ..... (a) lemma_L, lemma_L', hnf1_literal; (b) last_item_step, fact_LI; (c) lemma_P, lemma_P3\"; lines 580-581: \"Lemmas~\\ref{lem:distinct}--\\ref{lem:dstar}, ... are proved\"",
+      "note": "By the source header: part (a) is lemma_L, lemma_L' and hnf1_literal; part (b) is last_item_step and fact_LI; part (c) is lemma_P and lemma_P3."
+    },
+    {
+      "label": "lem:td",
+      "number": "6",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.lemma_TD",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 11: \"lem:td ......... lemma_TD\"; lines 580-581: \"Lemmas~\\ref{lem:distinct}--\\ref{lem:dstar}, ... are proved\"",
+      "note": ""
+    },
+    {
+      "label": "lem:ss",
+      "number": "7",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.lemma_SS",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_SS_sz",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.cor_SS1",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 11: \"lem:ss ......... lemma_SS, lemma_SS_sz, cor_SS1\"; lines 580-581: \"Lemmas~\\ref{lem:distinct}--\\ref{lem:dstar}, ... are proved\"",
+      "note": "The source header lists the three declarations together. In the Lean source lemma_SS is the first sentence and lemma_SS_sz the size clause; cor_SS1 gives the size of a chain of a given length, from which the last sentence (no infinite chain) follows, and the header names no declaration that states that sentence as printed."
+    },
+    {
+      "label": "lem:last",
+      "number": "8",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.lemma_LL",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.lemma_SR",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.cor_LL1",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 12: \"lem:last ....... (a) lemma_LL; (b) lemma_SR, cor_LL1\"; lines 580-581: \"Lemmas~\\ref{lem:distinct}--\\ref{lem:dstar}, ... are proved\"",
+      "note": "The source header assigns lemma_LL to a part (a) and lemma_SR and cor_LL1 to a part (b), but the printed lemma has no such parts. In the Lean source lemma_SR gives the size bound of the first sentence, cor_LL1 is the second sentence, and lemma_LL is the case analysis behind them."
+    },
+    {
+      "label": "lem:dstar",
+      "number": "9",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.lemma_Dstar",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.dstar_frames",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 13: \"lem:dstar ...... lemma_Dstar, dstar_frames\"; lines 580-581: \"Lemmas~\\ref{lem:distinct}--\\ref{lem:dstar}, ... are proved\"",
+      "note": "The source header lists both declarations for the lemma without distinguishing them; in the Lean source lemma_Dstar is the lemma and dstar_frames is the analysis of the three-item frames in its proof."
+    },
+    {
+      "label": "thm:xplus",
+      "number": "10",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.thm_Xplus",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.xp_cases",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.xp_pred",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.xp_block",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.xp_small",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 14: \"thm:xplus ...... thm_Xplus (XplusSet; xp_cases, xp_pred, xp_block, xp_small)\"; line 579: \"Theorems~\\ref{thm:main}, \\ref{thm:two}, \\ref{thm:xplus} ... are proved\"",
+      "note": "thm_Xplus is the theorem; the source header lists the other four beside it in parentheses, as parts of its proof."
+    },
+    {
+      "label": "lem:eq",
+      "number": "11",
+      "status": "partial",
+      "names": [
+        {
+          "name": "Ncfp.ncfp_X1",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.simpB_hnf",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.ncfp_holes",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.ncfp_scheme",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.typed_of_reps",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.typed_nn",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.not_normalizing",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 588-589: \"Lemmas~\\ref{lem:survive} and~\\ref{lem:eq} are not separate statements: they are proved inside the proofs that use them.\"; header line 17: \"lem:eq ......... no single declaration\"",
+      "note": "No Lean declaration states this lemma; the paper says its content is proved inside the Lean proofs that use it (ncfp_X1 with simpB_hnf, ncfp_holes, and ncfp_scheme with typed_of_reps). typed_nn and not_normalizing belong to the unnumbered claim before the lemma, that no member of a class is normalizing."
+    },
+    {
+      "label": "cor:x1",
+      "number": "12",
+      "status": "partial",
+      "names": [
+        {
+          "name": "Ncfp.cor_X1",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.ncfp_X1",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 586-587: \"Corollary~\\ref{cor:x1} is proved for families; its form for contexts covers $E_2$ of the forms $S\\,E'$ and $S\\,n\\,E'$ only.\"",
+      "note": "The first statement, for families of sets, is mechanized (cor_X1). The second, for contexts, is mechanized (ncfp_X1) only when the second entry has the form S E' or S n E'; the form S E' n is not in the Lean statement."
+    },
+    {
+      "label": "lem:leaf",
+      "number": "13",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.lemma_ZA_two",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_ZA_one",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_NH",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_ZI_i",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.lemma_ZI_ii",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 19: \"lem:leaf ....... (a) lemma_ZA_two, lemma_ZA_one; (b) lemma_NH, lemma_ZI_i, lemma_ZI_ii\"; lines 580-581: \"Lemmas ... \\ref{lem:leaf} and~\\ref{lem:prim} are proved\"",
+      "note": "By the source header: part (a) is lemma_ZA_two and lemma_ZA_one; part (b) is lemma_NH, lemma_ZI_i and lemma_ZI_ii."
+    },
+    {
+      "label": "lem:survive",
+      "number": "14",
+      "status": "partial",
+      "names": [
+        {
+          "name": "Ncfp.theta_chain",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.pr_members",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 588-589: \"Lemmas~\\ref{lem:survive} and~\\ref{lem:eq} are not separate statements: they are proved inside the proofs that use them.\"; header line 20: \"lem:survive .... inside theta_chain / pr_members\"",
+      "note": "No Lean declaration states this lemma; the paper says its content is proved inside the Lean proofs that use it, which the source header names as theta_chain and pr_members."
+    },
+    {
+      "label": "lem:prim",
+      "number": "15",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.lemma_PR",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.pr_members",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.pr_one",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.leafless_chain",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 21: \"lem:prim ....... lemma_PR, pr_members, pr_one, leafless_chain\"; lines 580-581: \"Lemmas ... \\ref{lem:leaf} and~\\ref{lem:prim} are proved\"",
+      "note": "The source header lists the four declarations for the lemma without distinguishing them. In the Lean source lemma_PR is the lemma, and pr_one, pr_members and leafless_chain are steps (1), (2) and (4) of its proof."
+    },
+    {
+      "label": "thm:leafless",
+      "number": "16",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.thm_L",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.thm_L_bounded",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 22: \"thm:leafless ... thm_L, thm_L_bounded\"; line 579: \"Theorems ... and~\\ref{thm:leafless} ... are proved\"",
+      "note": "The source header lists both declarations without distinguishing them. In the Lean source thm_L is the theorem, and thm_L_bounded is the form its proof uses, for a set whose members have a bounded number of items."
+    },
+    {
+      "label": "cor:holes",
+      "number": "17",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.ncfp_holes",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 22: \"cor:holes ...... ncfp_holes\"; lines 579-580: \"Corollaries~\\ref{cor:holes} and~\\ref{cor:fpc} ... are proved\"",
+      "note": ""
+    },
+    {
+      "label": "cor:fpc",
+      "number": "18",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "Ncfp.no_fpc",
+          "role": "states"
+        },
+        {
+          "name": "Ncfp.no_fixed_point_combinator",
+          "role": "supports"
+        },
+        {
+          "name": "Ncfp.ncfp_S",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header line 26: \"cor:fpc ........ no_fpc, no_fixed_point_combinator, ncfp_S\"; lines 579-580: \"Corollaries~\\ref{cor:holes} and~\\ref{cor:fpc} ... are proved\"",
+      "note": "The source header lists the three declarations without distinguishing them. In the Lean source no_fpc is the corollary; no_fixed_point_combinator is the instance at the argument S, and ncfp_S (no p is convertible with S p) is the fact the printed proof uses."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{"paper": "s34-no-rebirth",
+ "scope": "The paper says that Theorem 3, Corollary 4 and the runs of its three counterexamples are proved in Lean 4, in the module NoQuine, with no axioms beyond propext and Quot.sound; it gives six declaration names for them together, without saying which name is which statement. It does not say whether Lemma 1 is in Lean. Theorem 2 is Waldmann's theorem, cited from the literature; the paper says only that in Lean its reduction also has rules for K and I, and names no declaration for it.",
+ "statements": [
+  {"label": "lem:prefix", "number": "1", "status": "unstated",
+   "names": [], "add": [], "missing": [],
+   "evidence": "Read the abstract (line 32), the section 'The Lean development' (lines 109-113) and the text around the lemma (lines 59-67); line 111 names only \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples\".",
+   "note": "The paper's account of its Lean development names the theorem, the corollary and the examples, and does not mention this lemma."},
+  {"label": "thm:W", "number": "2", "status": "partial",
+   "names": [], "add": [], "missing": [],
+   "evidence": "line 111: \"In Lean the reduction of Theorem~\\ref{thm:W} also has rules for $K$ and $I$, which never fire in pure terms.\"; line 41: \"proved constructively in~\\citep{s7}\"",
+   "note": "This is Waldmann's theorem, cited from the literature and from an earlier paper of the series. The paper says the Lean form is stated for a reduction that also has rules for K and I, and it names no declaration, so no declaration is linked here."},
+  {"label": "thm:main", "number": "3", "status": "mechanized",
+   "names": [{"name": "NoQuine.never_arg", "role": "supports"}, {"name": "NoQuine.no_pure_birth", "role": "supports"}],
+   "add": [], "missing": [],
+   "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4 [...] (\\lean{never\\_arg}, \\lean{no\\_pure\\_birth}, \\lean{opaqueArgs}, ...\"",
+   "note": "The paper says the theorem is proved in Lean and lists six declarations for the theorem, the corollary and the three examples together, without saying which declaration is which statement; the two given here are the first two of that list."},
+  {"label": "cor:opaque", "number": "4", "status": "mechanized",
+   "names": [{"name": "NoQuine.opaqueArgs", "role": "supports"}],
+   "add": [], "missing": [],
+   "evidence": "line 111: \"Theorem~\\ref{thm:main}, Corollary~\\ref{cor:opaque} and the runs of the three examples are proved in Lean~4 [...] (\\lean{never\\_arg}, \\lean{no\\_pure\\_birth}, \\lean{opaqueArgs}, ...\"",
+   "note": "The paper says the corollary is proved in Lean and lists six declarations for the theorem, the corollary and the three examples together, without saying which declaration is which statement; the one given here is the third of that list."}
+ ]}

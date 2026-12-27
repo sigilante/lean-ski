@@ -1,1 +1,1 @@
-{"papers": 54, "statements": 457, "declarations": 1587, "theorems": 1381, "linked": 307, "partial": 5, "not-mechanized": 96, "claimed-unnamed": 5, "cited-missing": 3, "silent": 41}
+{"papers": 54, "statements": 457, "declarations": 1607, "theorems": 1388, "mechanized": 263, "mechanized-with-a-stating-declaration": 238, "partial": 55, "not-mechanized": 103, "external": 5, "unstated": 31}

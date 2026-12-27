@@ -1,0 +1,87 @@
+{
+  "paper": "s36-arrival-not-regular",
+  "scope": "The paper says its three lemmas, its theorem and the four head-run facts (R1)-(R4) are proved in Lean 4 in lean-ski, under the names printed in the statement headings, using only the axioms propext and Quot.sound. It names nothing as not mechanized; the fact that the term Omega has no head normal form is cited from an earlier paper.",
+  "statements": [
+    {
+      "label": "lem:compare",
+      "number": "3",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "ReaderCompare.compare_le",
+          "role": "states"
+        },
+        {
+          "name": "ReaderCompare.compare_gt",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "line 70: \"\\begin{lemma}[Comparison; \\lean{compare\\_le}, \\lean{compare\\_gt}]\"; line 104: \"The lemmas, the theorem and (R1)--(R4) are proved in Lean~4\"",
+      "note": "compare_le is part (1) and compare_gt is part (2); the paper gives the two names in the heading of the lemma."
+    },
+    {
+      "label": "lem:fam",
+      "number": "4",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "ArrNotRegular.arr_iff",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "line 78: \"\\begin{lemma}[\\lean{arr\\_iff}]\"; line 104: \"under the names in the statement headings\"",
+      "note": ""
+    },
+    {
+      "label": "lem:sink",
+      "number": "5",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "ArrNotRegular.sink_I",
+          "role": "states"
+        },
+        {
+          "name": "ArrNotRegular.sink_of_no_hnf",
+          "role": "states"
+        },
+        {
+          "name": "ArrNotRegular.sink_om",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "line 88: \"\\begin{lemma}[\\lean{sink\\_I}, \\lean{sink\\_of\\_no\\_hnf}, \\lean{sink\\_om}]\"",
+      "note": "The three declarations are the three clauses of the lemma, in order."
+    },
+    {
+      "label": "thm:main",
+      "number": "6",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "ArrNotRegular.arr_not_regular_SK",
+          "role": "states"
+        },
+        {
+          "name": "ArrNotRegular.arr_not_regular'",
+          "role": "states"
+        }
+      ],
+      "add": [
+        {
+          "name": "ArrNotRegular.arr_not_regular",
+          "role": "states"
+        }
+      ],
+      "missing": [],
+      "evidence": "line 96: \"\\begin{theorem}[\\lean{arr\\_not\\_regular\\_SK}, \\lean{arr\\_not\\_regular'}]\"",
+      "note": "arr_not_regular_SK is the first sentence (terms over S and K) and arr_not_regular' the second (all terms). arr_not_regular is a second proof of the second sentence, with the atom I in place of Omega, which does not use the cited fact about Omega (line 104)."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{"paper": "s4-word-problem",
+ "scope": "The paper says that its lemma and both theorems are proved in lean-ski version 1.10.0, using only the axioms propext and Quot.sound. The printed text names no Lean declarations; the names come from the paper-to-Lean map in the comment header of the source. The definition of Small Join, the classical remark after it, and the conjecture with its exhaustive search for k up to 5 are not said to be mechanized.",
+ "statements": [
+  {"label": "lem:monotone", "number": "1", "status": "mechanized",
+   "names": [
+    {"name": "WordProblem.sz_wstep", "role": "states"},
+    {"name": "WordProblem.mem_reductsUpTo", "role": "states"},
+    {"name": "HeadRec.no_ground_loop", "role": "supports"}],
+   "add": [], "missing": [],
+   "evidence": "lines 135-137: \"Lemma~\\ref{lem:monotone} and Theorems~\\ref{thm:smalljoin} and~\\ref{thm:lower} are proved in \\texttt{lean-ski} version~1.10.0\"; header note, lines 3-4: \"lem:monotone ............ WordProblem.sz_wstep, mem_reductsUpTo\"",
+   "note": "The names are given only in the comment header of the source, not in the printed paper. The header says Lean bounds the fuel of the search by HeadRec.no_ground_loop, a result used in the Lean proof."},
+  {"label": "thm:smalljoin", "number": "3", "status": "mechanized",
+   "names": [{"name": "WordProblem.smallJoin_decides", "role": "states"}],
+   "add": [], "missing": [],
+   "evidence": "lines 135-137: \"Lemma~\\ref{lem:monotone} and Theorems~\\ref{thm:smalljoin} and~\\ref{thm:lower} are proved in \\texttt{lean-ski} version~1.10.0\"; header note, line 5: \"thm:smalljoin ........... WordProblem.smallJoin_decides\"",
+   "note": "The name is given only in the comment header of the source, not in the printed paper."},
+  {"label": "thm:lower", "number": "4", "status": "mechanized",
+   "names": [
+    {"name": "WordProblem.Family.conv_family", "role": "states"},
+    {"name": "WordProblem.Family.family_lower", "role": "states"},
+    {"name": "WordProblem.Family.not_smallJoin_max_add", "role": "states"}],
+   "add": [], "missing": [],
+   "evidence": "lines 135-137: \"Lemma~\\ref{lem:monotone} and Theorems~\\ref{thm:smalljoin} and~\\ref{thm:lower} are proved in \\texttt{lean-ski} version~1.10.0\"; header note, line 6: \"thm:lower ............... WordProblem.Family.conv_family, family_lower, not_smallJoin_max_add\"",
+   "note": "The names are given only in the comment header of the source, not in the printed paper; the three declarations are the three claims of the theorem (convertibility, the lower bound on common reducts, and the failure of an additive bound)."}
+ ]}

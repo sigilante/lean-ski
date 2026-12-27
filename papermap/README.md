@@ -12,9 +12,10 @@
 
 - `lake build` elaborates `Ski/PaperMap.lean`, which the root module imports. It fails if a cited
   declaration no longer resolves or depends on an axiom other than `propext` and `Quot.sound`.
-- `render.py` refuses to render if a row marked linked has no declaration, or if the counts of
-  papers, statements, declarations, theorems or any status differ from `expect.json`. So the map
-  cannot lose rows or declarations unless `expect.json` is edited in the same change.
+- `render.py` refuses to render if a statement has no evidence or an unknown status, or if the
+  counts of papers, statements, declarations, theorems or any status differ from `expect.json`.
+  So the map cannot lose rows or declarations, or change a total, unless `expect.json` is edited
+  in the same change.
 - `scripts/gates.sh` and the workflow `.github/workflows/papermap.yml` re-run `render.py` into a
   scratch directory and fail if `PAPERS.md` or `Ski/PaperMap.lean` differs from its output. The
   workflow exists because the main CI skips a change that touches only `.md` files.
@@ -22,8 +23,8 @@
 What nothing enforces:
 
 - that a declaration states what the paper's statement says;
-- that a status or a link in `theorem-map.json` is right: that rests on the readings recorded in
-  `extract/` and on review of the diff;
+- that a status or a role in `theorem-map.json` is right: that rests on the readings recorded in
+  `extract/status/` and on review of the diff;
 - that the import in `Ski.lean` is live: `gates.sh` looks for the line `import Ski.PaperMap` as
   text and would be fooled by a block comment around it.
 
@@ -35,13 +36,16 @@ declaration is renamed, the build fails at its line in `Ski/PaperMap.lean`: upda
 `theorem-map.json` and add a line to `errata.json` saying what the paper still calls it. Do not
 repoint a paper's citation silently.
 
-## How the data was produced (2026-12-27)
+## How the data was produced (2026-12-27 and 28)
 
 The extraction was run once, on a snapshot of `Ski/` and of the paper sources at the commits named
-in `theorem-map.json`. Its scripts are kept so that the method can be audited. They expect the
-snapshot's layout (`lean/Ski`, `papers/*.tex` with `\input` files appended, `aux/*.aux`,
-`assign/` = `extract/readings/`, `verify/` = `extract/verified/`, `overrides.json`) and are not
-run by any gate.
+in `theorem-map.json`. Its scripts and the readers' records are kept so that the method can be
+audited. The scripts expect the snapshot's layout (`lean/Ski`, `papers/*.tex` with `\input` files
+appended, `aux/*.aux`, `assign/` = `extract/readings/`, `verify/` = `extract/verified/`,
+`status/` = `extract/status/`, `overrides.json`) and are not run by any gate.
+
+The rule of the map: **the status of a statement comes from what the paper says about it, never from
+the presence of a Lean name.** Steps 1–5 only propose candidate names; step 6 decides.
 
 1. `extract/index.py` lists the declarations of `Ski/*.lean` with their namespaces and kinds, and
    the names covered by the gate files: those named in a `#…audit_clean` command of a
@@ -54,36 +58,43 @@ run by any gate.
    token is resolved to a declaration by its full name or by a unique suffix; when several
    declarations match, the one in a namespace or module the paper mentions is taken if it is the
    only such one. Dropped without a record: a short list of stop words (tactic and axiom names,
-   `Nat`, `Term`, …), tokens under three characters, and bare words that occur only in a header
-   comment. Recorded per paper as *not mapped*, with the reason: a token written as a Lean name
-   that is not found, or that has several candidates. `extract/overrides.json` holds the hand
-   decisions: which candidate an ambiguous name means, false matches to exclude, and names that
-   are not in the repository.
+   `Nat`, `Term`, …), tokens under three characters, bare words that occur only in a header
+   comment, and header-comment tokens that match no declaration. Recorded per paper as *not
+   mapped*, with the reason: a token written as a Lean name in the paper's text that is not found
+   or has several candidates. `extract/overrides.json` holds the hand decisions: which candidate
+   an ambiguous name means, false matches to exclude, and names that are not in the repository.
 3. `extract/stmt.py` finds the statements: every environment the paper declares with
    `\newtheorem` (starred ones included) whose printed name begins with Theorem, Lemma,
    Proposition, Corollary, Definition, Conjecture or Question. A definition, conjecture or
    question appears in the map only if a declaration is attached to it. Numbers come from the
-   `.aux` file of a build of each paper. A name is attached mechanically when it stands inside
-   the statement environment, on the statement's row of the header-comment map, or inside a
-   `proof` environment that immediately follows the statement. Names that merely stand in a
-   sentence or table row after a reference to the statement are only *candidates*.
-4. `extract/verified/*.json`: every candidate of step 3 (351 names on 125 statements) was checked
-   against the paper by a reader, who recorded for each whether the paper attaches it to that
-   statement, to another one, or to none, with the line and a quotation, and added links the same
-   passage makes that the mechanical pass had missed. Only verified links enter the map. For S10
-   the reader session failed; its 69 candidates come from a description list with one item per
-   statement and were checked against that list directly.
-5. `extract/readings/*.json`: for the theorem-like statements that had no name after the first
-   mechanical pass, a reader recorded what the paper says: linked, partial, not mechanized, or
-   silent. Every entry except the silent ones has a line and a quotation. A reading is used only
-   for a statement that still has no link after steps 3 and 4, and a name that step 4 rejected for
-   a statement is not taken from a reading either.
-6. `extract/generate.py` merges these into `theorem-map.json`. It changes a reading's status in
-   two cases: "linked" or "partial" with no declaration in `Ski/` becomes "claimed, unnamed", or
-   "cited, missing" if the paper names declarations that are not in `Ski/`. Two judgments were
-   changed by hand where a reader's link was indirect (S33 `lem:empty`, S20 `HnfS.fold_wsteps`).
-   By the rule of step 5, S18 `cor:nohnf` lost three names that the paper lists without tying them
-   to the corollary.
+   `.aux` file of a build of each paper. Candidate names for a statement: those inside the
+   statement environment, on its row of the header-comment map, inside a `proof` environment that
+   immediately follows it, or in a sentence or table row after a reference to it.
+4. `extract/readings/*.json` and `extract/verified/*.json` are two earlier rounds of reading, kept
+   as a record: the first asked what the paper says of statements that had no candidate, the
+   second checked each of 351 sentence-or-table candidates against the paper (189 belonged to
+   the statement proposed, 99 to another statement, 63 to none). For S10 the reader session
+   failed; its candidates come from a description list with one item per statement and were
+   checked against that list directly.
+5. `extract/generate.py` merges steps 1–4 into a list of candidates per statement.
+6. `extract/status/*.json`: a reader went through every paper and recorded, for every statement,
+   what the paper says (in Lean; in part, and which part; not in Lean; machine-checked outside
+   the repository; not said), the role of each candidate (states the result; cited in support;
+   mentioned only to disclaim it; wrong), names the paper attaches that the candidates lacked,
+   and a line and a quotation as evidence. The brief told the readers to read the paper's scope
+   passages first, not to link by similarity of names, and to choose the weaker claim when
+   unsure. `extract/final.py` writes `theorem-map.json` from these records alone: a statement
+   without a record is an error, and a name marked disclaimed or wrong is attached to nothing.
 
-The readers were language-model sessions working from a written brief. Their judgments are
-recorded with their evidence so that each can be checked; they are not proofs.
+Limits of the method, stated plainly:
+
+- The readers were language-model sessions working from a written brief. Their judgments are
+  recorded with evidence so that each can be checked; they are not proofs, and an independent
+  hostile review of an earlier draft found a status column that contradicted its sources, which
+  is why step 6 exists.
+- Where a paper lists several names for several statements without saying which is which, the
+  reader either listed them as support or, in a few papers (S8, S8-combs), read the Lean
+  statements to assign roles. The note on the row says so.
+- A header comment (`%%`) in a paper's source counts as the paper's word; the evidence says when
+  a link rests on a comment alone. Where the header and the printed text disagree (S6), the
+  printed text was followed and the disagreement is in `errata.json`.

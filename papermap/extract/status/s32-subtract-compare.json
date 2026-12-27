@@ -1,0 +1,23 @@
+{"paper": "s32-subtract-compare",
+ "scope": "The paper says its theorem is proved in Lean, in the module Subtract, and names the declarations for its parts; it also says that the explicit forms of the store N printed in the theorem are not all in the Lean statements (in part (2) Lean names no form of N) and come from the hand proof, confirmed by a script for small values. Lemmas 4 and 5 are said to be cases of more general Lean statements. The paper does not say whether Lemma 2 is in Lean; the script checks it for small values. Some sizes and counts in the surrounding text are computed by the script only.",
+ "statements": [
+  {"label": "thm:main", "number": "1", "status": "partial",
+   "names": [{"name": "Subtract.compare", "role": "states"}, {"name": "Subtract.handed", "role": "states"}, {"name": "Subtract.verdict", "role": "states"}, {"name": "Subtract.first", "role": "states"}],
+   "add": [], "missing": [],
+   "evidence": "line 212: \"In~(2) Lean names no form of $N$. The forms of $N$ in Theorem~\\ref{thm:main} come from the proof above, and the script confirms them\"",
+   "note": "The paper says the theorem is proved in Lean: parts (1) and (2) with their step counts are compare, with handed adding the shape of the store in part (1), and part (3) is verdict (any e) and first (e = S). The explicit forms of the store N are not all in Lean: in part (1) Lean gives membership in a class of stores and one of four wrapper orders, and in part (2) no form at all; the printed forms come from the hand proof and a script confirms them for a, b up to 12."},
+  {"label": "lem:visit", "number": "2", "status": "unstated",
+   "names": [], "add": [], "missing": [],
+   "evidence": "Read the abstract and the section on the Lean development (lines 212-214); only line 214 mentions it: \"Lemmas~\\ref{lem:visit}--\\ref{lem:empty} for $k\\le10$\" (checked by the script)",
+   "note": "The paper names no Lean declaration for this lemma and does not say whether it is in Lean; it says a script checks it for k up to 10, and that the README beside the paper lists the Lean names of all parts."},
+  {"label": "lem:letter", "number": "4", "status": "mechanized",
+   "names": [{"name": "Subtract.nu_pop", "role": "states"}],
+   "add": [], "missing": [],
+   "evidence": "line 212: \"Lemma~\\ref{lem:letter} is a case of \\LNpop, which holds on every store of the class\" (\\LNpop is \\lean{nu\\_pop}, line 24)",
+   "note": "The paper says the lemma is a case of a more general Lean statement that holds on every store of a class of stores; the Lean declaration is that general statement, not the lemma in its printed form."},
+  {"label": "lem:empty", "number": "5", "status": "mechanized",
+   "names": [{"name": "FirstReader.pop_empty", "role": "states"}],
+   "add": [], "missing": [],
+   "evidence": "line 212: \"and Lemma~\\ref{lem:empty} a case of \\LNempty\" (\\LNempty is \\lean{FirstReader.pop\\_empty}, line 25)",
+   "note": "The paper says the lemma is a case of a more general Lean statement from the library; the Lean declaration is that general statement, not the lemma in its printed form."}
+ ]}
