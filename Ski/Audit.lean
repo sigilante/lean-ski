@@ -671,6 +671,7 @@ import Ski.Step2Count
 import Ski.A2Parts
 import Ski.FireXnorShield
 import Ski.A6Walls
+import Ski.SDynamics
 
 /-!
 # The audit manifest — build-enforced
@@ -22673,3 +22674,49 @@ open Ski.Audit
 
 /-- info: 'A6Walls.block24_spine' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Walls.block24_spine
+
+-- SDynamics (12-leaf non-periodic & spineLen % 3-avoiding witness w12 + spineMod3Aut non-collapsing eternal)
+#audit_clean
+  SDynamics.A_pure
+  SDynamics.w12_pure
+  SDynamics.w12_leaves
+  SDynamics.w12_fold
+  SDynamics.B_pure
+  SDynamics.spineLen_B
+  SDynamics.macro6
+  SDynamics.w12_init12
+  SDynamics.state_step11
+  SDynamics.peel_step10
+  SDynamics.peel_all
+  SDynamics.w12_stage
+  SDynamics.stageStep_ge_12
+  SDynamics.stageStep_strict_mono
+  SDynamics.w12_at_stage
+  SDynamics.w12_avoids_mod3
+  SDynamics.w12_avoids_mod6
+  SDynamics.pureS_hnf_or_step
+  SDynamics.orb_app_frozen
+  SDynamics.w12_avoids_mod3_all_residues
+  SDynamics.spineMod3Aut_left_only
+  SDynamics.spineMod3Aut_eval
+  SDynamics.spineMod3Aut_actL_val
+  SDynamics.spineMod3Aut_non_collapsing
+  SDynamics.spineMod3Aut_has_non_collapsing_eternal
+  SDynamics.w12_isStageStart_at
+  SDynamics.w12_not_isStageStart_between
+  SDynamics.w12_not_eventually_periodic
+
+/-- info: 'SDynamics.w12_avoids_mod3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamics.w12_avoids_mod3
+
+/-- info: 'SDynamics.w12_avoids_mod6' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamics.w12_avoids_mod6
+
+/-- info: 'SDynamics.w12_avoids_mod3_all_residues' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamics.w12_avoids_mod3_all_residues
+
+/-- info: 'SDynamics.spineMod3Aut_has_non_collapsing_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamics.spineMod3Aut_has_non_collapsing_eternal
+
+/-- info: 'SDynamics.w12_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamics.w12_not_eventually_periodic
