@@ -669,6 +669,7 @@ import Ski.FireTwoState27
 import Ski.FireStep3
 import Ski.Step2Count
 import Ski.A2Parts
+import Ski.Step2Calls
 import Ski.FireXnorShield
 import Ski.A6Walls
 import Ski.SDynamics
@@ -22575,6 +22576,11 @@ open Ski.Audit
   A2Parts.half_zv_lands A2Parts.sdelta_zv A2Parts.sdelta_cv A2Parts.beta_delivers A2Parts.rd_proxy A2Parts.closed
   A2Parts.sdelta_cv_last A2Parts.sdelta_launch A2Parts.lazy_launch
 
+-- Step2Calls (2026-12-25): the count a walker reads in Step2Reload: calls of the marked generation pair.
+#audit_clean Step2Calls.rep_add Step2Calls.GoT.of_go Step2Calls.GoT.trans Step2Calls.GoT.cast Step2Calls.GoT.call
+  Step2Calls.Pair2T.gen0 Step2Calls.Pair2T.nw_o Step2Calls.Pair2T.reload Step2Calls.a1K_rule
+  Step2Calls.dec_step Step2Calls.dec_steps Step2Calls.zero_reload Step2Calls.pass Step2Calls.tot_closed
+  Step2Calls.calls Step2Calls.trip Step2Calls.dec_to Step2Calls.all_trips Step2Calls.tx_pure Step2Calls.er_startK Step2Calls.erase Step2Calls.same_run
 -- FireXnorShield (IMP1/IMP2 structural walls + parametric shielding & parity dispatch for BOTH targets of 2-state XNOR)
 #audit_clean
   FireXnorShield.imp1_pred_S_abc_form
