@@ -22,7 +22,8 @@ Negative results new here:
 * `no_pred_C`, `no_pred_B`, `no_pred_W`: targets that no term steps to (`eq_of_no_pred`);
 * `lastZ_step`: an invariant on the last argument, for bases inside `{S, W, T, I}`;
 * `no_J_without_BJ`: a basis with neither `B` nor `J` does not define `J`.
-All negative results are at fixed distinct variables.
+The negative results are at fixed distinct variables, except `no_J_without_BJ`, which refutes
+`DefJ` (all argument terms) and uses it at compound arguments.
 -/
 
 namespace HelperTable
