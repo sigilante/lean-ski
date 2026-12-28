@@ -23252,6 +23252,7 @@ open Ski.Audit
   HelperTable.pos_sound
   HelperTable.neg_sound
   HelperTable.def_iff
+  HelperTable.table_counts
 
 /-- info: 'HelperTable.def_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HelperTable.def_iff

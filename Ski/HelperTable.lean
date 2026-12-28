@@ -539,4 +539,19 @@ theorem def_iff {bs : Basis} (hS : bs .S = true) (X : Comb) :
       exact absurd h (neg_sound X hn)
   · exact pos_sound hS X
 
+def member (X : Comb) (b c w t i j : Bool) : Bool :=
+  match X with
+  | .B => b | .C => c | .W => w | .T => t | .I => i | .J => j | .S => true
+
+/-- Counts read off the criteria: of the 192 cells with the helper outside the set, 78 are
+definable and 114 are not; 21 of the 64 helper sets define no helper outside themselves. -/
+theorem table_counts :
+    (cells.filter fun (X, b, c, w, t, i, j) => !member X b c w t i j).length = 192 ∧
+    (cells.filter fun (X, b, c, w, t, i, j) =>
+      !member X b c w t i j && pos X b c w t i j).length = 78 ∧
+    (helperSets.filter fun (b, c, w, t, i, j) =>
+      helpers.all fun X => member X b c w t i j || !pos X b c w t i j).length = 21 := by
+  set_option maxRecDepth 100000 in
+  decide
+
 end HelperTable
