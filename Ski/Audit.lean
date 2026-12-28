@@ -23181,3 +23181,23 @@ open Ski.Audit
   ChurchFloor.sub_SBI_SBCI
   ChurchFloor.one_sbci_steps
   ChurchFloor.one_sbci_spec
+  ChurchFloor.wt_mk
+  ChurchFloor.mk_back
+  ChurchFloor.wt_mono
+  ChurchFloor.P_step
+  ChurchFloor.num_normal
+  ChurchFloor.er_comb
+  ChurchFloor.lift
+  ChurchFloor.er_em
+  ChurchFloor.em_nm
+  ChurchFloor.em_P
+  ChurchFloor.em_wt
+  ChurchFloor.vs_closed
+  ChurchFloor.wt_final
+  ChurchFloor.run
+  ChurchFloor.floor_terms
+  ChurchFloor.no_pred_terms
+  ChurchFloor.no_bounded_test_terms
+
+/-- info: 'ChurchFloor.floor_terms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ChurchFloor.floor_terms
