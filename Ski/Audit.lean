@@ -679,6 +679,7 @@ import Ski.SI3Decidability
 import Ski.HelperComplete
 import Ski.SDynamicsMin
 import Ski.SINoCompose
+import Ski.ChurchFloor
 
 /-!
 # The audit manifest — build-enforced
@@ -23173,3 +23174,10 @@ open Ski.Audit
 
 /-- info: 'SINoCompose.church_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SINoCompose.church_iff
+
+-- ChurchFloor (with C the Church floor of {S, B, W, I} fails: B B (C I I) sends every c_n to c_1)
+#audit_clean
+  ChurchFloor.one_sbci_inBasis
+  ChurchFloor.sub_SBI_SBCI
+  ChurchFloor.one_sbci_steps
+  ChurchFloor.one_sbci_spec
