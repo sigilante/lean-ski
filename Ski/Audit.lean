@@ -678,6 +678,7 @@ import Ski.CubeInterior
 import Ski.SI3Decidability
 import Ski.HelperComplete
 import Ski.SDynamicsMin
+import Ski.SINoCompose
 
 /-!
 # The audit manifest — build-enforced
@@ -23151,3 +23152,24 @@ open Ski.Audit
 
 /-- info: 'SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal
+
+-- SINoCompose ({S, I} cannot compose: a model with S = I; exactly one Church numeral, by conversion)
+#audit_clean
+  SINoCompose.app_S
+  SINoCompose.eval_closed
+  SINoCompose.eval_closed_app
+  SINoCompose.eval_bstep
+  SINoCompose.eval_bconv
+  SINoCompose.last_arg
+  SINoCompose.last_arg₂
+  SINoCompose.eval_iterApp
+  SINoCompose.church_iff
+  SINoCompose.no_B
+  SINoCompose.no_C
+  SINoCompose.no_W
+  SINoCompose.no_T
+  SINoCompose.no_K
+  SINoCompose.no_J
+
+/-- info: 'SINoCompose.church_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SINoCompose.church_iff
