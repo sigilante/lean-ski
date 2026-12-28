@@ -23160,8 +23160,8 @@ open Ski.Audit
   SINoCompose.eval_closed_app
   SINoCompose.eval_bstep
   SINoCompose.eval_bconv
+  SINoCompose.app_letter
   SINoCompose.last_arg
-  SINoCompose.last_arg₂
   SINoCompose.eval_iterApp
   SINoCompose.church_iff
   SINoCompose.no_B

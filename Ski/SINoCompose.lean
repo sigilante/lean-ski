@@ -1,7 +1,7 @@
 import Ski.WeakBases
 
 /-!
-# `{S, I}` cannot compose
+# A model of `{S, I}` with `S = I`: exactly one Church numeral
 
 A model of `{S, I}` conversion in which `S` and `I` are the same element.
 
@@ -9,14 +9,15 @@ The carrier `V` has *words* `w l` (lists of naturals) and *letters* `a n`.
 A word applied to anything returns its argument; a letter applied to a letter returns the
 argument; a letter applied to a word prepends itself: `a n · w l = w (n :: l)`.
 `S` and `I` are both the empty word.  The `S` law then reads `(x·y)·z = (x·z)·(y·z)`
-(`app_S`), and every term closed over `{S, I}` denotes the empty word (`eval_closed`), so
-acts as the identity (`eval_closed_app`).
+(`app_S`), and every term closed over `{S, I}` denotes the empty word (`eval_closed`).
 
-Consequences, all for **conversion** `BConv basisSI` and every `F` closed over `{S, I}`:
-if `F f x = t` with `f` a letter and `x` the empty word, then `t` denotes the one-letter
-word `[f]` (`last_arg`); likewise with two letters `f`, `g`, the word is `[g]` (`last_arg₂`).
-So `{S, I}` defines the Church numeral `c_n` iff `n = 1` (`church_iff`), and none of
-`B`, `C`, `W`, `T`, `K`, `J`.
+Consequences, all for **conversion** `BConv basisSI`:
+if `P f x = t` for any term `P`, with `f` a letter and `x` the empty word, then `t` denotes
+the one-letter word `[f]` (`last_arg`).  So a term closed over `{S, I}` defines the Church
+numeral `c_n` iff `n = 1` (`church_iff`), and no term `F` satisfies the rule of
+`B`, `C`, `W`, `T`, `K` or `J`.
+
+The value is coarse: `S I f x ↠ x (f x)` also has the value `[f]`.
 -/
 
 namespace SINoCompose
@@ -84,22 +85,19 @@ def env : Nat → V
   | 1 => .a 1
   | _ => .w []
 
-/-- **One function, once.**  If `F f x = t` with `F` closed over `{S, I}`, then under any
+/-- Anything applied to a letter is that letter. -/
+theorem app_letter (d : V) (n : Nat) : app d (.a n) = .a n := by
+  cases d <;> rfl
+
+/-- **The value of `P f x`.**  If `P f x = t` in `{S, I}`, for any term `P`, then under any
 environment sending `f` to a letter `n` and `x` to the empty word, `t` denotes `[n]`. -/
-theorem last_arg {F t : BTerm} (hF : InBasis basisSI F) {i j : Nat}
-    (h : BConv basisSI (F ⋄ .var i ⋄ .var j) t)
+theorem last_arg {P t : BTerm} {i j : Nat}
+    (h : BConv basisSI (P ⋄ .var i ⋄ .var j) t)
     (ρ : Nat → V) {n : Nat} (hi : ρ i = .a n) (hj : ρ j = .w []) :
     eval ρ t = .w [n] := by
   rw [← eval_bconv ρ h]
-  simp only [eval, eval_closed ρ hF, hi, hj, app]
-
-/-- The same with two functions: `F f g x = t` forces `t` to denote `[g]`; `f` is not applied. -/
-theorem last_arg₂ {F t : BTerm} (hF : InBasis basisSI F) {i j k : Nat}
-    (h : BConv basisSI (F ⋄ .var i ⋄ .var j ⋄ .var k) t)
-    (ρ : Nat → V) {m n : Nat} (hi : ρ i = .a m) (hj : ρ j = .a n) (hk : ρ k = .w []) :
-    eval ρ t = .w [n] := by
-  rw [← eval_bconv ρ h]
-  simp only [eval, eval_closed ρ hF, hi, hj, hk, app]
+  show app (app (eval ρ P) (ρ i)) (ρ j) = .w [n]
+  rw [hi, hj, app_letter]; rfl
 
 /-- Environment for `c_n`: `f` (variable `0`) is the letter `0`, everything else the empty word. -/
 def envC : Nat → V
@@ -117,7 +115,7 @@ theorem church_iff (n : Nat) :
     (∃ F, InBasis basisSI F ∧ BConv basisSI (F ⋄ vx ⋄ vy) (iterApp n vx vy)) ↔ n = 1 := by
   constructor
   · rintro ⟨F, hF, h⟩
-    have h1 := last_arg hF h envC (n := 0) rfl rfl
+    have h1 := last_arg h envC (n := 0) rfl rfl
     rw [eval_iterApp] at h1
     have h2 : (List.replicate n 0).length = 1 := by
       rw [V.w.inj h1]; rfl
@@ -125,35 +123,35 @@ theorem church_iff (n : Nat) :
   · rintro rfl
     exact ⟨cI, rfl, .step (.appL vy (.I vx rfl))⟩
 
-/-- No composition: `{S, I}` does not define `B`, even by conversion. -/
-theorem no_B (F : BTerm) (hF : InBasis basisSI F) :
+/-- `{S, I}` does not define `B`, even by conversion; `F` is any term. -/
+theorem no_B (F : BTerm) :
     ¬ BConv basisSI (F ⋄ vx ⋄ vy ⋄ vz) (vx ⋄ (vy ⋄ vz)) := by
   intro h
-  have := last_arg₂ hF h env (m := 0) (n := 1) rfl rfl rfl
+  have := last_arg h env (n := 1) rfl rfl
   simp [eval, env, app] at this
 
-theorem no_C (F : BTerm) (hF : InBasis basisSI F) :
+theorem no_C (F : BTerm) :
     ¬ BConv basisSI (F ⋄ vx ⋄ vy ⋄ vz) ((vx ⋄ vz) ⋄ vy) := by
   intro h
-  have := last_arg₂ hF h env (m := 0) (n := 1) rfl rfl rfl
+  have := last_arg h env (n := 1) rfl rfl
   simp [eval, env, app] at this
 
-theorem no_W (F : BTerm) (hF : InBasis basisSI F) :
+theorem no_W (F : BTerm) :
     ¬ BConv basisSI (F ⋄ vx ⋄ vy) ((vx ⋄ vy) ⋄ vy) := by
   intro h
-  have := last_arg hF h envC (n := 0) rfl rfl
+  have := last_arg h envC (n := 0) rfl rfl
   simp [eval, envC, app] at this
 
-theorem no_T (F : BTerm) (hF : InBasis basisSI F) :
+theorem no_T (F : BTerm) :
     ¬ BConv basisSI (F ⋄ vx ⋄ vy) (vy ⋄ vx) := by
   intro h
-  have := last_arg hF h envC (n := 0) rfl rfl
+  have := last_arg h envC (n := 0) rfl rfl
   simp [eval, envC, app] at this
 
-theorem no_K (F : BTerm) (hF : InBasis basisSI F) :
+theorem no_K (F : BTerm) :
     ¬ BConv basisSI (F ⋄ vx ⋄ vy) vx := by
   intro h
-  have := last_arg hF h envC (n := 0) rfl rfl
+  have := last_arg h envC (n := 0) rfl rfl
   simp [eval, envC] at this
 
 /-- Environment for `J`: `x`, `y`, `z` are letters, `w` the empty word. -/
@@ -163,10 +161,10 @@ def envJ : Nat → V
   | 2 => .a 2
   | _ => .w []
 
-theorem no_J (F : BTerm) (hF : InBasis basisSI F) :
+theorem no_J (F : BTerm) :
     ¬ BConv basisSI (F ⋄ vx ⋄ vy ⋄ vz ⋄ vw) ((vx ⋄ vy) ⋄ ((vx ⋄ vw) ⋄ vz)) := by
   intro h
-  have := eval_bconv envJ h
-  simp [eval, eval_closed envJ hF, envJ, app] at this
+  have := last_arg h envJ (n := 2) rfl rfl
+  simp [eval, envJ, app] at this
 
 end SINoCompose
