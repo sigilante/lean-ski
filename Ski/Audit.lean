@@ -673,6 +673,14 @@ import Ski.FireXnorShield
 import Ski.A6Walls
 import Ski.SDynamics
 import Ski.ClassicOpen
+import Ski.WeakBases
+import Ski.CubeInterior
+import Ski.SI3Decidability
+import Ski.HelperComplete
+import Ski.SDynamicsMin
+import Ski.SINoCompose
+import Ski.ChurchFloor
+import Ski.HelperTable
 
 /-!
 # The audit manifest — build-enforced
@@ -22764,3 +22772,491 @@ open Ski.Audit
 
 /-- info: 'ClassicOpen.block24_tooth2_fold' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ClassicOpen.block24_tooth2_fold
+
+-- WeakBases (Sharp phase transitions in weak combinator bases extending S)
+#audit_clean
+  WeakBases.pureSI_of_pureS
+  WeakBases.pureSI_step
+  WeakBases.pureSI_steps
+  WeakBases.pureSI_wstep
+  WeakBases.pureSI_wsteps
+  WeakBases.pureSI_pointwise_fp
+  WeakBases.pureSI_M
+  WeakBases.mockingbird_wsteps
+  WeakBases.pureSI_omega
+  WeakBases.omega_wstep_cycle
+  WeakBases.mockingbird_conv
+  WeakBases.ofTermSI_inBasis
+  WeakBases.BSteps.single
+  WeakBases.BSteps.trans
+  WeakBases.BSteps.appL
+  WeakBases.BSteps.appR
+  WeakBases.ofTermSI_wstep
+  WeakBases.ofTermSI_wsteps
+  WeakBases.bconv_of_bsteps
+  WeakBases.varCount_of_inBasis
+  WeakBases.varCount_mono_step
+  WeakBases.varCount_mono
+  WeakBases.no_K_in_nonerasing
+  WeakBases.no_c0_in_nonerasing
+  WeakBases.isApp_bstep
+  WeakBases.isApp_bconv
+  WeakBases.no_I_without_I
+  WeakBases.evalM2_bstep
+  WeakBases.evalM2_bconv
+  WeakBases.no_C_in_SBWI
+  WeakBases.no_T_in_SBWI
+  WeakBases.no_J_in_SBWI
+  WeakBases.varCountAll_of_inBasis
+  WeakBases.varCountAll_mono_step
+  WeakBases.rightVarLe1_of_inBasis
+  WeakBases.rightVarLe1_bstep_eq
+  WeakBases.noLinRightNest_bsteps
+  WeakBases.no_B_in_SCWTI
+  WeakBases.appM3_I
+  WeakBases.appM3_S
+  WeakBases.evalM3_closed
+  WeakBases.evalM3_bstep
+  WeakBases.evalM3_bconv
+  WeakBases.no_W_in_SI
+  WeakBases.no_B_in_SI
+  WeakBases.no_C_in_SI
+  WeakBases.no_T_in_SI
+  WeakBases.no_K_in_SI
+  WeakBases.no_c0_in_SI
+  WeakBases.no_c2_in_SI
+  WeakBases.no_J_in_SI
+  WeakBases.siOnlyRightX_step
+  WeakBases.siOnlyRightX_bsteps
+  WeakBases.varCount_iterApp_1
+  WeakBases.no_church_ge_two_in_SI
+  WeakBases.W_st_inBasis
+  WeakBases.M_st_inBasis
+  WeakBases.W_st_spec
+  WeakBases.M_st_spec
+  WeakBases.churchSBI_inBasis
+  WeakBases.churchSBI_spec
+  WeakBases.W_sbci_inBasis
+  WeakBases.T_sbci_inBasis
+  WeakBases.Y_sbci_inBasis
+  WeakBases.W_sbci_spec
+  WeakBases.T_sbci_spec
+  WeakBases.Y_sbci_conv
+  WeakBases.sbci_minimal_phase_transition
+  WeakBases.T_ij_inBasis
+  WeakBases.Q_ij_inBasis
+  WeakBases.R_ij_inBasis
+  WeakBases.C_ij_inBasis
+  WeakBases.B_ij_inBasis
+  WeakBases.W_ij_inBasis
+  WeakBases.S_ij_inBasis
+  WeakBases.T_ij_spec
+  WeakBases.Q_ij_spec
+  WeakBases.R_ij_spec
+  WeakBases.C_ij_spec
+  WeakBases.B_ij_spec
+  WeakBases.W_ij_spec
+  WeakBases.S_ij_spec
+  WeakBases.rosser_IJ_lambdaI_complete
+
+/-- info: 'WeakBases.pureSI_pointwise_fp' does not depend on any axioms -/
+#guard_msgs in #print axioms WeakBases.pureSI_pointwise_fp
+
+/-- info: 'WeakBases.no_K_in_nonerasing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_K_in_nonerasing
+
+/-- info: 'WeakBases.no_I_without_I' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.no_I_without_I
+
+/-- info: 'WeakBases.no_C_in_SBWI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.no_C_in_SBWI
+
+/-- info: 'WeakBases.no_B_in_SCWTI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_B_in_SCWTI
+
+/-- info: 'WeakBases.no_W_in_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_W_in_SI
+
+/-- info: 'WeakBases.no_church_ge_two_in_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.no_church_ge_two_in_SI
+
+/-- info: 'WeakBases.churchSBI_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.churchSBI_spec
+
+/-- info: 'WeakBases.Y_sbci_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.Y_sbci_conv
+
+/-- info: 'WeakBases.sbci_minimal_phase_transition' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WeakBases.sbci_minimal_phase_transition
+
+/-- info: 'WeakBases.rosser_IJ_lambdaI_complete' depends on axioms: [propext] -/
+#guard_msgs in #print axioms WeakBases.rosser_IJ_lambdaI_complete
+
+-- CubeInterior (Decidability & computational power on the 3-axis cube interior)
+#audit_clean
+  CubeInterior.appsL_step
+  CubeInterior.appsL_steps
+  CubeInterior.steps_of_step_eval
+  CubeInterior.stepsN_of_steps
+  CubeInterior.stepsN_det_step
+  CubeInterior.stepsN_det_steps
+  CubeInterior.div_M_of_steps_M_aux
+  CubeInterior.div_M_of_steps_M
+  CubeInterior.omega_no_whnf
+  CubeInterior.pureSI_iterSI
+  CubeInterior.fib_shift
+  CubeInterior.iterSI_steps_fib
+  CubeInterior.pureS_fib
+  CubeInterior.wstep_of_step
+  CubeInterior.wsteps_of_steps
+  CubeInterior.pureS_wstep
+  CubeInterior.pureS_wsteps
+  CubeInterior.no_eval_of_wsteps_bot
+  CubeInterior.stepH?_sound
+  CubeInterior.whnf_of_isWhnfB
+  CubeInterior.eval_of_runWhnfB
+  CubeInterior.iterSI_0_I_M_eval
+  CubeInterior.iterSI_1_I_M_no_whnf
+  CubeInterior.iterSI_4_S_SS_eval
+  CubeInterior.iterSI_5_S_SS_no_whnf
+  CubeInterior.iterSI_5_S_S_eval
+  CubeInterior.iterSI_6_S_S_no_whnf
+  CubeInterior.fib_wsteps_congr
+  CubeInterior.iterSI_6_I_S_eval
+  CubeInterior.iterSI_7_I_S_no_whnf
+  CubeInterior.si_breaks_C4_tower_collapse
+  CubeInterior.succ_sbi_inBasis
+  CubeInterior.add_sbi_inBasis
+  CubeInterior.mul_sbi_inBasis
+  CubeInterior.Theta_sbi_inBasis
+  CubeInterior.iterApp_add
+  CubeInterior.succ_sbi_spec
+  CubeInterior.add_sbi_spec
+  CubeInterior.iterApp_churchSBI
+  CubeInterior.mul_sbi_spec
+  CubeInterior.Theta_sbi_spec
+  CubeInterior.no_pair_in_SBWI
+  CubeInterior.noClosedRightOfX_of_var0_zero
+  CubeInterior.noClosedRightOfX_bstep
+  CubeInterior.yBeforeX_bstep
+  CubeInterior.doubleYFreeOfX_bstep
+  CubeInterior.noW_SBI_step
+  CubeInterior.noW_SBI_bsteps
+  CubeInterior.no_W_in_SBI
+  CubeInterior.appMSB_S
+  CubeInterior.appMSB_B
+  CubeInterior.evalMSB_closed
+  CubeInterior.evalMSB_bstep
+  CubeInterior.evalMSB_bconv
+  CubeInterior.no_W_in_SB
+  CubeInterior.no_T_in_SB
+  CubeInterior.appMSBCWJ_S
+  CubeInterior.appMSBCWJ_B
+  CubeInterior.appMSBCWJ_C
+  CubeInterior.appMSBCWJ_W
+  CubeInterior.appMSBCWJ_J
+  CubeInterior.evalMSBCWJ_closed
+  CubeInterior.evalMSBCWJ_bstep
+  CubeInterior.evalMSBCWJ_bconv
+  CubeInterior.no_T_in_SBCWJ
+  CubeInterior.no_M_in_SBCWJ
+  CubeInterior.cube_interior_summary
+
+/-- info: 'CubeInterior.omega_no_whnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.omega_no_whnf
+
+/-- info: 'CubeInterior.si_breaks_C4_tower_collapse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.si_breaks_C4_tower_collapse
+
+/-- info: 'CubeInterior.add_sbi_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.add_sbi_spec
+
+/-- info: 'CubeInterior.mul_sbi_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.mul_sbi_spec
+
+/-- info: 'CubeInterior.Theta_sbi_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CubeInterior.Theta_sbi_spec
+
+/-- info: 'CubeInterior.no_pair_in_SBWI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CubeInterior.no_pair_in_SBWI
+
+/-- info: 'CubeInterior.no_W_in_SBI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.no_W_in_SBI
+
+/-- info: 'CubeInterior.no_W_in_SB' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.no_W_in_SB
+
+/-- info: 'CubeInterior.no_T_in_SBCWJ' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.no_T_in_SBCWJ
+
+/-- info: 'CubeInterior.cube_interior_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeInterior.cube_interior_summary
+
+-- SI3Decidability ({S,B,W,I} Church lower bound phi(n)>=n, sharp {S,B,C,I} crossings, {S,I} DivSI)
+#audit_clean
+  SI3Decidability.cnCount_of_sbwi
+  SI3Decidability.cnCount_iterApp_vars
+  SI3Decidability.varCount_iterApp_0
+  SI3Decidability.varCount_iterApp_general
+  SI3Decidability.cnCount_iterApp_general
+  SI3Decidability.cnStep_varCount_mono
+  SI3Decidability.noClosedRightOfCn_of_zero
+  SI3Decidability.noClosedRightOfCn_iterApp
+  SI3Decidability.hasActive_of_noClosed_cnStep
+  SI3Decidability.cnCount_zero_step
+  SI3Decidability.noClosedRightOfCn_step
+  SI3Decidability.sbwiChurchInv_step
+  SI3Decidability.sbwiChurchInv_steps
+  SI3Decidability.sbwi_church_lower_bound
+  SI3Decidability.no_pred_in_SBWI
+  SI3Decidability.no_bounded_test_in_SBWI
+  SI3Decidability.noClosedRightOfX_sbwi_step
+  SI3Decidability.noClosedRightOfX_sbwi_bsteps
+  SI3Decidability.no_absorb_in_SBWI
+  SI3Decidability.absorb_sbci_inBasis
+  SI3Decidability.pair_sbci_inBasis
+  SI3Decidability.absorb_sbci_spec
+  SI3Decidability.pair_sbci_spec
+  SI3Decidability.church_absorb_spec
+  SI3Decidability.siState_app_ge1
+  SI3Decidability.siState_div_of_ge1
+  SI3Decidability.divSI_no_whnf_aux
+  SI3Decidability.divSI_no_whnf
+  SI3Decidability.iterSI_3_S_I_eval
+  SI3Decidability.iterSI_4_S_I_no_whnf
+  SI3Decidability.si_five_adjacent_hnf_separations
+  SI3Decidability.si3_summary
+
+/-- info: 'SI3Decidability.sbwi_church_lower_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.sbwi_church_lower_bound
+
+/-- info: 'SI3Decidability.no_pred_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.no_pred_in_SBWI
+
+/-- info: 'SI3Decidability.no_bounded_test_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.no_bounded_test_in_SBWI
+
+/-- info: 'SI3Decidability.no_absorb_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.no_absorb_in_SBWI
+
+/-- info: 'SI3Decidability.absorb_sbci_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI3Decidability.absorb_sbci_spec
+
+/-- info: 'SI3Decidability.pair_sbci_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI3Decidability.pair_sbci_spec
+
+/-- info: 'SI3Decidability.divSI_no_whnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.divSI_no_whnf
+
+/-- info: 'SI3Decidability.si_five_adjacent_hnf_separations' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.si_five_adjacent_hnf_separations
+
+/-- info: 'SI3Decidability.si3_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI3Decidability.si3_summary
+
+-- HelperComplete (which non-erasing helpers complete S: the criterion over the 64 helper sets)
+#audit_clean
+  HelperComplete.inBasis_mono
+  HelperComplete.bstep_mono
+  HelperComplete.bsteps_mono
+  HelperComplete.R_bt_inBasis
+  HelperComplete.C_bt_inBasis
+  HelperComplete.R_bt_spec
+  HelperComplete.C_bt_spec
+  HelperComplete.no_B_without_BJ
+  HelperComplete.sub_IJ
+  HelperComplete.sub_ST
+  HelperComplete.sub_SBCI
+  HelperComplete.complete_iff
+  HelperComplete.no_C_without_CTJ
+  HelperComplete.W_sci_spec
+  HelperComplete.complete_iff_criterion
+  HelperComplete.criterion_count
+
+/-- info: 'HelperComplete.complete_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HelperComplete.complete_iff
+-- SDynamicsMin (sharp 8-leaf non-periodic w8 + 11-leaf eternal mod-5 avoider w11)
+#audit_clean
+  SDynamicsMin.hdS_apps
+  SDynamicsMin.step?_apps
+  SDynamicsMin.orb_S_apps
+  SDynamicsMin.spineLen_apps_add
+  SDynamicsMin.apps_headArgs
+  SDynamicsMin.leaves_pos
+  SDynamicsMin.mem_allPureSFuel
+  SDynamicsMin.no_bot_of_sz_check
+  SDynamicsMin.no_bot_le_seven
+  SDynamicsMin.le_seven_has_hnf
+  SDynamicsMin.w8_pure
+  SDynamicsMin.w8_leaves
+  SDynamicsMin.w8_fold
+  SDynamicsMin.w8_block10
+  SDynamicsMin.w8_unwind
+  SDynamicsMin.w8_stage_step
+  SDynamicsMin.w8_init104
+  SDynamicsMin.w8_stage_orbit
+  SDynamicsMin.w8_spike4_at_stage
+  SDynamicsMin.w8_no_spike4_interior
+  SDynamicsMin.stageStep8_ge
+  SDynamicsMin.w8_not_eventually_periodic
+  SDynamicsMin.min_nonperiodic_size_eight
+  SDynamicsMin.w11_pure
+  SDynamicsMin.w11_leaves
+  SDynamicsMin.w11_fold
+  SDynamicsMin.C11_eq_W11_inner
+  SDynamicsMin.w11_core10
+  SDynamicsMin.w11_finish_W
+  SDynamicsMin.w11_finish_Base
+  SDynamicsMin.w11_intro
+  SDynamicsMin.w11_peel
+  SDynamicsMin.w11_base
+  SDynamicsMin.w11_peel_all
+  SDynamicsMin.w11_stage_step
+  SDynamicsMin.w11_init19
+  SDynamicsMin.w11_prefix_avoids_mod5
+  SDynamicsMin.w11_stage_orbit
+  SDynamicsMin.stageStep11_ge
+  SDynamicsMin.stageStep11_cover
+  SDynamicsMin.w11_avoids_mod5
+  SDynamicsMin.w11_not_eventually_periodic
+  SDynamicsMin.padS_pure
+  SDynamicsMin.padS_fold36
+  SDynamicsMin.padS_leaves
+  SDynamicsMin.padS_orb
+  SDynamicsMin.padS_spineLen
+  SDynamicsMin.w11_avoids_mod5_all_residues
+  SDynamicsMin.spineMod5Aut_left_only
+  SDynamicsMin.spineMod5Aut_eval
+  SDynamicsMin.spineMod5Aut_actL_val
+  SDynamicsMin.spineMod5Aut_non_collapsing
+  SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal
+
+/-- info: 'SDynamicsMin.no_bot_le_seven' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.no_bot_le_seven
+
+/-- info: 'SDynamicsMin.le_seven_has_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.le_seven_has_hnf
+
+/-- info: 'SDynamicsMin.w8_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w8_not_eventually_periodic
+
+/-- info: 'SDynamicsMin.min_nonperiodic_size_eight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.min_nonperiodic_size_eight
+
+/-- info: 'SDynamicsMin.w11_avoids_mod5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w11_avoids_mod5
+
+/-- info: 'SDynamicsMin.w11_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w11_not_eventually_periodic
+
+/-- info: 'SDynamicsMin.w11_avoids_mod5_all_residues' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w11_avoids_mod5_all_residues
+
+/-- info: 'SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal
+
+-- SINoCompose ({S, I} cannot compose: a model with S = I; exactly one Church numeral, by conversion)
+#audit_clean
+  SINoCompose.app_S
+  SINoCompose.eval_closed
+  SINoCompose.eval_closed_app
+  SINoCompose.eval_bstep
+  SINoCompose.eval_bconv
+  SINoCompose.app_app
+  SINoCompose.last_arg
+  SINoCompose.eval_iterApp
+  SINoCompose.church_iff
+  SINoCompose.no_B
+  SINoCompose.no_C
+  SINoCompose.no_W
+  SINoCompose.no_T
+  SINoCompose.no_K
+  SINoCompose.no_J
+
+/-- info: 'SINoCompose.church_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SINoCompose.church_iff
+
+-- ChurchFloor (with C the Church floor of {S, B, W, I} fails: B B (C I I) sends every c_n to c_1)
+#audit_clean
+  ChurchFloor.one_sbci_inBasis
+  ChurchFloor.sub_SBI_SBCI
+  ChurchFloor.one_sbci_steps
+  ChurchFloor.one_sbci_spec
+  ChurchFloor.wt_mk
+  ChurchFloor.mk_back
+  ChurchFloor.wt_mono
+  ChurchFloor.P_step
+  ChurchFloor.num_normal
+  ChurchFloor.er_comb
+  ChurchFloor.lift
+  ChurchFloor.er_em
+  ChurchFloor.em_nm
+  ChurchFloor.em_P
+  ChurchFloor.em_wt
+  ChurchFloor.vs_closed
+  ChurchFloor.wt_final
+  ChurchFloor.run
+  ChurchFloor.floor_terms
+  ChurchFloor.no_pred_terms
+  ChurchFloor.no_bounded_test_terms
+
+/-- info: 'ChurchFloor.floor_terms' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ChurchFloor.floor_terms
+
+-- HelperTable (which basis {S} ∪ H defines which helper: the complete table, def_iff)
+#audit_clean
+  HelperTable.defJ_mono
+  HelperTable.J_of_inBasis
+  HelperTable.J_of_spec
+  HelperTable.B_of_inBasis
+  HelperTable.T_of_spec
+  HelperTable.Q_of_spec
+  HelperTable.R_of_spec
+  HelperTable.C_of_spec
+  HelperTable.B_of_spec
+  HelperTable.defB_of_defJ
+  HelperTable.sub_addI
+  HelperTable.no_J_without_BJ
+  HelperTable.W_sc_spec
+  HelperTable.B_tj_inBasis
+  HelperTable.C_tj_inBasis
+  HelperTable.R_tj_spec
+  HelperTable.C_tj_spec
+  HelperTable.Q_tj_spec
+  HelperTable.B_tj_spec
+  HelperTable.no_step_to_var
+  HelperTable.eq_of_no_pred
+  HelperTable.no_pred_C
+  HelperTable.no_pred_B
+  HelperTable.no_pred_W
+  HelperTable.varCount_zero_step
+  HelperTable.lastZ_step
+  HelperTable.lastZ_steps
+  HelperTable.defW_of
+  HelperTable.defT_of
+  HelperTable.defC_of
+  HelperTable.defB_of
+  HelperTable.defJ_of
+  HelperTable.not_defI
+  HelperTable.not_defC_noTJ
+  HelperTable.not_defC_noTI
+  HelperTable.not_defC_noBJ
+  HelperTable.not_defB_noJ
+  HelperTable.not_defB_noTI
+  HelperTable.not_defT_noCJ
+  HelperTable.not_defT_noI
+  HelperTable.not_defJ_noCT
+  HelperTable.not_defW_noJ
+  HelperTable.not_defW_noI
+  HelperTable.table_complete
+  HelperTable.pos_sound
+  HelperTable.neg_sound
+  HelperTable.def_iff
+  HelperTable.table_counts
+  HelperTable.G_tj_spec
+  HelperTable.W_tj_spec
+  HelperTable.S_tj_spec
+  HelperTable.S_tj_inBasis
+
+/-- info: 'HelperTable.def_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HelperTable.def_iff
