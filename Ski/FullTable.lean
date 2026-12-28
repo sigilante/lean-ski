@@ -6,10 +6,12 @@ import Ski.ConvUpgrade
 
 Negative results for bases that need not contain `S`:
 
-* `varCount_eq_step`, `not_def_linear_*`: a basis inside `{B, C, T, I}` preserves the number of
-  occurrences of each variable exactly, so it defines none of `S`, `W`, `J`;
+* `varCount_eq_step`, with `not_defS_linear`, `not_defW_linear`, `not_defJ_linear`: a basis inside
+  `{B, C, T, I}` preserves the number of occurrences of each variable exactly, so it defines none
+  of `S`, `W`, `J`;
 * `argOne_step`: over a basis inside `{C, W, T, I}` every argument of a reduct of
-  `F x y z …` contains at most one distinct variable, so the basis defines none of `S`, `B`, `J`;
+  `F x y z …` contains at most one distinct variable, so the basis does not define `S`
+  (`not_defS_noBJ`; for `B` and `J` see `HelperTable.not_defB_noJ`, `no_J_without_BJ`);
 * `scan_step`: over a basis inside `{B, W, I}` the first `y` stays before the first `z`, so the
   basis does not define `S`;
 * `argYZ_back`: over a basis inside `{C, W, J}` no step creates an argument `y z`, so the basis
@@ -367,7 +369,7 @@ theorem pred_T3 {bs : Basis} (hC : bs .C = false) (hT : bs .T = false)
           | appL _ s => exact no_step_to_comb hI s
           | appR _ s => exact no_step_to_comb hI s
 
-/-- Only `T1`, `T2`, `T3` reduce to `x z (y z)`. -/
+/-- Without `S`, `C`, `T`, `I`, only `T1`, `T2`, `T3` reduce to `x z (y z)`. -/
 theorem closure3 {bs : Basis} (hS : bs .S = false) (hC : bs .C = false) (hT : bs .T = false)
     (hI : bs .I = false) {t u : BTerm} (h : BSteps bs t u) :
     (u = T1 ∨ u = T2 ∨ u = T3) → (t = T1 ∨ t = T2 ∨ t = T3) := by
@@ -588,7 +590,7 @@ theorem pos7_sound {bs : Basis} (X : Comb)
 theorem neg7_sound {bs : Basis} (X : Comb)
     (h : neg7 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) = true) : ¬ Def7 X bs := by
   cases X <;>
-    simp only [neg7, Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true', Bool.false_eq_true] at h
+    simp only [neg7, Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true'] at h
   · -- S
     rcases h with ⟨hS, (((⟨hW, hJ⟩ | ⟨hB, hJ⟩) | ⟨⟨hC, hT⟩, hJ⟩) | ⟨⟨hB, hT⟩, hI⟩) | ⟨⟨hC, hT⟩, hI⟩⟩
     · exact not_defS_linear hS hW hJ
@@ -650,8 +652,10 @@ def member7 (X : Comb) (s b c w t i j : Bool) : Bool :=
   match X with
   | .S => s | .B => b | .C => c | .W => w | .T => t | .I => i | .J => j
 
-/-- Counts: there are 128 bases and 448 pairs (basis, combinator outside it); in 170 of them the
-basis defines the combinator; 47 bases define nothing outside themselves. -/
+/-- Counts read off the criterion `pos7`, which is definability by `def7_iff`: there are 128 bit
+tuples and 448 pairs (basis, combinator outside it); `pos7` holds in 170 of them; for 47 bases it
+holds of no combinator outside the basis (these include the empty basis and, vacuously, the full
+one). -/
 theorem table7_counts :
     bases7.length = 128 ∧
     (bases7.flatMap fun (s, b, c, w, t, i, j) =>
@@ -662,5 +666,41 @@ theorem table7_counts :
       combs7.all fun X => member7 X s b c w t i j || !pos7 X s b c w t i j).length = 47 := by
   set_option maxRecDepth 100000 in
   decide
+
+/-! ## The table for conversion -/
+
+/-- Definability of `S` by conversion, at distinct variables. -/
+def ConvS (bs : Basis) : Prop :=
+  ∃ F, InBasis bs F ∧ BConv bs (F ⋄ vx ⋄ vy ⋄ vz) ((vx ⋄ vz) ⋄ (vy ⋄ vz))
+
+theorem convS_iff (bs : Basis) : ConvS bs ↔ DefS bs := by
+  constructor
+  · rintro ⟨F, hF, h⟩
+    refine ⟨F, hF, fun x y z => ?_⟩
+    have r := bsteps_subst (ConvUpgrade.sub4 x y z z)
+      (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+    simp only [subst, subst_closed _ hF] at r
+    exact r
+  · rintro ⟨F, hF, hs⟩
+    exact ⟨F, hF, bconv_of_bsteps (hs vx vy vz)⟩
+
+/-- Definability of `X` by conversion, at distinct variables. -/
+def Conv7 (X : Comb) (bs : Basis) : Prop :=
+  match X with
+  | .S => ConvS bs
+  | X => ConvUpgrade.DefConv X bs
+
+/-- **The table, for conversion.** -/
+theorem conv7_iff (bs : Basis) (X : Comb) :
+    Conv7 X bs ↔ pos7 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) = true := by
+  rw [← def7_iff]
+  cases X
+  · exact convS_iff bs
+  · exact ConvUpgrade.defconv_iff_def (bs := bs) Comb.B
+  · exact ConvUpgrade.defconv_iff_def (bs := bs) Comb.C
+  · exact ConvUpgrade.defconv_iff_def (bs := bs) Comb.W
+  · exact ConvUpgrade.defconv_iff_def (bs := bs) Comb.T
+  · exact ConvUpgrade.defconv_iff_def (bs := bs) Comb.I
+  · exact ConvUpgrade.defconv_iff_def (bs := bs) Comb.J
 
 end FullTable

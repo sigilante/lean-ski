@@ -23364,6 +23364,8 @@ open Ski.Audit
   FullTable.neg7_sound
   FullTable.def7_iff
   FullTable.table7_counts
+  FullTable.convS_iff
+  FullTable.conv7_iff
 
 /-- info: 'FullTable.def7_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FullTable.def7_iff
