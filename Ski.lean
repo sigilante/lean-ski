@@ -510,3 +510,7 @@ import Ski.FireStep3
 import Ski.Step2Count
 import Ski.A2Parts
 import Ski.Step2Calls
+import Ski.FireXnorShield
+import Ski.A6Walls
+import Ski.SDynamics
+import Ski.ClassicOpen
