@@ -682,6 +682,8 @@ import Ski.SDynamicsMin
 import Ski.SINoCompose
 import Ski.ChurchFloor
 import Ski.HelperTable
+import Ski.BConfluence
+import Ski.ConvUpgrade
 
 /-!
 # The audit manifest — build-enforced
@@ -23266,3 +23268,51 @@ open Ski.Audit
 
 /-- info: 'HelperTable.def_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HelperTable.def_iff
+
+-- BConfluence (the basis calculus BStep is confluent, for every basis; conversion to a normal form is reduction)
+#audit_clean
+  BConfluence.Par.refl
+  BConfluence.par_of_bstep
+  BConfluence.bsteps_app
+  BConfluence.bsteps_of_par
+  BConfluence.dev_I
+  BConfluence.dev_T
+  BConfluence.dev_W
+  BConfluence.dev_S
+  BConfluence.dev_B
+  BConfluence.dev_C
+  BConfluence.dev_J
+  BConfluence.par_dev
+  BConfluence.pars_of_bsteps
+  BConfluence.bsteps_of_pars
+  BConfluence.par_strip
+  BConfluence.pars_confluent
+  BConfluence.church_rosser
+  BConfluence.bconv_join
+  BConfluence.eq_of_bsteps_normal
+  BConfluence.bconv_normal
+  BConfluence.normal_unique
+  BConfluence.normal_of_varOnly
+  BConfluence.varOnly_iterApp
+  BConfluence.subst_closed
+  BConfluence.bstep_subst
+  BConfluence.bsteps_subst
+
+/-- info: 'BConfluence.church_rosser' depends on axioms: [propext] -/
+#guard_msgs in #print axioms BConfluence.church_rosser
+
+-- ConvUpgrade (the SI-series negatives for conversion: the helper table, the Church floor, the absorber)
+#audit_clean
+  ConvUpgrade.defconv_iff_def
+  ConvUpgrade.defconv_iff
+  ConvUpgrade.floor_terms_conv
+  ConvUpgrade.no_pred_terms_conv
+  ConvUpgrade.normal_xIy
+  ConvUpgrade.no_absorb_conv
+  ConvUpgrade.no_bounded_test_terms_conv
+  ConvUpgrade.no_W_in_SBI_conv
+  ConvUpgrade.no_church_ge_two_in_SI_conv
+  ConvUpgrade.complete_iff_defconv
+
+/-- info: 'ConvUpgrade.defconv_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ConvUpgrade.defconv_iff
