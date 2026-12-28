@@ -667,6 +667,30 @@ theorem table7_counts :
   set_option maxRecDepth 100000 in
   decide
 
+/-- The complete bases. A basis defines all seven combinators exactly when it has `I`, one of
+`C`, `T`, `J`, one of `S`, `W`, `J`, and one of `B`, `J`: that is, when it lies in none of the
+four bases `{S,B,W,I}`, `{B,C,T,I}`, `{S,C,W,T,I}`, `{S,B,C,W,T,J}`. -/
+theorem complete7_iff (bs : Basis) :
+    (∀ X, Def7 X bs) ↔
+      (bs .I && (bs .C || bs .T || bs .J) && (bs .S || bs .W || bs .J) && (bs .B || bs .J))
+        = true := by
+  have key : ∀ s b c w t i j : Bool,
+      (∀ X : Comb, pos7 X s b c w t i j = true) ↔
+        (i && (c || t || j) && (s || w || j) && (b || j)) = true := by
+    intro s b c w t i j
+    constructor
+    · intro h
+      have hS := h .S; have hB := h .B; have hC := h .C; have hW := h .W
+      have hT := h .T; have hI := h .I; have hJ := h .J
+      revert hS hB hC hW hT hI hJ
+      cases s <;> cases b <;> cases c <;> cases w <;> cases t <;> cases i <;> cases j <;> decide
+    · intro h X
+      revert h
+      cases X <;> cases s <;> cases b <;> cases c <;> cases w <;> cases t <;> cases i <;>
+        cases j <;> decide
+  rw [← key]
+  exact forall_congr' fun X => def7_iff bs X
+
 /-! ## The table for conversion -/
 
 /-- Definability of `S` by conversion, at distinct variables. -/

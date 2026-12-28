@@ -23364,6 +23364,7 @@ open Ski.Audit
   FullTable.neg7_sound
   FullTable.def7_iff
   FullTable.table7_counts
+  FullTable.complete7_iff
   FullTable.convS_iff
   FullTable.conv7_iff
 
