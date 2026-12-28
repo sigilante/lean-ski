@@ -676,6 +676,7 @@ import Ski.ClassicOpen
 import Ski.WeakBases
 import Ski.CubeInterior
 import Ski.SI3Decidability
+import Ski.HelperComplete
 import Ski.SDynamicsMin
 
 /-!
@@ -23050,6 +23051,27 @@ open Ski.Audit
 /-- info: 'SI3Decidability.si3_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SI3Decidability.si3_summary
 
+-- HelperComplete (which non-erasing helpers complete S: the criterion over the 64 helper sets)
+#audit_clean
+  HelperComplete.inBasis_mono
+  HelperComplete.bstep_mono
+  HelperComplete.bsteps_mono
+  HelperComplete.R_bt_inBasis
+  HelperComplete.C_bt_inBasis
+  HelperComplete.R_bt_spec
+  HelperComplete.C_bt_spec
+  HelperComplete.no_B_without_BJ
+  HelperComplete.sub_IJ
+  HelperComplete.sub_ST
+  HelperComplete.sub_SBCI
+  HelperComplete.complete_iff
+  HelperComplete.no_C_without_CTJ
+  HelperComplete.W_sci_spec
+  HelperComplete.complete_iff_criterion
+  HelperComplete.criterion_count
+
+/-- info: 'HelperComplete.complete_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HelperComplete.complete_iff
 -- SDynamicsMin (sharp 8-leaf non-periodic w8 + 11-leaf eternal mod-5 avoider w11)
 #audit_clean
   SDynamicsMin.hdS_apps
