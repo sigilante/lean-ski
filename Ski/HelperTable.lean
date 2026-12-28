@@ -4,16 +4,25 @@ import Ski.CubeInterior
 /-!
 # Which helpers does each basis define?
 
-For a basis containing `S` and each of the six helpers `B`, `C`, `W`, `T`, `I`, `J`, this module
-collects what is known about definability by reduction (`DefB`, …, `DefJ`): a sufficient condition
-(`pos`) and a condition for non-definability (`neg`), both Boolean functions of the six
-membership bits, with soundness theorems.  For `I` and `T` the two are complementary
-(`defI_iff`, `defT_iff`).  Over the 64 helper sets, of the 192 cells (set, helper not in the
-set), 168 are decided and 24 are not (`table_count`).
+For a basis containing `S` and each of the six helpers `B`, `C`, `W`, `T`, `I`, `J`, definability
+by reduction (`DefB`, …, `DefJ`, bundled as `Def`) is decided by a Boolean function `pos` of the
+helper and the six membership bits: `def_iff`.  A second function `neg` collects the negative
+lemmas; `table_complete` checks that exactly one of `pos`, `neg` holds in each of the 384 cases,
+and `table_counts` gives the counts (78 of the 192 cells with the helper outside the set are
+definable; 21 of the 64 sets define no helper outside themselves).  `Def .S` is `True`.
 
-New here: `J` from `B` and `C` (`J_of`, `J_of_spec`), and `B` from `I` and any term that
-behaves as `J` (`B_of_spec`), which gives: a basis with neither `B` nor `J` does not define `J`
-(`no_J_without_BJ`).
+Constructions new here:
+* `W_sc`: `W = C (S (C C) (C C))` from `S` and `C`;
+* `J_of`: `J` from `S`, `B` and a term behaving as `C`;
+* `R_tj`, `C_tj`, `Q_tj`, `B_tj`: `C` and `B` from `T` and `J`, without `I`;
+* `G_tj`, `W_tj`, `S_tj`: `W` and `S` from `T` and `J` alone;
+* `B_of`: `B` from `I` and a term behaving as `J` (Rosser's derivation, generic).
+
+Negative results new here:
+* `no_pred_C`, `no_pred_B`, `no_pred_W`: targets that no term steps to (`eq_of_no_pred`);
+* `lastZ_step`: an invariant on the last argument, for bases inside `{S, W, T, I}`;
+* `no_J_without_BJ`: a basis with neither `B` nor `J` does not define `J`.
+All negative results are at fixed distinct variables.
 -/
 
 namespace HelperTable
