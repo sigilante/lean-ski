@@ -554,4 +554,64 @@ theorem table_counts :
   set_option maxRecDepth 100000 in
   decide
 
+/-! ## `T` and `J` alone define `W` and `S` -/
+
+section TJS
+variable {bs : Basis} (hT : bs .T = true) (hJ : bs .J = true)
+include hT hJ
+
+/-- `G y x ↠ x y y`. -/
+def G_tj : BTerm := C_tj ⋄ (C_tj ⋄ (C_tj ⋄ (B_tj ⋄ cJ ⋄ cT) ⋄ (C_tj ⋄ C_tj)) ⋄ C_tj) ⋄ R_tj
+def W_tj : BTerm := C_tj ⋄ G_tj
+def S_tj : BTerm := B_tj ⋄ (B_tj ⋄ (B_tj ⋄ W_tj) ⋄ C_tj) ⋄ (B_tj ⋄ B_tj)
+
+theorem G_tj_spec (y x : BTerm) : BSteps bs (G_tj ⋄ y ⋄ x) ((x ⋄ y) ⋄ y) := by
+  -- G y ↠ J (T y) (C C) C R
+  have h1 : BSteps bs (G_tj ⋄ y) (cJ ⋄ (cT ⋄ y) ⋄ (C_tj ⋄ C_tj) ⋄ C_tj ⋄ R_tj) :=
+    (C_tj_spec hT hJ _ R_tj y).trans
+      ((BSteps.appL R_tj (C_tj_spec hT hJ _ C_tj y)).trans
+        ((BSteps.appL R_tj (BSteps.appL C_tj (C_tj_spec hT hJ _ (C_tj ⋄ C_tj) y))).trans
+          (BSteps.appL R_tj (BSteps.appL C_tj (BSteps.appL (C_tj ⋄ C_tj)
+            (B_tj_spec hT hJ cJ cT y))))))
+  -- J (T y) (C C) C R → T y (C C) (T y R C) ↠ C C y (R y C)
+  have h2 : BSteps bs (cJ ⋄ (cT ⋄ y) ⋄ (C_tj ⋄ C_tj) ⋄ C_tj ⋄ R_tj)
+      (C_tj ⋄ C_tj ⋄ y ⋄ (R_tj ⋄ y ⋄ C_tj)) :=
+    .step (.J (cT ⋄ y) (C_tj ⋄ C_tj) C_tj R_tj hJ)
+      (.step (.appL _ (.T y (C_tj ⋄ C_tj) hT))
+        (.step (.appR _ (.appL C_tj (.T y R_tj hT))) (.refl _)))
+  -- C C y (R y C) x ↠ C (R y C) y x ↠ R y C x y ↠ C x y y ↠ x y y
+  have h3 : BSteps bs (C_tj ⋄ C_tj ⋄ y ⋄ (R_tj ⋄ y ⋄ C_tj) ⋄ x) ((x ⋄ y) ⋄ y) :=
+    (BSteps.appL x (C_tj_spec hT hJ C_tj y (R_tj ⋄ y ⋄ C_tj))).trans
+      ((C_tj_spec hT hJ (R_tj ⋄ y ⋄ C_tj) y x).trans
+        ((BSteps.appL y (R_tj_spec hT hJ y C_tj x)).trans (C_tj_spec hT hJ x y y)))
+  exact (BSteps.appL x (h1.trans h2)).trans h3
+
+theorem W_tj_spec (x y : BTerm) : BSteps bs (W_tj ⋄ x ⋄ y) ((x ⋄ y) ⋄ y) :=
+  (C_tj_spec hT hJ G_tj x y).trans (G_tj_spec hT hJ y x)
+
+/-- `T` and `J` alone define `S`. -/
+theorem S_tj_spec (x y z : BTerm) : BSteps bs (S_tj ⋄ x ⋄ y ⋄ z) ((x ⋄ z) ⋄ (y ⋄ z)) := by
+  have h1 : BSteps bs (S_tj ⋄ x) (B_tj ⋄ W_tj ⋄ (C_tj ⋄ (B_tj ⋄ B_tj ⋄ x))) :=
+    (B_tj_spec hT hJ _ (B_tj ⋄ B_tj) x).trans
+      (B_tj_spec hT hJ (B_tj ⋄ W_tj) C_tj (B_tj ⋄ B_tj ⋄ x))
+  have h2 : BSteps bs (S_tj ⋄ x ⋄ y) (W_tj ⋄ (C_tj ⋄ (B_tj ⋄ B_tj ⋄ x) ⋄ y)) :=
+    (BSteps.appL y h1).trans (B_tj_spec hT hJ W_tj (C_tj ⋄ (B_tj ⋄ B_tj ⋄ x)) y)
+  have h3 : BSteps bs (W_tj ⋄ (C_tj ⋄ (B_tj ⋄ B_tj ⋄ x) ⋄ y) ⋄ z) ((x ⋄ z) ⋄ (y ⋄ z)) :=
+    (W_tj_spec hT hJ _ z).trans
+      ((BSteps.appL z (C_tj_spec hT hJ (B_tj ⋄ B_tj ⋄ x) y z)).trans
+        ((BSteps.appL z (BSteps.appL y (B_tj_spec hT hJ B_tj x z))).trans
+          (B_tj_spec hT hJ (x ⋄ z) y z)))
+  exact (BSteps.appL z h2).trans h3
+
+omit hT hJ in
+theorem S_tj_inBasis (hT : bs .T = true) (hJ : bs .J = true) : InBasis bs S_tj :=
+  have hR : InBasis bs R_tj := ⟨hJ, hT⟩
+  have hC : InBasis bs C_tj := C_tj_inBasis hT hJ
+  have hB : InBasis bs B_tj := B_tj_inBasis hT hJ
+  have hG : InBasis bs G_tj := ⟨⟨hC, ⟨⟨hC, ⟨⟨hC, ⟨⟨hB, hJ⟩, hT⟩⟩, ⟨hC, hC⟩⟩⟩, hC⟩⟩, hR⟩
+  have hW : InBasis bs W_tj := ⟨hC, hG⟩
+  ⟨⟨hB, ⟨⟨hB, ⟨hB, hW⟩⟩, hC⟩⟩, ⟨hB, hB⟩⟩
+
+end TJS
+
 end HelperTable
