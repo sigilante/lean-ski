@@ -677,6 +677,7 @@ import Ski.WeakBases
 import Ski.CubeInterior
 import Ski.SI3Decidability
 import Ski.HelperComplete
+import Ski.SDynamicsMin
 
 /-!
 # The audit manifest — build-enforced
@@ -23071,3 +23072,82 @@ open Ski.Audit
 
 /-- info: 'HelperComplete.complete_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HelperComplete.complete_iff
+-- SDynamicsMin (sharp 8-leaf non-periodic w8 + 11-leaf eternal mod-5 avoider w11)
+#audit_clean
+  SDynamicsMin.hdS_apps
+  SDynamicsMin.step?_apps
+  SDynamicsMin.orb_S_apps
+  SDynamicsMin.spineLen_apps_add
+  SDynamicsMin.apps_headArgs
+  SDynamicsMin.leaves_pos
+  SDynamicsMin.mem_allPureSFuel
+  SDynamicsMin.no_bot_of_sz_check
+  SDynamicsMin.no_bot_le_seven
+  SDynamicsMin.le_seven_has_hnf
+  SDynamicsMin.w8_pure
+  SDynamicsMin.w8_leaves
+  SDynamicsMin.w8_fold
+  SDynamicsMin.w8_block10
+  SDynamicsMin.w8_unwind
+  SDynamicsMin.w8_stage_step
+  SDynamicsMin.w8_init104
+  SDynamicsMin.w8_stage_orbit
+  SDynamicsMin.w8_spike4_at_stage
+  SDynamicsMin.w8_no_spike4_interior
+  SDynamicsMin.stageStep8_ge
+  SDynamicsMin.w8_not_eventually_periodic
+  SDynamicsMin.min_nonperiodic_size_eight
+  SDynamicsMin.w11_pure
+  SDynamicsMin.w11_leaves
+  SDynamicsMin.w11_fold
+  SDynamicsMin.C11_eq_W11_inner
+  SDynamicsMin.w11_core10
+  SDynamicsMin.w11_finish_W
+  SDynamicsMin.w11_finish_Base
+  SDynamicsMin.w11_intro
+  SDynamicsMin.w11_peel
+  SDynamicsMin.w11_base
+  SDynamicsMin.w11_peel_all
+  SDynamicsMin.w11_stage_step
+  SDynamicsMin.w11_init19
+  SDynamicsMin.w11_prefix_avoids_mod5
+  SDynamicsMin.w11_stage_orbit
+  SDynamicsMin.stageStep11_ge
+  SDynamicsMin.stageStep11_cover
+  SDynamicsMin.w11_avoids_mod5
+  SDynamicsMin.w11_not_eventually_periodic
+  SDynamicsMin.padS_pure
+  SDynamicsMin.padS_fold36
+  SDynamicsMin.padS_leaves
+  SDynamicsMin.padS_orb
+  SDynamicsMin.padS_spineLen
+  SDynamicsMin.w11_avoids_mod5_all_residues
+  SDynamicsMin.spineMod5Aut_left_only
+  SDynamicsMin.spineMod5Aut_eval
+  SDynamicsMin.spineMod5Aut_actL_val
+  SDynamicsMin.spineMod5Aut_non_collapsing
+  SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal
+
+/-- info: 'SDynamicsMin.no_bot_le_seven' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.no_bot_le_seven
+
+/-- info: 'SDynamicsMin.le_seven_has_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.le_seven_has_hnf
+
+/-- info: 'SDynamicsMin.w8_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w8_not_eventually_periodic
+
+/-- info: 'SDynamicsMin.min_nonperiodic_size_eight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.min_nonperiodic_size_eight
+
+/-- info: 'SDynamicsMin.w11_avoids_mod5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w11_avoids_mod5
+
+/-- info: 'SDynamicsMin.w11_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w11_not_eventually_periodic
+
+/-- info: 'SDynamicsMin.w11_avoids_mod5_all_residues' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.w11_avoids_mod5_all_residues
+
+/-- info: 'SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsMin.spineMod5Aut_has_non_collapsing_eternal
