@@ -1,0 +1,7 @@
+{"paper": "s11-ct-no-exposed-move",
+ "checks": [
+  {"label": "thm:main", "name": "S11.ct_pK", "verdict": "attached", "to": "", "evidence": "line 570: \"Theorem~\\ref{thm:main} is \\texttt{S11.ct\\_pK},\""},
+  {"label": "cor:rests", "name": "S11.ct_pK_rest", "verdict": "attached", "to": "", "evidence": "line 571: \"and Corollary~\\ref{cor:rests} is \\texttt{S11.ct\\_pK\\_rest}.\""}
+ ],
+ "extra": [],
+ "new": []}

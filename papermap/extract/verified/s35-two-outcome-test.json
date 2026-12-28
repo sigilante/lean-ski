@@ -1,0 +1,22 @@
+{"paper": "s35-two-outcome-test",
+ "checks": [
+  {"label": "lem:lay", "name": "SlotLaw.walk", "verdict": "elsewhere", "to": "thm:slot", "evidence": "line 131-135: \"By the first line of Lemma~\\ref{lem:lay}, used $i$ times, ... by \\lean{SlotLaw.walk}.\" (in the proof of thm:slot)"},
+  {"label": "lem:cmp", "name": "Rebase.cond_lt", "verdict": "elsewhere", "to": "thm:cond", "evidence": "line 109: \"(Lean: \\lean{Rebase.cond\\_lt}, \\lean{cond\\_ge}, \\lean{cond\\_zero}.)\" (end of the proof of thm:cond)"},
+  {"label": "lem:cmp", "name": "Rebase.cond_ge", "verdict": "elsewhere", "to": "thm:cond", "evidence": "line 109: \"(Lean: \\lean{Rebase.cond\\_lt}, \\lean{cond\\_ge}, \\lean{cond\\_zero}.)\" (end of the proof of thm:cond)"},
+  {"label": "lem:cmp", "name": "Rebase.cond_zero", "verdict": "elsewhere", "to": "thm:cond", "evidence": "line 109: \"(Lean: \\lean{Rebase.cond\\_lt}, \\lean{cond\\_ge}, \\lean{cond\\_zero}.)\" (end of the proof of thm:cond)"},
+  {"label": "thm:slot", "name": "SlotRound.round", "verdict": "elsewhere", "to": "thm:round", "evidence": "line 181: \"The total is $7+5+34k+13+12$ (\\lean{SlotRound.round}).\" (proof of thm:round, part (1))"},
+  {"label": "thm:slot", "name": "SlotRound.exit", "verdict": "elsewhere", "to": "thm:round", "evidence": "line 183: \"(2) Here $n-1\\le k+1$, and Theorem~\\ref{thm:slot}(2) gives $M$ after ... otherwise (\\lean{SlotRound.exit}).\" (proof of thm:round, part (2))"},
+  {"label": "thm:round", "name": "SlotRound.rounds", "verdict": "elsewhere", "to": "cor:search", "evidence": "line 202: \"(1) is an induction on $m$ by Theorem~\\ref{thm:round}(1), with the continuation $\\Z_U^m(w)$ in round $k$ (\\lean{SlotRound.rounds}).\" (proof of cor:search)"},
+  {"label": "thm:round", "name": "SlotRound.search_r", "verdict": "elsewhere", "to": "cor:search", "evidence": "line 202: \"Theorem~\\ref{thm:round}(2) with $n=(j+1)+2$ adds $10(j+1)+24$ steps (\\lean{SlotRound.search\\_r}).\" (proof of cor:search, part (2))"}
+ ],
+ "extra": [
+  {"label": "lem:lay", "names": ["SlotLaw.lay", "SlotLaw.lay_exit"], "missing": [], "evidence": "line 70: \"(Lean: \\lean{SlotLaw.lay}, \\lean{SlotLaw.lay\\_exit}.)\" (end of the proof of lem:lay)"},
+  {"label": "lem:cmp", "names": ["ReaderCompare.compare_le", "ReaderCompare.compare_gt"], "missing": [], "evidence": "line 82: \"The induction is \\lean{ReaderCompare.compare\\_le} and \\lean{ReaderCompare.compare\\_gt}.\" (proof of lem:cmp)"},
+  {"label": "lem:rebase", "names": ["Rebase.rebase"], "missing": [], "evidence": "line 94: \"and $\\tw{\\un e}k=\\tw e{k+1}$. (Lean: \\lean{Rebase.rebase}.)\" (proof of lem:rebase)"},
+  {"label": "thm:cond", "names": ["Rebase.cond_lt", "Rebase.cond_ge", "Rebase.cond_zero"], "missing": [], "evidence": "line 109: \"(Lean: \\lean{Rebase.cond\\_lt}, \\lean{cond\\_ge}, \\lean{cond\\_zero}.)\""},
+  {"label": "thm:slot", "names": ["SlotLaw.walk", "SlotLaw.up21", "SlotLaw.up24", "SlotLaw.chain", "SlotLaw.unwind_one", "SlotLaw.unwind_succ", "SlotLaw.slot_law"], "missing": [], "evidence": "line 135: \"by \\lean{SlotLaw.walk}.\"; line 145: \"(\\lean{SlotLaw.up21}, \\lean{up24}); chaining them gives \\lean{SlotLaw.chain}. ... (\\lean{SlotLaw.unwind\\_one}, \\lean{unwind\\_succ}, \\lean{slot\\_law})\" (part (1))"},
+  {"label": "thm:slot", "names": ["SlotLaw.exit_law"], "missing": [], "evidence": "line 147: \"by (R) twice $S\\,h_k\\,g\\,x\\hs2 M\\,x\\cdots$. (Lean: \\lean{SlotLaw.exit\\_law}.)\" (part (2))"},
+  {"label": "thm:round", "names": ["SlotRound.lead_start", "SlotRound.fire_vis", "SlotRound.fall", "SlotRound.round", "SlotRound.exit"], "missing": [], "evidence": "line 174: \"(\\lean{SlotRound.lead\\_start}). ... (\\lean{fire\\_vis})\"; line 181: \"in $12$ steps (\\lean{fall}) ... (\\lean{SlotRound.round})\"; line 183: \"(\\lean{SlotRound.exit})\""},
+  {"label": "cor:search", "names": ["SlotRound.rounds", "SlotRound.search_r"], "missing": [], "evidence": "line 202: \"(\\lean{SlotRound.rounds}). (2) ... adds $10(j+1)+24$ steps (\\lean{SlotRound.search\\_r}).\""}
+ ],
+ "new": []}

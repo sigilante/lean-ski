@@ -1,0 +1,6 @@
+{"paper": "s25-bare-lists",
+ "checks": [
+  {"label": "lem:hnf", "name": "HnfDeath.ex_drain", "verdict": "elsewhere", "to": "ex:ee", "evidence": "line 480-481 (proof of Example ex:ee): \"has no hnf for every $c\\in\\Ter$ and $n\\ge5$ (Lean: \\lean{HnfDeath.ex\\_drain}), so by Lemma~\\ref{lem:hnf}(b) no\""}
+ ],
+ "extra": [],
+ "new": []}

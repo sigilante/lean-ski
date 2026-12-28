@@ -1,0 +1,22 @@
+{"paper": "s29-one-constant",
+ "checks": [
+  {"label": "thm:main", "name": "Race.endless_O", "verdict": "elsewhere", "to": "lem:omega", "evidence": "line 325: \"Lemma~\\ref{lem:omega}; Theorem~\\ref{thm:main} & \\lean{Race.endless\\_O}; \\lean{no\\_table\\_stops}, \\lean{no\\_table\\_K}\" (semicolons pair left with right; Lean: endless_O : Endless O)"},
+  {"label": "lem:race", "name": "Race.race_le", "verdict": "attached", "to": "", "evidence": "line 324: \"Lemma~\\ref{lem:race} & \\lean{Race.race\\_le}, \\lean{race\\_lt}\""},
+  {"label": "lem:race", "name": "Race.race_lt", "verdict": "attached", "to": "", "evidence": "line 324: \"Lemma~\\ref{lem:race} & \\lean{Race.race\\_le}, \\lean{race\\_lt}\""},
+  {"label": "thm:counter", "name": "Divide.counter_stops", "verdict": "attached", "to": "", "evidence": "line 327: \"Theorem~\\ref{thm:counter} & \\lean{Divide.counter\\_stops}, \\lean{counter}\""},
+  {"label": "thm:counter", "name": "Divide.counter", "verdict": "attached", "to": "", "evidence": "line 327: \"Theorem~\\ref{thm:counter} & \\lean{Divide.counter\\_stops}, \\lean{counter}\""},
+  {"label": "cor:div", "name": "Divide.divides_stops", "verdict": "attached", "to": "", "evidence": "line 328: \"Corollary~\\ref{cor:div}; size of $T_{k,l}$ & \\lean{Divide.divides\\_stops}, \\lean{yes}; \\lean{sz\\_T}\""},
+  {"label": "cor:div", "name": "Divide.yes", "verdict": "attached", "to": "", "evidence": "line 328: \"Corollary~\\ref{cor:div}; size of $T_{k,l}$ & \\lean{Divide.divides\\_stops}, \\lean{yes}; \\lean{sz\\_T}\""},
+  {"label": "thm:types", "name": "HeadTypes.hits_iff", "verdict": "attached", "to": "", "evidence": "line 329: \"Theorem~\\ref{thm:types} & \\lean{HeadTypes.hits\\_iff}, \\lean{stops\\_iff}\""},
+  {"label": "thm:types", "name": "HeadTypes.stops_iff", "verdict": "attached", "to": "", "evidence": "line 329: \"Theorem~\\ref{thm:types} & \\lean{HeadTypes.hits\\_iff}, \\lean{stops\\_iff}\""},
+  {"label": "cor:union", "name": "HeadTypes.tab", "verdict": "unattached", "to": "", "evidence": "line 330: \"$\\tab_\\Theta$; Corollary~\\ref{cor:union} & \\lean{HeadTypes.tab}, \\lean{table}; \\lean{stops\\_union}, \\lean{no\\_single}\" (tab, table go with the notation tab_Theta, before the semicolon)"},
+  {"label": "prop:converse", "name": "HeadTypes.stops_bounded", "verdict": "elsewhere", "to": "thm:periodic", "evidence": "line 331: \"Theorem~\\ref{thm:periodic}; Proposition~\\ref{prop:converse} & \\lean{HeadTypes.stops\\_bounded}; \\lean{self\\_hits}, \\lean{no\\_bound}\""},
+  {"label": "prop:exp", "name": "Forget.diff_any", "verdict": "elsewhere", "to": "prop:diff", "evidence": "line 332: \"Proposition~\\ref{prop:diff}; Proposition~\\ref{prop:exp} & \\lean{Forget.diff\\_any}; \\lean{DoubleLetter.doubles}\""}
+ ],
+ "extra": [
+  {"label": "thm:main", "names": ["Race.no_table_stops", "Race.no_table_K"], "missing": [], "evidence": "line 325: \"Lemma~\\ref{lem:omega}; Theorem~\\ref{thm:main} & \\lean{Race.endless\\_O}; \\lean{no\\_table\\_stops}, \\lean{no\\_table\\_K}\""},
+  {"label": "cor:union", "names": ["HeadTypes.stops_union", "HeadTypes.no_single"], "missing": [], "evidence": "line 330: \"$\\tab_\\Theta$; Corollary~\\ref{cor:union} & \\lean{HeadTypes.tab}, \\lean{table}; \\lean{stops\\_union}, \\lean{no\\_single}\""},
+  {"label": "prop:converse", "names": ["HeadTypes.self_hits", "HeadTypes.no_bound"], "missing": [], "evidence": "line 331: \"Theorem~\\ref{thm:periodic}; Proposition~\\ref{prop:converse} & \\lean{HeadTypes.stops\\_bounded}; \\lean{self\\_hits}, \\lean{no\\_bound}\""},
+  {"label": "prop:exp", "names": ["DoubleLetter.doubles"], "missing": [], "evidence": "line 332: \"Proposition~\\ref{prop:diff}; Proposition~\\ref{prop:exp} & \\lean{Forget.diff\\_any}; \\lean{DoubleLetter.doubles}\""}
+ ],
+ "new": []}

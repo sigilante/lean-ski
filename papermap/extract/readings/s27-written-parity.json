@@ -1,0 +1,69 @@
+{
+  "paper": "s27-written-parity",
+  "statements": [
+    {
+      "label": "thm:star",
+      "number": "2",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 185: \"The theorems are proved by hand from finitely many symbolic runs, which the script [check_feedback.py] beside this paper evaluates; they are not mechanized.\"",
+      "note": ""
+    },
+    {
+      "label": "thm:jump",
+      "number": "3",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 185: \"The theorems are proved by hand from finitely many symbolic runs, which the script [check_feedback.py] beside this paper evaluates; they are not mechanized.\"",
+      "note": ""
+    },
+    {
+      "label": "thm:digit",
+      "number": "4",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 185: \"The theorems are proved by hand from finitely many symbolic runs, which the script [check_feedback.py] beside this paper evaluates; they are not mechanized.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:sym",
+      "number": "5",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 54: \"symbolic runs that a script evaluates, and rest on the Lean theorem of S24; they are not mechanized.\" (paper writes S24 with a possessive)",
+      "note": "Blanket statement about the proofs (abstract); the lemma is not singled out. It is the hand lemma that justifies the symbolic runs."
+    },
+    {
+      "label": "lem:star",
+      "number": "6",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 258: \"The script evaluates these $22$ runs, with $V_i$, $x_i$ and $y_i$ as symbols, and compares them with the statement.\"",
+      "note": "Proof is the script run; lines 54 and 185 say the proofs are not mechanized."
+    },
+    {
+      "label": "lem:conv",
+      "number": "8",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 187: \"Lemma~\\ref{lem:conv}, used only for the search, is by hand from confluence and standardization.\"",
+      "note": ""
+    },
+    {
+      "label": "prop:cover",
+      "number": "9",
+      "status": "silent",
+      "decls": [],
+      "missing": [],
+      "evidence": "",
+      "note": "Not singled out. Hand proof from lem:conv (itself by hand), in the search section; the paper names no Lean for anything of its own, so it is surely paper-only, but no sentence says so of this proposition."
+    }
+  ],
+  "paper_level": "Nothing of this paper is mechanized (abstract line 54, Status line 185); proofs are by hand from symbolic runs evaluated by check_feedback.py. The only Lean cited is ParityReader.even_state and ParityReader.odd_state from S24 (lean-ski v1.32.0, commit b9c38fc), used as inputs."
+}

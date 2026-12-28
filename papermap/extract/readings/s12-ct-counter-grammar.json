@@ -1,0 +1,193 @@
+{
+  "paper": "s12-ct-counter-grammar",
+  "statements": [
+    {
+      "label": "thm:main",
+      "number": "2",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "cor:U",
+      "number": "3",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "cor:X",
+      "number": "4",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:sub",
+      "number": "5",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:pair",
+      "number": "6",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:reach",
+      "number": "7",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:h2",
+      "number": "8",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:fa",
+      "number": "9",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:tee",
+      "number": "10",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:K",
+      "number": "11",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:dh",
+      "number": "12",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:alpha",
+      "number": "13",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:tables",
+      "number": "14",
+      "status": "linked",
+      "decls": [
+        "Lock1Tables.fold_X",
+        "Lock1Tables.fold_U",
+        "Lock1Tables.T16",
+        "Lock1Tables.T16_dead",
+        "Lock1Tables.T17",
+        "Lock1Tables.T17_dead"
+      ],
+      "missing": [],
+      "evidence": "line 656: \"Lemma~\\ref{lem:tables} and (M2) are. In \\texttt{lean-ski} ... \\texttt{fold\\_X}, \\texttt{fold\\_U}, \\texttt{T16}, \\texttt{T17}\"",
+      "note": "The same sentence also lists hnfless_iff (M2), mem_SELF and self_dead: these mechanize the unnumbered fact (M2) and the Self/self-dead remark before the lemma, not the lemma itself. The paper gives the list without an item-by-item split; putting T16_dead and T17_dead under the lemma is the natural reading. church_rosser, wsteps_split, Full.run_total are (CR), (Std), (F2): cited assumptions with no numbered statement."
+    },
+    {
+      "label": "lem:ch",
+      "number": "15",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:dead",
+      "number": "16",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:inert",
+      "number": "17",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "thm:closure",
+      "number": "18",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "cor:recur",
+      "number": "19",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "prop:meet",
+      "number": "20",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    },
+    {
+      "label": "lem:four",
+      "number": "21",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 656: \"The proofs in this paper are not mechanized; Lemma~\\ref{lem:tables} and (M2) are.\"",
+      "note": ""
+    }
+  ],
+  "paper_level": "Data availability (line 656): the proofs are not mechanized; only Lemma lem:tables and the unnumbered fact (M2) are, in lean-ski v1.20.0 (commit 20d8271), module Ski/Lock1Tables.lean, axioms propext and Quot.sound only. lean-ski also mechanizes the cited assumptions (CR), (Std), (F2) as church_rosser, wsteps_split, Full.run_total; the paper says it has not audited its hand proofs for classical principles."
+}

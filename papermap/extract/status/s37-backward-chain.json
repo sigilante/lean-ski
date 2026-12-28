@@ -1,0 +1,20 @@
+{"paper": "s37-backward-chain",
+ "scope": "The paper says Lemma 1, Proposition 2 and Theorem 3 are proved in Lean 4 in lean-ski under the names printed in their headings, using only propext and Quot.sound. It says Waldmann's theorem, the determinisation of tree automata and the remark after Proposition 2 are not mechanized.",
+ "statements": [
+  {"label": "lem:one", "number": "1", "status": "mechanized",
+   "names": [{"name": "Koopman.pre1_recognisable", "role": "states"}, {"name": "Koopman.pre1_recognisable_head", "role": "states"}],
+   "add": [], "missing": [],
+   "evidence": "line 62: \"\\begin{lemma}[\\lean{pre1\\_recognisable}, \\lean{pre1\\_recognisable\\_head}]\"; line 108: \"are proved in Lean~4 ... under the names given with them\"",
+   "note": "pre1_recognisable is the case of the step, pre1_recognisable_head the case of the head step."},
+  {"label": "prop:stable", "number": "2", "status": "mechanized",
+   "names": [{"name": "Koopman.pre_limit", "role": "states"}],
+   "add": [{"name": "Koopman.pre_stable", "role": "states"}], "missing": [],
+   "evidence": "line 78: \"\\begin{proposition}[\\lean{pre\\_stable}, \\lean{pre\\_limit}]\\label{prop:stable}\"; line 108: \"under the names given with them\"",
+   "note": "pre_stable is the claim that the stages stay equal after the chain stabilises; pre_limit is the claim about the limit."},
+  {"label": "thm:main", "number": "3", "status": "mechanized",
+   "names": [{"name": "Koopman.nf_chain", "role": "states"}, {"name": "Koopman.stages_and_arr", "role": "states"}, {"name": "Koopman.head_chain_strict", "role": "states"}, {"name": "Koopman.head_stage_index_SK", "role": "states"},
+             {"name": "Koopman.nfFin_rec", "role": "supports"}, {"name": "Koopman.rc_step", "role": "supports"}, {"name": "Koopman.tn_stage_iff", "role": "supports"}, {"name": "Koopman.dl_stage_iff", "role": "supports"}],
+   "add": [], "missing": [],
+   "evidence": "line 92: \"\\begin{theorem}[\\lean{nf\\_chain}, \\lean{stages\\_and\\_arr}, \\lean{head\\_chain\\_strict},\\newline \\lean{head\\_stage\\_index\\_SK}]\"; line 108",
+   "note": "The four names in the heading together are the theorem: nf_chain is part (1); stages_and_arr, head_chain_strict and head_stage_index_SK are part (2). The other four names are cited inside the proof as steps of it."}
+ ]}

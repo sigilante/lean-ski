@@ -1,0 +1,15 @@
+{"paper": "s38-orbit-algebra",
+ "checks": [
+  {"label": "prop:ops", "name": "OrbitPrim.check_prim", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 381 (proof of thm:main): \"By Proposition~\\ref{prop:ops}(2), ... $\\prim(c)$ passes for $t$ if and only if its power $c$ does (\\lean{check\\_prim}).\""},
+  {"label": "lem:words", "name": "OrbitPrim.pow_prim", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 379 (proof of thm:main): \"Lemma~\\ref{lem:words}(1) gives $\\pow(\\prim(c),\\expo(c))=c$ with $\\prim(c)$ primitive and $\\expo(c)\\ge1$ (\\lean{pow\\_prim})\""},
+  {"label": "lem:words", "name": "OrbitPrim.pow_inj", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 383 (proof of thm:main): \"Lemma~\\ref{lem:words}(2) gives $u'=u$ and $k'=\\expo(c)$ (\\lean{pow\\_inj}, \\lean{prim\\_unique}).\""},
+  {"label": "lem:words", "name": "OrbitPrim.prim_unique", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 383 (proof of thm:main): \"Lemma~\\ref{lem:words}(2) gives $u'=u$ and $k'=\\expo(c)$ (\\lean{pow\\_inj}, \\lean{prim\\_unique}).\""}
+ ],
+ "extra": [
+  {"label": "lem:words", "names": ["OrbitPrim.root_factor", "OrbitPrim.root_primitive", "OrbitPrim.wexpo_pos", "OrbitPrim.eq_of_rep_eq", "OrbitPrim.root_rotateLeft"], "missing": [], "evidence": "line 339: \"\\begin{lemma}[\\lean{root\\_factor}, \\lean{root\\_primitive}, \\lean{wexpo\\_pos}, \\lean{eq\\_of\\_rep\\_eq}, \\lean{root\\_rotateLeft}]\\label{lem:words}\"; line 346: \"All names are in the namespace \\lean{OrbitPrim}.\""},
+  {"label": "prop:ops", "names": ["OrbitAlg.check_seq", "OrbitAlg.drift_seq", "OrbitAlg.cycLen_seq", "MultiCert.MCert.cnt_add"], "missing": [], "evidence": "line 272 (item 1): \"\\item \\textup{(\\lean{check\\_seq}, \\lean{drift\\_seq}, \\lean{cycLen\\_seq}, \\lean{MultiCert.MCert.cnt\\_add})}\""},
+  {"label": "prop:ops", "names": ["OrbitAlg.check_pow", "OrbitAlg.steps_pow", "OrbitAlg.nAt_pow", "OrbitAlg.cycLen_pow", "OrbitAlg.drift_pow"], "missing": [], "evidence": "line 276 (item 2): \"\\item \\textup{(\\lean{check\\_pow}, \\lean{steps\\_pow}, \\lean{nAt\\_pow}, \\lean{cycLen\\_pow}, \\lean{drift\\_pow})}\""},
+  {"label": "prop:ops", "names": ["OrbitAlg.check_conj", "OrbitAlg.steps_conj", "OrbitAlg.nAt_conj", "OrbitAlg.drift_conj"], "missing": [], "evidence": "line 280 (item 3): \"\\item \\textup{(\\lean{check\\_conj}, \\lean{steps\\_conj}, \\lean{nAt\\_conj}, \\lean{drift\\_conj})}\"; line 284: \"Names without a module are in the namespace \\lean{OrbitAlg}.\""},
+  {"label": "thm:main", "names": ["OrbitPrim.passing_factor", "OrbitPrim.pow_prim", "OrbitPrim.check_prim", "OrbitPrim.pow_inj", "OrbitPrim.prim_unique"], "missing": [], "evidence": "line 370: \"\\begin{theorem}[\\lean{OrbitPrim.passing\\_factor}]\\label{thm:main}\"; lines 379-383: the four other names are cited as steps of its proof"}
+ ],
+ "new": []}

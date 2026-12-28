@@ -1,0 +1,10 @@
+{"paper": "s30-two-store-loop",
+ "checks": [
+  {"label": "thm:main", "name": "Launch.launch", "verdict": "unattached", "to": "", "evidence": "line 12: \"\\newcommand{\\leanrelease}{branch \\texttt{pure-s-launch}, commit \\texttt{3fa9f03}}\" (used at line 238; 'launch' is only part of a branch name, no declaration Launch.launch is cited)"},
+  {"label": "def:pair", "name": "ReusedLoop.called_lit", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 238: \"Part~(1) is \\lean{called\\_lit}; it is proved in Lean for the class \\lean{Lp}, which has the first property of Definition~\\ref{def:pair} only for\""}
+ ],
+ "extra": [
+  {"label": "thm:main", "names": ["ReusedLoop.called_lit", "ReusedLoop.loop", "ReusedLoop.loop_calls", "ReusedLoop.cl_closed", "ReusedLoop.start_closed"], "missing": [], "evidence": "line 238: \"Part~(1) is \\lean{called\\_lit}; ... Part~(2) is \\lean{loop} and \\lean{loop\\_calls}, and part~(3) is \\lean{cl\\_closed} and \\lean{start\\_closed}.\""},
+  {"label": "thm:main", "names": ["ReusedLoop.calls_all"], "missing": [], "evidence": "line 238: \"That $\\C$ is not called again after $D$ is proved only for an inert constant $D$ (\\lean{calls\\_all}), where the run stops\" (supplement to part (2))"}
+ ],
+ "new": []}

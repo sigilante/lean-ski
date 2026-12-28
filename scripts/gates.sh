@@ -332,5 +332,24 @@ else
 fi
 /bin/rm -rf "$gen"
 
+echo "== gate: the paper map is in step with its data =="
+# PAPERS.md and Ski/PaperMap.lean are generated from papermap/theorem-map.json.  The renderer
+# runs into a scratch directory and its output is compared with the committed files.
+if grep -q '^import Ski.PaperMap$' Ski.lean; then :; else bad "Ski.lean does not import Ski.PaperMap"; fi
+if command -v python3 >/dev/null 2>&1; then
+  pm=$(mktemp -d); mkdir -p "$pm/Ski"
+  if python3 papermap/render.py "$pm" >/dev/null \
+       && cmp -s "$pm/PAPERS.md" PAPERS.md && cmp -s "$pm/Ski/PaperMap.lean" Ski/PaperMap.lean; then
+    note "ok"
+  else
+    bad "PAPERS.md or Ski/PaperMap.lean differs from the output of papermap/render.py"
+  fi
+  /bin/rm -rf "$pm"
+elif [ -n "${CI:-}" ]; then
+  bad "python3 unavailable, so the paper-map gate did not run"
+else
+  note "skipped — python3 unavailable"
+fi
+
 if [ $fail -ne 0 ]; then echo; echo "GATES FAILED"; exit 1; fi
 echo "ALL GATES PASSED"

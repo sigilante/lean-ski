@@ -1,0 +1,16 @@
+{"paper": "s23-infinite-bohm-trees",
+ "checks": [
+  {"label": "thm:s1", "name": "HnfS.no_hnf_of_bot", "verdict": "attached", "to": "", "evidence": "line 219: \"checks Theorem~\\ref{thm:s1} (\\lean{HnfS.no\\_hnf\\_of\\_bot},\""},
+  {"label": "thm:s1", "name": "HnfSound.sound", "verdict": "attached", "to": "", "evidence": "line 220: \"\\lean{HnfSound.sound}, \\lean{HnfSound.sound\\_head}), Lemma~\\ref{lem:cert}\""},
+  {"label": "thm:s1", "name": "HnfSound.sound_head", "verdict": "attached", "to": "", "evidence": "line 220: \"\\lean{HnfSound.sound}, \\lean{HnfSound.sound\\_head}), Lemma~\\ref{lem:cert}\""},
+  {"label": "lem:cert", "name": "MD.checks", "verdict": "attached", "to": "", "evidence": "line 220: \"Lemma~\\ref{lem:cert} (\\lean{MD.checks},\""},
+  {"label": "lem:cert", "name": "MD.md_slaw", "verdict": "attached", "to": "", "evidence": "line 221: \"\\lean{MD.md\\_slaw}), Lemma~\\ref{lem:inv}\""},
+  {"label": "lem:inv", "name": "MD.md_wsteps", "verdict": "attached", "to": "", "evidence": "line 221: \"Lemma~\\ref{lem:inv} (\\lean{MD.md\\_wsteps}, \\lean{MD.md\\_block},\""},
+  {"label": "lem:inv", "name": "MD.md_block", "verdict": "attached", "to": "", "evidence": "line 221: \"Lemma~\\ref{lem:inv} (\\lean{MD.md\\_wsteps}, \\lean{MD.md\\_block},\""},
+  {"label": "lem:inv", "name": "MD.rejected_hasHnf", "verdict": "attached", "to": "", "evidence": "line 222: \"\\lean{MD.rejected\\_hasHnf}) and the first sentence of Theorem~\\ref{thm:main}\""},
+  {"label": "lem:inv", "name": "HnfSound.sound_head", "verdict": "attached", "to": "", "evidence": "line 229: \"of Lemma~\\ref{lem:inv}(c) composes \\lean{MD.rejected\\_hasHnf} with \\lean{HnfSound.sound\\_head} by hand.\" (clause (c) only; the composition itself is by hand; also attached to thm:s1)"},
+  {"label": "thm:main", "name": "MD.half_a", "verdict": "attached", "to": "", "evidence": "line 222-224: \"the first sentence of Theorem~\\ref{thm:main}, as ... \\lean{MD.half\\_a :\\ PureS t}\" (first sentence only; second sentence not mechanized, line 231)"},
+  {"label": "thm:main", "name": "MD.FinBT", "verdict": "unattached", "to": "", "evidence": "line 224: \"$\\to$ $\\neg$\\,\\lean{MD.FinBT t},\" (a definition appearing inside the displayed type of MD.half_a)"}
+ ],
+ "extra": [],
+ "new": []}

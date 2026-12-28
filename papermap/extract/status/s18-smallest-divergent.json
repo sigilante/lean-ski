@@ -1,0 +1,122 @@
+{
+  "paper": "s18-smallest-divergent",
+  "scope": "The paper says its main theorem on the head run of B is proved by hand except for a finite prelude checked by the script check_wb.py. It says the Lean module Ski/SmallestDivergent.lean mechanizes the head runs behind that theorem (the three head runs, the 80 prelude steps, the phase recursion and the step count T_j), the block facts including no head normal form for each bottom-kind tooth, and Corollary 5. It says Lean does not mechanize the split into moves (so neither the table of moves nor M_j), the kinds X and N, the word of tooth kinds, or Theorem 7 on freezing.",
+  "statements": [
+    {
+      "label": "lem:lift",
+      "number": "1",
+      "status": "partial",
+      "names": [
+        {
+          "name": "Phi.hasHnf_iff_head",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 149-151: \"For the second, a closed $S$-term with an hnf head-reduces to one: \\lean{Phi.hasHnf\\_iff\\_head} in~\\citep{leanski}, or standardization\"",
+      "note": "The paper cites a Lean theorem for the fact behind the second claim (a closed S-term with a head normal form head-reduces to one). It does not say that the lemma as stated, or its first claim, is a Lean declaration."
+    },
+    {
+      "label": "lem:fam",
+      "number": "2",
+      "status": "unstated",
+      "names": [],
+      "add": [],
+      "missing": [],
+      "evidence": "Read the abstract, \"Assumptions and status\" (lines 108-119), the proof (lines 179-184), \"Data availability\" (lines 425-441) and the README (its section Lean, lines 73-78); none says this lemma is in Lean. README line 34 has a script check of the size formula for j < 200.",
+      "note": "The lemma (normality, the size formula and the two occurrences) is not among the items the paper lists as mechanized, and it is proved by hand in the text. A script checks the size formula for j < 200."
+    },
+    {
+      "label": "lem:three",
+      "number": "3",
+      "status": "partial",
+      "names": [],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 433-434: \"It also mechanizes the three head runs of Lemma~\\ref{lem:three} for every term $z$\"; line 116: \"It does not mechanize the split into moves\"; README line 26: \"Lemma 3 (the three head runs) on a variable `z`, every intermediate term as printed and every\"",
+      "note": "The paper says the three head runs are mechanized for every z, without naming the declarations. It does not say the last sentence (every stem reaches a head normal form in at most two head steps) is mechanized; that sentence serves the split into moves, which the paper says is not mechanized. A script checks the lemma, including the last sentence, with z a variable."
+    },
+    {
+      "label": "thm:wb",
+      "number": "4",
+      "status": "partial",
+      "names": [
+        {
+          "name": "HnfS.no_hnf_of_bot",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "line 108: \"Theorem~\\ref{thm:wb} is proved by hand except for the prelude\"; lines 114-118: \"mechanizes the head runs behind Theorem~\\ref{thm:wb}, the block facts of Theorem~\\ref{thm:wb}(c)\"",
+      "note": "In Lean: the head runs behind the theorem (the 80 prelude steps, the phase recursion with the items each phase appends, the step count T_j) and the block facts of part (c), including no head normal form for each bottom-kind tooth. Not in Lean, by the paper's word: the split into moves (so not the table of moves or M_j), the kinds X and N, and the word of tooth kinds. The named declaration is the general lemma the proof uses to get no head normal form from a bottom block."
+    },
+    {
+      "label": "cor:nohnf",
+      "number": "5",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "SmallestDivergent.B_no_nf",
+          "role": "states"
+        },
+        {
+          "name": "SmallestDivergent.SAB_no_nf",
+          "role": "states"
+        },
+        {
+          "name": "SmallestDivergent.W_no_nf",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 114-116: \"mechanizes the head runs behind Theorem~\\ref{thm:wb}, [...] and Corollary~\\ref{cor:nohnf}\"; line 436: \"and \\lean{B\\_no\\_nf}, \\lean{SAB\\_no\\_nf} and \\lean{W\\_no\\_nf}\"; README line 78: \"the block facts of Theorem 4 and Corollary 5 (`B_no_nf`, `SAB_no_nf`, `W_no_nf`)\"",
+      "note": "The three named declarations are the second sentence (no normal form for B, S A B and W). The paper says the first sentence (B has no head normal form) is mechanized too, but names no declaration for it."
+    },
+    {
+      "label": "lem:dom",
+      "number": "6",
+      "status": "unstated",
+      "names": [],
+      "add": [],
+      "missing": [],
+      "evidence": "Read the abstract, \"Assumptions and status\" (lines 108-119), the proof (lines 333-342), \"Data availability\" (lines 425-441) and the README (its section Lean, lines 73-78); none mentions this lemma.",
+      "note": "The lemma is not among the items the paper lists as mechanized; it is proved by hand in the text and serves Theorem 7, which the paper says is not mechanized."
+    },
+    {
+      "label": "thm:freeze",
+      "number": "7",
+      "status": "not-mechanized",
+      "names": [
+        {
+          "name": "HnfS.no_hnf_of_bot",
+          "role": "supports"
+        },
+        {
+          "name": "HnfSound.sound",
+          "role": "supports"
+        },
+        {
+          "name": "InfSN.not_weakInf",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 116-118: \"It does not mechanize the split into moves [...] or Theorem~\\ref{thm:freeze}.\"; line 388: \"block $\\bot$ means no hnf (\\lean{HnfS.no\\_hnf\\_of\\_bot})\"",
+      "note": "The three declarations are earlier Lean results that the hand proof of part (iii) cites: the two directions of the block criterion for a head normal form, and strong convergence in doubly negated form. The proof also uses Markov's principle."
+    },
+    {
+      "label": "cor:bounded",
+      "number": "8",
+      "status": "unstated",
+      "names": [],
+      "add": [],
+      "missing": [],
+      "evidence": "Read the abstract, \"Assumptions and status\" (lines 108-119), the proof (lines 405-407), \"Data availability\" (lines 425-441) and the README (its section Lean, lines 73-78); none says whether this corollary is in Lean.",
+      "note": "The corollary is not among the items the paper lists as mechanized, and its proof is by Theorem 7, which the paper says is not mechanized."
+    }
+  ]
+}

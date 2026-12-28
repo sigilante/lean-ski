@@ -1,0 +1,23 @@
+{"paper": "s17-deep-separation",
+ "scope": "The paper says its proof is a finite computation checked by Python scripts, and that its only mechanized step is a lemma of an earlier paper: a term whose block is the bottom element has no head normal form (HnfS.no_hnf_of_bot), with the invariance of the block under reduction (HnfS.fold_wsteps). It says that nothing else in the note is mechanized, and in particular that the identification of its prefixes with prefixes of the infinitary normal form is not.",
+ "statements": [
+  {"label": "thm:main", "number": "1", "status": "not-mechanized", "names": [],
+   "add": [{"name": "HnfS.no_hnf_of_bot", "role": "supports"}], "missing": [],
+   "evidence": "lines 85-87: \"The proof is a finite computation. Its only mechanized step is that a term of block\" ... \"has no head normal form\"; line 311: \"Nothing else in this note is mechanized.\"",
+   "note": "The theorem is proved by a computation that a script rechecks. The one Lean lemma its proof cites, from an earlier paper, shows that a term whose block is the bottom element has no head normal form; it is a step of the proof, not the theorem."},
+  {"label": "lem:labels", "number": "2", "status": "not-mechanized", "names": [], "add": [], "missing": [],
+   "evidence": "line 311: \"Nothing else in this note is mechanized.\" (after naming only HnfS.no_hnf_of_bot and HnfS.fold_wsteps, lines 308-309)",
+   "note": "Proved by hand."},
+  {"label": "lem:inv", "number": "3", "status": "not-mechanized", "names": [], "add": [], "missing": [],
+   "evidence": "line 311: \"Nothing else in this note is mechanized.\"; line 148: \"The proof of ... shows that\" (the proof cites a lemma of an earlier paper)",
+   "note": "Proved by hand from a lemma of an earlier paper."},
+  {"label": "cor:wrap", "number": "4", "status": "not-mechanized", "names": [], "add": [], "missing": [],
+   "evidence": "line 311: \"Nothing else in this note is mechanized.\"",
+   "note": "Proved by hand from Theorem 1 and Lemma 3."},
+  {"label": "thm:nf", "number": "5", "status": "not-mechanized", "names": [], "add": [], "missing": [],
+   "evidence": "line 311: \"Nothing else in this note is mechanized.\"",
+   "note": "Proved by hand."},
+  {"label": "prop:fib", "number": "6", "status": "not-mechanized", "names": [], "add": [], "missing": [],
+   "evidence": "line 311: \"Nothing else in this note is mechanized.\"; line 260: \"The count ... matches the computed number of extremal normal-form pairs\"",
+   "note": "Proved by hand; the count is also compared with a computation for small sizes."}
+ ]}

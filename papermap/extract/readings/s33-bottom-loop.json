@@ -1,0 +1,15 @@
+{
+  "paper": "s33-bottom-loop",
+  "statements": [
+    {
+      "label": "lem:empty",
+      "number": "2",
+      "status": "silent",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 286: \"Part~(3) is \\LNctfire, part~(4) is \\LNclosed, \\LNctsize\\ and \\LNctmarks.\" (\\LNctfire = ct_fire, line 25)",
+      "note": "indirect: the paper names PausedCounter.ct_fire for Theorem thm:bottom (3), which restates this lemma; INDIRECT: the paper names ct_fire for part (3) of Theorem thm:bottom, not for the lemma; but part (3) (line 158) is word for word the statement of lem:empty (line 165), and line 201 says 'That C_k(B) is empty means only part (3)'. Downgrade to silent if only direct mentions count. Line 292: the script also checks lem:empty for k<=14."
+    }
+  ],
+  "paper_level": "Both theorems (thm:bottom, thm:countdown) are proved in Lean in module PausedCounter (lean-ski branch pure-s-launch, commit 3fa9f03), propext and Quot.sound only; lem:round, lem:carry and each theorem part are named. All step and leaf counts are proved in Lean except the size 12,920,981 and two findings marked as found by the script check_bottom.py; rule (T) is in Lean only in instances; same-run statements are one-directional and for S-terms."
+}

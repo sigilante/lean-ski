@@ -1,0 +1,96 @@
+{
+  "paper": "s15-spines-and-turns",
+  "statements": [
+    {
+      "label": "thm:main",
+      "number": "3",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": ""
+    },
+    {
+      "label": "lem:bot",
+      "number": "4",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": "Proof uses cited inputs (K1) = Congruence.eqv_bot/eqv_parts and (N4) = Congruence.node_inv, which are mechanized; the lemma itself is not."
+    },
+    {
+      "label": "lem:kids",
+      "number": "6",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": ""
+    },
+    {
+      "label": "lem:bad",
+      "number": "7",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": ""
+    },
+    {
+      "label": "lem:spine",
+      "number": "8",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": ""
+    },
+    {
+      "label": "prop:shift",
+      "number": "9",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": ""
+    },
+    {
+      "label": "prop:bot",
+      "number": "10",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": "Uses Theorem C of S13 (Congruence.cong_eqv), an input only."
+    },
+    {
+      "label": "lem:replace",
+      "number": "11",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": "Uses Theorem C of S13 (Congruence.cong_eqv), an input only."
+    },
+    {
+      "label": "cor:her",
+      "number": "12",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 507: \"Nothing in this paper is mechanized in Lean. The inputs it cites from~\\citep{s13} are mechanized in \\texttt{lean-ski}\"",
+      "note": ""
+    },
+    {
+      "label": "prop:afam",
+      "number": "13",
+      "status": "not-mechanized",
+      "decls": [],
+      "missing": [],
+      "evidence": "line 517: \"the checks of Proposition~\\ref{prop:afam} were run with Python programs that read \\texttt{blockTable}\"",
+      "note": "Also covered by line 507 (nothing mechanized)."
+    }
+  ],
+  "paper_level": "Nothing in the paper is mechanized (abstract line 62, Data availability line 507). The Lean names it cites (Congruence.*, InfNF.*, WordProblem.Lock1/InfEq; lean-ski 1.24.0) are inputs from S13 and the statement of Lock 1, not statements of this paper; S11 lemmas (L1)-(L3) are said to be mechanized but not named; census and prop:afam checks are Python programs."
+}

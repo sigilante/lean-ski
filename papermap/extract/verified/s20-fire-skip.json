@@ -1,0 +1,112 @@
+{
+  "paper": "s20-fire-skip",
+  "checks": [
+    {
+      "label": "lem:loop",
+      "name": "S10.loop_silent_eternal",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 415-416: \"Lemma~\\ref{lem:loop} is \\lean{S10.loop\\_silent\\_eternal}.\""
+    },
+    {
+      "label": "lem:seats",
+      "name": "FireSkip.P_ne_F",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 407-408: \"proves Lemma~\\ref{lem:seats} (\\lean{P\\_ne\\_F}, \\lean{A\\_ne\\_F}, \\lean{b7\\_ne\\_F} and the $\\tw n$ cases)\""
+    },
+    {
+      "label": "lem:seats",
+      "name": "FireSkip.A_ne_F",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 407-408: \"proves Lemma~\\ref{lem:seats} (\\lean{P\\_ne\\_F}, \\lean{A\\_ne\\_F}, \\lean{b7\\_ne\\_F} and the $\\tw n$ cases)\""
+    },
+    {
+      "label": "lem:seats",
+      "name": "FireSkip.b7_ne_F",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 407-408: \"proves Lemma~\\ref{lem:seats} (\\lean{P\\_ne\\_F}, \\lean{A\\_ne\\_F}, \\lean{b7\\_ne\\_F} and the $\\tw n$ cases)\""
+    },
+    {
+      "label": "lem:R",
+      "name": "FireSkip.rev",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 408-409: \"Lemma~\\ref{lem:R} (\\lean{rev})\""
+    },
+    {
+      "label": "lem:C",
+      "name": "FireSkip.chain",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 409: \"Lemma~\\ref{lem:C} (\\lean{chain})\""
+    },
+    {
+      "label": "thm:T",
+      "name": "FireSkip.skip_deposit",
+      "verdict": "elsewhere",
+      "to": "rem:unif",
+      "evidence": "line 411-412: \"the first nine steps of Remark~\\ref{rem:unif} (\\lean{skip\\_deposit})\""
+    },
+    {
+      "label": "thm:T",
+      "name": "FireSkip.trans",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 409-410: \"Theorem~\\ref{thm:T} (\\lean{trans}, \\lean{tl\\_ne\\_nil}, over the type \\lean{St} of counter terms)\""
+    },
+    {
+      "label": "thm:T",
+      "name": "FireSkip.tl_ne_nil",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 409-410: \"Theorem~\\ref{thm:T} (\\lean{trans}, \\lean{tl\\_ne\\_nil}, over the type \\lean{St} of counter terms)\""
+    },
+    {
+      "label": "thm:main",
+      "name": "FireSkip.skip_silent_eternal",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 411: \"Theorem~\\ref{thm:main} (\\lean{skip\\_silent\\_eternal})\""
+    },
+    {
+      "label": "thm:main",
+      "name": "FireSkip.skip_deposit",
+      "verdict": "elsewhere",
+      "to": "rem:unif",
+      "evidence": "line 411-412: \"the first nine steps of Remark~\\ref{rem:unif} (\\lean{skip\\_deposit})\""
+    },
+    {
+      "label": "cor:step",
+      "name": "FireSkip.fire_not_step_closed",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 412-413: \"Corollary~\\ref{cor:step} (\\lean{fire\\_not\\_step\\_closed}, with $\\Fire$ as \\lean{Fire})\""
+    },
+    {
+      "label": "cor:inv",
+      "name": "HnfS.fold_wsteps",
+      "verdict": "unattached",
+      "to": "",
+      "evidence": "line 110: \"Corollary~\\ref{cor:fold} also uses the invariance of the fold, \\lean{HnfS.fold\\_wsteps}, from the library's mechanization\" (a library fact USED by cor:fold, also in its proof at line 380; not a proof of it) [downgraded by hand: the paper says the corollary uses it]"
+    },
+    {
+      "label": "cor:inv",
+      "name": "FireSkip.not_step_invariant",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 413-414: \"the first claim of Corollary~\\ref{cor:inv} (\\lean{not\\_step\\_invariant}, stated for pure $S$-terms\""
+    },
+    {
+      "label": "cor:fold",
+      "name": "FireSkip.no_fold_recognizer",
+      "verdict": "attached",
+      "to": "",
+      "evidence": "line 415: \"and Corollary~\\ref{cor:fold} (\\lean{no\\_fold\\_recognizer}).\""
+    }
+  ],
+  "extra": [],
+  "new": []
+}

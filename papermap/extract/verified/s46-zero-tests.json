@@ -1,0 +1,8 @@
+{"paper": "s46-zero-tests",
+ "checks": [
+  {"label": "thm:vary", "name": "MultiCounter.run", "verdict": "unattached", "to": "", "evidence": "line 114: \"(\\lean{MultiCounter.run}, \\lean{MultiCounter.sound}). The certificate is \\emph{uncoupled}\" (setup before the theorem; line 340 says thm:vary only 'reaches a run through' it)"}
+ ],
+ "extra": [
+  {"label": "thm:vary", "names": ["VaryTest.zero_periodic", "VaryTest.zero_res"], "missing": [], "evidence": "line 124: \"\\textup{(\\lean{VaryTest.zero\\_periodic})}. Hence for all $r\\ge N_0$\"; line 125: \"\\textup{(\\lean{VaryTest.zero\\_res})}.\""}
+ ],
+ "new": []}

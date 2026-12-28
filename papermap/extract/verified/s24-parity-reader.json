@@ -1,0 +1,19 @@
+{"paper": "s24-parity-reader",
+ "checks": [
+  {"label": "thm:intro", "name": "ParityReader.parity_reader_hr", "verdict": "attached", "to": "", "evidence": "line 385: \"Theorem~\\ref{thm:intro} (\\lean{parity\\_reader\\_hr}), in the module \\texttt{Ski/ParityReader.lean}\""},
+  {"label": "lem:closure", "name": "ParityReader.probes_even", "verdict": "elsewhere", "to": "lem:probes", "evidence": "line 267 (proof of lem:probes): \"As for Lemma~\\ref{lem:closure}: \\lean{probes\\_even}, \\lean{probes\\_odd}.\""},
+  {"label": "lem:closure", "name": "ParityReader.probes_odd", "verdict": "elsewhere", "to": "lem:probes", "evidence": "line 267 (proof of lem:probes): \"As for Lemma~\\ref{lem:closure}: \\lean{probes\\_even}, \\lean{probes\\_odd}.\""},
+  {"label": "lem:base", "name": "ParityReader.closure_even", "verdict": "elsewhere", "to": "lem:closure", "evidence": "line 258 (proof of lem:closure): \"which proves them for all instances at once: \\lean{closure\\_even}, \\lean{closure\\_odd}.\""},
+  {"label": "lem:base", "name": "ParityReader.closure_odd", "verdict": "elsewhere", "to": "lem:closure", "evidence": "line 258 (proof of lem:closure): \"which proves them for all instances at once: \\lean{closure\\_even}, \\lean{closure\\_odd}.\""},
+  {"label": "lem:base", "name": "ParityReader.probes_even", "verdict": "elsewhere", "to": "lem:probes", "evidence": "line 267 (proof of lem:probes): \"As for Lemma~\\ref{lem:closure}: \\lean{probes\\_even}, \\lean{probes\\_odd}.\""},
+  {"label": "lem:base", "name": "ParityReader.probes_odd", "verdict": "elsewhere", "to": "lem:probes", "evidence": "line 267 (proof of lem:probes): \"As for Lemma~\\ref{lem:closure}: \\lean{probes\\_even}, \\lean{probes\\_odd}.\""},
+  {"label": "cor:readout", "name": "ParityReader.parity_reader_hr", "verdict": "elsewhere", "to": "thm:intro", "evidence": "line 135: \"Corollary~\\ref{cor:readout}(a) follows at once from \\lean{parity\\_reader\\_hr} and the uniqueness of first arrivals; it is not a separate Lean declaration\""}
+ ],
+ "extra": [
+  {"label": "lem:closure", "names": ["ParityReader.closure_even", "ParityReader.closure_odd"], "missing": [], "evidence": "line 258: \"which proves them for all instances at once: \\lean{closure\\_even}, \\lean{closure\\_odd}.\""},
+  {"label": "lem:base", "names": ["ParityReader.base_even", "ParityReader.base_odd"], "missing": [], "evidence": "line 277: \"Kernel evaluation with $V_1,\\dots,V_6$ free: \\lean{base\\_even}, \\lean{base\\_odd}.\""},
+  {"label": "lem:probes", "names": ["ParityReader.probes_even", "ParityReader.probes_odd"], "missing": [], "evidence": "line 267: \"As for Lemma~\\ref{lem:closure}: \\lean{probes\\_even}, \\lean{probes\\_odd}.\""},
+  {"label": "lem:bridge", "names": ["ParityReader.Run.terms", "ParityReader.Run.firstK"], "missing": [], "evidence": "line 381: \"checks Lemma~\\ref{lem:bridge} (\\lean{Run.terms}, \\lean{Run.firstK}),\""},
+  {"label": "thm:main", "names": ["ParityReader.even_state", "ParityReader.odd_state", "ParityReader.parity_reader"], "missing": [], "evidence": "line 384: \"Theorem~\\ref{thm:main} (\\lean{even\\_state}, \\lean{odd\\_state}, \\lean{parity\\_reader}) and\""}
+ ],
+ "new": []}

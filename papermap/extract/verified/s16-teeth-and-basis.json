@@ -1,0 +1,11 @@
+{"paper": "s16-teeth-and-basis",
+ "checks": [
+  {"label": "thm:peel", "name": "PureSBasics.Open.peel", "verdict": "attached", "to": "", "evidence": "line 558: \"\\item Theorem~\\ref{thm:peel}: \\texttt{PureSBasics.Open.peel}, over pure $S$-terms with variables, with\""}
+ ],
+ "extra": [
+  {"label": "rem:size", "names": ["PureSBasics.wsteps_leaves", "PureSBasics.Open.vsteps_leaves", "PureSBasics.Open.no_rel_I", "PureSBasics.Open.no_rel_K", "PureSBasics.Open.no_rel_T", "PureSBasics.Open.no_rel_C", "PureSBasics.Open.no_rel_B", "PureSBasics.Open.no_rel_perm", "PureSBasics.Open.no_short"], "missing": [], "evidence": "line 560: \"\\item Remark~\\ref{rem:size}: \\texttt{wsteps\\_leaves} for closed terms and \\texttt{Open.vsteps\\_leaves}\" (corollaries listed lines 561-563)"},
+  {"label": "rem:fpc", "names": ["PureSBasics.no_fixed_point", "Ncfp.no_fpc"], "missing": [], "evidence": "line 564: \"\\item Remark~\\ref{rem:fpc}, absolute form: \\texttt{no\\_fixed\\_point}\"; line 566: \"statement of the earlier \\texttt{Ncfp.no\\_fpc}, with a shorter proof.\""}
+ ],
+ "new": [
+  {"label": "(unlabelled corollary 7)", "status": "not-mechanized", "decls": [], "missing": [], "evidence": "line 553: \"Three results of Section~\\ref{sec:pure} are mechanized in \\texttt{lean-ski}\"; line 132: \"every other step is proved by\" hand", "note": "The corollary (line 364, Section sec:nopure) is not named in either mechanization list; the verdict rests on the paper's exhaustive 'three results' (thm:peel, rem:size, rem:fpc) and 'every other step is proved by hand'. The explicit not-mechanized list (lines 134-137, 568-570) does not name it; it is a corollary of thm:main's ingredients, and thm:main is listed as not mechanized."}
+ ]}

@@ -1,0 +1,42 @@
+{
+  "paper": "s31-two-counters",
+  "statements": [
+    {
+      "label": "lem:visit",
+      "number": "2",
+      "status": "silent",
+      "decls": [],
+      "missing": [],
+      "evidence": "",
+      "note": "The section The Lean development (line 266) names declarations only for thm:main and its parts, and for 'units are counted' and 'the pair determines their number'; this lemma is not mentioned. Line 266 says the README lists the Lean names of all parts (README not in the source)."
+    },
+    {
+      "label": "lem:fetch",
+      "number": "5",
+      "status": "silent",
+      "decls": [],
+      "missing": [],
+      "evidence": "",
+      "note": "The section The Lean development (line 266) names declarations only for thm:main and its parts, and for 'units are counted' and 'the pair determines their number'; this lemma is not mentioned. Line 266 says the README lists the Lean names of all parts (README not in the source)."
+    },
+    {
+      "label": "lem:round",
+      "number": "6",
+      "status": "silent",
+      "decls": [],
+      "missing": [],
+      "evidence": "",
+      "note": "The section The Lean development (line 266) names declarations only for thm:main and its parts, and for 'units are counted' and 'the pair determines their number'; this lemma is not mentioned. Line 266 says the README lists the Lean names of all parts (README not in the source)."
+    },
+    {
+      "label": "lem:end",
+      "number": "7",
+      "status": "silent",
+      "decls": [],
+      "missing": [],
+      "evidence": "",
+      "note": "The section The Lean development (line 266) names declarations only for thm:main and its parts, and for 'units are counted' and 'the pair determines their number'; this lemma is not mentioned. Line 266 says the README lists the Lean names of all parts (README not in the source)."
+    }
+  ],
+  "paper_level": "thm:main is proved in Lean in module CounterTransfer (lean-ski branch pure-s-launch, commit 3fa9f03), propext and Quot.sound only; names given per part of the theorem (loop, calls, same_run, at_call, calls_before, calls_all, more, closed, start_size, start_pure, at_unit, passes_lu, units, pr_unique, control). The lemmas are not mapped in the paper; the constant-exit clause is in Lean only for e=I; a script check_transfer.py checks the rules of the table independently."
+}

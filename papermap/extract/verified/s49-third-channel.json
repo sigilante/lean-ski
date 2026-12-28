@@ -1,0 +1,8 @@
+{"paper": "s49-third-channel",
+ "checks": [
+  {"label": "thm:m2SS", "name": "PureSObstructions.tag_first_unique", "verdict": "unattached", "to": "", "evidence": "line 716: \"\\lean{tag\\_first\\_unique} is referred to above, in Remark~\\ref{rem:notone}, and only as the reading that motivates a shape.\" (cited at line 457 inside the remark; listed at line 712 among results 'this paper does not use')"}
+ ],
+ "extra": [
+  {"label": "thm:m2SS", "names": ["PureSObstructions.no_two_branch_m2_SS"], "missing": [], "evidence": "line 381: \"\\textup{(\\lean{no\\_two\\_branch\\_m2\\_SS})}\" (last line of the statement of thm:m2SS)"}
+ ],
+ "new": []}

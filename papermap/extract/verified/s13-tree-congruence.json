@@ -1,0 +1,38 @@
+{"paper": "s13-tree-congruence",
+ "checks": [
+  {"label": "def:eqv", "name": "Congruence.Eqv", "verdict": "attached", "to": "", "evidence": "line 460: \"\\item[Definition~\\ref{def:eqv}] \\texttt{Congruence.Eqv}, with \\texttt{Eqv.refl}, \\texttt{Eqv.symm} and\""},
+  {"label": "def:eqv", "name": "Congruence.Eqv.refl", "verdict": "attached", "to": "", "evidence": "line 460: \"\\texttt{Congruence.Eqv}, with \\texttt{Eqv.refl}, \\texttt{Eqv.symm} and\""},
+  {"label": "def:eqv", "name": "Congruence.Eqv.symm", "verdict": "attached", "to": "", "evidence": "line 460: \"\\texttt{Congruence.Eqv}, with \\texttt{Eqv.refl}, \\texttt{Eqv.symm} and\""},
+  {"label": "def:eqv", "name": "Congruence.Eqv.trans", "verdict": "attached", "to": "", "evidence": "line 461: \"\\texttt{Eqv.trans}; it is the relation \\texttt{WordProblem.InfEq}\""},
+  {"label": "def:eqv", "name": "WordProblem.InfEq", "verdict": "attached", "to": "", "evidence": "line 461: \"it is the relation \\texttt{WordProblem.InfEq}, and $\\conv$ implies it by\""},
+  {"label": "def:eqv", "name": "WordProblem.infEq_of_conv", "verdict": "attached", "to": "", "evidence": "line 461-462: \"and $\\conv$ implies it by \\texttt{WordProblem.infEq\\_of\\_conv}.\""},
+  {"label": "lem:parts", "name": "Congruence.eqv_steps", "verdict": "attached", "to": "", "evidence": "line 463: \"\\item[Lemma~\\ref{lem:parts}] (a) \\texttt{Congruence.eqv\\_steps}; (b) \\texttt{Congruence.eqv\\_parts},\""},
+  {"label": "lem:parts", "name": "Congruence.eqv_parts", "verdict": "attached", "to": "", "evidence": "line 463: \"(b) \\texttt{Congruence.eqv\\_parts},\""},
+  {"label": "lem:parts", "name": "Congruence.parts_dir", "verdict": "attached", "to": "", "evidence": "line 464: \"with \\texttt{Congruence.parts\\_dir}; (c) \\texttt{Congruence.eqv\\_bot}.\""},
+  {"label": "lem:parts", "name": "Congruence.eqv_bot", "verdict": "attached", "to": "", "evidence": "line 464: \"(c) \\texttt{Congruence.eqv\\_bot}.\""},
+  {"label": "lem:K", "name": "Congruence.factK", "verdict": "attached", "to": "", "evidence": "line 465: \"\\item[Lemma~\\ref{lem:K}] \\texttt{Congruence.factK}, with \\texttt{Congruence.nf2\\_kind},\""},
+  {"label": "lem:K", "name": "Congruence.nf2_kind", "verdict": "attached", "to": "", "evidence": "line 465: \"\\texttt{Congruence.factK}, with \\texttt{Congruence.nf2\\_kind},\""},
+  {"label": "lem:K", "name": "Congruence.ptKind", "verdict": "attached", "to": "", "evidence": "line 466: \"\\texttt{Congruence.ptKind}, \\texttt{Congruence.nargs} and \\texttt{Congruence.HnfMatch}.\""},
+  {"label": "lem:K", "name": "Congruence.nargs", "verdict": "attached", "to": "", "evidence": "line 466: \"\\texttt{Congruence.ptKind}, \\texttt{Congruence.nargs} and \\texttt{Congruence.HnfMatch}.\""},
+  {"label": "lem:K", "name": "Congruence.HnfMatch", "verdict": "attached", "to": "", "evidence": "line 466: \"\\texttt{Congruence.ptKind}, \\texttt{Congruence.nargs} and \\texttt{Congruence.HnfMatch}.\""},
+  {"label": "def:cong", "name": "Congruence.Cong", "verdict": "attached", "to": "", "evidence": "line 467: \"\\item[Definition~\\ref{def:cong}] \\texttt{Congruence.Cong}, with \\texttt{Cong.symm}, \\texttt{Cong.pure},\""},
+  {"label": "def:cong", "name": "Congruence.Cong.symm", "verdict": "attached", "to": "", "evidence": "line 467: \"\\texttt{Congruence.Cong}, with \\texttt{Cong.symm}, \\texttt{Cong.pure},\""},
+  {"label": "def:cong", "name": "Congruence.Cong.pure", "verdict": "attached", "to": "", "evidence": "line 467: \"\\texttt{Congruence.Cong}, with \\texttt{Cong.symm}, \\texttt{Cong.pure},\""},
+  {"label": "def:cong", "name": "Congruence.Cong.S", "verdict": "attached", "to": "", "evidence": "line 468: \"\\texttt{Cong.S} and \\texttt{Congruence.cong\\_S\\_inv}.\""},
+  {"label": "def:cong", "name": "Congruence.cong_S_inv", "verdict": "attached", "to": "", "evidence": "line 468: \"\\texttt{Cong.S} and \\texttt{Congruence.cong\\_S\\_inv}.\""},
+  {"label": "lem:sim", "name": "Congruence.cong_hnf", "verdict": "attached", "to": "", "evidence": "line 469: \"\\item[Lemma~\\ref{lem:sim}] (a) \\texttt{Congruence.cong\\_hnf}, in the form that Lemma~\\ref{lem:split}\""},
+  {"label": "lem:fold", "name": "Congruence.cong_fold", "verdict": "attached", "to": "", "evidence": "line 473: \"\\item[Lemma~\\ref{lem:fold}] \\texttt{Congruence.cong\\_fold}.\""},
+  {"label": "lem:split", "name": "Congruence.cong_step", "verdict": "elsewhere", "to": "lem:sim", "evidence": "line 471 (item of Lemma lem:sim): \"(b) \\texttt{Congruence.cong\\_step} and\""},
+  {"label": "lem:split", "name": "Congruence.cong_steps", "verdict": "elsewhere", "to": "lem:sim", "evidence": "line 471-472 (item of Lemma lem:sim): \"(b) \\texttt{Congruence.cong\\_step} and \\texttt{Congruence.cong\\_steps}.\""},
+  {"label": "lem:split", "name": "Congruence.cong_split", "verdict": "attached", "to": "", "evidence": "line 474: \"\\item[Lemma~\\ref{lem:split}] \\texttt{Congruence.cong\\_split}, with \\texttt{Congruence.head\\_target}.\""},
+  {"label": "lem:split", "name": "Congruence.head_target", "verdict": "attached", "to": "", "evidence": "line 474: \"\\texttt{Congruence.cong\\_split}, with \\texttt{Congruence.head\\_target}.\""},
+  {"label": "cor:c", "name": "Congruence.eqv_ctx", "verdict": "elsewhere", "to": "(unlabelled theorem 1)", "evidence": "line 476 (item Theorem C): \"the context form \\texttt{Congruence.eqv\\_ctx}\"; line 487: \"not mechanized; Corollary~\\ref{cor:c} follows from\""}
+ ],
+ "extra": [
+  {"label": "lem:sim", "names": ["Congruence.cong_step", "Congruence.cong_steps"], "missing": [], "evidence": "line 471-472: \"the item-wise form that (b) uses is proved inside \\texttt{Congruence.cong\\_step}; (b) \\texttt{Congruence.cong\\_step} and \\texttt{Congruence.cong\\_steps}.\""}
+ ],
+ "new": [
+  {"label": "(unlabelled theorem 1)", "status": "linked", "decls": ["Congruence.cong_nf", "Congruence.cong_eqv", "Congruence.eqv_app", "Congruence.eqv_ctx", "Congruence.Ctx", "Congruence.Ctx.plug", "Congruence.cong_ctx"], "missing": [], "evidence": "line 475: \"\\item[Theorem~C] \\texttt{Congruence.cong\\_nf} and \\texttt{Congruence.cong\\_eqv}; the application form\"", "note": "Theorem C (thmC env, line 69). eqv_app is the application form, eqv_ctx the context form, with Ctx, Ctx.plug, cong_ctx (lines 476-477)."},
+  {"label": "(unlabelled theorem 2)", "status": "linked", "decls": ["FFBlock.fold_eqv", "FFBlock.ff_core", "FFBlock.ff_step", "FFBlock.ff_le"], "missing": [], "evidence": "line 485: \"\\item[Theorem~F] \\texttt{FFBlock.fold\\_eqv}, from \\texttt{FFBlock.ff\\_core}, \\texttt{FFBlock.ff\\_step}\"", "note": "Theorem F (thmF env, line 85). fold_eqv is the theorem; ff_core, ff_step, ff_le are its ingredients."},
+  {"label": "(unlabelled lemma 10)", "status": "linked", "decls": ["FFBlock.eq_tower", "FFBlock.eqv_tower", "FFBlock.eqv_towerSet", "FFBlock.tower"], "missing": [], "evidence": "line 483: \"\\item[Lemma~B] (a) \\texttt{FFBlock.eq\\_tower}; (b) \\texttt{FFBlock.eqv\\_tower}, with\"", "note": "Lemma B (lemB env, line 289). (a) eq_tower; (b) eqv_tower with eqv_towerSet; tower is the definition of the towers."}
+ ]}

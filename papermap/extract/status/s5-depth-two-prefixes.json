@@ -1,0 +1,9 @@
+{"paper": "s5-depth-two-prefixes",
+ "scope": "The paper has one theorem and says it is proved in Lean 4 (lean-ski version 1.10.0, module D2) using only propext and Quot.sound, with the finite computation over the 373-element table checked by the Lean kernel. The abstract adds that the mechanization is for the prefix rules of the earlier paper it builds on; the comment header of the source maps the theorem and its parts to Lean names. Nothing is stated as not mechanized.",
+ "statements": [
+  {"label": "thm:main", "number": "2", "status": "mechanized",
+   "names": [{"name": "D2.d2_prefix", "role": "states"}, {"name": "D2.d2_slaw", "role": "states"}, {"name": "D2.d2_closed", "role": "states"}, {"name": "D2.d2_block", "role": "states"}],
+   "add": [], "missing": [],
+   "evidence": "lines 103-104: \"Theorem~\\ref{thm:main} is proved in \\texttt{lean-ski} version~1.10.0~\\citep{leanski}, module \\texttt{D2}\"; line 4 (source comment header, the paper's own note): \"thm:main ... D2.d2_prefix ;  table: D2.d2_slaw, d2_closed ;  quotient: D2.d2_block\"",
+   "note": "The names come from the comment header of the paper's source, not from its printed text. It gives d2_prefix for the theorem, d2_slaw and d2_closed for the table (the 373 elements are closed under the product and satisfy the S-law), and d2_block for the last sentence (the 38-element model is a quotient). The same header gives D2.pre_nf and D2.d2_nf for the relation to the earlier paper's prefix, which is a remark after the definition, not part of the theorem."}
+ ]}

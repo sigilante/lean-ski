@@ -1,0 +1,9 @@
+{"paper": "s42-cycle-times",
+ "checks": [
+  {"label": "thm:main", "name": "OrbitTimes.phi_powers", "verdict": "unattached", "to": "", "evidence": "line 194: \"$\\Phi(\\pw(c_{21},2))=(2,32,90)$ (\\lean{OrbitTimes.phi\\_powers}), as Theorem~\\ref{thm:main}(4)\" (a computed instance for c21 in unnumbered text after cor:pow, checked against thm:main(4); not a proof of either)"}
+ ],
+ "extra": [
+  {"label": "thm:main", "names": ["InverseTable.steps_coeff", "OrbitTimes.steps_qpoly", "OrbitTimes.times_quadratic_union", "InverseTable.C_eq", "InverseTable.B_eq", "InverseTable.A_eq", "InverseTable.phi_coeffs"], "missing": [], "evidence": "line 122-129: \"\\textup{(\\lean{InverseTable.steps\\_coeff}, \\lean{OrbitTimes.steps\\_qpoly})}\" (1); times_quadratic_union (2); C_eq, B_eq, A_eq (3); phi_coeffs (4)"},
+  {"label": "cor:pow", "names": ["OrbitTimes.pow_same_times", "InverseTable.pow_A", "InverseTable.pow_B", "InverseTable.pow_C_steps"], "missing": [], "evidence": "line 185-188: \"$\\pw(c,k)$ has the same cut times as $c$ (\\lean{OrbitTimes.pow\\_same\\_times}); ... (\\lean{InverseTable.pow\\_C\\_steps})\""}
+ ],
+ "new": []}

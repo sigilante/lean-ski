@@ -1,0 +1,14 @@
+{"paper": "s28-one-bit",
+ "checks": [
+  {"label": "prop:horizon", "name": "Launch.launch", "verdict": "unattached", "to": "", "evidence": "line 430: \"\\texttt{Ski/Horizon.lean} (branch \\texttt{pure-s-launch}, commit \\texttt{e5f1052})\" (the only occurrence of 'launch' is the branch name pure-s-launch, lines 12 and 430; no declaration is cited)"},
+  {"label": "prop:horizon", "name": "Horizon.horizon", "verdict": "attached", "to": "", "evidence": "line 355: \"The general statement is \\lean{Horizon.horizon} and \\lean{Horizon.horizon\\_total}.\""},
+  {"label": "prop:horizon", "name": "Horizon.horizon_total", "verdict": "attached", "to": "", "evidence": "line 355: \"The general statement is \\lean{Horizon.horizon} and \\lean{Horizon.horizon\\_total}.\""},
+  {"label": "prop:last", "name": "FifthArg.run_inv", "verdict": "attached", "to": "", "evidence": "line 392: \"Lean proves Proposition~\\ref{prop:last} when $w$ is an application, and when $w$ is one of $S$, $K$ and the variables\" (restricted cases only)"},
+  {"label": "prop:last", "name": "FifthArg.last_kept", "verdict": "attached", "to": "", "evidence": "line 392: \"(\\lean{FifthArg.run\\_inv}, \\lean{last\\_kept}, \\lean{first\\_ne}, \\lean{run\\_rest}); the other cases rest on the proof\" (restricted cases only)"},
+  {"label": "prop:last", "name": "FifthArg.first_ne", "verdict": "attached", "to": "", "evidence": "line 392: \"(\\lean{FifthArg.run\\_inv}, \\lean{last\\_kept}, \\lean{first\\_ne}, \\lean{run\\_rest}); the other cases rest on the proof\" (restricted cases only)"},
+  {"label": "prop:last", "name": "FifthArg.run_rest", "verdict": "attached", "to": "", "evidence": "line 392: \"(\\lean{FifthArg.run\\_inv}, \\lean{last\\_kept}, \\lean{first\\_ne}, \\lean{run\\_rest}); the other cases rest on the proof\" (restricted cases only)"}
+ ],
+ "extra": [
+  {"label": "prop:horizon", "names": ["WriteOnlyMono.hnf_head"], "missing": [], "evidence": "line 355: \"If $a$, $b$ and the $r_i$ are distinct variables and $m\\ge1$, it is, up to renaming the variables, \\lean{WriteOnlyMono.hnf\\_head}\" (special case)"}
+ ],
+ "new": []}

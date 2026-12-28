@@ -1,0 +1,22 @@
+{"paper": "s22-opaque",
+ "checks": [
+  {"label": "thm:opaque", "name": "Opaque.opaque_lemma", "verdict": "attached", "to": "", "evidence": "line 460: \"mechanizes Theorem~\\ref{thm:opaque} (\\lean{Opaque.opaque\\_lemma};\""},
+  {"label": "thm:opaque", "name": "Opaque.fire_frame", "verdict": "attached", "to": "", "evidence": "line 461: \"frame form \\lean{Opaque.fire\\_frame}), Corollary~\\ref{cor:nerode}(a) (\\lean{Opaque.nerode})\""},
+  {"label": "cor:nerode", "name": "Opaque.nerode", "verdict": "attached", "to": "", "evidence": "line 461: \"Corollary~\\ref{cor:nerode}(a) (\\lean{Opaque.nerode})\" (part (a) only; part (b) is by hand, line 473)"},
+  {"label": "cor:nerode", "name": "Opaque.eternal_of_no_hnf", "verdict": "unattached", "to": "", "evidence": "line 461-462: \"fact (F3) (\\lean{Opaque.eternal\\_of\\_no\\_hnf})\" (F3 is an item of the unnumbered list of facts, line 135)"},
+  {"label": "cor:nerode", "name": "Opaque.fireM_append", "verdict": "unattached", "to": "", "evidence": "line 462: \"fact (F1) in the form used (\\lean{Opaque.fireM\\_append})\" (F1 is an unnumbered list item, line 129)"},
+  {"label": "cor:nerode", "name": "Opaque.cstep_fill", "verdict": "elsewhere", "to": "thm:opaque", "evidence": "line 462-463: \"the lockstep (\\lean{Opaque.cstep\\_fill}, \\lean{Opaque.crun\\_fill})\"; the lockstep is the first step of the proof of thm:opaque (line 182 \"\\emph{Lockstep.}\")"},
+  {"label": "cor:nerode", "name": "Opaque.crun_fill", "verdict": "elsewhere", "to": "thm:opaque", "evidence": "line 462-463: \"the lockstep (\\lean{Opaque.cstep\\_fill}, \\lean{Opaque.crun\\_fill})\"; the lockstep is the first step of the proof of thm:opaque (line 182 \"\\emph{Lockstep.}\")"},
+  {"label": "cor:nerode", "name": "Opaque.sub_hasHnf", "verdict": "unattached", "to": "", "evidence": "line 463: \"fact (F4) (\\lean{Opaque.sub\\_hasHnf},\" (F4 is an unnumbered list item, line 137)"},
+  {"label": "cor:nerode", "name": "Opaque.fill_ne", "verdict": "unattached", "to": "", "evidence": "line 463-464: \"fact (F4) (\\lean{Opaque.sub\\_hasHnf}, \\lean{Opaque.fill\\_ne})\" (F4 is an unnumbered list item, line 137)"},
+  {"label": "cor:nerode", "name": "Opaque.exists_pure_no_hnf", "verdict": "elsewhere", "to": "rem:nonvac", "evidence": "line 464-465: \"the term without hnf of Remark~\\ref{rem:nonvac} (\\lean{Opaque.exists\\_pure\\_no\\_hnf})\" (the remark is numbered)"},
+  {"label": "cor:nerode", "name": "Opaque.fire_F_iff", "verdict": "unattached", "to": "", "evidence": "line 465-466: \"and the agreement of $\\Fire_F$ with S20's firing (\\lean{Opaque.fire\\_F\\_iff})\""},
+  {"label": "lem:T", "name": "FireSkip.skip_silent_eternal", "verdict": "attached", "to": "", "evidence": "line 468: \"Lemma~\\ref{lem:T} uses two theorems of S20: \\lean{FireSkip.skip\\_silent\\_eternal} (the run of\" (eternity behind (i), case M=F of (ii))"},
+  {"label": "lem:T", "name": "FireSkip.skip_deposit", "verdict": "attached", "to": "", "evidence": "line 469-470: \"\\lean{FireSkip.skip\\_deposit} (the first nine steps of (iii))\""}
+ ],
+ "extra": [
+  {"label": "rem:nonvac", "names": ["Opaque.exists_pure_no_hnf"], "missing": [], "evidence": "line 464-465: \"the term without hnf of Remark~\\ref{rem:nonvac} (\\lean{Opaque.exists\\_pure\\_no\\_hnf})\""},
+  {"label": "rem:nonvac", "names": ["Lock1Tables.Ufam"], "missing": [], "evidence": "line 217-218: \"Lean exhibits $U_0\\,U_0$ ... (the term \\lean{Lock1Tables.Ufam 0} of~\\citep{leanski})\" (a definition, the term used, not a theorem)"},
+  {"label": "thm:opaque", "names": ["Opaque.cstep_fill", "Opaque.crun_fill"], "missing": [], "evidence": "line 462-463: \"the lockstep (\\lean{Opaque.cstep\\_fill}, \\lean{Opaque.crun\\_fill})\"; a named step of the proof of thm:opaque, listed by the paper as its own item"}
+ ],
+ "new": []}

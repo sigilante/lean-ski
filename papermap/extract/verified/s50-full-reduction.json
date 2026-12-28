@@ -1,0 +1,15 @@
+{"paper": "s50-full-reduction",
+ "checks": [
+  {"label": "lem:bridge", "name": "TwoStoreObstruction.hd_no_2arg_pureS_B", "verdict": "unattached", "to": "", "evidence": "line 232-233: \"Composing with Lemma~\\ref{lem:bridge} gives the head-reduction corollaries \\lean{hd\\_no\\_2arg\\_pureS\\_B} and \\lean{hd\\_no\\_cross\\_store\\_hl}.\" (unnumbered corollaries, after thm:G2-G4)"},
+  {"label": "lem:bridge", "name": "TwoStoreObstruction.hd_no_cross_store_hl", "verdict": "unattached", "to": "", "evidence": "line 232-233: \"Composing with Lemma~\\ref{lem:bridge} gives the head-reduction corollaries \\lean{hd\\_no\\_2arg\\_pureS\\_B} and \\lean{hd\\_no\\_cross\\_store\\_hl}.\" (unnumbered corollaries)"},
+  {"label": "thm:rightk", "name": "ChurchObstruction.no_fullS_to_K", "verdict": "unattached", "to": "", "evidence": "line 264-265: \"using that \\emph{one} contraction never produces the bare atom $K$, the bare atom $I$, or $K\\,I$ (\\lean{no\\_fullS\\_to\\_K}, ...\" (unnumbered prose of Section towers)"},
+  {"label": "thm:rightk", "name": "ChurchObstruction.no_fullS_to_I", "verdict": "unattached", "to": "", "evidence": "line 265: \"bare atom $K$, the bare atom $I$, or $K\\,I$ (\\lean{no\\_fullS\\_to\\_K}, \\lean{no\\_fullS\\_to\\_I},\" (unnumbered prose)"},
+  {"label": "thm:rightk", "name": "ChurchObstruction.no_fullS_to_KI", "verdict": "unattached", "to": "", "evidence": "line 266: \"\\lean{no\\_fullS\\_to\\_KI}, each stated for a single $\\fto$ step and lifted to $\\ftos$ by the induction).\" (unnumbered prose)"},
+  {"label": "prop:sharp", "name": "ParityStack.Hd", "verdict": "unattached", "to": "", "evidence": "line 118-119: \"We write $t \\run{n} u$ for a head run of $n$ steps (\\lean{ParityStack.Hd}), used only in the witnesses of\" (definition of the notation)"}
+ ],
+ "extra": [
+  {"label": "lem:bridge", "names": ["TwoStoreObstruction.fullS_of_step?", "TwoStoreObstruction.fullSStar_of_hd"], "missing": [], "evidence": "line 140: \"\\textup{(\\lean{fullS\\_of\\_step?}, \\lean{fullSStar\\_of\\_hd}.)}\""},
+  {"label": "thm:rightk", "names": ["TwoStoreObstruction.rightK_P_K_I", "TwoStoreObstruction.rightK_P_g_K_I", "TwoStoreObstruction.hasK_fullS", "TwoStoreObstruction.no_fullS_of_pureI", "TwoStoreObstruction.rightK_fullS", "TwoStoreObstruction.rightK_fullSStar", "TwoStoreObstruction.rightK_subterm"], "missing": [], "evidence": "line 165-166: \"\\textup{(\\lean{rightK\\_P\\_K\\_I}, \\lean{rightK\\_P\\_g\\_K\\_I}, \\lean{hasK\\_fullS}, \\lean{no\\_fullS\\_of\\_pureI}, \\lean{rightK\\_fullS}, ...\""},
+  {"label": "prop:sharp", "names": ["TwoStoreObstruction.rightK_contaminated_witness"], "missing": [], "evidence": "line 250: \"\\textup{(\\lean{rightK\\_contaminated\\_witness}.)}\""}
+ ],
+ "new": []}

@@ -1,0 +1,55 @@
+{
+  "paper": "s2-productive-terms",
+  "statements": [
+    {
+      "label": "thm:s1",
+      "number": "2",
+      "status": "silent",
+      "decls": [],
+      "missing": [],
+      "evidence": "",
+      "note": "Cited from S1; no declaration named for it. Line 393 says all results except the Bohm-tree reading of P_k are proved in lean-ski 1.5.0, without a name for this one. My guess only: HnfSound.sound_head / HnfSound.sound (header line 4 lists sound_head under 'head reduction, hnf of t', not under thm:s1)."
+    },
+    {
+      "label": "prop:reduce",
+      "number": "10",
+      "status": "linked",
+      "decls": [
+        "HnfQ5.MinimalPairs",
+        "HnfQ5.hard_of_A",
+        "HnfQ5.q5_of_A"
+      ],
+      "missing": [],
+      "evidence": "line 14: \"%%   (A), prop:reduce ................... HnfQ5.MinimalPairs, hard_of_A, q5_of_A\"",
+      "note": "MinimalPairs is the hypothesis (A) as a Prop; hard_of_A is the proposition; q5_of_A the conditional main theorem."
+    },
+    {
+      "label": "lem:laws",
+      "number": "11",
+      "status": "linked",
+      "decls": [
+        "HnfCertLaws.chain_factor",
+        "HnfCertLaws.L0",
+        "HnfCertLaws.L1",
+        "HnfCertLaws.LA"
+      ],
+      "missing": [],
+      "evidence": "line 15: \"%%   lem:laws F-prime, L0, L1, LA ............ HnfCertLaws.chain_factor, L0, L1, LA\" (F-prime is written F with an apostrophe)",
+      "note": "Header writes F-prime for the item (F) of the paper = chain_factor. L0, L1, LA were not in the batch list but exist in the snapshot (HnfCertLaws.lean lines 73, 101, 104)."
+    },
+    {
+      "label": "lem:cert",
+      "number": "12",
+      "status": "linked",
+      "decls": [
+        "HnfCert.claims_sound",
+        "HnfCert.run_sound",
+        "HnfCert.split_sound"
+      ],
+      "missing": [],
+      "evidence": "line 20: \"%%   lem:cert (soundness) ............... HnfCert.claims_sound, run_sound, split_sound\"",
+      "note": "Body agrees, lines 397-398: the soundness of the checker is HnfCert.claims_sound. run_sound is in HnfCertRunSound2.lean (namespace HnfCert), not in the batch list. The bare name soundness in the batch list is the lemma title, not a declaration."
+    }
+  ],
+  "paper_level": "Header comment (lines 3-25) is a paper-to-Lean map for lean-ski v1.5.0, all in the #audit_clean gate. Mechanization section (line 393): all results except the reading of P_k through Bohm trees (Section prelims) are proved in lean-ski 1.5.0; thm:main is HnfCert.q5; certificate run checked by kernel decide in 642 generated modules."
+}

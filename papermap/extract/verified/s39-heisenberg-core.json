@@ -1,0 +1,20 @@
+{"paper": "s39-heisenberg-core",
+ "checks": [
+  {"label": "lem:H", "name": "OrbitHeis.cnt_seg", "verdict": "elsewhere", "to": "thm:meaning", "evidence": "line 185-187: \"By Lemma~\\ref{lem:H}(2) and induction on the number of rounds ... take its $\\len$ in head steps (\\lean{cnt\\_seg}, \\lean{lenK\\_seg})\" (proof of thm:meaning)"},
+  {"label": "lem:H", "name": "OrbitHeis.lenK_seg", "verdict": "elsewhere", "to": "thm:meaning", "evidence": "line 187: \"$\\len$ in head steps (\\lean{cnt\\_seg}, \\lean{lenK\\_seg}). For $k=L$ and $i=0$ that product is\" (proof of thm:meaning)"},
+  {"label": "def:phi", "name": "OrbitHeis.Phi_seg", "verdict": "elsewhere", "to": "thm:meaning", "evidence": "line 187-188: \"For $k=L$ and $i=0$ that product is $\\Phi(c)$ (\\lean{Phi\\_seg}).\" (proof of thm:meaning; cited again in the proof of prop:pol, line 258, 'by Definition def:phi')"},
+  {"label": "def:phi", "name": "OrbitHeis.drift_phi", "verdict": "elsewhere", "to": "thm:meaning", "evidence": "line 177: \"If every phase of $c$ passes and $\\Phi(c)=(x,y,z)$, then $\\drift(c)=x$ \\textup{(\\lean{drift\\_phi})}\" (statement of thm:meaning; reused in proof of prop:pol, line 259)"},
+  {"label": "thm:meaning", "name": "OrbitAlg.cycLen_pow", "verdict": "elsewhere", "to": "cor:pow", "evidence": "line 201: \"for $k\\ge1$ the $k$ cycles are one cycle of $\\pw(c,k)$ (\\lean{OrbitAlg.cycLen\\_pow},\" (proof of cor:pow)"},
+  {"label": "thm:meaning", "name": "OrbitPrim.lenK_cycSum", "verdict": "elsewhere", "to": "cor:pow", "evidence": "line 202: \"\\lean{OrbitPrim.lenK\\_cycSum}), every phase of which passes (\\lean{OrbitAlg.phaseOk\\_pow}), so\" (proof of cor:pow)"},
+  {"label": "thm:meaning", "name": "OrbitAlg.phaseOk_pow", "verdict": "elsewhere", "to": "cor:pow", "evidence": "line 202: \"\\lean{OrbitPrim.lenK\\_cycSum}), every phase of which passes (\\lean{OrbitAlg.phaseOk\\_pow}), so\" (proof of cor:pow)"},
+  {"label": "cor:pow", "name": "OrbitHeis.hd_det", "verdict": "elsewhere", "to": "prop:det", "evidence": "line 285: \"(1) Head reduction is deterministic (\\lean{hd\\_det}), and a passing certificate places the run at\" (proof of prop:det, part 1)"},
+  {"label": "cor:pow", "name": "MultiCert.run", "verdict": "elsewhere", "to": "prop:det", "evidence": "line 286: \"its round state after each of its step counts (\\lean{MultiCert.run}). (2) Compare\" (proof of prop:det, part 1; also cited in unnumbered text at line 242)"}
+ ],
+ "extra": [
+  {"label": "thm:meaning", "names": ["OrbitHeis.cycLen_phi", "OrbitHeis.phaseLen_phi", "OrbitHeis.nxt_phi"], "missing": [], "evidence": "line 178: \"takes $z+yn$ head steps \\textup{(\\lean{cycLen\\_phi})}\"; proof lines 183-185: \"(\\lean{phaseLen\\_phi})\", \"(\\lean{nxt\\_phi})\""},
+  {"label": "cor:pow", "names": ["OrbitHeis.cycSum_closed", "OrbitHeis.ret_closed"], "missing": [], "evidence": "line 194-196: \"head steps \\textup{(\\lean{cycSum\\_closed})}, and ... $\\mathit{tr}$ the transient length \\textup{(\\lean{ret\\_closed})}\""},
+  {"label": "prop:det", "names": ["OrbitHeis.run_det", "OrbitHeis.run_invariants"], "missing": [], "evidence": "line 277-280: \"their round states at those points are the same term \\textup{(\\lean{OrbitHeis.run\\_det})} ... \\textup{(\\lean{run\\_invariants})}\""},
+  {"label": "lem:H", "names": ["OrbitHeis.Heis.mul_assoc", "OrbitHeis.Heis.one_mul", "OrbitHeis.Heis.mul_one", "OrbitHeis.Heis.len_mul", "OrbitHeis.Heis.eq_of_len", "OrbitHeis.Heis.pow_formula", "OrbitHeis.Heis.pow_add_z", "OrbitHeis.Heis.mul_comm_iff"], "missing": [], "evidence": "line 132-138: \"\\textup{(\\lean{Heis.mul\\_assoc}, \\lean{Heis.one\\_mul}, \\lean{Heis.mul\\_one})} ... \\textup{(\\lean{Heis.mul\\_comm\\_iff})}\" (statement of lem:H)"},
+  {"label": "def:phi", "names": ["OrbitHeis.gPhi", "OrbitHeis.wPhi", "OrbitHeis.Phi"], "missing": [], "evidence": "line 157-159: \"(\\lean{gPhi}) ... the product along the word (\\lean{wPhi}), and $\\Phi(c)$ is $\\Phi$ of the closed word of $c$ (\\lean{Phi})\""}
+ ],
+ "new": []}

@@ -1,0 +1,268 @@
+{
+  "paper": "s2-productive-terms",
+  "scope": "The paper says all its results are proved in lean-ski 1.5.0 and listed in the axiom gate, with productivity stated as membership in every P_k (the Böhm tree is defined to every depth). The one thing it says is not mechanized is the reading of P_k through Böhm trees in Section 2, which is a short argument on paper. A map in the source file's header comments names the declaration for each statement.",
+  "statements": [
+    {
+      "label": "thm:main",
+      "number": "1",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfCert.q5",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 394-396: \"the statement of Theorem~\\ref{thm:main} is \\lean{HnfCert.q5}: for a closed pure-$S$ term $t$, $(\\forall k,\\ t\\in P_k)\\iff c(t)\\ne37$\"; header comment line 23",
+      "note": "The Lean statement is the equivalence between lying in every P_k and having a class other than 37. The identification of this with the Böhm-tree definition of productivity is on paper only, and the conclusions about regularity and decidability are drawn in the paper from the equivalence."
+    },
+    {
+      "label": "thm:s1",
+      "number": "2",
+      "status": "mechanized",
+      "names": [],
+      "add": [
+        {
+          "name": "HnfSound.sound_head",
+          "role": "supports"
+        }
+      ],
+      "missing": [],
+      "evidence": "line 393: \"All results except the reading of $P_k$ through B\\\"ohm trees ... are proved\"; line 136: \"\\begin{theorem}[\\citep{s1}]\\label{thm:s1}\"; header comment line 4: \"head reduction ->h*, hnf of t ...... HnfSound.HeadChain, sound_head, headChain_uniq\"; read the abstract, the introduction, the header map and the Mechanization section (lines 392-404)",
+      "note": "Quoted from the companion paper S1. The scope sentence of this paper covers all its results, and the paper names no declaration as this theorem; the source header lists HnfSound.sound_head, which gives one direction, under head reduction."
+    },
+    {
+      "label": "lem:table",
+      "number": "4",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfProd.reachPairs",
+          "role": "supports"
+        }
+      ],
+      "add": [
+        {
+          "name": "HnfProd.slaw",
+          "role": "states"
+        },
+        {
+          "name": "HnfProd.absorbL",
+          "role": "states"
+        },
+        {
+          "name": "HnfProd.absorbR",
+          "role": "states"
+        },
+        {
+          "name": "HnfProd.pair_mem",
+          "role": "states"
+        },
+        {
+          "name": "HnfProd.b1",
+          "role": "states"
+        },
+        {
+          "name": "HnfProd.slawB_eq",
+          "role": "supports"
+        },
+        {
+          "name": "HnfProd.absorbB_eq",
+          "role": "supports"
+        },
+        {
+          "name": "HnfProd.startB_eq",
+          "role": "supports"
+        },
+        {
+          "name": "HnfProd.pairsClosedB_eq",
+          "role": "supports"
+        },
+        {
+          "name": "HnfProd.reachBitsB_eq",
+          "role": "supports"
+        },
+        {
+          "name": "HnfProd.b1B_eq",
+          "role": "supports"
+        }
+      ],
+      "missing": [],
+      "evidence": "header comment lines 7-8: \"lem:table (i)-(iv) ... HnfProd.slaw (slawB_eq), absorbL/absorbR (absorbB_eq), pair_mem (startB_eq, pairsClosedB_eq, reachBitsB_eq), b1 (b1B_eq)\"; lines 400-401: \"The finite facts of Lemma~\\ref{lem:table} ... are checked the same way\"",
+      "note": "The four clauses are slaw (i), absorbL and absorbR (ii), pair_mem (iii) and b1 (iv); the names in parentheses are the kernel-checked finite computations behind them. HnfProd.reachPairs is the definition of the set of 115 product states that clause (iii) is about, not a theorem."
+    },
+    {
+      "label": "lem:invc",
+      "number": "5",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfProd.wsteps_cls",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header comment line 9: \"lem:invc ........................... HnfProd.wsteps_cls\"",
+      "note": ""
+    },
+    {
+      "label": "prop:easy",
+      "number": "6",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfProd.easy",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header comment line 10: \"prop:easy .......................... HnfProd.easy\"",
+      "note": ""
+    },
+    {
+      "label": "lem:b0",
+      "number": "7",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfB0.B0",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header comment line 11: \"lem:b0 ............................. HnfB0.B0\"",
+      "note": ""
+    },
+    {
+      "label": "lem:ci",
+      "number": "8",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfQ5.pk_wsteps",
+          "role": "states"
+        },
+        {
+          "name": "HnfQ5.items_join",
+          "role": "supports"
+        }
+      ],
+      "add": [
+        {
+          "name": "HnfQ5.transport",
+          "role": "supports"
+        }
+      ],
+      "missing": [],
+      "evidence": "header comment line 12: \"lem:ci ............................. HnfQ5.pk_wsteps (items_join, transport)\"",
+      "note": "The paper gives pk_wsteps as the lemma and names items_join and transport in parentheses as the steps behind it."
+    },
+    {
+      "label": "lem:sub",
+      "number": "9",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfQ5.prod_sub",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header comment line 13: \"lem:sub ............................ HnfQ5.prod_sub\"",
+      "note": ""
+    },
+    {
+      "label": "prop:reduce",
+      "number": "10",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfQ5.MinimalPairs",
+          "role": "supports"
+        },
+        {
+          "name": "HnfQ5.hard_of_A",
+          "role": "states"
+        },
+        {
+          "name": "HnfQ5.q5_of_A",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header comment line 14: \"(A), prop:reduce ................... HnfQ5.MinimalPairs, hard_of_A, q5_of_A\"",
+      "note": "The paper lists the three names together for hypothesis (A) and this proposition. In the Lean source, MinimalPairs is the definition of hypothesis (A), hard_of_A is the proposition (given (A), a rejected term is not productive), and q5_of_A is the main equivalence derived from (A)."
+    },
+    {
+      "label": "lem:laws",
+      "number": "11",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfCertLaws.chain_factor",
+          "role": "states"
+        },
+        {
+          "name": "HnfCertLaws.L0",
+          "role": "states"
+        },
+        {
+          "name": "HnfCertLaws.L1",
+          "role": "states"
+        },
+        {
+          "name": "HnfCertLaws.LA",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header comment line 15: \"lem:laws F', L0, L1, LA ............ HnfCertLaws.chain_factor, L0, L1, LA\"",
+      "note": "One declaration per clause: chain_factor is clause (F), which the header comment writes as F'."
+    },
+    {
+      "label": "lem:cert",
+      "number": "12",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfCert.claims_sound",
+          "role": "states"
+        },
+        {
+          "name": "HnfCert.run_sound",
+          "role": "supports"
+        },
+        {
+          "name": "HnfCert.split_sound",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "lines 397-398: \"The checker ... is the Lean function \\lean{HnfCert.checkClaim}; its soundness is \\lean{HnfCert.claims\\_sound}\"; header comment line 20: \"lem:cert (soundness) ............... HnfCert.claims_sound, run_sound, split_sound\"",
+      "note": "The paper's text names claims_sound as the soundness statement; the header comment lists run_sound and split_sound with it, the soundness of the two kinds of claim."
+    },
+    {
+      "label": "prop:A",
+      "number": "13",
+      "status": "mechanized",
+      "names": [
+        {
+          "name": "HnfCert.minimalPairs",
+          "role": "states"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "header comment line 22: \"prop:A ............................. HnfCert.minimalPairs (HnfCertFinal.lean)\"",
+      "note": ""
+    }
+  ]
+}

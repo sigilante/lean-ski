@@ -1,0 +1,25 @@
+{"paper": "s9-consumption",
+ "checks": [
+  {"label": "lem:frames", "name": "Steps.left", "verdict": "attached", "to": "", "evidence": "line 322-323: \"(Lemma~\\ref{lem:frames}(c) is \\texttt{Steps.left} in \\texttt{Ski/Basic.lean})\" (clause (c) only)"},
+  {"label": "lem:ss", "name": "Ncfp.hnf2_conv", "verdict": "unattached", "to": "", "evidence": "line 325-326: \"(A) is \\texttt{Ncfp.hnf2\\_conv} in \\texttt{Ski/NcfpTheta.lean} and \\texttt{Ncfp.lemma\\_T} in \\texttt{Ski/Ncfp.lean}\" ((A) is an imported result in an unnumbered list, line 120)"},
+  {"label": "lem:ss", "name": "Ncfp.lemma_T", "verdict": "unattached", "to": "", "evidence": "line 325-326: \"(A) is \\texttt{Ncfp.hnf2\\_conv} in \\texttt{Ski/NcfpTheta.lean} and \\texttt{Ncfp.lemma\\_T} in \\texttt{Ski/Ncfp.lean}\" ((A) is an unnumbered list item, line 120)"},
+  {"label": "lem:ss", "name": "Conv.reach_frame", "verdict": "unattached", "to": "", "evidence": "line 326-327: \"(B) is \\texttt{Conv.reach\\_frame} in \\texttt{Ski/Conv.lean}\" ((B) is an unnumbered list item, line 124)"},
+  {"label": "lem:ss", "name": "HeadRec.no_ground_loop", "verdict": "unattached", "to": "", "evidence": "line 327-328: \"(C) is \\texttt{HeadRec.no\\_ground\\_loop} in \\texttt{Ski/HeadRec.lean}.\" ((C) is an unnumbered list item, line 126)"},
+  {"label": "lem:ss", "name": "Ncfp.fold_conv", "verdict": "unattached", "to": "", "evidence": "line 328: \"(M1) is \\texttt{Ncfp.fold\\_conv}; (M2) is \\texttt{Conv.stable\\_iff}, stated\" ((M1) is an unnumbered list item, line 232)"},
+  {"label": "lem:ss", "name": "Conv.stable_iff", "verdict": "unattached", "to": "", "evidence": "line 328: \"(M2) is \\texttt{Conv.stable\\_iff}, stated\" ((M2) is an unnumbered list item, line 233)"},
+  {"label": "lem:ss", "name": "Phi.hasHnf_iff_head", "verdict": "unattached", "to": "", "evidence": "line 329: \"for reduction to an hnf, with \\texttt{Phi.hasHnf\\_iff\\_head} for the head run;\" (part of (M2); also line 340, a library identification)"},
+  {"label": "lem:ss", "name": "HnfSound.absorb", "verdict": "unattached", "to": "", "evidence": "line 329-330: \"(M3) is \\texttt{HnfSound.absorb}, \\texttt{Ncfp.}$\\beta$\\texttt{\\_ne\\_zero} and\" ((M3) is an unnumbered list item, line 235)"},
+  {"label": "lem:ss", "name": "Ncfp.fold_eq_zero", "verdict": "unattached", "to": "", "evidence": "line 330-331: \"\\texttt{Ncfp.}$\\beta$\\texttt{\\_ne\\_zero} and \\texttt{Ncfp.fold\\_eq\\_zero}.\" ((M3) is an unnumbered list item, line 235)"},
+  {"label": "lem:ss", "name": "Ncfp.right_combs", "verdict": "elsewhere", "to": "thm:main", "evidence": "line 335-336: \"Lean proves Theorem~\\ref{thm:main} not by Lemma~\\ref{lem:ss} but by \\texttt{Ncfp.right\\_combs}, a theorem on\""},
+  {"label": "thm:teeth", "name": "Ncfp.cor_B1", "verdict": "elsewhere", "to": "thm:left", "evidence": "line 320-321: \"holds Theorem~\\ref{thm:left} (\\texttt{Ncfp.cor\\_B1'}; \\texttt{Ncfp.cor\\_B1} takes $\\bl(p)=\\bot$)\""},
+  {"label": "thm:teeth", "name": "Ncfp.bmove", "verdict": "elsewhere", "to": "lem:moves", "evidence": "line 333-335: \"Of Lemma~\\ref{lem:moves}, Lean states the first case (\\texttt{Ncfp.lemma\\_A}) and, of the second, only the size bounds that the proof of Theorem~\\ref{thm:teeth} uses (\\texttt{Ncfp.bmove})\""}
+ ],
+ "extra": [
+  {"label": "thm:main", "names": ["Ncfp.thm_NC_hnf", "Ncfp.right_combs"], "missing": [], "evidence": "line 318: \"holds Theorem~\\ref{thm:main} (\\texttt{Ncfp.thm\\_NC\\_hnf}),\"; line 335-336: \"Lean proves Theorem~\\ref{thm:main} not by Lemma~\\ref{lem:ss} but by \\texttt{Ncfp.right\\_combs}\""},
+  {"label": "cor:all", "names": ["Ncfp.ncfp_left_comb"], "missing": [], "evidence": "line 319: \"Corollary~\\ref{cor:all} (\\texttt{Ncfp.ncfp\\_left\\_comb}) and Lemmas~\\ref{lem:table}\""},
+  {"label": "thm:left", "names": ["Ncfp.cor_B1'", "Ncfp.cor_B1"], "missing": [], "evidence": "line 320-321: \"holds Theorem~\\ref{thm:left} (\\texttt{Ncfp.cor\\_B1'}; \\texttt{Ncfp.cor\\_B1} takes $\\bl(p)=\\bot$)\""},
+  {"label": "thm:teeth", "names": ["Ncfp.teeth_unbounded_seq"], "missing": [], "evidence": "line 321: \"Theorem~\\ref{thm:teeth} (\\texttt{Ncfp.teeth\\_unbounded\\_seq}) and\""},
+  {"label": "lem:ss", "names": ["Ncfp.lemma_SS_sz", "Ncfp.ss_bound"], "missing": [], "evidence": "line 323-325: \"holds the first sentence of Lemma~\\ref{lem:ss} (\\texttt{Ncfp.lemma\\_SS\\_sz}); its second follows from \\texttt{Ncfp.ss\\_bound} in \\texttt{Ski/Ncfp.lean}\""},
+  {"label": "lem:moves", "names": ["Ncfp.lemma_A", "Ncfp.bmove"], "missing": [], "evidence": "line 333-335: \"Of Lemma~\\ref{lem:moves}, Lean states the first case (\\texttt{Ncfp.lemma\\_A}) and, of the second, only the size bounds ... (\\texttt{Ncfp.bmove})\" (partial: the paper says Lean does not state the lemma in full)"}
+ ],
+ "new": []}

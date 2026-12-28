@@ -1,0 +1,10 @@
+{"paper": "s19-no-composition",
+ "checks": [
+  {"label": "thm:W", "name": "Routing.mono", "verdict": "elsewhere", "to": "lem:mono", "evidence": "line 221: \"Lean: \\lean{Routing.mono}, under the stronger hypothesis that every node of $e$ satisfies\" (placed after the proof of lem:mono; cf. line 480)"},
+  {"label": "thm:W", "name": "Routing.Good", "verdict": "attached", "to": "", "evidence": "line 481-482: \"Theorem~\\ref{thm:W} is mechanized as the node invariant \\lean{Routing.Good}\" (a definition: the invariant; also line 197-198)"},
+  {"label": "thm:W", "name": "Routing.good_reach", "verdict": "attached", "to": "", "evidence": "line 198: \"\\lean{Routing.Good}, which \\lean{Routing.good\\_reach} establishes at every node of every reduct\" (also line 483)"},
+  {"label": "thm:W", "name": "Routing.theorem_W", "verdict": "attached", "to": "", "evidence": "line 196: \"Lean: \\lean{Routing.theorem\\_W} (clause \\cl{W}) and \\lean{Routing.nob} (clause \\cl{N}).\""},
+  {"label": "thm:W", "name": "Routing.nob", "verdict": "attached", "to": "", "evidence": "line 196: \"Lean: \\lean{Routing.theorem\\_W} (clause \\cl{W}) and \\lean{Routing.nob} (clause \\cl{N}).\""}
+ ],
+ "extra": [],
+ "new": []}

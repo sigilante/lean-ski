@@ -1,0 +1,133 @@
+{
+  "paper": "s30-two-store-loop",
+  "scope": "The paper says its one theorem is proved in Lean, in the module ReusedLoop of lean-ski (branch pure-s-launch, commit 3fa9f03), and names the declarations for each of its three parts; it adds that part (1) is proved for a Lean class of pairs that has the first property of the paper's definition of a pair only for the terms the loop needs. For the lemmas the paper refers to the README beside it, which lists the Lean declarations for each lemma and repeats that limit on the class of pairs. A Python script that shares no code with Lean checks the rules of the table and the theorem for small values; one paragraph (two round programs in turn) is said to be proved only in Lean, in the module TwoStateLoop.",
+  "statements": [
+    {
+      "label": "thm:main",
+      "number": "1",
+      "status": "partial",
+      "names": [
+        {
+          "name": "ReusedLoop.called_lit",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.loop",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.loop_calls",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.cl_closed",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.start_closed",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.calls_all",
+          "role": "supports"
+        }
+      ],
+      "add": [],
+      "missing": [],
+      "evidence": "line 238: \"Part~(1) is \\lean{called\\_lit}; it is proved in Lean for the class \\lean{Lp}, which has the first property of Definition~\\ref{def:pair} only for the terms the loop needs\"; README line 27: \"Theorem 1 (1); (2); (3) | `ReusedLoop.called_lit`; `loop`, `loop_calls` (and `calls_all` for an inert D); `cl_closed`, `start_closed`\"",
+      "note": "The paper says the theorem is proved in Lean: part (1) is called_lit, part (2) is loop and loop_calls, part (3) is cl_closed and start_closed. Part (1) is stated in Lean for a class of pairs that has the first property of Definition 3 only for the terms the loop needs, so the Lean form of part (1) differs from the printed one. calls_all is a further fact, not part of the theorem: for an inert constant in place of D, the loop program is not called again afterwards."
+    },
+    {
+      "label": "lem:visit",
+      "number": "2",
+      "status": "partial",
+      "names": [],
+      "add": [
+        {
+          "name": "SameCopy.base_rule",
+          "role": "states"
+        },
+        {
+          "name": "FirstReader.at_letter",
+          "role": "states"
+        },
+        {
+          "name": "MuPair.nu_mus",
+          "role": "supports"
+        }
+      ],
+      "missing": [],
+      "evidence": "line 238: \"The \\texttt{README} file lists the Lean names of all parts and lemmas.\"; README line 22: \"| Lemma 2 | `SameCopy.base_rule`; `MuPair.nu_mus` with `FirstReader.at_letter` |\"",
+      "note": "Marked in part because the Lean form is narrower than the printed statement in the way this note describes. The README beside the paper gives these declarations for the lemma. The roles were told apart by reading the Lean statements: base_rule is the first claim (the visit to the base), at_letter is the second claim (the visit to a letter) for any store that satisfies a counting hypothesis, and nu_mus proves that hypothesis for a store of n letters, which gives the 62+52n steps. In the second claim Lean gives the term nu as S S u for some u, without the form of u that the lemma prints."
+    },
+    {
+      "label": "lem:pair",
+      "number": "4",
+      "status": "partial",
+      "names": [],
+      "add": [
+        {
+          "name": "ReusedLoop.Lp.first",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.Lp.second",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.Lp.go",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.again",
+          "role": "supports"
+        },
+        {
+          "name": "ReusedLoop.Lp",
+          "role": "supports"
+        }
+      ],
+      "missing": [],
+      "evidence": "README line 23: \"| Definition 3; Lemma 4 | `ReusedLoop.Lp` (an inductive class); `Lp.go`, `Lp.first`, `Lp.second`, `again`. The first property of Definition 3 is in Lean only for the terms the loop needs |\"",
+      "note": "In Lean the pairs are the inductive class Lp, whose two rules build the pair of depth 0 of part (1) and the new pair of part (2). Lp.second proves the second property of a pair for every member of the class, with the printed number of steps; Lp.first and Lp.go prove the first property only for the visitors the loop sends, not for every term as Definition 3 asks. The roles were told apart by reading the Lean statements: again is the first 60 steps of the last run of part (2), the one that brings a visitor back from the reader to the old pair, and that run as a whole is not a separate declaration."
+    },
+    {
+      "label": "lem:round",
+      "number": "6",
+      "status": "partial",
+      "names": [],
+      "add": [
+        {
+          "name": "ReusedLoop.round",
+          "role": "states"
+        }
+      ],
+      "missing": [],
+      "evidence": "README line 26: \"| Lemma 6; Lemma 7 | `ReusedLoop.round`; `finish`, `leave`, `deliver` |\"; README line 23: \"The first property of Definition 3 is in Lean only for the terms the loop needs\"",
+      "note": "The README beside the paper gives round as the lemma, with the same number of steps. Lean states it for the pairs of its inductive class Lp, the pairs the loop builds, and not for every pair in the sense of Definition 3; the README says that this class has the first property of the definition only for the terms the loop needs."
+    },
+    {
+      "label": "lem:end",
+      "number": "7",
+      "status": "partial",
+      "names": [],
+      "add": [
+        {
+          "name": "ReusedLoop.finish",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.leave",
+          "role": "states"
+        },
+        {
+          "name": "ReusedLoop.deliver",
+          "role": "states"
+        }
+      ],
+      "missing": [],
+      "evidence": "README line 26: \"| Lemma 6; Lemma 7 | `ReusedLoop.round`; `finish`, `leave`, `deliver` |\"; line 238: \"Lean states part~(2) with the class $\\mathcal S_k$; the form $\\pr{\\mu^k\\beta_D}X$ appears only in the proof.\"",
+      "note": "The README beside the paper gives three declarations for the lemma. Reading their Lean statements, they are three consecutive stretches of the run: finish goes from the call of the loop program to the second side with the visitor of the end program, leave is the 135 steps in which the loop program lets that visitor through, and deliver takes one letter off the second store and calls D on a packet. Their steps, with the one step between the first two, add up to the printed number. Lean states them for the pairs of its class Lp and gives the store handed over as a member of the class of stores with k letters, not in the printed form; that the loop program is called once more on the way is not in these three statements."
+    }
+  ]
+}

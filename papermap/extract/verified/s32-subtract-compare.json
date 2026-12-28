@@ -1,0 +1,10 @@
+{"paper": "s32-subtract-compare",
+ "checks": [
+  {"label": "thm:main", "name": "Launch.launch", "verdict": "unattached", "to": "", "evidence": "line 12: \"\\newcommand{\\leanrelease}{branch \\texttt{pure-s-launch}, commit \\texttt{3fa9f03}}\" (the only occurrence of 'launch' is the branch name; no declaration is cited)"},
+  {"label": "lem:letter", "name": "Subtract.nu_pop", "verdict": "attached", "to": "", "evidence": "line 212: \"Lemma~\\ref{lem:letter} is a case of \\LNpop, which holds on every store of the class\" (\\LNpop = \\lean{nu\\_pop}, line 24)"},
+  {"label": "lem:empty", "name": "FirstReader.pop_empty", "verdict": "attached", "to": "", "evidence": "line 212: \"and Lemma~\\ref{lem:empty} a case of \\LNempty\" (\\LNempty = \\lean{FirstReader.pop\\_empty}, line 25)"}
+ ],
+ "extra": [
+  {"label": "thm:main", "names": ["Subtract.compare", "Subtract.handed", "Subtract.verdict", "Subtract.first"], "missing": [], "evidence": "line 212: \"Parts (1) and (2), with these numbers of steps, are \\LNcompare. ... \\LNhanded\\ adds ... Part~(3) is \\LNverdict, for every $e$, and \\LNfirst, for $e=S$\" (macros at lines 15-18)"}
+ ],
+ "new": []}

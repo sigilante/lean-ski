@@ -1,5 +1,6 @@
 name: CI
-# A change to documentation alone runs nothing: no check reads a .md file.
+# A change to documentation alone runs nothing here.  The one generated .md file,
+# PAPERS.md, is checked by the Paper map workflow (papermap.yml).
 on:
   push:
     branches: [master]
