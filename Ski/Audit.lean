@@ -680,6 +680,7 @@ import Ski.HelperComplete
 import Ski.SDynamicsMin
 import Ski.SINoCompose
 import Ski.ChurchFloor
+import Ski.HelperTable
 
 /-!
 # The audit manifest — build-enforced
@@ -23201,3 +23202,61 @@ open Ski.Audit
 
 /-- info: 'ChurchFloor.floor_terms' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ChurchFloor.floor_terms
+
+-- HelperTable (which basis {S} ∪ H defines which helper: the complete table, def_iff)
+#audit_clean
+  HelperTable.defJ_mono
+  HelperTable.J_of_inBasis
+  HelperTable.J_of_spec
+  HelperTable.B_of_inBasis
+  HelperTable.T_of_spec
+  HelperTable.Q_of_spec
+  HelperTable.R_of_spec
+  HelperTable.C_of_spec
+  HelperTable.B_of_spec
+  HelperTable.defB_of_defJ
+  HelperTable.sub_addI
+  HelperTable.no_J_without_BJ
+  HelperTable.W_sc_spec
+  HelperTable.B_tj_inBasis
+  HelperTable.C_tj_inBasis
+  HelperTable.R_tj_spec
+  HelperTable.C_tj_spec
+  HelperTable.Q_tj_spec
+  HelperTable.B_tj_spec
+  HelperTable.no_step_to_var
+  HelperTable.eq_of_no_pred
+  HelperTable.no_pred_C
+  HelperTable.no_pred_B
+  HelperTable.no_pred_W
+  HelperTable.varCount_zero_step
+  HelperTable.lastZ_step
+  HelperTable.lastZ_steps
+  HelperTable.defW_of
+  HelperTable.defT_of
+  HelperTable.defC_of
+  HelperTable.defB_of
+  HelperTable.defJ_of
+  HelperTable.not_defI
+  HelperTable.not_defC_noTJ
+  HelperTable.not_defC_noTI
+  HelperTable.not_defC_noBJ
+  HelperTable.not_defB_noJ
+  HelperTable.not_defB_noTI
+  HelperTable.not_defT_noCJ
+  HelperTable.not_defT_noI
+  HelperTable.not_defJ_noCT
+  HelperTable.not_defW_noJ
+  HelperTable.not_defW_noI
+  HelperTable.table_complete
+  HelperTable.pos_sound
+  HelperTable.neg_sound
+  HelperTable.def_iff
+  HelperTable.table_counts
+  HelperTable.G_tj_spec
+  HelperTable.W_tj_spec
+  HelperTable.S_tj_spec
+  HelperTable.S_tj_inBasis
+
+/-- info: 'HelperTable.def_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HelperTable.def_iff
