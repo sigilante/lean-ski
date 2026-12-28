@@ -684,6 +684,7 @@ import Ski.ChurchFloor
 import Ski.HelperTable
 import Ski.BConfluence
 import Ski.ConvUpgrade
+import Ski.FullTable
 
 /-!
 # The audit manifest — build-enforced
@@ -23316,3 +23317,56 @@ open Ski.Audit
 
 /-- info: 'ConvUpgrade.defconv_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ConvUpgrade.defconv_iff
+
+-- FullTable (definability of each of S, B, C, W, T, I, J over every one of the 128 bases: def7_iff)
+#audit_clean
+  FullTable.varCount_eq_step
+  FullTable.varCount_eq_steps
+  FullTable.not_defS_linear
+  FullTable.not_defW_linear
+  FullTable.not_defJ_linear
+  FullTable.argOne_of_inBasis
+  FullTable.oneVar_step
+  FullTable.argOne_step
+  FullTable.argOne_steps
+  FullTable.oneVar_var
+  FullTable.argOne_start3
+  FullTable.not_defS_noBJ
+  FullTable.scan_fixed
+  FullTable.scan_idem
+  FullTable.scan_step
+  FullTable.scan_steps
+  FullTable.scan_closed
+  FullTable.not_defS_noCTJ
+  FullTable.not_argYZ_of_inBasis
+  FullTable.no_pred_yz
+  FullTable.argYZ_back
+  FullTable.not_defS_noBTI
+  FullTable.no_step_to_comb
+  FullTable.no_pred_xz
+  FullTable.pred_T1
+  FullTable.pred_T2
+  FullTable.pred_T3
+  FullTable.closure3
+  FullTable.not_defS_noCTI
+  FullTable.W_cj_inBasis
+  FullTable.CC_spec
+  FullTable.CCC_spec
+  FullTable.core_cj
+  FullTable.P_cj_spec
+  FullTable.G_cj_spec
+  FullTable.W_cj_spec
+  FullTable.S_of_spec
+  FullTable.J_of2_spec
+  FullTable.S_of_inBasis
+  FullTable.J_of2_inBasis
+  FullTable.pos7_sound
+  FullTable.neg7_sound
+  FullTable.def7_iff
+  FullTable.table7_counts
+  FullTable.complete7_iff
+  FullTable.convS_iff
+  FullTable.conv7_iff
+
+/-- info: 'FullTable.def7_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms FullTable.def7_iff
