@@ -307,6 +307,11 @@ theorem bconv_normal {bs : Basis} {t u : BTerm} (h : BConv bs t u) (hu : Normal 
   rw [eq_of_bsteps_normal hu h2] at h1
   exact h1
 
+/-- Normal forms are unique up to conversion. -/
+theorem normal_unique {bs : Basis} {u v : BTerm} (h : BConv bs u v) (hu : Normal bs u)
+    (hv : Normal bs v) : u = v :=
+  (eq_of_bsteps_normal hu (bconv_normal h hv)).symm
+
 /-- Terms without combinators. -/
 def VarOnly : BTerm → Prop
   | .comb _ => False

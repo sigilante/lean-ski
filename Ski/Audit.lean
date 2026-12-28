@@ -23291,6 +23291,7 @@ open Ski.Audit
   BConfluence.bconv_join
   BConfluence.eq_of_bsteps_normal
   BConfluence.bconv_normal
+  BConfluence.normal_unique
   BConfluence.normal_of_varOnly
   BConfluence.varOnly_iterApp
   BConfluence.subst_closed
@@ -23308,6 +23309,10 @@ open Ski.Audit
   ConvUpgrade.no_pred_terms_conv
   ConvUpgrade.normal_xIy
   ConvUpgrade.no_absorb_conv
+  ConvUpgrade.no_bounded_test_terms_conv
+  ConvUpgrade.no_W_in_SBI_conv
+  ConvUpgrade.no_church_ge_two_in_SI_conv
+  ConvUpgrade.complete_iff_defconv
 
 /-- info: 'ConvUpgrade.defconv_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ConvUpgrade.defconv_iff
