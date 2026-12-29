@@ -30,7 +30,7 @@ The module also records three facts about the runs of `Ski.SDynamicsMin` and
 
 "Two consecutive spine lengths" means two consecutive integers, not lengths at consecutive steps.
 "Without head normal form" is `fold t = 36` throughout; for pure-`S` terms this holds exactly when
-the head run never stops (`endless_iff`; one direction is `HnfS.no_hnf_of_bot`).  Further:
+the head run never stops (`endless_iff`; compare `HnfS.no_hnf_of_bot`).  Further:
 `two_residues_consecutive` (if only two residues occur they are consecutive), `w8_linkChain` (the
 terms at steps 8 to 25 of `w8`), `w8_phase_after_stage`, `x_eq_U8`, `W_steps_zero_one`.
 -/
