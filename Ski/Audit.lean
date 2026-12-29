@@ -697,6 +697,7 @@ import Ski.KJK
 import Ski.A6Close2
 import Ski.SDynamicsGrowth
 import Ski.SpineConsecutive
+import Ski.A6Wall2Diag
 
 /-!
 # The audit manifest — build-enforced
@@ -23996,3 +23997,64 @@ open Ski.Audit
 
 /-- info: 'SpineConsecutive.w8_phase_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SpineConsecutive.w8_phase_start
+
+#audit_clean
+  A6Wall2Diag.a6Wall2CertB
+  A6Wall2Diag.a6Wall2CertB_eq
+  A6Wall2Diag.finite_descent_of_step
+  A6Wall2Diag.sz_le_of_conv_normal
+  A6Wall2Diag.normal_S
+  A6Wall2Diag.normal_S1
+  A6Wall2Diag.normal_S2
+  A6Wall2Diag.normalizing_of_S_SS_Sx
+  A6Wall2Diag.no_S_S_c_t_v_norm_ge3
+  A6Wall2Diag.no_S_S_c_t_v_norm
+  A6Wall2Diag.no_fp_S_SS_Sc_norm
+  A6Wall2Diag.no_fp_block29_norm
+  A6Wall2Diag.no_fp_block30_2_11
+  A6Wall2Diag.no_fp_block30_2_19
+  A6Wall2Diag.no_fp_block30_2_20_16
+  A6Wall2Diag.no_S_St_w_v_of_not_col31
+  A6Wall2Diag.no_S_St_w_v_32
+  A6Wall2Diag.no_diag_fp_wsteps
+  A6Wall2Diag.no_left_comb_wsteps
+  A6Wall2Diag.spineTooth?
+  A6Wall2Diag.treeTooth?
+  A6Wall2Diag.treeToothFold?
+  A6Wall2Diag.diag_fp_spineTooth?_conv
+  A6Wall2Diag.diag_fp_treeTooth?_conv
+  A6Wall2Diag.diag_fp_treeToothFold?_eq_36
+  A6Wall2Diag.diag_fp_not_conv_of_treeToothFold?_ne
+  A6Wall2Diag.termsUpTo
+  A6Wall2Diag.termsOfSize
+  A6Wall2Diag.termsUpTo_length
+  A6Wall2Diag.termsUpTo_getD_le
+  A6Wall2Diag.termsOfSize_zero
+  A6Wall2Diag.termsOfSize_one
+  A6Wall2Diag.termsOfSize_succ_succ
+  A6Wall2Diag.mem_termsOfSize
+  A6Wall2Diag.diagPaths9
+  A6Wall2Diag.hasNon36TreeToothB
+  A6Wall2Diag.diag_fp_not_conv_of_hasNon36TreeToothB
+  A6Wall2Diag.sz89DiagCertB
+  A6Wall2Diag.sz89DiagCertB_eq
+  A6Wall2Diag.leaves_eq_sz
+  A6Wall2Diag.diag_fp_not_conv_of_sz_le_9
+  A6Wall2Diag.dynDiagCertB
+  A6Wall2Diag.dynDiagCertB_eq
+  A6Wall2Diag.diag_fp_not_conv_dynamics
+
+/-- info: 'A6Wall2Diag.no_S_S_c_t_v_norm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Diag.no_S_S_c_t_v_norm
+
+/-- info: 'A6Wall2Diag.no_fp_block29_norm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Diag.no_fp_block29_norm
+
+/-- info: 'A6Wall2Diag.no_S_St_w_v_32' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Diag.no_S_St_w_v_32
+
+/-- info: 'A6Wall2Diag.diag_fp_not_conv_of_sz_le_9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Diag.diag_fp_not_conv_of_sz_le_9
+
+/-- info: 'A6Wall2Diag.diag_fp_not_conv_dynamics' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Diag.diag_fp_not_conv_dynamics
