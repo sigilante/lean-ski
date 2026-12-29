@@ -11,7 +11,7 @@ every instance of the principal type of `X`.
 
 * Positive results (`tpos7_sound`): typed witnesses.  `C` from `B`, `T`; `T` from `C`, `I`;
   `W` from `S`, `C` and from `S`, `T`; `S` from `B`, `C`, `W`; `J` from `B`, `S`, `C`.
-* Negative results (`tneg7_sound`): `TDef X bs` implies `Def7 X bs`, so every untyped negative is
+* Negative results (`mneg7_sound`): `TDef X bs` implies `Def7 X bs`, so every untyped negative is
   a typed one; and a finite matrix `(V, ⟶, D)` with `D` closed under modus ponens in which the
   types of the basis are valid and the type of `X` is not (`Mat.valid_of_tdef`).  The matrix
   argument shows more than the statement: no closed term over the basis has the type at all.
@@ -347,16 +347,17 @@ theorem mneg_sound {n : Nat} (M : Mat n) (hmp : M.MP) (v : Comb → Bool)
   rw [hX] at this
   exact Bool.noConfusion this
 
-/-- Condition under which `X` is shown not definable with types: it is not definable at all
-(`neg7`), or one of the matrices separates it from the basis. -/
-def tneg7 (X : Comb) (s b c w t i j : Bool) : Bool :=
+/-- Not definable with types by the matrices alone: `X` is not definable at all (`neg7`), or one
+of the four matrices separates it from the basis.  (The full negative criterion is `tneg7` in
+`Ski.TypedWeight`.) -/
+def mneg7 (X : Comb) (s b c w t i j : Bool) : Bool :=
   neg7 X s b c w t i j || mneg vIJ X s b c w t i j || mneg vSWIJ X s b c w t i j ||
     mneg vL3 X s b c w t i j || mneg vBIJ X s b c w t i j
 
-theorem tneg7_sound {bs : Basis} (X : Comb)
-    (h : tneg7 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) = true) :
+theorem mneg7_sound {bs : Basis} (X : Comb)
+    (h : mneg7 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) = true) :
     ¬ TDef X bs := by
-  simp only [tneg7, Bool.or_eq_true] at h
+  simp only [mneg7, Bool.or_eq_true] at h
   rcases h with (((h | h) | h) | h) | h
   · exact fun hd => neg7_sound X h (def7_of_tdef hd)
   · exact mneg_sound matIJ matIJ_mp vIJ matIJ_valid X h
@@ -365,25 +366,25 @@ theorem tneg7_sound {bs : Basis} (X : Comb)
   · exact mneg_sound matBIJ matBIJ_mp vBIJ matBIJ_valid X h
 
 /-- The two criteria never hold together, and `tpos7` implies `pos7`. -/
-theorem tpos7_tneg7 :
+theorem tpos7_mneg7 :
     bases7.all (fun (s, b, c, w, t, i, j) => combs7.all fun X =>
-      !(tpos7 X s b c w t i j && tneg7 X s b c w t i j) &&
+      !(tpos7 X s b c w t i j && mneg7 X s b c w t i j) &&
         (!tpos7 X s b c w t i j || pos7 X s b c w t i j)) = true := by
   set_option maxRecDepth 100000 in
   decide
 
-/-- Counts over the 448 pairs (basis, combinator outside it): `tpos7` holds in 86, `tneg7` in 319,
-neither in 43; of the 170 pairs where `pos7` holds, `tneg7` holds in 41. -/
-theorem ttable7_counts :
+/-- Counts over the 448 pairs (basis, combinator outside it): `tpos7` holds in 86, `mneg7` in 319,
+neither in 43; of the 170 pairs where `pos7` holds, `mneg7` holds in 41. -/
+theorem mtable7_counts :
     (bases7.flatMap fun (s, b, c, w, t, i, j) =>
       combs7.filter fun X => !member7 X s b c w t i j && tpos7 X s b c w t i j).length = 86 ∧
     (bases7.flatMap fun (s, b, c, w, t, i, j) =>
-      combs7.filter fun X => !member7 X s b c w t i j && tneg7 X s b c w t i j).length = 319 ∧
+      combs7.filter fun X => !member7 X s b c w t i j && mneg7 X s b c w t i j).length = 319 ∧
     (bases7.flatMap fun (s, b, c, w, t, i, j) =>
       combs7.filter fun X => !member7 X s b c w t i j && !tpos7 X s b c w t i j &&
-        !tneg7 X s b c w t i j).length = 43 ∧
+        !mneg7 X s b c w t i j).length = 43 ∧
     (bases7.flatMap fun (s, b, c, w, t, i, j) =>
-      combs7.filter fun X => pos7 X s b c w t i j && tneg7 X s b c w t i j).length = 41 := by
+      combs7.filter fun X => pos7 X s b c w t i j && mneg7 X s b c w t i j).length = 41 := by
   set_option maxRecDepth 100000 in
   decide
 
