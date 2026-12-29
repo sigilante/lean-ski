@@ -692,6 +692,8 @@ import Ski.KTable
 import Ski.KNeg
 import Ski.KTab
 import Ski.KTyped
+import Ski.KInter
+import Ski.KJK
 import Ski.A6Close2
 import Ski.SDynamicsGrowth
 
@@ -23738,6 +23740,126 @@ open Ski.Audit
 
 /-- info: 'A6Close2.diag_fp_not_conv_canonical' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Close2.diag_fp_not_conv_canonical
+
+-- KInter ({B, W, I, K} does not define T, by counting types; the eight-combinator tables with those pairs closed)
+#audit_clean
+  KTable.ty_app_inv
+  KTable.tyL_nil_inv
+  KTable.tyL_cons_inv
+  KTable.tyL_append
+  KTable.tyL_split
+  KTable.Eqv.refl
+  KTable.Eqv.symm
+  KTable.Eqv.trans
+  KTable.Eqv.append
+  KTable.tyL_expand
+  KTable.tyL_bc_inv
+  KTable.tyL_bc
+  KTable.ty_expand
+  KTable.ty_expands
+  KTable.ty_var_inv
+  KTable.ty_I_inv
+  KTable.ty_K_inv
+  KTable.ty_W_inv
+  KTable.ty_B_inv
+  KTable.tyL_one
+  KTable.tyL_mem
+  KTable.tyL_use
+  KTable.HSteps.trans
+  KTable.HSteps.appL
+  KTable.apps_append
+  KTable.HSteps.apps
+  KTable.ty_hstep
+  KTable.ty_hsteps
+  KTable.hdv_apps
+  KTable.hdv_hstep
+  KTable.no_hstep_spine
+  KTable.hstep_det
+  KTable.hsteps_unique
+  KTable.tyL_uses
+  KTable.ty_uses
+  KTable.ty_shape
+  KTable.ty_spine
+  KTable.ty_var_spine
+  KTable.tyL_var
+  KTable.ty_apps_vars
+  KTable.ty_atom_hnf
+  KTable.ty_pos
+  KTable.tyL_len
+  KTable.tyL_var_uses
+  KTable.eqv_ne
+  KTable.vc_fresh
+  KTable.vsub_fresh
+  KTable.map_vsub_fresh
+  KTable.vsub_apps
+  KTable.hstep_vsub
+  KTable.hsteps_vsub
+  KTable.uses_agree
+  KTable.head_strict
+  KTable.not_defT_BWIK
+  KTable.defT_of_CI
+  KTable.defT_of_SBIK
+  KTable.defT_of_JI
+  KTable.not_def_BWIK
+  KTable.uneg8'_sound
+  KTable.uopen8'_iff
+  KTable.utable8'_counts
+  KTable.tneg8'_sound
+  KTable.ttable8'_total
+  KTable.ttable8'_counts
+  KTable.mem_bases8
+  KTable.mem_combs8
+  KTable.def8_iff_upos8
+  KTable.tdef8_iff_tpos8
+
+/-- info: 'KTable.not_defT_BWIK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KTable.not_defT_BWIK
+
+-- KJK ({J, K} does not define B; the untyped table for eight combinators, complete)
+#audit_clean
+  KTable.tj_app_inv
+  KTable.tjL_nil_inv
+  KTable.tjL_cons_inv
+  KTable.tjL_append
+  KTable.tjL_split
+  KTable.tj_var_inv
+  KTable.tj_K_inv
+  KTable.tj_J_inv
+  KTable.tjL_one
+  KTable.tjL_expand
+  KTable.tjL_adc_inv
+  KTable.tjL_adc
+  KTable.tj_expand
+  KTable.tj_expands
+  KTable.JHs.trans
+  KTable.JHs.appL
+  KTable.hdv_jh
+  KTable.no_jh_spine
+  KTable.jh_det
+  KTable.jhs_unique
+  KTable.tj_hstep
+  KTable.tj_hsteps
+  KTable.tjL_uses
+  KTable.tj_uses
+  KTable.tj_shape
+  KTable.tj_spine
+  KTable.tj_var_spine
+  KTable.tj_atom_hnf
+  KTable.blind_step
+  KTable.blind_steps
+  KTable.blind_var
+  KTable.vc_zero_jh
+  KTable.vz_step
+  KTable.vz_steps
+  KTable.jhs_var
+  KTable.not_defB_JK
+  KTable.uneg8''_sound
+  KTable.utable8_total
+  KTable.def8_iff_upos8'
+  KTable.utable8''_counts
+
+/-- info: 'KTable.not_defB_JK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KTable.not_defB_JK
 
 -- Pure-S combinatory dynamics: 11-leaf exponential active-head doubling (e11) & universal mod-m 2-residue avoidance (W m, ∀ m ≥ 3)
 #audit_clean
