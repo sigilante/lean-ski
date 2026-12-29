@@ -688,6 +688,7 @@ import Ski.FullTable
 import Ski.TypedTable
 import Ski.TypedWeight
 import Ski.TypedLogic
+import Ski.A6Close2
 
 /-!
 # The audit manifest — build-enforced
@@ -23539,3 +23540,41 @@ open Ski.Audit
 
 /-- info: 'TypedTable.thm7_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TypedTable.thm7_iff
+
+-- Open Question A6: Block 21 collapse (block21_exact_12), Block 15 & 14 bridges, and diagonal self-application (p p ≠_β p)
+#audit_clean
+  A6Close2.a6Close2CertB
+  A6Close2.a6Close2CertB_eq
+  A6Close2.shape7
+  A6Close2.shape17_head
+  A6Close2.shape26
+  A6Close2.steps_SS_of_fold6_or_12
+  A6Close2.fold26_step_S_SS
+  A6Close2.fold17_S_not_S_SS
+  A6Close2.lemma_S_f6_sz
+  A6Close2.lemma_S_f16_sz
+  A6Close2.lemma_SS_b_SS_sz
+  A6Close2.no_S_St_w_v_w27
+  A6Close2.no_fp_block21_1_3
+  A6Close2.no_S_St_w_v_w12
+  A6Close2.no_fp_block21_1_6
+  A6Close2.block21_exact_12
+  A6Close2.block15_forces_bot_left_comb
+  A6Close2.block14_exact_S_St_w_v
+  A6Close2.no_diag_fp_of_hnf
+  A6Close2.diag_fp_forces_bot_and_self_tooth
+  A6Close2.diag_fp_toothFold?_eq_36
+  A6Close2.diag_fp_not_conv_of_toothFold?_ne
+  A6Close2.diag_fp_not_conv_canonical
+
+/-- info: 'A6Close2.block21_exact_12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close2.block21_exact_12
+
+/-- info: 'A6Close2.block15_forces_bot_left_comb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close2.block15_forces_bot_left_comb
+
+/-- info: 'A6Close2.no_diag_fp_of_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close2.no_diag_fp_of_hnf
+
+/-- info: 'A6Close2.diag_fp_not_conv_canonical' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Close2.diag_fp_not_conv_canonical
