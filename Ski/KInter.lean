@@ -953,4 +953,128 @@ theorem not_defT_BWIK {bs : Basis8} (hS : bs .S = false) (hC : bs .C = false)
     have h10 : (1 : Nat) = 0 := congrArg Prod.fst (List.mem_singleton.1 this)
     exact absurd h10 (by decide)
 
+/-! ## The tables, with these pairs closed -/
+
+theorem defT_of_CI {bs : Basis8} (hI : bs .I = true) : Def8 .C bs → Def8 .T bs
+  | ⟨F, hF, h⟩ => ⟨F ◦ kI, ⟨hF, hI⟩, fun x y _ w =>
+      (h kI x y w).trans (.single (.appL x (.rule .I y y y y hI)))⟩
+
+theorem defT_of_SBIK {bs : Basis8} (hB : bs .B = true) (hI : bs .I = true) (hK : bs .K = true) :
+    Def8 .S bs → Def8 .T bs
+  | ⟨F, hF, h⟩ => ⟨kB ◦ (F ◦ kI) ◦ kK, ⟨⟨hB, hF, hI⟩, hK⟩, fun x y _ w =>
+      .step (.appL y (.rule .B (F ◦ kI) kK x x hB))
+        ((h kI (kK ◦ x) y w).trans
+          (.step (.appL _ (.rule .I y y y y hI)) (.single (.appR y (.rule .K x y y y hK)))))⟩
+
+theorem defT_of_JI {bs : Basis8} (hI : bs .I = true) : Def8 .J bs → Def8 .T bs
+  | ⟨F, hF, h⟩ => ⟨F ◦ kI ◦ kI, ⟨⟨hF, hI⟩, hI⟩, fun x y _ _ =>
+      (h kI kI x y).trans
+        (.step (.appL _ (.rule .I kI kI kI kI hI))
+          (.step (.rule .I (kI ◦ y ◦ x) kI kI kI hI) (.single (.appL x (.rule .I y y y y hI)))))⟩
+
+/-- Inside `{B, W, I, K}`, none of `S`, `C`, `T`, `J` is defined. -/
+theorem not_def_BWIK {bs : Basis8} (hS : bs .S = false) (hC : bs .C = false)
+    (hT : bs .T = false) (hJ : bs .J = false) (X : Comb8)
+    (hX : X = .S ∨ X = .C ∨ X = .T ∨ X = .J) : ¬ Def8 X bs := by
+  intro hd
+  have hs : ∀ c, bs c = true → mk8 false true false true false true false true c = true := by
+    intro c h
+    cases c
+    · rw [hS] at h; cases h
+    · rfl
+    · rw [hC] at h; cases h
+    · rfl
+    · rw [hT] at h; cases h
+    · rfl
+    · rw [hJ] at h; cases h
+    · rfl
+  have hd' := Def8.mono hs hd
+  have nT : ¬ Def8 .T (mk8 false true false true false true false true) :=
+    not_defT_BWIK rfl rfl rfl rfl
+  rcases hX with rfl | rfl | rfl | rfl
+  · exact nT (defT_of_SBIK rfl rfl rfl hd')
+  · exact nT (defT_of_CI rfl hd')
+  · exact nT hd'
+  · exact nT (defT_of_JI rfl hd')
+
+/-- The negative criterion of the untyped table, with the pairs inside `{B, W, I, K}`. -/
+def uneg8' (X : Comb8) (s b c w t i j k : Bool) : Bool :=
+  uneg8 X s b c w t i j k ||
+    match X with
+    | .S | .C | .T | .J => !s && !c && !t && !j
+    | _ => false
+
+theorem uneg8'_sound {bs : Basis8} (X : Comb8)
+    (h : uneg8' X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) = true) :
+    ¬ Def8 X bs := by
+  rcases Bool.or_eq_true _ _ ▸ h with h | h
+  · exact uneg8_sound X h
+  · cases hS : bs .S <;> cases hC : bs .C <;> cases hT : bs .T <;> cases hJ : bs .J <;>
+      rw [hS, hC, hT, hJ] at h <;> cases X <;>
+      first
+        | exact absurd h (by decide)
+        | exact not_def_BWIK hS hC hT hJ _ (by decide)
+
+/-- The one pair left open: `B` from `{J, K}`. -/
+def uopen8' (X : Comb8) (s b c w t i j k : Bool) : Bool :=
+  match X with
+  | .B => !s && !b && !c && !w && !t && !i && j && k
+  | _ => false
+
+/-- Every pair is positive, negative or the open one, and only one of the three. -/
+theorem uopen8'_iff :
+    bases8.all (fun (s, b, c, w, t, i, j, k) => combs8.all fun X =>
+      (upos8 X s b c w t i j k || uneg8' X s b c w t i j k) == !uopen8' X s b c w t i j k &&
+        !(upos8 X s b c w t i j k && uneg8' X s b c w t i j k)) = true := by
+  set_option maxRecDepth 1000000 in
+  decide
+
+/-- Counts over the 1024 pairs of a basis and a combinator outside it: 500 positive, 523 negative,
+1 open. -/
+theorem utable8'_counts :
+    (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
+      combs8.filter fun X => !mk8 s b c w t i j k X && upos8 X s b c w t i j k).length = 500 ∧
+    (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
+      combs8.filter fun X => !mk8 s b c w t i j k X && uneg8' X s b c w t i j k).length = 523 ∧
+    (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
+      combs8.filter fun X => uopen8' X s b c w t i j k).length = 1 := by
+  set_option maxRecDepth 1000000 in
+  decide
+
+/-- The negative criterion of the typed table, with the pairs inside `{B, W, I, K}`. -/
+def tneg8' (X : Comb8) (s b c w t i j k : Bool) : Bool :=
+  match X with
+  | .J => uneg8' .J s b c w t i j k
+  | X => lneg8 X s b c w t i j k
+
+theorem tneg8'_sound {bs : Basis8} (X : Comb8)
+    (h : tneg8' X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) = true) :
+    ¬ TDef8 X bs := by
+  intro hd
+  cases X
+  · exact lneg8_sound .S h (thm8_of_tdef8 hd)
+  · exact lneg8_sound .B h (thm8_of_tdef8 hd)
+  · exact lneg8_sound .C h (thm8_of_tdef8 hd)
+  · exact lneg8_sound .W h (thm8_of_tdef8 hd)
+  · exact lneg8_sound .T h (thm8_of_tdef8 hd)
+  · exact lneg8_sound .I h (thm8_of_tdef8 hd)
+  · exact uneg8'_sound .J h (def8_of_tdef8 hd)
+  · exact lneg8_sound .K h (thm8_of_tdef8 hd)
+
+set_option maxRecDepth 1000000 in
+/-- The typed table is complete: every pair is positive or negative, and not both. -/
+theorem ttable8'_total :
+    bases8.all (fun (s, b, c, w, t, i, j, k) => combs8.all fun X =>
+      (tpos8 X s b c w t i j k != tneg8' X s b c w t i j k)) = true := by
+  decide
+
+set_option maxRecDepth 1000000 in
+/-- Counts of the typed table over the 1024 pairs: 346 positive, 678 negative. -/
+theorem ttable8'_counts :
+    (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
+      combs8.filter fun X => !mk8 s b c w t i j k X && tpos8 X s b c w t i j k).length = 346 ∧
+    (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
+      combs8.filter fun X => !mk8 s b c w t i j k X && tneg8' X s b c w t i j k).length = 678 := by
+  decide
+
 end KTable

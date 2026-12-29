@@ -692,6 +692,7 @@ import Ski.KTable
 import Ski.KNeg
 import Ski.KTab
 import Ski.KTyped
+import Ski.KInter
 import Ski.A6Close2
 
 /-!
@@ -23737,3 +23738,73 @@ open Ski.Audit
 
 /-- info: 'A6Close2.diag_fp_not_conv_canonical' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Close2.diag_fp_not_conv_canonical
+
+-- KInter ({B, W, I, K} does not define T, by counting types; the eight-combinator tables with those pairs closed)
+#audit_clean
+  KTable.ty_app_inv
+  KTable.tyL_nil_inv
+  KTable.tyL_cons_inv
+  KTable.tyL_append
+  KTable.tyL_split
+  KTable.Eqv.refl
+  KTable.Eqv.symm
+  KTable.Eqv.trans
+  KTable.Eqv.append
+  KTable.tyL_expand
+  KTable.tyL_bc_inv
+  KTable.tyL_bc
+  KTable.ty_expand
+  KTable.ty_expands
+  KTable.ty_var_inv
+  KTable.ty_I_inv
+  KTable.ty_K_inv
+  KTable.ty_W_inv
+  KTable.ty_B_inv
+  KTable.tyL_one
+  KTable.tyL_mem
+  KTable.tyL_use
+  KTable.HSteps.trans
+  KTable.HSteps.appL
+  KTable.apps_append
+  KTable.HSteps.apps
+  KTable.ty_hstep
+  KTable.ty_hsteps
+  KTable.hdv_apps
+  KTable.hdv_hstep
+  KTable.no_hstep_spine
+  KTable.hstep_det
+  KTable.hsteps_unique
+  KTable.tyL_uses
+  KTable.ty_uses
+  KTable.ty_shape
+  KTable.ty_spine
+  KTable.ty_var_spine
+  KTable.tyL_var
+  KTable.ty_apps_vars
+  KTable.ty_atom_hnf
+  KTable.ty_pos
+  KTable.tyL_len
+  KTable.tyL_var_uses
+  KTable.eqv_ne
+  KTable.vc_fresh
+  KTable.vsub_fresh
+  KTable.map_vsub_fresh
+  KTable.vsub_apps
+  KTable.hstep_vsub
+  KTable.hsteps_vsub
+  KTable.uses_agree
+  KTable.head_strict
+  KTable.not_defT_BWIK
+  KTable.defT_of_CI
+  KTable.defT_of_SBIK
+  KTable.defT_of_JI
+  KTable.not_def_BWIK
+  KTable.uneg8'_sound
+  KTable.uopen8'_iff
+  KTable.utable8'_counts
+  KTable.tneg8'_sound
+  KTable.ttable8'_total
+  KTable.ttable8'_counts
+
+/-- info: 'KTable.not_defT_BWIK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KTable.not_defT_BWIK
