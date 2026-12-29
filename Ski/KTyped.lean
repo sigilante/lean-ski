@@ -662,15 +662,16 @@ theorem tneg8_sound {bs : Basis8} (X : Comb8)
   · exact uneg8_sound .J h (def8_of_tdef8 hd)
   · exact lneg8_sound .K h (thm8_of_tdef8 hd)
 
-/-- The pairs of the typed table left open: `J` from `{B, W, K}` and from `{B, W, I, K}`. -/
+/-- The pairs of the typed table that these criteria do not decide (settled negatively in
+`Ski.KInter`): `J` from `{B, W, K}` and from `{B, W, I, K}`. -/
 def topen8 (X : Comb8) (s b c w t _i j k : Bool) : Bool :=
   match X with
   | .J => !s && b && !c && w && !t && !j && k
   | _ => false
 
 set_option maxRecDepth 1000000 in
-/-- In the typed table every pair is positive, negative or one of the two open ones, and only
-one of the three. -/
+/-- In the typed table every pair is positive, negative or one of the two that these criteria
+leave undecided, and only one of the three. -/
 theorem topen8_iff :
     bases8.all (fun (s, b, c, w, t, i, j, k) => combs8.all fun X =>
       (tpos8 X s b c w t i j k || tneg8 X s b c w t i j k) == !topen8 X s b c w t i j k &&
@@ -678,10 +679,11 @@ theorem topen8_iff :
   decide
 
 set_option maxRecDepth 1000000 in
-/-- Counts over the 1024 pairs.  Typed criteria: 346 positive, 676 negative (2 open).  Criteria
+/-- Counts over the 1024 pairs, for these criteria (`ttable8'_counts` in `Ski.KInter` has the
+final typed counts, 346 and 678).  Typed criteria: 346 positive, 676 negative (2 undecided).  Criteria
 for the logics: 372 positive, 652 negative.  The positive criteria differ at 26 pairs (all for
-`J`, by the definition of `lpos8`); at 24 of them the typed table is negative, and the other 2
-are its open pairs. -/
+`J`, by the definition of `lpos8`); at 24 of them these typed criteria are negative, and the
+other 2 are the undecided pairs. -/
 theorem ttable8_counts :
     (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
       combs8.filter fun X => !mk8 s b c w t i j k X && tpos8 X s b c w t i j k).length = 346 ∧

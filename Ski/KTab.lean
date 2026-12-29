@@ -133,7 +133,8 @@ theorem upos8_sound' {bs : Basis8} (X : Comb8)
   rw [e] at this
   exact this
 
-/-- The pairs left open: `S`, `C`, `T`, `J` from `{B, W, K}` and `{B, W, I, K}`; `B` from
+/-- The pairs that these criteria do not decide (all settled negatively in `Ski.KInter` and
+`Ski.KJK`): `S`, `C`, `T`, `J` from `{B, W, K}` and `{B, W, I, K}`; `B` from
 `{J, K}`. -/
 def uopen8 (X : Comb8) (s b c w t i j k : Bool) : Bool :=
   match X with
@@ -147,7 +148,8 @@ def bases8 : List (Bool × Bool × Bool × Bool × Bool × Bool × Bool × Bool)
     bools.flatMap fun t => bools.flatMap fun i => bools.flatMap fun j => bools.map fun k =>
       (s, b, c, w, t, i, j, k)
 
-/-- Every pair is positive, negative or one of the nine open ones, and only one of the three. -/
+/-- Every pair is positive, negative or one of the nine that these criteria leave undecided, and
+only one of the three. -/
 theorem uopen8_iff :
     bases8.all (fun (s, b, c, w, t, i, j, k) => combs8.all fun X =>
       (upos8 X s b c w t i j k || uneg8 X s b c w t i j k) == !uopen8 X s b c w t i j k &&
@@ -155,7 +157,8 @@ theorem uopen8_iff :
   set_option maxRecDepth 1000000 in
   decide
 
-/-- Counts over the 1024 pairs of a basis and a combinator outside it: 500 positive, 515 negative,
+/-- Counts for these criteria (superseded for the negatives by `utable8''_counts` in `Ski.KJK`)
+over the 1024 pairs of a basis and a combinator outside it: 500 positive, 515 negative,
 9 open. -/
 theorem utable8_counts :
     (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
