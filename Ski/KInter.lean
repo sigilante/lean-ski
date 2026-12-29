@@ -585,10 +585,10 @@ theorem ty_apps_vars : ∀ (ys : List Nat) (t : KTerm) (n : Nat) (U : Uses) (τ 
   | [], t, n, U, τ, h, hl => by
     cases τ with
     | atom k => exact ⟨n, U, h, fun p hp => .inl hp, fun p hp => hp⟩
-    | arr M τ' => simp [ITy.arity] at hl
+    | arr M τ' => exact absurd hl (by simp only [ITy.arity, List.length_nil]; omega)
   | y :: ys, t, n, U, τ, h, hl => by
     cases τ with
-    | atom k => simp [ITy.arity] at hl
+    | atom k => exact absurd hl (by simp only [ITy.arity, List.length_cons]; omega)
     | arr M τ' =>
       obtain ⟨m, Us, hL, _, hp, _⟩ := tyL_var y M
       obtain ⟨n', U', h', h1, h2⟩ := ty_apps_vars ys (t ◦ .var y) _ _ τ' (.app h hL)
@@ -627,5 +627,330 @@ theorem ty_atom_hnf : ∀ (n : Nat) (U : Uses) (t : KTerm) (k : Nat), Ty n U t (
     · obtain ⟨n1, U1, M, m, Us, h1, _, _, _⟩ := ty_app_inv ht
       obtain ⟨n2, U2, M', m', Us', h2, _, _, _⟩ := ty_app_inv h1
       obtain ⟨_, ps, σ, _, e⟩ := ty_B_inv h2; cases e
+
+/-! ## Sizes, fresh variables, substitution -/
+
+theorem ty_pos {n : Nat} {U : Uses} {t : KTerm} {τ : ITy} (h : Ty n U t τ) : 1 ≤ n := by
+  cases h <;> omega
+
+theorem tyL_len {u : KTerm} : ∀ (M : List ITy) {m : Nat} {Us : Uses}, TyL m Us u M → M.length ≤ m
+  | [], _, _, _ => Nat.zero_le _
+  | σ :: M, _, _, h => by
+    obtain ⟨n, U, m', Us', h1, h2, rfl, rfl⟩ := tyL_cons_inv h
+    have := ty_pos h1
+    have := tyL_len M h2
+    simp only [List.length_cons]
+    omega
+
+/-- Every use in typings of a variable is a use of that variable. -/
+theorem tyL_var_uses {y : Nat} (M : List ITy) {m : Nat} {Us : Uses} (h : TyL m Us (.var y) M)
+    (p : Nat × ITy) (hp : p ∈ Us) : p.1 = y := by
+  obtain ⟨σ, _, n, U, hσ, _, hpU⟩ := tyL_use M h hp
+  obtain ⟨_, rfl⟩ := ty_var_inv hσ
+  rw [List.mem_singleton] at hpU
+  rw [hpU]
+
+theorem eqv_ne {U U' : Uses} (h : Eqv U U') (hU : U ≠ []) : U' ≠ [] := by
+  cases U with
+  | nil => exact absurd rfl hU
+  | cons p l => exact List.ne_nil_of_mem ((h p).1 (List.mem_cons_self ..))
+
+/-- An upper bound for the variables of a term. -/
+def bd : KTerm → Nat
+  | .comb _ => 0
+  | .var n => n + 1
+  | .app f a => max (bd f) (bd a)
+
+def bdL : List KTerm → Nat
+  | [] => 0
+  | a :: l => max (bd a) (bdL l)
+
+theorem vc_fresh (v : Nat) : ∀ t : KTerm, bd t ≤ v → vc v t = 0
+  | .comb _, _ => rfl
+  | .var n, h => by
+    have h' : n + 1 ≤ v := h
+    simp only [vc]
+    rw [if_neg (by omega)]
+  | .app f a, h => by
+    simp only [vc]
+    rw [vc_fresh v f (Nat.le_trans (Nat.le_max_left _ _) h),
+      vc_fresh v a (Nat.le_trans (Nat.le_max_right _ _) h)]
+
+theorem vsub_fresh (σ : Nat → KTerm) : ∀ t : KTerm, (∀ i, i < bd t → σ i = .var i) → vsub σ t = t
+  | .comb _, _ => rfl
+  | .var n, h => h n (Nat.lt_succ_self n)
+  | .app f a, h => by
+    simp only [vsub]
+    rw [vsub_fresh σ f (fun i hi => h i (Nat.lt_of_lt_of_le hi (Nat.le_max_left _ _))),
+      vsub_fresh σ a (fun i hi => h i (Nat.lt_of_lt_of_le hi (Nat.le_max_right _ _)))]
+
+theorem map_vsub_fresh (σ : Nat → KTerm) : ∀ l : List KTerm,
+    (∀ i, i < bdL l → σ i = .var i) → l.map (vsub σ) = l
+  | [], _ => rfl
+  | a :: l, h => by
+    simp only [List.map_cons]
+    rw [vsub_fresh σ a (fun i hi => h i (Nat.lt_of_lt_of_le hi (Nat.le_max_left _ _))),
+      map_vsub_fresh σ l (fun i hi => h i (Nat.lt_of_lt_of_le hi (Nat.le_max_right _ _)))]
+
+theorem vsub_apps (σ : Nat → KTerm) : ∀ (l : List KTerm) (t : KTerm),
+    vsub σ (apps t l) = apps (vsub σ t) (l.map (vsub σ))
+  | [], _ => rfl
+  | a :: l, t => vsub_apps σ l (t ◦ a)
+
+theorem hstep_vsub (σ : Nat → KTerm) {t u : KTerm} (h : HStep t u) :
+    HStep (vsub σ t) (vsub σ u) := by
+  induction h with
+  | I x => exact .I _
+  | K x y => exact .K _ _
+  | W x y => exact .W _ _
+  | B x y z => exact .B _ _ _
+  | appL a _ ih => exact .appL _ ih
+
+theorem hsteps_vsub (σ : Nat → KTerm) {t u : KTerm} (h : HSteps t u) :
+    HSteps (vsub σ t) (vsub σ u) := by
+  induction h with
+  | refl _ => exact .refl _
+  | step s _ ih => exact .step (hstep_vsub σ s) ih
+
+/-! ## The head lemma -/
+
+/-- `t` applied to `as` head-reduces to a used variable applied to as many terms as its type
+has arrows. -/
+def Head (U : Uses) (t : KTerm) (as : List KTerm) : Prop :=
+  ∃ v ν cs, HSteps (apps t as) (apps (.var v) cs) ∧ (v, ν) ∈ U ∧ ν.arity = cs.length
+
+/-- Given the head lemma below a size: a term with a typing that has a use has no typing
+without one. -/
+theorem uses_agree {N : Nat}
+    (IH : ∀ n, n < N → ∀ (U : Uses) (t : KTerm) (τ : ITy), Ty n U t τ → U ≠ [] →
+      ∀ as : List KTerm, as.length = τ.arity → Head U t as)
+    {b : KTerm} {n1 n2 : Nat} {U1 : Uses} {τ1 τ2 : ITy} (h1 : Ty n1 U1 b τ1) (hn : n1 < N)
+    (hU : U1 ≠ []) (h2 : Ty n2 [] b τ2) : False := by
+  let Z : List Nat := (List.range (τ1.arity + τ2.arity)).map (· + bd b)
+  have hZ : ∀ u, u ∈ Z → bd b ≤ u := by
+    intro u hu
+    obtain ⟨i, _, rfl⟩ := List.mem_map.1 hu
+    omega
+  have hlen : Z.length = τ1.arity + τ2.arity := by simp [Z]
+  have e : ∀ k, apps b (Z.map .var) =
+      apps (apps b ((Z.take k).map .var)) ((Z.drop k).map .var) := by
+    intro k
+    rw [← apps_append, ← List.map_append, List.take_append_drop]
+  -- the typing with a use
+  obtain ⟨v, ν, cs1, hs1, hv, _⟩ := IH n1 hn U1 b τ1 h1 hU ((Z.take τ1.arity).map .var)
+    (by rw [List.length_map, List.length_take, hlen]; omega)
+  have hvb : 1 ≤ vc v b := ty_uses b _ _ _ h1 (v, ν) hv
+  -- the typing without
+  obtain ⟨n', U', h', hsub, _⟩ := ty_apps_vars (Z.take τ2.arity) b n2 [] τ2 h2
+    (by rw [List.length_take, hlen]; omega)
+  obtain ⟨u, cs2, hs2⟩ := ty_atom_hnf _ _ _ _ h'
+  obtain ⟨n'', U'', h'', _, e''⟩ := ty_hsteps hs2 _ _ _ h'
+  obtain ⟨ν2, hu, _, _⟩ := ty_var_spine h''
+  have huZ : u ∈ Z := by
+    rcases hsub _ ((e'' _).1 hu) with h | h
+    · cases h
+    · exact List.mem_of_mem_take h
+  have hub : vc u b = 0 := vc_fresh u b (hZ u huZ)
+  have H1 : HSteps (apps b (Z.map .var))
+      (apps (.var v) (cs1 ++ (Z.drop τ1.arity).map .var)) := by
+    rw [e τ1.arity, apps_append]
+    exact hs1.apps _
+  have H2 : HSteps (apps b (Z.map .var))
+      (apps (.var u) (cs2 ++ (Z.drop τ2.arity).map .var)) := by
+    rw [e τ2.arity, apps_append]
+    exact hs2.apps _
+  have := congrArg hdv (hsteps_unique H1 H2 (no_hstep_spine _ _) (no_hstep_spine _ _))
+  rw [hdv_apps, hdv_apps] at this
+  have hvu : v = u := Option.some.inj this
+  rw [hvu, hub] at hvb
+  omega
+
+/-- The head lemma: a typed term with a use, applied to as many arbitrary terms as its type has
+arrows, head-reduces to a term with a used variable at the head. -/
+theorem head_strict : ∀ (n : Nat) (U : Uses) (t : KTerm) (τ : ITy), Ty n U t τ → U ≠ [] →
+    ∀ as : List KTerm, as.length = τ.arity → Head U t as := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    intro U t τ ht hU as hl
+    rcases ty_shape t _ _ _ ht with ⟨v, cs, rfl⟩ | ⟨t', s⟩ | rfl | rfl | ⟨a, rfl⟩ | rfl | ⟨a, rfl⟩ |
+      rfl | ⟨a, rfl⟩ | ⟨a, b, rfl⟩
+    · obtain ⟨ν, h1, h2, _⟩ := ty_var_spine ht
+      exact ⟨v, ν, cs ++ as, by rw [apps_append]; exact .refl _, h1,
+        by rw [List.length_append]; omega⟩
+    · obtain ⟨n', U', ht', hlt, e⟩ := ty_hstep s _ _ _ ht
+      obtain ⟨v, ν, cs, hs, hv, hc⟩ := ih n' hlt U' t' τ ht' (eqv_ne e.symm hU) as hl
+      exact ⟨v, ν, cs, .trans ((HSteps.step s (.refl _)).apps as) hs, (e _).1 hv, hc⟩
+    · obtain ⟨_, rfl, _⟩ := ty_I_inv ht
+      exact absurd rfl hU
+    · obtain ⟨_, rfl, _⟩ := ty_K_inv ht
+      exact absurd rfl hU
+    · -- K a
+      obtain ⟨n1, U1, M, m, Us, h1, h2, rfl, rfl⟩ := ty_app_inv ht
+      obtain ⟨rfl, rfl, σ, e⟩ := ty_K_inv h1
+      cases e
+      have ha := tyL_one h2
+      cases as with
+      | nil => exact absurd hl (by simp only [ITy.arity, List.length_nil]; omega)
+      | cons a0 as' =>
+        obtain ⟨v, ν, cs, hs, hv, hc⟩ := ih m (by omega) Us a σ ha (by simpa using hU) as'
+          (by simp only [ITy.arity, List.length_cons] at hl; omega)
+        have st : HSteps (apps (kK ◦ a) (a0 :: as')) (apps a as') :=
+          (HSteps.step (HStep.K a a0) (.refl _)).apps as'
+        exact ⟨v, ν, cs, st.trans hs, by simpa using hv, hc⟩
+    · obtain ⟨_, rfl, _⟩ := ty_W_inv ht
+      exact absurd rfl hU
+    · -- W a
+      obtain ⟨n1, U1, M, m, Us, h1, h2, rfl, rfl⟩ := ty_app_inv ht
+      obtain ⟨rfl, rfl, M1, M2, σ, e⟩ := ty_W_inv h1
+      cases e
+      have ha := tyL_one h2
+      cases as with
+      | nil => exact absurd hl (by simp only [ITy.arity, List.length_nil]; omega)
+      | cons a0 as' =>
+        obtain ⟨v, ν, cs, hs, hv, hc⟩ := ih m (by omega) Us a _ ha (by simpa using hU)
+          (a0 :: a0 :: as') (by simp only [ITy.arity, List.length_cons] at hl ⊢; omega)
+        have st : HSteps (apps (kW ◦ a) (a0 :: as')) (apps a (a0 :: a0 :: as')) :=
+          (HSteps.step (HStep.W a a0) (.refl _)).apps as'
+        exact ⟨v, ν, cs, st.trans hs, by simpa using hv, hc⟩
+    · obtain ⟨rfl, _⟩ := ty_B_inv ht
+      exact absurd rfl hU
+    · -- B a
+      obtain ⟨n1, U1, M, m, Us, h1, h2, rfl, rfl⟩ := ty_app_inv ht
+      obtain ⟨rfl, ps, σ, rfl, e⟩ := ty_B_inv h1
+      cases e
+      have ha := tyL_one h2
+      cases as with
+      | nil => exact absurd hl (by simp only [ITy.arity, List.length_nil]; omega)
+      | cons b as1 =>
+        cases as1 with
+        | nil => exact absurd hl (by simp only [ITy.arity, List.length_cons, List.length_nil]; omega)
+        | cons c as' =>
+          obtain ⟨v, ν, cs, hs, hv, hc⟩ := ih m (by omega) Us a _ ha (by simpa using hU)
+            ((b ◦ c) :: as') (by simp only [ITy.arity, List.length_cons] at hl ⊢; omega)
+          have st : HSteps (apps (kB ◦ a) (b :: c :: as')) (apps a ((b ◦ c) :: as')) :=
+            (HSteps.step (HStep.B a b c) (.refl _)).apps as'
+          exact ⟨v, ν, cs, st.trans hs, by simpa using hv, hc⟩
+    · -- B a b
+      obtain ⟨n1, U1, Mb, mb, Ub, h1, hb, rfl, rfl⟩ := ty_app_inv ht
+      obtain ⟨n2, U2, Ma, ma, Ua, h2, ha, rfl, rfl⟩ := ty_app_inv h1
+      obtain ⟨rfl, ps, σ, rfl, e⟩ := ty_B_inv h2
+      cases e
+      have ha' := tyL_one ha
+      have hmb := tyL_len _ hb
+      rw [List.length_map] at hmb
+      cases as with
+      | nil => exact absurd hl (by simp only [ITy.arity, List.length_nil]; omega)
+      | cons c as' =>
+        have hlen : as'.length = σ.arity := by
+          simp only [ITy.arity, List.length_cons] at hl; omega
+        have st : HSteps (apps (kB ◦ a ◦ b) (c :: as')) (apps a ((b ◦ c) :: as')) :=
+          (HSteps.step (HStep.B a b c) (.refl _)).apps as'
+        rcases Ua with _ | ⟨q, Ua'⟩
+        · -- `a` uses nothing: some typing of `b` has a use
+          have hUb : Ub ≠ [] := by simpa using hU
+          obtain ⟨p, hp⟩ := List.exists_mem_of_ne_nil Ub hUb
+          obtain ⟨σ', hσ', n', U', hb', hle', hp'⟩ := tyL_use _ hb hp
+          have hps : ∀ qs : List (List ITy × ITy), σ' ∈ qs.map parr → qs.map (·.2) ≠ [] := by
+            intro qs h
+            cases qs with
+            | nil => simp at h
+            | cons q qs => simp
+          -- run `a` on a fresh variable
+          let w : Nat := max (bd a) (bdL as')
+          obtain ⟨mw, Uw, hw, hmw, hpw, hne⟩ := tyL_var w (ps.map (·.2))
+          rw [List.length_map] at hmw
+          have haw : Ty (ma + mw + 1) ([] ++ Uw) (a ◦ .var w) σ := .app ha' hw
+          obtain ⟨v, ν, cs, hs, hv, hc⟩ := ih (ma + mw + 1) (by omega) ([] ++ Uw) (a ◦ .var w) σ
+            haw (by simpa using hne (hps ps hσ')) as' hlen
+          obtain ⟨hvw, hν⟩ := hpw (v, ν) (by simpa using hv)
+          have hvw' : v = w := hvw
+          subst hvw'
+          -- put `b c` for the variable
+          let sg : Nat → KTerm := fun i => if i = w then b ◦ c else .var i
+          have hsg : ∀ i, i < w → sg i = .var i := by
+            intro i hi
+            show (if i = w then b ◦ c else KTerm.var i) = .var i
+            rw [if_neg (by omega)]
+          have hsw : sg w = b ◦ c := by
+            show (if w = w then b ◦ c else KTerm.var w) = b ◦ c
+            rw [if_pos rfl]
+          have hs' := hsteps_vsub sg hs
+          rw [vsub_apps, vsub_apps] at hs'
+          have e1 : vsub sg (a ◦ .var w) = a ◦ (b ◦ c) := by
+            show vsub sg a ◦ sg w = a ◦ (b ◦ c)
+            rw [hsw, vsub_fresh sg a (fun i hi =>
+              hsg i (Nat.lt_of_lt_of_le hi (Nat.le_max_left _ _)))]
+          have e2 : as'.map (vsub sg) = as' := map_vsub_fresh sg as' (fun i hi =>
+            hsg i (Nat.lt_of_lt_of_le hi (Nat.le_max_right _ _)))
+          have e3 : vsub sg (.var w) = b ◦ c := hsw
+          rw [e1, e2, e3] at hs'
+          -- the typing of `b` that the head variable chose
+          obtain ⟨pj, hpj, hpjν⟩ := List.mem_map.1 hν
+          have hν' : pj.2 = ν := hpjν
+          obtain ⟨nj, Uj, hbj, hlej, hsubj⟩ := tyL_mem _ hb (List.mem_map.2 ⟨pj, hpj, rfl⟩)
+          rcases Uj with _ | ⟨q, Uj'⟩
+          · exact (uses_agree ih hb' (by omega) (List.ne_nil_of_mem hp') hbj).elim
+          · obtain ⟨v2, ν2, cs2, hs2, hv2, hc2⟩ := ih nj (by omega) (q :: Uj') b (parr pj) hbj
+              (List.cons_ne_nil _ _) (c :: cs.map (vsub sg)) (by
+                simp only [parr, ITy.arity, List.length_cons, List.length_map]
+                rw [hν']; omega)
+            have st2 : HSteps (apps a ((b ◦ c) :: as')) (apps b (c :: cs.map (vsub sg))) := hs'
+            exact ⟨v2, ν2, cs2, st.trans (st2.trans hs2),
+              List.mem_append_right _ (hsubj _ hv2), hc2⟩
+        · obtain ⟨v, ν, cs, hs, hv, hc⟩ := ih ma (by omega) (q :: Ua') a _ ha'
+            (List.cons_ne_nil _ _) ((b ◦ c) :: as')
+            (by simp only [ITy.arity, List.length_cons]; omega)
+          exact ⟨v, ν, cs, st.trans hs, List.mem_append_left _ (by simpa using hv), hc⟩
+
+/-! ## The theorem -/
+
+/-- Inside `{B, W, I, K}`, `T` is not defined. -/
+theorem not_defT_BWIK {bs : Basis8} (hS : bs .S = false) (hC : bs .C = false)
+    (hT : bs .T = false) (hJ : bs .J = false) : ¬ Def8 .T bs := by
+  rintro ⟨F, hF, hs⟩
+  have red : KSteps bs (F ◦ k0 ◦ k1) (k1 ◦ k0) := hs k0 k1 k2 k3
+  have ty0 : Ty (1 + (1 + 0) + 1) ([(1, .arr [.atom 0] (.atom 1))] ++ ([(0, .atom 0)] ++ []))
+      (k1 ◦ k0) (.atom 1) := .app (.var 1 _) (.cons (.var 0 _) (.nil _))
+  obtain ⟨n, U, hty, e⟩ := ty_expands hS hC hT hJ red _ _ _ ty0
+  obtain ⟨n1, U1, M, m, Us, h1, hy, rfl, rfl⟩ := ty_app_inv hty
+  obtain ⟨n2, U2, M', m', Ux, h2, hx, rfl, rfl⟩ := ty_app_inv h1
+  have hF0 : U2 = [] := by
+    rcases U2 with _ | ⟨p, l⟩
+    · rfl
+    · have := ty_uses F _ _ _ h2 p (List.mem_cons_self ..)
+      rw [vc_closed p.1 hF] at this
+      omega
+  subst hF0
+  have h0 : (0, ITy.atom 0) ∈ [] ++ Ux := by
+    have : (0, ITy.atom 0) ∈ ([] ++ Ux) ++ Us :=
+      (e _).2 (List.mem_append_right _ (List.mem_append_left _ (List.mem_singleton.2 rfl)))
+    rcases List.mem_append.1 this with h | h
+    · exact h
+    · have h01 : (0 : Nat) = 1 := tyL_var_uses _ hy _ h
+      exact absurd h01 (by decide)
+  have hUx : ∀ p, p ∈ [] ++ Ux → p = (0, ITy.atom 0) := by
+    intro p hp
+    have hp1 : p.1 = 0 := tyL_var_uses _ hx _ (hp : p ∈ Ux)
+    rcases List.mem_append.1 ((e p).1 (List.mem_append_left _ hp)) with h | h
+    · rw [List.mem_singleton.1 h] at hp1
+      have h10 : (1 : Nat) = 0 := hp1
+      exact absurd h10 (by decide)
+    · rcases List.mem_append.1 h with h | h
+      · exact List.mem_singleton.1 h
+      · cases h
+  obtain ⟨v, ν, cs, hh, hv, hc⟩ := head_strict _ _ _ _ h1 (List.ne_nil_of_mem h0) [k1] rfl
+  have hvν := hUx _ hv
+  cases hvν
+  cases cs with
+  | cons c cs => exact absurd hc (by simp only [ITy.arity, List.length_cons]; omega)
+  | nil =>
+    obtain ⟨n', U', hv', _, e'⟩ := ty_hsteps hh _ _ _ hty
+    have hv'' : Ty n' U' (.var 0) (.atom 1) := hv'
+    obtain ⟨_, rfl⟩ := ty_var_inv hv''
+    have : (1, ITy.arr [.atom 0] (.atom 1)) ∈ [(0, ITy.atom 1)] :=
+      (e' _).2 ((e _).2 (List.mem_append_left _ (List.mem_singleton.2 rfl)))
+    have h10 : (1 : Nat) = 0 := congrArg Prod.fst (List.mem_singleton.1 this)
+    exact absurd h10 (by decide)
 
 end KTable
