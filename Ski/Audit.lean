@@ -693,6 +693,7 @@ import Ski.KNeg
 import Ski.KTab
 import Ski.KTyped
 import Ski.A6Close2
+import Ski.SDynamicsGrowth
 
 /-!
 # The audit manifest — build-enforced
@@ -23737,3 +23738,104 @@ open Ski.Audit
 
 /-- info: 'A6Close2.diag_fp_not_conv_canonical' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Close2.diag_fp_not_conv_canonical
+
+-- Pure-S combinatory dynamics: 11-leaf exponential active-head doubling (e11) & universal mod-m 2-residue avoidance (W m, ∀ m ≥ 3)
+#audit_clean
+  SDynamicsGrowth.apps_append
+  SDynamicsGrowth.DeltaLe2
+  SDynamicsGrowth.deltaLe2_zero
+  SDynamicsGrowth.deltaLe2_step
+  SDynamicsGrowth.deltaLe2_add
+  SDynamicsGrowth.e11
+  SDynamicsGrowth.e11_pure
+  SDynamicsGrowth.e11_leaves
+  SDynamicsGrowth.e11_fold
+  SDynamicsGrowth.aE
+  SDynamicsGrowth.bE
+  SDynamicsGrowth.pArg
+  SDynamicsGrowth.qArg
+  SDynamicsGrowth.spineLen_aE
+  SDynamicsGrowth.spineLen_bE
+  SDynamicsGrowth.spineLen_pArg
+  SDynamicsGrowth.spineLen_qArg
+  SDynamicsGrowth.e11_a0_step
+  SDynamicsGrowth.aSteps
+  SDynamicsGrowth.aTail
+  SDynamicsGrowth.uSteps
+  SDynamicsGrowth.uTail
+  SDynamicsGrowth.two_pow_pos
+  SDynamicsGrowth.e11_a_step
+  SDynamicsGrowth.e11_b_step
+  SDynamicsGrowth.e11_u_step
+  SDynamicsGrowth.e11_pA_step
+  SDynamicsGrowth.e11_pU_step
+  SDynamicsGrowth.expGap
+  SDynamicsGrowth.expStageStep
+  SDynamicsGrowth.expGap_succ
+  SDynamicsGrowth.expGap_ge_two_pow
+  SDynamicsGrowth.e11_stage_step
+  SDynamicsGrowth.e11_entry10
+  SDynamicsGrowth.e11_entry49
+  SDynamicsGrowth.e11_orb_stage
+  SDynamicsGrowth.IsSpike3
+  SDynamicsGrowth.expStageStep_mono
+  SDynamicsGrowth.expStageStep_strictMono
+  SDynamicsGrowth.expStageStep_unbounded
+  SDynamicsGrowth.e11_stage_is_spike3
+  SDynamicsGrowth.e11_no_interior_spike3
+  SDynamicsGrowth.e11_exponential_stage_gaps
+  SDynamicsGrowth.e11_not_eventually_periodic
+  SDynamicsGrowth.iterS
+  SDynamicsGrowth.iterS_pure
+  SDynamicsGrowth.leaves_iterS
+  SDynamicsGrowth.Wm
+  SDynamicsGrowth.W
+  SDynamicsGrowth.Wm_pure
+  SDynamicsGrowth.W_pure
+  SDynamicsGrowth.Wm_leaves
+  SDynamicsGrowth.W_leaves
+  SDynamicsGrowth.fold_iterS_ge1
+  SDynamicsGrowth.Wm_fold
+  SDynamicsGrowth.W_fold
+  SDynamicsGrowth.fibT
+  SDynamicsGrowth.fibOddArgs
+  SDynamicsGrowth.fibOddArgs_length
+  SDynamicsGrowth.fibT_even_apps
+  SDynamicsGrowth.fibT_shift
+  SDynamicsGrowth.iterS_unwind
+  SDynamicsGrowth.macroT
+  SDynamicsGrowth.W_peel_one
+  SDynamicsGrowth.add_mod_of_dvd
+  SDynamicsGrowth.mul_add_mod_zero
+  SDynamicsGrowth.W_peel
+  SDynamicsGrowth.wStageGap
+  SDynamicsGrowth.wStageStep
+  SDynamicsGrowth.W_stage_step
+  SDynamicsGrowth.Wm_orb_stage
+  SDynamicsGrowth.wStageStep_unbounded
+  SDynamicsGrowth.Wm_only_two_residues
+  SDynamicsGrowth.W_only_two_residues_mod_m
+  SDynamicsGrowth.all_mod_m_avoids_m_minus_2
+  SDynamicsGrowth.spineModAut
+  SDynamicsGrowth.spineModAut_left_only
+  SDynamicsGrowth.spineModAut_eval
+  SDynamicsGrowth.spineModAut_actL_val
+  SDynamicsGrowth.spineModAut_not_outConst
+  SDynamicsGrowth.padS
+  SDynamicsGrowth.padS_pure
+  SDynamicsGrowth.padS_fold_bot
+  SDynamicsGrowth.orb_padS
+  SDynamicsGrowth.spineLen_padS
+  SDynamicsGrowth.spineModAut_has_non_collapsing_eternal_all
+
+/-- info: 'SDynamicsGrowth.e11_exponential_stage_gaps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsGrowth.e11_exponential_stage_gaps
+
+/-- info: 'SDynamicsGrowth.e11_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsGrowth.e11_not_eventually_periodic
+
+/-- info: 'SDynamicsGrowth.W_only_two_residues_mod_m' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsGrowth.W_only_two_residues_mod_m
+
+/-- info: 'SDynamicsGrowth.spineModAut_has_non_collapsing_eternal_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsGrowth.spineModAut_has_non_collapsing_eternal_all
