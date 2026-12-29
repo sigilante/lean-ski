@@ -13,7 +13,7 @@ old results are carried over by the embedding `lift : BTerm → KTerm`: steps tr
 * `def8_of_vars`: a definition at the variables `0`–`3` is a definition at all arguments.
 * `Def8.trans`: if `bs` defines every member of `H` and `H` defines `X`, then `bs` defines `X`.
 * `clo`, `clo_sound`: the closure of a basis under a list of rules, sound for any notion with
-  `self`, and `trans`.
+  `self` and `trans`.
 * `urules`, `upos8_sound`: the positive half of the untyped table.
 -/
 
@@ -132,7 +132,8 @@ theorem KIn.mono {bs bs' : Basis8} (hs : ∀ c, bs c = true → bs' c = true) :
   | .var _, h => h.elim
   | .app _ _, ⟨hf, ha⟩ => ⟨KIn.mono hs hf, KIn.mono hs ha⟩
 
-/-- `bs` defines `X`: some term over `bs` reduces as `X` does on all arguments. -/
+/-- `bs` defines `X`: some term over `bs` reduces as `X` does on all arguments.  (Reduction,
+not conversion: no analogue of `conv7_iff` is proved for eight combinators.) -/
 def Def8 (X : Comb8) (bs : Basis8) : Prop :=
   ∃ F, KIn bs F ∧ ∀ x y z w, KSteps bs (ap X F x y z w) (rhs X x y z w)
 

@@ -3,9 +3,9 @@ import Ski.KTable
 /-!
 # Eight combinators: negative results
 
-* `pos7_of_def8`, `no_K_without_K`: a basis without `K` defines exactly what it defined in the
-  calculus of seven, and does not define `K`.
-* With `K` in the basis:
+* `pos7_of_def8`, `no_K_without_K`: a basis without `K` defines, of the seven, only what it
+  defined in the calculus of seven (the converse is `def8_of_def7`), and does not define `K`.
+* For any basis (the results are new when `K` is in it):
   * `not_def_noSWJ`: without `S`, `W`, `J` no count of a variable rises, so `W`, `S`, `J` are
     not defined;
   * `not_def_noSBJ`: without `S`, `B`, `J` every argument holds at most one distinct variable, so
@@ -13,8 +13,8 @@ import Ski.KTable
   * `not_defI_BJK`, `not_defI_TK`: inside `{B, J, K}` and inside `{T, K}`, `I` is not defined;
   * `not_def_BIK`: inside `{B, I, K}` the word only loses letters, so `T`, `C` are not defined;
   * `not_defT_WIK`: inside `{W, I, K}` the word stays sorted, so `T` is not defined;
-  * `not_defC_WTIK`: inside `{W, T, I, K}`, `C` is not defined: read backwards, no step creates
-    a `y` with an `x` and a `z` before it.
+  * `not_defC_WTIK`: inside `{W, T, I, K}`, `C` is not defined: in a term whose arguments each
+    hold at most one distinct variable, no step creates a `y` with an `x` and a `z` before it.
 -/
 
 set_option autoImplicit false
@@ -590,7 +590,9 @@ theorem const_replicate {l : List Nat} (h : ∀ a, a ∈ l → ∀ b, b ∈ l �
 theorem word_const {a : KTerm} (h : OneVar8 a) : ∃ k v, word8 a = List.replicate k v :=
   const_replicate fun x hx y hy => h x y ((mem_word8 x a).1 hx) ((mem_word8 y a).1 hy)
 
-/-- Read backwards, a step inside `{W, T, I, K}` keeps a `1` with a `0` and a `2` before it. -/
+/-- In a term whose arguments each hold at most one distinct variable (`ArgOne8`), a step inside
+`{W, T, I, K}` does not create a `1` with a `0` and a `2` before it: if the word after the step
+has one, so has the word before. -/
 theorem acc_step {bs : Basis8} (hS : bs .S = false) (hB : bs .B = false) (hC : bs .C = false)
     (hJ : bs .J = false) {t u : KTerm} (h : KStep bs t u) (ha : ArgOne8 t) :
     ∀ R, (run R (run (word8 u) st0)).2.2 = true → (run R (run (word8 t) st0)).2.2 = true := by

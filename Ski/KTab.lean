@@ -13,7 +13,7 @@ set_option autoImplicit false
 namespace KTable
 open WeakBases HelperComplete HelperTable FullTable TypedTable
 
-/-- With `K` in the basis, a term behaving as `W`, `C` or `S` gives one behaving as `I`. -/
+/-- With `K` in the basis, `W` gives `I`; likewise `C` gives `I` and `S` gives `W` below. -/
 theorem defI_of_W {bs : Basis8} (hK : bs .K = true) (h : Def8 .W bs) : Def8 .I bs :=
   Def8.trans (H := ofList [.W, .K]) (fun Y hY => by
     cases Y <;> first | exact h | exact Def8.self hK | exact absurd hY (by decide)) I_wk
@@ -31,7 +31,7 @@ theorem defC_of_TJ {bs : Basis8} (hJ : bs .J = true) (h : Def8 .T bs) : Def8 .C 
     cases Y <;> first | exact h | exact Def8.self hJ | exact absurd hY (by decide))
     (old_rule .C bTJ (by decide) _ (by intro c; cases c <;> decide))
 
-/-- Inside `{B, J, K}`, none of `S`, `C`, `W`, `T`, `I` is defined. -/
+/-- Inside `{B, J, K}`, with `K` present, none of `S`, `C`, `W`, `T`, `I` is defined. -/
 theorem not_def_BJK {bs : Basis8} (hS : bs .S = false) (hC : bs .C = false)
     (hW : bs .W = false) (hT : bs .T = false) (hI : bs .I = false) (hK : bs .K = true)
     (X : Comb8) (hX : X = .S ∨ X = .C ∨ X = .W ∨ X = .T ∨ X = .I) : ¬ Def8 X bs := by

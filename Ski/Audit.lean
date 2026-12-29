@@ -23693,6 +23693,8 @@ open Ski.Audit
   KTable.tneg8_sound
   KTable.topen8_iff
   KTable.ttable8_counts
+  KTable.hil8_iff
+  KTable.hil8_table
 
 /-- info: 'KTable.thm8_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms KTable.thm8_iff

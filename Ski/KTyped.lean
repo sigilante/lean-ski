@@ -7,12 +7,13 @@ import Ski.KTab
 
 * `TDef8 X bs`: typed definability.  `tpos8_sound`, `tneg8_sound`, `ttable8_counts`: the typed
   table, with two pairs left open (`J` from `{B, W, K}` and from `{B, W, I, K}`).
-* `Thm8 bs τ`: some closed term over `bs` has the type `τ`: the theorems of the logic whose
-  axioms are the principal types of the combinators of `bs`.  `thm8_iff`: the table of logics,
+* `Thm8 bs τ`: some closed term over `bs` has the type `τ`.  By `hil8_iff` these are the
+  theorems of the system `Hil8`, whose axioms are the principal types of the combinators of
+  `bs`, with substitution and detachment.  `thm8_iff`, `hil8_table`: the table of logics,
   complete.
-* For `X` other than `J`, a type is a theorem exactly when `X` is typed definable
-  (`tdef8_of_gen`).  With `K` in the basis the type of `J` is a theorem (`thmJ_of_K`: it is the
-  type of `K (K K)`), so `J` can be dropped from the axioms (`thm8_dropJ`).
+* For `X` other than `J`, the principal type of `X` is a theorem exactly when `X` is typed
+  definable (`tdef8_of_gen`).  With `K` in the basis the type of `J` is a theorem (`thmJ_of_K`:
+  it is a type of `K (K K)`), so `J` can be dropped from the axioms (`thm8_dropJ`).
 * `mat16`: a matrix on sixteen values in which the types of `B`, `W`, `I`, `J`, `K` are valid and
   those of `S`, `C`, `T` are not.
 -/
@@ -64,8 +65,36 @@ theorem tyAs8_of_gen {X : Comb8} {F : KTerm} (h : HasTy8 F (gen8 X)) : TyAs8 X F
 def TDef8 (X : Comb8) (bs : Basis8) : Prop :=
   ∃ F, KIn bs F ∧ TyAs8 X F ∧ ∀ x y z w, KSteps bs (ap X F x y z w) (rhs X x y z w)
 
-/-- The theorems of the logic of `bs`. -/
+/-- The types of closed terms over `bs` (the theorems of the logic of `bs`, by `hil8_iff`). -/
 def Thm8 (bs : Basis8) (τ : Ty) : Prop := ∃ F, KIn bs F ∧ HasTy8 F τ
+
+/-- The Hilbert system: the principal types of the combinators of `bs` as axioms, with
+substitution and detachment. -/
+inductive Hil8 (bs : Basis8) : Ty → Prop
+  | ax (X : Comb8) (h : bs X = true) : Hil8 bs (gen8 X)
+  | subst (σ : Nat → Ty) {τ : Ty} : Hil8 bs τ → Hil8 bs (τ.subst σ)
+  | mp {a b : Ty} : Hil8 bs (a ⟶ b) → Hil8 bs a → Hil8 bs b
+
+/-- The theorems of the Hilbert system are the types of closed terms over the basis. -/
+theorem hil8_iff (bs : Basis8) (τ : Ty) : Hil8 bs τ ↔ Thm8 bs τ := by
+  constructor
+  · intro h
+    induction h with
+    | ax X h => exact ⟨.comb X, h, .comb X _ _ _⟩
+    | subst σ _ ih =>
+      obtain ⟨F, hF, hty⟩ := ih
+      exact ⟨F, hF, hty.subst' σ⟩
+    | mp _ _ ihf ihx =>
+      obtain ⟨f, hf, tf⟩ := ihf
+      obtain ⟨x, hx, tx⟩ := ihx
+      exact ⟨f ◦ x, ⟨hf, hx⟩, .app tf tx⟩
+  · rintro ⟨F, hF, h⟩
+    induction h with
+    | comb X a b c =>
+      have := Hil8.subst (fun k => match k with | 0 => a | 1 => b | _ => c) (Hil8.ax X hF)
+      rw [gen8, pt8_subst] at this
+      exact this
+    | app _ _ ihf ihx => exact .mp (ihf hF.1) (ihx hF.2)
 
 theorem def8_of_tdef8 {X : Comb8} {bs : Basis8} : TDef8 X bs → Def8 X bs
   | ⟨F, hF, _, hs⟩ => ⟨F, hF, hs⟩
@@ -606,6 +635,12 @@ theorem thm8_iff (bs : Basis8) (X : Comb8) :
       exact absurd h (lneg8_sound X hn)
   · exact lpos8_sound X
 
+/-- **The table of logics**, for the Hilbert system. -/
+theorem hil8_table (bs : Basis8) (X : Comb8) :
+    Hil8 bs (gen8 X) ↔
+      lpos8 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) = true :=
+  (hil8_iff bs (gen8 X)).trans (thm8_iff bs X)
+
 /-- Condition under which `X` is shown not definable with types. -/
 def tneg8 (X : Comb8) (s b c w t i j k : Bool) : Bool :=
   match X with
@@ -627,7 +662,7 @@ theorem tneg8_sound {bs : Basis8} (X : Comb8)
   · exact lneg8_sound .K h (thm8_of_tdef8 hd)
 
 /-- The pairs of the typed table left open: `J` from `{B, W, K}` and from `{B, W, I, K}`. -/
-def topen8 (X : Comb8) (s b c w t i j k : Bool) : Bool :=
+def topen8 (X : Comb8) (s b c w t _i j k : Bool) : Bool :=
   match X with
   | .J => !s && b && !c && w && !t && !j && k
   | _ => false
@@ -642,9 +677,10 @@ theorem topen8_iff :
   decide
 
 set_option maxRecDepth 1000000 in
-/-- Counts over the 1024 pairs.  Typed table: 346 positive, 676 negative, 2 open.  Table of
-logics: 372 positive, 652 negative.  The two tables differ in 26 pairs, all in the column of
-`J`. -/
+/-- Counts over the 1024 pairs.  Typed criteria: 346 positive, 676 negative (2 open).  Criteria
+for the logics: 372 positive, 652 negative.  The positive criteria differ at 26 pairs (all for
+`J`, by the definition of `lpos8`); at 24 of them the typed table is negative, and the other 2
+are its open pairs. -/
 theorem ttable8_counts :
     (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
       combs8.filter fun X => !mk8 s b c w t i j k X && tpos8 X s b c w t i j k).length = 346 ∧
@@ -655,7 +691,9 @@ theorem ttable8_counts :
     (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
       combs8.filter fun X => !mk8 s b c w t i j k X && lneg8 X s b c w t i j k).length = 652 ∧
     (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
-      combs8.filter fun X => lpos8 X s b c w t i j k != tpos8 X s b c w t i j k).length = 26 := by
+      combs8.filter fun X => lpos8 X s b c w t i j k != tpos8 X s b c w t i j k).length = 26 ∧
+    (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
+      combs8.filter fun X => lpos8 X s b c w t i j k && tneg8 X s b c w t i j k).length = 24 := by
   decide
 
 end KTable
