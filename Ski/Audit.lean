@@ -23532,6 +23532,8 @@ open Ski.Audit
   TypedTable.JN_out
   TypedTable.noJ_out
   TypedTable.thm7_iff
+  TypedTable.hil_iff
+  TypedTable.hil7_iff
   TypedTable.thm7_J_free
   TypedTable.thm_IJ
 

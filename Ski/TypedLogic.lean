@@ -4,12 +4,12 @@ import Ski.TypedWeight
 # The typed table as a table of logics
 
 `Thm bs τ`: some closed term over the basis `bs` has the type `τ`.  These are the theorems of
-the implicational logic whose axiom schemes are the principal types of the combinators of `bs`,
-with substitution and detachment.
+the implicational logic whose axioms are the principal types of the combinators of `bs`, with
+substitution and detachment (`Hil`, `hil_iff`).
 
 `thm7_iff`: the principal type of `X`, at distinct atoms, is such a theorem if and only if
 `tpos7 X` holds of the membership bits.  So the typed table of `Ski.TypedWeight` is also the
-table of the 128 logics.
+table of the logics of the 128 bases.  (Bases with the same typed closure have the same logic.)
 
 The proof has three parts.
 
@@ -19,10 +19,11 @@ The proof has three parts.
 * For `X` other than `J` the only such term of that type is the right-hand side of the rule of
   `X` (`S_c`, `B_c`, `C_c`, `W_b`, `T_b`, `I_a`), so a term with the type defines `X`
   (`tdef_of_gen`), and `tdef7_iff` applies.
-* For `J` the terms of that type are `x m₁ (x m₂ (⋯ (x mₖ z)))` with each `mᵢ` one of `y`, `w`
-  (`JN`, `J_b`).  A basis without `J` that reaches such a term with all four variables present
-  contains `B`, one of `S`, `W`, and one of `C`, `T`: `noJ_linear` (count), `noJ_last` (the last
-  letter of the word), `noJ_out` (occurrences outside the largest argument that contains `z`).
+* For `J` every such term of that type has the form `x m₁ (x m₂ (⋯ (x mₖ z)))` with each `mᵢ`
+  one of `y`, `w` (`JN`, `J_b`).  If a basis without `J` has a closed `F` such that `F x y z w`
+  reduces to a term of this form, the basis contains `B`, one of `S`, `W`, and one of `C`, `T`:
+  `noJ_linear` (count), `noJ_last` (the last letter of the word), `noJ_out` (occurrences outside
+  the largest argument that contains `z`).
 -/
 
 set_option autoImplicit false
@@ -58,6 +59,34 @@ theorem tyAs_of_gen {X : Comb} {F : BTerm} (h : HasTy F (gen X)) : TyAs X F := b
 
 /-- The theorems of the logic of `bs`: the types of closed terms over `bs`. -/
 def Thm (bs : Basis) (τ : Ty) : Prop := ∃ F, InBasis bs F ∧ HasTy F τ
+
+/-- The Hilbert system: the principal types of the combinators of `bs` as axioms, with
+substitution and detachment. -/
+inductive Hil (bs : Basis) : Ty → Prop
+  | ax (X : Comb) (h : bs X = true) : Hil bs (gen X)
+  | subst (σ : Nat → Ty) {τ : Ty} : Hil bs τ → Hil bs (τ.subst σ)
+  | mp {a b : Ty} : Hil bs (a ⟶ b) → Hil bs a → Hil bs b
+
+/-- The theorems of the Hilbert system are the types of closed terms over the basis. -/
+theorem hil_iff (bs : Basis) (τ : Ty) : Hil bs τ ↔ Thm bs τ := by
+  constructor
+  · intro h
+    induction h with
+    | ax X h => exact ⟨.comb X, h, .comb X _ _ _⟩
+    | subst σ _ ih =>
+      obtain ⟨F, hF, hty⟩ := ih
+      exact ⟨F, hF, hty.subst' σ⟩
+    | mp _ _ ihf ihx =>
+      obtain ⟨f, hf, tf⟩ := ihf
+      obtain ⟨x, hx, tx⟩ := ihx
+      exact ⟨f ⋄ x, ⟨hf, hx⟩, .app tf tx⟩
+  · rintro ⟨F, hF, h⟩
+    induction h with
+    | comb X a b c =>
+      have := Hil.subst (fun k => match k with | 0 => a | 1 => b | _ => c) (Hil.ax X hF)
+      rw [gen, pt_subst] at this
+      exact this
+    | app _ _ ihf ihx => exact .mp (ihf hF.1) (ihx hF.2)
 
 /-! ## Typing with variables, and normalization -/
 
@@ -397,7 +426,8 @@ theorem thm_of_tdef {bs : Basis} {X : Comb} : TDef X bs → Thm bs (gen X)
 abbrev ΓJ : Nat → Ty :=
   ctx4 (.atom 0 ⟶ .atom 1 ⟶ .atom 1) (.atom 0) (.atom 1) (.atom 0)
 
-/-- The terms `x m₁ (x m₂ (⋯ (x mₖ z)))`, each `mᵢ` one of `y`, `w`; `k = 0` gives `z`. -/
+/-- The terms `x m₁ (x m₂ (⋯ (x mₖ z)))`, each `mᵢ` one of `y`, `w`; `k = 0` gives `z`.  Every
+combinator-free term of type `b` in the context of `J` is one of these (`J_b`). -/
 inductive JN : BTerm → Prop
   | z : JN vz
   | step (m t : BTerm) (hm : m = vy ∨ m = vw) : JN t → JN (vx ⋄ m ⋄ t)
@@ -509,8 +539,9 @@ theorem noJ_last {bs : Basis} (hC : bs .C = false) (hT : bs .T = false) (hJ : bs
 
 /-! ### No `B`, `J`: occurrences outside the largest argument that contains `z` -/
 
-/-- The number of occurrences of the variable `v` outside the largest argument that contains the
-variable `2`. -/
+/-- For a term in which the variable `2` occurs once: the number of occurrences of the variable
+`v` outside the largest argument that contains the variable `2`.  (When no argument contains the
+variable `2`, a variable at the head is not counted.) -/
 def out (v : Nat) : BTerm → Nat
   | .comb _ => 0
   | .var _ => 0
@@ -633,6 +664,11 @@ theorem thm7_J_free (bs bs' : Basis) (h : ∀ Y, Y ≠ .J → bs Y = bs' Y) (X :
   rw [thm7_iff, thm7_iff, tpos7_J_free X hX _ _ _ _ _ _ (bs .J),
     tpos7_J_free X hX _ _ _ _ _ _ (bs' .J), h .S (by decide), h .B (by decide), h .C (by decide),
     h .W (by decide), h .T (by decide), h .I (by decide)]
+
+/-- **The table of logics**, for the Hilbert system. -/
+theorem hil7_iff (bs : Basis) (X : Comb) :
+    Hil bs (gen X) ↔ tpos7 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) = true :=
+  (hil_iff bs (gen X)).trans (thm7_iff bs X)
 
 /-- The logic of `I` and `J` proves none of the other five formulas. -/
 theorem thm_IJ (X : Comb) (hI : X ≠ .I) (hJ : X ≠ .J) : ¬ Thm basisIJ (gen X) := by
