@@ -389,16 +389,32 @@ def word8 : KTerm → List Nat
   | .app f a => word8 f ++ word8 a
 
 theorem mem_word8 (a : Nat) : ∀ t : KTerm, a ∈ word8 t ↔ 1 ≤ vc a t
-  | .comb _ => by simp [word8, vc]
+  | .comb _ => ⟨fun h => absurd h (List.not_mem_nil), fun h => absurd (show 1 ≤ 0 from h) (by decide)⟩
   | .var n => by
-    simp only [word8, vc, List.mem_singleton]
     constructor
-    · intro h; subst h; simp
-    · intro h; split at h
-      · rename_i h'; exact h'.symm
-      · omega
+    · intro h
+      have e : a = n := List.eq_of_mem_singleton h
+      show 1 ≤ (if n = a then 1 else 0)
+      rw [if_pos e.symm]
+      exact Nat.le_refl 1
+    · intro h
+      by_cases e : n = a
+      · rw [e]; exact List.mem_cons_self ..
+      · have h' : 1 ≤ (if n = a then 1 else 0) := h
+        rw [if_neg e] at h'
+        exact absurd h' (by decide)
   | .app f x => by
-    simp only [word8, vc, List.mem_append, mem_word8 a f, mem_word8 a x]; omega
+    constructor
+    · intro h
+      show 1 ≤ vc a f + vc a x
+      rcases List.mem_append.1 h with h | h
+      · have := (mem_word8 a f).1 h; omega
+      · have := (mem_word8 a x).1 h; omega
+    · intro h
+      have h' : 1 ≤ vc a f + vc a x := h
+      by_cases hf : 1 ≤ vc a f
+      · exact List.mem_append.2 (.inl ((mem_word8 a f).2 hf))
+      · exact List.mem_append.2 (.inr ((mem_word8 a x).2 (by omega)))
 
 theorem word8_closed {bs : Basis8} : ∀ {t : KTerm}, KIn bs t → word8 t = []
   | .comb _, _ => rfl
