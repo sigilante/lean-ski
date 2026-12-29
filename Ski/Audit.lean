@@ -693,6 +693,7 @@ import Ski.KNeg
 import Ski.KTab
 import Ski.KTyped
 import Ski.KInter
+import Ski.KJK
 import Ski.A6Close2
 
 /-!
@@ -23812,3 +23813,49 @@ open Ski.Audit
 
 /-- info: 'KTable.not_defT_BWIK' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms KTable.not_defT_BWIK
+
+-- KJK ({J, K} does not define B; the untyped table for eight combinators, complete)
+#audit_clean
+  KTable.tj_app_inv
+  KTable.tjL_nil_inv
+  KTable.tjL_cons_inv
+  KTable.tjL_append
+  KTable.tjL_split
+  KTable.tj_var_inv
+  KTable.tj_K_inv
+  KTable.tj_J_inv
+  KTable.tjL_one
+  KTable.tjL_expand
+  KTable.tjL_adc_inv
+  KTable.tjL_adc
+  KTable.tj_expand
+  KTable.tj_expands
+  KTable.JHs.trans
+  KTable.JHs.appL
+  KTable.hdv_jh
+  KTable.no_jh_spine
+  KTable.jh_det
+  KTable.jhs_unique
+  KTable.tj_hstep
+  KTable.tj_hsteps
+  KTable.tjL_uses
+  KTable.tj_uses
+  KTable.tj_shape
+  KTable.tj_spine
+  KTable.tj_var_spine
+  KTable.tj_atom_hnf
+  KTable.blind_step
+  KTable.blind_steps
+  KTable.blind_var
+  KTable.vc_zero_jh
+  KTable.vz_step
+  KTable.vz_steps
+  KTable.jhs_var
+  KTable.not_defB_JK
+  KTable.uneg8''_sound
+  KTable.utable8_total
+  KTable.def8_iff_upos8'
+  KTable.utable8''_counts
+
+/-- info: 'KTable.not_defB_JK' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KTable.not_defB_JK

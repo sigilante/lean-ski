@@ -17,7 +17,8 @@ argument once for each member of `M`; an argument that is not used is not typed.
 * `not_def_BWIK`: nor `S`, `C` or `J`.
 * `def8_iff_upos8`, `tdef8_iff_tpos8`, with `utable8'_counts` and `ttable8'_counts`: the tables
   for eight combinators with these pairs closed.  Untyped: one pair is left undecided by the
-  criteria (`B` from `{J, K}`); nothing is proved about it.  Typed: none.
+  criteria (`B` from `{J, K}`); nothing is proved about it here (`Ski.KJK` settles it).
+  Typed: none.
 -/
 
 set_option autoImplicit false
