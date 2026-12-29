@@ -699,6 +699,7 @@ import Ski.SDynamicsGrowth
 import Ski.SpineConsecutive
 import Ski.A6Wall2Diag
 import Ski.SDynamicsSharp
+import Ski.ClassicOpen2
 
 /-!
 # The audit manifest — build-enforced
@@ -24111,3 +24112,44 @@ open Ski.Audit
 
 /-- info: 'SDynamicsSharp.bot8_14_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamicsSharp.bot8_14_not_eventually_periodic
+
+#audit_clean
+  ClassicOpen2.w22CertB
+  ClassicOpen2.w22CertB_eq
+  ClassicOpen2.steps_SS_S4_eq
+  ClassicOpen2.fold7_8_17_not_S_SS
+  ClassicOpen2.fold7_8_17_not_SS_b_SS
+  ClassicOpen2.no_S_St_w_v_w22
+  ClassicOpen2.no_S_St_w_v_33
+  ClassicOpen2.no_fp_block21_y4
+  ClassicOpen2.spineTooth?_conv
+  ClassicOpen2.treeTooth?_conv
+  ClassicOpen2.treeToothFold?_conv
+  ClassicOpen2.not_conv_of_treeToothFold?_ne
+  ClassicOpen2.bot8Reps
+  ClassicOpen2.sepByTooth5B
+  ClassicOpen2.not_conv_of_sepByTooth5B
+  ClassicOpen2.bot8SepCertB
+  ClassicOpen2.bot8SepCertB_eq
+  ClassicOpen2.bot8Reps_pure
+  ClassicOpen2.bot8_reps_pairwise_not_conv
+  ClassicOpen2.bot8_exact_conv_partition
+  ClassicOpen2.diagPaths10
+  ClassicOpen2.sz10DiagCertB
+  ClassicOpen2.sz10DiagCertB_eq
+  ClassicOpen2.diag_fp_not_conv_of_sz_le_10
+
+/-- info: 'ClassicOpen2.no_S_St_w_v_33' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen2.no_S_St_w_v_33
+
+/-- info: 'ClassicOpen2.no_fp_block21_y4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen2.no_fp_block21_y4
+
+/-- info: 'ClassicOpen2.treeToothFold?_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen2.treeToothFold?_conv
+
+/-- info: 'ClassicOpen2.bot8_exact_conv_partition' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen2.bot8_exact_conv_partition
+
+/-- info: 'ClassicOpen2.diag_fp_not_conv_of_sz_le_10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ClassicOpen2.diag_fp_not_conv_of_sz_le_10
