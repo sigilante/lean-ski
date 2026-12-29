@@ -696,6 +696,7 @@ import Ski.KInter
 import Ski.KJK
 import Ski.A6Close2
 import Ski.SDynamicsGrowth
+import Ski.SpineConsecutive
 
 /-!
 # The audit manifest — build-enforced
@@ -23961,3 +23962,29 @@ open Ski.Audit
 
 /-- info: 'SDynamicsGrowth.spineModAut_has_non_collapsing_eternal_all' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamicsGrowth.spineModAut_has_non_collapsing_eternal_all
+
+-- Two consecutive spine lengths on every pure-S head run without hnf; closed forms of the stage
+-- starts of w8 and e11; the run of w8 joins that of SmallestDivergent.B after 25 steps
+#audit_clean
+  SpineConsecutive.spine_len_consecutive_aux
+  SpineConsecutive.spine_len_consecutive
+  SpineConsecutive.succ_mod_ne
+  SpineConsecutive.spine_len_two_residues
+  SpineConsecutive.spine_len_not_const_mod
+  SpineConsecutive.W_both_residues
+  SpineConsecutive.stageStep8_closed
+  SpineConsecutive.expStageStep_closed
+  SpineConsecutive.apps_eq
+  SpineConsecutive.orb_of_iter
+  SpineConsecutive.orb_apps_frozen
+  SpineConsecutive.linkArgs
+  SpineConsecutive.linkArgs_pure
+  SpineConsecutive.w8_link
+  SpineConsecutive.w8_follows_B
+  SpineConsecutive.w8_phase_start
+
+/-- info: 'SpineConsecutive.spine_len_consecutive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineConsecutive.spine_len_consecutive
+
+/-- info: 'SpineConsecutive.w8_phase_start' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SpineConsecutive.w8_phase_start
