@@ -23982,6 +23982,14 @@ open Ski.Audit
   SpineConsecutive.w8_link
   SpineConsecutive.w8_follows_B
   SpineConsecutive.w8_phase_start
+  SpineConsecutive.x_eq_U8
+  SpineConsecutive.w8_phase_after_stage
+  SpineConsecutive.linkChain
+  SpineConsecutive.w8_linkChain
+  SpineConsecutive.w8_link_iter
+  SpineConsecutive.two_residues_consecutive
+  SpineConsecutive.endless_iff
+  SpineConsecutive.W_steps_zero_one
 
 /-- info: 'SpineConsecutive.spine_len_consecutive' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SpineConsecutive.spine_len_consecutive

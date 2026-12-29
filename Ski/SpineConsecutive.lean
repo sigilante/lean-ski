@@ -28,7 +28,11 @@ The module also records three facts about the runs of `Ski.SDynamicsMin` and
   with those arguments appended, and phase `j` of `SmallestDivergent.run` starts at step
   `j² + 22j + 105` of the run of `w8`.
 
-"Without head normal form" is `fold t = 36` throughout (`HnfS.no_hnf_of_bot`).
+"Two consecutive spine lengths" means two consecutive integers, not lengths at consecutive steps.
+"Without head normal form" is `fold t = 36` throughout; for pure-`S` terms this holds exactly when
+the head run never stops (`endless_iff`; one direction is `HnfS.no_hnf_of_bot`).  Further:
+`two_residues_consecutive` (if only two residues occur they are consecutive), `w8_linkChain` (the
+terms at steps 8 to 25 of `w8`), `w8_phase_after_stage`, `x_eq_U8`, `W_steps_zero_one`.
 -/
 
 namespace SpineConsecutive
@@ -232,7 +236,8 @@ theorem orb_apps_frozen : ∀ (L : List Term) {f : Term}, PureS f → fold f = 3
       SDynamics.orb_app_frozen hf h36 x hx n]
 
 /-- The five arguments under which `w8` runs `SmallestDivergent.B`: with `D = B S`,
-`F = S S A∘ D`, `Q = D (S S D) F`, `E = S (c S) D`, they are `S, Q, A∘ D Q, D F Q, E`. -/
+`A∘ = S (S S) (S S)`, `F = S S A∘ D`, `Q = D (S S D) F`, `E = S (c S) D`, where `c` is
+`SmallestDivergent.c`, they are `S, Q, A∘ D Q, D F Q, E`. -/
 def linkArgs : List Term :=
   let B := SmallestDivergent.B
   let Ao := S ⬝ (S ⬝ S) ⬝ (S ⬝ S)
@@ -270,8 +275,8 @@ theorem w8_follows_B (n : Nat) :
   exact orb_apps_frozen linkArgs SmallestDivergent.pure_B SmallestDivergent.fold_B linkArgs_pure n
 
 /-- Phase `j` of the run of `SmallestDivergent.B` (`SmallestDivergent.run`) starts at step
-`j² + 22j + 105` of the run of `w8`, one step after stage `j` of `w8` starts
-(`stageStep8_closed`). -/
+`j² + 22j + 105` of the run of `w8`.  With `stageStep8_closed` this is one step after stage `j`
+of `w8` starts (`w8_phase_after_stage`). -/
 theorem w8_phase_start (j : Nat) :
     orb (j * j + 22 * j + 105) SDynamicsMin.w8 =
       apps (apps (SmallestDivergent.x j ⬝ (S ⬝ SmallestDivergent.x j)) (SmallestDivergent.args j))
@@ -279,5 +284,100 @@ theorem w8_phase_start (j : Nat) :
   have h := orb_of_iter _ SmallestDivergent.pure_B (SmallestDivergent.run j)
   have e : j * j + 22 * j + 105 = 25 + (j * j + 22 * j + 80) := by omega
   rw [e, w8_follows_B, h, SmallestDivergent.state, apps_eq]
+
+/-- `SmallestDivergent.x j` is `SDynamicsMin.U8 (j + 1)`, and `SmallestDivergent.e j` is
+`SDynamicsMin.V8 (j + 1)`. -/
+theorem x_eq_U8 : ∀ j, SmallestDivergent.x j = SDynamicsMin.U8 (j + 1) ∧
+    SmallestDivergent.e j = SDynamicsMin.V8 (j + 1)
+  | 0 => ⟨rfl, rfl⟩
+  | j + 1 => by
+    obtain ⟨h1, h2⟩ := x_eq_U8 j
+    have h3 : SmallestDivergent.x (j + 1) = SDynamicsMin.U8 (j + 2) := by
+      show S ⬝ SmallestDivergent.x j ⬝ SmallestDivergent.e j =
+        S ⬝ SDynamicsMin.U8 (j + 1) ⬝ SDynamicsMin.V8 (j + 1)
+      rw [h1, h2]
+    refine ⟨h3, ?_⟩
+    show S ⬝ SmallestDivergent.a ⬝ (S ⬝ SmallestDivergent.x (j + 1)) =
+      S ⬝ SDynamicsMin.x0 ⬝ (S ⬝ SDynamicsMin.U8 (j + 2))
+    rw [h3]; rfl
+
+/-- Phase `j` of `SmallestDivergent.run` starts one step after stage `j` of `w8`
+(`SDynamicsMin.w8_stage_orbit`). -/
+theorem w8_phase_after_stage (j : Nat) :
+    orb (SDynamicsMin.stageStep8 j + 1) SDynamicsMin.w8 =
+      apps (apps (SmallestDivergent.x j ⬝ (S ⬝ SmallestDivergent.x j)) (SmallestDivergent.args j))
+        linkArgs := by
+  rw [stageStep8_closed]; exact w8_phase_start j
+
+/-- The eighteen terms at steps `8, …, 25` of the run of `w8`, from `S A B S` to `B` under the
+five arguments, with `A`, `B`, `c` those of `SmallestDivergent`. -/
+def linkChain : List Term :=
+  let b := SmallestDivergent.c
+  let a := S ⬝ (S ⬝ S)
+  let A' := SmallestDivergent.A
+  let B' := SmallestDivergent.B
+  let D := B' ⬝ S
+  let E := S ⬝ (b ⬝ S) ⬝ D
+  let Ao := S ⬝ (S ⬝ S) ⬝ (S ⬝ S)
+  let F := S ⬝ S ⬝ Ao ⬝ D
+  let Q := D ⬝ (S ⬝ S ⬝ D) ⬝ F
+  [S ⬝ A' ⬝ B' ⬝ S,
+   S ⬝ (S ⬝ S) ⬝ b ⬝ S ⬝ D, S ⬝ S ⬝ S ⬝ (b ⬝ S) ⬝ D, S ⬝ (b ⬝ S) ⬝ (S ⬝ (b ⬝ S)) ⬝ D,
+   b ⬝ S ⬝ D ⬝ E, S ⬝ (S ⬝ S) ⬝ S ⬝ S ⬝ (S ⬝ S) ⬝ D ⬝ E, S ⬝ S ⬝ S ⬝ (S ⬝ S) ⬝ (S ⬝ S) ⬝ D ⬝ E,
+   S ⬝ (S ⬝ S) ⬝ a ⬝ (S ⬝ S) ⬝ D ⬝ E, S ⬝ S ⬝ (S ⬝ S) ⬝ Ao ⬝ D ⬝ E, S ⬝ Ao ⬝ (S ⬝ S ⬝ Ao) ⬝ D ⬝ E,
+   Ao ⬝ D ⬝ F ⬝ E, S ⬝ S ⬝ D ⬝ (S ⬝ S ⬝ D) ⬝ F ⬝ E, S ⬝ (S ⬝ S ⬝ D) ⬝ (D ⬝ (S ⬝ S ⬝ D)) ⬝ F ⬝ E,
+   S ⬝ S ⬝ D ⬝ F ⬝ Q ⬝ E, S ⬝ F ⬝ (D ⬝ F) ⬝ Q ⬝ E, S ⬝ S ⬝ Ao ⬝ D ⬝ Q ⬝ (D ⬝ F ⬝ Q) ⬝ E,
+   S ⬝ D ⬝ (Ao ⬝ D) ⬝ Q ⬝ (D ⬝ F ⬝ Q) ⬝ E, B' ⬝ S ⬝ Q ⬝ (Ao ⬝ D ⬝ Q) ⬝ (D ⬝ F ⬝ Q) ⬝ E]
+
+/-- Steps `8` to `25` of the run of `w8` are the terms of `linkChain`, in order. -/
+theorem w8_linkChain :
+    (List.range 18).map (fun i => orb (8 + i) SDynamicsMin.w8) = linkChain := by decide +kernel
+
+/-- The twenty-five steps are real steps: `iter` does not stop before the link. -/
+theorem w8_link_iter : iter 25 SDynamicsMin.w8 = some (apps SmallestDivergent.B linkArgs) := by
+  decide +kernel
+
+/-! ## Exactly two residues are consecutive; endless runs; steps 0 and 1 of `W m` -/
+
+/-- If the spine lengths along the run take only the residues `r` and `s` mod `m ≥ 2`, then `r`
+and `s` are consecutive mod `m`. -/
+theorem two_residues_consecutive {t : Term} (ht : PureS t) (h36 : fold t = 36) (m : Nat)
+    (hm : 2 ≤ m) (r s : Nat)
+    (h : ∀ n, spineLen (orb n t) % m = r ∨ spineLen (orb n t) % m = s) :
+    r = (s + 1) % m ∨ s = (r + 1) % m := by
+  obtain ⟨n, n', e⟩ := spine_len_consecutive ht h36
+  have key : spineLen (orb n' t) % m = (spineLen (orb n t) % m + 1) % m := by
+    rw [e, Nat.mod_add_mod]
+  have hne : spineLen (orb n' t) % m ≠ spineLen (orb n t) % m := by
+    rw [e]; exact succ_mod_ne _ m hm
+  rcases h n with h1 | h1 <;> rcases h n' with h2 | h2
+  · exact absurd (h2.trans h1.symm) hne
+  · right; rw [← h2, key, h1]
+  · left; rw [← h2, key, h1]
+  · exact absurd (h2.trans h1.symm) hne
+
+/-- For a pure-`S` term, `fold t = 36` exactly when the head run never stops. -/
+theorem endless_iff {t : Term} (ht : PureS t) :
+    fold t = 36 ↔ ∀ n, (step? (orb n t)).isSome := by
+  constructor
+  · intro h n
+    have hp := orb_pure ht n
+    have hf : fold (orb n t) = 36 := (fold_wsteps (orb_to_steps ht n).weak ht).2.trans h
+    rcases SDynamics.pureS_hnf_or_step hp with hh | ⟨u, hu⟩
+    · exact absurd hf (fold_hnf hp hh)
+    · rw [step?_of_step hp hu]; rfl
+  · intro h
+    refine (Conv.stable_iff ht).2 ?_
+    rintro ⟨w, hs, hw⟩
+    obtain ⟨v, he, _⟩ := eval_back hs ⟨Steps.refl w, SmallestDivergent.isHnf_whnf hw⟩
+    obtain ⟨k, hk⟩ := steps_to_hd ht he.1
+    have := h k
+    rw [orb_of_hd hk, whnf_iff_step?_none.mp he.2] at this
+    cases this
+
+/-- The run of `W m` starts with spine lengths `3` and `4`. -/
+theorem W_steps_zero_one (m : Nat) :
+    spineLen (orb 0 (SDynamicsGrowth.W m)) = 3 ∧ spineLen (orb 1 (SDynamicsGrowth.W m)) = 4 :=
+  ⟨rfl, rfl⟩
 
 end SpineConsecutive
