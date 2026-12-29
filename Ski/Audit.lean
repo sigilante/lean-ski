@@ -685,6 +685,9 @@ import Ski.HelperTable
 import Ski.BConfluence
 import Ski.ConvUpgrade
 import Ski.FullTable
+import Ski.TypedTable
+import Ski.TypedWeight
+import Ski.TypedLogic
 import Ski.A6Close2
 
 /-!
@@ -23371,6 +23374,172 @@ open Ski.Audit
 
 /-- info: 'FullTable.def7_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms FullTable.def7_iff
+
+-- TypedTable, TypedWeight (definability with simple types over every one of the 128 bases: tdef7_iff)
+#audit_clean
+  TypedTable.HasTy.S
+  TypedTable.HasTy.B
+  TypedTable.HasTy.C
+  TypedTable.HasTy.W
+  TypedTable.HasTy.T
+  TypedTable.HasTy.I
+  TypedTable.HasTy.J
+  TypedTable.def7_of_tdef
+  TypedTable.impl_self
+  TypedTable.T_ci_ty
+  TypedTable.R_bt_ty
+  TypedTable.C_bt_ty
+  TypedTable.W_sc_ty
+  TypedTable.W_st_ty
+  TypedTable.S_of_ty
+  TypedTable.J_of2_ty
+  TypedTable.Mat.ev_pt
+  TypedTable.Mat.sound
+  TypedTable.Mat.valid_of_hasTy
+  TypedTable.Mat.valid_of_tdef
+  TypedTable.matIJ_mp
+  TypedTable.matSWIJ_mp
+  TypedTable.matL3_mp
+  TypedTable.matBIJ_mp
+  TypedTable.matIJ_valid
+  TypedTable.matSWIJ_valid
+  TypedTable.matL3_valid
+  TypedTable.matBIJ_valid
+  TypedTable.implC
+  TypedTable.implW
+  TypedTable.implS
+  TypedTable.tpos7_sound
+  TypedTable.mneg_sound
+  TypedTable.mneg7_sound
+  TypedTable.tpos7_mneg7
+  TypedTable.mtable7_counts
+  TypedTable.RStep.toBStep
+  TypedTable.RStep.count_le
+  TypedTable.RSteps.count_le
+  TypedTable.lw_eq
+  TypedTable.good_nonneg
+  TypedTable.closed_of_lw_zero
+  TypedTable.good_of_noComb
+  TypedTable.erase_app_inv
+  TypedTable.erase_comb_inv
+  TypedTable.aty_app_inv
+  TypedTable.aty_comb_inv
+  TypedTable.lift_step
+  TypedTable.rsteps_of_typed
+  TypedTable.annotate
+  TypedTable.ctx_pos
+  TypedTable.rsteps3
+  TypedTable.rsteps2
+  TypedTable.word_length
+  TypedTable.word_nil
+  TypedTable.word_of_inBasis
+  TypedTable.word_step_noCT
+  TypedTable.word_steps_noCT
+  TypedTable.not_tdefT_noCT
+  TypedTable.not_tdefC_noCT
+  TypedTable.word_step_noSCT
+  TypedTable.firstYZ_dup
+  TypedTable.firstYZ_steps
+  TypedTable.not_tdefS_noSCT
+  TypedTable.rightVar_rstep
+  TypedTable.rightVar_rsteps
+  TypedTable.rightVar_start3
+  TypedTable.not_tdefB_noB
+  TypedTable.varCount_zero_of_closed
+  TypedTable.argOne_rstep
+  TypedTable.argOne_rsteps
+  TypedTable.not_tdefS_noSB
+  TypedTable.word_step_noBC
+  TypedTable.lastZ_rsteps
+  TypedTable.not_tdefC_noBC
+  TypedTable.noComb_pos
+  TypedTable.noComb_no_step
+  TypedTable.srt_of_closed
+  TypedTable.srt_step
+  TypedTable.dup_ne
+  TypedTable.invW_step
+  TypedTable.invW_steps
+  TypedTable.not_tdefW_noCWT
+  TypedTable.matL3_basis
+  TypedTable.not_tdefS_noSW
+  TypedTable.not_tdefW_noSW
+  TypedTable.tneg7_sound
+  TypedTable.tdef7_iff
+  TypedTable.ttable7_counts
+  TypedTable.tpos7_J_free
+  TypedTable.tconv_iff_tdef
+  TypedTable.tconv7_iff
+
+/-- info: 'TypedTable.tdef7_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TypedTable.tdef7_iff
+
+-- TypedLogic (the typed table as a table of logics: normalization, thm7_iff)
+#audit_clean
+  TypedTable.pt_subst
+  TypedTable.HasTy.subst'
+  TypedTable.tyAs_of_gen
+  TypedTable.hasTyV_of_hasTy
+  TypedTable.red_exp
+  TypedTable.red_neut
+  TypedTable.red_comb
+  TypedTable.red_of_ty
+  TypedTable.normalize
+  TypedTable.self_mem_sufs
+  TypedTable.sufs_tail
+  TypedTable.nc_suf
+  TypedTable.nc_inv
+  TypedTable.ctx4_flat
+  TypedTable.ctx4_var
+  TypedTable.ctx4_suf
+  TypedTable.S_a
+  TypedTable.S_ab
+  TypedTable.S_abc
+  TypedTable.S_b
+  TypedTable.S_bc
+  TypedTable.S_c
+  TypedTable.B_a
+  TypedTable.B_ab
+  TypedTable.B_bc
+  TypedTable.B_b
+  TypedTable.B_c
+  TypedTable.C_a
+  TypedTable.C_b
+  TypedTable.C_abc
+  TypedTable.C_bc
+  TypedTable.C_c
+  TypedTable.W_a
+  TypedTable.W_aab
+  TypedTable.W_ab
+  TypedTable.W_b
+  TypedTable.T_a
+  TypedTable.T_ab
+  TypedTable.T_b
+  TypedTable.I_a
+  TypedTable.flat_dflt
+  TypedTable.tdef_of_gen
+  TypedTable.thm_of_tdef
+  TypedTable.J_a
+  TypedTable.J_abb
+  TypedTable.J_bb
+  TypedTable.J_b
+  TypedTable.JN_count
+  TypedTable.noJ_linear
+  TypedTable.last_step
+  TypedTable.last_steps
+  TypedTable.JN_last
+  TypedTable.noJ_last
+  TypedTable.out_step
+  TypedTable.JN_z
+  TypedTable.JN_out
+  TypedTable.noJ_out
+  TypedTable.thm7_iff
+  TypedTable.hil_iff
+  TypedTable.hil7_iff
+  TypedTable.thm7_J_free
+  TypedTable.thm_IJ
+
+/-- info: 'TypedTable.thm7_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TypedTable.thm7_iff
 
 -- Open Question A6: Block 21 collapse (block21_exact_12), Block 15 & 14 bridges, and diagonal self-application (p p ≠_β p)
 #audit_clean
