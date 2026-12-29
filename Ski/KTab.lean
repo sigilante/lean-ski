@@ -5,7 +5,9 @@ import Ski.KNeg
 
 `upos8_sound` (in `Ski.KTable`) and `uneg8_sound` decide 1015 of the 1024 pairs of a basis and a
 combinator outside it; `utable8_counts` counts them, and `uopen8_iff` lists the nine left open:
-`S`, `C`, `T`, `J` from `{B, W, K}` and from `{B, W, I, K}`, and `B` from `{J, K}`.(`Ski.KInter` closes the first eight: see `not_def_BWIK` and `def8_iff_upos8` there.)
+`S`, `C`, `T`, `J` from `{B, W, K}` and from `{B, W, I, K}`, and `B` from `{J, K}`.
+(`Ski.KInter` closes the first eight, `not_def_BWIK`, and `Ski.KJK` the last, `not_defB_JK`;
+the complete table is `def8_iff_upos8'` in `Ski.KJK`.)
 -/
 
 set_option autoImplicit false

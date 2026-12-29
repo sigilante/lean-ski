@@ -6,9 +6,11 @@ import Ski.KInter
 The counting types of `Ski.KInter`, with axioms for `J` and `K` (`Tj`), give expansion along
 steps of `J` and `K` (`tj_expand`) and head normalization of terms typed at an atom
 (`tj_atom_hnf`).  The rest is syntactic: neither `J` nor `K` looks at the last argument of a
-term (`blind_step`), and along a head reduction the last argument is either the variable one
-started with or a term `g c` where `g` shares its function part with a term that head-reduces
-to the current function part (`vz_step`).
+term (`blind_step`), and along a head reduction that starts at `P z`, with `z` not in `P`, either
+`z` disappears or the last argument is `z` or a term `g c`, where `g` equals, or shares its
+function part with, a term that head-reduces to the current function part (`vz_step`).
+
+"Defines" is `Def8`: by reduction, not conversion, on all arguments, variables included.
 
 * `not_defB_JK`: a basis inside `{J, K}` does not define `B`.
 * `def8_iff_upos8'`, `utable8_total`, `utable8''_counts`: the untyped table for eight
@@ -413,7 +415,8 @@ theorem tj_shape (t : KTerm) : ∀ n U τ, Tj n U t τ → JShape t := by
     · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨b, c, a, rfl⟩))))))
     · exact .inr (.inl ⟨_, .J b c d a⟩)
 
-/-- The head variable of a typed term is used, at a type with one arrow for each argument. -/
+/-- The head variable of a typed term is used, at a type with one arrow for each argument and
+for each arrow of the type of the term. -/
 theorem tj_spine (v : Nat) : ∀ (cs : List KTerm) (h : KTerm) (k : Nat),
     (∀ n U τ, Tj n U h τ → ∃ ν, (v, ν) ∈ U ∧ ν.arity = k + τ.arity ∧ ν.tgt = τ.tgt) →
     ∀ n U τ, Tj n U (apps h cs) τ →
@@ -497,7 +500,8 @@ theorem blind_steps {t u : KTerm} (h : JHs t u) : ∀ t', Rl t t' → ∃ u', JH
     obtain ⟨u', h2, R2⟩ := ih m' R1
     exact ⟨u', h1.trans h2, R2⟩
 
-/-- If `P N` head-reduces to a bare variable, so does `P N'`. -/
+/-- If `t` head-reduces to a bare variable, then `t'` head-reduces to the same variable, when
+`t'` is `t` or the two are applications with the same function part. -/
 theorem blind_var {t t' : KTerm} {v : Nat} (hR : Rl t t') (h : JHs t (.var v)) :
     JHs t' (.var v) := by
   obtain ⟨u', h', R'⟩ := blind_steps h t' hR
@@ -522,8 +526,8 @@ theorem vc_zero_jh (z : Nat) {t u : KTerm} (h : JH t u) : vc z t = 0 → vc z u 
     omega
 
 /-- The invariant of a head reduction that starts at `P z` with `z` not in `P`: `z` is gone, or
-the term is `P N` with `z` not in `P` and `N` either `z` or `g c`, where `g` shares its function
-part with a term that head-reduces to `P`. -/
+the term is `P N` with `z` not in `P` and `N` either `z` or `g c`, where `g` equals, or shares its
+function part with, a term that head-reduces to `P`. -/
 def Vz (z : Nat) (t : KTerm) : Prop :=
   vc z t = 0 ∨ ∃ P N, t = P ◦ N ∧ vc z P = 0 ∧
     (N = .var z ∨ ∃ P0 g c, Rl P0 g ∧ JHs P0 P ∧ N = g ◦ c)
@@ -708,8 +712,8 @@ theorem def8_iff_upos8' (bs : Basis8) (X : Comb8) :
   cases upos8 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) <;>
     cases uneg8'' X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) <;> simp
 
-/-- Counts over the 1024 pairs of a basis and a combinator outside it: 500 positive, 524
-negative. -/
+/-- Counts over the pairs of a basis and a combinator outside it (1024 of them, by
+`utable8_counts`): 500 positive, 524 negative. -/
 theorem utable8''_counts :
     (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
       combs8.filter fun X => !mk8 s b c w t i j k X && upos8 X s b c w t i j k).length = 500 ∧
