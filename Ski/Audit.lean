@@ -697,6 +697,7 @@ import Ski.KJK
 import Ski.A6Close2
 import Ski.SDynamicsGrowth
 import Ski.A6Wall2Diag
+import Ski.SDynamicsSharp
 
 /-!
 # The audit manifest — build-enforced
@@ -24023,3 +24024,55 @@ open Ski.Audit
 
 /-- info: 'A6Wall2Diag.diag_fp_not_conv_dynamics' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Wall2Diag.diag_fp_not_conv_dynamics
+
+#audit_clean
+  SDynamicsSharp.two_consecutive_spine_lengths_aux
+  SDynamicsSharp.two_consecutive_spine_lengths
+  SDynamicsSharp.spine_len_mod_ge_two_residues
+  SDynamicsSharp.step?_none_of_isHnf
+  SDynamicsSharp.orb_add_of_isHnf
+  SDynamicsSharp.eventually_constant_of_fold_ne_36
+  SDynamicsSharp.le_seven_eventually_constant
+  SDynamicsSharp.le_seven_eventually_periodic
+  SDynamicsSharp.w8_no_hnf
+  SDynamicsSharp.e11_no_hnf
+  SDynamicsSharp.e11_entry49_is_spike3
+  SDynamicsSharp.e11_no_early_spike3_le10
+  SDynamicsSharp.e11_no_early_spike3
+  SDynamicsSharp.e11_isSpike3_iff
+  SDynamicsSharp.bot8_0
+  SDynamicsSharp.bot8_1
+  SDynamicsSharp.bot8_2
+  SDynamicsSharp.bot8_3
+  SDynamicsSharp.bot8_4
+  SDynamicsSharp.bot8_5
+  SDynamicsSharp.bot8_6
+  SDynamicsSharp.bot8_7
+  SDynamicsSharp.bot8_8
+  SDynamicsSharp.bot8_9
+  SDynamicsSharp.bot8_10
+  SDynamicsSharp.bot8_11
+  SDynamicsSharp.bot8_12
+  SDynamicsSharp.bot8_13
+  SDynamicsSharp.bot8_14
+  SDynamicsSharp.bot8Terms
+  SDynamicsSharp.bot8Terms_length
+  SDynamicsSharp.bot8Terms_eq_filter
+  SDynamicsSharp.mem_bot8Terms
+  SDynamicsSharp.bot8_orbit_merges
+  SDynamicsSharp.bot8_14_not_eventually_periodic
+
+/-- info: 'SDynamicsSharp.two_consecutive_spine_lengths' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSharp.two_consecutive_spine_lengths
+
+/-- info: 'SDynamicsSharp.spine_len_mod_ge_two_residues' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSharp.spine_len_mod_ge_two_residues
+
+/-- info: 'SDynamicsSharp.le_seven_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSharp.le_seven_eventually_periodic
+
+/-- info: 'SDynamicsSharp.e11_isSpike3_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSharp.e11_isSpike3_iff
+
+/-- info: 'SDynamicsSharp.bot8_14_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSharp.bot8_14_not_eventually_periodic
