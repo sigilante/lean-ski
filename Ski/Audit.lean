@@ -23464,6 +23464,9 @@ open Ski.Audit
   TypedTable.tneg7_sound
   TypedTable.tdef7_iff
   TypedTable.ttable7_counts
+  TypedTable.tpos7_J_free
+  TypedTable.tconv_iff_tdef
+  TypedTable.tconv7_iff
 
 /-- info: 'TypedTable.tdef7_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TypedTable.tdef7_iff

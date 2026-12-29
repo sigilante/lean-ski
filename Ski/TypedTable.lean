@@ -16,7 +16,8 @@ every instance of the principal type of `X`.
   types of the basis are valid and the type of `X` is not (`Mat.valid_of_tdef`).  The matrix
   argument shows more than the statement: no closed term over the basis has the type at all.
 
-The matrices: `matIJ` (valid: `I`, `J`), `matSWIJ` (valid: `S`, `W`, `I`, `J`), `matL3`, the
+Only `matL3` is used for the final table (`tdef7_iff` in `Ski.TypedWeight`); the other three
+give `mneg7_sound`.  The matrices: `matIJ` (valid: `I`, `J`), `matSWIJ` (valid: `S`, `W`, `I`, `J`), `matL3`, the
 Łukasiewicz three-element chain (valid: `B`, `C`, `T`, `I`, `J`), and `matBIJ`, a four-element
 chain with a product that does not commute (valid: `B`, `I`, `J`).
 -/

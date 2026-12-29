@@ -1,7 +1,7 @@
 import Ski.TypedTable
 
 /-!
-# With types, `J` adds nothing
+# With types, `J` adds nothing to the other six
 
 The weight of a type: atoms get integers and `wt (a ⟶ b) = wt b - wt a`.  The type of an
 application weighs the sum of the weights of its two parts, so the weight of the type of a term
@@ -13,19 +13,23 @@ of the type of the argument they duplicate; `J` at `(a ⟶ b ⟶ b) ⟶ a ⟶ b 
 step `J x y z w → x y (x w z)` the terms `x`, `y`, `w` contain no variable.  The reduction is a
 chain of restricted steps (`RStep`).
 
-For restricted steps short invariants give six negative results (the word of a term is its
-variables read from left to right):
+For restricted steps six invariants give seven negative results, all for definability with types
+(the word of a term is its variables read from left to right):
 
 * `not_tdefT_noCT`, `not_tdefC_noCT`: inside `{S, B, W, I, J}` a step keeps the word or makes it
   longer;
-* `not_tdefS_noSCT`: inside `{B, W, I, J}` a step doubles a factor of the word;
-* `not_tdefB_noB`: without `B`, every argument holds at most one variable occurrence;
+* `not_tdefS_noSCT`: inside `{B, W, I, J}` a step doubles a (possibly empty) factor of the word;
+* `not_tdefB_noB`: without `B`, while the number of variable occurrences does not grow, every
+  argument holds at most one variable occurrence;
 * `not_tdefS_noSB`: inside `{C, W, T, I, J}` every argument holds at most one distinct variable;
-* `not_tdefC_noBC`: inside `{S, W, T, I, J}` a step keeps the word or swaps its first two letters;
+* `not_tdefC_noBC`: inside `{S, W, T, I, J}`, under the same condition and with every argument
+  holding at most one variable occurrence, a step keeps the word or swaps its first two letters;
 * `not_tdefW_noCWT`: inside `{S, B, I, J}`, while the word is `x y` no combinator stands to the
   right of a variable, and the first doubling does not give `x y y`.
 
 `tdef7_iff`: the table.  `TDef X bs` holds exactly when `tpos7 X` holds of the membership bits.
+`tpos7_J_free`: for `X` other than `J` the criterion does not depend on whether `J` is in the
+basis.  `tconv7_iff`: the same table for conversion at distinct variables.
 -/
 
 set_option autoImplicit false
@@ -394,7 +398,7 @@ theorem word_nil {t : BTerm} (h : varCountAll t = 0) : word t = [] :=
 theorem word_of_inBasis {bs : Basis} {F : BTerm} (hF : InBasis bs F) : word F = [] :=
   word_nil (varCountAll_of_inBasis hF)
 
-/-! ## Inside `{S, B, W, I, J}`: the word stays or grows -/
+/-! ## Inside `{S, B, W, I, J}`: the word stays or grows (restricted steps) -/
 
 theorem word_step_noCT {bs : Basis} (hC : bs .C = false) (hT : bs .T = false) {t u : BTerm}
     (h : RStep bs t u) : word u = word t ∨ (word t).length < (word u).length := by
@@ -432,7 +436,7 @@ theorem word_steps_noCT {bs : Basis} (hC : bs .C = false) (hT : bs .T = false) {
     · rw [← h]; exact ⟨i1, i2⟩
     · exact ⟨by omega, fun he => absurd he (by omega)⟩
 
-/-- (c) No `T` inside `{S, B, W, I, J}`. -/
+/-- No `T` with types inside `{S, B, W, I, J}`. -/
 theorem not_tdefT_noCT {bs : Basis} (hC : bs .C = false) (hT : bs .T = false) : ¬ TDef .T bs := by
   rintro ⟨F, hF, hty, hb⟩
   have hR := rsteps2 (t0 := .atom 0) (t1 := .atom 0 ⟶ .atom 1) (by decide) (by decide)
@@ -440,7 +444,7 @@ theorem not_tdefT_noCT {bs : Basis} (hC : bs .C = false) (hT : bs .T = false) : 
   have h := (word_steps_noCT hC hT hR).2
   simp [word, word_of_inBasis hF] at h
 
-/-- (c) No `C` inside `{S, B, W, I, J}`. -/
+/-- No `C` with types inside `{S, B, W, I, J}`. -/
 theorem not_tdefC_noCT {bs : Basis} (hC : bs .C = false) (hT : bs .T = false) : ¬ TDef .C bs := by
   rintro ⟨F, hF, hty, hb⟩
   have hR := rsteps3 (t0 := .atom 0 ⟶ .atom 0 ⟶ .atom 2) (t1 := .atom 0) (t2 := .atom 0)
@@ -449,7 +453,7 @@ theorem not_tdefC_noCT {bs : Basis} (hC : bs .C = false) (hT : bs .T = false) : 
   have h := (word_steps_noCT hC hT hR).2
   simp [word, word_of_inBasis hF] at h
 
-/-! ## Inside `{B, W, I, J}`: a step doubles a factor of the word -/
+/-! ## Inside `{B, W, I, J}`: a restricted step doubles a (possibly empty) factor of the word -/
 
 theorem word_step_noSCT {bs : Basis} (hS : bs .S = false) (hC : bs .C = false)
     (hT : bs .T = false) {t u : BTerm} (h : RStep bs t u) :
@@ -489,7 +493,7 @@ theorem firstYZ_steps {bs : Basis} (hS : bs .S = false) (hC : bs .C = false)
     obtain ⟨p, v, r, h1, h2⟩ := word_step_noSCT hS hC hT s
     rw [ih, h2, h1, firstYZ_dup]
 
-/-- (d2) No `S` inside `{B, W, I, J}`. -/
+/-- No `S` with types inside `{B, W, I, J}`. -/
 theorem not_tdefS_noSCT {bs : Basis} (hS : bs .S = false) (hC : bs .C = false)
     (hT : bs .T = false) : ¬ TDef .S bs := by
   rintro ⟨F, hF, hty, hb⟩
@@ -503,7 +507,7 @@ theorem not_tdefS_noSCT {bs : Basis} (hS : bs .S = false) (hC : bs .C = false)
   rw [e1] at h
   exact absurd h (by decide)
 
-/-! ## Without `B`: an argument holds at most one variable occurrence -/
+/-! ## Without `B`: while the count of variables does not grow, an argument holds at most one -/
 
 theorem rightVar_rstep {bs : Basis} (hB : bs .B = false) {t u : BTerm} (h : RStep bs t u)
     (hr : RightVarLe1 t) (heq : varCountAll t = varCountAll u) : RightVarLe1 u := by
@@ -550,7 +554,7 @@ theorem rightVar_start3 {bs : Basis} {F : BTerm} (hF : InBasis bs F) :
   ⟨⟨⟨rightVarLe1_of_inBasis hF, trivial, Nat.le_refl _⟩, trivial, Nat.le_refl _⟩, trivial,
     Nat.le_refl _⟩
 
-/-- (a) No `B` without `B`. -/
+/-- No `B` with types from a basis without `B`. -/
 theorem not_tdefB_noB {bs : Basis} (hB : bs .B = false) : ¬ TDef .B bs := by
   rintro ⟨F, hF, hty, hb⟩
   have hR := rsteps3 (t0 := .atom 1 ⟶ .atom 2) (t1 := .atom 0 ⟶ .atom 1) (t2 := .atom 0)
@@ -601,7 +605,7 @@ theorem argOne_rsteps {bs : Basis} (hS : bs .S = false) (hB : bs .B = false)
   | refl _ => exact ht
   | step s _ ih => exact ih (argOne_rstep hS hB s ht)
 
-/-- (d1) No `S` inside `{C, W, T, I, J}`. -/
+/-- No `S` with types inside `{C, W, T, I, J}`. -/
 theorem not_tdefS_noSB {bs : Basis} (hS : bs .S = false) (hB : bs .B = false) : ¬ TDef .S bs := by
   rintro ⟨F, hF, hty, hb⟩
   have hR := rsteps3 (t0 := .atom 0 ⟶ .atom 1 ⟶ .atom 3) (t1 := .atom 0 ⟶ .atom 1) (t2 := .atom 0)
@@ -611,7 +615,8 @@ theorem not_tdefS_noSB {bs : Basis} (hS : bs .S = false) (hB : bs .B = false) : 
   have := h.2.2 1 2 (by simp [varCount]) (by simp [varCount])
   omega
 
-/-! ## Inside `{S, W, T, I, J}`: a step keeps the word or swaps its first two letters -/
+/-! ## Inside `{S, W, T, I, J}`: under the same conditions a step keeps the word or swaps its
+first two letters -/
 
 theorem word_step_noBC {bs : Basis} (hB : bs .B = false) (hC : bs .C = false) {t u : BTerm}
     (h : RStep bs t u) (hr : RightVarLe1 t) (heq : varCountAll t = varCountAll u) :
@@ -676,7 +681,7 @@ theorem lastZ_rsteps {bs : Basis} (hB : bs .B = false) (hC : bs .C = false) {t n
       obtain ⟨rfl, rfl, rfl⟩ := e1
       exact ⟨q, p, e2⟩
 
-/-- (b) No `C` inside `{S, W, T, I, J}`. -/
+/-- No `C` with types inside `{S, W, T, I, J}`. -/
 theorem not_tdefC_noBC {bs : Basis} (hB : bs .B = false) (hC : bs .C = false) : ¬ TDef .C bs := by
   rintro ⟨F, hF, hty, hb⟩
   have hR := rsteps3 (t0 := .atom 0 ⟶ .atom 0 ⟶ .atom 2) (t1 := .atom 0) (t2 := .atom 0)
@@ -687,7 +692,7 @@ theorem not_tdefC_noBC {bs : Basis} (hB : bs .B = false) (hC : bs .C = false) : 
     ⟨0, 1, by simp [word, word_of_inBasis hF]⟩
   simp [word] at h
 
-/-! ## Inside `{S, B, I, J}`: no combinator to the right of a variable -/
+/-! ## Inside `{S, B, I, J}`: while the word is `x y`, no combinator to the right of a variable -/
 
 /-- No combinator stands to the right of a variable. -/
 def Srt : BTerm → Prop
@@ -858,7 +863,7 @@ theorem invW_steps {bs : Basis} (hC : bs .C = false) (hW : bs .W = false) (hT : 
   | refl _ => exact hi
   | step s _ ih => exact ih (invW_step hC hW hT s hi)
 
-/-- (e) No `W` inside `{S, B, I, J}`. -/
+/-- No `W` with types inside `{S, B, I, J}`. -/
 theorem not_tdefW_noCWT {bs : Basis} (hC : bs .C = false) (hW : bs .W = false)
     (hT : bs .T = false) : ¬ TDef .W bs := by
   rintro ⟨F, hF, hty, hb⟩
@@ -872,7 +877,7 @@ theorem not_tdefW_noCWT {bs : Basis} (hC : bs .C = false) (hW : bs .W = false)
   · simp [word] at h
   · exact h (by simp [word])
 
-/-! ## Without `S` and `W`: the Łukasiewicz chain -/
+/-! ## Without `S` and `W`: the Łukasiewicz chain (no `S`, no `W` with types) -/
 
 theorem matL3_basis {bs : Basis} (hS : bs .S = false) (hW : bs .W = false) :
     ∀ Y, bs Y = true → matL3.Valid Y := by
@@ -969,5 +974,92 @@ theorem ttable7_counts :
       combs7.all fun X => member7 X s b c w t i j || !tpos7 X s b c w t i j).length = 71 := by
   set_option maxRecDepth 100000 in
   decide
+
+/-- With types, `J` adds nothing to the other six: for `X` other than `J` the criterion does not
+depend on whether `J` is in the basis. -/
+theorem tpos7_J_free (X : Comb) (hX : X ≠ .J) (s b c w t i j : Bool) :
+    tpos7 X s b c w t i j = tpos7 X s b c w t i false := by
+  cases X
+  · rfl
+  · rfl
+  · rfl
+  · rfl
+  · rfl
+  · rfl
+  · exact absurd rfl hX
+
+/-! ## The table for conversion -/
+
+/-- The term `F` applied to distinct variables converts to the right-hand side of the rule of
+`X` at those variables. -/
+def BehConv (X : Comb) (bs : Basis) (F : BTerm) : Prop :=
+  match X with
+  | .S => BConv bs (F ⋄ vx ⋄ vy ⋄ vz) ((vx ⋄ vz) ⋄ (vy ⋄ vz))
+  | .B => BConv bs (F ⋄ vx ⋄ vy ⋄ vz) (vx ⋄ (vy ⋄ vz))
+  | .C => BConv bs (F ⋄ vx ⋄ vy ⋄ vz) ((vx ⋄ vz) ⋄ vy)
+  | .W => BConv bs (F ⋄ vx ⋄ vy) ((vx ⋄ vy) ⋄ vy)
+  | .T => BConv bs (F ⋄ vx ⋄ vy) (vy ⋄ vx)
+  | .I => BConv bs (F ⋄ vx) vx
+  | .J => BConv bs (F ⋄ vx ⋄ vy ⋄ vz ⋄ vw) ((vx ⋄ vy) ⋄ ((vx ⋄ vw) ⋄ vz))
+
+/-- Typed definability by conversion, at distinct variables. -/
+def TConv (X : Comb) (bs : Basis) : Prop := ∃ F, InBasis bs F ∧ TyAs X F ∧ BehConv X bs F
+
+open BConfluence in
+theorem tconv_iff_tdef (bs : Basis) (X : Comb) : TConv X bs ↔ TDef X bs := by
+  constructor
+  · rintro ⟨F, hF, hty, h⟩
+    refine ⟨F, hF, hty, ?_⟩
+    cases X
+    · intro x y z
+      have r := bsteps_subst (ConvUpgrade.sub4 x y z z)
+        (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+      simp only [subst, subst_closed _ hF] at r
+      exact r
+    · intro x y z
+      have r := bsteps_subst (ConvUpgrade.sub4 x y z z)
+        (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+      simp only [subst, subst_closed _ hF] at r
+      exact r
+    · intro x y z
+      have r := bsteps_subst (ConvUpgrade.sub4 x y z z)
+        (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+      simp only [subst, subst_closed _ hF] at r
+      exact r
+    · intro x y
+      have r := bsteps_subst (ConvUpgrade.sub4 x y y y)
+        (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+      simp only [subst, subst_closed _ hF] at r
+      exact r
+    · intro x y
+      have r := bsteps_subst (ConvUpgrade.sub4 x y y y)
+        (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+      simp only [subst, subst_closed _ hF] at r
+      exact r
+    · intro x
+      have r := bsteps_subst (ConvUpgrade.sub4 x x x x)
+        (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+      simp only [subst, subst_closed _ hF] at r
+      exact r
+    · intro x y z w
+      have r := bsteps_subst (ConvUpgrade.sub4 x y z w)
+        (bconv_normal h (normal_of_varOnly (by simp [VarOnly])))
+      simp only [subst, subst_closed _ hF] at r
+      exact r
+  · rintro ⟨F, hF, hty, hb⟩
+    refine ⟨F, hF, hty, ?_⟩
+    cases X
+    · exact bconv_of_bsteps (hb vx vy vz)
+    · exact bconv_of_bsteps (hb vx vy vz)
+    · exact bconv_of_bsteps (hb vx vy vz)
+    · exact bconv_of_bsteps (hb vx vy)
+    · exact bconv_of_bsteps (hb vx vy)
+    · exact bconv_of_bsteps (hb vx)
+    · exact bconv_of_bsteps (hb vx vy vz vw)
+
+/-- **The typed table, for conversion.** -/
+theorem tconv7_iff (bs : Basis) (X : Comb) :
+    TConv X bs ↔ tpos7 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) = true :=
+  (tconv_iff_tdef bs X).trans (tdef7_iff bs X)
 
 end TypedTable
