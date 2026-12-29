@@ -687,6 +687,7 @@ import Ski.ConvUpgrade
 import Ski.FullTable
 import Ski.TypedTable
 import Ski.TypedWeight
+import Ski.TypedLogic
 
 /-!
 # The audit manifest — build-enforced
@@ -23470,3 +23471,71 @@ open Ski.Audit
 
 /-- info: 'TypedTable.tdef7_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TypedTable.tdef7_iff
+
+-- TypedLogic (the typed table as a table of logics: normalization, thm7_iff)
+#audit_clean
+  TypedTable.pt_subst
+  TypedTable.HasTy.subst'
+  TypedTable.tyAs_of_gen
+  TypedTable.hasTyV_of_hasTy
+  TypedTable.red_exp
+  TypedTable.red_neut
+  TypedTable.red_comb
+  TypedTable.red_of_ty
+  TypedTable.normalize
+  TypedTable.self_mem_sufs
+  TypedTable.sufs_tail
+  TypedTable.nc_suf
+  TypedTable.nc_inv
+  TypedTable.ctx4_flat
+  TypedTable.ctx4_var
+  TypedTable.ctx4_suf
+  TypedTable.S_a
+  TypedTable.S_ab
+  TypedTable.S_abc
+  TypedTable.S_b
+  TypedTable.S_bc
+  TypedTable.S_c
+  TypedTable.B_a
+  TypedTable.B_ab
+  TypedTable.B_bc
+  TypedTable.B_b
+  TypedTable.B_c
+  TypedTable.C_a
+  TypedTable.C_b
+  TypedTable.C_abc
+  TypedTable.C_bc
+  TypedTable.C_c
+  TypedTable.W_a
+  TypedTable.W_aab
+  TypedTable.W_ab
+  TypedTable.W_b
+  TypedTable.T_a
+  TypedTable.T_ab
+  TypedTable.T_b
+  TypedTable.I_a
+  TypedTable.flat_dflt
+  TypedTable.tdef_of_gen
+  TypedTable.thm_of_tdef
+  TypedTable.J_a
+  TypedTable.J_abb
+  TypedTable.J_bb
+  TypedTable.J_b
+  TypedTable.JN_count
+  TypedTable.noJ_linear
+  TypedTable.last_step
+  TypedTable.last_steps
+  TypedTable.JN_last
+  TypedTable.noJ_last
+  TypedTable.out_step
+  TypedTable.JN_z
+  TypedTable.JN_out
+  TypedTable.noJ_out
+  TypedTable.thm7_iff
+  TypedTable.hil_iff
+  TypedTable.hil7_iff
+  TypedTable.thm7_J_free
+  TypedTable.thm_IJ
+
+/-- info: 'TypedTable.thm7_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TypedTable.thm7_iff
