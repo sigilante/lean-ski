@@ -23805,6 +23805,10 @@ open Ski.Audit
   KTable.tneg8'_sound
   KTable.ttable8'_total
   KTable.ttable8'_counts
+  KTable.mem_bases8
+  KTable.mem_combs8
+  KTable.def8_iff_upos8
+  KTable.tdef8_iff_tpos8
 
 /-- info: 'KTable.not_defT_BWIK' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms KTable.not_defT_BWIK

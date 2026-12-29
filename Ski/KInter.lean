@@ -14,6 +14,10 @@ argument once for each member of `M`; an argument that is not used is not typed.
 * `head_strict`: if a typed term has a use, then applied to as many arbitrary arguments as its
   type has arrows it head-reduces to a term with a used variable at the head.
 * `not_defT_BWIK`: a basis inside `{B, W, I, K}` does not define `T`.
+* `not_def_BWIK`: nor `S`, `C` or `J`.
+* `def8_iff_upos8`, `tdef8_iff_tpos8`, with `utable8'_counts` and `ttable8'_counts`: the tables
+  for eight combinators with these pairs closed.  Untyped: one pair is left undecided by the
+  criteria (`B` from `{J, K}`); nothing is proved about it.  Typed: none.
 -/
 
 set_option autoImplicit false
@@ -43,7 +47,9 @@ abbrev Uses := List (Nat × ITy)
 def parr (p : List ITy × ITy) : ITy := .arr p.1 p.2
 
 mutual
-/-- `Ty n U t τ`: `t` has type `τ` by a derivation of size `n` whose variable axioms are `U`. -/
+/-- `Ty n U t τ`: `t` has type `τ` by a derivation of size `n` whose variable axioms are `U`.
+The size is weighted: an axiom of `B` counts one more than the number of types of its second
+argument, so that a step of `B` lowers the size. -/
 inductive Ty : Nat → Uses → KTerm → ITy → Prop
   | var (x : Nat) (τ : ITy) : Ty 1 [(x, τ)] (.var x) τ
   | I (τ : ITy) : Ty 1 [] kI (.arr [τ] τ)
@@ -503,7 +509,8 @@ theorem ty_uses (t : KTerm) : ∀ n U τ, Ty n U t τ → ∀ p, p ∈ U → 1 �
     · have := tyL_uses iha M ha p hp
       simp only [vc]; omega
 
-/-- A typed term is a variable applied to terms, or has a head step, or is one of `I`, `K`,
+/-- The shapes of a typed term (`ty_shape`): a variable applied to terms, a term with a head
+step, or one of `I`, `K`,
 `K a`, `W`, `W a`, `B`, `B a`, `B a b`. -/
 def Shape (t : KTerm) : Prop :=
   (∃ v cs, t = apps (.var v) cs) ∨ (∃ t', HStep t t') ∨ t = kI ∨ t = kK ∨ (∃ a, t = kK ◦ a) ∨
@@ -655,7 +662,7 @@ theorem eqv_ne {U U' : Uses} (h : Eqv U U') (hU : U ≠ []) : U' ≠ [] := by
   | nil => exact absurd rfl hU
   | cons p l => exact List.ne_nil_of_mem ((h p).1 (List.mem_cons_self ..))
 
-/-- An upper bound for the variables of a term. -/
+/-- A strict upper bound for the variables of a term. -/
 def bd : KTerm → Nat
   | .comb _ => 0
   | .var n => n + 1
@@ -719,8 +726,8 @@ has arrows. -/
 def Head (U : Uses) (t : KTerm) (as : List KTerm) : Prop :=
   ∃ v ν cs, HSteps (apps t as) (apps (.var v) cs) ∧ (v, ν) ∈ U ∧ ν.arity = cs.length
 
-/-- Given the head lemma below a size: a term with a typing that has a use has no typing
-without one. -/
+/-- Given the head lemma below a size `N`: a term with a typing that has a use, of size below
+`N`, has no typing without a use (of any size). -/
 theorem uses_agree {N : Nat}
     (IH : ∀ n, n < N → ∀ (U : Uses) (t : KTerm) (τ : ITy), Ty n U t τ → U ≠ [] →
       ∀ as : List KTerm, as.length = τ.arity → Head U t as)
@@ -1015,7 +1022,7 @@ theorem uneg8'_sound {bs : Basis8} (X : Comb8)
         | exact absurd h (by decide)
         | exact not_def_BWIK hS hC hT hJ _ (by decide)
 
-/-- The one pair left open: `B` from `{J, K}`. -/
+/-- The one pair that neither criterion decides: `B` from `{J, K}`. -/
 def uopen8' (X : Comb8) (s b c w t i j k : Bool) : Bool :=
   match X with
   | .B => !s && !b && !c && !w && !t && !i && j && k
@@ -1076,5 +1083,38 @@ theorem ttable8'_counts :
     (bases8.flatMap fun (s, b, c, w, t, i, j, k) =>
       combs8.filter fun X => !mk8 s b c w t i j k X && tneg8' X s b c w t i j k).length = 678 := by
   decide
+
+theorem mem_bases8 (s b c w t i j k : Bool) : (s, b, c, w, t, i, j, k) ∈ bases8 := by
+  cases s <;> cases b <;> cases c <;> cases w <;> cases t <;> cases i <;> cases j <;> cases k <;>
+    decide
+
+theorem mem_combs8 (X : Comb8) : X ∈ combs8 := by cases X <;> decide
+
+/-- The untyped table as a statement about definability: away from the one undecided pair, a
+basis defines a combinator exactly when the positive criterion holds. -/
+theorem def8_iff_upos8 (bs : Basis8) (X : Comb8)
+    (ho : uopen8' X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) = false) :
+    Def8 X bs ↔ upos8 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) = true := by
+  refine ⟨fun hd => ?_, upos8_sound' X⟩
+  have h1 := List.all_eq_true.1 uopen8'_iff _
+    (mem_bases8 (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K))
+  have h2 := List.all_eq_true.1 h1 X (mem_combs8 X)
+  have hn := mt (uneg8'_sound (bs := bs) X) (not_not_intro hd)
+  simp only [ho] at h2
+  revert h2 hn
+  cases upos8 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) <;>
+    cases uneg8' X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) <;> simp
+
+/-- The typed table as a statement about definability, for every basis and combinator. -/
+theorem tdef8_iff_tpos8 (bs : Basis8) (X : Comb8) :
+    TDef8 X bs ↔ tpos8 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) = true := by
+  refine ⟨fun hd => ?_, tpos8_sound X⟩
+  have h1 := List.all_eq_true.1 ttable8'_total _
+    (mem_bases8 (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K))
+  have h2 := List.all_eq_true.1 h1 X (mem_combs8 X)
+  have hn := mt (tneg8'_sound (bs := bs) X) (not_not_intro hd)
+  revert h2 hn
+  cases tpos8 X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) <;>
+    cases tneg8' X (bs .S) (bs .B) (bs .C) (bs .W) (bs .T) (bs .I) (bs .J) (bs .K) <;> simp
 
 end KTable

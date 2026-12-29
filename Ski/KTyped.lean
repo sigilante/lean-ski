@@ -7,6 +7,7 @@ import Ski.KTab
 
 * `TDef8 X bs`: typed definability.  `tpos8_sound`, `tneg8_sound`, `ttable8_counts`: the typed
   table, with two pairs left open (`J` from `{B, W, K}` and from `{B, W, I, K}`).
+  (`Ski.KInter` closes both: `tdef8_iff_tpos8`.)
 * `Thm8 bs τ`: some closed term over `bs` has the type `τ`.  By `hil8_iff` these are the
   theorems of the system `Hil8`, whose axioms are the principal types of the combinators of
   `bs`, with substitution and detachment.  `thm8_iff`, `hil8_table`: the table of logics,
