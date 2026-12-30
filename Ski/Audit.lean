@@ -716,6 +716,7 @@ import Ski.SI6Power
 import Ski.SI3Raise
 import Ski.A6Wall2Close
 import Ski.A6W30Close
+import Ski.LamIBasis
 
 /-!
 # The audit manifest — build-enforced
@@ -25133,3 +25134,154 @@ open Ski.Audit
 
 /-- info: 'A6W30Close.a6W30Close_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6W30Close.a6W30Close_summary
+
+-- λI Combinator Bases: Rosser's `{J, I}`, pure-β bracket abstraction, compact 22-node single-combinator λI basis `X22`, & impossibility of any proper single-combinator λI basis
+#audit_clean
+  LamIBasis.hasFree
+  LamIBasis.isLamIB
+  LamIBasis.IsLamI
+  LamIBasis.closedAt
+  LamIBasis.Closed
+  LamIBasis.LConv
+  LamIBasis.LConv.refl
+  LamIBasis.LConv.symm
+  LamIBasis.LConv.trans
+  LamIBasis.LConv.of_steps
+  LamIBasis.LConv.app
+  LamIBasis.LConv.lam
+  LamIBasis.LConv.normal_eq
+  LamIBasis.hasFree_ren
+  LamIBasis.isLamI_ren
+  LamIBasis.hasFree_sub
+  LamIBasis.isLamI_up
+  LamIBasis.isLamI_sub
+  LamIBasis.isLamI_beta1
+  LamIBasis.isLamI_step_and_free
+  LamIBasis.isLamI_step
+  LamIBasis.isLamI_steps
+  LamIBasis.lapps
+  LamIBasis.lams
+  LamIBasis.lsize
+  LamIBasis.lamI
+  LamIBasis.lamB
+  LamIBasis.lamC
+  LamIBasis.lamW
+  LamIBasis.lamS
+  LamIBasis.lamT
+  LamIBasis.lamJ
+  LamIBasis.std_combinators_closed_lamI
+  LamIBasis.Gen
+  LamIBasis.Gen.conv_transfer
+  LamIBasis.BasisJI
+  LamIBasis.BasisBCWI
+  LamIBasis.BasisSBCI
+  LamIBasis.T_ji
+  LamIBasis.Q_ji
+  LamIBasis.JT_ji
+  LamIBasis.C_ji
+  LamIBasis.B_ji
+  LamIBasis.W_ji
+  LamIBasis.S_bcw
+  LamIBasis.J_sbc
+  LamIBasis.W_jibct
+  LamIBasis.T_ji_steps
+  LamIBasis.C_ji_steps
+  LamIBasis.B_ji_steps
+  LamIBasis.W_jibct_steps
+  LamIBasis.W_ji_steps
+  LamIBasis.S_bcw_steps
+  LamIBasis.J_sbc_steps
+  LamIBasis.T_ji_gen
+  LamIBasis.Q_ji_gen
+  LamIBasis.JT_ji_gen
+  LamIBasis.C_ji_gen
+  LamIBasis.B_ji_gen
+  LamIBasis.W_ji_gen
+  LamIBasis.S_bcw_gen
+  LamIBasis.J_sbc_gen
+  LamIBasis.gen_BCWI_to_JI
+  LamIBasis.gen_SBCI_to_BCWI
+  LamIBasis.gen_JI_to_SBCI
+  LamIBasis.unshift
+  LamIBasis.ren_id_of_free
+  LamIBasis.ren_succ_unshift
+  LamIBasis.hasFree_unshift
+  LamIBasis.GenBCWIOpen
+  LamIBasis.closed_ren_id
+  LamIBasis.genBCWIOpen_unshift
+  LamIBasis.absBCWI
+  LamIBasis.sub_up_beta1_ren2
+  LamIBasis.lsteps_lamB
+  LamIBasis.lsteps_lamC
+  LamIBasis.lsteps_lamS
+  LamIBasis.lsteps_app_lam_var0
+  LamIBasis.lsteps_ren
+  LamIBasis.absBCWI_spec
+  LamIBasis.toBCWI
+  LamIBasis.toBCWI_spec
+  LamIBasis.lamI_complete_BCWI
+  LamIBasis.lamI_complete_JI
+  LamIBasis.lamX22
+  LamIBasis.lamX25
+  LamIBasis.lamX22_size
+  LamIBasis.lamX25_size
+  LamIBasis.lamX22_closed_lamI
+  LamIBasis.lamX25_closed_lamI
+  LamIBasis.T_x22
+  LamIBasis.I_x22
+  LamIBasis.J_x22
+  LamIBasis.I_x25
+  LamIBasis.J_x25
+  LamIBasis.T_x22_steps
+  LamIBasis.I_x22_steps
+  LamIBasis.J_x22_steps
+  LamIBasis.I_x25_steps
+  LamIBasis.J_x25_steps
+  LamIBasis.I_x22_gen
+  LamIBasis.J_x22_gen
+  LamIBasis.I_x25_gen
+  LamIBasis.J_x25_gen
+  LamIBasis.single_combinator_lamI_complete
+  LamIBasis.single_combinator_lamI_complete_X25
+  LamIBasis.NoBareVarLam
+  LamIBasis.noBareVarLam_ren
+  LamIBasis.noBareVarLam_up
+  LamIBasis.noBareVarLam_sub
+  LamIBasis.noBareVarLam_beta1
+  LamIBasis.step_ne_var_of_noBareVarLam
+  LamIBasis.noBareVarLam_step
+  LamIBasis.noBareVarLam_steps
+  LamIBasis.noBareVarLam_not_conv_I
+  LamIBasis.gen_noBareVarLam_not_I
+  LamIBasis.LamFree
+  LamIBasis.lamFree_noBareVarLam
+  LamIBasis.lams_noBareVarLam
+  LamIBasis.no_I_from_SBCWTJ
+  LamIBasis.gen_I_steps_I
+  LamIBasis.gen_I_not_conv_J
+  LamIBasis.no_proper_single_lamI_basis
+  LamIBasis.lamIBasis_summary
+
+/-- info: 'LamIBasis.isLamI_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIBasis.isLamI_steps
+
+/-- info: 'LamIBasis.lamI_complete_BCWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIBasis.lamI_complete_BCWI
+
+/-- info: 'LamIBasis.lamI_complete_JI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIBasis.lamI_complete_JI
+
+/-- info: 'LamIBasis.single_combinator_lamI_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIBasis.single_combinator_lamI_complete
+
+/-- info: 'LamIBasis.single_combinator_lamI_complete_X25' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIBasis.single_combinator_lamI_complete_X25
+
+/-- info: 'LamIBasis.no_I_from_SBCWTJ' depends on axioms: [propext] -/
+#guard_msgs in #print axioms LamIBasis.no_I_from_SBCWTJ
+
+/-- info: 'LamIBasis.no_proper_single_lamI_basis' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIBasis.no_proper_single_lamI_basis
+
+/-- info: 'LamIBasis.lamIBasis_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIBasis.lamIBasis_summary
