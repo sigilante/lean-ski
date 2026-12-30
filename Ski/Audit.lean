@@ -712,6 +712,7 @@ import Ski.CtTen
 import Ski.SDynamicsAtlas8
 import Ski.SI5HnfIndex
 import Ski.SDynamicsHighGrowth
+import Ski.SI6Power
 
 /-!
 # The audit manifest — build-enforced
@@ -25004,3 +25005,31 @@ open Ski.Audit
 
 /-- info: 'SDynamicsHighGrowth.highGrowth_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamicsHighGrowth.highGrowth_summary
+
+-- SI6: Fast-growing positive arithmetic strictly inside `{S, B, I}` (`exp`, `n^n`, `tower2`) contrasted with `ConvUpgrade.floor_terms_conv`
+#audit_clean
+  SI6Power.iterApp_add
+  SI6Power.bsteps_iterApp_arg
+  SI6Power.bsteps_iterApp_mul
+  SI6Power.iterApp_churchSBI
+  SI6Power.exp_sbi_spec
+  SI6Power.powSelf_sbi
+  SI6Power.powSelf_sbi_inBasis
+  SI6Power.powSelf_sbi_spec
+  SI6Power.tower2
+  SI6Power.tower2_pos
+  SI6Power.churchSBI_powSelf_step
+  SI6Power.tower2_sbi_spec
+  SI6Power.si6_fast_growing_summary
+
+/-- info: 'SI6Power.exp_sbi_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI6Power.exp_sbi_spec
+
+/-- info: 'SI6Power.powSelf_sbi_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI6Power.powSelf_sbi_spec
+
+/-- info: 'SI6Power.tower2_sbi_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI6Power.tower2_sbi_spec
+
+/-- info: 'SI6Power.si6_fast_growing_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI6Power.si6_fast_growing_summary
