@@ -703,6 +703,7 @@ import Ski.ClassicOpen2
 import Ski.A6Wrap
 import Ski.WordProblemBot
 import Ski.CtNine
+import Ski.SDynamicsSuper
 
 /-!
 # The audit manifest — build-enforced
@@ -24281,3 +24282,62 @@ open Ski.Audit
 
 /-- info: 'CtNine.ct_nine' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CtNine.ct_nine
+
+-- Pure-S Dynamics (Ski.SDynamicsSuper): 10-leaf exponential-doubling witness e10
+-- (Delta_m = 120 * 2^m - 12, beating e11's 11-leaf record), full-run Delta = +3 spike
+-- characterization, non-periodicity, and =_beta separation from e11.
+#audit_clean
+  SDynamicsSuper.e10
+  SDynamicsSuper.e10_pure
+  SDynamicsSuper.e10_leaves
+  SDynamicsSuper.e10_fold
+  SDynamicsSuper.e10_no_hnf
+  SDynamicsSuper.aE10
+  SDynamicsSuper.bE10
+  SDynamicsSuper.p10
+  SDynamicsSuper.q10
+  SDynamicsSuper.r10
+  SDynamicsSuper.spineLen_aE10
+  SDynamicsSuper.spineLen_bE10
+  SDynamicsSuper.spineLen_p10
+  SDynamicsSuper.spineLen_q10
+  SDynamicsSuper.aSteps10
+  SDynamicsSuper.uSteps10
+  SDynamicsSuper.e10Gap
+  SDynamicsSuper.e10SpikeTime
+  SDynamicsSuper.e10StageTime
+  SDynamicsSuper.e10_a0_step
+  SDynamicsSuper.e10_a_step
+  SDynamicsSuper.e10_a_step_le3
+  SDynamicsSuper.e10_u_step
+  SDynamicsSuper.e10_u_step_le3
+  SDynamicsSuper.e10_stage_step
+  SDynamicsSuper.isSpike3
+  SDynamicsSuper.peelSpine
+  SDynamicsSuper.e10Entry55B
+  SDynamicsSuper.e10Entry55B_eq
+  SDynamicsSuper.exists_apps_of_peel
+  SDynamicsSuper.e10_entry55
+  SDynamicsSuper.e10_stage_orb
+  SDynamicsSuper.e10_isSpike3_iff
+  SDynamicsSuper.e10_gap_formula
+  SDynamicsSuper.e10_not_eventually_periodic
+  SDynamicsSuper.e10_not_conv_e11
+
+/-- info: 'SDynamicsSuper.e10_no_hnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSuper.e10_no_hnf
+
+/-- info: 'SDynamicsSuper.e10_stage_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSuper.e10_stage_step
+
+/-- info: 'SDynamicsSuper.e10_isSpike3_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSuper.e10_isSpike3_iff
+
+/-- info: 'SDynamicsSuper.e10_gap_formula' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSuper.e10_gap_formula
+
+/-- info: 'SDynamicsSuper.e10_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSuper.e10_not_eventually_periodic
+
+/-- info: 'SDynamicsSuper.e10_not_conv_e11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsSuper.e10_not_conv_e11
