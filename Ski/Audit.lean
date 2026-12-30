@@ -714,6 +714,11 @@ import Ski.SI5HnfIndex
 import Ski.SDynamicsHighGrowth
 import Ski.SI6Power
 import Ski.SI3Raise
+import Ski.JumpW8
+import Ski.JumpE9
+import Ski.JumpWm
+import Ski.JumpAtlasB
+import Ski.JumpAtlasC
 import Ski.A6Wall2Close
 import Ski.A6W30Close
 
@@ -25059,6 +25064,161 @@ open Ski.Audit
   SI3Raise.tower2_le_lvl
   SI3Raise.raise_ge_tower
   SI3Raise.lvl_one
+
+-- SpineJumpWord: exact jump words of head runs (the morphic-jumps goal, 2026-12-31).
+#audit_clean
+  SpineJumpWord.J
+  SpineJumpWord.J_length
+  SpineJumpWord.J_add
+  SpineJumpWord.sub
+  SpineJumpWord.sub_apps
+  SpineJumpWord.hs?
+  SpineJumpWord.hs?_form
+  SpineJumpWord.headS
+  SpineJumpWord.headS_of_hs?
+  SpineJumpWord.nxt_of_hs?
+  SpineJumpWord.nxt_inst
+  SpineJumpWord.spineLen_inst
+  SpineJumpWord.okN
+  SpineJumpWord.headS_of_okN
+  SpineJumpWord.seg
+  SpineJumpWord.J_eq_map
+
+-- JumpW8: exact jump words of head runs (the morphic-jumps goal, 2026-12-31).
+#audit_clean
+  JumpW8.P
+  JumpW8.word8
+  JumpW8.J_block10
+  JumpW8.J_unwind
+  JumpW8.w8_stage_word
+  JumpW8.w8_stage_word_orbit
+  JumpW8.words8
+  JumpW8.stageStep8_ge
+  JumpW8.w8_jumps_from_104
+
+-- JumpE9: exact jump words of head runs (the morphic-jumps goal, 2026-12-31).
+#audit_clean
+  JumpE9.aW9
+  JumpE9.uW9
+  JumpE9.wordE9
+  JumpE9.uW9_zero
+  JumpE9.uW9_succ
+  JumpE9.J_cons
+  JumpE9.J_a0
+  JumpE9.J_a
+  JumpE9.J_u
+  JumpE9.e9_stage_word
+  JumpE9.e9_stage_word_orbit
+  JumpE9.wordsE9
+  JumpE9.e9StageTime_succ
+  JumpE9.e9StageTime_ge
+  JumpE9.e9_jumps_from_30
+
+-- JumpWm: exact jump words of head runs (the morphic-jumps goal, 2026-12-31).
+#audit_clean
+  JumpWm.macroW
+  JumpWm.Q
+  JumpWm.wordW
+  JumpWm.J_one
+  JumpWm.J_succ
+  JumpWm.J_iterS_unwind
+  JumpWm.spineLen_B2
+  JumpWm.J_macro
+  JumpWm.J_peel_one
+  JumpWm.J_peel
+  JumpWm.wm_stage_word
+  JumpWm.wm_stage_word_orbit
+  JumpWm.wordsW
+  JumpWm.wStageStep_ge
+  JumpWm.wm_jumps_from_1
+
+-- JumpAtlasA: exact jump words of head runs (the morphic-jumps goal, 2026-12-31).
+#audit_clean
+  JumpAtlasA.rep
+  JumpAtlasA.rep_snoc
+  JumpAtlasA.rep_rotate
+  JumpAtlasA.word0
+  JumpAtlasA.word0_eq
+  JumpAtlasA.peel0
+  JumpAtlasA.unwind0
+  JumpAtlasA.bot8_0_stage_word
+  JumpAtlasA.bot8_0_stage_word_orbit
+  JumpAtlasA.words0
+  JumpAtlasA.stageStep0_ge
+  JumpAtlasA.bot8_0_jumps_from_19
+  JumpAtlasA.Q1
+  JumpAtlasA.word1
+  JumpAtlasA.unwind1
+  JumpAtlasA.tail1
+  JumpAtlasA.pass1
+  JumpAtlasA.bot8_1_stage_word
+  JumpAtlasA.bot8_1_stage_word_orbit
+  JumpAtlasA.words1
+  JumpAtlasA.stageStep1_ge
+  JumpAtlasA.bot8_1_jumps_from_40
+  JumpAtlasA.word4
+  JumpAtlasA.peel4
+  JumpAtlasA.unwind4
+  JumpAtlasA.bot8_4_stage_word
+  JumpAtlasA.bot8_4_stage_word_orbit
+  JumpAtlasA.words4
+  JumpAtlasA.stageStep4_ge
+  JumpAtlasA.bot8_4_jumps_from_19
+
+-- JumpAtlasB: exact jump words of head runs (the morphic-jumps goal, 2026-12-31).
+#audit_clean
+  JumpAtlasB.Q7
+  JumpAtlasB.word7
+  JumpAtlasB.J_one
+  JumpAtlasB.orb_one
+  JumpAtlasB.okN_C7_0
+  JumpAtlasB.J_C7_0_skel
+  JumpAtlasB.J_C7_0
+  JumpAtlasB.J_C7
+  JumpAtlasB.bot8_7_stage_word
+  JumpAtlasB.bot8_7_stage_word_orbit
+  JumpAtlasB.words7
+  JumpAtlasB.stageStep7_ge
+  JumpAtlasB.bot8_7_jumps_from_121
+  JumpAtlasB.J_S
+  JumpAtlasB.Q9
+  JumpAtlasB.V9
+  JumpAtlasB.word9
+  JumpAtlasB.okN_SA9_0
+  JumpAtlasB.J_SA9_0_skel
+  JumpAtlasB.J_SA9_0
+  JumpAtlasB.J_SA9
+  JumpAtlasB.J_X9
+  JumpAtlasB.block9
+  JumpAtlasB.bot8_9_stage_word
+  JumpAtlasB.bot8_9_stage_word_orbit
+  JumpAtlasB.words9
+  JumpAtlasB.stageStep9_ge
+  JumpAtlasB.bot8_9_jumps_from_151
+  JumpAtlasB.J_chain
+  JumpAtlasB.J_S1
+  JumpAtlasB.T5
+  JumpAtlasB.Q5
+  JumpAtlasB.word5a
+  JumpAtlasB.word5b
+  JumpAtlasB.word5
+  JumpAtlasB.seg_SP5
+  JumpAtlasB.J_SP5
+  JumpAtlasB.orb_SP5
+  JumpAtlasB.J_Sq0
+  JumpAtlasB.J_Sq
+  JumpAtlasB.bot8_5_half1_word
+  JumpAtlasB.bot8_5_half2_word
+  JumpAtlasB.bot8_5_stage_word
+  JumpAtlasB.bot8_5_stage_word_orbit
+  JumpAtlasB.words5
+  JumpAtlasB.stageStep5_ge
+  JumpAtlasB.bot8_5_jumps_from_64
+
+-- JumpAtlasC: exact jump words of head runs (the morphic-jumps goal, 2026-12-31).
+#audit_clean
+  JumpAtlasC.J_apps_frozen
+  JumpAtlasC.bot8_2_jumps_from_46
 
 -- A6 Wall 2 Close: unconditional `no_S_St_w_v_w25` (35/38 blocks of `w`), Block 21 non-`(2, 12)` closure, Block 14 isolation, and `e9`/`e10` diagonal separation
 #audit_clean
