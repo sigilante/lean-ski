@@ -702,6 +702,7 @@ import Ski.SDynamicsSharp
 import Ski.ClassicOpen2
 import Ski.A6Wrap
 import Ski.WordProblemBot
+import Ski.CtNine
 import Ski.SDynamicsSuper
 
 /-!
@@ -24269,6 +24270,18 @@ open Ski.Audit
 
 /-- info: 'WordProblemBot.infBot_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms WordProblemBot.infBot_pairwise_not_conv
+
+-- CT (the converse of the tooth lemma) for pure-S terms of block 36 with at most nine leaves
+#audit_clean
+  CtNine.restN_rest1
+  CtNine.spineTooth?_eq_tooth
+  CtNine.treeToothFold?_eq_of_tooth_conv
+  CtNine.not_sigsDisjointB_of_tooth_conv
+  CtNine.reps_sigsDisjointB
+  CtNine.ct_nine
+
+/-- info: 'CtNine.ct_nine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CtNine.ct_nine
 
 -- Pure-S Dynamics (Ski.SDynamicsSuper): 10-leaf exponential-doubling witness e10
 -- (Delta_m = 120 * 2^m - 12, beating e11's 11-leaf record), full-run Delta = +3 spike
