@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" role="img" aria-label="3-Axis Conservation-Law Cube for Non-Erasing Weak Combinator Bases">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --card: #f6f8fa;
+      --c-i: #2563eb;
+      --c-b: #0891b2;
+      --c-c: #9333ea;
+      --c-sbi: #4f46e5;
+      --c-sci: #d97706;
+      --c-sbc: #db2777;
+      --c-univ: #16a34a;
+      --c-warn: #ca8a04;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --card: #161b22;
+        --c-i: #60a5fa;
+        --c-b: #22d3ee;
+        --c-c: #c084fc;
+        --c-sbi: #818cf8;
+        --c-sci: #fbbf24;
+        --c-sbc: #f472b6;
+        --c-univ: #4ade80;
+        --c-warn: #facc15;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  <defs>
+    <marker id="arr-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--c-i)" />
+    </marker>
+    <marker id="arr-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--c-b)" />
+    </marker>
+    <marker id="arr-z" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--c-c)" />
+    </marker>
+  </defs>
+
+  <!-- Background card -->
+  <rect x="1" y="1" width="818" height="428" rx="12" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+
+  <!-- Title & Axis Legend -->
+  <text x="24" y="30" font-size="16" font-weight="700" fill="var(--fg)">
+    3-Axis Conservation-Law Cube (Non-Erasing Weak Combinator Bases)
+  </text>
+  <text x="24" y="49" font-size="12" fill="var(--muted)">
+    All 8 vertices obey Law 1 (non-erasing: no K, no c₀). Each axis breaks one independent conservation law.
+  </text>
+
+  <!-- Legend pills -->
+  <circle cx="32" cy="70" r="4.5" fill="var(--c-i)" />
+  <text x="42" y="74" font-size="12" fill="var(--fg)"><tspan font-weight="700">X: +I</tspan> <tspan fill="var(--muted)">breaks Law 2 (isApp)</tspan></text>
+
+  <circle cx="242" cy="70" r="4.5" fill="var(--c-b)" />
+  <text x="252" y="74" font-size="12" fill="var(--fg)"><tspan font-weight="700">Y: +B</tspan> <tspan fill="var(--muted)">breaks Law 4 (NoLinRightNest)</tspan></text>
+
+  <circle cx="515" cy="70" r="4.5" fill="var(--c-c)" />
+  <text x="525" y="74" font-size="12" fill="var(--fg)"><tspan font-weight="700">Z: +C</tspan> <tspan fill="var(--muted)">breaks Law 3 (M2 right-projection)</tspan></text>
+
+  <line x1="20" y1="86" x2="800" y2="86" stroke="var(--border)" stroke-width="1" />
+
+  <!-- LEFT: 3D Isometric Cube -->
+  <!-- Subtle shaded bottom face (Z = 0, trapped by Law 3 M2) -->
+  <polygon points="120,350 320,350 425,270 225,270" fill="var(--c-c)" fill-opacity="0.07" />
+  <text x="272" y="384" text-anchor="middle" font-size="12" fill="var(--muted)">
+    Bottom face (Z = 0): M2 blocks C, T, pair, pred, branching
+  </text>
+
+  <!-- Hidden/back edges (dashed) -->
+  <line x1="225" y1="270" x2="225" y2="128" stroke="var(--c-c)" stroke-width="1.6" stroke-dasharray="5 4" stroke-opacity="0.45" />
+  <line x1="120" y1="350" x2="225" y2="270" stroke="var(--c-b)" stroke-width="1.6" stroke-dasharray="5 4" stroke-opacity="0.45" />
+  <line x1="225" y1="270" x2="425" y2="270" stroke="var(--c-i)" stroke-width="1.6" stroke-dasharray="5 4" stroke-opacity="0.45" />
+
+  <!-- Visible edges -->
+  <!-- +I (horizontal) -->
+  <line x1="120" y1="350" x2="320" y2="350" stroke="var(--c-i)" stroke-width="2.4" />
+  <line x1="120" y1="208" x2="320" y2="208" stroke="var(--c-i)" stroke-width="2.4" />
+  <line x1="225" y1="128" x2="425" y2="128" stroke="var(--c-i)" stroke-width="2.4" />
+
+  <!-- +B (diagonal) -->
+  <line x1="320" y1="350" x2="425" y2="270" stroke="var(--c-b)" stroke-width="2.4" />
+  <line x1="120" y1="208" x2="225" y2="128" stroke="var(--c-b)" stroke-width="2.4" />
+  <line x1="320" y1="208" x2="425" y2="128" stroke="var(--c-b)" stroke-width="2.4" />
+
+  <!-- +C (vertical) -->
+  <line x1="120" y1="350" x2="120" y2="208" stroke="var(--c-c)" stroke-width="2.4" />
+  <line x1="320" y1="350" x2="320" y2="208" stroke="var(--c-c)" stroke-width="2.4" />
+  <line x1="425" y1="270" x2="425" y2="128" stroke="var(--c-c)" stroke-width="2.4" />
+
+  <!-- Rosser {I, J} diagonal shortcut -->
+  <line x1="320" y1="350" x2="425" y2="128" stroke="var(--c-warn)" stroke-width="1.6" stroke-dasharray="4 3" />
+  <text x="383" y="232" font-size="12" font-weight="600" fill="var(--c-warn)">+J ({I, J})</text>
+
+  <!-- Mini axis triad -->
+  <line x1="42" y1="372" x2="82" y2="372" stroke="var(--c-i)" stroke-width="2" marker-end="url(#arr-x)" />
+  <text x="62" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c-i)">+I</text>
+  <line x1="42" y1="372" x2="42" y2="332" stroke="var(--c-c)" stroke-width="2" marker-end="url(#arr-z)" />
+  <text x="27" y="355" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c-c)">+C</text>
+  <line x1="42" y1="372" x2="68" y2="352" stroke="var(--c-b)" stroke-width="2" marker-end="url(#arr-y)" />
+  <text x="72" y="348" font-size="12" font-weight="700" fill="var(--c-b)">+B</text>
+
+  <!-- Vertices -->
+  <!-- (0,0,0) {S} -->
+  <circle cx="120" cy="350" r="7" fill="var(--muted)" />
+  <text x="120" y="334" text-anchor="middle" font-size="13" font-weight="700" class="mono" fill="var(--fg)">{S}</text>
+
+  <!-- (1,0,0) {S, I} -->
+  <circle cx="320" cy="350" r="7" fill="var(--c-i)" />
+  <text x="320" y="334" text-anchor="middle" font-size="13" font-weight="700" class="mono" fill="var(--c-i)">{S, I}</text>
+
+  <!-- (0,1,0) {S, B} -->
+  <circle cx="225" cy="270" r="6.5" fill="var(--c-b)" />
+  <text x="210" y="264" text-anchor="end" font-size="12.5" font-weight="700" class="mono" fill="var(--c-b)">{S, B}</text>
+
+  <!-- (0,0,1) {S, C} -->
+  <circle cx="120" cy="208" r="6.5" fill="var(--c-c)" />
+  <text x="106" y="205" text-anchor="end" font-size="12.5" font-weight="700" class="mono" fill="var(--c-c)">{S, C}</text>
+
+  <!-- (1,1,0) {S, B, I} (+W) -->
+  <circle cx="425" cy="270" r="12" fill="none" stroke="var(--c-sbi)" stroke-width="2" />
+  <circle cx="425" cy="270" r="7.5" fill="var(--c-sbi)" />
+  <text x="441" y="266" text-anchor="start" font-size="13" font-weight="700" class="mono" fill="var(--c-sbi)">{S, B, I}</text>
+  <text x="441" y="282" text-anchor="start" font-size="11.5" fill="var(--muted)">(+W on Z=0 face)</text>
+
+  <!-- (1,0,1) {S, C, I} -->
+  <circle cx="320" cy="208" r="6.5" fill="var(--c-sci)" />
+  <text x="306" y="202" text-anchor="end" font-size="12.5" font-weight="700" class="mono" fill="var(--c-sci)">{S, C, I}</text>
+
+  <!-- (0,1,1) {S, B, C} -->
+  <circle cx="225" cy="128" r="6.5" fill="var(--c-sbc)" />
+  <text x="211" y="124" text-anchor="end" font-size="12.5" font-weight="700" class="mono" fill="var(--c-sbc)">{S, B, C}</text>
+  <text x="211" y="139" text-anchor="end" font-size="11" fill="var(--muted)">(+W, J same)</text>
+
+  <!-- (1,1,1) {S, B, C, I} -->
+  <circle cx="425" cy="128" r="12" fill="none" stroke="var(--c-univ)" stroke-width="2.2" />
+  <circle cx="425" cy="128" r="7.5" fill="var(--c-univ)" />
+  <text x="441" y="124" text-anchor="start" font-size="13" font-weight="700" class="mono" fill="var(--c-univ)">{S, B, C, I}</text>
+  <text x="441" y="140" text-anchor="start" font-size="11.5" font-weight="600" fill="var(--c-univ)">≡ {I, J} (λI-complete)</text>
+
+  <!-- RIGHT: Key Phase-Transition Callout Cards -->
+  <rect x="556" y="104" width="244" height="72" rx="8" fill="var(--card)" stroke="var(--c-univ)" stroke-width="1.2" />
+  <text x="568" y="123" font-size="12" font-weight="700" fill="var(--c-univ)">{S, B, C, I} ≡ {I, J} — Universal</text>
+  <text x="568" y="140" font-size="11.5" fill="var(--fg)">Generates {B, C, W, I}, T, pair, Curry Y,</text>
+  <text x="568" y="156" font-size="11.5" fill="var(--fg)">Kleene pred, branching. Dropping ANY of</text>
+  <text x="568" y="170" font-size="11.5" fill="var(--muted)">I, B, or C loses λI-completeness.</text>
+
+  <rect x="556" y="188" width="244" height="86" rx="8" fill="var(--card)" stroke="var(--c-sbi)" stroke-width="1.2" />
+  <text x="568" y="207" font-size="12" font-weight="700" fill="var(--c-sbi)">{S, B, I} / {S, B, W, I} — SI6 Wall</text>
+  <text x="568" y="224" font-size="11.5" fill="var(--fg)">Computes cₙ, +, ×, nᵐ, nⁿ, tower2, Θ.</text>
+  <text x="568" y="240" font-size="11.5" fill="var(--fg)">Confluent (Church–Rosser), yet under full</text>
+  <text x="568" y="256" font-size="11.5" fill="var(--fg)">BConv enforces φ(n) ≥ n: NO pred, isOne,</text>
+  <text x="568" y="270" font-size="11.5" fill="var(--muted)">parity, pair, or bounded branching.</text>
+
+  <rect x="556" y="286" width="244" height="58" rx="8" fill="var(--card)" stroke="var(--c-i)" stroke-width="1.2" />
+  <text x="568" y="305" font-size="12" font-weight="700" fill="var(--c-i)">{S, I} — Index Explosion</text>
+  <text x="568" y="322" font-size="11.5" fill="var(--fg)">Gains I, M, Ω; HNF index 35 → ≥ 100.</text>
+  <text x="568" y="337" font-size="11.5" fill="var(--muted)">Still blocked by M3: no B, C, W, T, cₙ (n≥2).</text>
+
+  <rect x="556" y="356" width="244" height="54" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="568" y="375" font-size="12" font-weight="700" fill="var(--fg)">{S} — Exact Finite Origin</text>
+  <text x="568" y="392" font-size="11.5" fill="var(--fg)">HNF index = 35; min non-periodic = 8 (w8),</text>
+  <text x="568" y="405" font-size="11.5" fill="var(--muted)">min exponential = 9 (e9); no ground loops.</text>
+</svg>
