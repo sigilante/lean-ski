@@ -707,6 +707,7 @@ import Ski.SDynamicsSuper
 import Ski.SI4HnfIndex
 import Ski.ChurchFloorMany
 import Ski.HnfIndexS
+import Ski.WordProblemBot10
 
 /-!
 # The audit manifest — build-enforced
@@ -24531,3 +24532,100 @@ open Ski.Audit
 
 /-- info: 'HnfIndexS.s_hnf_index_eq_35' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms HnfIndexS.s_hnf_index_eq_35
+
+-- Non-Normalizing Word Problem at Size 10 (Ski.WordProblemBot10): generalized Berarducci-tree
+-- observable bTreeFold? (teeth + HNF2 children, resolving the first size-10 treeToothFold?
+-- collisions), exact 345-class =_beta partition of all 892 fold=36 terms of size <= 10
+-- (15 size-8 + 136 size-9 + 741 size-10) via SepTree + BinTree WSteps chains, all 28/28 pairs
+-- of the 8 canonical dynamical witnesses, and infinite exponential-doubling !=_beta family infExp.
+#audit_clean
+  WordProblemBot10.BStep
+  WordProblemBot10.toHnf?
+  WordProblemBot10.isHnf_of_isHnfB
+  WordProblemBot10.hstep?_sound
+  WordProblemBot10.toHnf?_sound
+  WordProblemBot10.wstep_S2_inv
+  WordProblemBot10.wsteps_S2_inv
+  WordProblemBot10.conv_S2_inv
+  WordProblemBot10.toothTerm?
+  WordProblemBot10.toothTerm?_pure
+  WordProblemBot10.toothTerm?_conv
+  WordProblemBot10.wstep_of_step_wp10
+  WordProblemBot10.wsteps_of_steps_wp10
+  WordProblemBot10.conv_of_steps_wp10
+  WordProblemBot10.bStepTerm?
+  WordProblemBot10.bTreeTerm?
+  WordProblemBot10.bTreeFold?
+  WordProblemBot10.bStepTerm?_pure
+  WordProblemBot10.bStepTerm?_conv
+  WordProblemBot10.bTreeTerm?_conv
+  WordProblemBot10.bTreeFold?_conv
+  WordProblemBot10.size10_hnf2_child_separation_witness
+  WordProblemBot10.SepTree
+  WordProblemBot10.SepTree.leaves
+  WordProblemBot10.allDistinctB
+  WordProblemBot10.SepTree.check
+  WordProblemBot10.botLe10SepTree
+  WordProblemBot10.botLe10Reps
+  WordProblemBot10.botLe10Reps_length
+  WordProblemBot10.botLe10SepCertB_eq
+  WordProblemBot10.sepTree_checkChildren_find
+  WordProblemBot10.sepTree_check_pure
+  WordProblemBot10.sepTree_checkChildren_pure
+  WordProblemBot10.sepTree_check_pairwise
+  WordProblemBot10.sepTree_checkChildren_pairwise
+  WordProblemBot10.botLe10_reps_pairwise_not_conv
+  WordProblemBot10.bot10List
+  WordProblemBot10.botLe10List
+  WordProblemBot10.convChainB
+  WordProblemBot10.conv_of_convChainB
+  WordProblemBot10.BinTree
+  WordProblemBot10.BinTree.ofList
+  WordProblemBot10.BinTree.get?
+  WordProblemBot10.botLe10Chains
+  WordProblemBot10.checkChainsB
+  WordProblemBot10.botLe10JoinCertB
+  WordProblemBot10.botLe10JoinCertB_eq
+  WordProblemBot10.checkChainsB_sound
+  WordProblemBot10.botLe10_exact_conv_partition
+  WordProblemBot10.canonDyn8
+  WordProblemBot10.canonDyn8Paths
+  WordProblemBot10.bSigsSepB
+  WordProblemBot10.not_conv_of_bSigsSepB
+  WordProblemBot10.canonDyn8SepCertB
+  WordProblemBot10.canonDyn8SepCertB_eq
+  WordProblemBot10.canonDyn8_pure
+  WordProblemBot10.canonDyn8_pairwise_not_conv
+  WordProblemBot10.infExp
+  WordProblemBot10.infExp_pure
+  WordProblemBot10.infExp_fold
+  WordProblemBot10.infExp_toothFold?_lt
+  WordProblemBot10.infExp_toothFold?_eq
+  WordProblemBot10.infExp_pairwise_not_conv
+  WordProblemBot10.infExp_orb_spineLen
+  WordProblemBot10.infExp_isSpike3_iff
+  WordProblemBot10.infExp_not_eventually_periodic
+
+/-- info: 'WordProblemBot10.bTreeFold?_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.bTreeFold?_conv
+
+/-- info: 'WordProblemBot10.size10_hnf2_child_separation_witness' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.size10_hnf2_child_separation_witness
+
+/-- info: 'WordProblemBot10.botLe10_reps_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.botLe10_reps_pairwise_not_conv
+
+/-- info: 'WordProblemBot10.botLe10_exact_conv_partition' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.botLe10_exact_conv_partition
+
+/-- info: 'WordProblemBot10.canonDyn8_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.canonDyn8_pairwise_not_conv
+
+/-- info: 'WordProblemBot10.infExp_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.infExp_pairwise_not_conv
+
+/-- info: 'WordProblemBot10.infExp_isSpike3_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.infExp_isSpike3_iff
+
+/-- info: 'WordProblemBot10.infExp_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot10.infExp_not_eventually_periodic
