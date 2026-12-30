@@ -720,6 +720,7 @@ import Ski.JumpWm
 import Ski.JumpAtlasB
 import Ski.JumpAtlasC
 import Ski.A6Wall2Close
+import Ski.A6W30Close
 
 /-!
 # The audit manifest — build-enforced
@@ -25263,3 +25264,32 @@ open Ski.Audit
 
 /-- info: 'A6Wall2Close.a6Wall2Close_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Wall2Close.a6Wall2Close_summary
+
+-- A6 Wall 2 Close (`w = 30`): unconditional `no_S_St_w_v_w30` → 36/38 `no_S_St_w_v_36` and sharpened Block 21 collapse
+#audit_clean
+  A6W30Close.steps_S_Sx_S_S_eq
+  A6W30Close.steps_S_x_S_SS_cases
+  A6W30Close.steps_S_x_SS_SSS_sz
+  A6W30Close.steps_of_shape3_6_12
+  A6W30Close.shape17_iterS
+  A6W30Close.fold4_8_17_not_S_SS_self
+  A6W30Close.fibT_fold36
+  A6W30Close.fibT_add5_y0_fold36
+  A6W30Close.w30CertB
+  A6W30Close.w30CertB_eq
+  A6W30Close.no_S_St_w_v_w30
+  A6W30Close.no_S_St_w_v_36
+  A6W30Close.no_fp_block21_restricts_y_31_36
+  A6W30Close.a6W30Close_summary
+
+/-- info: 'A6W30Close.no_S_St_w_v_w30' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6W30Close.no_S_St_w_v_w30
+
+/-- info: 'A6W30Close.no_S_St_w_v_36' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6W30Close.no_S_St_w_v_36
+
+/-- info: 'A6W30Close.no_fp_block21_restricts_y_31_36' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6W30Close.no_fp_block21_restricts_y_31_36
+
+/-- info: 'A6W30Close.a6W30Close_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6W30Close.a6W30Close_summary
