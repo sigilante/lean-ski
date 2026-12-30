@@ -25035,7 +25035,7 @@ open Ski.Audit
 /-- info: 'SI6Power.si6_fast_growing_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SI6Power.si6_fast_growing_summary
 
--- SI3Raise: one term over `{S, I}` that raises every numeral from 2 on past `tower2`.
+-- SI3Raise: one term over `{S, I}` that raises every numeral from 2 on to at least `tower2`.
 #audit_clean
   SI3Raise.ActsAs
   SI3Raise.actsAs_church
@@ -25049,6 +25049,7 @@ open Ski.Audit
   SI3Raise.lvl
   SI3Raise.actsAs_iter_G
   SI3Raise.raise
+  SI3Raise.raise_inBasis_SI
   SI3Raise.raise_inBasis
   SI3Raise.raise_red
   SI3Raise.raise_actsAs
