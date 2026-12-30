@@ -24465,8 +24465,8 @@ open Ski.Audit
 /-- info: 'SI4HnfIndex.si4_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SI4HnfIndex.si4_summary
 
--- The Church floor of {S,B,W,I} for several numeral terms (ChurchFloorMany), and the lower bound
--- 35 for applicative algebras deciding head normal forms of pure S (HnfIndexS)
+-- The Church floor of {S,B,W,I} for several numeral terms, strict for two or more, attained by
+-- addition for two (ChurchFloorMany); pure S needs exactly 35 elements (HnfIndexS)
 #audit_clean
   ChurchFloor.appsB
   ChurchFloor.appsNum
@@ -24480,6 +24480,31 @@ open Ski.Audit
   ChurchFloor.no_max_terms
   ChurchFloor.no_min_terms
   ChurchFloor.no_bounded_binary_test_terms
+  ChurchFloor.lc
+  ChurchFloor.fm
+  ChurchFloor.G
+  ChurchFloor.lc_wt
+  ChurchFloor.wt_lc
+  ChurchFloor.lc_mono
+  ChurchFloor.lc_zero
+  ChurchFloor.one_step
+  ChurchFloor.G_two
+  ChurchFloor.G_step
+  ChurchFloor.run2
+  ChurchFloor.G_final
+  ChurchFloor.lc_em
+  ChurchFloor.lc_appsNum
+  ChurchFloor.G_appsNum
+  ChurchFloor.floor_many_strict
+  ChurchFloor.floor_two_sharp
+  ChurchFloor.sub_SBI_SBWI
+  ChurchFloor.floor_two_attained
+  ChurchFloor.atomSub
+  ChurchFloor.atomSub_iterApp
+  ChurchFloor.atomSub_of_inBasis
+  ChurchFloor.atomSub_step
+  ChurchFloor.atomSub_steps
+  ChurchFloor.atoms_floor_two_sharp
   HnfIndexS.HnfAlgS
   HnfIndexS.HnfAlgS.val_plug_congr
   HnfIndexS.sClique35
@@ -24487,9 +24512,22 @@ open Ski.Audit
   HnfIndexS.sClique35CertB_eq
   HnfIndexS.sClique35_length
   HnfIndexS.s_hnf_index_ge_35
+  HnfIndexS.isPureSB_of_pureS
+  HnfIndexS.mul35
+  HnfIndexS.val35
+  HnfIndexS.delta_lt_35
+  HnfIndexS.val35_dance
+  HnfIndexS.alg35
+  HnfIndexS.s_hnf_index_eq_35
 
 /-- info: 'ChurchFloor.floor_many' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ChurchFloor.floor_many
 
-/-- info: 'HnfIndexS.s_hnf_index_ge_35' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms HnfIndexS.s_hnf_index_ge_35
+/-- info: 'ChurchFloor.floor_two_sharp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ChurchFloor.floor_two_sharp
+
+/-- info: 'ChurchFloor.atoms_floor_two_sharp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ChurchFloor.atoms_floor_two_sharp
+
+/-- info: 'HnfIndexS.s_hnf_index_eq_35' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfIndexS.s_hnf_index_eq_35

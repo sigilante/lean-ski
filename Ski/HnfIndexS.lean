@@ -11,8 +11,8 @@ certificate, cut to those 35 terms, bounds the algebras for pure `S`:
 * `s_hnf_index_ge_35`: every applicative algebra that decides `HasWhnf` on closed pure-`S` terms
   has at least 35 elements.
 
-The 35-state automaton of Barendregt, Endrullis, Klop and Waldmann, proved correct in
-`Ski.HnfS`/`Ski.HnfSound`, is such an algebra; this module does not restate that.
+* `alg35`, `s_hnf_index_eq_35`: the 35-state automaton of Barendregt, Endrullis, Klop and
+  Waldmann is such an algebra, so 35 is the least size.
 -/
 
 namespace HnfIndexS
@@ -83,5 +83,53 @@ theorem s_hnf_index_ge_35 (N : Nat) (A : HnfAlgS N) : 35 ≤ N := by
   have := nodup_lt_length_le N xs hnd hlt
   have h35 := sClique35_length
   omega
+
+/-! ## An algebra with 35 elements
+
+The 35-state automaton of Barendregt, Endrullis, Klop and Waldmann (`HnfS.dance`, table `δ`) is
+an algebra in the sense above, and it decides `HasWhnf` on pure `S` (`HnfS.dance_rejects_iff`
+with the soundness of the model).  So 35 is the least size. -/
+
+theorem isPureSB_of_pureS : ∀ {t : Term}, PureS t → isPureSB t = true
+  | _, .S => rfl
+  | _, .app a b => by simp [isPureSB, isPureSB_of_pureS a, isPureSB_of_pureS b]
+
+/-- The operation of the automaton, on `Fin 35`. -/
+def mul35 (a b : Fin 35) : Fin 35 := ⟨δ a.val b.val % 35, Nat.mod_lt _ (by omega)⟩
+
+/-- The state of a term in the automaton (combinators other than `S` get the state of `S`). -/
+def val35 : Term → Fin 35
+  | .app a b => mul35 (val35 a) (val35 b)
+  | _ => 0
+
+theorem delta_lt_35 : ∀ a b : Fin 35, δ a.val b.val < 35 := by decide +kernel
+
+theorem val35_dance : ∀ {t : Term}, PureS t → (val35 t).val = dance t
+  | _, .S => rfl
+  | _, .app (f := f) (x := x) a b => by
+    have h := Nat.mod_eq_of_lt (delta_lt_35 (val35 f) (val35 x))
+    simp only [val35_dance a, val35_dance b] at h
+    simp only [val35, mul35, dance, val35_dance a, val35_dance b]; exact h
+
+/-- The 35-state automaton as an algebra deciding `HasWhnf` on pure `S`. -/
+def alg35 : HnfAlgS 35 where
+  mul := mul35
+  val := val35
+  val_app := fun _ _ => rfl
+  acc := fun a => decide (a.val ≠ 34)
+  decides := fun t ht => by
+    have hd := dance_rejects_iff ht
+    rw [decide_eq_true_eq, val35_dance ht]
+    constructor
+    · intro h e; exact pureS_fold36_no_whnf ht (hd.1 e) h
+    · intro h
+      apply certWhnfB_sound_true 0 0
+      have : fold t ≠ 36 := fun e => h (hd.2 e)
+      simp [certWhnfB, isPureSB_of_pureS ht, this]
+
+/-- **Pure `S`: exactly 35.**  An algebra with 35 elements decides `HasWhnf` on closed pure-`S`
+terms, and none with fewer does. -/
+theorem s_hnf_index_eq_35 : Nonempty (HnfAlgS 35) ∧ ∀ N, HnfAlgS N → 35 ≤ N :=
+  ⟨⟨alg35⟩, fun N A => s_hnf_index_ge_35 N A⟩
 
 end HnfIndexS
