@@ -705,6 +705,8 @@ import Ski.WordProblemBot
 import Ski.CtNine
 import Ski.SDynamicsSuper
 import Ski.SI4HnfIndex
+import Ski.ChurchFloorMany
+import Ski.HnfIndexS
 
 /-!
 # The audit manifest — build-enforced
@@ -24462,3 +24464,32 @@ open Ski.Audit
 
 /-- info: 'SI4HnfIndex.si4_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SI4HnfIndex.si4_summary
+
+-- The Church floor of {S,B,W,I} for several numeral terms (ChurchFloorMany), and the lower bound
+-- 35 for applicative algebras deciding head normal forms of pure S (HnfIndexS)
+#audit_clean
+  ChurchFloor.appsB
+  ChurchFloor.appsNum
+  ChurchFloor.er_appsNum
+  ChurchFloor.wt_appsNum
+  ChurchFloor.P_appsNum
+  ChurchFloor.floor_many
+  ChurchFloor.floor_two
+  ChurchFloor.no_proj1_terms
+  ChurchFloor.no_proj2_terms
+  ChurchFloor.no_max_terms
+  ChurchFloor.no_min_terms
+  ChurchFloor.no_bounded_binary_test_terms
+  HnfIndexS.HnfAlgS
+  HnfIndexS.HnfAlgS.val_plug_congr
+  HnfIndexS.sClique35
+  HnfIndexS.sClique35CertB
+  HnfIndexS.sClique35CertB_eq
+  HnfIndexS.sClique35_length
+  HnfIndexS.s_hnf_index_ge_35
+
+/-- info: 'ChurchFloor.floor_many' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ChurchFloor.floor_many
+
+/-- info: 'HnfIndexS.s_hnf_index_ge_35' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms HnfIndexS.s_hnf_index_ge_35
