@@ -719,6 +719,7 @@ import Ski.JumpE9
 import Ski.JumpWm
 import Ski.JumpAtlasB
 import Ski.JumpAtlasC
+import Ski.A6Wall2Close
 
 /-!
 # The audit manifest — build-enforced
@@ -25217,3 +25218,48 @@ open Ski.Audit
 #audit_clean
   JumpAtlasC.J_apps_frozen
   JumpAtlasC.bot8_2_jumps_from_46
+
+-- A6 Wall 2 Close: unconditional `no_S_St_w_v_w25` (35/38 blocks of `w`), Block 21 non-`(2, 12)` closure, Block 14 isolation, and `e9`/`e10` diagonal separation
+#audit_clean
+  A6Wall2Close.steps_SS_no_appS_eq
+  A6Wall2Close.steps_S_x_SSS_SS_eq
+  A6Wall2Close.w25CertB
+  A6Wall2Close.w25CertB_eq
+  A6Wall2Close.shape13_exact
+  A6Wall2Close.steps_of_shape6
+  A6Wall2Close.steps_of_shape12
+  A6Wall2Close.fold3_6_12_not_S_SS
+  A6Wall2Close.no_S_St_w_v_w25
+  A6Wall2Close.no_S_St_w_v_35
+  A6Wall2Close.fold_t_of_fp_block21
+  A6Wall2Close.no_fp_block21_2_3
+  A6Wall2Close.no_fp_block21_2_6
+  A6Wall2Close.no_fp_block21_6_1
+  A6Wall2Close.no_fp_block21_16_0
+  A6Wall2Close.no_fp_block21_2_12_of_not30_31_36
+  A6Wall2Close.no_fp_block21_restricts_y
+  A6Wall2Close.no_fp_block14_restricts_to_80
+  A6Wall2Close.diag_fp_not_conv_e9
+  A6Wall2Close.diag_fp_not_conv_e10
+  A6Wall2Close.a6Wall2Close_summary
+
+/-- info: 'A6Wall2Close.no_S_St_w_v_w25' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Close.no_S_St_w_v_w25
+
+/-- info: 'A6Wall2Close.no_S_St_w_v_35' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Close.no_S_St_w_v_35
+
+/-- info: 'A6Wall2Close.no_fp_block21_restricts_y' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Close.no_fp_block21_restricts_y
+
+/-- info: 'A6Wall2Close.no_fp_block14_restricts_to_80' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Close.no_fp_block14_restricts_to_80
+
+/-- info: 'A6Wall2Close.diag_fp_not_conv_e9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Close.diag_fp_not_conv_e9
+
+/-- info: 'A6Wall2Close.diag_fp_not_conv_e10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Close.diag_fp_not_conv_e10
+
+/-- info: 'A6Wall2Close.a6Wall2Close_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall2Close.a6Wall2Close_summary
