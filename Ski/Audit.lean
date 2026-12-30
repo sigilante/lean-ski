@@ -25006,73 +25006,8 @@ open Ski.Audit
 /-- info: 'SDynamicsHighGrowth.highGrowth_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamicsHighGrowth.highGrowth_summary
 
--- SI6: Constructive Church-Rosser for `basisSBWI`, concrete full-`BConv` Church-function lower bound (`n + 1 ≤ k`, ruling out `pred`, `isOne`, `parity`, bounded tests), & fast-growing `{S, B, I}` arithmetic (`exp`, `n^n`, `tower2`)
+-- SI6: Fast-growing positive arithmetic strictly inside `{S, B, I}` (`exp`, `n^n`, `tower2`) contrasted with `ConvUpgrade.floor_terms_conv`
 #audit_clean
-  SI6Power.ParSBWI
-  SI6Power.cdSBWI
-  SI6Power.parSBWI_self_cd
-  SI6Power.parSBWI_comb_inv
-  SI6Power.parSBWI_S1_inv
-  SI6Power.parSBWI_S2_inv
-  SI6Power.parSBWI_B1_inv
-  SI6Power.parSBWI_B2_inv
-  SI6Power.parSBWI_W1_inv
-  SI6Power.parSBWI_cd
-  SI6Power.parSBWI_diamond
-  SI6Power.parSBWI_of_bstep
-  SI6Power.bsteps_of_parSBWI
-  SI6Power.ParSBWIs
-  SI6Power.parSBWIs_trans
-  SI6Power.parSBWIs_strip
-  SI6Power.parSBWIs_confluent
-  SI6Power.parSBWIs_of_bsteps
-  SI6Power.bsteps_of_parSBWIs
-  SI6Power.sbwi_church_rosser
-  SI6Power.NF_SBWI
-  SI6Power.bsteps_eq_of_nf
-  SI6Power.sbwi_bconv_to_nf
-  SI6Power.var_nf
-  SI6Power.iterApp_vars_nf
-  SI6Power.CTerm
-  SI6Power.eraseC
-  SI6Power.liftC
-  SI6Power.eraseC_liftC
-  SI6Power.churchC
-  SI6Power.eraseC_churchC
-  SI6Power.CStep
-  SI6Power.CSteps
-  SI6Power.eraseC_eq_comb
-  SI6Power.eraseC_eq_S1
-  SI6Power.eraseC_eq_S2
-  SI6Power.eraseC_eq_B1
-  SI6Power.eraseC_eq_B2
-  SI6Power.eraseC_eq_W1
-  SI6Power.bstep_not_cSB
-  SI6Power.bstep_not_c2
-  SI6Power.bstep_lift
-  SI6Power.bsteps_lift
-  SI6Power.sbCount
-  SI6Power.varCountC
-  SI6Power.sbCount_liftC
-  SI6Power.varCountC_liftC
-  SI6Power.sbCount_churchC
-  SI6Power.varCountC_churchC
-  SI6Power.varCountC_eraseC_eq
-  SI6Power.sbCount_eq_zero_of_eraseC_iterApp
-  SI6Power.hasActiveC
-  SI6Power.weightC
-  SI6Power.weightC_pos_of_hasActiveC
-  SI6Power.NoClosedRightOfSB
-  SI6Power.noClosedRightOfSB_of_zero
-  SI6Power.noClosedRightOfSB_churchC
-  SI6Power.cstep_varCountC_mono
-  SI6Power.cstep_preserves
-  SI6Power.csteps_weight_mono
-  SI6Power.sbwi_concrete_church_lower_bound
-  SI6Power.sbwi_bconv_church_lower_bound
-  SI6Power.no_pred_bconv_SBWI
-  SI6Power.no_bounded_test_bconv_SBWI
-  SI6Power.no_sublinear_bconv_SBWI
   SI6Power.iterApp_add
   SI6Power.bsteps_iterApp_arg
   SI6Power.bsteps_iterApp_mul
@@ -25085,28 +25020,16 @@ open Ski.Audit
   SI6Power.tower2_pos
   SI6Power.churchSBI_powSelf_step
   SI6Power.tower2_sbi_spec
-  SI6Power.si6_summary
-
-/-- info: 'SI6Power.sbwi_church_rosser' depends on axioms: [propext] -/
-#guard_msgs in #print axioms SI6Power.sbwi_church_rosser
-
-/-- info: 'SI6Power.sbwi_concrete_church_lower_bound' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SI6Power.sbwi_concrete_church_lower_bound
-
-/-- info: 'SI6Power.sbwi_bconv_church_lower_bound' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SI6Power.sbwi_bconv_church_lower_bound
-
-/-- info: 'SI6Power.no_pred_bconv_SBWI' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SI6Power.no_pred_bconv_SBWI
-
-/-- info: 'SI6Power.no_bounded_test_bconv_SBWI' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SI6Power.no_bounded_test_bconv_SBWI
+  SI6Power.si6_fast_growing_summary
 
 /-- info: 'SI6Power.exp_sbi_spec' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SI6Power.exp_sbi_spec
 
+/-- info: 'SI6Power.powSelf_sbi_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI6Power.powSelf_sbi_spec
+
 /-- info: 'SI6Power.tower2_sbi_spec' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SI6Power.tower2_sbi_spec
 
-/-- info: 'SI6Power.si6_summary' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SI6Power.si6_summary
+/-- info: 'SI6Power.si6_fast_growing_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI6Power.si6_fast_growing_summary
