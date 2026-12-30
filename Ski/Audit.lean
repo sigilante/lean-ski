@@ -709,6 +709,7 @@ import Ski.ChurchFloorMany
 import Ski.HnfIndexS
 import Ski.WordProblemBot10
 import Ski.CtTen
+import Ski.SDynamicsAtlas8
 
 /-!
 # The audit manifest — build-enforced
@@ -24649,3 +24650,173 @@ open Ski.Audit
 
 /-- info: 'CtTen.ct_ten' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CtTen.ct_ten
+
+-- Complete 15/15 Minimal 8-Leaf fold=36 Non-Periodicity Atlas & w10 Non-Periodicity (Ski.SDynamicsAtlas8):
+-- Proves spine-length delta non-periodicity for ALL 8 minimal 8-leaf fold=36 orbit representatives
+-- (bot8_0, bot8_1, bot8_2 via frozen-tail embedding into bot8_1, bot8_4, bot8_5, bot8_7, bot8_9, bot8_12 = w8),
+-- lifting to all 15 minimal 8-leaf fold=36 terms (`all_bot8_not_eventually_periodic`) and proving `w10`
+-- (10-leaf `S S (S S) (S S) (S S) (S S)`) has exact Δ = +4 stage gaps `2*m + 16` and is non-periodic.
+#audit_clean
+  SDynamicsAtlas8.EventuallyPeriodicDelta
+  SDynamicsAtlas8.eventuallyPeriodicDelta_of_spineLen
+  SDynamicsAtlas8.IsDelta
+  SDynamicsAtlas8.isDelta_iff_sub
+  SDynamicsAtlas8.DeltaPred
+  SDynamicsAtlas8.deltaPred_zero
+  SDynamicsAtlas8.deltaPred_step
+  SDynamicsAtlas8.deltaPred_add
+  SDynamicsAtlas8.not_epd_of_delta_markers
+  SDynamicsAtlas8.not_epd_of_pair_markers
+  SDynamicsAtlas8.not_epd_of_orb
+  SDynamicsAtlas8.orb_apps_frozen
+  SDynamicsAtlas8.not_epd_of_frozen_embed
+  SDynamicsAtlas8.T0
+  SDynamicsAtlas8.ST0
+  SDynamicsAtlas8.X0_seed
+  SDynamicsAtlas8.X0
+  SDynamicsAtlas8.stageTerm0
+  SDynamicsAtlas8.spineLen_X0
+  SDynamicsAtlas8.bot8_0_peel6
+  SDynamicsAtlas8.bot8_0_unwind
+  SDynamicsAtlas8.bot8_0_stage_step
+  SDynamicsAtlas8.bot8_0_init19
+  SDynamicsAtlas8.stageStep0
+  SDynamicsAtlas8.bot8_0_stage_orbit
+  SDynamicsAtlas8.bot8_0_isDelta2_in_stage
+  SDynamicsAtlas8.marker0
+  SDynamicsAtlas8.bot8_0_not_eventually_periodic
+  SDynamicsAtlas8.U1
+  SDynamicsAtlas8.A1_0
+  SDynamicsAtlas8.B1_0
+  SDynamicsAtlas8.AB1
+  SDynamicsAtlas8.stageTerm1
+  SDynamicsAtlas8.bot8_1_A0_step
+  SDynamicsAtlas8.bot8_1_S_step
+  SDynamicsAtlas8.bot8_1_stage_step
+  SDynamicsAtlas8.bot8_1_init40
+  SDynamicsAtlas8.stageStep1
+  SDynamicsAtlas8.bot8_1_stage_orbit
+  SDynamicsAtlas8.marker1
+  SDynamicsAtlas8.bot8_1_not_eventually_periodic
+  SDynamicsAtlas8.bot8_2_embeds_bot8_1
+  SDynamicsAtlas8.bot8_2_not_eventually_periodic
+  SDynamicsAtlas8.A4
+  SDynamicsAtlas8.P4
+  SDynamicsAtlas8.X4_0
+  SDynamicsAtlas8.iterP4
+  SDynamicsAtlas8.stageTerm4
+  SDynamicsAtlas8.bot8_4_peel3
+  SDynamicsAtlas8.bot8_4_unwind
+  SDynamicsAtlas8.bot8_4_macro7
+  SDynamicsAtlas8.bot8_4_bridge3
+  SDynamicsAtlas8.iterP4_succ_eq
+  SDynamicsAtlas8.bot8_4_stage_step
+  SDynamicsAtlas8.bot8_4_init19
+  SDynamicsAtlas8.stageStep4
+  SDynamicsAtlas8.bot8_4_stage_orbit
+  SDynamicsAtlas8.bot8_4_deltas_in_stage
+  SDynamicsAtlas8.marker4
+  SDynamicsAtlas8.bot8_4_not_eventually_periodic
+  SDynamicsAtlas8.K7
+  SDynamicsAtlas8.U7
+  SDynamicsAtlas8.B7_0
+  SDynamicsAtlas8.C7_0
+  SDynamicsAtlas8.C7
+  SDynamicsAtlas8.stageTerm7
+  SDynamicsAtlas8.bot8_7_C0_step
+  SDynamicsAtlas8.bot8_7_C_step
+  SDynamicsAtlas8.bot8_7_stage_step
+  SDynamicsAtlas8.bot8_7_init121
+  SDynamicsAtlas8.stageStep7
+  SDynamicsAtlas8.bot8_7_stage_orbit
+  SDynamicsAtlas8.marker7
+  SDynamicsAtlas8.bot8_7_not_eventually_periodic
+  SDynamicsAtlas8.J9
+  SDynamicsAtlas8.U9
+  SDynamicsAtlas8.A9_0
+  SDynamicsAtlas8.B9_0
+  SDynamicsAtlas8.X9_0
+  SDynamicsAtlas8.ABX9
+  SDynamicsAtlas8.stageTerm9
+  SDynamicsAtlas8.bot8_9_A0_step
+  SDynamicsAtlas8.bot8_9_SA_step
+  SDynamicsAtlas8.bot8_9_X_step
+  SDynamicsAtlas8.abx9_x_eq
+  SDynamicsAtlas8.bot8_9_stage_step
+  SDynamicsAtlas8.bot8_9_init151
+  SDynamicsAtlas8.stageStep9
+  SDynamicsAtlas8.bot8_9_stage_orbit
+  SDynamicsAtlas8.marker9
+  SDynamicsAtlas8.bot8_9_not_eventually_periodic
+  SDynamicsAtlas8.P5
+  SDynamicsAtlas8.q5_0
+  SDynamicsAtlas8.q5
+  SDynamicsAtlas8.r5
+  SDynamicsAtlas8.stageTerm5
+  SDynamicsAtlas8.bot8_5_SP5_step
+  SDynamicsAtlas8.bot8_5_q0_step
+  SDynamicsAtlas8.bot8_5_Sq_step
+  SDynamicsAtlas8.bot8_5_half1
+  SDynamicsAtlas8.bot8_5_half2
+  SDynamicsAtlas8.bot8_5_init64
+  SDynamicsAtlas8.stageStep5
+  SDynamicsAtlas8.bot8_5_stage_orbit
+  SDynamicsAtlas8.marker5
+  SDynamicsAtlas8.bot8_5_not_eventually_periodic
+  SDynamicsAtlas8.w10
+  SDynamicsAtlas8.E10
+  SDynamicsAtlas8.D10
+  SDynamicsAtlas8.iterD10
+  SDynamicsAtlas8.stageTerm10
+  SDynamicsAtlas8.w10_pure
+  SDynamicsAtlas8.w10_leaves
+  SDynamicsAtlas8.w10_fold
+  SDynamicsAtlas8.w10_peel2
+  SDynamicsAtlas8.w10_unwind
+  SDynamicsAtlas8.iterD10_succ_eq
+  SDynamicsAtlas8.w10_stage_step
+  SDynamicsAtlas8.w10_init18
+  SDynamicsAtlas8.stageStep10
+  SDynamicsAtlas8.w10_stage_orbit
+  SDynamicsAtlas8.marker10
+  SDynamicsAtlas8.w10_not_eventually_periodic
+  SDynamicsAtlas8.bot8_12_not_eventually_periodic
+  SDynamicsAtlas8.all_bot8_not_eventually_periodic
+  SDynamicsAtlas8.all_bot8_spineLen_not_eventually_periodic
+  SDynamicsAtlas8.atlas8_summary
+
+/-- info: 'SDynamicsAtlas8.bot8_0_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_0_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.bot8_1_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_1_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.bot8_2_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_2_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.bot8_4_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_4_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.bot8_5_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_5_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.bot8_7_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_7_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.bot8_9_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_9_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.bot8_12_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.bot8_12_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.w10_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.w10_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.all_bot8_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.all_bot8_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.all_bot8_spineLen_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.all_bot8_spineLen_not_eventually_periodic
+
+/-- info: 'SDynamicsAtlas8.atlas8_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsAtlas8.atlas8_summary
