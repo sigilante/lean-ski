@@ -710,6 +710,7 @@ import Ski.HnfIndexS
 import Ski.WordProblemBot10
 import Ski.CtTen
 import Ski.SDynamicsAtlas8
+import Ski.SI5HnfIndex
 
 /-!
 # The audit manifest — build-enforced
@@ -24820,3 +24821,103 @@ open Ski.Audit
 
 /-- info: 'SDynamicsAtlas8.atlas8_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamicsAtlas8.atlas8_summary
+
+-- SI5: Shattering HnfIndexS under {S, I} contexts (>= 43 > 35 on pure S alone) & 100-state {S, I}
+-- HNF index lower bound (>= 100) via eraseI confluence + 5-state SI6 divergence abstraction (Ski.SI5HnfIndex).
+#audit_clean
+  SI5HnfIndex.wstep_whnf
+  SI5HnfIndex.wsteps_whnf
+  SI5HnfIndex.wsteps_hasWhnf_iff
+  SI5HnfIndex.eraseI
+  SI5HnfIndex.wsteps_appL
+  SI5HnfIndex.wsteps_appR
+  SI5HnfIndex.wsteps_eraseI
+  SI5HnfIndex.hasWhnf_eraseI_iff
+  SI5HnfIndex.SI6
+  SI5HnfIndex.si6_0_ne_S
+  SI5HnfIndex.si6_0_ne_K
+  SI5HnfIndex.si6_0_ne_K1
+  SI5HnfIndex.si6_0_ne_S1
+  SI5HnfIndex.si6_0_ne_S2
+  SI5HnfIndex.si6_1_ne_S
+  SI5HnfIndex.si6_1_ne_K
+  SI5HnfIndex.si6_1_ne_I
+  SI5HnfIndex.si6_1_ne_K1
+  SI5HnfIndex.si6_1_ne_S2
+  SI5HnfIndex.si6_3_ne_S
+  SI5HnfIndex.si6_3_ne_K
+  SI5HnfIndex.si6_3_ne_I
+  SI5HnfIndex.si6_3_ne_K1
+  SI5HnfIndex.si6_3_ne_S2
+  SI5HnfIndex.si6_2_ne_S
+  SI5HnfIndex.si6_2_ne_K
+  SI5HnfIndex.si6_2_ne_I
+  SI5HnfIndex.si6_2_ne_K1
+  SI5HnfIndex.si6_2_ne_S1
+  SI5HnfIndex.si6_4_not_whnf
+  SI5HnfIndex.si6_1_inv_S
+  SI5HnfIndex.si6_3_inv_S
+  SI5HnfIndex.si6_2_inv_S2
+  SI5HnfIndex.si6_app_s1_or_div
+  SI5HnfIndex.si6_step
+  SI5HnfIndex.si6_div_no_whnf
+  SI5HnfIndex.siCls6App
+  SI5HnfIndex.si6_of_siCls6App
+  SI5HnfIndex.siCls6S
+  SI5HnfIndex.siCls6S2
+  SI5HnfIndex.si6_of_siCls6S
+  SI5HnfIndex.si6_of_siCls6S2
+  SI5HnfIndex.siCls6B
+  SI5HnfIndex.si6_of_siCls6B
+  SI5HnfIndex.no_whnf_of_siCls6B_4
+  SI5HnfIndex.hasDivHeadB
+  SI5HnfIndex.hasDivHeadB_sound
+  SI5HnfIndex.certWhnfSI5
+  SI5HnfIndex.certWhnfSI5_sound_true
+  SI5HnfIndex.certWhnfSI5_sound_false
+  SI5HnfIndex.exists_ctx_sep_of_sigsSepB_SI5
+  SI5HnfIndex.siCtxs29
+  SI5HnfIndex.siClique100
+  SI5HnfIndex.pureSClique43
+  SI5HnfIndex.siCtxs29PureB
+  SI5HnfIndex.pureSClique43PureSB
+  SI5HnfIndex.siClique100PureSIB
+  SI5HnfIndex.siCtxs29PureB_eq
+  SI5HnfIndex.pureSClique43PureSB_eq
+  SI5HnfIndex.siClique100PureSIB_eq
+  SI5HnfIndex.pureSClique43_length
+  SI5HnfIndex.siClique100_length
+  SI5HnfIndex.siClique100SepB
+  SI5HnfIndex.siClique100SepB_eq
+  SI5HnfIndex.si_hnf_index_ge_100
+  SI5HnfIndex.no_99_state_hnf_algebra_SI
+  SI5HnfIndex.pureS_under_SI_hnf_index_ge_43
+  SI5HnfIndex.dance_not_congr_under_SI
+  SI5HnfIndex.si5_summary
+
+/-- info: 'SI5HnfIndex.wsteps_hasWhnf_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI5HnfIndex.wsteps_hasWhnf_iff
+
+/-- info: 'SI5HnfIndex.si6_div_no_whnf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI5HnfIndex.si6_div_no_whnf
+
+/-- info: 'SI5HnfIndex.certWhnfSI5_sound_true' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI5HnfIndex.certWhnfSI5_sound_true
+
+/-- info: 'SI5HnfIndex.certWhnfSI5_sound_false' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI5HnfIndex.certWhnfSI5_sound_false
+
+/-- info: 'SI5HnfIndex.si_hnf_index_ge_100' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI5HnfIndex.si_hnf_index_ge_100
+
+/-- info: 'SI5HnfIndex.no_99_state_hnf_algebra_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI5HnfIndex.no_99_state_hnf_algebra_SI
+
+/-- info: 'SI5HnfIndex.pureS_under_SI_hnf_index_ge_43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI5HnfIndex.pureS_under_SI_hnf_index_ge_43
+
+/-- info: 'SI5HnfIndex.dance_not_congr_under_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI5HnfIndex.dance_not_congr_under_SI
+
+/-- info: 'SI5HnfIndex.si5_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI5HnfIndex.si5_summary
