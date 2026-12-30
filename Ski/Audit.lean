@@ -703,6 +703,7 @@ import Ski.ClassicOpen2
 import Ski.A6Wrap
 import Ski.WordProblemBot
 import Ski.SDynamicsSuper
+import Ski.SI4HnfIndex
 
 /-!
 # The audit manifest — build-enforced
@@ -24328,3 +24329,123 @@ open Ski.Audit
 
 /-- info: 'SDynamicsSuper.e10_not_conv_e11' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SDynamicsSuper.e10_not_conv_e11
+
+-- SI4 (Ski.SI4HnfIndex): constructive {S, I} HNF algebra lower-bound framework, kernel-certified
+-- >= 43 > 38 state lower bound (no_38_state_hnf_algebra_SI), k-fold duplicator dupSI, and
+-- {S, B, W, I} binary Church-function additive lower bound m + n - 1 <= k (ruling out max, min,
+-- sub, projections, and all bounded binary comparisons in {S, B, W, I}).
+#audit_clean
+  SI4HnfIndex.HasWhnf
+  SI4HnfIndex.HnfAlg
+  SI4HnfIndex.SICtx
+  SI4HnfIndex.SICtx.plug
+  SI4HnfIndex.PureSICtx
+  SI4HnfIndex.pureSI_plug
+  SI4HnfIndex.HnfAlg.val_plug_congr
+  SI4HnfIndex.HnfAlg.not_eq_of_sep
+  SI4HnfIndex.nodup_lt_length_le
+  SI4HnfIndex.nodup_map_of_pairwise_ne
+  SI4HnfIndex.HnfAlg.card_ge_of_pairwise_sep
+  SI4HnfIndex.isPureSB
+  SI4HnfIndex.pureS_of_isPureSB
+  SI4HnfIndex.isPureSIB
+  SI4HnfIndex.pureSI_of_isPureSIB
+  SI4HnfIndex.isPureSICtxB
+  SI4HnfIndex.pureSICtx_of_isPureSICtxB
+  SI4HnfIndex.hasPureSBotHeadB
+  SI4HnfIndex.pureS_fold36_no_whnf
+  SI4HnfIndex.no_whnf_app_left_aux
+  SI4HnfIndex.no_whnf_app_left
+  SI4HnfIndex.hasPureSBotHeadB_sound
+  SI4HnfIndex.headStepSI?
+  SI4HnfIndex.headStepSI?_sound
+  SI4HnfIndex.isWhnfSIB
+  SI4HnfIndex.whnf_of_isWhnfSIB
+  SI4HnfIndex.isOneSIB
+  SI4HnfIndex.isOneSIB_sound
+  SI4HnfIndex.leafCnt
+  SI4HnfIndex.siStateB
+  SI4HnfIndex.siStateB_sound
+  SI4HnfIndex.hasSI2HeadB
+  SI4HnfIndex.hasSI2HeadB_sound
+  SI4HnfIndex.certWhnfLoop
+  SI4HnfIndex.certWhnfB
+  SI4HnfIndex.certWhnfLoop_sound_true
+  SI4HnfIndex.certWhnfLoop_sound_false
+  SI4HnfIndex.whnf_of_isHnf
+  SI4HnfIndex.wstep_of_step_si
+  SI4HnfIndex.wsteps_of_steps_si
+  SI4HnfIndex.beta_bot_left_si
+  SI4HnfIndex.certWhnfB_sound_true
+  SI4HnfIndex.certWhnfB_sound_false
+  SI4HnfIndex.siClique43
+  SI4HnfIndex.siCtxs16
+  SI4HnfIndex.sigsSepB
+  SI4HnfIndex.exists_ctx_sep_of_sigsSepB
+  SI4HnfIndex.allPairsSepB
+  SI4HnfIndex.allPairsSepB_getElem
+  SI4HnfIndex.siClique43CertB
+  SI4HnfIndex.siClique43CertB_eq
+  SI4HnfIndex.si_hnf_index_ge_43
+  SI4HnfIndex.no_38_state_hnf_algebra_SI
+  SI4HnfIndex.dupSI
+  SI4HnfIndex.dupSI_pureSI
+  SI4HnfIndex.appsL_append_si
+  SI4HnfIndex.dupSI_steps
+  SI4HnfIndex.cmAtom
+  SI4HnfIndex.cn2Atom
+  SI4HnfIndex.cmCount
+  SI4HnfIndex.cn2Count
+  SI4HnfIndex.cmCount_of_sbwi
+  SI4HnfIndex.cn2Count_of_sbwi
+  SI4HnfIndex.cmCount_iterApp_vars
+  SI4HnfIndex.cn2Count_iterApp_vars
+  SI4HnfIndex.cmCount_iterApp_general
+  SI4HnfIndex.cn2Count_iterApp_general
+  SI4HnfIndex.Cn2Step
+  SI4HnfIndex.Cn2Steps
+  SI4HnfIndex.cn2Step_varCount_mono
+  SI4HnfIndex.hasActive2
+  SI4HnfIndex.NoClosedRightOfCn2
+  SI4HnfIndex.noClosedRightOfCn2_of_zero
+  SI4HnfIndex.noClosedRightOfCn2_iterApp
+  SI4HnfIndex.cn2Count_zero_step
+  SI4HnfIndex.hasActive2_of_noClosed_step
+  SI4HnfIndex.noClosedRightOfCn2_step
+  SI4HnfIndex.weight2
+  SI4HnfIndex.weight2_app
+  SI4HnfIndex.weight2_iterApp
+  SI4HnfIndex.mul_ge_add_pred
+  SI4HnfIndex.weight2_step_mono_or_var1
+  SI4HnfIndex.SBWI2Inv
+  SI4HnfIndex.sbwi2Inv_step
+  SI4HnfIndex.sbwi2Inv_steps
+  SI4HnfIndex.sbwi_binary_church_lower_bound
+  SI4HnfIndex.no_max_in_SBWI
+  SI4HnfIndex.no_min_in_SBWI
+  SI4HnfIndex.no_sub_in_SBWI
+  SI4HnfIndex.no_proj1_in_SBWI
+  SI4HnfIndex.no_proj2_in_SBWI
+  SI4HnfIndex.no_bounded_binary_test_in_SBWI
+  SI4HnfIndex.si4_summary
+
+/-- info: 'SI4HnfIndex.si_hnf_index_ge_43' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI4HnfIndex.si_hnf_index_ge_43
+
+/-- info: 'SI4HnfIndex.no_38_state_hnf_algebra_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI4HnfIndex.no_38_state_hnf_algebra_SI
+
+/-- info: 'SI4HnfIndex.sbwi_binary_church_lower_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI4HnfIndex.sbwi_binary_church_lower_bound
+
+/-- info: 'SI4HnfIndex.no_max_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI4HnfIndex.no_max_in_SBWI
+
+/-- info: 'SI4HnfIndex.no_min_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI4HnfIndex.no_min_in_SBWI
+
+/-- info: 'SI4HnfIndex.no_bounded_binary_test_in_SBWI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI4HnfIndex.no_bounded_binary_test_in_SBWI
+
+/-- info: 'SI4HnfIndex.si4_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI4HnfIndex.si4_summary
