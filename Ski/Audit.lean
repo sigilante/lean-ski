@@ -700,6 +700,7 @@ import Ski.SpineConsecutive
 import Ski.A6Wall2Diag
 import Ski.SDynamicsSharp
 import Ski.ClassicOpen2
+import Ski.A6Wrap
 
 /-!
 # The audit manifest — build-enforced
@@ -24153,3 +24154,54 @@ open Ski.Audit
 
 /-- info: 'ClassicOpen2.diag_fp_not_conv_of_sz_le_10' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms ClassicOpen2.diag_fp_not_conv_of_sz_le_10
+
+-- Open Question A6 Wrap-Up (Ski.A6Wrap): unconditional no_S_St_w_v_w34 -> 34/38 blocks of w,
+-- Block 21 y=19/20, Block 12 deadSSYNorm11 (11 normalizing y-blocks), and Block 16/24 period-2
+-- tooth-fold obstruction ruling out all 6,918 closed pure-S terms of size <= 10.
+#audit_clean
+  A6Wrap.w34CertB
+  A6Wrap.w34CertB_eq
+  A6Wrap.steps_SS_Sr_eq
+  A6Wrap.shape20_head
+  A6Wrap.shape10_head
+  A6Wrap.shape16
+  A6Wrap.shape24
+  A6Wrap.fold8_17_not_S_SS
+  A6Wrap.fold15_16_26_not_S_SS
+  A6Wrap.no_S_St_w_v_w34
+  A6Wrap.no_S_St_w_v_34
+  A6Wrap.no_fp_block21_y19
+  A6Wrap.no_fp_block21_y20
+  A6Wrap.no_fp_SS_y10_norm
+  A6Wrap.no_fp_SS_y10_r6
+  A6Wrap.no_fp_SS_y20_norm
+  A6Wrap.no_fp_SS_y20_r16
+  A6Wrap.deadSSYNorm11
+  A6Wrap.no_fp_SS_dead_y_norm11
+  A6Wrap.period2_toothFold?_spec
+  A6Wrap.block16_toothFold?_spec
+  A6Wrap.block24_toothFold?_spec
+  A6Wrap.refutesB16And24B
+  A6Wrap.b16_24_sz10CertB
+  A6Wrap.b16_24_sz10CertB_eq
+  A6Wrap.not_period2_of_refutesB16And24B
+  A6Wrap.block16_not_conv_of_sz_le_10
+  A6Wrap.block24_not_conv_of_sz_le_10
+
+/-- info: 'A6Wrap.no_S_St_w_v_34' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wrap.no_S_St_w_v_34
+
+/-- info: 'A6Wrap.no_fp_block21_y19' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wrap.no_fp_block21_y19
+
+/-- info: 'A6Wrap.no_fp_block21_y20' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wrap.no_fp_block21_y20
+
+/-- info: 'A6Wrap.no_fp_SS_dead_y_norm11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wrap.no_fp_SS_dead_y_norm11
+
+/-- info: 'A6Wrap.block16_not_conv_of_sz_le_10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wrap.block16_not_conv_of_sz_le_10
+
+/-- info: 'A6Wrap.block24_not_conv_of_sz_le_10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wrap.block24_not_conv_of_sz_le_10
