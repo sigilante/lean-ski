@@ -711,6 +711,7 @@ import Ski.WordProblemBot10
 import Ski.CtTen
 import Ski.SDynamicsAtlas8
 import Ski.SI5HnfIndex
+import Ski.SDynamicsHighGrowth
 
 /-!
 # The audit manifest — build-enforced
@@ -24921,3 +24922,85 @@ open Ski.Audit
 
 /-- info: 'SI5HnfIndex.si5_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SI5HnfIndex.si5_summary
+
+-- Pure-S combinatory dynamics: sharp minimal 9-leaf exponential doubler `e9` (Δ_m = 32 · 2^m - 5) & global aperiodicity of `W m` for all `m ≥ 3`
+#audit_clean
+  SDynamicsHighGrowth.e9
+  SDynamicsHighGrowth.e9_pure
+  SDynamicsHighGrowth.e9_leaves
+  SDynamicsHighGrowth.e9_fold
+  SDynamicsHighGrowth.e9_no_hnf
+  SDynamicsHighGrowth.A9
+  SDynamicsHighGrowth.B9
+  SDynamicsHighGrowth.p9
+  SDynamicsHighGrowth.q9
+  SDynamicsHighGrowth.r9
+  SDynamicsHighGrowth.spineLen_A9
+  SDynamicsHighGrowth.spineLen_B9
+  SDynamicsHighGrowth.spineLen_q9
+  SDynamicsHighGrowth.aSteps9
+  SDynamicsHighGrowth.uSteps9
+  SDynamicsHighGrowth.e9Gap
+  SDynamicsHighGrowth.e9SpikeTime
+  SDynamicsHighGrowth.e9StageTime
+  SDynamicsHighGrowth.two_pow_pos_hg
+  SDynamicsHighGrowth.aSteps9_ge6
+  SDynamicsHighGrowth.uSteps9_ge13
+  SDynamicsHighGrowth.e9Gap_ge27
+  SDynamicsHighGrowth.e9Gap_ge_two_pow
+  SDynamicsHighGrowth.isDelta_orb_add
+  SDynamicsHighGrowth.e9_a0_step
+  SDynamicsHighGrowth.e9_a_step
+  SDynamicsHighGrowth.e9_u_step
+  SDynamicsHighGrowth.e9_stage_step
+  SDynamicsHighGrowth.e9_init30
+  SDynamicsHighGrowth.e9_spike_zero
+  SDynamicsHighGrowth.e9_stage_orb
+  SDynamicsHighGrowth.e9_isDelta2_spike
+  SDynamicsHighGrowth.e9_no_interior_delta2
+  SDynamicsHighGrowth.e9SpikeTime_ge
+  SDynamicsHighGrowth.e9_exponential_gaps
+  SDynamicsHighGrowth.e9_not_eventually_periodic
+  SDynamicsHighGrowth.e9_spineLen_not_eventually_periodic
+  SDynamicsHighGrowth.e9_not_conv_e10
+  SDynamicsHighGrowth.e9_not_conv_e11
+  SDynamicsHighGrowth.spineLen_B_all
+  SDynamicsHighGrowth.macroT_delta_iff
+  SDynamicsHighGrowth.W_peel_one_delta_iff
+  SDynamicsHighGrowth.W_peel_delta_iff
+  SDynamicsHighGrowth.W_stage_delta_iff
+  SDynamicsHighGrowth.Wm_delta_in_stage
+  SDynamicsHighGrowth.wMarker
+  SDynamicsHighGrowth.wMarker_eq
+  SDynamicsHighGrowth.wMarker_succ
+  SDynamicsHighGrowth.wMarker_ge
+  SDynamicsHighGrowth.Wm_pair_marker_hit
+  SDynamicsHighGrowth.Wm_pair_marker_no_interior
+  SDynamicsHighGrowth.Wm_not_eventually_periodic
+  SDynamicsHighGrowth.W_not_eventually_periodic
+  SDynamicsHighGrowth.W_spineLen_not_eventually_periodic
+  SDynamicsHighGrowth.highGrowth_summary
+
+/-- info: 'SDynamicsHighGrowth.e9_stage_step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.e9_stage_step
+
+/-- info: 'SDynamicsHighGrowth.e9_exponential_gaps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.e9_exponential_gaps
+
+/-- info: 'SDynamicsHighGrowth.e9_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.e9_not_eventually_periodic
+
+/-- info: 'SDynamicsHighGrowth.e9_not_conv_e10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.e9_not_conv_e10
+
+/-- info: 'SDynamicsHighGrowth.e9_not_conv_e11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.e9_not_conv_e11
+
+/-- info: 'SDynamicsHighGrowth.Wm_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.Wm_not_eventually_periodic
+
+/-- info: 'SDynamicsHighGrowth.W_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.W_not_eventually_periodic
+
+/-- info: 'SDynamicsHighGrowth.highGrowth_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SDynamicsHighGrowth.highGrowth_summary
