@@ -701,6 +701,7 @@ import Ski.A6Wall2Diag
 import Ski.SDynamicsSharp
 import Ski.ClassicOpen2
 import Ski.A6Wrap
+import Ski.WordProblemBot
 
 /-!
 # The audit manifest — build-enforced
@@ -24205,3 +24206,65 @@ open Ski.Audit
 
 /-- info: 'A6Wrap.block24_not_conv_of_sz_le_10' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Wrap.block24_not_conv_of_sz_le_10
+
+-- Non-Normalizing Word Problem (Ski.WordProblemBot): exact 65-class =_beta classification of all
+-- 151 fold=36 closed pure-S terms of size <= 9 (15 size-8 + 136 size-9, with 4 internal WStep
+-- merges), pairwise !=_beta of all 7 canonical dynamical witnesses (21/21 pairs), and infinite
+-- parametric !=_beta family infBot.
+#audit_clean
+  WordProblemBot.wstepAt?
+  WordProblemBot.wstepAt?_sound
+  WordProblemBot.wstepsRun?
+  WordProblemBot.wstepsRun?_sound
+  WordProblemBot.convOfJoinB
+  WordProblemBot.conv_of_convOfJoinB
+  WordProblemBot.bot8List
+  WordProblemBot.bot9List
+  WordProblemBot.bot8RepIdx
+  WordProblemBot.bot9NewRepIdx
+  WordProblemBot.botLe9Reps
+  WordProblemBot.bot8Joins
+  WordProblemBot.bot9Joins
+  WordProblemBot.checkJoinsB
+  WordProblemBot.botLe9JoinCertB
+  WordProblemBot.botLe9JoinCertB_eq
+  WordProblemBot.wp9SepPaths
+  WordProblemBot.sigsDisjointB
+  WordProblemBot.not_conv_of_sigsDisjointB
+  WordProblemBot.botLe9SepCertB
+  WordProblemBot.botLe9SepCertB_eq
+  WordProblemBot.isPureSB
+  WordProblemBot.pureS_of_isPureSB
+  WordProblemBot.botLe9Reps_isPureSB
+  WordProblemBot.botLe9Reps_pure
+  WordProblemBot.botLe9_reps_pairwise_not_conv
+  WordProblemBot.conv_of_checkJoinsB
+  WordProblemBot.botLe9_exact_conv_partition
+  WordProblemBot.size9_four_internal_wstep_merges
+  WordProblemBot.canonDyn7
+  WordProblemBot.canonDyn7Paths
+  WordProblemBot.canonDyn7SepCertB
+  WordProblemBot.canonDyn7SepCertB_eq
+  WordProblemBot.canonDyn7_pure
+  WordProblemBot.canonDyn7_pairwise_not_conv
+  WordProblemBot.infBot
+  WordProblemBot.infBot_pure
+  WordProblemBot.infBot_fold
+  WordProblemBot.infBot_toothFold?_lt
+  WordProblemBot.infBot_toothFold?_eq
+  WordProblemBot.infBot_pairwise_not_conv
+
+/-- info: 'WordProblemBot.botLe9_reps_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot.botLe9_reps_pairwise_not_conv
+
+/-- info: 'WordProblemBot.botLe9_exact_conv_partition' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot.botLe9_exact_conv_partition
+
+/-- info: 'WordProblemBot.size9_four_internal_wstep_merges' does not depend on any axioms -/
+#guard_msgs in #print axioms WordProblemBot.size9_four_internal_wstep_merges
+
+/-- info: 'WordProblemBot.canonDyn7_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot.canonDyn7_pairwise_not_conv
+
+/-- info: 'WordProblemBot.infBot_pairwise_not_conv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms WordProblemBot.infBot_pairwise_not_conv
