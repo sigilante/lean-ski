@@ -708,6 +708,7 @@ import Ski.SI4HnfIndex
 import Ski.ChurchFloorMany
 import Ski.HnfIndexS
 import Ski.WordProblemBot10
+import Ski.CtTen
 
 /-!
 # The audit manifest — build-enforced
@@ -24629,3 +24630,22 @@ open Ski.Audit
 
 /-- info: 'WordProblemBot10.infExp_not_eventually_periodic' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms WordProblemBot10.infExp_not_eventually_periodic
+
+-- CT (the converse of the tooth lemma) for pure-S terms of block 36 with at most ten leaves
+#audit_clean
+  CtTen.toothTerm?_eq_spineTooth?
+  CtTen.bTreeFold?_eq_of_tooth_conv
+  CtTen.toothOK
+  CtTen.headOK_spec
+  CtTen.toothOK_fold
+  CtTen.goOK_fold
+  CtTen.not_sep_of_teeth
+  CtTen.sepTree_teeth
+  CtTen.sepTree_children_teeth
+  CtTen.ctTenDepths
+  CtTen.botLe10_toothOK
+  CtTen.mem_botLe10List
+  CtTen.ct_ten
+
+/-- info: 'CtTen.ct_ten' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CtTen.ct_ten
