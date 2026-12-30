@@ -5,7 +5,8 @@ import Ski.SDynamicsHighGrowth
 
 `J t n` is the list of the first `n` spine-length jumps of the head run of `t`, as integers.
 A *skeleton* is a term in which `K` and `I` stand for two unknown terms; `nxt` never fires them.
-`seg` says: while the head run of a skeleton stays `S`-headed, every instance of it, with any
+`seg` says: while each of `n` head steps fires an `S`-redex of the skeleton itself (head `S` with three
+arguments in the skeleton) and the last state is `S`-headed, every instance of it, with any
 arguments appended, has the same jumps.  The kernel then computes jump words of parametric
 phases from skeletons.
 -/
@@ -97,7 +98,8 @@ theorem spineLen_inst (k i : Term) {t : Term} (h : headS t = true) (M : List Ter
   rw [sub_apps, spineLen_apps_add, spineLen_apps_add, spineLen_apps_add]
   simp [sub, spineLen]
 
-/-- The skeleton run stays `S`-headed for `n` steps, the last state included. -/
+/-- Each of the first `n` head steps fires an `S`-redex of the skeleton itself, and the last state
+is `S`-headed.  (Merely staying `S`-headed is not enough: the skeleton `S` alone fails `okN 1`.) -/
 def okN : Nat → Term → Bool
   | 0, s => headS s
   | n + 1, s => match hs? s with
@@ -112,7 +114,7 @@ theorem headS_of_okN : ∀ (n : Nat) (s : Term), okN n s = true → headS s = tr
     | none => rw [hu] at h; exact Bool.noConfusion h
     | some u => exact headS_of_hs? hu
 
-/-- **Segment law.**  If the skeleton `s` stays `S`-headed for `n` steps, then every instance of
+/-- **Segment law.**  If `okN n s` holds, then every instance of
 it, with any list `M` appended, runs in parallel and has the same jumps. -/
 theorem seg (k i : Term) : ∀ (n : Nat) (s : Term) (M : List Term), okN n s = true →
     orb n (apps (sub k i s) M) = apps (sub k i (orb n s)) M ∧
