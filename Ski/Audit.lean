@@ -725,6 +725,7 @@ import Ski.LamIBasis
 import Ski.ChurchFloorAny
 import Ski.LamIFpBohm
 import Ski.LamIConservation
+import Ski.CubeReify
 
 /-!
 # The audit manifest — build-enforced
@@ -25729,3 +25730,105 @@ open Ski.Audit
 
 /-- info: 'LamIConservation.lamIConservation_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms LamIConservation.lamIConservation_summary
+
+#audit_clean
+  CubeReify.lamI_complete_SBCI
+  CubeReify.trBTerm
+  CubeReify.trBTerm_closed_lamI
+  CubeReify.ofGenSBCI
+  CubeReify.ren_id_of_closedAt
+  CubeReify.sub_id_of_closedAt
+  CubeReify.ren_closed
+  CubeReify.sub_closed
+  CubeReify.sub_beta1_ren_succ
+  CubeReify.sub_up_beta1_ren_upr_succ
+  CubeReify.upN
+  CubeReify.sub_upN_beta1_ren_add
+  CubeReify.ren_add_zero
+  CubeReify.lsteps_lamI1
+  CubeReify.lsteps_lamT2
+  CubeReify.lsteps_lamW2
+  CubeReify.lsteps_lamB3
+  CubeReify.lsteps_lamC3
+  CubeReify.lsteps_lamS3
+  CubeReify.lsteps_lamJ4
+  CubeReify.trBTerm_bstep
+  CubeReify.trBTerm_bsteps
+  CubeReify.trBTerm_bconv
+  CubeReify.lamApp
+  CubeReify.absorb3
+  CubeReify.absorb3_lamS
+  CubeReify.absorb3_lamB
+  CubeReify.absorb3_lamC
+  CubeReify.absorb3_lamI
+  CubeReify.absorb3_lamApp
+  CubeReify.qS
+  CubeReify.qB
+  CubeReify.qC
+  CubeReify.qI
+  CubeReify.qApp
+  CubeReify.quoteSBCI
+  CubeReify.closedAt_mono
+  CubeReify.qApp_closed_lamI
+  CubeReify.quoteSBCI_closed_lamI
+  CubeReify.quoteSBCI_inj
+  CubeReify.evalSBCI
+  CubeReify.evalSBCI_closed_lamI
+  CubeReify.qS_eval
+  CubeReify.qB_eval
+  CubeReify.qC_eval
+  CubeReify.qI_eval
+  CubeReify.lsteps_lamApp2
+  CubeReify.qApp_beta5
+  CubeReify.lsteps_IIII
+  CubeReify.quoteSBCI_eval_core
+  CubeReify.evalSBCI_spec
+  CubeReify.omegaB
+  CubeReify.omegaB_inBasis
+  CubeReify.evalSBCI_omegaB
+  CubeReify.evalComb_SBCI_exists
+  CubeReify.evalX22_exists
+  CubeReify.no_first_proj_in_SBWI
+  CubeReify.no_tag_dispatch_in_SBWI
+  CubeReify.no_ast_destructor_in_SBWI
+  CubeReify.BII
+  CubeReify.BII_inBasis_SBI
+  CubeReify.BII_inBasis_SBCI
+  CubeReify.I_inBasis_SBI
+  CubeReify.I_inBasis_SBCI
+  CubeReify.BII_ne_I
+  CubeReify.I_bnormal
+  CubeReify.BII_bnormal
+  CubeReify.trBTerm_BII_steps_I
+  CubeReify.no_quote_SBI_general
+  CubeReify.no_quote_SBCI_general
+  CubeReify.quoteSBCI_BII_not_conv_I
+  CubeReify.no_quote_lamI_quoteSBCI
+  CubeReify.cubeReify_summary
+
+/-- info: 'CubeReify.lamI_complete_SBCI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeReify.lamI_complete_SBCI
+
+/-- info: 'CubeReify.evalSBCI_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeReify.evalSBCI_spec
+
+/-- info: 'CubeReify.evalComb_SBCI_exists' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeReify.evalComb_SBCI_exists
+
+/-- info: 'CubeReify.evalX22_exists' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeReify.evalX22_exists
+
+/-- info: 'CubeReify.no_tag_dispatch_in_SBWI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CubeReify.no_tag_dispatch_in_SBWI
+
+/-- info: 'CubeReify.no_ast_destructor_in_SBWI' depends on axioms: [propext] -/
+#guard_msgs in #print axioms CubeReify.no_ast_destructor_in_SBWI
+
+/-- info: 'CubeReify.no_quote_SBCI_general' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeReify.no_quote_SBCI_general
+
+/-- info: 'CubeReify.no_quote_lamI_quoteSBCI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeReify.no_quote_lamI_quoteSBCI
+
+/-- info: 'CubeReify.cubeReify_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms CubeReify.cubeReify_summary
