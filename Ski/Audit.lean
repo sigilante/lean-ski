@@ -729,6 +729,7 @@ import Ski.CubeReify
 import Ski.SFReify
 import Ski.A6B14Wall3
 import Ski.SFConfluence
+import Ski.QuoteTwo
 
 /-!
 # The audit manifest — build-enforced
@@ -26127,3 +26128,8 @@ open Ski.Audit
 
 /-- info: 'SFConfluence.sfConfluence_summary' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SFConfluence.sfConfluence_summary
+
+-- No quoter on two normal terms (S K S, S K K); the all-terms statement from confluence
+-- and unjoinable codes, in SKI and in SF.
+#audit_clean SKS_normal SKK_normal no_quote_pair_of_separated no_quote_two_normal no_quote_IK
+  sf_no_quote_all
