@@ -3,13 +3,17 @@ import Ski.ChurchFloor
 /-!
 # The floor for any answer
 
-`ChurchFloor.floor_terms` bounds `k` when `F n̄ f x ↠ f^k x`.  Here the answer may be any term:
+`ChurchFloor.floor_terms` bounds `k` when `F n̄ f x ↠ f^k x`, for `F` built from `S`, `B`, `W`, `I`.
+Here the answer may be any term, and so may `F`:
 if `F n̄ v₁ … v_j ↠ u` by steps of `S`, `B`, `W`, `I`, for any term `F` and variables `v₁, …, v_j` (possibly none),
 then `u` has at least `n - 1` leaves (`floor_any`; in Lean indices, `churchSBI n` is the numeral
 `n + 1` and the bound is `n ≤ leaves u`).  So no such `F` sends all numerals into a set of terms
 of bounded size (`no_bounded_answers`), in particular into any finite set of terms.
 
-The statements are for reduction.  The lemma was found, with a proof, by a reviewing session
+The statements are for reduction; for a normal answer `u` conversion follows by confluence
+(`BConfluence`), which is not stated here.  The bound is not claimed sharp (a reviewer has `n`
+leaves in place of `n - 1`, not yet without `Classical.choice`).  The appended arguments must be
+variables: `I n̄ I v ↠ v` for every `n`.  The lemma was found, with a proof, by a reviewing session
 (Wizard) of SI3's subsection "What the results say together", 2026-12-31.
 -/
 
@@ -58,7 +62,8 @@ theorem wt_appsM : ∀ (l : List Nat) (t : M), wt t ≤ wt (appsM t l)
 
 /-- **The floor for any answer.**  Let `F` be any term (it may contain variables, and `C`, `T`, `J`,
 which have no step here).  If `F`, applied to the numeral
-`n + 1` and then to any list of variables, reduces to `u`, then `u` has at least `n` leaves. -/
+`n + 1` and then to any list of variables, reduces to `u` by steps of `S`, `B`, `W`, `I`, then `u`
+has at least `n` leaves. -/
 theorem floor_any (F : BTerm) (n : Nat) (l : List Nat) (u : BTerm)
     (h : BSteps basisSBWI (appsV (F ⋄ churchSBI n) l) u) : n ≤ leaves u := by
   cases n with
@@ -81,7 +86,8 @@ theorem no_bounded_answers (F : BTerm) (l : List Nat) (b : Nat) :
   have := floor_any F (b + 1) l u hrun
   omega
 
-/-- In particular no term sends all numerals into a given finite list of answers. -/
+/-- By steps of `S`, `B`, `W`, `I`, no term sends all numerals, each followed by the same
+variables, into one finite list of answers (the list is fixed before the numeral). -/
 theorem no_finite_answers (F : BTerm) (l : List Nat)
     (A : List BTerm) :
     ¬ ∀ n, ∃ u ∈ A, BSteps basisSBWI (appsV (F ⋄ churchSBI n) l) u := by
