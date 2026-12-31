@@ -5,15 +5,18 @@ import Ski.SFConfluence
 /-!
 # No quoter, on two normal terms
 
-`Quote.no_quote` says that no closed `{S, K, I}` term quotes every closed term.
-Stated over every term, that already follows from confluence of weak reduction
+`no_quote` (`Ski/Quote.lean`) says that no closed `{S, K, I}` term quotes every closed term.
+Stated over every term, that already follows from confluence of weak reduction and the fact that
+codes of distinct terms have no common reduct (`SelfInterp.quote_inj`)
 (`no_quote_IK`): `Q (I K)` would reduce to the codes of both `I K` and `K`.
 The same holds in the `SF`-calculus (`sf_no_quote_all`), although there a term
 quotes every *normal* term (`SFReify.quoteSF_spec`).
 
 The statement with content is the one on normal terms:
-`no_quote_two_normal` says that no `Q` quotes even `S K S` and `S K K`.
-Its proof is that of `no_quote_of_separated`, which uses only those two
+`no_quote_two_normal` says that no `Q` quotes even `S K S` and `S K K`, which are normal
+(`SKS_normal`, `SKK_normal`).
+It follows from `no_quote_pair_of_separated`, whose proof is that of `no_quote_of_separated`:
+that proof uses only those two
 arguments.
 -/
 
@@ -21,7 +24,26 @@ set_option autoImplicit false
 
 open Term Lam
 
-/-- For an encoding that separates `S K S` from `S K K`, no `Q` sends each of
+/-- `S K S` is normal for weak reduction. -/
+theorem SKS_normal : ∀ u, ¬ WStep (.S ⬝ .K ⬝ .S) u := by
+  intro u h
+  cases h with
+  | left _ h => cases h with
+    | left _ h => cases h
+    | right _ h => cases h
+  | right _ h => cases h
+
+/-- `S K K` is normal for weak reduction. -/
+theorem SKK_normal : ∀ u, ¬ WStep (.S ⬝ .K ⬝ .K) u := by
+  intro u h
+  cases h with
+  | left _ h => cases h with
+    | left _ h => cases h
+    | right _ h => cases h
+  | right _ h => cases h
+
+/-- If the λ-translations of the encodings of `S K S` and `S K K` have different β-normal forms,
+    no `Q` sends each of
     these two terms to its encoding. -/
 theorem no_quote_pair_of_separated (enc : Term → Term) {n₁ n₂ : Lam}
     (h₁ : LSteps (tr (enc (.S ⬝ .K ⬝ .S))) n₁) (w₁ : LNormal n₁)
@@ -61,7 +83,7 @@ theorem no_quote_two_normal :
       obtain ⟨hb, wb⟩ := lnf_sound e₂
       exact no_quote_pair_of_separated quoteT ha wa hb wb hne
 
-/-- Over all terms the statement needs only confluence: no `Q` quotes both
+/-- Over all terms, confluence and `SelfInterp.quote_inj` suffice, with no λ-translation: no `Q` quotes both
     `I K` and `K`, since `I K` reduces to `K`. -/
 theorem no_quote_IK :
     ¬ ∃ Q : Term, WSteps (Q ⬝ (.I ⬝ .K)) (quoteT (.I ⬝ .K)) ∧
