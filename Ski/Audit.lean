@@ -722,6 +722,7 @@ import Ski.JumpAtlasC
 import Ski.A6Wall2Close
 import Ski.A6W30Close
 import Ski.LamIBasis
+import Ski.ChurchFloorAny
 
 /-!
 # The audit manifest — build-enforced
@@ -25445,3 +25446,17 @@ open Ski.Audit
 
 /-- info: 'LamIBasis.lamIBasis_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms LamIBasis.lamIBasis_summary
+
+-- ChurchFloorAny: any reduct of `F n̄ v₁ … v_j` over `{S, B, W, I}` steps has at least `n - 1` leaves.
+#audit_clean
+  ChurchFloorAny.leaves
+  ChurchFloorAny.leaves_church
+  ChurchFloorAny.wt_le_leaves
+  ChurchFloorAny.appsV
+  ChurchFloorAny.appsM
+  ChurchFloorAny.er_appsM
+  ChurchFloorAny.P_appsM
+  ChurchFloorAny.wt_appsM
+  ChurchFloorAny.floor_any
+  ChurchFloorAny.no_bounded_answers
+  ChurchFloorAny.no_finite_answers
