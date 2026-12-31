@@ -724,6 +724,7 @@ import Ski.A6W30Close
 import Ski.LamIBasis
 import Ski.ChurchFloorAny
 import Ski.LamIFpBohm
+import Ski.LamIConservation
 
 /-!
 # The audit manifest — build-enforced
@@ -25567,3 +25568,164 @@ open Ski.Audit
 
 /-- info: 'LamIFpBohm.lamIFpBohm_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms LamIFpBohm.lamIFpBohm_summary
+
+-- Church's Conservation Theorem (`WN ↔ SN`) in non-erasing combinator bases & λI, plus λI-solvability vs. HNF
+#audit_clean
+  LamIConservation.BSN
+  LamIConservation.BWN
+  LamIConservation.BSN.step
+  LamIConservation.BSN.steps
+  LamIConservation.bsn_of_normal
+  LamIConservation.bsn_appL
+  LamIConservation.bsn_appR
+  LamIConservation.bsn_subterms
+  LamIConservation.bsn_bapps_head
+  LamIConservation.BListStep
+  LamIConservation.bListStep_length
+  LamIConservation.bstep_bapps_left
+  LamIConservation.bsteps_bapps_left
+  LamIConservation.bstep_bapps_list
+  LamIConservation.BListSN
+  LamIConservation.bListSN_nil
+  LamIConservation.bListSN_cons
+  LamIConservation.bListSN_of_forall
+  LamIConservation.bsn_bapps_listSN
+  LamIConservation.hasBStep
+  LamIConservation.hasBStep_sound
+  LamIConservation.hasBStep_none
+  LamIConservation.bsn_to_bwn
+  LamIConservation.BIntPar
+  LamIConservation.BIntPars
+  LamIConservation.BIntSteps
+  LamIConservation.BIntSteps.refl
+  LamIConservation.BIntSteps.trans
+  LamIConservation.bintSteps_of_bintPar
+  LamIConservation.bintSteps_of_bintPars
+  LamIConservation.par_factor
+  LamIConservation.bintPar_bhstep_postpone
+  LamIConservation.bintPar_bhsteps_postpone
+  LamIConservation.bsteps_standard
+  LamIConservation.bsize
+  LamIConservation.bsize_pos
+  LamIConservation.combArity
+  LamIConservation.bapps_append
+  LamIConservation.list_snoc_ind
+  LamIConservation.bapps_head_eq
+  LamIConservation.bstep_bapps_inert
+  LamIConservation.bsn_bapps_inert
+  LamIConservation.bintSteps_normal_spine
+  LamIConservation.bstep_bapps_saturated
+  LamIConservation.bsn_I_bapps
+  LamIConservation.bsn_W_bapps
+  LamIConservation.bsn_T_bapps
+  LamIConservation.bsn_S_bapps
+  LamIConservation.bsn_B_bapps
+  LamIConservation.bsn_C_bapps
+  LamIConservation.bsn_J_bapps
+  LamIConservation.bsn_bhstep_back
+  LamIConservation.bsn_bhsteps_back
+  LamIConservation.bwn_to_bsn
+  LamIConservation.bwn_iff_bsn
+  LamIConservation.bsn_bstep_back
+  LamIConservation.TermSN
+  LamIConservation.TermWN
+  LamIConservation.termSN_appR
+  LamIConservation.termSN_wsteps
+  LamIConservation.wn_not_sn_with_K
+  LamIConservation.LSN
+  LamIConservation.LSN.step
+  LamIConservation.LSN.steps
+  LamIConservation.lsn_of_normal
+  LamIConservation.lsn_appL
+  LamIConservation.lsn_appR
+  LamIConservation.lsn_lam_inv
+  LamIConservation.lsn_lam
+  LamIConservation.lsn_lapps_head
+  LamIConservation.lsn_to_hasLnf
+  LamIConservation.LListStep
+  LamIConservation.LListSN
+  LamIConservation.lListSN_nil
+  LamIConservation.lListSN_cons
+  LamIConservation.lListSN_of_forall
+  LamIConservation.lsn_lapps_listSN
+  LamIConservation.lapps_append
+  LamIConservation.lstep_lapps_left
+  LamIConservation.lsteps_lapps_left
+  LamIConservation.lstep_lapps_list
+  LamIConservation.LHStep
+  LamIConservation.LHSteps
+  LamIConservation.LHSteps.trans
+  LamIConservation.lhstep_lstep
+  LamIConservation.lhsteps_appL
+  LamIConservation.LIntPar
+  LamIConservation.LIntPars
+  LamIConservation.LIntSteps
+  LamIConservation.LIntSteps.refl
+  LamIConservation.LIntSteps.trans
+  LamIConservation.lintSteps_of_lintPar
+  LamIConservation.lintSteps_of_lintPars
+  LamIConservation.lpar_sub_factor
+  LamIConservation.lpar_factor
+  LamIConservation.lintPar_lhstep_postpone
+  LamIConservation.lintPar_lhsteps_postpone
+  LamIConservation.lsteps_standard
+  LamIConservation.lstep_ren
+  LamIConservation.lstep_sub_body
+  LamIConservation.LStepsPlus
+  LamIConservation.LStepsPlus.appL
+  LamIConservation.LStepsPlus.appR
+  LamIConservation.LStepsPlus.lam
+  LamIConservation.LStepsPlus.trans_steps
+  LamIConservation.LSteps.trans_plus
+  LamIConservation.lstep_sub_pos
+  LamIConservation.lsn_plus_acc
+  LamIConservation.lsn_of_sub_hasFree
+  LamIConservation.lstep_lapps_var
+  LamIConservation.lsn_lapps_var
+  LamIConservation.lstep_lapps_beta
+  LamIConservation.lsn_beta_lapps
+  LamIConservation.lsn_lhstep_back_lamI
+  LamIConservation.lsn_lhsteps_back_lamI
+  LamIConservation.lsize_pos
+  LamIConservation.lintSteps_normal_cases
+  LamIConservation.isLamI_lapps_args
+  LamIConservation.lamI_wn_to_sn
+  LamIConservation.lamI_wn_iff_sn
+  LamIConservation.lsn_lstep_back_lamI
+  LamIConservation.lamI_subterm_wn
+  LamIConservation.LamISolvable
+  LamIConservation.isLamI_lapps
+  LamIConservation.lamI_solvable_implies_sn
+  LamIConservation.IsHeadVar
+  LamIConservation.IsHNF
+  LamIConservation.hOmega
+  LamIConservation.hOmega_closed_lamI
+  LamIConservation.hOmega_is_hnf
+  LamIConservation.hOmega_lamK_solvable
+  LamIConservation.hOmega_not_wn
+  LamIConservation.hOmega_not_lamI_solvable
+  LamIConservation.lamIConservation_summary
+
+/-- info: 'LamIConservation.bwn_iff_bsn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIConservation.bwn_iff_bsn
+
+/-- info: 'LamIConservation.bsn_bstep_back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIConservation.bsn_bstep_back
+
+/-- info: 'LamIConservation.wn_not_sn_with_K' does not depend on any axioms -/
+#guard_msgs in #print axioms LamIConservation.wn_not_sn_with_K
+
+/-- info: 'LamIConservation.lamI_wn_iff_sn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIConservation.lamI_wn_iff_sn
+
+/-- info: 'LamIConservation.lsn_lstep_back_lamI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIConservation.lsn_lstep_back_lamI
+
+/-- info: 'LamIConservation.lamI_solvable_implies_sn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIConservation.lamI_solvable_implies_sn
+
+/-- info: 'LamIConservation.hOmega_not_lamI_solvable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIConservation.hOmega_not_lamI_solvable
+
+/-- info: 'LamIConservation.lamIConservation_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIConservation.lamIConservation_summary
