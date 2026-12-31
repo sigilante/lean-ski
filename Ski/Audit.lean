@@ -722,6 +722,7 @@ import Ski.JumpAtlasC
 import Ski.A6Wall2Close
 import Ski.A6W30Close
 import Ski.LamIBasis
+import Ski.LamIFpBohm
 
 /-!
 # The audit manifest — build-enforced
@@ -25445,3 +25446,109 @@ open Ski.Audit
 
 /-- info: 'LamIBasis.lamIBasis_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms LamIBasis.lamIBasis_summary
+
+-- `{S, I}` Lark obstruction, `K`-free λI-Böhm separability, & infinite WN/HNF index in λI and `{S, B, I}`
+#audit_clean
+  LamIFpBohm.pigeonhole_fin
+  LamIFpBohm.BothSidesHaveY
+  LamIFpBohm.bothSidesHaveY_bstep
+  LamIFpBohm.varCount1_zero_bstep_SI
+  LamIFpBohm.LarkInv
+  LamIFpBohm.larkInv_bstep
+  LamIFpBohm.larkInv_bsteps
+  LamIFpBohm.no_vx_app_y_in_SI
+  LamIFpBohm.no_L_in_SI
+  LamIFpBohm.HasLnf
+  LamIFpBohm.lamM
+  LamIFpBohm.lamOmega
+  LamIFpBohm.lamM_closed_lamI
+  LamIFpBohm.lamOmega_closed_lamI
+  LamIFpBohm.lamM_normal
+  LamIFpBohm.lamI_normal
+  LamIFpBohm.lamOmega_step_eq
+  LamIFpBohm.lamOmega_steps_eq
+  LamIFpBohm.lamOmega_step_self
+  LamIFpBohm.lamOmega_no_lnf
+  LamIFpBohm.no_lnf_of_steps_omega
+  LamIFpBohm.churchBody
+  LamIFpBohm.churchLam
+  LamIFpBohm.churchBody_closedAt
+  LamIFpBohm.churchBody_isLamI
+  LamIFpBohm.churchBody_hasFree0
+  LamIFpBohm.churchBody_hasFree1_pos
+  LamIFpBohm.churchLam_closed_lamI
+  LamIFpBohm.iterLam
+  LamIFpBohm.sub_churchBody
+  LamIFpBohm.sub_closed_eq
+  LamIFpBohm.churchLam_app_steps
+  LamIFpBohm.lamStepI
+  LamIFpBohm.lamStepI_closed_lamI
+  LamIFpBohm.lamP
+  LamIFpBohm.lamP_closed_lamI
+  LamIFpBohm.lamStepI_app_steps
+  LamIFpBohm.lamP_succ_app_steps
+  LamIFpBohm.lamStepI_lamP_succ
+  LamIFpBohm.lamStepI_lamM
+  LamIFpBohm.lamStepI_lamI
+  LamIFpBohm.iterLam_stepI_lamP_le
+  LamIFpBohm.iterLam_stepI_lamI
+  LamIFpBohm.iterLam_stepI_lamP_gt
+  LamIFpBohm.lamP_app_lamM_omega
+  LamIFpBohm.bohmSepE
+  LamIFpBohm.bohmSepE_closed_lamI
+  LamIFpBohm.bohmSepE_eq
+  LamIFpBohm.bohmSepE_gt
+  LamIFpBohm.lamI_bohm_sep_church
+  LamIFpBohm.bohmSepD
+  LamIFpBohm.bohmSepD_closed_lamI
+  LamIFpBohm.bohmSepD_gt_steps
+  LamIFpBohm.bohmSepD_le_steps
+  LamIFpBohm.bohmSepD_iff_gt
+  LamIFpBohm.LamWnAlg
+  LamIFpBohm.no_finite_wn_algebra_lamI
+  LamIFpBohm.bapps
+  LamIFpBohm.bapps_inBasis
+  LamIFpBohm.BHStep
+  LamIFpBohm.BHSteps
+  LamIFpBohm.BHSteps.trans
+  LamIFpBohm.bhstep_bapps
+  LamIFpBohm.bhsteps_bapps
+  LamIFpBohm.bhstep_det
+  LamIFpBohm.BWhnf
+  LamIFpBohm.HasBWhnf
+  LamIFpBohm.hasBWhnf_of_bhsteps
+  LamIFpBohm.bwhnf_B2
+  LamIFpBohm.mB
+  LamIFpBohm.omegaB
+  LamIFpBohm.omegaB_inBasis
+  LamIFpBohm.iterI
+  LamIFpBohm.omegaB_bapps_no_whnf
+  LamIFpBohm.churchSBI_inBasis_gen
+  LamIFpBohm.church_numerals_inf_hnf_sep
+  LamIFpBohm.BHnfAlg
+  LamIFpBohm.BHnfAlg.val_bapps_congr
+  LamIFpBohm.no_finite_hnf_algebra_of_SBI
+  LamIFpBohm.no_finite_hnf_algebra_SBI
+  LamIFpBohm.no_finite_hnf_algebra_SBCI
+  LamIFpBohm.lamIFpBohm_summary
+
+/-- info: 'LamIFpBohm.no_L_in_SI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIFpBohm.no_L_in_SI
+
+/-- info: 'LamIFpBohm.lamI_bohm_sep_church' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIFpBohm.lamI_bohm_sep_church
+
+/-- info: 'LamIFpBohm.bohmSepD_iff_gt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIFpBohm.bohmSepD_iff_gt
+
+/-- info: 'LamIFpBohm.no_finite_wn_algebra_lamI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIFpBohm.no_finite_wn_algebra_lamI
+
+/-- info: 'LamIFpBohm.no_finite_hnf_algebra_SBI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIFpBohm.no_finite_hnf_algebra_SBI
+
+/-- info: 'LamIFpBohm.no_finite_hnf_algebra_SBCI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIFpBohm.no_finite_hnf_algebra_SBCI
+
+/-- info: 'LamIFpBohm.lamIFpBohm_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LamIFpBohm.lamIFpBohm_summary
