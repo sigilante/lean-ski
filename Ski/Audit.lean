@@ -728,6 +728,7 @@ import Ski.LamIConservation
 import Ski.CubeReify
 import Ski.SFReify
 import Ski.A6B14Wall3
+import Ski.SFConfluence
 
 /-!
 # The audit manifest — build-enforced
@@ -26052,3 +26053,77 @@ open Ski.Audit
 
 /-- info: 'A6B14Wall3.a6B14Wall3_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6B14Wall3.a6B14Wall3_summary
+
+#audit_clean
+  SFConfluence.SFPar
+  SFConfluence.SFPar.refl
+  SFConfluence.sfpar_of_sfstep
+  SFConfluence.sfsteps_of_sfpar
+  SFConfluence.sfpar_S_inv
+  SFConfluence.sfpar_F_inv
+  SFConfluence.sfpar_S1_inv
+  SFConfluence.sfpar_F1_inv
+  SFConfluence.sfpar_S2_inv
+  SFConfluence.sfpar_F2_inv
+  SFConfluence.sfCompound_par
+  SFConfluence.sfpar_comp_inv
+  SFConfluence.sfdev
+  SFConfluence.sfdev_S_red
+  SFConfluence.sfdev_F_atom
+  SFConfluence.sfdev_F_comp
+  SFConfluence.sfdev_app_nonredex
+  SFConfluence.sfpar_dev
+  SFConfluence.sfpar_diamond
+  SFConfluence.SFPars
+  SFConfluence.SFPars.trans
+  SFConfluence.sfpars_of_sfsteps
+  SFConfluence.sfsteps_of_sfpars
+  SFConfluence.sfpars_strip
+  SFConfluence.sfpars_confluent
+  SFConfluence.sfsteps_confluent
+  SFConfluence.SFConv
+  SFConfluence.sfconv_of_sfsteps
+  SFConfluence.SFConv.appL
+  SFConfluence.SFConv.appR
+  SFConfluence.SFConv.app
+  SFConfluence.sfconv_iff_join
+  SFConfluence.sfNorm_steps_eq
+  SFConfluence.sfconv_normal_eq
+  SFConfluence.sfconv_to_normal
+  SFConfluence.not_sfconv_true_false
+  SFConfluence.not_sfconv_SKS_SKK
+  SFConfluence.eqSF_eq_true_iff
+  SFConfluence.eqSF_eq_false_iff
+  SFConfluence.quoteSF_conv_inj
+  SFConfluence.diagQuoteSF
+  SFConfluence.diagQuoteSF_spec
+  SFConfluence.evalSF_diagQuoteSF_spec
+  SFConfluence.selfQuoteSF
+  SFConfluence.evalFP_sf
+  SFConfluence.selfQuoteSF_spec
+  SFConfluence.evalFP_sf_spec
+  SFConfluence.sfConfluence_summary
+
+/-- info: 'SFConfluence.sfpar_dev' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFConfluence.sfpar_dev
+
+/-- info: 'SFConfluence.sfsteps_confluent' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFConfluence.sfsteps_confluent
+
+/-- info: 'SFConfluence.sfconv_normal_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFConfluence.sfconv_normal_eq
+
+/-- info: 'SFConfluence.not_sfconv_SKS_SKK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFConfluence.not_sfconv_SKS_SKK
+
+/-- info: 'SFConfluence.eqSF_eq_true_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFConfluence.eqSF_eq_true_iff
+
+/-- info: 'SFConfluence.quoteSF_conv_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFConfluence.quoteSF_conv_inj
+
+/-- info: 'SFConfluence.diagQuoteSF_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms SFConfluence.diagQuoteSF_spec
+
+/-- info: 'SFConfluence.sfConfluence_summary' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFConfluence.sfConfluence_summary
