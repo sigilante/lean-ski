@@ -727,6 +727,7 @@ import Ski.LamIFpBohm
 import Ski.LamIConservation
 import Ski.CubeReify
 import Ski.SFReify
+import Ski.A6B14Wall3
 
 /-!
 # The audit manifest — build-enforced
@@ -25968,3 +25969,86 @@ open Ski.Audit
 
 /-- info: 'SFReify.sfReify_summary' depends on axioms: [propext] -/
 #guard_msgs in #print axioms SFReify.sfReify_summary
+
+#audit_clean
+  A6B14Wall3.conv_app
+  A6B14Wall3.b22CertB
+  A6B14Wall3.b22CertB_eq
+  A6B14Wall3.block22_normal_head
+  A6B14Wall3.block22_fp_bot_spine
+  A6B14Wall3.block14_fp_bot_spine
+  A6B14Wall3.norm_S_S_SS
+  A6B14Wall3.norm_of_fold6
+  A6B14Wall3.norm_of_fold16
+  A6B14Wall3.norm_iterS
+  A6B14Wall3.iterS_pure
+  A6B14Wall3.no_fp_block30_2_8
+  A6B14Wall3.no_fp_block30_2_17
+  A6B14Wall3.no_fp_block30_2_20_16
+  A6B14Wall3.no_fp_block30_2_27_norm
+  A6B14Wall3.no_fp_block12_y10_06
+  A6B14Wall3.no_fp_block12_y20_16
+  A6B14Wall3.no_fp_block12_y27_norm
+  A6B14Wall3.refutesDiagD0
+  A6B14Wall3.refutesDiagD1
+  A6B14Wall3.refutesDiagD2
+  A6B14Wall3.diag_firstStable_props
+  A6B14Wall3.not_diag_fp_of_D0
+  A6B14Wall3.not_diag_fp_of_D1
+  A6B14Wall3.not_diag_fp_of_D2
+  A6B14Wall3.refutesDiagFastB
+  A6B14Wall3.refutesWall3B
+  A6B14Wall3.checkSplit11
+  A6B14Wall3.checkSplit10S
+  A6B14Wall3.checkSplit11_sound
+  A6B14Wall3.checkSplit10S_sound
+  A6B14Wall3.wall3_sz11_s1
+  A6B14Wall3.wall3_sz11_s2
+  A6B14Wall3.wall3_sz11_s3
+  A6B14Wall3.wall3_sz11_s4
+  A6B14Wall3.wall3_sz11_s5
+  A6B14Wall3.wall3_sz11_s6
+  A6B14Wall3.wall3_sz11_s7
+  A6B14Wall3.wall3_sz11_s8
+  A6B14Wall3.wall3_sz11_s9
+  A6B14Wall3.wall3_sz10S_s1
+  A6B14Wall3.wall3_sz10S_s2
+  A6B14Wall3.wall3_sz10S_s3
+  A6B14Wall3.wall3_sz10S_s4
+  A6B14Wall3.wall3_sz10S_s5
+  A6B14Wall3.wall3_sz10S_s6
+  A6B14Wall3.wall3_sz10S_s7
+  A6B14Wall3.wall3_sz10S_s8
+  A6B14Wall3.wall3_sz10S_s9
+  A6B14Wall3.fold_ne_31_36_of_sz_le_3
+  A6B14Wall3.eq_S_of_sz_1
+  A6B14Wall3.wall3_sz11_of_non36_head
+  A6B14Wall3.sz_b_le_3_of_fold_a_36
+  A6B14Wall3.block16_not_conv_of_sz_le_11
+  A6B14Wall3.block24_not_conv_of_sz_le_11
+  A6B14Wall3.diag_fp_not_conv_of_sz_le_11
+  A6B14Wall3.a6B14Wall3_summary
+
+/-- info: 'A6B14Wall3.block22_fp_bot_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.block22_fp_bot_spine
+
+/-- info: 'A6B14Wall3.block14_fp_bot_spine' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.block14_fp_bot_spine
+
+/-- info: 'A6B14Wall3.no_fp_block30_2_17' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.no_fp_block30_2_17
+
+/-- info: 'A6B14Wall3.no_fp_block12_y10_06' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.no_fp_block12_y10_06
+
+/-- info: 'A6B14Wall3.block16_not_conv_of_sz_le_11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.block16_not_conv_of_sz_le_11
+
+/-- info: 'A6B14Wall3.block24_not_conv_of_sz_le_11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.block24_not_conv_of_sz_le_11
+
+/-- info: 'A6B14Wall3.diag_fp_not_conv_of_sz_le_11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.diag_fp_not_conv_of_sz_le_11
+
+/-- info: 'A6B14Wall3.a6B14Wall3_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6B14Wall3.a6B14Wall3_summary
