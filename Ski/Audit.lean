@@ -726,6 +726,7 @@ import Ski.ChurchFloorAny
 import Ski.LamIFpBohm
 import Ski.LamIConservation
 import Ski.CubeReify
+import Ski.SFReify
 
 /-!
 # The audit manifest — build-enforced
@@ -25832,3 +25833,138 @@ open Ski.Audit
 
 /-- info: 'CubeReify.cubeReify_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CubeReify.cubeReify_summary
+
+#audit_clean
+  SFReify.SFTerm
+  SFReify.SFAtom
+  SFReify.SFCompound
+  SFReify.SFNorm
+  SFReify.SFStep
+  SFReify.SFSteps
+  SFReify.SFSteps.single
+  SFReify.SFSteps.trans
+  SFReify.SFSteps.appL
+  SFReify.SFSteps.appR
+  SFReify.SFSteps.app
+  SFReify.sfNorm_cases
+  SFReify.sfNorm_is_normal
+  SFReify.normal_is_sfNorm
+  SFReify.sfNorm_iff_normal
+  SFReify.K_sf
+  SFReify.I_sf
+  SFReify.B_sf
+  SFReify.C_sf
+  SFReify.W_sf
+  SFReify.K_sf_steps
+  SFReify.I_sf_steps
+  SFReify.B_sf_steps
+  SFReify.C_sf_steps
+  SFReify.W_sf_steps
+  SFReify.trueSF
+  SFReify.falseSF
+  SFReify.notSF
+  SFReify.andSF
+  SFReify.trueSF_steps
+  SFReify.falseSF_steps
+  SFReify.trueSF_ne_falseSF
+  SFReify.trueSF_norm
+  SFReify.falseSF_norm
+  SFReify.notSF_true
+  SFReify.notSF_false
+  SFReify.andSF_steps
+  SFReify.andSF_true
+  SFReify.andSF_false
+  SFReify.M_sf
+  SFReify.thetaA_sf
+  SFReify.Theta_sf
+  SFReify.M_sf_steps
+  SFReify.Theta_sf_steps
+  SFReify.isAtom_sf
+  SFReify.isAtom_sf_atom
+  SFReify.isAtom_sf_comp
+  SFReify.snd_sf
+  SFReify.snd_sf_comp
+  SFReify.SKS_sf
+  SFReify.SKK_sf
+  SFReify.SKS_sf_ext
+  SFReify.SKK_sf_ext
+  SFReify.discSKS
+  SFReify.discSKS_sep
+  SFReify.isS_arg1
+  SFReify.isS_arg3
+  SFReify.isS_atom
+  SFReify.isS_atom_apply
+  SFReify.isS_atom_S
+  SFReify.isS_atom_F
+  SFReify.onBoth
+  SFReify.onBoth_steps
+  SFReify.eqAtom_sf
+  SFReify.eqAtom_sf_steps
+  SFReify.eqAtom_sf_SS
+  SFReify.eqAtom_sf_SF
+  SFReify.eqAtom_sf_FS
+  SFReify.eqAtom_sf_FF
+  SFReify.eqAtomN
+  SFReify.eqAtomN_steps
+  SFReify.pairAnd
+  SFReify.pairAnd_steps
+  SFReify.eqPair
+  SFReify.eqPair_steps
+  SFReify.fFalse
+  SFReify.eqComp
+  SFReify.eqComp_steps
+  SFReify.eqStep
+  SFReify.eqStep_steps
+  SFReify.eqSF
+  SFReify.eqSF_spec
+  SFReify.astS
+  SFReify.astF
+  SFReify.mkAstApp
+  SFReify.astSF
+  SFReify.astS_steps
+  SFReify.astF_steps
+  SFReify.mkAstApp_steps
+  SFReify.astSF_inj
+  SFReify.pairSF
+  SFReify.mkAstAppComb
+  SFReify.mkAstAppComb_steps
+  SFReify.quoteAtom
+  SFReify.quoteComp
+  SFReify.quoteStep
+  SFReify.quoteSF
+  SFReify.quoteAtom_S
+  SFReify.quoteAtom_F
+  SFReify.quoteStep_steps
+  SFReify.quoteSF_spec
+  SFReify.evalDispatch
+  SFReify.evalComp
+  SFReify.evalStep
+  SFReify.evalSF
+  SFReify.evalStep_steps
+  SFReify.evalSF_spec
+  SFReify.evalSF_quoteSF_roundtrip
+  SFReify.sfReify_summary
+
+/-- info: 'SFReify.sfNorm_iff_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms SFReify.sfNorm_iff_normal
+
+/-- info: 'SFReify.discSKS_sep' does not depend on any axioms -/
+#guard_msgs in #print axioms SFReify.discSKS_sep
+
+/-- info: 'SFReify.eqSF_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFReify.eqSF_spec
+
+/-- info: 'SFReify.astSF_inj' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFReify.astSF_inj
+
+/-- info: 'SFReify.quoteSF_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms SFReify.quoteSF_spec
+
+/-- info: 'SFReify.evalSF_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms SFReify.evalSF_spec
+
+/-- info: 'SFReify.evalSF_quoteSF_roundtrip' does not depend on any axioms -/
+#guard_msgs in #print axioms SFReify.evalSF_quoteSF_roundtrip
+
+/-- info: 'SFReify.sfReify_summary' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFReify.sfReify_summary
