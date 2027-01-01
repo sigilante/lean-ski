@@ -733,6 +733,7 @@ import Ski.QuoteTwo
 import Ski.SI7InfIndex
 import Ski.SFBasis
 import Ski.A6Wall3
+import Ski.SFNonEmbed
 
 /-!
 # The audit manifest — build-enforced
@@ -26328,3 +26329,50 @@ open Ski.Audit
 
 /-- info: 'A6Wall3.a6Wall3_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms A6Wall3.a6Wall3_summary
+
+/-! ## SFNonEmbed: Faithful `SKI → {S, F}` Embedding, Strict Non-Embeddability `{S, F} ↛ SKI`, & Structural Pattern Matching -/
+
+#audit_clean
+  SFNonEmbed.trSKI
+  SFNonEmbed.trSKI_wstep
+  SFNonEmbed.trSKI_wsteps
+  SFNonEmbed.trSKI_conv
+  SFNonEmbed.lsteps_tr_of_conv_normal
+  SFNonEmbed.no_disc_SKS_SKK_in_SKI
+  SFNonEmbed.no_disc_SKS_I_in_SKI
+  SFNonEmbed.tr_S_normal
+  SFNonEmbed.tr_K_normal
+  SFNonEmbed.tr_S_ne_tr_K
+  SFNonEmbed.no_right_destructor_in_SKI
+  SFNonEmbed.no_F_in_SKI
+  SFNonEmbed.iterSki
+  SFNonEmbed.skiSize
+  SFNonEmbed.size3_vs_size1_sep
+  SFNonEmbed.no_size_in_SKI
+  SFNonEmbed.caseSF
+  SFNonEmbed.caseSF_steps
+  SFNonEmbed.caseSF_S
+  SFNonEmbed.caseSF_F
+  SFNonEmbed.caseSF_comp
+  SFNonEmbed.matchSF
+  SFNonEmbed.matchSF_eq
+  SFNonEmbed.matchSF_ne
+  SFNonEmbed.sfNonEmbed_summary
+
+/-- info: 'SFNonEmbed.trSKI_conv' does not depend on any axioms -/
+#guard_msgs in #print axioms SFNonEmbed.trSKI_conv
+
+/-- info: 'SFNonEmbed.no_F_in_SKI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFNonEmbed.no_F_in_SKI
+
+/-- info: 'SFNonEmbed.no_size_in_SKI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFNonEmbed.no_size_in_SKI
+
+/-- info: 'SFNonEmbed.caseSF_S' does not depend on any axioms -/
+#guard_msgs in #print axioms SFNonEmbed.caseSF_S
+
+/-- info: 'SFNonEmbed.caseSF_comp' does not depend on any axioms -/
+#guard_msgs in #print axioms SFNonEmbed.caseSF_comp
+
+/-- info: 'SFNonEmbed.sfNonEmbed_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFNonEmbed.sfNonEmbed_summary
