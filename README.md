@@ -18,6 +18,27 @@ appears, or if a cited name is renamed. There is no `native_decide` and no
 `partial def`: every function is total, and the runtime is the proof-facing
 `runF`, not a separate evaluator.
 
+## Tree calculus: a port of Barry Jay's work
+
+`Ski/TreeCalc.lean` ports part of Barry Jay's tree calculus to Lean 4: its three rules, its programs
+as exactly the terms without a step, confluence and unique normal forms, the combinators, the
+simulation of `S`, `K`, `I`, and triage. The definitions and almost all of the theorems are his, from
+*Reflective Programs in Tree Calculus* (2021) and its
+[Coq proofs](https://github.com/barry-jay-personal/tree-calculus).
+
+**[`docs/tree-calculus-correspondence.md`](docs/tree-calculus-correspondence.md)** maps the results of
+the module to his book (by page and theorem number) and to his Coq (by file and name). A star (★) there
+marks the few items we did not find in those sources: a complete-development proof of the diamond
+property, two statements about conversion, the triage laws for a closed
+combinator, and an explicit separator of `S K S` and `S K K`, which answers an exercise of his
+Chapter 8. It also lists what his development has and this module does not.
+
+The modules on the SF-calculus (`Ski/SFReify.lean`, `Ski/SFConfluence.lean`, `Ski/SFBasis.lean`,
+`Ski/SFNonEmbed.lean`) likewise follow Jay and Given-Wilson's calculus and his Coq developments
+([`Barry-Jay/SF`](https://github.com/Barry-Jay/SF), and the SF chapter of the repository above); the
+paper *The SF-Calculus, Mechanized* in
+[paper-combinators](https://github.com/sigilante/paper-combinators) says which results are his.
+
 ## Reproducing
 
 Requires [`elan`](https://github.com/leanprover/elan); the toolchain is pinned
