@@ -739,6 +739,7 @@ import Ski.TreeIntensional
 import Ski.TreeDynamics
 import Ski.TreeAtlas
 import Ski.TreeAtlas2
+import Ski.SFTreeThresholds
 
 /-!
 # The audit manifest — build-enforced
@@ -27148,3 +27149,143 @@ open Ski.Audit
 
 /-- info: 'TreeAtlas2.treeAtlas2_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeAtlas2.treeAtlas2_summary
+
+-- Ski.SFTreeThresholds: Complete 3-rule Tree Calculus threshold table (11/12/12/∞), triple-rule cooperation, & {S,F} threshold (7)
+#audit_clean
+  SFTreeThresholds.StepLSSN
+  SFTreeThresholds.StepsLSPlus
+  SFTreeThresholds.stepsLSPlus_trans
+  SFTreeThresholds.stepsLS_trans_plus
+  SFTreeThresholds.stepLSSN_of_stepsLS
+  SFTreeThresholds.stepLSSN_of_stepsLSPlus
+  SFTreeThresholds.stepLSSN_appL
+  SFTreeThresholds.stepLSSN_appR
+  SFTreeThresholds.stepLSSN_of_contains
+  SFTreeThresholds.treeSN_to_stepLSSN
+  SFTreeThresholds.rootStepLS?
+  SFTreeThresholds.allStepsLS
+  SFTreeThresholds.allStepsLS_complete
+  SFTreeThresholds.snFuelLS
+  SFTreeThresholds.snFuelLS_sound
+  SFTreeThresholds.omega11_a_LS_SN_check
+  SFTreeThresholds.omega11_b_LS_SN_check
+  SFTreeThresholds.omega11_c_LS_SN_check
+  SFTreeThresholds.omega11_d_LS_SN_check
+  SFTreeThresholds.omega11_a_LS_SN
+  SFTreeThresholds.omega11_b_LS_SN
+  SFTreeThresholds.omega11_c_LS_SN
+  SFTreeThresholds.omega11_d_LS_SN
+  SFTreeThresholds.all_sz11_div_strict_triple_cooperation
+  SFTreeThresholds.stepLS_le_11_SN
+  SFTreeThresholds.d1
+  SFTreeThresholds.d2
+  SFTreeThresholds.d3
+  SFTreeThresholds.d4
+  SFTreeThresholds.d5
+  SFTreeThresholds.H_ls
+  SFTreeThresholds.F_ls
+  SFTreeThresholds.F_lsIter
+  SFTreeThresholds.d1Iter
+  SFTreeThresholds.base_ls
+  SFTreeThresholds.F_ls_peel
+  SFTreeThresholds.F_lsIter_peel
+  SFTreeThresholds.stepsLS_of_step_steps
+  SFTreeThresholds.H_ls_F_step
+  SFTreeThresholds.base_ls_step
+  SFTreeThresholds.stepsLSPlus_to_stepsLS
+  SFTreeThresholds.H_ls_F_iter_step_plus
+  SFTreeThresholds.StepLSOrSubL
+  SFTreeThresholds.StepLSOrSubLPlus
+  SFTreeThresholds.stepLSOrSubLPlus_trans
+  SFTreeThresholds.stepsLSPlus_to_subLPlus
+  SFTreeThresholds.stepLSSN_acc_subL
+  SFTreeThresholds.acc_subL_to_plus
+  SFTreeThresholds.H_ls_F_not_LS_SN
+  SFTreeThresholds.ls12_c
+  SFTreeThresholds.ls12_c_size
+  SFTreeThresholds.devLSN
+  SFTreeThresholds.stepsLS_devLSN
+  SFTreeThresholds.ls12_c_reaches_tower
+  SFTreeThresholds.ls12_c_not_LS_SN
+  SFTreeThresholds.stepLS_divergence_threshold_12
+  SFTreeThresholds.tree_three_rule_phase_table
+  SFTreeThresholds.SFWN
+  SFTreeThresholds.SFSN
+  SFTreeThresholds.isSFCompoundB
+  SFTreeThresholds.rootStepSFCalc?
+  SFTreeThresholds.allStepsSFCalc
+  SFTreeThresholds.isSFCompoundB_of_compound
+  SFTreeThresholds.allStepsSFCalc_complete
+  SFTreeThresholds.snFuelSFCalc
+  SFTreeThresholds.snFuelSFCalc_sound
+  SFTreeThresholds.enumSFTable
+  SFTreeThresholds.enumSF
+  SFTreeThresholds.enumSFTable_length
+  SFTreeThresholds.enumSFTable_getD_lt
+  SFTreeThresholds.enumSF_succ_succ
+  SFTreeThresholds.sfSize_pos
+  SFTreeThresholds.mem_enumSF
+  SFTreeThresholds.allPairsSF
+  SFTreeThresholds.allPairsSF_sound
+  SFTreeThresholds.sf_sz1_SN
+  SFTreeThresholds.sf_sz2_SN
+  SFTreeThresholds.sf_sz3_SN
+  SFTreeThresholds.sf_sz4_SN
+  SFTreeThresholds.sf_sz5_SN
+  SFTreeThresholds.sf_sz6_1_5_SN
+  SFTreeThresholds.sf_sz6_2_4_SN
+  SFTreeThresholds.sf_sz6_3_3_SN
+  SFTreeThresholds.sf_sz6_4_2_SN
+  SFTreeThresholds.sf_sz6_5_1_SN
+  SFTreeThresholds.sf_sz6_all_SN
+  SFTreeThresholds.sf_le_6_SN
+  SFTreeThresholds.PureS_SF
+  SFTreeThresholds.sfToSki
+  SFTreeThresholds.pureS_SF_to_pureS
+  SFTreeThresholds.sfStep_preserves_pureS
+  SFTreeThresholds.sfStep_pureS_to_wstep
+  SFTreeThresholds.sfSteps_pureS_to_wsteps
+  SFTreeThresholds.sfSteps_preserves_pureS
+  SFTreeThresholds.sfNorm_pureS_isHnf
+  SFTreeThresholds.pureS_bot_not_SFWN
+  SFTreeThresholds.sfSteps_S_two_args
+  SFTreeThresholds.sf7
+  SFTreeThresholds.sf7_size
+  SFTreeThresholds.sf7U1
+  SFTreeThresholds.sf7U2
+  SFTreeThresholds.sf7A
+  SFTreeThresholds.sf7B
+  SFTreeThresholds.sf7_to_S_A_B
+  SFTreeThresholds.sf7B_pureS
+  SFTreeThresholds.sf7B_fold_36
+  SFTreeThresholds.sf7_not_SFWN
+  SFTreeThresholds.loStepSFCalc?
+  SFTreeThresholds.isSFCompoundB_sound
+  SFTreeThresholds.rootStepSFCalc?_sound
+  SFTreeThresholds.loStepSFCalc?_sound
+  SFTreeThresholds.loStepSFCalc?_none_norm
+  SFTreeThresholds.sfSN_imp_SFWN
+  SFTreeThresholds.sf7_not_SFSN
+  SFTreeThresholds.sf_divergence_threshold_7
+  SFTreeThresholds.sfTreeThresholds_summary
+
+/-- info: 'SFTreeThresholds.all_sz11_div_strict_triple_cooperation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFTreeThresholds.all_sz11_div_strict_triple_cooperation
+
+/-- info: 'SFTreeThresholds.stepLS_divergence_threshold_12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFTreeThresholds.stepLS_divergence_threshold_12
+
+/-- info: 'SFTreeThresholds.tree_three_rule_phase_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFTreeThresholds.tree_three_rule_phase_table
+
+/-- info: 'SFTreeThresholds.sf_le_6_SN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFTreeThresholds.sf_le_6_SN
+
+/-- info: 'SFTreeThresholds.sf7_not_SFWN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFTreeThresholds.sf7_not_SFWN
+
+/-- info: 'SFTreeThresholds.sf_divergence_threshold_7' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFTreeThresholds.sf_divergence_threshold_7
+
+/-- info: 'SFTreeThresholds.sfTreeThresholds_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFTreeThresholds.sfTreeThresholds_summary
