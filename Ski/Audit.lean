@@ -741,6 +741,7 @@ import Ski.TreeAtlas
 import Ski.TreeAtlas2
 import Ski.SFTreeThresholds
 import Ski.SFAtlas7
+import Ski.SFExactPhase
 
 /-!
 # The audit manifest — build-enforced
@@ -27399,3 +27400,70 @@ open Ski.Audit
 
 /-- info: 'SFAtlas7.sfAtlas7_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SFAtlas7.sfAtlas7_summary
+
+-- Ski.SFExactPhase: Exact {S, F} subcalculus phase table, minimal F-essential divergence (8 atoms), & Tree Calculus uniqueness sharpenings
+#audit_clean
+  SFExactPhase.StepFOnly
+  SFExactPhase.FOnlySN
+  SFExactPhase.stepFOnly_sfSize_lt
+  SFExactPhase.stepFOnly_SN
+  SFExactPhase.stepSOnly_to_sfStep
+  SFExactPhase.sfSN_to_sOnlySN
+  SFExactPhase.stepSOnly_le_6_SN
+  SFExactPhase.sfStep_pureS_to_stepSOnly
+  SFExactPhase.sOnlySN_pureS_to_sfSN
+  SFExactPhase.sf7_not_SOnlySN
+  SFExactPhase.sf_subcalculus_phase_table
+  SFExactPhase.loStepSFCalcN
+  SFExactPhase.loStepSFCalcN_sound
+  SFExactPhase.fDiv8
+  SFExactPhase.fDiv8_pureS9
+  SFExactPhase.fDiv8_size
+  SFExactPhase.fDiv8_not_pureS
+  SFExactPhase.fDiv8_lo9
+  SFExactPhase.fDiv8_to_pureS9
+  SFExactPhase.fDiv8_pureS9_pureS
+  SFExactPhase.fDiv8_pureS9_fold_36
+  SFExactPhase.fDiv8_not_SFWN
+  SFExactPhase.fDiv8_not_SFSN
+  SFExactPhase.fDiv8_SOnly_SN_check
+  SFExactPhase.fDiv8_SOnly_SN
+  SFExactPhase.min_F_using_div_8
+  SFExactPhase.min_f_essential_div_8
+  SFExactPhase.delta3_r
+  SFExactPhase.delta3_r_size
+  SFExactPhase.delta3_r_expr
+  SFExactPhase.delta3_r_expr_gen
+  SFExactPhase.delta3_r_expr_eval
+  SFExactPhase.delta3_r_generates_delta
+  SFExactPhase.delta3_r_is_basis
+  SFExactPhase.tree_sz3_cases
+  SFExactPhase.tree_sz3_all_basis
+  SFExactPhase.isItOrFailsIdB
+  SFExactPhase.sz5_non_It_failsId
+  SFExactPhase.tree_sz5_identity_unique
+  SFExactPhase.sfExactPhase_summary
+
+/-- info: 'SFExactPhase.stepFOnly_SN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFExactPhase.stepFOnly_SN
+
+/-- info: 'SFExactPhase.sf_subcalculus_phase_table' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFExactPhase.sf_subcalculus_phase_table
+
+/-- info: 'SFExactPhase.min_F_using_div_8' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFExactPhase.min_F_using_div_8
+
+/-- info: 'SFExactPhase.min_f_essential_div_8' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFExactPhase.min_f_essential_div_8
+
+/-- info: 'SFExactPhase.delta3_r_is_basis' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFExactPhase.delta3_r_is_basis
+
+/-- info: 'SFExactPhase.tree_sz3_all_basis' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFExactPhase.tree_sz3_all_basis
+
+/-- info: 'SFExactPhase.tree_sz5_identity_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFExactPhase.tree_sz5_identity_unique
+
+/-- info: 'SFExactPhase.sfExactPhase_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFExactPhase.sfExactPhase_summary
