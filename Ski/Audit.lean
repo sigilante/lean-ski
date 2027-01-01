@@ -26221,6 +26221,7 @@ open Ski.Audit
   SFBasis.eF3_gen
   SFBasis.eS3_steps_S
   SFBasis.eF3_steps_F
+  SFBasis.X3_complete
   SFBasis.PureS_sf
   SFBasis.pureS_sf_ne_F
   SFBasis.pureS_sf_step

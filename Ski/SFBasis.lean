@@ -15,19 +15,20 @@ intensional theorems for Barry Jay's `{S, F}` calculus, all strictly constructiv
 - **`single_combinator_SF_complete`**: every `t : SFTerm` is `SFConv`-equivalent (in fact
   `SFSteps`-reachable!) from a term in `SFGen (.S ⋆ .F)` — a **2-leaf** single-combinator universal
   intensional basis generating `S, F, K, I, B, C, W, Θ`, `eqSF`, and normal-form `quoteSF`!
-- **`X3 := .F ⋆ (.F ⋆ .S)`** (3 leaves): ultra-compact 3-leaf basis generating `.S` in 3 steps
-  (`(X3 ⋆ X3) ⋆ (X3 ⋆ X3) →* .S`) and `.F` in 6 steps (`(((X3 ⋆ X3) ⋆ X3) ⋆ X3) ⋆ X3 →* .F`).
+- **`X3 := .F ⋆ (.F ⋆ .S)`** (3 leaves): ultra-compact 3-leaf basis (`X3_complete`) generating `.S`
+  in 3 steps (`(X3 ⋆ X3) ⋆ (X3 ⋆ X3) →* .S`) and `.F` in 6 steps (`(((X3 ⋆ X3) ⋆ X3) ⋆ X3) ⋆ X3 →* .F`).
 - **Sharp Lower Bounds & Uniqueness at Size `≤ 2`**:
   - `pureS_sf_not_complete` (`.S`, `.S ⋆ .S` cannot generate `.F`),
   - `pureF_sf_not_complete` (`.F`, `.F ⋆ .F` cannot generate `.S`),
-  - `FS_not_complete` (`.F ⋆ .S` acts as `K` and preserves `OnlyFS`, so it cannot generate `.S` or `.F`),
+  - `FS_not_complete` (`.F ⋆ .S` acts as `K` and preserves `OnlyFS`, so it cannot generate `.S`),
   - **`sf_unique_min_single_basis`**: `∀ X, sfSize X ≤ 2 → ((∀ t, ∃ e, SFGen X e ∧ SFConv e t) ↔ X = .S ⋆ .F)`.
 
 ## Part 2 — Intensional Destructors (`isCompoundSF`, `leftSF`, `rightSF`) & Live Structural Size (`sizeSF`)
-- **`isCompoundSF`**: closed `{S, F}` term returning `falseSF` on atoms and `trueSF` on compounds
-  (companion to `SFReify.isAtom_sf`).
-- **`leftSF`** & **`rightSF`**: live intensional destructors extracting the left and right
-  components of any factorable compound (`SFCompound u v → SFSteps (leftSF ⋆ (u ⋆ v)) u ∧ SFSteps (rightSF ⋆ (u ⋆ v)) v`).
+- **`isCompoundSF`** (`isComp` of Jay & Given-Wilson, p. 9): closed `{S, F}` term returning
+  `falseSF` on atoms and `trueSF` on compounds (companion to `SFReify.isAtom_sf`).
+- **`leftSF`** & **`rightSF`** (`car` / `cdr` of Jay & Given-Wilson, p. 9): live intensional
+  destructors extracting the left and right components of any factorable compound
+  (`SFCompound u v → SFSteps (leftSF ⋆ (u ⋆ v)) u ∧ SFSteps (rightSF ⋆ (u ⋆ v)) v`).
 - **`sizeSF`**: closed `{S, F}` term computing the exact leaf count `sfSize M` of ANY normal
   `SFTerm` as a Church numeral (`∀ M f x, SFNorm M → SFSteps (sizeSF ⋆ M ⋆ f ⋆ x) (iterApp f (sfSize M) x)`),
   with corollary **`sizeSF_sep_SKS_SKK`** distinguishing extensionally equal `S K S` (4 leaves)
@@ -167,6 +168,16 @@ theorem eF3_steps_F : SFSteps eF3 .F := by
   have h6 : SFStep ((.F ⋆ .S) ⋆ .F ⋆ .S) .F :=
     .F_atom .F .S .S
   exact .step h1 (.step h2 (.step h3 (.step h4 (.step h5 (.single h6)))))
+
+/-- Every `t : SFTerm` is `SFSteps`-reachable from `SFGen X3` (3-leaf basis completeness). -/
+theorem X3_complete (t : SFTerm) : ∃ e, SFGen X3 e ∧ SFSteps e t := by
+  induction t with
+  | S => exact ⟨eS3, eS3_gen, eS3_steps_S⟩
+  | F => exact ⟨eF3, eF3_gen, eF3_steps_F⟩
+  | app f a ihf iha =>
+    rcases ihf with ⟨ef, hgf, hsf⟩
+    rcases iha with ⟨ea, hga, hsa⟩
+    exact ⟨ef ⋆ ea, .app hgf hga, SFSteps.app hsf hsa⟩
 
 /-! ### Sharp Lower Bounds & Uniqueness at Size `≤ 2` -/
 
@@ -342,7 +353,7 @@ theorem no_single_atom_SF_complete :
     (¬ ∀ t, ∃ e, SFGen .S e ∧ SFConv e t) ∧ (¬ ∀ t, ∃ e, SFGen .F e ∧ SFConv e t) :=
   ⟨fun h => pureS_sf_not_complete .S (h .F), fun h => pureF_sf_not_complete .F (h .S)⟩
 
-/-- **Unique Minimal Single-Combinator Intensional Basis (`sfSize X ≤ 2 ↔ X = S ⋆ F`)**:
+/-- **Unique Minimal Single-Combinator Intensional Basis (for `sfSize X ≤ 2`: generator `↔ X = S ⋆ F`)**:
 among all `{S, F}` terms of leaf-size `≤ 2`, `X2 = S ⋆ F` is the unique single-combinator basis
 generating all of `{S, F}`. -/
 theorem sf_unique_min_single_basis (X : SFTerm) (hsz : sfSize X ≤ 2) :
