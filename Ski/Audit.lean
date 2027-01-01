@@ -730,6 +730,7 @@ import Ski.SFReify
 import Ski.A6B14Wall3
 import Ski.SFConfluence
 import Ski.QuoteTwo
+import Ski.SI7InfIndex
 
 /-!
 # The audit manifest — build-enforced
@@ -26133,3 +26134,64 @@ open Ski.Audit
 -- and unjoinable codes, in SKI and in SF.
 #audit_clean SKS_normal SKK_normal no_quote_pair_of_separated no_quote_two_normal no_quote_IK
   sf_no_quote_all
+
+/-! ## SI7: Universal Pure-`S` Compiler `treeSI`, `SI6` Self-Interaction Collapse, `{S, I}` Conjunction, & `≥ 136` HNF Lower Bound -/
+
+#audit_clean
+  SI7InfIndex.substS
+  SI7InfIndex.substS_S
+  SI7InfIndex.treeSI
+  SI7InfIndex.treeSI_pureSI
+  SI7InfIndex.treeSI_spec
+  SI7InfIndex.treeSI_generates_all_pureS
+  SI7InfIndex.treeSI_si6
+  SI7InfIndex.treeSI_compound_si6_2
+  SI7InfIndex.treeSI_app_treeSI_div
+  SI7InfIndex.treeSI_self_app_div
+  SI7InfIndex.treeSI_app_M_div
+  SI7InfIndex.si_conj_iff_of_I
+  SI7InfIndex.hasWhnf_appL
+  SI7InfIndex.si_conj_div_left
+  SI7InfIndex.rightCtxAcc
+  SI7InfIndex.rightCtxAcc_pureSI
+  SI7InfIndex.treeSI_preserves_right_sep
+  SI7InfIndex.treeSI_disjoint_of_whnf_M
+  SI7InfIndex.treeSI_doubles_pureS_clique
+  SI7InfIndex.siCtxs34
+  SI7InfIndex.siClique136
+  SI7InfIndex.pureSClique44
+  SI7InfIndex.siClique136PureSIB
+  SI7InfIndex.pureSClique44PureSB
+  SI7InfIndex.siCtxs34PureB
+  SI7InfIndex.siClique136SepB
+  SI7InfIndex.siClique136_length
+  SI7InfIndex.pureSClique44_length
+  SI7InfIndex.siClique136PureSIB_eq
+  SI7InfIndex.pureSClique44PureSB_eq
+  SI7InfIndex.siCtxs34PureB_eq
+  SI7InfIndex.siClique136SepB_eq
+  SI7InfIndex.si_hnf_index_ge_136
+  SI7InfIndex.no_135_state_hnf_algebra_SI
+  SI7InfIndex.pureS_under_SI_hnf_index_ge_44
+  SI7InfIndex.si7_summary
+
+/-- info: 'SI7InfIndex.treeSI_generates_all_pureS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI7InfIndex.treeSI_generates_all_pureS
+
+/-- info: 'SI7InfIndex.treeSI_app_treeSI_div' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI7InfIndex.treeSI_app_treeSI_div
+
+/-- info: 'SI7InfIndex.si_conj_iff_of_I' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SI7InfIndex.si_conj_iff_of_I
+
+/-- info: 'SI7InfIndex.treeSI_doubles_pureS_clique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI7InfIndex.treeSI_doubles_pureS_clique
+
+/-- info: 'SI7InfIndex.si_hnf_index_ge_136' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI7InfIndex.si_hnf_index_ge_136
+
+/-- info: 'SI7InfIndex.pureS_under_SI_hnf_index_ge_44' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI7InfIndex.pureS_under_SI_hnf_index_ge_44
+
+/-- info: 'SI7InfIndex.si7_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SI7InfIndex.si7_summary
