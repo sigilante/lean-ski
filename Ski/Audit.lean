@@ -735,6 +735,7 @@ import Ski.SFBasis
 import Ski.A6Wall3
 import Ski.SFNonEmbed
 import Ski.TreeCalc
+import Ski.TreeIntensional
 
 /-!
 # The audit manifest — build-enforced
@@ -26503,3 +26504,192 @@ open Ski.Audit
 
 /-- info: 'TreeCalc.treeCalc_summary' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TreeCalc.treeCalc_summary
+
+-- Ski.TreeIntensional: Mutual simulation {S, F} <-> {Δ}, live eqTree / sizeTree / quoteTree, evalTree, & {Δ} ↛ SKI
+#audit_clean
+  TreeIntensional.mkS_I
+  TreeIntensional.mkS_I_steps
+  TreeIntensional.mkAppK
+  TreeIntensional.mkAppK_steps
+  TreeIntensional.sfPairApp
+  TreeIntensional.sfPairApp_steps
+  TreeIntensional.getForkR
+  TreeIntensional.getForkR_fork
+  TreeIntensional.pairAppT
+  TreeIntensional.pairAppT_steps
+  TreeIntensional.triage3
+  TreeIntensional.triage3_steps
+  TreeIntensional.getQSF
+  TreeIntensional.getQSF_steps
+  TreeIntensional.getTag1SF
+  TreeIntensional.getTag2SF
+  TreeIntensional.getRRSF
+  TreeIntensional.getForkWSF
+  TreeIntensional.sfForkBody
+  TreeIntensional.sfForkBody_steps
+  TreeIntensional.sfStemBody
+  TreeIntensional.sfStemBody_steps
+  TreeIntensional.dispStemFork
+  TreeIntensional.dispStemFork_steps
+  TreeIntensional.dispTreeQ
+  TreeIntensional.dispTreeQ_steps
+  TreeIntensional.dispTree
+  TreeIntensional.ForkSF
+  TreeIntensional.mkFork
+  TreeIntensional.mkFork_steps
+  TreeIntensional.StemSF
+  TreeIntensional.mkStem
+  TreeIntensional.mkStem_steps
+  TreeIntensional.Delta_sf
+  TreeIntensional.Delta_sf_app1
+  TreeIntensional.StemSF_app
+  TreeIntensional.ForkSF_app
+  TreeIntensional.Delta_sf_app3
+  TreeIntensional.getTag1SF_K
+  TreeIntensional.getTag1SF_S
+  TreeIntensional.getRRSF_SK
+  TreeIntensional.Delta_sf_leaf
+  TreeIntensional.Delta_sf_stem
+  TreeIntensional.Delta_sf_fork
+  TreeIntensional.trTree_SF
+  TreeIntensional.trTree_SF_step
+  TreeIntensional.trTree_SF_steps
+  TreeIntensional.trTree_SF_conv
+  TreeIntensional.boxT
+  TreeIntensional.boxT_app
+  TreeIntensional.mkBoxT
+  TreeIntensional.mkBoxT_steps
+  TreeIntensional.boxPair
+  TreeIntensional.boxTag
+  TreeIntensional.boxVal
+  TreeIntensional.boxPair_steps
+  TreeIntensional.boxTag_steps
+  TreeIntensional.boxVal_steps
+  TreeIntensional.tagS0
+  TreeIntensional.tagF0
+  TreeIntensional.tagS1
+  TreeIntensional.tagF1
+  TreeIntensional.tagS2
+  TreeIntensional.tagF2
+  TreeIntensional.runS2
+  TreeIntensional.runS2_steps
+  TreeIntensional.runS1
+  TreeIntensional.runS1_steps
+  TreeIntensional.runS0
+  TreeIntensional.runS0_steps
+  TreeIntensional.S_tr
+  TreeIntensional.S_tr_app1
+  TreeIntensional.S_tr_app2
+  TreeIntensional.S_tr_app3
+  TreeIntensional.mkComp1
+  TreeIntensional.mkComp1_steps
+  TreeIntensional.mkComp2Body
+  TreeIntensional.mkComp2Body_steps
+  TreeIntensional.mkComp2
+  TreeIntensional.mkComp2_steps
+  TreeIntensional.dispSF_stem_fn
+  TreeIntensional.dispSF_stem_fn_steps
+  TreeIntensional.dispSF_fork_fn
+  TreeIntensional.dispSF_fork_fn_steps
+  TreeIntensional.dispSF_fn
+  TreeIntensional.dispSF_fn_steps
+  TreeIntensional.runF2_fn
+  TreeIntensional.runF2_fn_steps
+  TreeIntensional.runF1_fn
+  TreeIntensional.runF1_fn_steps
+  TreeIntensional.runF0_fn
+  TreeIntensional.runF0_fn_steps
+  TreeIntensional.F_tr_step
+  TreeIntensional.F_tr
+  TreeIntensional.F_tr_unfold
+  TreeIntensional.F_tr_app1
+  TreeIntensional.F_tr_app2
+  TreeIntensional.F_tr_app3
+  TreeIntensional.F_tr_atom_S
+  TreeIntensional.F_tr_atom_F
+  TreeIntensional.F_tr_comp_S1
+  TreeIntensional.F_tr_comp_F1
+  TreeIntensional.F_tr_comp_S2
+  TreeIntensional.F_tr_comp_F2
+  TreeIntensional.trSF_tree
+  TreeIntensional.trSF_tree_step
+  TreeIntensional.trSF_tree_steps
+  TreeIntensional.trSF_tree_conv
+  TreeIntensional.andTree
+  TreeIntensional.andTree_steps
+  TreeIntensional.eqPair
+  TreeIntensional.eqPair_steps
+  TreeIntensional.eqLeafT
+  TreeIntensional.eqStemT
+  TreeIntensional.eqStemT_steps
+  TreeIntensional.eqForkT
+  TreeIntensional.eqForkT_steps
+  TreeIntensional.eqStepT
+  TreeIntensional.eqTree
+  TreeIntensional.eqTree_unfold
+  TreeIntensional.eqTree_spec
+  TreeIntensional.eqTree_eq
+  TreeIntensional.eqTree_ne
+  TreeIntensional.eqTree_conv_true_iff
+  TreeIntensional.eqTree_conv_false_iff
+  TreeIntensional.treeSize
+  TreeIntensional.iterTree
+  TreeIntensional.iterTree_add
+  TreeIntensional.szStem
+  TreeIntensional.szStem_steps
+  TreeIntensional.szFork
+  TreeIntensional.szFork_steps
+  TreeIntensional.sizeStepT
+  TreeIntensional.sizeTree
+  TreeIntensional.sizeTree_unfold
+  TreeIntensional.sizeTree_spec
+  TreeIntensional.astTree
+  TreeIntensional.astTree_norm
+  TreeIntensional.astTree_inj
+  TreeIntensional.evalFork
+  TreeIntensional.evalFork_steps
+  TreeIntensional.evalStepT
+  TreeIntensional.evalTree
+  TreeIntensional.evalTree_spec
+  TreeIntensional.qtStem
+  TreeIntensional.qtStem_steps
+  TreeIntensional.qtFork
+  TreeIntensional.qtFork_steps
+  TreeIntensional.quoteStepT
+  TreeIntensional.quoteTree
+  TreeIntensional.quoteTree_spec
+  TreeIntensional.evalTree_quoteTree
+  TreeIntensional.diagQuoteTree
+  TreeIntensional.diagQuoteTree_spec
+  TreeIntensional.selfQuoteTree
+  TreeIntensional.selfQuoteTree_steps
+  TreeIntensional.tree_no_quote_all
+  TreeIntensional.no_Delta_on_SKI_normals
+  TreeIntensional.treeIntensional_summary
+
+/-- info: 'TreeIntensional.trTree_SF_conv' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeIntensional.trTree_SF_conv
+
+/-- info: 'TreeIntensional.trSF_tree_conv' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeIntensional.trSF_tree_conv
+
+/-- info: 'TreeIntensional.eqTree_conv_true_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeIntensional.eqTree_conv_true_iff
+
+/-- info: 'TreeIntensional.sizeTree_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeIntensional.sizeTree_spec
+
+/-- info: 'TreeIntensional.evalTree_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeIntensional.evalTree_spec
+
+/-- info: 'TreeIntensional.quoteTree_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeIntensional.quoteTree_spec
+
+/-- info: 'TreeIntensional.tree_no_quote_all' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeIntensional.tree_no_quote_all
+
+/-- info: 'TreeIntensional.no_Delta_on_SKI_normals' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeIntensional.no_Delta_on_SKI_normals
+
+/-- info: 'TreeIntensional.treeIntensional_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeIntensional.treeIntensional_summary
