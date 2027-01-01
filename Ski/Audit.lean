@@ -737,6 +737,7 @@ import Ski.SFNonEmbed
 import Ski.TreeCalc
 import Ski.TreeIntensional
 import Ski.TreeDynamics
+import Ski.TreeAtlas
 
 /-!
 # The audit manifest — build-enforced
@@ -26870,3 +26871,146 @@ open Ski.Audit
 
 /-- info: 'TreeDynamics.treeDynamics_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeDynamics.treeDynamics_summary
+
+-- Ski.TreeAtlas: Perpetual SN, complete 16,796-term size-11 dichotomy, minimal non-atomic basis (size 3), & {stem, fork} divergence
+#audit_clean
+  TreeAtlas.TreeStepsPlus
+  TreeAtlas.treeSN_to_accPlus
+  TreeAtlas.treeSN_node
+  TreeAtlas.treeSN_stem
+  TreeAtlas.treeSN_fork
+  TreeAtlas.treeSN_appR
+  TreeAtlas.HeadCtx
+  TreeAtlas.HeadCtx.plug
+  TreeAtlas.HeadCtx.comp
+  TreeAtlas.HeadCtx.comp_plug
+  TreeAtlas.HeadCtxStep
+  TreeAtlas.headCtx_step_lift
+  TreeAtlas.headCtx_plug_step
+  TreeAtlas.headCtx_plug_spineLen_ge3
+  TreeAtlas.headCtx_plug_step_inv
+  TreeAtlas.treeSN_headCtx_leaf
+  TreeAtlas.treeSN_headCtx_stem
+  TreeAtlas.treeSN_headCtx_fork
+  TreeAtlas.headPerpStep?
+  TreeAtlas.headPerpStep?_sound_sz
+  TreeAtlas.snPerp
+  TreeAtlas.snPerp_sound
+  TreeAtlas.tree_sz10_1_9_SN
+  TreeAtlas.tree_sz10_2_8_SN
+  TreeAtlas.tree_sz10_3_7_SN
+  TreeAtlas.tree_sz10_4_6_SN
+  TreeAtlas.tree_sz10_5_5_SN
+  TreeAtlas.tree_sz10_6_4_SN
+  TreeAtlas.tree_sz10_7_3_SN
+  TreeAtlas.tree_sz10_8_2_SN
+  TreeAtlas.tree_sz10_9_1_SN
+  TreeAtlas.tree_sz10_all_SN
+  TreeAtlas.tree_le_10_SN
+  TreeAtlas.tree_divergence_threshold_11_SN
+  TreeAtlas.appList_splitSpineAux
+  TreeAtlas.appList_splitSpine
+  TreeAtlas.omega11_c
+  TreeAtlas.omega11_d
+  TreeAtlas.omega11_c_size
+  TreeAtlas.omega11_d_size
+  TreeAtlas.omega11_d_step_c
+  TreeAtlas.headB
+  TreeAtlas.omega11_b_init_eq
+  TreeAtlas.omega11_b_cycle_head
+  TreeAtlas.omega11_b_cycle_eq
+  TreeAtlas.omega11_b_cycle_ge3
+  TreeAtlas.omega11_b_not_WN
+  TreeAtlas.omega11_b_not_SN
+  TreeAtlas.headC
+  TreeAtlas.omega11_c_init_eq
+  TreeAtlas.omega11_c_cycle_head
+  TreeAtlas.omega11_c_cycle_eq
+  TreeAtlas.omega11_c_cycle_ge3
+  TreeAtlas.omega11_c_not_WN
+  TreeAtlas.omega11_c_not_SN
+  TreeAtlas.omega11_d_not_WN
+  TreeAtlas.omega11_d_not_SN
+  TreeAtlas.snPerpOrFour
+  TreeAtlas.tree_sz11_1_10_SN
+  TreeAtlas.tree_sz11_2_9_SN
+  TreeAtlas.tree_sz11_3_8_SN
+  TreeAtlas.tree_sz11_4_7_SN
+  TreeAtlas.tree_sz11_5_6_SN
+  TreeAtlas.tree_sz11_6_5_SN
+  TreeAtlas.tree_sz11_7_4_SN
+  TreeAtlas.tree_sz11_8_3_SN
+  TreeAtlas.tree_sz11_9_2_SN
+  TreeAtlas.tree_sz11_10_1_SN
+  TreeAtlas.snPerpOrFour_sound
+  TreeAtlas.tree_sz11_other_SN
+  TreeAtlas.tree_sz11_exact_SN_dichotomy
+  TreeAtlas.tree_sz11_exact_WN_dichotomy
+  TreeAtlas.tree_le_11_wn_iff_sn
+  TreeAtlas.wn_not_sn_sz14
+  TreeAtlas.TreeGen
+  TreeAtlas.IsTreeBasis
+  TreeAtlas.delta2
+  TreeAtlas.delta3
+  TreeAtlas.delta3_size
+  TreeAtlas.delta3_step_delta
+  TreeAtlas.delta3_generates_delta
+  TreeAtlas.delta3_is_basis
+  TreeAtlas.treeGen_delta2_ne_node
+  TreeAtlas.treeGen_delta2_step
+  TreeAtlas.treeGen_delta2_steps
+  TreeAtlas.delta2_not_basis
+  TreeAtlas.nonatom_le_2_eq_delta2
+  TreeAtlas.min_nonatom_gen_size_3
+  TreeAtlas.StepSFSN
+  TreeAtlas.StepsSFPlus
+  TreeAtlas.stepSFSN_of_stepsPlus
+  TreeAtlas.stepSFSN_appR
+  TreeAtlas.StepSFOrSubR
+  TreeAtlas.StepSFOrSubRPlus
+  TreeAtlas.stepSFOrSubRPlus_trans
+  TreeAtlas.stepsSFPlus_to_subRPlus
+  TreeAtlas.stepSFSN_acc_subR
+  TreeAtlas.acc_subR_no_cycle
+  TreeAtlas.not_stepSFSN_of_self_embed
+  TreeAtlas.rootStepSF?
+  TreeAtlas.rootStepSF?_sound
+  TreeAtlas.loStepSF?
+  TreeAtlas.loStepSF?_sound
+  TreeAtlas.loStepSFN
+  TreeAtlas.loStepSFN_sound_plus
+  TreeAtlas.sfCoreA
+  TreeAtlas.sfCoreB
+  TreeAtlas.sfCoreC
+  TreeAtlas.s22
+  TreeAtlas.c13
+  TreeAtlas.s22_size
+  TreeAtlas.s22_five_steps_SF
+  TreeAtlas.s22_self_embed_SF
+  TreeAtlas.s22_not_SF_SN
+  TreeAtlas.stepSF_not_SN
+  TreeAtlas.treeAtlas_summary
+
+/-- info: 'TreeAtlas.tree_le_10_SN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas.tree_le_10_SN
+
+/-- info: 'TreeAtlas.tree_sz11_exact_SN_dichotomy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas.tree_sz11_exact_SN_dichotomy
+
+/-- info: 'TreeAtlas.tree_sz11_exact_WN_dichotomy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas.tree_sz11_exact_WN_dichotomy
+
+/-- info: 'TreeAtlas.tree_le_11_wn_iff_sn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas.tree_le_11_wn_iff_sn
+
+/-- info: 'TreeAtlas.wn_not_sn_sz14' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas.wn_not_sn_sz14
+
+/-- info: 'TreeAtlas.min_nonatom_gen_size_3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas.min_nonatom_gen_size_3
+
+/-- info: 'TreeAtlas.stepSF_not_SN' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeAtlas.stepSF_not_SN
+
+/-- info: 'TreeAtlas.treeAtlas_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas.treeAtlas_summary
