@@ -1,57 +1,71 @@
 import Ski.TreeDynamics
 
 /-!
-# Exact Minimal Atlas of Tree Calculus (`Δ`): Size-11 Dichotomy, Perpetual `SN`, Minimal Non-Atomic Basis, & `{stem, fork}` Divergence
+# Minimal Atlas of Tree Calculus (`Δ`): Size-11 Dichotomy, Head-Reduction `SN`, Non-Atomic Basis, & `{stem, fork}` Divergence
 
 Building on Barry Jay's Tree Calculus (`Ski/TreeCalc.lean`, `Ski/TreeIntensional.lean`, and
 `Ski/TreeDynamics.lean`; see Barry Jay's Coq formalizations at
 `https://github.com/barry-jay-personal/tree-calculus` for B. Jay, *Reflective Programs in Tree
 Calculus* (2020–2021), as well as `https://github.com/Barry-Jay/Tree-calculus` (2019) and
-`https://github.com/Barry-Jay/SF` (2015)), this module establishes four new structural results
-for Tree Calculus (`Δ`), all strictly constructive (`{propext, Quot.sound}` only, zero
-`Classical.choice`, zero `native_decide`):
+`https://github.com/Barry-Jay/SF` (2015)), this module formalizes size-10/11 normalization
+classification, a 3-node non-atomic generator, and `{stem, fork}` divergence for Tree Calculus
+(`Δ`), all strictly constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero
+`native_decide`). Throughout, `treeSize` counts **nodes** (not leaves in Jay's book p. 27 sense).
 
-## Part 1 — Perpetual Strong Normalization Strategy (`treeSN_headCtx_leaf/stem/fork`) & Size-10 Full `SN`
-- **Head-context perpetuality**: for any head context `C : HeadCtx` (`hole`, `appL C a`, or
-  `arg0 C y z := Δ ▲ (C[·]) ▲ y ▲ z`), contracting the unique head redex preserves `TreeSN`
-  backwards once any erased argument is `TreeSN`:
+## Part 1 — Head-Reduction Strong Normalization (`treeSN_headCtx_leaf/stem/fork`) & Size-10 Full `SN`
+- **Head-context perpetuality**: following Barry Jay's head reduction (*Reflective Programs in
+  Tree Calculus*, p. 87; Coq `Rewriting_theorems.v`: `hap1`) and staged reduction (p. 87), for
+  any head context `C : HeadCtx` (`hole`, `appL C a`, or `arg0 C y z := Δ ▲ (C[·]) ▲ y ▲ z`),
+  contracting the head redex preserves `TreeSN` backwards once any erased argument is `TreeSN`
+  (instances of a standard fact about orthogonal rewriting, proved directly here for head
+  redexes):
   - `treeSN_headCtx_leaf`: `TreeSN (C.plug y) → TreeSN z → TreeSN (C.plug (Δ ▲ Δ ▲ y ▲ z))`
   - `treeSN_headCtx_stem`: `TreeSN (C.plug ((y ▲ z) ▲ (x ▲ z))) → TreeSN (C.plug (Δ ▲ (Δ ▲ x) ▲ y ▲ z))`
   - `treeSN_headCtx_fork`: `TreeSN (C.plug (z ▲ w ▲ x)) → TreeSN y → TreeSN (C.plug (Δ ▲ (Δ ▲ w ▲ x) ▲ y ▲ z))`
-- **Sound perpetual SN checker (`snPerp`)** with zero exponential branching, certifying:
-  - **`tree_le_10_SN`**: ALL **6,918** closed `TreeTerm`s of `treeSize t ≤ 10` are **Strongly
-    Normalizing** (upgrading `TreeDynamics.tree_le_9_SN` to size 10, proving **11 leaves** is
-    the exact minimal divergence threshold for BOTH `TreeWN` and `TreeSN` simultaneously!).
+- **Sound head-reduction SN evaluator (`snPerp`)** based on staged reduction with erased-argument
+  checks, certifying:
+  - **`tree_le_10_SN`**: every closed `TreeTerm` of `treeSize t ≤ 10` (evaluated Catalan count:
+    6,918 trees) is **Strongly Normalizing** (upgrading `TreeDynamics.tree_le_9_SN` to size 10,
+    proving **11 nodes** is the exact minimal divergence threshold for both `TreeWN` and
+    `TreeSN`).
 
-## Part 2 — Complete Exact 16,796-Term Size-11 Classification & `WN ↔ SN` Conservation Threshold
-- **All 4 non-normalizing size-11 witnesses**:
+## Part 2 — Complete Exact Size-11 Classification & `WN ↔ SN` Through Size 11
+- **All 4 non-normalizing 11-node witnesses**:
   1. `TreeDynamics.omega11_a` (proved `¬ TreeWN` in `TreeDynamics`),
   2. `TreeDynamics.omega11_b` (`omega11_b_not_WN`: `treedev` head cycle at entry 23, period 18),
   3. `omega11_c := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))` (`omega11_c_not_WN`:
-     `treedev` head cycle at entry 76, period 12, `+3` spine args/cycle),
+     `treedev` head cycle at entry 76, period 12; evaluated `+3` spine args/cycle),
   4. `omega11_d := Δ ▲ (Δ ▲ Δ) ▲ Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))` (`omega11_d_not_WN`:
-     reduces in 1 `stem` step to `omega11_c`!).
-- **`tree_sz11_exact_SN_dichotomy`** & **`tree_sz11_exact_WN_dichotomy`**: across ALL **16,796**
-  closed `TreeTerm`s of `treeSize t = 11`, **16,792** are Strongly Normalizing (`TreeSN`, hence
-  `TreeWN`), while **exactly 4** (`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d`) fail to
-  normalize (`¬ TreeWN`, hence `¬ TreeSN`).
-- **`tree_le_11_wn_iff_sn`**: for ALL **23,714** closed `TreeTerm`s of `treeSize t ≤ 11`,
-  `TreeWN t ↔ TreeSN t` (contrasted with **`wn_not_sn_sz14`** at size 14: `Δ ▲ Δ ▲ Δ ▲ omega11_a`
-  is `TreeWN` via `leaf` yet `¬ TreeSN`!).
+     reduces in 1 `stem` step to `omega11_c`).
+- **`tree_sz11_exact_SN_dichotomy`** & **`tree_sz11_exact_WN_dichotomy`**: across all closed
+  `TreeTerm`s of `treeSize t = 11` (evaluated count: 16,796 trees), all except the 4 named trees
+  (evaluated count: 16,792) are Strongly Normalizing (`TreeSN`, hence `TreeWN`), while exactly
+  `omega11_a`, `omega11_b`, `omega11_c`, and `omega11_d` fail to normalize (`¬ TreeWN`, hence
+  `¬ TreeSN`).
+- **`tree_le_11_wn_iff_sn`**: for every closed `TreeTerm` of `treeSize t ≤ 11` (evaluated count:
+  23,714 trees), `TreeWN t ↔ TreeSN t`. In contrast, **`wn_not_sn_sz14`** instantiates Barry
+  Jay's `K D (ω ω)` example (*Reflective Programs in Tree Calculus*, p. 68, 27 nodes) with our
+  11-node `omega11_a` in place of `ω ω`: `Δ ▲ Δ ▲ Δ ▲ omega11_a` (14 nodes) is `TreeWN` via
+  `leaf` yet `¬ TreeSN` (sizes 12 and 13 remain open in this module).
 
-## Part 3 — Exact Minimal Non-Atomic Generator of Tree Calculus (`min_nonatom_gen_size_3`)
-- **`delta3 := Δ ▲ Δ ▲ Δ`** (size 3): generates `Δ` in 1 `leaf` step (`delta3 ▲ delta3 → Δ`),
-  hence generates every `TreeTerm` (`delta3_is_basis`).
-- **`delta2 := Δ ▲ Δ`** (the unique size-2 `TreeTerm`): `TreeGen delta2` is closed under
-  `TreeStep` and contains only `.app` terms, so `delta2` CANNOT generate `Δ` (`delta2_not_basis`).
-- **`min_nonatom_gen_size_3`**: **3 leaves** is the exact minimal size of a non-atomic
-  single-combinator basis for Tree Calculus.
+## Part 3 — Minimal Non-Atomic Generator Size (`min_nonatom_gen_size_3`)
+- **`delta3 := Δ ▲ Δ ▲ Δ`** (3 nodes): generates `Δ` in 1 `leaf` step (`(K Δ) (K Δ) → Δ`, an
+  immediate corollary of the kernel rule, cf. Jay p. 78), hence generates every `TreeTerm` by
+  congruence (`delta3_is_basis`).
+- **`delta2 := Δ ▲ Δ`** (the unique 2-node `TreeTerm`): `TreeGen delta2` is closed under
+  `TreeStep` and contains only `.app` terms, so `delta2` cannot generate `Δ` (`delta2_not_basis`).
+- **`min_nonatom_gen_size_3`**: **3 nodes** is the minimal size of a non-atomic single-combinator
+  basis for Tree Calculus (proving existence at 3 nodes via `delta3`; `Δ ▲ (Δ ▲ Δ)` is not
+  addressed here).
 
-## Part 4 — `{stem, fork}` (`StepSF`) Divergence Without `leaf`/`I`/`K` (`stepSF_not_SN`)
-- **`s22`** (22 leaves) reduces in **5 `StepSF` steps** to `c13 ▲ s22` (`s22_self_embed_SF`),
-  giving a direct structural proof of **`s22_not_SF_SN`** and **`stepSF_not_SN`**
-  (`∃ t, ¬ Acc (fun u t => StepSF t u) t`) — sharply contrasting with `TreeDynamics.stepLF_SN`
-  (`{leaf, fork}` is unconditionally SN, whereas `{stem, fork}` diverges even without `leaf`!).
+## Part 4 — `{stem, fork}` (`StepSF`) Divergence Without the Kernel (`leaf`) Rule (`stepSF_not_SN`)
+- Following the self-embedding pattern of Jay's `Y f = f (Y f) = ...` (*Reflective Programs in
+  Tree Calculus*, pp. 44, 81), a 22-node tree **`s22`** (which uses `Δ ▲ Δ = K` as a subtree;
+  only the kernel/`leaf` reduction rule is absent) reduces in **5 `StepSF` steps** to `c13 ▲ s22`
+  (`s22_self_embed_SF`), giving a direct structural proof of **`s22_not_SF_SN`** and
+  **`stepSF_not_SN`** (`∃ t, ¬ Acc (fun u t => StepSF t u) t`) — contrasting with
+  `TreeDynamics.stepLF_SN` (`{leaf, fork}` is unconditionally SN, whereas `{stem, fork}` diverges
+  even without the `leaf` rule).
 -/
 
 set_option autoImplicit false
@@ -333,8 +347,8 @@ theorem treeSN_headCtx_fork {C : HeadCtx} {w x y z : TreeTerm}
 
 /-! ### Sound Perpetual Strong Normalization Checker (`snPerp`) -/
 
-/-- Return `(contracted, optional erased argument)` for the unique leftmost head redex
-in head context `C`. -/
+/-- Return `(contracted, optional erased argument)` for the leftmost head redex
+in head context `C` (Jay's head-reduction position, book p. 87; Coq `hap1`). -/
 def headPerpStep? : TreeTerm → Option (TreeTerm × Option TreeTerm)
   | .node => none
   | .app .node _ => none
@@ -422,7 +436,8 @@ theorem headPerpStep?_sound_sz : ∀ (n : Nat) (C : HeadCtx) (t t' : TreeTerm) (
             rw [HeadCtx.comp_plug] at hres
             exact hres
 
-/-- Linear-time perpetual Strong Normalization checker with ZERO exponential branching! -/
+/-- Head-reduction Strong Normalization evaluator (following Jay's staged reduction, p. 87,
+with erased-argument checks). -/
 def snPerp : Nat → TreeTerm → Bool
   | 0, _ => false
   | _, .node => true
@@ -503,7 +518,7 @@ theorem tree_sz10_all_SN {t : TreeTerm} (hsz : treeSize t = 10) : TreeSN t := by
     · exact snPerp_sound 30 _ (allPairs_sound tree_sz10_8_2_SN (mem_enumTrees 8 f hf) (mem_enumTrees 2 a (by omega)))
     · exact snPerp_sound 30 _ (allPairs_sound tree_sz10_9_1_SN (mem_enumTrees 9 f hf) (mem_enumTrees 1 a (by omega)))
 
-/-- **All 6,918 closed `TreeTerm`s of size `≤ 10` are Strongly Normalizing (`tree_le_10_SN`)**! -/
+/-- All closed `TreeTerm`s of `treeSize t ≤ 10` (evaluated count: 6,918) are Strongly Normalizing. -/
 theorem tree_le_10_SN {t : TreeTerm} (hsz : treeSize t ≤ 10) : TreeSN t := by
   if h10 : treeSize t = 10 then
     exact tree_sz10_all_SN h10
@@ -519,7 +534,7 @@ theorem tree_divergence_threshold_11_SN :
 
 end PerpetualSN
 
-/-! ## Part 2: Complete Exact 16,796-Term Size-11 Classification & `WN ↔ SN` Threshold -/
+/-! ## Part 2: Complete Exact Size-11 Classification & `WN ↔ SN` Through Size 11 -/
 
 section Size11Atlas
 
@@ -539,12 +554,12 @@ theorem appList_splitSpine (k : Nat) (t : TreeTerm) :
   rw [← appList_append, List.take_append_drop, appList_splitSpineAux]
   rfl
 
-/-- Third minimal non-normalizing closed `TreeTerm` (11 leaves):
+/-- Third minimal non-normalizing closed `TreeTerm` (11 nodes):
 `omega11_c := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))`. -/
 def omega11_c : TreeTerm :=
   Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))
 
-/-- Fourth minimal non-normalizing closed `TreeTerm` (11 leaves), reducing in 1 `stem` step
+/-- Fourth minimal non-normalizing closed `TreeTerm` (11 nodes), reducing in 1 `stem` step
 to `omega11_c`:
 `omega11_d := Δ ▲ (Δ ▲ Δ) ▲ Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))`. -/
 def omega11_d : TreeTerm :=
@@ -575,7 +590,7 @@ theorem omega11_b_cycle_eq :
 
 theorem omega11_b_cycle_ge3 : allSpineGe3 18 headB = true := by decide +kernel
 
-/-- **`omega11_b_not_WN`**: `omega11_b` (11 leaves) has NO normal form! -/
+/-- **`omega11_b_not_WN`**: `omega11_b` (11 nodes) has NO normal form! -/
 theorem omega11_b_not_WN : ¬ TreeWN omega11_b :=
   treedev_head_cycle_not_WN (by omega) omega11_b_init_eq omega11_b_cycle_eq
     (allSpineGe3_sound omega11_b_cycle_ge3)
@@ -601,7 +616,7 @@ theorem omega11_c_cycle_eq :
 
 theorem omega11_c_cycle_ge3 : allSpineGe3 12 headC = true := by decide +kernel
 
-/-- **`omega11_c_not_WN`**: `omega11_c` (11 leaves) has NO normal form! -/
+/-- **`omega11_c_not_WN`**: `omega11_c` (11 nodes) has NO normal form! -/
 theorem omega11_c_not_WN : ¬ TreeWN omega11_c :=
   treedev_head_cycle_not_WN (by omega) omega11_c_init_eq omega11_c_cycle_eq
     (allSpineGe3_sound omega11_c_cycle_ge3)
@@ -609,7 +624,7 @@ theorem omega11_c_not_WN : ¬ TreeWN omega11_c :=
 theorem omega11_c_not_SN : ¬ TreeSN omega11_c :=
   fun h => omega11_c_not_WN (treeSN_imp_WN h)
 
-/-- **`omega11_d_not_WN`**: `omega11_d` (11 leaves) has NO normal form (since `omega11_d → omega11_c`,
+/-- **`omega11_d_not_WN`**: `omega11_d` (11 nodes) has NO normal form (since `omega11_d → omega11_c`,
 and by Church–Rosser any normal form of `omega11_d` is also a normal form of `omega11_c`)! -/
 theorem omega11_d_not_WN : ¬ TreeWN omega11_d := by
   rintro ⟨M, hM, hMn⟩
@@ -620,7 +635,7 @@ theorem omega11_d_not_WN : ¬ TreeWN omega11_d := by
 theorem omega11_d_not_SN : ¬ TreeSN omega11_d :=
   fun h => omega11_d_not_WN (treeSN_imp_WN h)
 
-/-! ### Complete 16,796-Term Size-11 Classification (`tree_sz11_exact_SN_dichotomy`) -/
+/-! ### Complete Size-11 Classification (`tree_sz11_exact_SN_dichotomy`) -/
 
 /-- Checker: either `t` is one of the 4 non-normalizing size-11 terms, or `snPerp fuel t = true`. -/
 def snPerpOrFour (fuel : Nat) (t : TreeTerm) : Bool :=
@@ -671,9 +686,10 @@ theorem tree_sz11_other_SN {t : TreeTerm} (hsz : treeSize t = 11)
     · exact snPerp_sound 30 _ (allPairs_sound tree_sz11_9_2_SN  (mem_enumTrees 9 f hf) (mem_enumTrees 2 a (by omega)))
     · exact snPerp_sound 65 _ (allPairs_sound tree_sz11_10_1_SN (mem_enumTrees 10 f hf) (mem_enumTrees 1 a (by omega)))
 
-/-- **Complete Exact 16,796-Term Size-11 Strong Normalization Dichotomy**:
-out of all 16,796 closed `TreeTerm`s of size 11, **16,792** are Strongly Normalizing and
-**exact 4** (`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d`) diverge! -/
+/-- **Complete Exact Size-11 Strong Normalization Dichotomy**:
+across all closed `TreeTerm`s of `treeSize t = 11` (evaluated count: 16,796), all except
+`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d` (evaluated count: 16,792) are Strongly
+Normalizing, while those 4 diverge. -/
 theorem tree_sz11_exact_SN_dichotomy {t : TreeTerm} (hsz : treeSize t = 11) :
     TreeSN t ↔ (t ≠ omega11_a ∧ t ≠ omega11_b ∧ t ≠ omega11_c ∧ t ≠ omega11_d) := by
   constructor
@@ -685,7 +701,7 @@ theorem tree_sz11_exact_SN_dichotomy {t : TreeTerm} (hsz : treeSize t = 11) :
     · rintro rfl; exact omega11_d_not_SN hsn
   · exact tree_sz11_other_SN hsz
 
-/-- **Complete Exact 16,796-Term Size-11 Weak Normalization Dichotomy**! -/
+/-- **Complete Exact Size-11 Weak Normalization Dichotomy**. -/
 theorem tree_sz11_exact_WN_dichotomy {t : TreeTerm} (hsz : treeSize t = 11) :
     TreeWN t ↔ (t ≠ omega11_a ∧ t ≠ omega11_b ∧ t ≠ omega11_c ∧ t ≠ omega11_d) := by
   constructor
@@ -698,9 +714,9 @@ theorem tree_sz11_exact_WN_dichotomy {t : TreeTerm} (hsz : treeSize t = 11) :
   · intro hne
     exact treeSN_imp_WN (tree_sz11_other_SN hsz hne)
 
-/-- **`WN ↔ SN` Conservation Through Size 11 (`tree_le_11_wn_iff_sn`)**:
-across all **23,714** closed `TreeTerm`s of size `≤ 11`, weak normalization coincides with
-strong normalization (zero `WN ∧ ¬SN` terms exist below size 12)! -/
+/-- **`WN ↔ SN` Through Size 11 (`tree_le_11_wn_iff_sn`)**:
+across all closed `TreeTerm`s of `treeSize t ≤ 11` (evaluated count: 23,714), weak normalization
+coincides with strong normalization. -/
 theorem tree_le_11_wn_iff_sn {t : TreeTerm} (hsz : treeSize t ≤ 11) :
     TreeWN t ↔ TreeSN t := by
   if h11 : treeSize t = 11 then
@@ -709,9 +725,11 @@ theorem tree_le_11_wn_iff_sn {t : TreeTerm} (hsz : treeSize t ≤ 11) :
     have hsn : TreeSN t := tree_le_10_SN (by omega)
     exact ⟨fun _ => hsn, fun _ => treeSN_imp_WN hsn⟩
 
-/-- **Sharp Contrast at Size 14 (`wn_not_sn_sz14`)**:
-`Δ ▲ Δ ▲ Δ ▲ omega11_a` (14 leaves) weakly normalizes to `Δ` in 1 `leaf` step, yet is NOT
-strongly normalizing because its erased argument `omega11_a` diverges! -/
+/-- **14-Node `WN ∧ ¬SN` Witness (`wn_not_sn_sz14`)**:
+instantiating Barry Jay's `K D (ω ω)` example (book p. 68, 27 nodes) with our 11-node
+`omega11_a` gives `Δ ▲ Δ ▲ Δ ▲ omega11_a` (14 nodes), which weakly normalizes to `Δ` in 1
+`leaf` step yet is NOT strongly normalizing because `omega11_a` diverges (sizes 12 and 13
+remain open in this module). -/
 theorem wn_not_sn_sz14 :
     ∃ t, treeSize t = 14 ∧ TreeWN t ∧ ¬ TreeSN t := by
   refine ⟨Δ ▲ Δ ▲ Δ ▲ omega11_a, rfl, ?_, ?_⟩
@@ -738,7 +756,8 @@ def IsTreeBasis (X : TreeTerm) : Prop :=
 /-- `delta2 := Δ ▲ Δ` (`K_t`, the unique size-2 `TreeTerm`). -/
 def delta2 : TreeTerm := Δ ▲ Δ
 
-/-- `delta3 := Δ ▲ Δ ▲ Δ` (3 leaves): generates `Δ` in 1 `leaf` step (`delta3 ▲ delta3 → Δ`). -/
+/-- `delta3 := Δ ▲ Δ ▲ Δ` (3 nodes): generates `Δ` in 1 `leaf` step (`(K Δ) (K Δ) → Δ`,
+cf. Jay p. 78). -/
 def delta3 : TreeTerm := Δ ▲ Δ ▲ Δ
 
 theorem delta3_size : treeSize delta3 = 3 := rfl
@@ -749,8 +768,8 @@ theorem delta3_step_delta : TreeStep (delta3 ▲ delta3) Δ :=
 theorem delta3_generates_delta : ∃ e, TreeGen delta3 e ∧ TreeConv e Δ :=
   ⟨delta3 ▲ delta3, .app .gen .gen, treeConv_of_steps (.single delta3_step_delta)⟩
 
-/-- **`delta3_is_basis`**: `Δ ▲ Δ ▲ Δ` (3 leaves) is a complete single-combinator basis for
-all of Tree Calculus! -/
+/-- **`delta3_is_basis`**: `Δ ▲ Δ ▲ Δ` (3 nodes) is a complete single-combinator basis for
+all of Tree Calculus (corollary of `(K Δ) (K Δ) → Δ` plus congruence). -/
 theorem delta3_is_basis : IsTreeBasis delta3 := by
   intro t
   induction t with
@@ -843,7 +862,7 @@ theorem min_nonatom_gen_size_3 :
 
 end MinimalNonAtomicBasis
 
-/-! ## Part 4: `{stem, fork}` (`StepSF`) Divergence Without `leaf`/`I`/`K` (`stepSF_not_SN`) -/
+/-! ## Part 4: `{stem, fork}` (`StepSF`) Divergence Without the Kernel (`leaf`) Rule (`stepSF_not_SN`) -/
 
 section StepSFDivergence
 
@@ -925,7 +944,7 @@ theorem acc_subR_no_cycle {x : TreeTerm} (h : Acc (fun u t => StepSFOrSubR t u) 
   exact haux x hplus
 
 /-- Any term `s` that reduces in `≥ 1` `StepSF` steps to `c ▲ s` is NOT strongly normalizing
-under `StepSF`! -/
+under `StepSF` (cf. Jay's self-embedding expansion `Y f = f (Y f) = ...`, book pp. 44, 81). -/
 theorem not_stepSFSN_of_self_embed {s c : TreeTerm} (h : StepsSFPlus s (c ▲ s)) :
     ¬ StepSFSN s := by
   intro hsn
@@ -1031,8 +1050,8 @@ theorem loStepSFN_sound_plus : ∀ (n : Nat) {t u : TreeTerm},
       rw [hs] at h
       exact .step (loStepSF?_sound hs) (ih h)
 
-/-- 22-leaf `{stem, fork}` self-embedding witness `s22` (derived from the minimal 12-leaf
-`StepSF` diverging term `Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))`). -/
+/-- 22-node `{stem, fork}` self-embedding witness `s22` (`s22 →⁵_SF c13 ▲ s22`, no minimality
+claimed here; note `Δ ▲ Δ = K` appears as a subtree and only the `leaf` reduction rule is absent). -/
 def sfCoreA : TreeTerm := Δ ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))
 def sfCoreB : TreeTerm := Δ ▲ sfCoreA
 def sfCoreC : TreeTerm := Δ ▲ (Δ ▲ Δ ▲ (Δ ▲ sfCoreB))
@@ -1057,11 +1076,11 @@ theorem stepSF_not_SN : ∃ t : TreeTerm, ¬ StepSFSN t :=
   ⟨s22, s22_not_SF_SN⟩
 
 /-- **Combined Headline Summary (`treeAtlas_summary`)**:
-1. Exact size-11 minimal divergence threshold for BOTH `TreeSN` and `TreeWN`,
-2. Exact 16,796-term size-11 `TreeSN` dichotomy (16,792 SN vs. 4 diverging),
-3. `WN ↔ SN` conservation through size 11 vs. `WN ∧ ¬SN` separation at size 14,
-4. Exact minimal non-atomic generator size 3 (`Δ ▲ Δ ▲ Δ`),
-5. `{stem, fork}` divergence without `leaf`/`I`/`K`. -/
+1. Exact 11-node minimal divergence threshold for both `TreeSN` and `TreeWN`,
+2. Exact size-11 `TreeSN` dichotomy (all but 4 named trees SN; evaluated: 16,792 vs. 4 of 16,796),
+3. `WN ↔ SN` through size 11 vs. 14-node `WN ∧ ¬SN` witness (`K D omega11_a`, instantiating Jay p. 68),
+4. Minimal non-atomic generator size 3 (`Δ ▲ Δ ▲ Δ`),
+5. `{stem, fork}` divergence without the `leaf` rule (`s22`). -/
 theorem treeAtlas_summary :
     ((∀ t, treeSize t ≤ 10 → TreeSN t) ∧ (∃ t, treeSize t = 11 ∧ ¬ TreeWN t)) ∧
     (∀ t, treeSize t = 11 → (TreeSN t ↔ t ≠ omega11_a ∧ t ≠ omega11_b ∧ t ≠ omega11_c ∧ t ≠ omega11_d)) ∧

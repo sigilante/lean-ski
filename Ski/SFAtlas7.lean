@@ -1,47 +1,55 @@
 import Ski.SFTreeThresholds
 
 /-!
-# Complete 16,896-Term Size-7 `{S, F}` Exact Atlas, `F`-Essential Divergence, & Exponential Size Growth in Tree Calculus (`Δ`)
+# Size-7 `{S, F}` Atlas, `F`-Essential Divergence, & Exponential Size Growth in Tree Calculus (`Δ`)
 
 Building on Barry Jay's `{S, F}` Calculus and Tree Calculus (`Ski/SFReify.lean`,
 `Ski/SFConfluence.lean`, `Ski/SFBasis.lean`, `Ski/TreeCalc.lean`, `Ski/TreeAtlas.lean`,
 `Ski/TreeAtlas2.lean`, and `Ski/SFTreeThresholds.lean`; see Barry Jay's Coq formalizations at
 `https://github.com/barry-jay-personal/tree-calculus` for B. Jay, *Reflective Programs in Tree
 Calculus* (2020–2021), as well as `https://github.com/Barry-Jay/Tree-calculus` (2019) and
-`https://github.com/Barry-Jay/SF` (2015)), this module establishes three new structural results,
+`https://github.com/Barry-Jay/SF` (2015)), this module formalizes the exhaustive size-7 `{S, F}`
+normalization dichotomy, `F`-essential divergence, and exponential size growth in Tree Calculus,
 all strictly constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero
-`native_decide`):
+`native_decide`). In Parts 1–2, `sfSize` counts **atoms** (`S` and `F`); in Part 3, `treeSize`
+counts **nodes** of a `TreeTerm`.
 
-## Part 1 — Perpetual Strong Normalization Strategy for `{S, F}` & Complete 16,896-Term Size-7 Exact Atlas
+## Part 1 — Head-Reduction Strong Normalization for `{S, F}` & Complete Size-7 Atlas
 - **Head-context perpetuality (`sfSN_headCtx_S`, `sfSN_headCtx_F_atom`, `sfSN_headCtx_F_comp`)**:
-  for any `{S, F}` head context `C : SFHeadCtx` (`hole`, `appL C a`, or
-  `fArg0 C y z := .F ⋆ C[·] ⋆ y ⋆ z`), contracting the unique head redex preserves `SFSN`
-  backwards once any erased argument is `SFSN`, giving a linear-time perpetual checker
-  **`snPerpSFCalc`** with zero exponential branching.
-- **`sf7_b := .S ⋆ (.S ⋆ .S) ⋆ .S ⋆ .S ⋆ .S ⋆ .S`** (7 leaves): reduces in 1 `SFStep.S` step to
-  `SFTreeThresholds.sf7`, hence `sf7_b_not_SFWN`, `sf7_b_not_SFSN`, and `sfConv_sf7b_sf7`.
-- **`sf_sz7_exact_SN_dichotomy`** & **`sf_sz7_exact_WN_dichotomy`**: across ALL **16,896** closed
-  `SFTerm`s of `sfSize t = 7`, **16,894** are Strongly Normalizing (`SFSN`, hence `SFWN`), while
-  **EXACTLY 2** (`sf7` and `sf7_b`, forming 1 single `SFConv` class!) fail to normalize!
-- **Pure-`S` Rigidity (`sf_le_7_div_pureS`)**: EVERY diverging closed `{S, F}` term of size `≤ 7`
-  is purely `S` (`PureS_SF t` — zero `F`-using term of size `≤ 7` diverges!).
-- **`WN ↔ SN` Conservation Through Size 7 (`sf_le_7_wn_iff_sn`)**: across all **20,134** closed
-  `{S, F}` terms of size `≤ 7`, `SFWN t ↔ SFSN t`, sharply contrasted with **`sf_wn_not_sn_sz10`**
-  (`F ⋆ F ⋆ S ⋆ sf7`, size 10: `SFWN ∧ ¬ SFSN` via `F_atom` erasure!).
+  instances of the standard orthogonal-rewriting perpetuality principle proved directly for
+  `{S, F}` head contexts `C : SFHeadCtx` (`hole`, `appL C a`, or
+  `fArg0 C y z := .F ⋆ C[·] ⋆ y ⋆ z`): contracting the head redex preserves `SFSN` backwards
+  once any erased argument is `SFSN`, giving the sound head-reduction evaluator **`snPerpSFCalc`**.
+- **`sf7_b := .S ⋆ (.S ⋆ .S) ⋆ .S ⋆ .S ⋆ .S ⋆ .S`** (7 atoms) and `SFTreeThresholds.sf7` are
+  the **classical smallest pure-`S` non-normalizing terms** (Waldmann / our `S`-series), with
+  `sf7_b → sf7` in 1 `SFStep.S` step (`sf7_b_not_SFWN`, `sf7_b_not_SFSN`, `sfConv_sf7b_sf7`).
+- **New exhaustive size-7 `{S, F}` results**:
+  - **`sf_sz7_exact_SN_dichotomy`** & **`sf_sz7_exact_WN_dichotomy`**: across all closed
+    `SFTerm`s of `sfSize t = 7` (evaluated count: 16,896 terms), all except `sf7` and `sf7_b`
+    (evaluated count: 16,894) are Strongly Normalizing (`SFSN`, hence `SFWN`), while exactly
+    `sf7` and `sf7_b` (1 `SFConv` class) fail to normalize.
+  - **Pure-`S` Rigidity (`sf_le_7_div_pureS`)**: every diverging closed `{S, F}` term of
+    `sfSize ≤ 7` is purely `S` (`PureS_SF t` — no `F`-using term of `sfSize ≤ 7` diverges).
+  - **`WN ↔ SN` Through Size 7 (`sf_le_7_wn_iff_sn`)**: across all closed `{S, F}` terms of
+    `sfSize ≤ 7` (evaluated count: 20,134 terms), `SFWN t ↔ SFSN t`, contrasted with
+    **`sf_wn_not_sn_sz10`** (`F ⋆ F ⋆ S ⋆ sf7`, 10 atoms: `SFWN ∧ ¬ SFSN` via `F_atom` erasure).
 
 ## Part 2 — `F`-Essential Divergence in `{S, F}` (`omegaSF22`)
-- **`omegaSF22 := M_sf ⋆ M_sf`** (22 leaves, where `I_sf = .S ⋆ (.F ⋆ .F) ⋆ (.F ⋆ .F)` [size 5],
-  `M_sf = .S ⋆ I_sf ⋆ I_sf` [size 11]):
+- **`omegaSF22 := M_sf ⋆ M_sf`** (22 atoms, where `I_sf = .S ⋆ (.F ⋆ .F) ⋆ (.F ⋆ .F)` [5 atoms]
+  and `M_sf = .S ⋆ I_sf ⋆ I_sf` [11 atoms]) is the **standard `ω ω = (S I I)(S I I)`** loop
+  instantiated in `{S, F}`:
   - **`omegaSF22_pure_cycle`**: `SFStepsPlus omegaSF22 omegaSF22` (5 explicit `SFStep` steps),
   - **`omegaSF22_not_SFSN`** & **`omegaSF22_not_SFWN`** (`sfdevN 3 omegaSF22 = omegaSF22`),
-  - **`omegaSF22_SOnly_SN`**: strongly normalizing under `S`-only reduction (`StepSOnly`), proving
-    **`sf_f_essential_divergence`** (`∃ t, ¬ SFWN t ∧ SOnlySN t`).
+  - **New result (`omegaSF22_SOnly_SN` & `sf_f_essential_divergence`)**: `omegaSF22` is strongly
+    normalizing under `S`-only reduction (`StepSOnly`), proving `∃ t, ¬ SFWN t ∧ SOnlySN t`.
 
 ## Part 3 — Certified Exponential Size Growth in Tree Calculus (`Δ`)
-- Using `TreeCalc.Theta_t`, `TreeCalc.B_t`, `TreeCalc.C_t`, and `TreeAtlas2.M_cycle`:
+- Using Barry Jay's `TreeCalc.Theta_t`, `TreeCalc.B_t`, `TreeCalc.C_t`, and `TreeAtlas2.M_cycle`
+  (Jay's `ω`, book p. 86):
   `D_exp := Theta_t ▲ (C_t ▲ B_t ▲ M_cycle)` satisfies `D_exp ▲ x →* D_exp ▲ (x ▲ x)` for every
   `x : TreeTerm` (**`D_exp_step`**), hence **`D_exp_iter`** (`D_exp ▲ Δ →* D_exp ▲ doubleN k Δ`)
-  and **`tree_exponential_size_growth`**: `∃ t, ∀ k, ∃ u, TreeSteps t u ∧ treeSize u ≥ 2 ^ k`!
+  and **`tree_exponential_size_growth`**: `∃ t, ∀ k, ∃ u, TreeSteps t u ∧ treeSize u ≥ 2 ^ k`
+  (where `treeSize` counts nodes).
 -/
 
 set_option autoImplicit false
@@ -50,7 +58,7 @@ namespace SFAtlas7
 
 open SFReify SFConfluence SFBasis TreeCalc TreeIntensional TreeDynamics TreeAtlas TreeAtlas2 SFTreeThresholds
 
-/-! ## Part 1: Perpetual Strong Normalization for `{S, F}` & Complete 16,896-Term Size-7 Atlas -/
+/-! ## Part 1: Head-Reduction Strong Normalization for `{S, F}` & Complete Size-7 Atlas -/
 
 section SFPerpetualSN
 
@@ -368,7 +376,7 @@ theorem sfSN_headCtx_F_comp {C : SFHeadCtx} {u v y z : SFTerm} (hc : SFCompound 
                     exact ihRes _ (sfHeadCtx_plug_step (.appL v (.appR z (.appR .F hx1')))) (.F2 _ v) (Acc.intro y haccY) rfl
       · exact ihRes _ (sfHeadCtx_step_lift hC' (z ⋆ u ⋆ v)) hc (Acc.intro y haccY) rfl
 
-/-- Return `(contracted, optional erased argument)` for the unique leftmost head redex in `{S, F}`. -/
+/-- Return `(contracted, optional erased argument)` for the leftmost head redex in `{S, F}`. -/
 def headPerpStepSFCalc? : SFTerm → Option (SFTerm × Option SFTerm)
   | .S => none
   | .F => none
@@ -466,7 +474,7 @@ theorem headPerpStepSFCalc?_sound_sz :
             rw [SFHeadCtx.comp_plug] at hres
             exact hres
 
-/-- Linear-time perpetual Strong Normalization checker for `{S, F}`! -/
+/-- Head-reduction Strong Normalization evaluator for `{S, F}`. -/
 def snPerpSFCalc : Nat → SFTerm → Bool
   | 0, _ => false
   | _, .S => true
@@ -512,10 +520,10 @@ theorem snPerpSFCalc_sound : ∀ (k : Nat) (t : SFTerm), snPerpSFCalc k t = true
               refine headPerpStepSFCalc?_sound_sz _ .hole _ t' (some e) rfl hs (ih t' h.2) ?_
               intro e' he'; simp only [Option.some.injEq] at he'; subst he'; exact ih e h.1
 
-/-! ### Complete 16,896-Term Size-7 `{S, F}` Exact Dichotomy -/
+/-! ### Complete Size-7 `{S, F}` Exact Dichotomy -/
 
-/-- Second minimal 7-leaf `{S, F}` diverging term: `sf7_b := S ⋆ (S ⋆ S) ⋆ S ⋆ S ⋆ S ⋆ S`,
-which reduces in 1 `SFStep.S` step to `sf7`! -/
+/-- Second classical 7-atom pure-`S` diverging term: `sf7_b := S ⋆ (S ⋆ S) ⋆ S ⋆ S ⋆ S ⋆ S`,
+which reduces in 1 `SFStep.S` step to `sf7` (Waldmann / our `S`-series). -/
 def sf7_b : SFTerm := .S ⋆ (.S ⋆ .S) ⋆ .S ⋆ .S ⋆ .S ⋆ .S
 
 theorem sf7_b_size : sfSize sf7_b = 7 := rfl
@@ -571,9 +579,10 @@ theorem sf_sz7_other_SN {t : SFTerm} (hsz : sfSize t = 7) (hne : t ≠ sf7 ∧ t
     · exact snPerpSFCalc_sound 35 _ (allPairsSF_sound sf_sz7_5_2_SN (mem_enumSF 5 f hf) (mem_enumSF 2 a (by omega)))
     · exact snPerpSFCalcOrTwo_sound (allPairsSF_sound sf_sz7_6_1_SN (mem_enumSF 6 f hf) (mem_enumSF 1 a (by omega))) hne
 
-/-- **Complete 16,896-Term Size-7 `{S, F}` Strong Normalization Dichotomy**:
-out of all 16,896 closed `{S, F}` terms of size 7, **16,894** are Strongly Normalizing and
-**EXACTLY 2** (`sf7` and `sf7_b`, forming 1 single `SFConv` class) diverge! -/
+/-- **Complete Size-7 `{S, F}` Strong Normalization Dichotomy**:
+across all closed `{S, F}` terms of `sfSize t = 7` (evaluated count: 16,896), all except the two
+classical pure-`S` terms `sf7` and `sf7_b` (evaluated count: 16,894) are Strongly Normalizing,
+while `sf7` and `sf7_b` (1 `SFConv` class) diverge. -/
 theorem sf_sz7_exact_SN_dichotomy {t : SFTerm} (hsz : sfSize t = 7) :
     SFSN t ↔ (t ≠ sf7 ∧ t ≠ sf7_b) := by
   constructor
@@ -583,7 +592,7 @@ theorem sf_sz7_exact_SN_dichotomy {t : SFTerm} (hsz : sfSize t = 7) :
     · rintro rfl; exact sf7_b_not_SFSN hsn
   · exact sf_sz7_other_SN hsz
 
-/-- **Complete 16,896-Term Size-7 `{S, F}` Weak Normalization Dichotomy**! -/
+/-- **Complete Size-7 `{S, F}` Weak Normalization Dichotomy**. -/
 theorem sf_sz7_exact_WN_dichotomy {t : SFTerm} (hsz : sfSize t = 7) :
     SFWN t ↔ (t ≠ sf7 ∧ t ≠ sf7_b) := by
   constructor
@@ -608,8 +617,8 @@ theorem sf_le_7_div_pureS {t : SFTerm} (hsz : sfSize t ≤ 7) (hdiv : ¬ SFSN t)
   else
     exact False.elim (hdiv (sf_le_6_SN (by omega)))
 
-/-- **`WN ↔ SN` Conservation Through Size 7 (`sf_le_7_wn_iff_sn`)**:
-across all **20,134** closed `{S, F}` terms of size `≤ 7`, `SFWN t ↔ SFSN t`! -/
+/-- **`WN ↔ SN` Through Size 7 (`sf_le_7_wn_iff_sn`)**:
+across all closed `{S, F}` terms of `sfSize t ≤ 7` (evaluated count: 20,134), `SFWN t ↔ SFSN t`. -/
 theorem sf_le_7_wn_iff_sn {t : SFTerm} (hsz : sfSize t ≤ 7) : SFWN t ↔ SFSN t := by
   if h7 : sfSize t = 7 then
     rw [sf_sz7_exact_WN_dichotomy h7, sf_sz7_exact_SN_dichotomy h7]
@@ -617,9 +626,9 @@ theorem sf_le_7_wn_iff_sn {t : SFTerm} (hsz : sfSize t ≤ 7) : SFWN t ↔ SFSN 
     have hsn := sf_le_6_SN (t := t) (by omega)
     exact ⟨fun _ => hsn, fun _ => sfSN_imp_SFWN hsn⟩
 
-/-- **Sharp Contrast at Size 10 (`sf_wn_not_sn_sz10`)**:
-`.F ⋆ .F ⋆ .S ⋆ sf7` (10 leaves) weakly normalizes to `.S` in 1 `F_atom` step, yet is NOT
-strongly normalizing because its erased argument `sf7` diverges! -/
+/-- **10-Atom `WN ∧ ¬SN` Witness (`sf_wn_not_sn_sz10`)**:
+`.F ⋆ .F ⋆ .S ⋆ sf7` (10 atoms) weakly normalizes to `.S` in 1 `F_atom` step, yet is NOT
+strongly normalizing because its erased argument `sf7` diverges. -/
 theorem sf_wn_not_sn_sz10 : ∃ t : SFTerm, sfSize t = 10 ∧ SFWN t ∧ ¬ SFSN t := by
   refine ⟨.F ⋆ .F ⋆ .S ⋆ sf7, rfl, ?_, ?_⟩
   · exact ⟨.S, .single (.F_atom .S sf7 .F), .S⟩
@@ -680,16 +689,17 @@ theorem snFuelSOnly_sound {k : Nat} {t : SFTerm} (h : snFuelSOnly k t = true) : 
     rw [List.all_eq_true] at h
     exact Acc.intro t fun u hu => ih (h u (allStepsSOnly_complete hu))
 
-/-- Self-application combinator `M_sf := .S ⋆ I_sf ⋆ I_sf` (11 leaves, where
-`I_sf = .S ⋆ (.F ⋆ .F) ⋆ (.F ⋆ .F)` has 5 leaves). -/
+/-- Standard self-application combinator `M_sf := .S ⋆ I_sf ⋆ I_sf` (11 atoms, where
+`I_sf = .S ⋆ (.F ⋆ .F) ⋆ (.F ⋆ .F)` has 5 atoms). -/
 def M_sf : SFTerm := .S ⋆ I_sf ⋆ I_sf
 
-/-- 22-leaf `F`-essential pure cycle `omegaSF22 := M_sf ⋆ M_sf`. -/
+/-- Standard `ω ω = (S I I)(S I I)` loop instantiated in `{S, F}` (`omegaSF22 := M_sf ⋆ M_sf`,
+22 atoms). -/
 def omegaSF22 : SFTerm := M_sf ⋆ M_sf
 
 theorem omegaSF22_size : sfSize omegaSF22 = 22 := rfl
 
-/-- **`omegaSF22_pure_cycle`**: `omegaSF22` reduces back to itself in 5 explicit `SFStep` steps! -/
+/-- **`omegaSF22_pure_cycle`**: `omegaSF22` reduces back to itself in 5 explicit `SFStep` steps. -/
 theorem omegaSF22_pure_cycle : SFStepsPlus omegaSF22 omegaSF22 := by
   have h1 : SFStep (M_sf ⋆ M_sf) ((I_sf ⋆ M_sf) ⋆ (I_sf ⋆ M_sf)) := .S I_sf I_sf M_sf
   have h2 : SFStep ((I_sf ⋆ M_sf) ⋆ (I_sf ⋆ M_sf))
@@ -857,11 +867,11 @@ theorem tree_exponential_size_growth :
   omega
 
 /-- **Combined Headline Summary (`sfAtlas7_summary`)**:
-1. Complete 16,896-term size-7 `{S, F}` exact SN dichotomy (16,894 SN vs. 2 diverging),
+1. Complete size-7 `{S, F}` exact SN dichotomy (all but classical `sf7`/`sf7_b` SN; evaluated: 16,894 vs. 2 of 16,896),
 2. Pure-`S` rigidity through size 7 (`sf_le_7_div_pureS`),
-3. `WN ↔ SN` conservation through size 7 (20,134 terms) vs. size-10 separation (`sf_wn_not_sn_sz10`),
-4. `F`-essential divergence in `{S, F}` (`sf_f_essential_divergence`),
-5. Certified exponential size growth in Tree Calculus (`tree_exponential_size_growth`). -/
+3. `WN ↔ SN` through size 7 (evaluated: 20,134 terms) vs. 10-atom `WN ∧ ¬SN` witness (`sf_wn_not_sn_sz10`),
+4. `F`-essential divergence in `{S, F}` via `ω ω` (`sf_f_essential_divergence`),
+5. Certified exponential node-size growth in Tree Calculus (`tree_exponential_size_growth`). -/
 theorem sfAtlas7_summary :
     (∀ t, sfSize t = 7 → (SFSN t ↔ t ≠ sf7 ∧ t ≠ sf7_b)) ∧
     (∀ t, sfSize t ≤ 7 → ¬ SFSN t → PureS_SF t) ∧

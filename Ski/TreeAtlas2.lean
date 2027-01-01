@@ -1,56 +1,64 @@
 import Ski.TreeAtlas
 
 /-!
-# Tree Calculus Non-Normalizing Word Problem, Pure Cycle `Ω_Δ`, Minimal Identity, & Exact `{stem, fork}` Divergence Threshold (`N_SF = 12`)
+# Size-11 Inconvertibility, Jay's `ω ω`, Minimal Identity Size, & Exact `{stem, fork}` Divergence Threshold (`N_SF = 12`)
 
 Building on Barry Jay's Tree Calculus (`Ski/TreeCalc.lean`, `Ski/TreeIntensional.lean`,
 `Ski/TreeDynamics.lean`, and `Ski/TreeAtlas.lean`; see Barry Jay's Coq formalizations at
 `https://github.com/barry-jay-personal/tree-calculus` for B. Jay, *Reflective Programs in Tree
 Calculus* (2020–2021), as well as `https://github.com/Barry-Jay/Tree-calculus` (2019) and
-`https://github.com/Barry-Jay/SF` (2015)), this module establishes four new structural results
-across three parts for Tree Calculus (`Δ`), all strictly constructive (`{propext, Quot.sound}` only, zero
-`Classical.choice`, zero `native_decide`):
+`https://github.com/Barry-Jay/SF` (2015)), this module formalizes three parts for Tree Calculus
+(`Δ`), all strictly constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero
+`native_decide`). Throughout, `treeSize` counts **nodes** (not leaves in Jay's book p. 27 sense).
 
-## Part 1 — Size-11 Non-Normalizing Word Problem (`tree_sz11_div_exact_three_classes`)
-- **Rightmost Normal Argument Invariance (`treedev_head_cycle_not_conv`)**: any closed `TreeTerm`
-  whose `treedev` orbit enters a self-contained head cycle `f = appList h args` (`spineLen ≥ 3`
-  throughout the cycle) preserves `spineLen f' ≥ 3` along EVERY `TreeSteps`-reduct `f'`; hence
-  attaching any normal rightmost argument `a` (`TreeNorm a`) freezes `a` forever under `TreeSteps`!
-- By Church–Rosser, any two head-cycling terms reaching `f₁ ▲ a₁` and `f₂ ▲ a₂` with normal
-  `a₁ ≠ a₂` are non-convertible (`¬ TreeConv`).
-- Applied to the 4 diverging size-11 `Δ`-terms (`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d`,
-  whose normal rightmost spine arguments have sizes `14`, `10`, and `19` respectively, while
-  `omega11_d → omega11_c` in 1 `stem` step):
+## Part 1 — Inconvertibility of the Four 11-Node Diverging Trees (`tree_sz11_div_exact_three_classes`)
+- **Rightmost Normal Argument Persistence (`treedev_head_cycle_not_conv`)**: more generally than
+  head cycles, if `t₁ →* f₁ ▲ a₁` and `t₂ →* f₂ ▲ a₂` where every `TreeSteps`-reduct of `f₁`
+  and `f₂` keeps `spineLen ≥ 3` and `a₁ ≠ a₂` are normal (`TreeNorm`), then by Church–Rosser
+  (Jay's Thm 33) `¬ TreeConv t₁ t₂`.
+- Applied to the 4 diverging 11-node trees (`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d`,
+  whose late reducts after 5, 23, and 76 complete developments have normal rightmost arguments
+  `lastA`, `lastB`, `lastC` of evaluated sizes `14`, `10`, and `19`, while `omega11_d → omega11_c`
+  in 1 `stem` step):
   - **`not_treeConv_omega11_ab`**, **`not_treeConv_omega11_ac`**, **`not_treeConv_omega11_bc`**,
   - **`treeConv_omega11_dc`**,
-  - **`tree_sz11_div_exact_three_classes`**: the 4 diverging size-11 `Δ`-terms form **EXACTLY 3
-    `TreeConv` equivalence classes**: `{omega11_a}`, `{omega11_b}`, `{omega11_c, omega11_d}`!
+  - **`tree_sz11_div_exact_three_classes`**: the 4 diverging 11-node trees partition into
+    **exact 3 `TreeConv` classes**: `{omega11_a}`, `{omega11_b}`, `{omega11_c, omega11_d}`.
 
-## Part 2 — Exact Pure Cycle `Ω_Δ` (`omega24`) & Exact Minimal Identity Combinator (`min_identity_size_5`)
-- **`omega24 := M_cycle ▲ M_cycle`** (24 leaves, where `I_t := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ Δ)` [size 5],
-  `M_cycle := Δ ▲ (Δ ▲ I_t) ▲ I_t` [size 12]):
-  - **`omega24_pure_cycle`**: `TreeStepsPlus omega24 omega24` (5 explicit `TreeStep` steps),
+## Part 2 — Barry Jay's `ω ω` (`omega24`) & Minimal Closed-Term Identity Size (`min_identity_size_5`)
+- **`omega24 := M_cycle ▲ M_cycle`** (24 nodes, where `I_t := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ Δ)` [5 nodes]
+  and `M_cycle := Δ ▲ (Δ ▲ I_t) ▲ I_t` [12 nodes]) is **Barry Jay's `ω ω`** (`ω = Δ(Δ I)I`,
+  *Reflective Programs in Tree Calculus*, p. 86; written out as `(D I I)(D I I)` on p. 44).
+  - **`omega24_pure_cycle`**: `TreeStepsPlus omega24 omega24` (5 explicit `TreeStep` steps;
+    Jay pp. 44, 86),
   - **`omega24_not_SN`** (`¬ TreeSN omega24`),
-  - **`omega24_treedev3`**: `treedevN 3 omega24 = omega24` (exact period-3 `treedev` fixed cycle),
-  - **`omega24_not_WN`** (`¬ TreeWN omega24`).
-- **`no_identity_le_4`** & **`min_identity_size_5`**: NO closed `TreeTerm` of size `≤ 4` is an
-  identity combinator (`∀ x, TreeConv (t ▲ x) x`), whereas `I_t` (size 5) satisfies `I_t ▲ x →* x`
-  — establishing **5 leaves** as the exact minimal size of an identity combinator in `{Δ}`!
+  - **`omega24_not_WN`** (`¬ TreeWN omega24`; Jay's Coq `Rewriting_theorems.v`:
+    `omega_omega_has_no_value`, and the stronger `omega_omega_doesn't_halt`),
+  - **`omega24_treedev3`**: `treedevN 3 omega24 = omega24` (three complete developments return
+    the same tree; periods 1–2 are not excluded by a theorem here).
+- **`no_identity_le_4`** & **`min_identity_size_5`**: no closed `TreeTerm` of `treeSize ≤ 4` is
+  a closed-term identity combinator (`∀ x, TreeConv (t ▲ x) x`), whereas Barry Jay's 5-node `I`
+  (book pp. 29, 42; note our closed-term identity law is implied by Jay's variable/program notion,
+  p. 95, Coq `identity_programT`) satisfies `I_t ▲ x →* x` — establishing **5 nodes** as the
+  minimal closed-term identity size (uniqueness at 5 nodes is not proved).
 
 ## Part 3 — Exact Minimal `{stem, fork}` (`StepSF`) Divergence Threshold (`N_SF = 12`)
-- **`treeSN_to_stepSFSN`**: every `TreeSN` term is `StepSFSN`, immediately lifting
-  `TreeAtlas.tree_le_10_SN` (all 6,918 size-`≤ 10` terms) and `TreeAtlas.tree_sz11_other_SN`
-  (16,792 of 16,796 size-11 terms) to `StepSFSN`.
-- **Perpetual `StepSF` Strong Normalization (`snPerpSF`)** with `headDeadSF` certifies the
-  remaining 4 size-11 terms (`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d`) as `StepSFSN` →
-  **`stepSF_le_11_SN`**: ALL **23,714** closed `TreeTerm`s of size `≤ 11` are strongly
-  normalizing under `{stem, fork}`!
-- **`sf12 := Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))`** (12 leaves):
-  reduces via 16 `treedevSF` steps to a term containing `TreeAtlas.s22` → **`sf12_not_SF_SN`**.
-- **`stepSF_divergence_threshold_12`**: **12 leaves** is the exact minimal divergence threshold
-  of `{stem, fork}`!
+- **`treeSN_to_stepSFSN`**: every `TreeSN` term is `StepSFSN`, lifting `TreeAtlas.tree_le_10_SN`
+  (evaluated count: 6,918 trees) and `TreeAtlas.tree_sz11_other_SN` (evaluated count: 16,792 of
+  16,796 size-11 trees) to `StepSFSN`.
+- **Head-reduction `StepSF` SN evaluator (`snPerpSF`)** with `headDeadSF` certifies the
+  remaining 4 size-11 trees (`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d`) as `StepSFSN` →
+  **`stepSF_le_11_SN`**: every closed `TreeTerm` of `treeSize ≤ 11` (evaluated count: 23,714
+  trees) is strongly normalizing under `{stem, fork}`.
+- **`sf12 := Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))`** (12 nodes):
+  reduces via 16 simultaneous stem/fork steps (`treedevSF`) to a term containing `TreeAtlas.s22`
+  → **`sf12_not_SF_SN`**.
+- **`stepSF_divergence_threshold_12`**: **12 nodes** is the exact minimal divergence threshold
+  of `{stem, fork}`.
 - **`omega11_a_div_needs_leaf`**: `omega11_a` diverges in full `{leaf, stem, fork}` (`¬ TreeWN`),
-  yet is strongly normalizing in BOTH `{leaf, fork}` (`stepLF_SN`) AND `{stem, fork}` (`omega11_a_SF_SN`)!
+  yet is strongly normalizing in both `{leaf, fork}` (`stepLF_SN`) and `{stem, fork}`
+  (`omega11_a_SF_SN`; note the fork-free calculus `StepLS` is treated in `Ski/SFTreeThresholds.lean`,
+  and kernel-free SN holds for all four 11-node trees as well as Jay's `ω ω`).
 -/
 
 set_option autoImplicit false
@@ -59,7 +67,7 @@ namespace TreeAtlas2
 
 open TreeCalc TreeIntensional TreeDynamics TreeAtlas
 
-/-! ## Part 1: Size-11 Non-Normalizing Word Problem (`tree_sz11_div_exact_three_classes`) -/
+/-! ## Part 1: Inconvertibility of the Four 11-Node Diverging Trees (`tree_sz11_div_exact_three_classes`) -/
 
 section WordProblem11
 
@@ -285,9 +293,9 @@ theorem not_treeConv_omega11_bc : ¬ TreeConv omega11_b omega11_c :=
 theorem treeConv_omega11_dc : TreeConv omega11_d omega11_c :=
   treeConv_of_steps (.single omega11_d_step_c)
 
-/-- **Exact Non-Normalizing Word Problem at Size 11 (`tree_sz11_div_exact_three_classes`)**:
-the 4 diverging size-11 `Δ`-terms partition into **EXACTLY 3 `TreeConv` equivalence classes**:
-`{omega11_a}`, `{omega11_b}`, and `{omega11_c, omega11_d}`! -/
+/-- **Inconvertibility Classification of the Four 11-Node Diverging Trees (`tree_sz11_div_exact_three_classes`)**:
+the 4 diverging 11-node trees partition into **exact 3 `TreeConv` classes**:
+`{omega11_a}`, `{omega11_b}`, and `{omega11_c, omega11_d}`. -/
 theorem tree_sz11_div_exact_three_classes :
     ¬ TreeConv omega11_a omega11_b ∧
     ¬ TreeConv omega11_a omega11_c ∧
@@ -297,20 +305,23 @@ theorem tree_sz11_div_exact_three_classes :
 
 end WordProblem11
 
-/-! ## Part 2: Exact Pure Cycle `Ω_Δ` (`omega24`) & Exact Minimal Identity (`min_identity_size_5`) -/
+/-! ## Part 2: Barry Jay's `ω ω` (`omega24`) & Minimal Closed-Term Identity (`min_identity_size_5`) -/
 
 section PureCycleAndIdentity
 
-/-- Self-application combinator `M_cycle := Δ ▲ (Δ ▲ I_t) ▲ I_t` (size 12, where
-`I_t = Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ Δ)` has size 5). -/
+/-- Barry Jay's self-application combinator `ω = Δ ▲ (Δ ▲ I_t) ▲ I_t` (12 nodes, where
+`I_t = Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ Δ)` has 5 nodes; Jay, *Reflective Programs in Tree Calculus*,
+pp. 44, 86). -/
 def M_cycle : TreeTerm := Δ ▲ (Δ ▲ I_t) ▲ I_t
 
-/-- Exact 24-leaf pure cycle `Ω_Δ := M_cycle ▲ M_cycle`. -/
+/-- Barry Jay's 24-node self-reproducing tree `ω ω = M_cycle ▲ M_cycle` (book pp. 44, 86;
+Coq `Rewriting_theorems.v`: `omega_omega_has_no_value`). -/
 def omega24 : TreeTerm := M_cycle ▲ M_cycle
 
 theorem omega24_size : treeSize omega24 = 24 := rfl
 
-/-- **`omega24_pure_cycle`**: `omega24` reduces back to itself in 5 explicit `TreeStep` steps! -/
+/-- **`omega24_pure_cycle`**: Jay's `ω ω` reduces back to itself in 5 explicit `TreeStep` steps
+(book pp. 44, 86). -/
 theorem omega24_pure_cycle : TreeStepsPlus omega24 omega24 := by
   -- 1. M_cycle ▲ M_cycle → (I_t ▲ M_cycle) ▲ (I_t ▲ M_cycle)
   have h1 : TreeStep (M_cycle ▲ M_cycle) ((I_t ▲ M_cycle) ▲ (I_t ▲ M_cycle)) :=
@@ -351,7 +362,8 @@ theorem omega24_treedev_mul3 (q : Nat) : treedevN (q * 3) omega24 = omega24 := b
 theorem omega24_not_norm : ¬ TreeNorm omega24 := by
   intro h; cases h
 
-/-- **`omega24_not_WN`**: `omega24` has NO normal form! -/
+/-- **`omega24_not_WN`**: Jay's `ω ω` has no normal form (Jay's Coq `Rewriting_theorems.v`:
+`omega_omega_has_no_value`, proved here via `omega24_treedev3`). -/
 theorem omega24_not_WN : ¬ TreeWN omega24 := by
   rintro ⟨M, hM, hMn⟩
   obtain ⟨k, hk⟩ := treedevN_complete_norm hM hMn
@@ -452,9 +464,10 @@ theorem no_identity_le_4 {t : TreeTerm} (hsz : treeSize t ≤ 4) :
 
 theorem I_t_size : treeSize I_t = 5 := rfl
 
-/-- **Exact Minimal Identity Combinator Size (`min_identity_size_5`)**:
-5 leaves (`I_t = Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ Δ)`) is the exact minimal size of an identity combinator
-in Tree Calculus! -/
+/-- **Minimal Closed-Term Identity Combinator Size (`min_identity_size_5`)**:
+no closed `TreeTerm` of `treeSize ≤ 4` satisfies `∀ x, TreeConv (t ▲ x) x`, whereas Barry Jay's
+5-node `I_t = Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ Δ)` (book pp. 29, 42; cf. `identity_programT` p. 95) does
+(uniqueness at 5 nodes is not proved here). -/
 theorem min_identity_size_5 :
     (∀ t, treeSize t ≤ 4 → ¬ (∀ x, TreeConv (t ▲ x) x)) ∧
     (∃ t, treeSize t = 5 ∧ ∀ x, TreeConv (t ▲ x) x) :=
@@ -1001,7 +1014,8 @@ theorem omega11_b_SF_SN : StepSFSN omega11_b := snPerpSF_sound 50 omega11_b omeg
 theorem omega11_c_SF_SN : StepSFSN omega11_c := snPerpSF_sound 50 omega11_c omega11_c_SF_SN_check
 theorem omega11_d_SF_SN : StepSFSN omega11_d := snPerpSF_sound 50 omega11_d omega11_d_SF_SN_check
 
-/-- **All 23,714 closed `TreeTerm`s of size `≤ 11` are Strongly Normalizing under `{stem, fork}`!** -/
+/-- Every closed `TreeTerm` of `treeSize ≤ 11` (evaluated count: 23,714) is Strongly Normalizing
+under `{stem, fork}`. -/
 theorem stepSF_le_11_SN {t : TreeTerm} (hsz : treeSize t ≤ 11) : StepSFSN t := by
   if h11 : treeSize t = 11 then
     if ha : t = omega11_a then subst ha; exact omega11_a_SF_SN
@@ -1012,16 +1026,17 @@ theorem stepSF_le_11_SN {t : TreeTerm} (hsz : treeSize t ≤ 11) : StepSFSN t :=
   else
     exact treeSN_to_stepSFSN (tree_le_10_SN (by omega))
 
-/-! ### Minimal 12-Leaf `{stem, fork}` Diverging Witness (`sf12`) -/
+/-! ### Minimal 12-Node `{stem, fork}` Diverging Witness (`sf12`) -/
 
-/-- Minimal 12-leaf `{stem, fork}` diverging term:
+/-- Minimal 12-node `{stem, fork}` diverging term:
 `sf12 := Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))`. -/
 def sf12 : TreeTerm :=
   Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))) ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))
 
 theorem sf12_size : treeSize sf12 = 12 := rfl
 
-/-- Complete development for `{stem, fork}` (`StepSF`). -/
+/-- Simultaneous stem/fork reduction step for `StepSF` (only soundness `StepsSF t (treedevSF t)`
+is proved here, not a triangle lemma). -/
 def treedevSF : TreeTerm → TreeTerm
   | .node => .node
   | .app (.app (.app .node (.app .node x)) y) z =>
@@ -1150,32 +1165,33 @@ theorem stepSFSN_of_contains {s t : TreeTerm} (ht : StepSFSN t) (hc : containsTe
 
 theorem sf12_reaches_s22 : containsTerm s22 (treedevSFN 16 sf12) = true := by decide +kernel
 
-/-- **`sf12_not_SF_SN`**: `sf12` (12 leaves) diverges under `{stem, fork}` (zero `leaf` rules)! -/
+/-- **`sf12_not_SF_SN`**: `sf12` (12 nodes) diverges under `{stem, fork}` (zero `leaf` rules). -/
 theorem sf12_not_SF_SN : ¬ StepSFSN sf12 := by
   intro hsn
   have h16 : StepSFSN (treedevSFN 16 sf12) := stepSFSN_of_stepsSF hsn (stepsSF_treedevSFN 16 sf12)
   exact s22_not_SF_SN (stepSFSN_of_contains h16 sf12_reaches_s22)
 
 /-- **Exact Minimal `{stem, fork}` Divergence Threshold (`stepSF_divergence_threshold_12`)**:
-ALL 23,714 closed `TreeTerm`s of size `≤ 11` are strongly normalizing under `{stem, fork}`,
-while `sf12` of size `12` diverges! -/
+every closed `TreeTerm` of `treeSize ≤ 11` (evaluated count: 23,714) is strongly normalizing
+under `{stem, fork}`, while `sf12` of size `12` diverges. -/
 theorem stepSF_divergence_threshold_12 :
     (∀ t, treeSize t ≤ 11 → StepSFSN t) ∧ (∃ t, treeSize t = 12 ∧ ¬ StepSFSN t) :=
   ⟨fun _ h => stepSF_le_11_SN h, ⟨sf12, sf12_size, sf12_not_SF_SN⟩⟩
 
-/-- **Triple-Rule Cooperation at Size 11 (`omega11_a_div_needs_leaf`)**:
-`omega11_a` diverges in full `{leaf, stem, fork}`, yet is strongly normalizing in BOTH
-`{leaf, fork}` AND `{stem, fork}`! -/
+/-- **Divergence of `omega11_a` Requires Both `stem` and `leaf` (`omega11_a_div_needs_leaf`)**:
+`omega11_a` diverges in full `{leaf, stem, fork}`, yet is strongly normalizing in both
+`{leaf, fork}` (`StepLF`) and `{stem, fork}` (`StepSF`; fork-free `StepLS` is proved in
+`Ski/SFTreeThresholds.lean`, and kernel-free SN holds for all four 11-node trees and Jay's `ω ω`). -/
 theorem omega11_a_div_needs_leaf :
     ¬ TreeWN omega11_a ∧ Acc (fun u t => StepLF t u) omega11_a ∧ StepSFSN omega11_a :=
   ⟨omega11_a_not_WN, stepLF_SN omega11_a, omega11_a_SF_SN⟩
 
 /-- **Combined Headline Summary (`treeAtlas2_summary`)**:
-1. Exact 3-class `TreeConv` partition of all 4 diverging size-11 `Δ`-terms,
-2. Exact 24-leaf pure cycle `Ω_Δ` (`TreeStepsPlus omega24 omega24`, `¬ TreeWN`, `¬ TreeSN`),
-3. Exact minimal identity combinator size 5 (`I_t`),
+1. Exact 3-class `TreeConv` partition of all 4 diverging 11-node trees,
+2. Barry Jay's 24-node `ω ω` (`TreeStepsPlus omega24 omega24`, `¬ TreeSN`, `¬ TreeWN`),
+3. Minimal closed-term identity combinator size 5 (`I_t`, Jay pp. 29, 42),
 4. Exact minimal `{stem, fork}` divergence threshold 12 (`sf12`),
-5. Triple-rule cooperation on `omega11_a`. -/
+5. `omega11_a` diverges in full `TreeStep` yet is SN in both `StepLF` and `StepSF`. -/
 theorem treeAtlas2_summary :
     (¬ TreeConv omega11_a omega11_b ∧ ¬ TreeConv omega11_a omega11_c ∧
       ¬ TreeConv omega11_b omega11_c ∧ TreeConv omega11_d omega11_c) ∧
