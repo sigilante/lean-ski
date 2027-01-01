@@ -740,6 +740,7 @@ import Ski.TreeDynamics
 import Ski.TreeAtlas
 import Ski.TreeAtlas2
 import Ski.SFTreeThresholds
+import Ski.SFAtlas7
 
 /-!
 # The audit manifest — build-enforced
@@ -27289,3 +27290,112 @@ open Ski.Audit
 
 /-- info: 'SFTreeThresholds.sfTreeThresholds_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SFTreeThresholds.sfTreeThresholds_summary
+
+-- Ski.SFAtlas7: Complete 16,896-term size-7 {S,F} atlas, pure-S rigidity, F-essential divergence, & Tree Calculus exponential growth
+#audit_clean
+  SFAtlas7.SFStepsPlus
+  SFAtlas7.sfSN_to_accPlus
+  SFAtlas7.sfSN_atom
+  SFAtlas7.sfSN_app1
+  SFAtlas7.sfSN_app2
+  SFAtlas7.sfSN_appR
+  SFAtlas7.sfSpineLen
+  SFAtlas7.SFHeadCtx
+  SFAtlas7.SFHeadCtx.plug
+  SFAtlas7.SFHeadCtx.comp
+  SFAtlas7.SFHeadCtx.comp_plug
+  SFAtlas7.SFHeadCtxStep
+  SFAtlas7.sfHeadCtx_step_lift
+  SFAtlas7.sfHeadCtx_plug_step
+  SFAtlas7.sfHeadCtx_plug_spineLen_ge3
+  SFAtlas7.sfCompound_spineLen_le_two
+  SFAtlas7.sfAtom_spineLen_zero
+  SFAtlas7.sfHeadCtx_plug_step_inv
+  SFAtlas7.sfSN_headCtx_S
+  SFAtlas7.sfSN_headCtx_F_atom
+  SFAtlas7.sfSN_headCtx_F_comp
+  SFAtlas7.headPerpStepSFCalc?
+  SFAtlas7.headPerpStepSFCalc?_sound_sz
+  SFAtlas7.snPerpSFCalc
+  SFAtlas7.snPerpSFCalc_sound
+  SFAtlas7.sf7_b
+  SFAtlas7.sf7_b_size
+  SFAtlas7.sf7_b_step_sf7
+  SFAtlas7.sfConv_sf7b_sf7
+  SFAtlas7.sf7_b_not_SFWN
+  SFAtlas7.sf7_b_not_SFSN
+  SFAtlas7.snPerpSFCalcOrTwo
+  SFAtlas7.sf_sz7_1_6_SN
+  SFAtlas7.sf_sz7_2_5_SN
+  SFAtlas7.sf_sz7_3_4_SN
+  SFAtlas7.sf_sz7_4_3_SN
+  SFAtlas7.sf_sz7_5_2_SN
+  SFAtlas7.sf_sz7_6_1_SN
+  SFAtlas7.snPerpSFCalcOrTwo_sound
+  SFAtlas7.sf_sz7_other_SN
+  SFAtlas7.sf_sz7_exact_SN_dichotomy
+  SFAtlas7.sf_sz7_exact_WN_dichotomy
+  SFAtlas7.sf7_pureS
+  SFAtlas7.sf7_b_pureS
+  SFAtlas7.sf_le_7_div_pureS
+  SFAtlas7.sf_le_7_wn_iff_sn
+  SFAtlas7.sf_wn_not_sn_sz10
+  SFAtlas7.StepSOnly
+  SFAtlas7.SOnlySN
+  SFAtlas7.rootStepSOnly?
+  SFAtlas7.allStepsSOnly
+  SFAtlas7.allStepsSOnly_complete
+  SFAtlas7.snFuelSOnly
+  SFAtlas7.snFuelSOnly_sound
+  SFAtlas7.M_sf
+  SFAtlas7.omegaSF22
+  SFAtlas7.omegaSF22_size
+  SFAtlas7.omegaSF22_pure_cycle
+  SFAtlas7.omegaSF22_not_SFSN
+  SFAtlas7.sfdevN
+  SFAtlas7.sfdevN_add
+  SFAtlas7.sfPar_normal_eq
+  SFAtlas7.sfPars_normal_eq
+  SFAtlas7.sfPars_to_sfdevN
+  SFAtlas7.sfdevN_complete_norm
+  SFAtlas7.omegaSF22_sfdev3
+  SFAtlas7.omegaSF22_sfdev_mul3
+  SFAtlas7.omegaSF22_not_norm
+  SFAtlas7.omegaSF22_not_SFWN
+  SFAtlas7.omegaSF22_SOnly_SN_check
+  SFAtlas7.omegaSF22_SOnly_SN
+  SFAtlas7.sf_f_essential_divergence
+  SFAtlas7.M_cycle_dup
+  SFAtlas7.E_body
+  SFAtlas7.E_body_step
+  SFAtlas7.D_exp
+  SFAtlas7.D_exp_step
+  SFAtlas7.doubleN
+  SFAtlas7.treeSize_doubleN
+  SFAtlas7.D_exp_iter
+  SFAtlas7.tree_exponential_size_growth
+  SFAtlas7.sfAtlas7_summary
+
+/-- info: 'SFAtlas7.sf_sz7_exact_SN_dichotomy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFAtlas7.sf_sz7_exact_SN_dichotomy
+
+/-- info: 'SFAtlas7.sf_le_7_div_pureS' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFAtlas7.sf_le_7_div_pureS
+
+/-- info: 'SFAtlas7.sf_le_7_wn_iff_sn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFAtlas7.sf_le_7_wn_iff_sn
+
+/-- info: 'SFAtlas7.sf_wn_not_sn_sz10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFAtlas7.sf_wn_not_sn_sz10
+
+/-- info: 'SFAtlas7.omegaSF22_pure_cycle' does not depend on any axioms -/
+#guard_msgs in #print axioms SFAtlas7.omegaSF22_pure_cycle
+
+/-- info: 'SFAtlas7.sf_f_essential_divergence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFAtlas7.sf_f_essential_divergence
+
+/-- info: 'SFAtlas7.tree_exponential_size_growth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFAtlas7.tree_exponential_size_growth
+
+/-- info: 'SFAtlas7.sfAtlas7_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFAtlas7.sfAtlas7_summary

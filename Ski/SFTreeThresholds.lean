@@ -11,17 +11,20 @@ Building on Barry Jay's Tree Calculus and `{S, F}` Calculus (`Ski/SFReify.lean`,
 formalizations at `https://github.com/barry-jay-personal/tree-calculus` for B. Jay,
 *Reflective Programs in Tree Calculus* (2020–2021), as well as
 `https://github.com/Barry-Jay/Tree-calculus` (2019) and `https://github.com/Barry-Jay/SF` (2015)),
-and `Ski/HnfS.lean`, this module establishes two new structural milestones, all strictly
-constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`):
+and `Ski/HnfS.lean`, this module completes the 3-rule subcalculus threshold table of Tree
+Calculus and determines the minimal divergence threshold of `{S, F}`, all strictly constructive
+(`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`). In Part 1,
+`treeSize` counts **nodes**; in Part 2, `sfSize` counts **atoms** (`S` and `F`).
 
 ## Part 1 — Strict Triple-Rule Cooperation & Exact `{leaf, stem}` (`StepLS`) Divergence Threshold (`N_LS = 12`)
-- **`all_sz11_div_strict_triple_cooperation`**: ALL 4 minimal diverging size-11 `Δ`-terms
+- **`all_sz11_div_strict_triple_cooperation`**: all 4 minimal diverging 11-node trees
   (`omega11_a`, `omega11_b`, `omega11_c`, `omega11_d`) diverge in full `{leaf, stem, fork}`
-  (`¬ TreeWN`), yet EVERY ONE OF THEM is **Strongly Normalizing in ALL THREE 2-rule subcalculi**
-  (`StepLF`, `StepSF`, AND `StepLS`)! Every single rule of Tree Calculus is strictly required for
-  minimal size-11 divergence.
+  (`¬ TreeWN`), yet every one of them is **Strongly Normalizing in all three 2-rule subcalculi**
+  (`StepLF`, `StepSF`, and `StepLS`). Every single rule of Tree Calculus is strictly required for
+  minimal 11-node divergence.
 - **`stepLS_le_11_SN`**: combining `treeSN_to_stepLSSN` with `snFuelLS 15` on `omega11_a/b/c/d`,
-  ALL **23,714** closed `TreeTerm`s of size `≤ 11` are strongly normalizing under `{leaf, stem}`!
+  every closed `TreeTerm` of `treeSize ≤ 11` (evaluated count: 23,714 trees) is strongly
+  normalizing under `{leaf, stem}`.
 - **Parametric Tower Divergence in `{leaf, stem}`**:
   With `H_ls := Δ ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))))`,
   `F_ls x := Δ ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ Δ ▲ x)`, and
@@ -29,26 +32,29 @@ constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `nativ
   we prove the exact inductive recurrence
   `H_ls ▲ (F_ls^[n + 1] base_ls) →⁺_LS (H_ls ▲ (F_ls^[n + 2] base_ls)) ▲ (Δ ▲ Δ ▲ F_ls^[n + 2] base_ls)`
   → **`H_ls_F_not_LS_SN`** (`∀ n, ¬ StepLSSN (H_ls ▲ (F_ls^[n + 1] base_ls))`).
-- **`ls12_c := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ) ▲ Δ) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))`** (12 leaves):
+- **`ls12_c := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ) ▲ Δ) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))`** (12 nodes):
   reduces via 12 `devLS` steps to a term containing `H_ls ▲ (F_ls base_ls)` → **`ls12_c_not_LS_SN`**.
 - **`stepLS_divergence_threshold_12`** & **`tree_three_rule_phase_table`**: completes the exact
   3-rule subcalculus divergence threshold table of Tree Calculus:
-  - `{leaf, stem, fork}` (`TreeStep`): **11 leaves**
-  - `{stem, fork}` (`StepSF`): **12 leaves**
-  - `{leaf, stem}` (`StepLS`): **12 leaves**
+  - `{leaf, stem, fork}` (`TreeStep`): **11 nodes**
+  - `{stem, fork}` (`StepSF`): **12 nodes**
+  - `{leaf, stem}` (`StepLS`): **12 nodes**
   - `{leaf, fork}` (`StepLF`): **∞** (unconditionally SN).
 
 ## Part 2 — Exact Minimal Divergence Threshold of Barry Jay's `{S, F}` Calculus (`N_{S,F} = 7`)
-- **`sf_le_6_SN`**: kernel-verified across ALL **3,238** closed `SFTerm`s of `sfSize t ≤ 6`
-  (every term of size `≤ 6` is **Strongly Normalizing** in `≤ 5` `SFStep` steps!).
-- **`sf7 := .S ⋆ .S ⋆ .S ⋆ (.S ⋆ .S) ⋆ .S ⋆ .S`** (7 leaves, pure `S` inside `{S, F}`):
-  reduces in 8 explicit `SFStep.S` steps to `.S ⋆ sf7A ⋆ sf7B`, where `sf7B` is a pure-`S` term
-  with `HnfS.fold (sfToSki sf7B) = 36` (hence HNF-less by `HnfS.no_hnf_of_bot`), yielding
-  **`sf7_not_SFWN`** and **`sf7_not_SFSN`**.
-- **`sf_divergence_threshold_7`**: **7 leaves** is the exact minimal divergence threshold of
-  `{S, F}` for BOTH `SFWN` and `SFSN` simultaneously — showing that adding `F` (which unlocks
-  `K`, `I`, `B`, `C`, `W`, and intensional structural factorization) does NOT lower pure `S`'s
-  size-7 non-normalization threshold!
+- **`sf_le_6_SN`**: kernel-verified across all closed `SFTerm`s of `sfSize t ≤ 6` (evaluated
+  count: 3,238 terms; every term of `sfSize ≤ 6` is **Strongly Normalizing** in `≤ 5` `SFStep`
+  steps).
+- **`sf7 := .S ⋆ .S ⋆ .S ⋆ (.S ⋆ .S) ⋆ .S ⋆ .S`** (7 atoms) is the **classical smallest pure-`S`
+  term without a normal form** (long known in combinatory logic; cf. Waldmann / our `S`-series),
+  not a newly discovered witness. Here it reduces in 8 explicit `SFStep.S` steps to
+  `.S ⋆ sf7A ⋆ sf7B`, where `sf7B` is pure `S` with `HnfS.fold (sfToSki sf7B) = 36` (hence
+  HNF-less by `HnfS.no_hnf_of_bot`), yielding **`sf7_not_SFWN`** and **`sf7_not_SFSN`**.
+- **`sf_divergence_threshold_7`**: combining the new `sf_le_6_SN` bound with the classical 7-atom
+  pure-`S` witness `sf7`, **7 atoms** is the exact minimal divergence threshold of `{S, F}` for
+  both `SFWN` and `SFSN` — showing that adding `F` (which unlocks `K`, `I`, `B`, `C`, `W`, and
+  intensional factorization) does not lower pure `S`'s classical 7-atom non-normalization
+  threshold.
 -/
 
 set_option autoImplicit false
@@ -191,7 +197,8 @@ theorem all_sz11_div_strict_triple_cooperation :
    ⟨omega11_c_not_WN, stepLF_SN _, omega11_c_SF_SN, omega11_c_LS_SN⟩,
    ⟨omega11_d_not_WN, stepLF_SN _, omega11_d_SF_SN, omega11_d_LS_SN⟩⟩
 
-/-- **All 23,714 closed `TreeTerm`s of size `≤ 11` are Strongly Normalizing under `{leaf, stem}`!** -/
+/-- Every closed `TreeTerm` of `treeSize ≤ 11` (evaluated count: 23,714) is Strongly Normalizing
+under `{leaf, stem}`. -/
 theorem stepLS_le_11_SN {t : TreeTerm} (hsz : treeSize t ≤ 11) : StepLSSN t := by
   if h11 : treeSize t = 11 then
     if ha : t = omega11_a then subst ha; exact omega11_a_LS_SN
@@ -202,7 +209,7 @@ theorem stepLS_le_11_SN {t : TreeTerm} (hsz : treeSize t ≤ 11) : StepLSSN t :=
   else
     exact treeSN_to_stepLSSN (tree_le_10_SN (by omega))
 
-/-! ### Minimal 12-Leaf `{leaf, stem}` Diverging Witness (`ls12_c`) via Parametric Tower -/
+/-! ### Minimal 12-Node `{leaf, stem}` Diverging Witness (`ls12_c`) via Parametric Tower -/
 
 def d1 : TreeTerm := Δ ▲ Δ
 def d2 : TreeTerm := Δ ▲ d1
@@ -210,7 +217,7 @@ def d3 : TreeTerm := Δ ▲ d2
 def d4 : TreeTerm := Δ ▲ d3
 def d5 : TreeTerm := Δ ▲ d4
 
-/-- Active head `H_ls := Δ ▲ d2 ▲ d5` of the minimal 12-leaf `{leaf, stem}` diverging tower. -/
+/-- Active head `H_ls := Δ ▲ d2 ▲ d5` of the 12-node `{leaf, stem}` diverging tower. -/
 def H_ls : TreeTerm := Δ ▲ d2 ▲ d5
 
 /-- Tower constructor `F_ls x := d3 ▲ (d1 ▲ x)`. -/
@@ -363,7 +370,7 @@ theorem H_ls_F_not_LS_SN : ∀ n : Nat, ¬ StepLSSN (H_ls ▲ F_lsIter (n + 1) b
       exact ih _ hstep (k + 1) rfl
   exact haux _ hplus n rfl
 
-/-- Minimal 12-leaf `{leaf, stem}` diverging witness:
+/-- Minimal 12-node `{leaf, stem}` diverging witness:
 `ls12_c := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ) ▲ Δ) ▲ (Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))))`. -/
 def ls12_c : TreeTerm := Δ ▲ d1 ▲ (d2 ▲ Δ) ▲ d4
 
@@ -383,15 +390,15 @@ theorem stepsLS_devLSN (k : Nat) (t : TreeTerm) : StepsLS t (devLSN k t) := by
 theorem ls12_c_reaches_tower : containsTerm (H_ls ▲ F_lsIter 1 base_ls) (devLSN 12 ls12_c) = true := by
   decide +kernel
 
-/-- **`ls12_c_not_LS_SN`**: `ls12_c` (12 leaves) diverges under `{leaf, stem}` (zero `fork` rules)! -/
+/-- **`ls12_c_not_LS_SN`**: `ls12_c` (12 nodes) diverges under `{leaf, stem}` (zero `fork` rules). -/
 theorem ls12_c_not_LS_SN : ¬ StepLSSN ls12_c := by
   intro hsn
   have h12 : StepLSSN (devLSN 12 ls12_c) := stepLSSN_of_stepsLS hsn (stepsLS_devLSN 12 ls12_c)
   exact H_ls_F_not_LS_SN 0 (stepLSSN_of_contains h12 ls12_c_reaches_tower)
 
 /-- **Exact Minimal `{leaf, stem}` Divergence Threshold (`stepLS_divergence_threshold_12`)**:
-ALL 23,714 closed `TreeTerm`s of size `≤ 11` are strongly normalizing under `{leaf, stem}`,
-while `ls12_c` of size `12` diverges! -/
+every closed `TreeTerm` of `treeSize ≤ 11` (evaluated count: 23,714) is strongly normalizing
+under `{leaf, stem}`, while `ls12_c` of size `12` diverges. -/
 theorem stepLS_divergence_threshold_12 :
     (∀ t, treeSize t ≤ 11 → StepLSSN t) ∧ (∃ t, treeSize t = 12 ∧ ¬ StepLSSN t) :=
   ⟨fun _ h => stepLS_le_11_SN h, ⟨ls12_c, ls12_c_size, ls12_c_not_LS_SN⟩⟩
@@ -627,7 +634,7 @@ theorem sf_sz6_all_SN {t : SFTerm} (hsz : sfSize t = 6) : SFSN t := by
     · exact snFuelSFCalc_sound (allPairsSF_sound sf_sz6_4_2_SN (mem_enumSF 4 f hf) (mem_enumSF 2 a (by omega)))
     · exact snFuelSFCalc_sound (allPairsSF_sound sf_sz6_5_1_SN (mem_enumSF 5 f hf) (mem_enumSF 1 a (by omega)))
 
-/-- **All 3,238 closed `{S, F}` terms of `sfSize t ≤ 6` are Strongly Normalizing (`sf_le_6_SN`)**! -/
+/-- Every closed `{S, F}` term of `sfSize t ≤ 6` (evaluated count: 3,238) is Strongly Normalizing. -/
 theorem sf_le_6_SN {t : SFTerm} (hsz : sfSize t ≤ 6) : SFSN t := by
   have hpos := sfSize_pos t
   have hcases : sfSize t = 1 ∨ sfSize t = 2 ∨ sfSize t = 3 ∨ sfSize t = 4 ∨
@@ -640,9 +647,9 @@ theorem sf_le_6_SN {t : SFTerm} (hsz : sfSize t ≤ 6) : SFSN t := by
   · exact snFuelSFCalc_sound (List.all_eq_true.mp sf_sz5_SN t (mem_enumSF 5 t h))
   · exact sf_sz6_all_SN h
 
-/-! ### Minimal 7-Leaf `{S, F}` Diverging Witness (`sf7 := S S S (S S) S S`) -/
+/-! ### Classical 7-Atom Pure-`S` Diverging Witness Inside `{S, F}` (`sf7 := S S S (S S) S S`) -/
 
-/-- Pure-`S` predicate inside `SFTerm` (zero `F` leaves). -/
+/-- Pure-`S` predicate inside `SFTerm` (zero `F` atoms). -/
 def PureS_SF : SFTerm → Prop
   | .S => True
   | .F => False
@@ -729,8 +736,8 @@ theorem sfSteps_S_two_args {A B M : SFTerm} (h : SFSteps (.S ⋆ A ⋆ B) M) :
         obtain ⟨A', B', rfl, hA, hB⟩ := ih rfl
         exact ⟨A', B', rfl, .step ha hA, hB⟩
 
-/-- Minimal 7-leaf `{S, F}` diverging term `sf7 := S ⋆ S ⋆ S ⋆ (S ⋆ S) ⋆ S ⋆ S` (Waldmann's
-7-leaf pure-`S` term inside `{S, F}`). -/
+/-- Classical smallest pure-`S` non-normalizing term `sf7 := S ⋆ S ⋆ S ⋆ (S ⋆ S) ⋆ S ⋆ S`
+(7 atoms; long known in combinatory logic, cf. Waldmann / our `S`-series), viewed inside `{S, F}`. -/
 def sf7 : SFTerm := .S ⋆ .S ⋆ .S ⋆ (.S ⋆ .S) ⋆ .S ⋆ .S
 
 theorem sf7_size : sfSize sf7 = 7 := rfl
@@ -779,7 +786,7 @@ theorem sf7B_pureS : PureS_SF sf7B := by
 
 theorem sf7B_fold_36 : HnfS.fold (sfToSki sf7B) = 36 := by decide +kernel
 
-/-- **`sf7_not_SFWN`**: `sf7` (7 leaves) has NO `{S, F}` normal form! -/
+/-- **`sf7_not_SFWN`**: `sf7` (7 atoms) has no `{S, F}` normal form. -/
 theorem sf7_not_SFWN : ¬ SFWN sf7 := by
   rintro ⟨M, hM, hMn⟩
   have hconv : SFConv (.S ⋆ sf7A ⋆ sf7B) M :=
@@ -906,8 +913,8 @@ theorem sf7_not_SFSN : ¬ SFSN sf7 :=
   fun h => sf7_not_SFWN (sfSN_imp_SFWN h)
 
 /-- **Exact Minimal Divergence Threshold of Barry Jay's `{S, F}` Calculus (`sf_divergence_threshold_7`)**:
-ALL 3,238 closed `{S, F}` terms of `sfSize t ≤ 6` are Strongly Normalizing (`SFSN`), while
-`sf7` of size `7` has NO normal form (`¬ SFWN sf7`)! -/
+every closed `{S, F}` term of `sfSize t ≤ 6` (evaluated count: 3,238) is Strongly Normalizing
+(`SFSN`), while the classical 7-atom pure-`S` term `sf7` has no normal form (`¬ SFWN sf7`). -/
 theorem sf_divergence_threshold_7 :
     (∀ t, sfSize t ≤ 6 → SFSN t) ∧ (∃ t, sfSize t = 7 ∧ ¬ SFWN t) :=
   ⟨fun _ h => sf_le_6_SN h, ⟨sf7, sf7_size, sf7_not_SFWN⟩⟩
