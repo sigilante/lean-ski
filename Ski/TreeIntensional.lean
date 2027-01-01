@@ -5,16 +5,17 @@ import Ski.SFNonEmbed
 # Tree Calculus Intensional Toolkit: Mutual Simulation `{S, F} ↔ {Δ}`, Live `eqTree` / `sizeTree` / `quoteTree`, Self-Evaluator `evalTree`, & `{Δ} ↛ SKI`
 
 Extending `Ski/TreeCalc.lean`, `Ski/SFReify.lean`, `Ski/SFConfluence.lean`, `Ski/SFBasis.lean`,
-and `Ski/SFNonEmbed.lean`, this module systematizes the intensional toolkit of Barry Jay's
-1-combinator Tree Calculus (`Δ`) and unifies it with `{S, F}`, all strictly constructive
-(`{propext}` / `{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`).
-See also Barry Jay's Coq formalizations of Tree Calculus
-(`https://github.com/Barry-Jay/Tree-calculus`) and SF-calculus (`https://github.com/Barry-Jay/SF`),
-as well as B. Jay, *Reflective Programs in Tree Calculus* (Springer, 2021), and B. Jay &
-T. Given-Wilson, *A combinatory account of internal structure*, J. Symbolic Logic 76(3) (2011),
-807–826:
+and `Ski/SFNonEmbed.lean`, this module provides a Lean 4 re-mechanization (in our axiom-minimal
+closed-term setting: `{propext}` / `{propext, Quot.sound}` only, zero `Classical.choice`, zero
+`native_decide`) of core intensional theorems from Barry Jay's Coq formalization in
+`https://github.com/barry-jay-personal/tree-calculus` accompanying B. Jay, *Reflective Programs in
+Tree Calculus* (2020–2021) — see also `https://github.com/Barry-Jay/Tree-calculus` (2019),
+`https://github.com/Barry-Jay/SF` (2015), and B. Jay & T. Given-Wilson, *A combinatory account of
+internal structure*, J. Symbolic Logic 76(3) (2011), 807–826:
 
 ## Part 1 — Mutual Sound Simulation `{S, F} ↔ {Δ}` (`trTree_SF` & `trSF_tree`)
+Lean 4 re-mechanization of Jay's `meaningful_translation_from_tree_to_sf` and
+`meaningful_translation_from_sf_to_tree` (`Divide_and_Conquer_in_SF_Calculus.v`):
 - **1A (`{Δ} → {S, F}`)**: Non-recursive closed `{S, F}` combinator `Delta_sf : SFTerm` simulating
   all three Tree Calculus reduction rules (`leaf`, `stem`, `fork`) universally for all `TreeTerm`s
   (`Delta_sf_leaf`, `Delta_sf_stem`, `Delta_sf_fork`), yielding **`trTree_SF_steps`** and
@@ -24,6 +25,7 @@ T. Given-Wilson, *A combinatory account of internal structure*, J. Symbolic Logi
   universally for all `SFTerm`s, yielding **`trSF_tree_steps`** and **`trSF_tree_conv`**.
 
 ## Part 2 — Live Intensional Structural Primitives in `{Δ}` (`eqTree`, `sizeTree`)
+Lean 4 re-mechanization of Jay's `equality` and `size` (`Intensional_Programs.v`):
 - **`eqTree`**: live structural equality deciding `M = N` on all normal trees `TreeNorm M, N`
   (`eqTree_eq`, `eqTree_ne`, plus equational iff upgrades `eqTree_conv_true_iff`,
   `eqTree_conv_false_iff` via `treeConv_normal_eq`).
@@ -32,6 +34,9 @@ T. Given-Wilson, *A combinatory account of internal structure*, J. Symbolic Logi
   (iterTree f (treeSize M) x)`).
 
 ## Part 3 — Live Quotation (`quoteTree`), Self-Evaluator (`evalTree`), Self-Quoter, & `{Δ} ↛ SKI`
+Lean 4 re-mechanization of Jay's self-evaluators (`Reflective_Programs.v`) and a closed-`SKI`
+counterpart to Jay's `no_separable_identities_in_SK` / `no_translation_tree_to_sk`
+(`Incompleteness_of_Combinatory_Logic.v`, which works over open terms with `Ref`):
 - **`astTree`** (`astTree_norm`, `astTree_inj`): canonical normal-tree AST encoding of arbitrary
   `TreeTerm`s.
 - **`evalTree`** (`evalTree_spec`): closed `{Δ}` self-evaluator satisfying

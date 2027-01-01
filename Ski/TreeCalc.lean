@@ -3,11 +3,13 @@ import Ski.Conv
 /-!
 # Barry Jay's 1-Combinator Tree Calculus (`Δ`): Normal Forms, Confluence, `SKI` Simulation, & Live Intensional Triage
 
-This module formalizes Barry Jay's single-combinator intensional Tree Calculus (`Δ`, 2021) in
-Lean 4, all strictly constructive (`{propext}` / zero axioms, zero `Classical.choice`, zero
-`native_decide`). See also Barry Jay's Coq formalizations of Tree Calculus
-(`https://github.com/Barry-Jay/Tree-calculus`) and SF-calculus (`https://github.com/Barry-Jay/SF`),
-as well as B. Jay, *Reflective Programs in Tree Calculus* (Springer, 2021):
+This module is a Lean 4 re-mechanization of Barry Jay's single-combinator intensional Tree
+Calculus (`Δ`) in our axiom-minimal closed-term setting (`{propext}` / zero axioms, zero
+`Classical.choice`, zero `native_decide`), corresponding to Jay's Coq formalization in
+`https://github.com/barry-jay-personal/tree-calculus` (`Rewriting_partI.v`,
+`Rewriting_theorems.v`, `Intensional_Programs.v`) accompanying B. Jay, *Reflective Programs in
+Tree Calculus* (2020–2021), as well as `https://github.com/Barry-Jay/Tree-calculus` (2019) and
+`https://github.com/Barry-Jay/SF` (2015):
 
 ## Part 1 — Tree Calculus (`TreeTerm`, `TreeNorm`, `TreeStep`, `TreeSteps`) & Exact Normal Forms
 - `TreeTerm`: single primitive atom `node` (`Δ`) and binary application `app` (infix `▲`).
