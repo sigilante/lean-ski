@@ -5,7 +5,9 @@ import Ski.Conv
 
 This module formalizes Barry Jay's single-combinator intensional Tree Calculus (`Δ`, 2021) in
 Lean 4, all strictly constructive (`{propext}` / zero axioms, zero `Classical.choice`, zero
-`native_decide`):
+`native_decide`). See also Barry Jay's Coq formalizations of Tree Calculus
+(`https://github.com/Barry-Jay/Tree-calculus`) and SF-calculus (`https://github.com/Barry-Jay/SF`),
+as well as B. Jay, *Reflective Programs in Tree Calculus* (Springer, 2021):
 
 ## Part 1 — Tree Calculus (`TreeTerm`, `TreeNorm`, `TreeStep`, `TreeSteps`) & Exact Normal Forms
 - `TreeTerm`: single primitive atom `node` (`Δ`) and binary application `app` (infix `▲`).

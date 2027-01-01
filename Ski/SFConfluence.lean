@@ -7,7 +7,8 @@ Extending `Ski/SFReify.lean` (`SFTerm`, `SFAtom`, `SFCompound`, `SFNorm`, `SFSte
 this module proves full Church–Rosser confluence for Jay's 2-combinator `{S, F}` calculus by
 Takahashi's parallel reduction (`SFPar`) and complete development (`sfdev`), and lifts `SFReify`'s
 directed results to full equational convertibility `SFConv` — all strictly constructive
-(`{propext}` / zero axioms, zero `Classical.choice`, zero `native_decide`):
+(`{propext}` / zero axioms, zero `Classical.choice`, zero `native_decide`).
+See also Barry Jay's Coq formalization of SF-calculus (`https://github.com/Barry-Jay/SF`):
 
 ## Part 1 — Parallel Reduction (`SFPar`), Complete Development (`sfdev`), & Church–Rosser
 - `SFPar`: simultaneous contraction of any subset of `S`, `F_atom`, and `F_comp` redexes.
