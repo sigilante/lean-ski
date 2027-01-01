@@ -742,6 +742,7 @@ import Ski.TreeAtlas2
 import Ski.SFTreeThresholds
 import Ski.SFAtlas7
 import Ski.SFExactPhase
+import Ski.TreeComputability
 
 /-!
 # The audit manifest — build-enforced
@@ -27467,3 +27468,62 @@ open Ski.Audit
 
 /-- info: 'SFExactPhase.sfExactPhase_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SFExactPhase.sfExactPhase_summary
+
+-- Ski.TreeComputability: Constructive Rice's Theorem, halting/SN/conv undecidability, no total quoter, & intensional hierarchy for {Δ} and {S, F}
+#audit_clean
+  TreeComputability.tree_diagonal_fp
+  TreeComputability.treeDiagFlip
+  TreeComputability.treeDiagFlip_steps
+  TreeComputability.tree_rice_theorem
+  TreeComputability.treeWN_conv_invariant
+  TreeComputability.tree_wn_undecidable
+  TreeComputability.tree_sn_undecidable
+  TreeComputability.tree_conv_undecidable
+  TreeComputability.tree_binary_conv_undecidable
+  TreeComputability.tree_no_quote_all_conv
+  TreeComputability.sf_diagonal_fp
+  TreeComputability.sfDiagFlip
+  TreeComputability.sfDiagFlip_steps
+  TreeComputability.sf_rice_theorem
+  TreeComputability.sfWN_conv_invariant
+  TreeComputability.sf_wn_undecidable
+  TreeComputability.sf_sn_undecidable
+  TreeComputability.sf_conv_undecidable
+  TreeComputability.sf_binary_conv_undecidable
+  TreeComputability.sf_no_quote_all_conv
+  TreeComputability.tree_intensional_vs_extensional
+  TreeComputability.sf_intensional_vs_extensional
+  TreeComputability.intensional_hierarchy_summary
+
+/-- info: 'TreeComputability.tree_rice_theorem' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeComputability.tree_rice_theorem
+
+/-- info: 'TreeComputability.tree_wn_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeComputability.tree_wn_undecidable
+
+/-- info: 'TreeComputability.tree_sn_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeComputability.tree_sn_undecidable
+
+/-- info: 'TreeComputability.tree_conv_undecidable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeComputability.tree_conv_undecidable
+
+/-- info: 'TreeComputability.tree_no_quote_all_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeComputability.tree_no_quote_all_conv
+
+/-- info: 'TreeComputability.sf_rice_theorem' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeComputability.sf_rice_theorem
+
+/-- info: 'TreeComputability.sf_wn_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeComputability.sf_wn_undecidable
+
+/-- info: 'TreeComputability.sf_sn_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeComputability.sf_sn_undecidable
+
+/-- info: 'TreeComputability.sf_conv_undecidable' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeComputability.sf_conv_undecidable
+
+/-- info: 'TreeComputability.sf_no_quote_all_conv' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeComputability.sf_no_quote_all_conv
+
+/-- info: 'TreeComputability.intensional_hierarchy_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeComputability.intensional_hierarchy_summary
