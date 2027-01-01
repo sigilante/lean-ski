@@ -734,6 +734,7 @@ import Ski.SI7InfIndex
 import Ski.SFBasis
 import Ski.A6Wall3
 import Ski.SFNonEmbed
+import Ski.TreeCalc
 
 /-!
 # The audit manifest — build-enforced
@@ -26376,3 +26377,129 @@ open Ski.Audit
 
 /-- info: 'SFNonEmbed.sfNonEmbed_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SFNonEmbed.sfNonEmbed_summary
+
+/-! ## TreeCalc: Barry Jay's 1-Combinator Tree Calculus (`Δ`) — Confluence, `SKI` Simulation, & Live Triage -/
+
+#audit_clean
+  TreeCalc.TreeTerm
+  TreeCalc.TreeNorm
+  TreeCalc.TreeStep
+  TreeCalc.TreeSteps
+  TreeCalc.TreeSteps.single
+  TreeCalc.TreeSteps.trans
+  TreeCalc.TreeSteps.appL
+  TreeCalc.TreeSteps.appR
+  TreeCalc.TreeSteps.app
+  TreeCalc.treeNorm_normal
+  TreeCalc.treeNorm_of_normal
+  TreeCalc.treeNorm_iff_normal
+  TreeCalc.TreePar
+  TreeCalc.TreePar.refl
+  TreeCalc.treePar_of_step
+  TreeCalc.treeSteps_of_par
+  TreeCalc.treedev
+  TreeCalc.treePar_dev
+  TreeCalc.treePar_diamond
+  TreeCalc.TreePars
+  TreeCalc.TreePars.trans
+  TreeCalc.treePars_strip
+  TreeCalc.treePars_confluent
+  TreeCalc.treePars_of_steps
+  TreeCalc.treeSteps_of_pars
+  TreeCalc.treeSteps_confluent
+  TreeCalc.TreeConv
+  TreeCalc.TreeConv.trans
+  TreeCalc.TreeConv.symm
+  TreeCalc.treeConv_of_steps
+  TreeCalc.TreeConv.appL
+  TreeCalc.TreeConv.appR
+  TreeCalc.TreeConv.app
+  TreeCalc.treeConv_iff_join
+  TreeCalc.treeNorm_steps_eq
+  TreeCalc.treeConv_normal_eq
+  TreeCalc.treeConv_to_normal
+  TreeCalc.K_t
+  TreeCalc.I_t
+  TreeCalc.stemWrap
+  TreeCalc.S_step
+  TreeCalc.S_t
+  TreeCalc.K_t_steps
+  TreeCalc.I_t_steps
+  TreeCalc.stemWrap_steps
+  TreeCalc.S_step_steps
+  TreeCalc.S_t_steps
+  TreeCalc.B_t
+  TreeCalc.C_t
+  TreeCalc.W_t
+  TreeCalc.M_t
+  TreeCalc.thetaA_t
+  TreeCalc.Theta_t
+  TreeCalc.B_t_steps
+  TreeCalc.C_t_steps
+  TreeCalc.W_t_steps
+  TreeCalc.M_t_steps
+  TreeCalc.Theta_t_steps
+  TreeCalc.trSKI_tree
+  TreeCalc.trSKI_tree_wstep
+  TreeCalc.trSKI_tree_wsteps
+  TreeCalc.trSKI_tree_conv
+  TreeCalc.trueT
+  TreeCalc.falseT
+  TreeCalc.trueT_steps
+  TreeCalc.falseT_steps
+  TreeCalc.trueT_norm
+  TreeCalc.falseT_norm
+  TreeCalc.trueT_ne_falseT
+  TreeCalc.not_treeConv_true_false
+  TreeCalc.tagStem
+  TreeCalc.tagStem_steps
+  TreeCalc.isStemTree
+  TreeCalc.isStemTree_apply
+  TreeCalc.isStemTree_leaf
+  TreeCalc.isStemTree_stem
+  TreeCalc.isStemTree_fork
+  TreeCalc.unStem
+  TreeCalc.unStem_steps
+  TreeCalc.unStem_stem
+  TreeCalc.triageHead
+  TreeCalc.triageTree
+  TreeCalc.triageHead_steps
+  TreeCalc.triageTree_steps
+  TreeCalc.triageTree_leaf
+  TreeCalc.triageTree_stem
+  TreeCalc.triageTree_fork
+  TreeCalc.SKS_t
+  TreeCalc.SKK_t
+  TreeCalc.SKS_t_ext
+  TreeCalc.SKK_t_ext
+  TreeCalc.SKS_SKK_ext_conv
+  TreeCalc.S_t_two_args
+  TreeCalc.getForkL
+  TreeCalc.getStem
+  TreeCalc.discSKS_tree
+  TreeCalc.getForkL_fork
+  TreeCalc.getStem_stem
+  TreeCalc.discSKS_tree_sep
+  TreeCalc.not_treeConv_SKS_SKK
+  TreeCalc.treeCalc_summary
+
+/-- info: 'TreeCalc.treeNorm_iff_normal' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeCalc.treeNorm_iff_normal
+
+/-- info: 'TreeCalc.treeSteps_confluent' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeCalc.treeSteps_confluent
+
+/-- info: 'TreeCalc.treeConv_normal_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeCalc.treeConv_normal_eq
+
+/-- info: 'TreeCalc.trSKI_tree_conv' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeCalc.trSKI_tree_conv
+
+/-- info: 'TreeCalc.triageTree_stem' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeCalc.triageTree_stem
+
+/-- info: 'TreeCalc.not_treeConv_SKS_SKK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeCalc.not_treeConv_SKS_SKK
+
+/-- info: 'TreeCalc.treeCalc_summary' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeCalc.treeCalc_summary
