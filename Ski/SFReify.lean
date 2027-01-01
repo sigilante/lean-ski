@@ -27,15 +27,16 @@ constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `nativ
     satisfies `discSKS ⋆ (S ⋆ K_sf ⋆ S) →* trueSF` and `discSKS ⋆ (S ⋆ K_sf ⋆ K_sf) →* falseSF`
     (`discSKS_sep`), breaking extensionality!
 
-## Part 3 — Live Structural Equality (`eqSF`) & Live Quotation (`quoteSF`) Breaking `no_quote`
+## Part 3 — Live Structural Equality (`eqSF`) & Live Quotation (`quoteSF`) on Normal Forms
 - **`eqSF`** (`Theta_sf ⋆ eqStep`): closed `{S, F}` term deciding exact syntactic equality on
   ALL normal forms (`eqSF_spec`: for all `SFNorm M`, `SFNorm N`, `eqSF ⋆ M ⋆ N →* trueSF` if
   `M = N`, and `eqSF ⋆ M ⋆ N →* falseSF` if `M ≠ N`).
 - **`astSF`** (`astSF_inj`), **`quoteSF`** (`Theta_sf ⋆ quoteStep`), and **`evalSF`**
   (`Theta_sf ⋆ evalStep`):
-  - **`quoteSF_spec`**: `∀ M, SFNorm M → SFSteps (quoteSF ⋄ M) (astSF M)` — live quotation of
-    arbitrary normal forms, directly breaking `Ski.Quote.no_quote` and
-    `CubeReify.no_quote_SBCI_general`!
+  - **`quoteSF_spec`**: `∀ M, SFNorm M → SFSteps (quoteSF ⋆ M) (astSF M)` — live quotation of
+    arbitrary **normal** forms (contrasting with `Ski.QuoteTwo.no_quote_two_normal`, where SKI
+    cannot quote even the two normal forms `S K S` and `S K K`; over *all* closed terms, no
+    quoter exists in `{S, F}` either by confluence, `Ski.QuoteTwo.sf_no_quote_all`).
   - **`evalSF_spec`**: `∀ M, SFSteps (evalSF ⋆ astSF M) M` (for ALL `M : SFTerm`!).
   - **`evalSF_quoteSF_roundtrip`**: `∀ M, SFNorm M → SFSteps (evalSF ⋆ (quoteSF ⋆ M)) M`.
 -/
