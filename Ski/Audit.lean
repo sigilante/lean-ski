@@ -732,6 +732,7 @@ import Ski.SFConfluence
 import Ski.QuoteTwo
 import Ski.SI7InfIndex
 import Ski.SFBasis
+import Ski.A6Wall3
 
 /-!
 # The audit manifest — build-enforced
@@ -26287,3 +26288,43 @@ open Ski.Audit
 
 /-- info: 'SFBasis.sfBasis_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SFBasis.sfBasis_summary
+
+/-! ## A6Wall3: Infinite-Tooth Spectra, Minimum-Size Move-B Obstructions, & Wall 1/2 Normalizing Sweeps -/
+
+#audit_clean
+  A6Wall3.beta_36_left
+  A6Wall3.rest1_tooth1_of_bot_app
+  A6Wall3.diag_inf_teeth
+  A6Wall3.block16_unfold
+  A6Wall3.block16_inf_teeth
+  A6Wall3.block24_unfold
+  A6Wall3.block24_inf_teeth
+  A6Wall3.diag_min_no_0step
+  A6Wall3.block16_min_no_0step
+  A6Wall3.block16_shift_min_no_1step
+  A6Wall3.block24_min_no_0step
+  A6Wall3.block24_shift_min_1step_forces_nonlit
+  A6Wall3.norm_of_fold24
+  A6Wall3.no_fp_block30_2_20_24
+  A6Wall3.no_fp_block30_2_10_06
+  A6Wall3.no_fp_block30_2_5
+  A6Wall3.no_fp_block12_y20_24
+  A6Wall3.a6Wall3_summary
+
+/-- info: 'A6Wall3.diag_inf_teeth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall3.diag_inf_teeth
+
+/-- info: 'A6Wall3.block16_inf_teeth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall3.block16_inf_teeth
+
+/-- info: 'A6Wall3.block24_inf_teeth' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall3.block24_inf_teeth
+
+/-- info: 'A6Wall3.block16_shift_min_no_1step' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall3.block16_shift_min_no_1step
+
+/-- info: 'A6Wall3.block24_shift_min_1step_forces_nonlit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall3.block24_shift_min_1step_forces_nonlit
+
+/-- info: 'A6Wall3.a6Wall3_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms A6Wall3.a6Wall3_summary
