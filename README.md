@@ -26,10 +26,10 @@ simulation of `S`, `K`, `I`, and triage. The definitions and almost all of the t
 *Reflective Programs in Tree Calculus* (2021) and its
 [Coq proofs](https://github.com/barry-jay-personal/tree-calculus).
 
-**[`docs/tree-calculus-correspondence.md`](docs/tree-calculus-correspondence.md)** maps every theorem of
+**[`docs/tree-calculus-correspondence.md`](docs/tree-calculus-correspondence.md)** maps the results of
 the module to his book (by page and theorem number) and to his Coq (by file and name). A star (★) there
 marks the few items we did not find in those sources: a complete-development proof of the diamond
-property, two statements about conversion, the duplicator as a tree, the triage laws for a closed
+property, two statements about conversion, the triage laws for a closed
 combinator, and an explicit separator of `S K S` and `S K K`, which answers an exercise of his
 Chapter 8. It also lists what his development has and this module does not.
 
