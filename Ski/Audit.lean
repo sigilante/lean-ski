@@ -738,6 +738,7 @@ import Ski.TreeCalc
 import Ski.TreeIntensional
 import Ski.TreeDynamics
 import Ski.TreeAtlas
+import Ski.TreeAtlas2
 
 /-!
 # The audit manifest — build-enforced
@@ -27014,3 +27015,136 @@ open Ski.Audit
 
 /-- info: 'TreeAtlas.treeAtlas_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeAtlas.treeAtlas_summary
+
+-- Ski.TreeAtlas2: Size-11 non-normalizing Word Problem, pure cycle Ω_Δ, minimal identity (size 5), & exact StepSF threshold (12)
+#audit_clean
+  TreeAtlas2.treePar_preserves_spineLen_le_two
+  TreeAtlas2.treePars_preserves_spineLen_le_two
+  TreeAtlas2.treedev_head_cycle_all_ge3
+  TreeAtlas2.treedev_head_cycle_steps_ge3
+  TreeAtlas2.steps_app_of_ge3_norm
+  TreeAtlas2.treedev_head_cycle_not_conv
+  TreeAtlas2.treeSteps_treedevN
+  TreeAtlas2.isTreeNormB
+  TreeAtlas2.isTreeNormB_sound
+  TreeAtlas2.appList_snoc
+  TreeAtlas2.argsA
+  TreeAtlas2.lastA
+  TreeAtlas2.prefA
+  TreeAtlas2.argsB
+  TreeAtlas2.lastB
+  TreeAtlas2.prefB
+  TreeAtlas2.argsC
+  TreeAtlas2.lastC
+  TreeAtlas2.prefC
+  TreeAtlas2.argsA_eq
+  TreeAtlas2.argsB_eq
+  TreeAtlas2.argsC_eq
+  TreeAtlas2.lastA_normB
+  TreeAtlas2.lastB_normB
+  TreeAtlas2.lastC_normB
+  TreeAtlas2.lastA_ne_lastB
+  TreeAtlas2.lastA_ne_lastC
+  TreeAtlas2.lastB_ne_lastC
+  TreeAtlas2.omega11_a_to_last
+  TreeAtlas2.omega11_b_to_last
+  TreeAtlas2.omega11_c_to_last
+  TreeAtlas2.not_treeConv_omega11_ab
+  TreeAtlas2.not_treeConv_omega11_ac
+  TreeAtlas2.not_treeConv_omega11_bc
+  TreeAtlas2.treeConv_omega11_dc
+  TreeAtlas2.tree_sz11_div_exact_three_classes
+  TreeAtlas2.M_cycle
+  TreeAtlas2.omega24
+  TreeAtlas2.omega24_size
+  TreeAtlas2.omega24_pure_cycle
+  TreeAtlas2.omega24_not_SN
+  TreeAtlas2.omega24_treedev3
+  TreeAtlas2.omega24_treedev_mul3
+  TreeAtlas2.omega24_not_norm
+  TreeAtlas2.omega24_not_WN
+  TreeAtlas2.evalLo?
+  TreeAtlas2.evalLo?_sound
+  TreeAtlas2.failsIdB
+  TreeAtlas2.failsIdB_sound
+  TreeAtlas2.sz1_failsId
+  TreeAtlas2.sz2_failsId
+  TreeAtlas2.sz3_failsId
+  TreeAtlas2.sz4_failsId
+  TreeAtlas2.no_identity_le_4
+  TreeAtlas2.I_t_size
+  TreeAtlas2.min_identity_size_5
+  TreeAtlas2.stepSF_to_treeStep
+  TreeAtlas2.treeSN_to_stepSFSN
+  TreeAtlas2.stepSFSN_to_accPlus
+  TreeAtlas2.stepSFSN_node
+  TreeAtlas2.stepSFSN_stem
+  TreeAtlas2.stepSFSN_fork
+  TreeAtlas2.headDeadSF
+  TreeAtlas2.headDeadSF_spineLen_ge3
+  TreeAtlas2.headDeadSF_app_of_ge3
+  TreeAtlas2.headDeadSF_arg0_of_ge3
+  TreeAtlas2.headDeadSF_preserves_sz
+  TreeAtlas2.headDeadSF_preserves
+  TreeAtlas2.stepSFSN_leaf_dead
+  TreeAtlas2.stepSFSN_app_of_headDeadSF
+  TreeAtlas2.stepSFSN_arg0_of_headDeadSF
+  TreeAtlas2.HeadCtxStepSF
+  TreeAtlas2.headCtx_stepSF_lift
+  TreeAtlas2.headCtx_plug_stepSF
+  TreeAtlas2.headCtx_plug_stepSF_inv
+  TreeAtlas2.stepSFSN_headCtx_stem
+  TreeAtlas2.stepSFSN_headCtx_fork
+  TreeAtlas2.headPerpStepSF?
+  TreeAtlas2.headPerpStepSF?_sound_sz
+  TreeAtlas2.snPerpSF
+  TreeAtlas2.snPerpSF_sound
+  TreeAtlas2.omega11_a_SF_SN_check
+  TreeAtlas2.omega11_b_SF_SN_check
+  TreeAtlas2.omega11_c_SF_SN_check
+  TreeAtlas2.omega11_d_SF_SN_check
+  TreeAtlas2.omega11_a_SF_SN
+  TreeAtlas2.omega11_b_SF_SN
+  TreeAtlas2.omega11_c_SF_SN
+  TreeAtlas2.omega11_d_SF_SN
+  TreeAtlas2.stepSF_le_11_SN
+  TreeAtlas2.sf12
+  TreeAtlas2.sf12_size
+  TreeAtlas2.treedevSF
+  TreeAtlas2.treedevSFN
+  TreeAtlas2.stepsSF_trans
+  TreeAtlas2.stepsSF_appL
+  TreeAtlas2.stepsSF_appR
+  TreeAtlas2.stepsSF_app
+  TreeAtlas2.stepsSF_treedevSF_sz
+  TreeAtlas2.stepsSF_treedevSFN
+  TreeAtlas2.stepSFSN_of_stepsSF
+  TreeAtlas2.stepSFSN_appL
+  TreeAtlas2.containsTerm
+  TreeAtlas2.stepSFSN_of_contains
+  TreeAtlas2.sf12_reaches_s22
+  TreeAtlas2.sf12_not_SF_SN
+  TreeAtlas2.stepSF_divergence_threshold_12
+  TreeAtlas2.omega11_a_div_needs_leaf
+  TreeAtlas2.treeAtlas2_summary
+
+/-- info: 'TreeAtlas2.tree_sz11_div_exact_three_classes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas2.tree_sz11_div_exact_three_classes
+
+/-- info: 'TreeAtlas2.omega24_pure_cycle' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeAtlas2.omega24_pure_cycle
+
+/-- info: 'TreeAtlas2.omega24_not_WN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas2.omega24_not_WN
+
+/-- info: 'TreeAtlas2.min_identity_size_5' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas2.min_identity_size_5
+
+/-- info: 'TreeAtlas2.stepSF_divergence_threshold_12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas2.stepSF_divergence_threshold_12
+
+/-- info: 'TreeAtlas2.omega11_a_div_needs_leaf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas2.omega11_a_div_needs_leaf
+
+/-- info: 'TreeAtlas2.treeAtlas2_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeAtlas2.treeAtlas2_summary
