@@ -731,6 +731,7 @@ import Ski.A6B14Wall3
 import Ski.SFConfluence
 import Ski.QuoteTwo
 import Ski.SI7InfIndex
+import Ski.SFBasis
 
 /-!
 # The audit manifest — build-enforced
@@ -26195,3 +26196,94 @@ open Ski.Audit
 
 /-- info: 'SI7InfIndex.si7_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms SI7InfIndex.si7_summary
+
+/-! ## SFBasis: Unique 2-Leaf Single-Combinator Intensional Basis (`S ⋆ F`) & Live Structural Primitives -/
+
+#audit_clean
+  SFBasis.sfSize
+  SFBasis.sfSize_pos
+  SFBasis.SFGen
+  SFBasis.X2
+  SFBasis.eF2
+  SFBasis.eS2
+  SFBasis.eF2_gen
+  SFBasis.eS2_gen
+  SFBasis.eF2_steps_F
+  SFBasis.eS2_steps_S
+  SFBasis.X2_generates_F
+  SFBasis.X2_generates_S
+  SFBasis.single_combinator_SF_complete_steps
+  SFBasis.single_combinator_SF_complete
+  SFBasis.X3
+  SFBasis.eS3
+  SFBasis.eF3
+  SFBasis.eS3_gen
+  SFBasis.eF3_gen
+  SFBasis.eS3_steps_S
+  SFBasis.eF3_steps_F
+  SFBasis.X3_complete
+  SFBasis.PureS_sf
+  SFBasis.pureS_sf_ne_F
+  SFBasis.pureS_sf_step
+  SFBasis.pureS_sf_steps
+  SFBasis.pureS_sf_gen
+  SFBasis.pureS_sf_not_complete
+  SFBasis.PureF_sf
+  SFBasis.pureF_sf_ne_S
+  SFBasis.pureF_sf_step
+  SFBasis.pureF_sf_steps
+  SFBasis.pureF_sf_gen
+  SFBasis.pureF_sf_not_complete
+  SFBasis.OnlyFS
+  SFBasis.onlyFS_ne_S
+  SFBasis.onlyFS_ne_F
+  SFBasis.onlyFS_ne_S1
+  SFBasis.onlyFS_ne_S2
+  SFBasis.onlyFS_ne_F_comp
+  SFBasis.onlyFS_step
+  SFBasis.onlyFS_steps
+  SFBasis.onlyFS_gen
+  SFBasis.FS_not_complete
+  SFBasis.no_single_atom_SF_complete
+  SFBasis.sf_unique_min_single_basis
+  SFBasis.isCompoundSF
+  SFBasis.isCompoundSF_atom
+  SFBasis.isCompoundSF_comp
+  SFBasis.leftSF
+  SFBasis.rightSF
+  SFBasis.leftSF_spec
+  SFBasis.rightSF_spec
+  SFBasis.iterApp
+  SFBasis.iterApp_add
+  SFBasis.iterApp_sfsteps_arg
+  SFBasis.sizeP1
+  SFBasis.sizeP1_steps
+  SFBasis.sizeP2
+  SFBasis.sizeP2_steps
+  SFBasis.sizeStep
+  SFBasis.sizeStep_steps
+  SFBasis.sizeSF
+  SFBasis.sizeSF_unfold
+  SFBasis.sizeSF_atom
+  SFBasis.sizeSF_comp
+  SFBasis.sizeSF_spec
+  SFBasis.sizeSF_sep_SKS_SKK
+  SFBasis.sfBasis_summary
+
+/-- info: 'SFBasis.single_combinator_SF_complete_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms SFBasis.single_combinator_SF_complete_steps
+
+/-- info: 'SFBasis.sf_unique_min_single_basis' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFBasis.sf_unique_min_single_basis
+
+/-- info: 'SFBasis.leftSF_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms SFBasis.leftSF_spec
+
+/-- info: 'SFBasis.rightSF_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms SFBasis.rightSF_spec
+
+/-- info: 'SFBasis.sizeSF_spec' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SFBasis.sizeSF_spec
+
+/-- info: 'SFBasis.sfBasis_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SFBasis.sfBasis_summary

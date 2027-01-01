@@ -27,15 +27,17 @@ constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `nativ
     satisfies `discSKS ⋆ (S ⋆ K_sf ⋆ S) →* trueSF` and `discSKS ⋆ (S ⋆ K_sf ⋆ K_sf) →* falseSF`
     (`discSKS_sep`), breaking extensionality!
 
-## Part 3 — Live Structural Equality (`eqSF`) & Live Quotation (`quoteSF`) Breaking `no_quote`
+## Part 3 — Live Structural Equality (`eqSF`) & Live Quotation (`quoteSF`) on Normal Forms
 - **`eqSF`** (`Theta_sf ⋆ eqStep`): closed `{S, F}` term deciding exact syntactic equality on
   ALL normal forms (`eqSF_spec`: for all `SFNorm M`, `SFNorm N`, `eqSF ⋆ M ⋆ N →* trueSF` if
   `M = N`, and `eqSF ⋆ M ⋆ N →* falseSF` if `M ≠ N`).
 - **`astSF`** (`astSF_inj`), **`quoteSF`** (`Theta_sf ⋆ quoteStep`), and **`evalSF`**
   (`Theta_sf ⋆ evalStep`):
-  - **`quoteSF_spec`**: `∀ M, SFNorm M → SFSteps (quoteSF ⋄ M) (astSF M)` — live quotation of
-    arbitrary normal forms, directly breaking `Ski.Quote.no_quote` and
-    `CubeReify.no_quote_SBCI_general`!
+  - **`quoteSF_spec`**: `∀ M, SFNorm M → SFSteps (quoteSF ⋆ M) (astSF M)` — live quotation of
+    arbitrary **normal** forms into `astSF` (contrasting with root-level `no_quote_two_normal`
+    in module `Ski.QuoteTwo` for `quoteT`, where SKI cannot quote even the two normal forms
+    `S K S` and `S K K`; over *all* closed terms, no quoter into `astSF` exists in `{S, F}`
+    either by confluence, root-level `sf_no_quote_all` in `Ski.QuoteTwo`).
   - **`evalSF_spec`**: `∀ M, SFSteps (evalSF ⋆ astSF M) M` (for ALL `M : SFTerm`!).
   - **`evalSF_quoteSF_roundtrip`**: `∀ M, SFNorm M → SFSteps (evalSF ⋆ (quoteSF ⋆ M)) M`.
 -/
@@ -702,7 +704,7 @@ theorem quoteStep_steps (rec M : SFTerm) :
     .single (.S .F quoteAtom M)
   exact ((SFSteps.appL M h1).trans h2).trans (SFSteps.appL (quoteComp ⋆ rec) h3)
 
-/-- **Live Quotation Theorem (`quoteSF_spec`) — Breaking `Ski.Quote.no_quote` & `CubeReify.no_quote_SBCI`**:
+/-- **Live Quotation Theorem (`quoteSF_spec`)**:
 for EVERY normal form `M` of Jay's `{S, F}` calculus (`SFNorm M`), `quoteSF ⋆ M →* astSF M`! -/
 theorem quoteSF_spec : ∀ {M : SFTerm}, SFNorm M → SFSteps (quoteSF ⋆ M) (astSF M) := by
   intro M hM
@@ -780,7 +782,7 @@ theorem sfReify_summary :
      SFSteps (discSKS ⋆ SKS_sf) trueSF ∧ SFSteps (discSKS ⋆ SKK_sf) falseSF) ∧
     -- 4. Live structural equality on ALL `{S, F}` normal forms
     (∀ M, SFNorm M → ∀ N, SFNorm N → SFSteps (eqSF ⋆ M ⋆ N) (if M = N then trueSF else falseSF)) ∧
-    -- 5. Live quotation & metacircular round-trip breaking `no_quote`
+    -- 5. Live quotation & metacircular round-trip on ALL `{S, F}` normal forms
     ((∀ M N, astSF M = astSF N → M = N) ∧
      (∀ M, SFNorm M → SFSteps (quoteSF ⋆ M) (astSF M)) ∧
      (∀ M, SFSteps (evalSF ⋆ astSF M) M) ∧
