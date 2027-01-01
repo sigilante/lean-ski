@@ -736,6 +736,7 @@ import Ski.A6Wall3
 import Ski.SFNonEmbed
 import Ski.TreeCalc
 import Ski.TreeIntensional
+import Ski.TreeDynamics
 
 /-!
 # The audit manifest — build-enforced
@@ -26693,3 +26694,179 @@ open Ski.Audit
 
 /-- info: 'TreeIntensional.treeIntensional_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeIntensional.treeIntensional_summary
+
+-- Ski.TreeDynamics: Minimal divergence threshold (N₀ = 11) & 3-rule subcalculus phase diagram ({leaf, stem, fork})
+#audit_clean
+  TreeDynamics.TreeWN
+  TreeDynamics.TreeSN
+  TreeDynamics.spineLen
+  TreeDynamics.appList
+  TreeDynamics.appList_append
+  TreeDynamics.spineLen_appList
+  TreeDynamics.treeNorm_spineLen_le_two
+  TreeDynamics.treePar_normal_eq
+  TreeDynamics.treePars_normal_eq
+  TreeDynamics.treedevN
+  TreeDynamics.treedevN_add
+  TreeDynamics.treePars_to_treedevN
+  TreeDynamics.treedevN_complete_norm
+  TreeDynamics.treedev_app_of_spineLen_ge3
+  TreeDynamics.treedev_appList_of_spineLen_ge3
+  TreeDynamics.treedevN_appList_of_ge3
+  TreeDynamics.treedev_head_cycle_not_WN
+  TreeDynamics.rootStep?
+  TreeDynamics.rootStep?_sound
+  TreeDynamics.loStep?
+  TreeDynamics.loStep?_sound
+  TreeDynamics.loStep?_none_norm
+  TreeDynamics.treeSN_imp_WN
+  TreeDynamics.wnFuel
+  TreeDynamics.wnFuel_sound
+  TreeDynamics.enumTreesTable
+  TreeDynamics.enumTrees
+  TreeDynamics.enumTreesTable_length
+  TreeDynamics.enumTreesTable_getD_lt
+  TreeDynamics.enumTrees_succ_succ
+  TreeDynamics.treeSize_pos
+  TreeDynamics.mem_enumTrees
+  TreeDynamics.allPairs
+  TreeDynamics.allPairs_sound
+  TreeDynamics.all_wn_of_enum
+  TreeDynamics.tree_sz1_WN
+  TreeDynamics.tree_sz2_WN
+  TreeDynamics.tree_sz3_WN
+  TreeDynamics.tree_sz4_WN
+  TreeDynamics.tree_sz5_WN
+  TreeDynamics.tree_sz6_WN
+  TreeDynamics.tree_sz7_WN
+  TreeDynamics.tree_sz8_WN
+  TreeDynamics.tree_sz9_WN
+  TreeDynamics.tree_sz10_1_9_WN
+  TreeDynamics.tree_sz10_2_8_WN
+  TreeDynamics.tree_sz10_3_7_WN
+  TreeDynamics.tree_sz10_4_6_WN
+  TreeDynamics.tree_sz10_5_5_WN
+  TreeDynamics.tree_sz10_6_4_WN
+  TreeDynamics.tree_sz10_7_3_WN
+  TreeDynamics.tree_sz10_8_2_WN
+  TreeDynamics.tree_sz10_9_1_WN
+  TreeDynamics.tree_sz10_all_WN
+  TreeDynamics.tree_le_10_WN
+  TreeDynamics.allSteps
+  TreeDynamics.allSteps_complete
+  TreeDynamics.snFuel
+  TreeDynamics.snFuel_sound
+  TreeDynamics.all_sn_of_enum
+  TreeDynamics.tree_sz1_SN
+  TreeDynamics.tree_sz2_SN
+  TreeDynamics.tree_sz3_SN
+  TreeDynamics.tree_sz4_SN
+  TreeDynamics.tree_sz5_SN
+  TreeDynamics.tree_sz6_SN
+  TreeDynamics.tree_sz7_SN
+  TreeDynamics.tree_sz8_SN
+  TreeDynamics.tree_sz9_SN
+  TreeDynamics.tree_le_9_SN
+  TreeDynamics.splitSpineAux
+  TreeDynamics.splitSpine
+  TreeDynamics.allSpineGe3
+  TreeDynamics.allSpineGe3_sound
+  TreeDynamics.omega11_a
+  TreeDynamics.omega11_b
+  TreeDynamics.omega11_a_size
+  TreeDynamics.omega11_b_size
+  TreeDynamics.headA
+  TreeDynamics.initArgsA
+  TreeDynamics.extraA
+  TreeDynamics.omega11_a_init_eq
+  TreeDynamics.omega11_a_cycle_eq
+  TreeDynamics.omega11_a_cycle_ge3
+  TreeDynamics.omega11_a_not_WN
+  TreeDynamics.omega11_a_not_SN
+  TreeDynamics.tree_divergence_threshold_11
+  TreeDynamics.StepLF
+  TreeDynamics.stepLF_size_lt
+  TreeDynamics.stepLF_SN
+  TreeDynamics.StepLS
+  TreeDynamics.StepsLS
+  TreeDynamics.StepsLS.single
+  TreeDynamics.StepsLS.trans
+  TreeDynamics.StepsLS.appL
+  TreeDynamics.StepsLS.appR
+  TreeDynamics.StepsLS.app
+  TreeDynamics.K_t_stepsLS
+  TreeDynamics.I_t_stepsLS
+  TreeDynamics.stemWrap_stepsLS
+  TreeDynamics.S_step_stepsLS
+  TreeDynamics.S_t_two_args_stepsLS
+  TreeDynamics.S_t_stepsLS
+  TreeDynamics.B_t_stepsLS
+  TreeDynamics.M_t_stepsLS
+  TreeDynamics.Theta_t_stepsLS
+  TreeDynamics.trSKI_tree_stepLS
+  TreeDynamics.trSKI_tree_stepsLS
+  TreeDynamics.SKS_nf
+  TreeDynamics.SKK_nf
+  TreeDynamics.SKS_t_to_nf_LS
+  TreeDynamics.SKK_t_to_nf_LS
+  TreeDynamics.LSExtEq
+  TreeDynamics.LSExtEq.symm
+  TreeDynamics.LSExtEq_node_left
+  TreeDynamics.LSExtEq_stem_left
+  TreeDynamics.stepLS_to_treeStep
+  TreeDynamics.stepsLS_normal_eq
+  TreeDynamics.SKS_nf_norm
+  TreeDynamics.SKK_nf_norm
+  TreeDynamics.SKS_nf_normal_LS
+  TreeDynamics.SKK_nf_normal_LS
+  TreeDynamics.LSExtEq_sim_step
+  TreeDynamics.LSExtEq_sim_steps
+  TreeDynamics.ParLS
+  TreeDynamics.ParLS.refl
+  TreeDynamics.parLS_of_stepLS
+  TreeDynamics.stepsLS_of_parLS
+  TreeDynamics.devLS
+  TreeDynamics.parLS_dev
+  TreeDynamics.ParsLS
+  TreeDynamics.ParsLS.trans
+  TreeDynamics.parsLS_of_stepsLS
+  TreeDynamics.stepsLS_of_parsLS
+  TreeDynamics.parLS_strip
+  TreeDynamics.stepsLS_confluent
+  TreeDynamics.LSExtEq_trueT_left
+  TreeDynamics.no_disc_SKS_SKK_in_LS
+  TreeDynamics.StepSF
+  TreeDynamics.StepsSF
+  TreeDynamics.isAppTree
+  TreeDynamics.stepSF_preserves_isApp
+  TreeDynamics.stepsSF_preserves_isApp
+  TreeDynamics.no_I_in_SF
+  TreeDynamics.no_K_in_SF
+  TreeDynamics.treeDynamics_summary
+
+/-- info: 'TreeDynamics.tree_le_10_WN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeDynamics.tree_le_10_WN
+
+/-- info: 'TreeDynamics.tree_le_9_SN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeDynamics.tree_le_9_SN
+
+/-- info: 'TreeDynamics.omega11_a_not_WN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeDynamics.omega11_a_not_WN
+
+/-- info: 'TreeDynamics.tree_divergence_threshold_11' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeDynamics.tree_divergence_threshold_11
+
+/-- info: 'TreeDynamics.stepLF_SN' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeDynamics.stepLF_SN
+
+/-- info: 'TreeDynamics.trSKI_tree_stepsLS' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeDynamics.trSKI_tree_stepsLS
+
+/-- info: 'TreeDynamics.no_disc_SKS_SKK_in_LS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms TreeDynamics.no_disc_SKS_SKK_in_LS
+
+/-- info: 'TreeDynamics.no_I_in_SF' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeDynamics.no_I_in_SF
+
+/-- info: 'TreeDynamics.treeDynamics_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeDynamics.treeDynamics_summary
