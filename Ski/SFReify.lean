@@ -4,7 +4,10 @@
 This module formalizes Barry Jay's 2-combinator intensional calculus `{S, F}` (`SFTerm`, `SFStep`,
 `SFSteps`) and proves the sharp intensional collapse contrasting with the extensional 3-axis
 non-erasing cube (`Ski/WeakBases.lean`, `Ski/CubeReify.lean`, `Ski/Quote.lean`), all strictly
-constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`):
+constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`).
+See also Barry Jay's Coq formalization of SF-calculus (`https://github.com/Barry-Jay/SF`) and
+B. Jay & T. Given-Wilson, *A combinatory account of internal structure*, J. Symbolic Logic 76(3)
+(2011), 807–826:
 
 ## Part 1 — Jay's `{S, F}` Calculus & Exact Characterization of Normal Forms
 - `SFTerm` (`S`, `F`, `app`), `SFAtom` (`S` or `F`), `SFCompound u v` (the four factorable

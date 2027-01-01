@@ -5,7 +5,8 @@ import Ski.SFConfluence
 
 Extending `Ski/SFReify.lean` and `Ski/SFConfluence.lean`, this module establishes two sharp
 intensional theorems for Barry Jay's `{S, F}` calculus, all strictly constructive
-(`{propext}` / `{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`):
+(`{propext}` / `{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`).
+See also Barry Jay's Coq formalization of SF-calculus (`https://github.com/Barry-Jay/SF`):
 
 ## Part 1 — Unique Minimal Single-Combinator Intensional Basis (`X2 := S ⋆ F`, Size 2!)
 - `SFGen X t`: applicative closure of a single combinator `X : SFTerm`.

@@ -8,7 +8,8 @@ import Ski.Conv
 Connecting `Ski/Basic.lean` (`SKI`), `Ski/QuoteTwo.lean` (`no_quote_pair_of_separated`),
 `Ski/SFReify.lean`, `Ski/SFConfluence.lean`, and `Ski/SFBasis.lean`, this module establishes the
 strict asymmetry between extensional `SKI` and Barry Jay's intensional `{S, F}` calculus, all
-strictly constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`):
+strictly constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`).
+See also Barry Jay's Coq formalization of SF-calculus (`https://github.com/Barry-Jay/SF`):
 
 ## Part 1 — Sound Simulation `SKI → {S, F}` (`trSKI`)
 - `trSKI : Term → SFTerm` (`S ↦ .S`, `K ↦ K_sf`, `I ↦ I_sf`, `a ⬝ b ↦ trSKI a ⋆ trSKI b`).
