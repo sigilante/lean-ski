@@ -27907,6 +27907,9 @@ open Ski.Audit
   TreeMinSizes2.omega19
   TreeMinSizes2.omega19_size
   TreeMinSizes2.omega19_cycle_steps
+  TreeMinSizes2.omega19Orbit
+  TreeMinSizes2.omega19Orbit_closed
+  TreeMinSizes2.omega19_not_WN
   TreeMinSizes2.no_pure_cycle_le_10
   TreeMinSizes2.encSF
   TreeMinSizes2.encSF_app_ge2

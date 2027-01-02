@@ -2,53 +2,61 @@ import Ski.TreeMinSizes
 import Ski.TreeRepresentability
 
 /-!
-# Exact Minimal Mockingbird (`M`, 12 Nodes), 10-Node `B/C/S` Lower Bounds, 19-Node Pure Cycle (`Ω_Δ`), & Classical μ-Recursive Undecidability in `{S, F}`
+# Least Self-Application Size (`t x ≃ x x`, 12 Nodes), 10-Node `B/C/S` Lower Bounds, 19-Node Pure Cycle (`omega19`), & μ-Recursive Undecidability in `{S, F}`
 
 Building on Barry Jay's Tree Calculus and `{S, F}` Calculus (`Ski/TreeCalc.lean`,
 `Ski/TreeIntensional.lean`, `Ski/TreeDynamics.lean`, `Ski/TreeAtlas.lean`, `Ski/TreeMinSizes.lean`,
 `Ski/IntensionalCodeDiagonal.lean`, and `Ski/TreeRepresentability.lean`; see B. Jay, *Reflective
-Programs in Tree Calculus* (2020–2021), pp. 29, 30, 40, 45, 86, 124, Coq
-`https://github.com/barry-jay-personal/tree-calculus`, `https://github.com/Barry-Jay/Tree-calculus`
-(2019), and `https://github.com/Barry-Jay/SF` (2015)), Kleene (1936), and Barendregt (1984), this
-module establishes three new results — all strictly constructive (`{propext, Quot.sound}` only,
-zero `Classical.choice`, zero `Classical.em`, zero `native_decide`):
+Programs in Tree Calculus* (2020–2021), pp. 27, 29, 30, 37, 40, 44–48, 86, 124–125, Coq
+`https://github.com/barry-jay-personal/tree-calculus` (`Extensional_Programs.v` l. 309–774 for
+μ-recursive representability), `https://github.com/Barry-Jay/Tree-calculus` (2019), and
+`https://github.com/Barry-Jay/SF` (2015)), Kleene (1936), and Barendregt (1984), this module
+establishes three groups of results — all strictly constructive (`{propext, Quot.sound}` / `∅`
+only, zero `Classical.choice`, zero `Classical.em`, zero `native_decide`):
 
 Throughout, `treeSize` counts **nodes** (for `TreeTerm`) and `sfSize` counts **atoms** (for
 `SFTerm`).
 
-## Part 1 — Exact Minimal Node Size of Mockingbird `M` (`12` Nodes, Jay's `ω = d{I} I`)
+## Part 1 — Least Node Size for Self-Application `t x ≃ x x` (`12` Nodes, Jay's `self_apply` / `ω = d{I} I`)
 - **`omega11_{a,b,c,d}_app_not_WN`**: all four 11-node non-normalizing trees (`omega11_a/b/c/d`
   from `TreeDynamics`/`TreeAtlas`) remain non-normalizing when applied to any argument `z`
   (`∀ z, ¬ TreeWN (omega11_x ▲ z)`), via `treedev_app_of_spineLen_ge3` and
   `treedev_head_cycle_not_WN`.
-- **`no_M_le_11`**: NO closed `TreeTerm` of `treeSize t ≤ 11` (evaluated Catalan count: 23,714
+- **`no_M_le_11`**: no closed `TreeTerm` of `treeSize t ≤ 11` (evaluated Catalan count: 23,714
   trees across sizes 1..11) satisfies `∀ x, TreeConv (t ▲ x) (x ▲ x)` — extending
   `TreeMinSizes.no_M_le_9` across all 4,862 size-10 and all 16,796 size-11 trees.
-- **`M_12 := W_min ▲ I_t`** (`Δ ▲ (Δ ▲ I_t) ▲ I_t`, 12 nodes; Barry Jay's `ω = d{I} I`, book
-  p. 86): satisfies `M_12 ▲ x →* x ▲ x` (`M_12_steps`), proving **`min_M_size_12`**:
-  **12 nodes** is the **exact minimal node size** of a closed-term Mockingbird `M` in Tree
-  Calculus (`Δ`).
+- **`M_12 := W_min ▲ I_t`** (`Δ ▲ (Δ ▲ I_t) ▲ I_t`, 12 nodes; Barry Jay's `self_apply` p. 46 /
+  `ω = d{I} I` pp. 44, 86): satisfies `M_12 ▲ x →* x ▲ x` (`M_12_steps`), proving
+  **`min_M_size_12`**: **12 nodes** is the least node size of a closed `TreeTerm` satisfying
+  `t x ≃ x x` (uniqueness at 12 nodes is not proved here).
 
-## Part 2 — 10-Node Lower Bounds for `B`/`C`/`S` & Improved 19-Node Pure Cycle (`omega19`)
-- **`no_B_le_10`**, **`no_C_le_10`**, **`no_S_le_10`**: NO closed `TreeTerm` of `treeSize t ≤ 10`
-  (evaluated count: 6,918 trees across sizes 1..10) satisfies `t x y z ≃ x (y z)`, `x z y`, or
-  `(x z) (y z)` — tightening `TreeMinSizes.no_B/C/S_le_9` from 9 to 10 nodes.
-- **`omega19`** (**19 nodes**) & **`omega19_cycle_steps`**: a 19-node closed `TreeTerm` returning
-  literally to itself in **5 `TreeStep`s** (`TreeStepsPlus omega19 omega19`), strictly improving
-  `TreeAtlas2.omega20_cycle` (20 nodes, 8 steps), alongside **`no_pure_cycle_le_10`**
-  (`∀ t, treeSize t ≤ 10 → ¬ TreeStepsPlus t t`).
+## Part 2 — 10-Node Lower Bounds for `B`/`C`/`S` & 19-Node Non-Normalizing Pure Cycle (`omega19`)
+- **`no_B_le_10`**, **`no_C_le_10`**, **`no_S_le_10`**: lower bounds only — no closed `TreeTerm`
+  of `treeSize t ≤ 10` (evaluated count: 6,918 trees across sizes 1..10) satisfies
+  `t x y z ≃ x (y z)`, `x z y`, or `(x z) (y z)` (tightening `TreeMinSizes.no_B/C/S_le_9` from 9
+  to 10 nodes; smallest known remain 28, 28, 22).
+- **`omega19`** (`sfCoreA ▲ (Δ ▲ (K_t ▲ (K_t ▲ sfCoreA)))`, **19 nodes**): **`omega19_cycle_steps`**
+  proves `TreeStepsPlus omega19 omega19` in 5 `TreeStep`s (`stem`, `stem`, `fork`, `fork`,
+  `kernel`/`leaf`), and **`omega19_not_WN`** proves `¬ TreeWN omega19` (each of the 5 trees in
+  the cycle has a unique 1-step reduct), alongside **`no_pure_cycle_le_10`** (immediate corollary
+  of `TreeAtlas.tree_le_10_SN`).
 
-## Part 3 — Genuine Classical μ-Recursive Undecidability in `{S, F}`
+## Part 3 — μ-Recursive Undecidability in `{S, F}`
 - Lifting `TreeRepresentability.compileMu` into `{S, F}` via the applicative homomorphism
-  `TreeIntensional.trTree_SF` (`compileMuSF f := trTree_SF (compileMu f)`, **`compileMuSF_sound`**),
-  paired with an injective Gödel numbering **`encSF : SFTerm → Nat`** (**`encSF_inj`**) and
-  internal AST-to-Gödel-code encoder **`astToNatSF`** (**`astToNatSF_spec`**):
-  - **`sf_scott_curry_murec`**: no μ-recursive function decides any non-trivial `SFConv`-invariant
-    predicate `P : SFTerm → Prop` on Gödel codes `encSF t`.
-  - **`sf_wn_murec_undecidable`**: no μ-recursive function decides `SFWN` (halting / weak
-    normalization) on Gödel codes `encSF t`.
-  - **`sf_conv_murec_undecidable`**: for every `t₀ : SFTerm`, no μ-recursive function decides
-    `SFConv t t₀` on Gödel codes `encSF t` (constructively without `Classical.em`).
+  `TreeIntensional.trTree_SF` (`compileMuSF f := trTree_SF (compileMu f)`, **`compileMuSF_sound`**
+  — one-directional soundness only: computes every defined value of `f`, converse false as in
+  `TreeRepresentability`; μ-recursive representability in tree calculus is Jay's, book p. 48 &
+  Coq `Extensional_Programs.v` l. 309–774; `scottT n = Δ^n Δ` are Jay's **chains**, book p. 27 &
+  Ex. 6 p. 37, and their lifted `{S, F}` images `scottSF n` are not normal `SFTerm`s), paired
+  with an injective numbering **`encSF : SFTerm → Nat`** (**`encSF_inj`**) and internal
+  AST-to-chain encoder **`astToNatSF`** (**`astToNatSF_spec`**):
+  - **`sf_scott_curry_murec`**: no `MuRec` function decides any non-trivial `SFConv`-invariant
+    predicate `P : SFTerm → Prop` on codes `encSF t` (relative to `MuRec`; Church–Turing relates
+    this to algorithms).
+  - **`sf_wn_murec_undecidable`**: no `MuRec` function decides `SFWN` (having a normal form) on
+    codes `encSF t`.
+  - **`sf_conv_murec_undecidable`**: for every `t₀ : SFTerm`, no `MuRec` function decides
+    `SFConv t t₀` on codes `encSF t`.
 -/
 
 set_option autoImplicit false
@@ -58,7 +66,7 @@ namespace TreeMinSizes2
 open TreeCalc TreeIntensional TreeDynamics TreeAtlas TreeAtlas2 TreeComputability TreeMinSizes
 open SFReify SFConfluence SFTreeThresholds IntensionalCodeDiagonal TreeRepresentability
 
-/-! ## Part 1: Exact Minimal Node Size of Mockingbird `M` (`12` Nodes) -/
+/-! ## Part 1: Least Node Size for Self-Application `t x ≃ x x` (`12` Nodes) -/
 
 section MinMockingbird
 
@@ -293,7 +301,7 @@ theorem no_M_sz11 {t : TreeTerm} (hsz : treeSize t = 11) :
         · exact failsM3B_sound (allPairs_sound sz11_10_1_i_failsM (mem_enumTrees 9 f1 hs) (mem_enumTrees 1 f2 (by omega)))
 
 /-- No closed `TreeTerm` of `treeSize t ≤ 11` (evaluated count: 23,714 trees across sizes 1..11)
-is a Mockingbird `M` (`∀ x, TreeConv (t ▲ x) (x ▲ x)`). -/
+satisfies `∀ x, TreeConv (t ▲ x) (x ▲ x)`. -/
 theorem no_M_le_11 {t : TreeTerm} (hsz : treeSize t ≤ 11) :
     ¬ (∀ x : TreeTerm, TreeConv (t ▲ x) (x ▲ x)) := by
   have hcases : treeSize t ≤ 9 ∨ treeSize t = 10 ∨ treeSize t = 11 := by omega
@@ -302,8 +310,8 @@ theorem no_M_le_11 {t : TreeTerm} (hsz : treeSize t ≤ 11) :
   · exact no_M_sz10 h
   · exact no_M_sz11 h
 
-/-- Barry Jay's 12-node Mockingbird `ω = d{I} I = W_min ▲ I_t` (*Reflective Programs in Tree
-Calculus*, p. 86). -/
+/-- Barry Jay's 12-node self-application combinator `self_apply` (p. 46) / `ω = d{I} I = W_min ▲ I_t`
+(pp. 44, 86; equals `M_cycle` definitionally). -/
 def M_12 : TreeTerm := W_min ▲ I_t
 
 theorem M_12_size : treeSize M_12 = 12 := rfl
@@ -311,10 +319,10 @@ theorem M_12_size : treeSize M_12 = 12 := rfl
 theorem M_12_steps (x : TreeTerm) : TreeSteps (M_12 ▲ x) (x ▲ x) :=
   (W_min_steps I_t x).trans (TreeSteps.appL x (I_t_steps x))
 
-/-- **Exact Minimal Node Size of Mockingbird `M` in Tree Calculus (`min_M_size_12`)**:
+/-- **Least Node Size for Self-Application `t x ≃ x x` in Tree Calculus (`min_M_size_12`)**:
 no closed `TreeTerm` of `treeSize ≤ 11` (evaluated count: 23,714 trees) satisfies
-`∀ x, TreeConv (t ▲ x) (x ▲ x)`, and Barry Jay's 12-node `M_12 = d{I} I` (book p. 86) achieves
-size 12. -/
+`∀ x, TreeConv (t ▲ x) (x ▲ x)`, and Barry Jay's 12-node `M_12 = d{I} I` (pp. 44, 46, 86)
+achieves size 12 (uniqueness at size 12 is not proved here). -/
 theorem min_M_size_12 :
     (∀ t : TreeTerm, treeSize t ≤ 11 → ¬ (∀ x, TreeConv (t ▲ x) (x ▲ x))) ∧
     (treeSize M_12 = 12 ∧ ∀ x, TreeConv (M_12 ▲ x) (x ▲ x)) :=
@@ -508,22 +516,23 @@ theorem no_S_le_10 {t : TreeTerm} (hsz : treeSize t ≤ 10) :
       · exact failsS10_sound (allPairs_sound sz10_8_2_failsS (mem_enumTrees 8 f hf) (mem_enumTrees 2 a (by omega)))
       · exact failsS10_sound (allPairs_sound sz10_9_1_failsS (mem_enumTrees 9 f hf) (mem_enumTrees 1 a (by omega)))
 
-/-! ### Improved 19-Node, 5-Step Pure Self-Reproducing Cycle (`omega19`) -/
+/-! ### 19-Node, 5-Step Non-Normalizing Pure Self-Reproducing Cycle (`omega19`) -/
 
-/-- Head component of `omega19` (7 nodes): `Δ ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))`. -/
+/-- Head component of `omega19` (7 nodes; equals `TreeAtlas.sfCoreA` definitionally):
+`Δ ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))`. -/
 def omega19Head : TreeTerm := Δ ▲ (Δ ▲ (Δ ▲ Δ)) ▲ (Δ ▲ (Δ ▲ Δ))
 
 /-- Argument component of `omega19` (12 nodes): `Δ ▲ (Δ ▲ Δ ▲ (Δ ▲ Δ ▲ omega19Head))`. -/
 def omega19Arg : TreeTerm := Δ ▲ (Δ ▲ Δ ▲ (Δ ▲ Δ ▲ omega19Head))
 
 /-- **19-node pure self-reproducing cycle (`omega19`)** in Tree Calculus (`Δ`):
-strictly smaller (19 nodes, 5 steps) than `TreeAtlas2.omega20_cycle` (20 nodes, 8 steps). -/
+`omega19 = sfCoreA ▲ (Δ ▲ (K_t ▲ (K_t ▲ sfCoreA)))`, returning literally to itself in 5 steps. -/
 def omega19 : TreeTerm := omega19Head ▲ omega19Arg
 
 theorem omega19_size : treeSize omega19 = 19 := rfl
 
 /-- **`omega19_cycle_steps`**: `omega19` reduces literally to `omega19` in 5 `TreeStep`s
-(`stem`, `stem`, `fork`, `fork`, `leaf`). -/
+(`stem`, `stem`, `fork`, `fork`, `kernel`/`leaf`). -/
 theorem omega19_cycle_steps : TreeStepsPlus omega19 omega19 := by
   have s1 : TreeStep omega19
       (((Δ ▲ (Δ ▲ Δ)) ▲ omega19Arg) ▲ ((Δ ▲ Δ) ▲ omega19Arg)) :=
@@ -541,6 +550,62 @@ theorem omega19_cycle_steps : TreeStepsPlus omega19 omega19 := by
     .appL omega19Arg (.leaf omega19Head Δ)
   exact .step s1 (.step s2 (.step s3 (.step s4 (.single s5))))
 
+/-- The 5 trees forming the deterministic cycle of `omega19`. -/
+def omega19Orbit : List TreeTerm :=
+  [ omega19,
+    ((Δ ▲ (Δ ▲ Δ)) ▲ omega19Arg) ▲ ((Δ ▲ Δ) ▲ omega19Arg),
+    (omega19Arg ▲ ((Δ ▲ Δ) ▲ omega19Arg)) ▲ (Δ ▲ ((Δ ▲ Δ) ▲ omega19Arg)),
+    ((Δ ▲ ((Δ ▲ Δ) ▲ omega19Arg)) ▲ Δ) ▲ (Δ ▲ Δ ▲ omega19Head),
+    ((Δ ▲ Δ ▲ omega19Head) ▲ Δ) ▲ omega19Arg ]
+
+theorem omega19Orbit_closed :
+    omega19Orbit.all (fun t => !(allSteps t).isEmpty && (allSteps t).all (fun u => omega19Orbit.contains u)) = true := by
+  decide +kernel
+
+/-- **`omega19_not_WN`**: `omega19` has NO normal form (every 1-step reduct of every tree in
+`omega19Orbit` stays inside `omega19Orbit` and has a further step). -/
+theorem omega19_not_WN : ¬ TreeWN omega19 := by
+  have hstep : ∀ {t u : TreeTerm}, t ∈ omega19Orbit → TreeStep t u → u ∈ omega19Orbit := by
+    intro t u ht htu
+    have hall := List.all_eq_true.mp omega19Orbit_closed t ht
+    rw [Bool.and_eq_true] at hall
+    have hmem := List.all_eq_true.mp hall.2 u (allSteps_complete htu)
+    simpa [List.contains_iff_mem] using hmem
+  have hsteps : ∀ {t u : TreeTerm}, t ∈ omega19Orbit → TreeSteps t u → u ∈ omega19Orbit := by
+    intro t u ht hts
+    induction hts with
+    | refl _ => exact ht
+    | step h1 _ ih => exact ih (hstep ht h1)
+  rintro ⟨M, hM, hMn⟩
+  have hMin : M ∈ omega19Orbit := hsteps (by simp [omega19Orbit]) hM
+  have hall := List.all_eq_true.mp omega19Orbit_closed M hMin
+  rw [Bool.and_eq_true] at hall
+  have hne : (allSteps M).isEmpty = false := by simpa using hall.1
+  have hlo : loStep? M = none := by
+    cases h : loStep? M with
+    | none => rfl
+    | some u => exact False.elim ((treeNorm_iff_normal M).mp hMn u (loStep?_sound h))
+  cases hlist : allSteps M with
+  | nil => rw [hlist] at hne; cases hne
+  | cons u _ =>
+    have hstepM : TreeStep M u := by
+      -- Since `loStep? M = none`, `TreeNorm M`, so `M` has no `TreeStep`; contradict via `allSteps_sound`!
+      have : loStep? M ≠ none := by
+        cases h2 : loStep? M with
+        | none =>
+          have hnorm : TreeNorm M := loStep?_none_norm h2
+          -- Every normal tree has `allSteps M = []`
+          have hnil : allSteps M = [] := by
+            clear hlist hne hMin hall hM hMn hlo h2
+            induction hnorm with
+            | leaf => rfl
+            | stem _ ih => simp [allSteps, rootStep?, ih]
+            | fork _ _ ih1 ih2 => simp [allSteps, rootStep?, ih1, ih2]
+          rw [hnil] at hlist; cases hlist
+        | some _ => simp
+      exact False.elim (this hlo)
+    exact (treeNorm_iff_normal M).mp hMn u hstepM
+
 /-- No closed `TreeTerm` of `treeSize t ≤ 10` (evaluated count: 6,918 trees) has a pure cycle
 `TreeStepsPlus t t` (immediate from `TreeAtlas.tree_le_10_SN`). -/
 theorem no_pure_cycle_le_10 {t : TreeTerm} (hsz : treeSize t ≤ 10) : ¬ TreeStepsPlus t t := by
@@ -554,11 +619,11 @@ theorem no_pure_cycle_le_10 {t : TreeTerm} (hsz : treeSize t ≤ 10) : ¬ TreeSt
 
 end TighterBoundsAndCycle
 
-/-! ## Part 3: Genuine Classical μ-Recursive Undecidability in `{S, F}` -/
+/-! ## Part 3: μ-Recursive Undecidability in `{S, F}` -/
 
 section SFClassicalUndecidability
 
-/-- Canonical injective Gödel numbering `encSF : SFTerm → Nat`:
+/-- Injective numbering `encSF : SFTerm → Nat`:
 `encSF .S = 0`, `encSF .F = 1`, `encSF (f ⋆ a) = 2 ^ encSF f * (2 * encSF a + 1) + 1` (`≥ 2`). -/
 def encSF : SFTerm → Nat
   | .S => 0
@@ -606,17 +671,20 @@ theorem encSF_inj : ∀ {t u : SFTerm}, encSF t = encSF u → t = u := by
       obtain ⟨hf, ha⟩ := pairPow2_inj h'
       rw [ihf hf, iha ha]
 
-/-- Scott numerals lifted into `{S, F}` via `TreeIntensional.trTree_SF`. -/
+/-- Jay's chain numerals (`Δ^n Δ`, book p. 27, Ex. 6 p. 37) lifted into `{S, F}` via
+`TreeIntensional.trTree_SF` (note: these lifted `{S, F}` terms are not normal `SFTerm`s). -/
 def scottSF (n : Nat) : SFTerm := trTree_SF (scottT n)
 
 /-- Fork-encoded argument lists lifted into `{S, F}` via `TreeIntensional.trTree_SF`. -/
 def listSF (xs : List Nat) : SFTerm := trTree_SF (listT (xs.map scottT))
 
-/-- Compile any Kleene μ-recursive function `f : MuRec` into `{S, F}` via `trTree_SF ∘ compileMu`. -/
+/-- Compile any `MuRec` function `f` into `{S, F}` via `trTree_SF ∘ compileMu`. -/
 def compileMuSF (f : MuRec) : SFTerm := trTree_SF (compileMu f)
 
-/-- **Sound Representability of All μ-Recursive Functions in `{S, F}` (`compileMuSF_sound`)**:
-lifted directly from `TreeRepresentability.compileMu_sound` via `TreeIntensional.trTree_SF_steps`. -/
+/-- **One-Directional Soundness of `compileMuSF` (`compileMuSF_sound`)**:
+computes every defined value of `f` (lifted from `TreeRepresentability.compileMu_sound` via
+`TreeIntensional.trTree_SF_steps`; converse is false for non-strict composition / empty `succ`,
+as in `TreeRepresentability`). -/
 theorem compileMuSF_sound {f : MuRec} {xs : List Nat} {v : Nat} (hev : MuEval f xs v) :
     SFSteps (compileMuSF f ⋆ listSF xs) (scottSF v) :=
   trTree_SF_steps (compileMu_sound hev)
@@ -719,10 +787,10 @@ def singletonSF : SFTerm := trTree_SF singletonT
 theorem singletonSF_steps (n : Nat) : SFSteps (singletonSF ⋆ scottSF n) (listSF [n]) :=
   trTree_SF_steps (singletonT_steps (scottT n))
 
-/-- **Genuine Classical Scott–Curry Theorem for `{S, F}` (`sf_scott_curry_murec`)**:
-for any non-trivial `SFConv`-invariant predicate `P : SFTerm → Prop`, NO μ-recursive function
-`f : MuRec` decides `P` on Gödel codes `encSF t` (`{propext, Quot.sound}` only, zero
-`Classical.choice`, zero `Classical.em`). -/
+/-- **Scott–Curry Theorem for `{S, F}` Relative to `MuRec` (`sf_scott_curry_murec`)**:
+for any non-trivial `SFConv`-invariant predicate `P : SFTerm → Prop`, no `MuRec` function
+`f` decides `P` on codes `encSF t` (`{propext, Quot.sound}` only, zero `Classical.choice`,
+zero `Classical.em`). -/
 theorem sf_scott_curry_murec {P : SFTerm → Prop}
     (hinv : ∀ x y : SFTerm, SFConv x y → (P x ↔ P y))
     (hpos : ∃ a : SFTerm, P a) (hneg : ∃ b : SFTerm, ¬ P b) :
@@ -748,16 +816,16 @@ theorem sf_scott_curry_murec {P : SFTerm → Prop}
     have hev := compileMuSF_sound ((hf t).2 hnPt)
     exact sfconv_of_sfsteps ((hD_step t).trans ((SFSteps.appR scottToBoolSF hev).trans scottToBoolSF_zero))
 
-/-- **Genuine Classical Halting / Normalization Undecidability for `{S, F}` (`sf_wn_murec_undecidable`)**:
-no μ-recursive function decides `SFWN` on Gödel codes `encSF t`. -/
+/-- **Normalizability Undecidability for `{S, F}` Relative to `MuRec` (`sf_wn_murec_undecidable`)**:
+no `MuRec` function decides `SFWN` on codes `encSF t`. -/
 theorem sf_wn_murec_undecidable :
     ¬ ∃ f : MuRec, ∀ t : SFTerm,
       (SFWN t → MuEval f [encSF t] 1) ∧ (¬ SFWN t → MuEval f [encSF t] 0) :=
   sf_scott_curry_murec (fun _ _ h => sfWN_conv_invariant h)
     ⟨.S, ⟨.S, .refl .S, .S⟩⟩ ⟨sf7, sf7_not_SFWN⟩
 
-/-- **Genuine Classical Convertibility Undecidability for `{S, F}` (`sf_conv_murec_undecidable`)**:
-for every `t₀ : SFTerm`, no μ-recursive function decides `SFConv t t₀` on Gödel codes `encSF t`. -/
+/-- **Convertibility Undecidability for `{S, F}` Relative to `MuRec` (`sf_conv_murec_undecidable`)**:
+for every `t₀ : SFTerm`, no `MuRec` function decides `SFConv t t₀` on codes `encSF t`. -/
 theorem sf_conv_murec_undecidable (t₀ : SFTerm) :
     ¬ ∃ f : MuRec, ∀ t : SFTerm,
       (SFConv t t₀ → MuEval f [encSF t] 1) ∧ (¬ SFConv t t₀ → MuEval f [encSF t] 0) := by
