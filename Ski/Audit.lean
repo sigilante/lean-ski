@@ -28434,6 +28434,8 @@ open Ski.Audit
   TreeProgramsNumbers.JVProg
   TreeProgramsNumbers.jvRecModel
   TreeProgramsNumbers.jvNormModel
+  TreeProgramsNumbers.jv_rec_single_valued
+  TreeProgramsNumbers.jv_norm_single_valued
   TreeProgramsNumbers.JVSimAt
   TreeProgramsNumbers.JVCompInv
   TreeProgramsNumbers.jvNum
@@ -28442,6 +28444,7 @@ open Ski.Audit
   TreeProgramsNumbers.jv_recoding_numbers
   TreeProgramsNumbers.jv_sim_num
   TreeProgramsNumbers.jv_sim_prog
+  TreeProgramsNumbers.jv_sim_num_zero
   TreeProgramsNumbers.jay_vergara_equivalence_trees
 
 /-- info: 'TreeProgramsNumbers.programs_numbers_equivalence' depends on axioms: [propext, Quot.sound] -/
@@ -28449,6 +28452,9 @@ open Ski.Audit
 
 /-- info: 'TreeProgramsNumbers.jay_vergara_equivalence_trees' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeProgramsNumbers.jay_vergara_equivalence_trees
+
+/-- info: 'TreeProgramsNumbers.jv_sim_num_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.jv_sim_num_zero
 
 /-- info: 'TreeProgramsNumbers.sim_numbers' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeProgramsNumbers.sim_numbers
