@@ -745,6 +745,7 @@ import Ski.SFExactPhase
 import Ski.TreeComputability
 import Ski.TreeMinSizes
 import Ski.IntensionalCodeDiagonal
+import Ski.TreeRepresentability
 
 /-!
 # The audit manifest — build-enforced
@@ -27704,3 +27705,105 @@ open Ski.Audit
 
 /-- info: 'IntensionalCodeDiagonal.sf_no_internal_sn_vs_not_wn_separator' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms IntensionalCodeDiagonal.sf_no_internal_sn_vs_not_wn_separator
+
+-- Representability of all μ-recursive functions in Tree Calculus (Δ) & classical Scott–Curry / halting undecidability
+#audit_clean
+  TreeRepresentability.MuRec
+  TreeRepresentability.MuEval
+  TreeRepresentability.MuEvalList
+  TreeRepresentability.scottT
+  TreeRepresentability.listT
+  TreeRepresentability.natCaseT
+  TreeRepresentability.natCaseT_zero
+  TreeRepresentability.natCaseT_succ
+  TreeRepresentability.forkCaseT
+  TreeRepresentability.forkCaseT_fork
+  TreeRepresentability.headT
+  TreeRepresentability.headT_nil
+  TreeRepresentability.headT_cons
+  TreeRepresentability.tailT
+  TreeRepresentability.tailT_nil
+  TreeRepresentability.tailT_cons
+  TreeRepresentability.projT
+  TreeRepresentability.projT_spec
+  TreeRepresentability.prSuccBody
+  TreeRepresentability.prSuccBody_steps
+  TreeRepresentability.prSuccAbs
+  TreeRepresentability.prSuccAbs_steps
+  TreeRepresentability.mkNatCase
+  TreeRepresentability.mkNatCase_steps
+  TreeRepresentability.prDispatch
+  TreeRepresentability.prDispatch_steps
+  TreeRepresentability.prSuccAbsComb
+  TreeRepresentability.prSuccAbsComb_steps
+  TreeRepresentability.primRecStep
+  TreeRepresentability.primRecStep_steps
+  TreeRepresentability.primRecT
+  TreeRepresentability.primRecT_zero
+  TreeRepresentability.primRecT_succ
+  TreeRepresentability.muStep1
+  TreeRepresentability.muBody
+  TreeRepresentability.muBody_steps
+  TreeRepresentability.muAbsK
+  TreeRepresentability.muAbsK_steps
+  TreeRepresentability.muStep
+  TreeRepresentability.muStep_steps
+  TreeRepresentability.muLoopT
+  TreeRepresentability.muLoopT_unfold
+  TreeRepresentability.muT
+  TreeRepresentability.compileMu
+  TreeRepresentability.compileMuList
+  TreeRepresentability.muLoopT_sound
+  TreeRepresentability.compileMu_sound
+  TreeRepresentability.compileMuList_sound
+  TreeRepresentability.encTree
+  TreeRepresentability.pairPow2_inj
+  TreeRepresentability.encTree_app_pos
+  TreeRepresentability.encTree_inj
+  TreeRepresentability.addStepC
+  TreeRepresentability.addT
+  TreeRepresentability.addT_spec
+  TreeRepresentability.doubleT
+  TreeRepresentability.doubleT_spec
+  TreeRepresentability.pow2Step
+  TreeRepresentability.pow2T
+  TreeRepresentability.pow2T_spec
+  TreeRepresentability.mulStep
+  TreeRepresentability.mulT
+  TreeRepresentability.mulT_spec
+  TreeRepresentability.pairEncT
+  TreeRepresentability.pairEncT_spec
+  TreeRepresentability.astToNatAppComb
+  TreeRepresentability.astToNatAppComb_steps
+  TreeRepresentability.astToNatStep
+  TreeRepresentability.astToNatT
+  TreeRepresentability.astToNatT_spec
+  TreeRepresentability.scottToBoolT
+  TreeRepresentability.scottToBoolT_zero
+  TreeRepresentability.scottToBoolT_succ
+  TreeRepresentability.singletonT
+  TreeRepresentability.singletonT_steps
+  TreeRepresentability.tree_scott_curry_murec
+  TreeRepresentability.tree_wn_murec_undecidable
+  TreeRepresentability.tree_conv_murec_undecidable
+
+/-- info: 'TreeRepresentability.compileMu_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeRepresentability.compileMu_sound
+
+/-- info: 'TreeRepresentability.compileMuList_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeRepresentability.compileMuList_sound
+
+/-- info: 'TreeRepresentability.encTree_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeRepresentability.encTree_inj
+
+/-- info: 'TreeRepresentability.astToNatT_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeRepresentability.astToNatT_spec
+
+/-- info: 'TreeRepresentability.tree_scott_curry_murec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeRepresentability.tree_scott_curry_murec
+
+/-- info: 'TreeRepresentability.tree_wn_murec_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeRepresentability.tree_wn_murec_undecidable
+
+/-- info: 'TreeRepresentability.tree_conv_murec_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeRepresentability.tree_conv_murec_undecidable

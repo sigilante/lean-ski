@@ -1,7 +1,7 @@
 import Ski.TreeComputability
 
 /-!
-# Infinite Myhill–Nerode Normalizability Index for `{Δ}` & `{S, F}` and Exact Minimal Combinator Sizes in Tree Calculus (`Δ`)
+# No Finite Normalizability Algebra for `{Δ}` & `{S, F}` and Minimal Combinator Sizes in Tree Calculus (`Δ`)
 
 Building on Barry Jay's Tree Calculus and `{S, F}` Calculus (`Ski/SFReify.lean`,
 `Ski/SFConfluence.lean`, `Ski/TreeCalc.lean`, `Ski/TreeIntensional.lean`,
@@ -10,37 +10,44 @@ Building on Barry Jay's Tree Calculus and `{S, F}` Calculus (`Ski/SFReify.lean`,
 `Ski/TreeComputability.lean`; see Barry Jay's Coq formalizations at
 `https://github.com/barry-jay-personal/tree-calculus` for B. Jay, *Reflective Programs in Tree
 Calculus* (2020–2021) — in particular `K = Δ Δ` (2 nodes, p. 29), `I = Δ (Δ Δ) (Δ Δ)` (5 nodes,
-pp. 29, 42), `KI = Δ Δ I` (7 nodes), and `ω = Δ (Δ I) I` (12 nodes, p. 86) — as well as
-`https://github.com/Barry-Jay/Tree-calculus` (2019) and `https://github.com/Barry-Jay/SF`
-(2015)), this module establishes two structural results, all strictly constructive
-(`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`). Throughout,
-`treeSize` counts **nodes** of a `TreeTerm` and `sfSize` counts **atoms** of an `SFTerm`.
+pp. 29, 42), `K I = Δ Δ I` (7 nodes, pp. 32, 40, 42), `d{I} = Δ (Δ I)` (7 nodes, pp. 29, 42,
+45, 46), `ω = Δ (Δ I) I` (12 nodes, p. 86), and equality of programs `equal` (Theorems 11–12,
+p. 55) — as well as `https://github.com/Barry-Jay/Tree-calculus` (2019) and
+`https://github.com/Barry-Jay/SF` (2015)), this module establishes two groups of results, all
+strictly constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero
+`native_decide`). Throughout, `treeSize` counts **nodes** of a `TreeTerm` and `sfSize` counts
+**atoms** of an `SFTerm`.
 
-## Part 1 — Infinite Myhill–Nerode Normalizability Index for `{Δ}` and `{S, F}`
+## Part 1 — No Finite Applicative Algebra Deciding Normalizability for `{Δ}` and `{S, F}`
 - **Constructive Pigeonhole (`fin_pigeonhole`)**: for any `N : Nat` and `f : Nat → Fin N`,
   `∃ i j, i < j ∧ f i = f j` (proved constructively without `Classical.choice`).
-- **`no_finite_wn_algebra_tree`**: no finite applicative homomorphism `φ : TreeTerm → Fin N`
-  can decide `TreeWN` on closed `TreeTerm`s (separated by `iterStem k` inside the context
-  `eqTree ▲ · ▲ iterStem i ▲ Δ ▲ omega11_a`).
-- **`no_finite_wn_algebra_sf`**: no finite applicative homomorphism `φ : SFTerm → Fin N`
-  can decide `SFWN` on closed `SFTerm`s (separated by `iterSF k` inside the context
-  `eqSF ⋆ · ⋆ iterSF i ⋆ .S ⋆ sf7`) — contrasting with pure `S`'s exact finite HNF index `35`
-  (`Ski/HnfIndexS.lean`).
+- **`no_finite_wn_algebra_tree`** & **`no_finite_wn_algebra_sf`**: short corollaries of Barry
+  Jay's equality program on normal forms (Theorems 11–12, p. 55; JGW 2011 Thm 4.3 for `{S, F}`)
+  plus a term without a normal form: no finite applicative homomorphism `φ : TreeTerm → Fin N`
+  decides `TreeWN` (and no finite `φ : SFTerm → Fin N` decides `SFWN`). In contrast, for pure `S`
+  alone, the normalizing terms form a regular tree language (Waldmann; cf. `Ski/HnfIndexS.lean`,
+  which gives a 35-state algebra for head normal forms).
 
-## Part 2 — Exact Minimal Node Sizes & Uniqueness of Standard Combinators in Tree Calculus (`Δ`)
-Combined with `SFExactPhase.tree_sz5_identity_unique` (unique 5-node `I_t`), this establishes
-exact minimal closed-term node sizes (and uniqueness at the minimum) in `{Δ}`:
-- **`K`** (`∀ x y, TreeConv (t ▲ x ▲ y) x`): **2 nodes**, **unique** (`K_t = Δ ▲ Δ`,
-  `min_K_size_2_unique`).
-- **`KI`** (`falseT`, `∀ x y, TreeConv (t ▲ x ▲ y) y`): **7 nodes**, **unique**
-  (`falseT = K_t ▲ I_t`, `min_KI_size_7_unique`; 0 in sizes `≤ 6`, 1 of evaluated 132 at size 7).
-- **`W`** (`∀ x y, TreeConv (t ▲ x ▲ y) (x ▲ y ▲ y)`): **7 nodes**, **unique**
-  (`W_min := Δ ▲ (Δ ▲ I_t)`, `min_W_size_7_unique`; 0 in sizes `≤ 6`, 1 of evaluated 132 at size 7).
-- **Sharp Lower Bounds for `B`, `C`, `S`, `M`**: across all closed `TreeTerm`s of `treeSize ≤ 9`
-  (evaluated Catalan count: 2,056 trees), **zero** closed `TreeTerm`s satisfy the `B`, `C`, `S`,
-  or `M` (`x ↦ x ▲ x`) law (`no_B_le_9`, `no_C_le_9`, `no_S_le_9`, `no_M_le_9`; empirical Python
-  census in `kiri-lab/` also found 0 across sizes 10–11, confirming Jay's 12-node `ω = Δ (Δ I) I`
-  is minimal for `M`).
+## Part 2 — Least Node Sizes & Uniqueness for `K`, `K I`, `d{I}` and 9-Node Lower Bounds in Tree Calculus (`Δ`)
+Combined with `SFExactPhase.tree_sz5_identity_unique` (uniqueness of Jay's 5-node `I_t`), this
+establishes least closed-term node sizes and uniqueness at the minimum for three laws in `{Δ}`,
+plus 9-node lower bounds for four further laws (note: Jay's `B` and `C` on p. 40 are the reverse
+of standard `B x y z = x (y z)` / `C x y z = x z y`, and his `W` on p. 45 is a 57-node waiting
+program rather than a duplicator; we state each law explicitly):
+- **`K`** (`∀ x y, TreeConv (t ▲ x ▲ y) x`): **2 nodes**, **unique** (Jay's `K_t = Δ ▲ Δ`,
+  p. 29; `min_K_size_2_unique`).
+- **`K I`** (`∀ x y, TreeConv (t ▲ x ▲ y) y`): **7 nodes**, **unique** (Jay's `K I`, whose tree,
+  law, and size 7 are in Jay pp. 32, 40, 42; leastness and uniqueness are new here:
+  `min_KI_size_7_unique`, 0 in sizes `≤ 6`, 1 of evaluated 132 at size 7).
+- **Duplicator `x y y`** (`∀ x y, TreeConv (t ▲ x ▲ y) (x ▲ y ▲ y)`): **7 nodes**, **unique**
+  (Jay's `d{I} = Δ ▲ (Δ ▲ I_t)`, pp. 29, 42, 45, 46, whose law is his `d`-equation at `x = I`;
+  leastness and uniqueness are new here: `min_W_size_7_unique`, 0 in sizes `≤ 6`, 1 of evaluated
+  132 at size 7).
+- **9-Node Lower Bounds (`no_B_le_9`, `no_C_le_9`, `no_S_le_9`, `no_M_le_9`)**: across all closed
+  `TreeTerm`s of `treeSize ≤ 9` (evaluated Catalan count: 2,056 trees), **zero** closed
+  `TreeTerm`s satisfy `x (y z)`, `x z y`, `(x z) (y z)`, or `x x` (lower bounds only; no upper
+  bound is proved in this module — smallest known trees include Jay's 12-node `ω = d{I} I` for
+  `x x` and his 22-node `S` (3.1) p. 30 for `(x z) (y z)`).
 -/
 
 set_option autoImplicit false
@@ -50,7 +57,7 @@ namespace TreeMinSizes
 open TreeCalc TreeIntensional TreeDynamics TreeAtlas TreeAtlas2 SFReify SFConfluence SFBasis
 open SFTreeThresholds SFAtlas7 SFExactPhase TreeComputability
 
-/-! ## Part 1: Constructive Pigeonhole & Infinite Myhill–Nerode `WN` Index for `{Δ}` and `{S, F}` -/
+/-! ## Part 1: Constructive Pigeonhole & No Finite `WN` Algebra for `{Δ}` and `{S, F}` -/
 
 section InfiniteWNIndex
 
@@ -175,8 +182,9 @@ theorem ctxTree_ne_not_WN {i j : Nat} (hne : i ≠ j) : ¬ TreeWN (ctxTree i (it
   intro hwn
   exact omega11_a_not_WN ((treeWN_conv_invariant hc).mp hwn)
 
-/-- **Infinite Myhill–Nerode Normalizability Index of Tree Calculus (`no_finite_wn_algebra_tree`)**:
-no finite applicative homomorphism `φ : TreeTerm → Fin N` can decide `TreeWN`. -/
+/-- **No Finite Normalizability Algebra for Tree Calculus (`no_finite_wn_algebra_tree`)**:
+no finite applicative homomorphism `φ : TreeTerm → Fin N` can decide `TreeWN` (short corollary
+of Jay's equality program, Theorems 11–12 p. 55, plus a non-normalizing tree). -/
 theorem no_finite_wn_algebra_tree :
     ¬ ∃ (N : Nat) (mul : Fin N → Fin N → Fin N) (φ : TreeTerm → Fin N) (acc : Fin N → Bool),
       (∀ a b : TreeTerm, φ (a ▲ b) = mul (φ a) (φ b)) ∧
@@ -237,7 +245,7 @@ theorem ctxSF_ne_not_WN {i j : Nat} (hne : i ≠ j) : ¬ SFWN (ctxSF i (iterSF j
   intro hwn
   exact sf7_not_SFWN ((sfWN_conv_invariant hc).mp hwn)
 
-/-- **Infinite Myhill–Nerode Normalizability Index of `{S, F}` (`no_finite_wn_algebra_sf`)**:
+/-- **No Finite Normalizability Algebra for `{S, F}` (`no_finite_wn_algebra_sf`)**:
 no finite applicative homomorphism `φ : SFTerm → Fin N` can decide `SFWN`. -/
 theorem no_finite_wn_algebra_sf :
     ¬ ∃ (N : Nat) (mul : Fin N → Fin N → Fin N) (φ : SFTerm → Fin N) (acc : Fin N → Bool),
@@ -253,7 +261,7 @@ theorem no_finite_wn_algebra_sf :
 
 end InfiniteWNIndex
 
-/-! ## Part 2: Exact Minimal Node Sizes & Uniqueness of Standard Combinators in Tree Calculus (`Δ`) -/
+/-! ## Part 2: Least Node Sizes & Uniqueness for `K`, `K I`, `d{I}` and 9-Node Lower Bounds in Tree Calculus (`Δ`) -/
 
 section ExactMinimalCombinators
 
@@ -370,9 +378,10 @@ theorem min_KI_size_7_unique :
     (∀ t : TreeTerm, treeSize t = 7 → ((∀ x y, TreeConv (t ▲ x ▲ y) y) ↔ t = falseT)) :=
   ⟨fun _ h => no_KI_le_6 h, fun _ h => tree_sz7_KI_unique h⟩
 
-/-! ### 2C. Exact Minimal Size & Uniqueness of `W` (`7` Nodes, `W_min := Δ ▲ (Δ ▲ I_t)`) -/
+/-! ### 2C. Exact Minimal Size & Uniqueness of Duplicator `x y y` (`7` Nodes, Jay's `d{I} = Δ ▲ (Δ ▲ I_t)`) -/
 
-/-- Exact minimal 7-node duplicating combinator `W_min := Δ ▲ (Δ ▲ I_t)` in Tree Calculus (`Δ`). -/
+/-- Barry Jay's 7-node `d{I} = Δ ▲ (Δ ▲ I_t)` (book pp. 29, 42, 45, 46; satisfies `x y y` by
+his `d`-equation at `x = I`; note Jay's `W` on p. 45 is a 57-node waiting program). -/
 def W_min : TreeTerm := Δ ▲ (Δ ▲ I_t)
 
 theorem W_min_size : treeSize W_min = 7 := rfl
@@ -456,7 +465,7 @@ theorem min_W_size_7_unique :
     (∀ t : TreeTerm, treeSize t = 7 → ((∀ x y, TreeConv (t ▲ x ▲ y) (x ▲ y ▲ y)) ↔ t = W_min)) :=
   ⟨fun _ h => no_W_le_6 h, fun _ h => tree_sz7_W_unique h⟩
 
-/-! ### 2D. Sharp Lower Bounds (`> 9` Nodes) for `B`, `C`, `S`, and `M` in Tree Calculus (`Δ`) -/
+/-! ### 2D. 9-Node Lower Bounds for `x (y z)`, `x z y`, `(x z) (y z)`, and `x x` in Tree Calculus (`Δ`) -/
 
 def failsBB (t : TreeTerm) : Bool :=
   (match evalLo? 20 (t ▲ Δ ▲ Δ ▲ Δ) with | some m => m != (Δ ▲ (Δ ▲ Δ)) | none => false) ||
@@ -604,31 +613,35 @@ theorem le9_failsC : allTreesLe9 failsCB = true := by decide +kernel
 theorem le9_failsS : allTreesLe9 failsSB = true := by decide +kernel
 theorem le9_failsM : allTreesLe9 failsMB = true := by decide +kernel
 
-/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) is a `B` combinator. -/
+/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) satisfies `t x y z ≃ x (y z)`
+(lower bound only; note Jay's `B` on p. 40 is `f y x`, the reverse of standard `B`). -/
 theorem no_B_le_9 {t : TreeTerm} (hsz : treeSize t ≤ 9) :
     ¬ (∀ x y z : TreeTerm, TreeConv (t ▲ x ▲ y ▲ z) (x ▲ (y ▲ z))) :=
   failsBB_sound (allTreesLe9_sound le9_failsB hsz)
 
-/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) is a `C` combinator. -/
+/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) satisfies `t x y z ≃ x z y`
+(lower bound only; note Jay's `C` on p. 40 is `g (f x)`, the reverse of standard `C`). -/
 theorem no_C_le_9 {t : TreeTerm} (hsz : treeSize t ≤ 9) :
     ¬ (∀ x y z : TreeTerm, TreeConv (t ▲ x ▲ y ▲ z) (x ▲ z ▲ y)) :=
   failsCB_sound (allTreesLe9_sound le9_failsC hsz)
 
-/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) is an `S` combinator. -/
+/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) satisfies `t x y z ≃ (x z) (y z)`
+(lower bound only; Jay's `S` (3.1) p. 30 has 22 nodes). -/
 theorem no_S_le_9 {t : TreeTerm} (hsz : treeSize t ≤ 9) :
     ¬ (∀ x y z : TreeTerm, TreeConv (t ▲ x ▲ y ▲ z) ((x ▲ z) ▲ (y ▲ z))) :=
   failsSB_sound (allTreesLe9_sound le9_failsS hsz)
 
-/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) is an `M` (`x ↦ x ▲ x`) combinator. -/
+/-- No closed `TreeTerm` of `treeSize ≤ 9` (evaluated count: 2,056) satisfies `t x ≃ x x`
+(lower bound only; Jay's `ω = d{I} I` p. 86 has 12 nodes). -/
 theorem no_M_le_9 {t : TreeTerm} (hsz : treeSize t ≤ 9) :
     ¬ (∀ x : TreeTerm, TreeConv (t ▲ x) (x ▲ x)) :=
   failsMB_sound (allTreesLe9_sound le9_failsM hsz)
 
 /-- **Combined Headline Summary (`treeMinSizes_summary`)**:
-1. Infinite Myhill–Nerode normalizability index for both `{Δ}` and `{S, F}`,
-2. Exact minimal node sizes & uniqueness in `{Δ}`: `K` = 2 (`K_t`), `KI` = 7 (`falseT`),
-   `W` = 7 (`W_min := Δ ▲ (Δ ▲ I_t)`),
-3. Sharp lower bounds `> 9` nodes for `B`, `C`, `S`, and `M` in `{Δ}`. -/
+1. No finite applicative `WN` algebra for `{Δ}` or `{S, F}`,
+2. Least node sizes & uniqueness in `{Δ}`: `K` = 2 (`K_t`), `K I` = 7 (`falseT`),
+   `x y y` duplicator = 7 (Jay's `d{I}` = `W_min`),
+3. 9-node lower bounds for `x (y z)`, `x z y`, `(x z) (y z)`, and `x x` in `{Δ}`. -/
 theorem treeMinSizes_summary :
     ((¬ ∃ (N : Nat) (mul : Fin N → Fin N → Fin N) (φ : TreeTerm → Fin N) (acc : Fin N → Bool),
         (∀ a b, φ (a ▲ b) = mul (φ a) (φ b)) ∧ (∀ t, TreeWN t ↔ acc (φ t) = true)) ∧

@@ -43,13 +43,13 @@ counts **nodes** of a `TreeTerm`.
   - **New result (`omegaSF22_SOnly_SN` & `sf_f_essential_divergence`)**: `omegaSF22` is strongly
     normalizing under `S`-only reduction (`StepSOnly`), proving `∃ t, ¬ SFWN t ∧ SOnlySN t`.
 
-## Part 3 — Certified Exponential Size Growth in Tree Calculus (`Δ`)
-- Using Barry Jay's `TreeCalc.Theta_t`, `TreeCalc.B_t`, `TreeCalc.C_t`, and `TreeAtlas2.M_cycle`
-  (Jay's `ω`, book p. 86):
+## Part 3 — Unbounded Self-Doubling Reducts in Tree Calculus (`Δ`)
+- Using `TreeCalc.Theta_t` (Turing's shape), `TreeCalc.B_t`, `TreeCalc.C_t`, and Barry Jay's
+  `TreeAtlas2.M_cycle` (`ω`, book p. 86):
   `D_exp := Theta_t ▲ (C_t ▲ B_t ▲ M_cycle)` satisfies `D_exp ▲ x →* D_exp ▲ (x ▲ x)` for every
   `x : TreeTerm` (**`D_exp_step`**), hence **`D_exp_iter`** (`D_exp ▲ Δ →* D_exp ▲ doubleN k Δ`)
   and **`tree_exponential_size_growth`**: `∃ t, ∀ k, ∃ u, TreeSteps t u ∧ treeSize u ≥ 2 ^ k`
-  (where `treeSize` counts nodes).
+  (unbounded reduct node-size; no step-count bound is stated).
 -/
 
 set_option autoImplicit false
@@ -814,7 +814,7 @@ theorem sf_f_essential_divergence : ∃ t : SFTerm, ¬ SFWN t ∧ SOnlySN t :=
 
 end FEssentialDivergence
 
-/-! ## Part 3: Certified Exponential Size Growth in Tree Calculus (`Δ`) -/
+/-! ## Part 3: Unbounded Reduct Node-Size Growth (`≥ 2^k`) in Tree Calculus (`Δ`) -/
 
 section TreeExponentialGrowth
 
@@ -858,8 +858,8 @@ theorem D_exp_iter (k : Nat) : TreeSteps (D_exp ▲ Δ) (D_exp ▲ doubleN k Δ)
   | zero => exact .refl _
   | succ k ih => exact ih.trans (D_exp_step (doubleN k Δ))
 
-/-- **Certified Exponential Size Growth in Tree Calculus (`tree_exponential_size_growth`)**:
-`D_exp ▲ Δ` reaches a reduct of exact `treeSize = treeSize D_exp + 2 ^ k ≥ 2 ^ k` for EVERY `k`! -/
+/-- **Unbounded Reduct Node-Size via `D_exp_iter` (`tree_exponential_size_growth`)**:
+`D_exp ▲ Δ` reaches a reduct of `treeSize ≥ 2 ^ k` for every `k` (no step-count bound is stated). -/
 theorem tree_exponential_size_growth :
     ∃ t : TreeTerm, ∀ k : Nat, ∃ u : TreeTerm, TreeSteps t u ∧ treeSize u ≥ 2 ^ k := by
   refine ⟨D_exp ▲ Δ, fun k => ⟨D_exp ▲ doubleN k Δ, D_exp_iter k, ?_⟩⟩
@@ -871,7 +871,7 @@ theorem tree_exponential_size_growth :
 2. Pure-`S` rigidity through size 7 (`sf_le_7_div_pureS`),
 3. `WN ↔ SN` through size 7 (evaluated: 20,134 terms) vs. 10-atom `WN ∧ ¬SN` witness (`sf_wn_not_sn_sz10`),
 4. `F`-essential divergence in `{S, F}` via `ω ω` (`sf_f_essential_divergence`),
-5. Certified exponential node-size growth in Tree Calculus (`tree_exponential_size_growth`). -/
+5. Unbounded reduct node-size growth (`≥ 2^k` via `D_exp_iter`, without a step-count bound) in Tree Calculus (`tree_exponential_size_growth`). -/
 theorem sfAtlas7_summary :
     (∀ t, sfSize t = 7 → (SFSN t ↔ t ≠ sf7 ∧ t ≠ sf7_b)) ∧
     (∀ t, sfSize t ≤ 7 → ¬ SFSN t → PureS_SF t) ∧
