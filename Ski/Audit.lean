@@ -749,6 +749,7 @@ import Ski.TreeRepresentability
 import Ski.TreeMinSizes2
 import Ski.TreeTheorem77
 import Ski.TreeReductionMuRec
+import Ski.TreeProgramsNumbers
 
 /-!
 # The audit manifest — build-enforced
@@ -28379,3 +28380,75 @@ open Ski.Audit
 
 /-- info: 'TreeReductionMuRec.unary_murec_tree' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeReductionMuRec.unary_murec_tree
+
+-- TreeProgramsNumbers: mu counts, sim_numbers / sim_trees, programs_numbers_equivalence, universal, arity_needed
+#audit_clean
+  TreeProgramsNumbers.mus
+  TreeProgramsNumbers.musL
+  TreeProgramsNumbers.mus_isNorm
+  TreeProgramsNumbers.mus_dev
+  TreeProgramsNumbers.mus_devIter
+  TreeProgramsNumbers.mus_encChain
+  TreeProgramsNumbers.mus_eval
+  TreeProgramsNumbers.mus_decChain
+  TreeProgramsNumbers.mus_const
+  TreeProgramsNumbers.mus_encList
+  TreeProgramsNumbers.mus_decompile
+  TreeProgramsNumbers.isNormMu_iff
+  TreeProgramsNumbers.evalTreeMu_defined_iff
+  TreeProgramsNumbers.pBad
+  TreeProgramsNumbers.pBad_facts
+  TreeProgramsNumbers.pad
+  TreeProgramsNumbers.encList_any
+  TreeProgramsNumbers.pad_length
+  TreeProgramsNumbers.decompile_any
+  TreeProgramsNumbers.back_fn
+  TreeProgramsNumbers.back_tree
+  TreeProgramsNumbers.univ
+  TreeProgramsNumbers.univ_spec
+  TreeProgramsNumbers.universal
+  TreeProgramsNumbers.apps
+  TreeProgramsNumbers.apps_steps
+  TreeProgramsNumbers.curT
+  TreeProgramsNumbers.curT_steps
+  TreeProgramsNumbers.curProg
+  TreeProgramsNumbers.curProg_steps
+  TreeProgramsNumbers.sim_numbers
+  TreeProgramsNumbers.appsFrom
+  TreeProgramsNumbers.appsFrom_spec
+  TreeProgramsNumbers.simTree
+  TreeProgramsNumbers.sim_trees
+  TreeProgramsNumbers.sim_trees_defined_iff
+  TreeProgramsNumbers.programs_numbers_equivalence
+  TreeProgramsNumbers.arity0
+  TreeProgramsNumbers.pr_app0
+  TreeProgramsNumbers.app0
+  TreeProgramsNumbers.app0L
+  TreeProgramsNumbers.no_length
+  TreeProgramsNumbers.lenP
+  TreeProgramsNumbers.lenP_steps
+  TreeProgramsNumbers.arity_needed
+
+/-- info: 'TreeProgramsNumbers.programs_numbers_equivalence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.programs_numbers_equivalence
+
+/-- info: 'TreeProgramsNumbers.sim_numbers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.sim_numbers
+
+/-- info: 'TreeProgramsNumbers.sim_trees' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.sim_trees
+
+/-- info: 'TreeProgramsNumbers.universal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.universal
+
+/-- info: 'TreeProgramsNumbers.arity_needed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.arity_needed
+
+/-- info: 'TreeProgramsNumbers.back_fn' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.back_fn
+
+/-- info: 'TreeProgramsNumbers.back_tree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.back_tree
+
+/-- info: 'TreeProgramsNumbers.evalTreeMu_defined_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeProgramsNumbers.evalTreeMu_defined_iff
