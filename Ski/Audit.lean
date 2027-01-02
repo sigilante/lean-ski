@@ -743,6 +743,7 @@ import Ski.SFTreeThresholds
 import Ski.SFAtlas7
 import Ski.SFExactPhase
 import Ski.TreeComputability
+import Ski.TreeMinSizes
 
 /-!
 # The audit manifest — build-enforced
@@ -27527,3 +27528,108 @@ open Ski.Audit
 
 /-- info: 'TreeComputability.intensional_hierarchy_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeComputability.intensional_hierarchy_summary
+
+-- Ski.TreeMinSizes: Infinite Myhill-Nerode WN index for {Δ} and {S, F}, & exact minimal combinator sizes in Tree Calculus
+#audit_clean
+  TreeMinSizes.exists_hit_fin
+  TreeMinSizes.fin_pigeonhole_bound
+  TreeMinSizes.fin_pigeonhole
+  TreeMinSizes.iterStem
+  TreeMinSizes.iterStem_norm
+  TreeMinSizes.iterStem_inj
+  TreeMinSizes.ctxTree
+  TreeMinSizes.ctxTree_self_WN
+  TreeMinSizes.ctxTree_ne_not_WN
+  TreeMinSizes.no_finite_wn_algebra_tree
+  TreeMinSizes.iterSF
+  TreeMinSizes.iterSF_norm
+  TreeMinSizes.iterSF_inj
+  TreeMinSizes.ctxSF
+  TreeMinSizes.ctxSF_self_WN
+  TreeMinSizes.ctxSF_ne_not_WN
+  TreeMinSizes.no_finite_wn_algebra_sf
+  TreeMinSizes.not_treeConv_of_evalLo
+  TreeMinSizes.no_K_le_1
+  TreeMinSizes.tree_sz2_K_unique
+  TreeMinSizes.min_K_size_2_unique
+  TreeMinSizes.failsKIB
+  TreeMinSizes.failsKIB_sound
+  TreeMinSizes.isFalseOrFailsKIB
+  TreeMinSizes.sz1_failsKI
+  TreeMinSizes.sz2_failsKI
+  TreeMinSizes.sz3_failsKI
+  TreeMinSizes.sz4_failsKI
+  TreeMinSizes.sz5_failsKI
+  TreeMinSizes.sz6_failsKI
+  TreeMinSizes.sz7_non_false_failsKI
+  TreeMinSizes.no_KI_le_6
+  TreeMinSizes.tree_sz7_KI_unique
+  TreeMinSizes.min_KI_size_7_unique
+  TreeMinSizes.W_min
+  TreeMinSizes.W_min_size
+  TreeMinSizes.W_min_steps
+  TreeMinSizes.failsWB
+  TreeMinSizes.failsWB_sound
+  TreeMinSizes.isWMinOrFailsWB
+  TreeMinSizes.sz1_failsW
+  TreeMinSizes.sz2_failsW
+  TreeMinSizes.sz3_failsW
+  TreeMinSizes.sz4_failsW
+  TreeMinSizes.sz5_failsW
+  TreeMinSizes.sz6_failsW
+  TreeMinSizes.sz7_non_Wmin_failsW
+  TreeMinSizes.no_W_le_6
+  TreeMinSizes.tree_sz7_W_unique
+  TreeMinSizes.min_W_size_7_unique
+  TreeMinSizes.failsBB
+  TreeMinSizes.failsBB_sound
+  TreeMinSizes.failsCB
+  TreeMinSizes.failsCB_sound
+  TreeMinSizes.failsSB
+  TreeMinSizes.failsSB_sound
+  TreeMinSizes.failsMB
+  TreeMinSizes.failsMB_sound
+  TreeMinSizes.allTreesLe9
+  TreeMinSizes.allTreesLe9_sound
+  TreeMinSizes.le9_failsB
+  TreeMinSizes.le9_failsC
+  TreeMinSizes.le9_failsS
+  TreeMinSizes.le9_failsM
+  TreeMinSizes.no_B_le_9
+  TreeMinSizes.no_C_le_9
+  TreeMinSizes.no_S_le_9
+  TreeMinSizes.no_M_le_9
+  TreeMinSizes.treeMinSizes_summary
+
+/-- info: 'TreeMinSizes.fin_pigeonhole' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.fin_pigeonhole
+
+/-- info: 'TreeMinSizes.no_finite_wn_algebra_tree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.no_finite_wn_algebra_tree
+
+/-- info: 'TreeMinSizes.no_finite_wn_algebra_sf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.no_finite_wn_algebra_sf
+
+/-- info: 'TreeMinSizes.min_K_size_2_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.min_K_size_2_unique
+
+/-- info: 'TreeMinSizes.min_KI_size_7_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.min_KI_size_7_unique
+
+/-- info: 'TreeMinSizes.min_W_size_7_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.min_W_size_7_unique
+
+/-- info: 'TreeMinSizes.no_B_le_9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.no_B_le_9
+
+/-- info: 'TreeMinSizes.no_C_le_9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.no_C_le_9
+
+/-- info: 'TreeMinSizes.no_S_le_9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.no_S_le_9
+
+/-- info: 'TreeMinSizes.no_M_le_9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.no_M_le_9
+
+/-- info: 'TreeMinSizes.treeMinSizes_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes.treeMinSizes_summary
