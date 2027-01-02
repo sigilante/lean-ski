@@ -746,6 +746,7 @@ import Ski.TreeComputability
 import Ski.TreeMinSizes
 import Ski.IntensionalCodeDiagonal
 import Ski.TreeRepresentability
+import Ski.TreeMinSizes2
 
 /-!
 # The audit manifest — build-enforced
@@ -27807,3 +27808,156 @@ open Ski.Audit
 
 /-- info: 'TreeRepresentability.tree_conv_murec_undecidable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeRepresentability.tree_conv_murec_undecidable
+
+-- Exact minimal Mockingbird (M, 12 nodes), 10-node B/C/S lower bounds, 19-node pure cycle (omega19), & classical μ-recursive undecidability in {S, F}
+#audit_clean
+  TreeMinSizes2.treedevN_app_of_allSpineGe3
+  TreeMinSizes2.treedev_head_cycle_app_not_WN
+  TreeMinSizes2.omega11_a_pre_ge3
+  TreeMinSizes2.omega11_b_pre_ge3
+  TreeMinSizes2.omega11_c_pre_ge3
+  TreeMinSizes2.omega11_a_app_not_WN
+  TreeMinSizes2.omega11_b_app_not_WN
+  TreeMinSizes2.omega11_c_app_not_WN
+  TreeMinSizes2.omega11_d_app_not_WN
+  TreeMinSizes2.failsM3B
+  TreeMinSizes2.failsM3B_sound
+  TreeMinSizes2.sz10_1_9_failsM
+  TreeMinSizes2.sz10_2_8_failsM
+  TreeMinSizes2.sz10_3_7_failsM
+  TreeMinSizes2.sz10_4_6_failsM
+  TreeMinSizes2.sz10_5_5_failsM
+  TreeMinSizes2.sz10_6_4_failsM
+  TreeMinSizes2.sz10_7_3_failsM
+  TreeMinSizes2.sz10_8_2_failsM
+  TreeMinSizes2.sz10_9_1_failsM
+  TreeMinSizes2.no_M_sz10
+  TreeMinSizes2.failsMOrFour
+  TreeMinSizes2.failsMOrFour_sound
+  TreeMinSizes2.sz11_1_10_a_failsM
+  TreeMinSizes2.sz11_1_10_b_failsM
+  TreeMinSizes2.sz11_1_10_c_failsM
+  TreeMinSizes2.sz11_1_10_d_failsM
+  TreeMinSizes2.sz11_1_10_e_failsM
+  TreeMinSizes2.sz11_1_10_f_failsM
+  TreeMinSizes2.sz11_1_10_g_failsM
+  TreeMinSizes2.sz11_1_10_h_failsM
+  TreeMinSizes2.sz11_1_10_i_failsM
+  TreeMinSizes2.sz11_2_9_failsM
+  TreeMinSizes2.sz11_3_8_failsM
+  TreeMinSizes2.sz11_4_7_failsM
+  TreeMinSizes2.sz11_5_6_failsM
+  TreeMinSizes2.sz11_6_5_failsM
+  TreeMinSizes2.sz11_7_4_failsM
+  TreeMinSizes2.sz11_8_3_failsM
+  TreeMinSizes2.sz11_9_2_failsM
+  TreeMinSizes2.sz11_10_1_a_failsM
+  TreeMinSizes2.sz11_10_1_b_failsM
+  TreeMinSizes2.sz11_10_1_c_failsM
+  TreeMinSizes2.sz11_10_1_d_failsM
+  TreeMinSizes2.sz11_10_1_e_failsM
+  TreeMinSizes2.sz11_10_1_f_failsM
+  TreeMinSizes2.sz11_10_1_g_failsM
+  TreeMinSizes2.sz11_10_1_h_failsM
+  TreeMinSizes2.sz11_10_1_i_failsM
+  TreeMinSizes2.no_M_sz11
+  TreeMinSizes2.no_M_le_11
+  TreeMinSizes2.M_12
+  TreeMinSizes2.M_12_size
+  TreeMinSizes2.M_12_steps
+  TreeMinSizes2.min_M_size_12
+  TreeMinSizes2.failsB10
+  TreeMinSizes2.failsB10_sound
+  TreeMinSizes2.failsC10
+  TreeMinSizes2.failsC10_sound
+  TreeMinSizes2.failsS10
+  TreeMinSizes2.failsS10_sound
+  TreeMinSizes2.sz10_1_9_failsB
+  TreeMinSizes2.sz10_2_8_failsB
+  TreeMinSizes2.sz10_3_7_failsB
+  TreeMinSizes2.sz10_4_6_failsB
+  TreeMinSizes2.sz10_5_5_failsB
+  TreeMinSizes2.sz10_6_4_failsB
+  TreeMinSizes2.sz10_7_3_failsB
+  TreeMinSizes2.sz10_8_2_failsB
+  TreeMinSizes2.sz10_9_1_failsB
+  TreeMinSizes2.sz10_1_9_failsC
+  TreeMinSizes2.sz10_2_8_failsC
+  TreeMinSizes2.sz10_3_7_failsC
+  TreeMinSizes2.sz10_4_6_failsC
+  TreeMinSizes2.sz10_5_5_failsC
+  TreeMinSizes2.sz10_6_4_failsC
+  TreeMinSizes2.sz10_7_3_failsC
+  TreeMinSizes2.sz10_8_2_failsC
+  TreeMinSizes2.sz10_9_1_failsC
+  TreeMinSizes2.sz10_1_9_failsS
+  TreeMinSizes2.sz10_2_8_failsS
+  TreeMinSizes2.sz10_3_7_failsS
+  TreeMinSizes2.sz10_4_6_failsS
+  TreeMinSizes2.sz10_5_5_failsS
+  TreeMinSizes2.sz10_6_4_failsS
+  TreeMinSizes2.sz10_7_3_failsS
+  TreeMinSizes2.sz10_8_2_failsS
+  TreeMinSizes2.sz10_9_1_failsS
+  TreeMinSizes2.no_B_le_10
+  TreeMinSizes2.no_C_le_10
+  TreeMinSizes2.no_S_le_10
+  TreeMinSizes2.omega19Head
+  TreeMinSizes2.omega19Arg
+  TreeMinSizes2.omega19
+  TreeMinSizes2.omega19_size
+  TreeMinSizes2.omega19_cycle_steps
+  TreeMinSizes2.omega19Orbit
+  TreeMinSizes2.omega19Orbit_closed
+  TreeMinSizes2.omega19_not_WN
+  TreeMinSizes2.no_pure_cycle_le_10
+  TreeMinSizes2.encSF
+  TreeMinSizes2.encSF_app_ge2
+  TreeMinSizes2.encSF_inj
+  TreeMinSizes2.scottSF
+  TreeMinSizes2.listSF
+  TreeMinSizes2.compileMuSF
+  TreeMinSizes2.compileMuSF_sound
+  TreeMinSizes2.pairEncSF
+  TreeMinSizes2.pairEncSF_spec
+  TreeMinSizes2.astToNatSFApp
+  TreeMinSizes2.astToNatSFApp_steps
+  TreeMinSizes2.astToNatSFStep
+  TreeMinSizes2.astToNatSFStep_steps
+  TreeMinSizes2.astToNatSF
+  TreeMinSizes2.astToNatSF_spec
+  TreeMinSizes2.scottToBoolSF
+  TreeMinSizes2.scottToBoolSF_zero
+  TreeMinSizes2.scottToBoolSF_succ
+  TreeMinSizes2.singletonSF
+  TreeMinSizes2.singletonSF_steps
+  TreeMinSizes2.sf_scott_curry_murec
+  TreeMinSizes2.sf_wn_murec_undecidable
+  TreeMinSizes2.sf_conv_murec_undecidable
+
+/-- info: 'TreeMinSizes2.min_M_size_12' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.min_M_size_12
+
+/-- info: 'TreeMinSizes2.no_B_le_10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.no_B_le_10
+
+/-- info: 'TreeMinSizes2.no_C_le_10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.no_C_le_10
+
+/-- info: 'TreeMinSizes2.no_S_le_10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.no_S_le_10
+
+/-- info: 'TreeMinSizes2.omega19_cycle_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeMinSizes2.omega19_cycle_steps
+
+/-- info: 'TreeMinSizes2.no_pure_cycle_le_10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.no_pure_cycle_le_10
+
+/-- info: 'TreeMinSizes2.sf_scott_curry_murec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.sf_scott_curry_murec
+
+/-- info: 'TreeMinSizes2.sf_wn_murec_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.sf_wn_murec_undecidable
+
+/-- info: 'TreeMinSizes2.sf_conv_murec_undecidable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeMinSizes2.sf_conv_murec_undecidable
