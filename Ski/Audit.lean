@@ -747,6 +747,7 @@ import Ski.TreeMinSizes
 import Ski.IntensionalCodeDiagonal
 import Ski.TreeRepresentability
 import Ski.TreeMinSizes2
+import Ski.TreeTheorem77
 
 /-!
 # The audit manifest — build-enforced
@@ -27961,3 +27962,255 @@ open Ski.Audit
 
 /-- info: 'TreeMinSizes2.sf_conv_murec_undecidable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeMinSizes2.sf_conv_murec_undecidable
+
+-- Bijective tree numbering (encTree ↔ decTree, astToNatT ↔ natToAstT) & strict normal-program μ-recursive adequacy (compileMuStrict_iff)
+#audit_clean
+  TreeTheorem77.muEval_det
+  TreeTheorem77.muEvalList_det
+  TreeTheorem77.splitPow2Aux
+  TreeTheorem77.splitPow2
+  TreeTheorem77.splitPow2Aux_spec
+  TreeTheorem77.splitPow2_spec
+  TreeTheorem77.splitPow2_even
+  TreeTheorem77.splitPow2_odd
+  TreeTheorem77.lt_two_pow
+  TreeTheorem77.splitPow2_lt
+  TreeTheorem77.decTreeFuel
+  TreeTheorem77.decTree
+  TreeTheorem77.decTreeFuel_ge
+  TreeTheorem77.decTree_zero
+  TreeTheorem77.decTree_succ
+  TreeTheorem77.encTree_decTreeFuel
+  TreeTheorem77.encTree_decTree
+  TreeTheorem77.decTree_encTree
+  TreeTheorem77.incFst
+  TreeTheorem77.incFst_steps
+  TreeTheorem77.halveStep
+  TreeTheorem77.halveT
+  TreeTheorem77.halveT_unfold
+  TreeTheorem77.halveT_spec
+  TreeTheorem77.splitPow2Branch
+  TreeTheorem77.splitPow2Branch_steps
+  TreeTheorem77.splitPow2Step
+  TreeTheorem77.splitPow2Step_steps
+  TreeTheorem77.splitPow2T
+  TreeTheorem77.splitPow2T_spec
+  TreeTheorem77.natToAstPair
+  TreeTheorem77.natToAstPair_steps
+  TreeTheorem77.natToAstStep
+  TreeTheorem77.natToAstT
+  TreeTheorem77.natToAstT_unfold
+  TreeTheorem77.natToAstT_spec
+  TreeTheorem77.natToAstT_astToNatT
+  TreeTheorem77.astToNatT_natToAstT
+  TreeTheorem77.evalNatT
+  TreeTheorem77.evalNatT_dec
+  TreeTheorem77.evalNatT_spec
+  TreeTheorem77.K_t_norm
+  TreeTheorem77.I_t_norm
+  TreeTheorem77.scottT_norm
+  TreeTheorem77.scottT_inj
+  TreeTheorem77.scottT_conv_inj
+  TreeTheorem77.bNorm
+  TreeTheorem77.bNorm_norm
+  TreeTheorem77.bNorm_steps
+  TreeTheorem77.sNorm
+  TreeTheorem77.sNorm_norm
+  TreeTheorem77.sNorm_steps
+  TreeTheorem77.cNorm
+  TreeTheorem77.cNorm_norm
+  TreeTheorem77.cNorm_steps
+  TreeTheorem77.wait2
+  TreeTheorem77.wait2_norm
+  TreeTheorem77.wait2_steps
+  TreeTheorem77.mkWait2Self
+  TreeTheorem77.mkWait2Self_norm
+  TreeTheorem77.mkWait2Self_steps
+  TreeTheorem77.Y2_norm
+  TreeTheorem77.Y2_norm_norm
+  TreeTheorem77.Y2_norm_steps
+  TreeTheorem77.listCaseNorm
+  TreeTheorem77.listCaseNorm_norm
+  TreeTheorem77.listCaseNorm_steps
+  TreeTheorem77.omegaSelf
+  TreeTheorem77.omegaSelf_norm
+  TreeTheorem77.divNorm
+  TreeTheorem77.divNorm_norm
+  TreeTheorem77.divNorm_steps
+  TreeTheorem77.omegaSelf_treedev3
+  TreeTheorem77.omegaSelf_treedev_not_norm
+  TreeTheorem77.treedevN_add
+  TreeTheorem77.omegaSelf_treedevN_mod3
+  TreeTheorem77.treedev_norm
+  TreeTheorem77.treePar_norm_eq
+  TreeTheorem77.treeSteps_norm_eq
+  TreeTheorem77.treePar_treedevN
+  TreeTheorem77.treeSteps_to_treedevN
+  TreeTheorem77.treeConv_to_treedevN
+  TreeTheorem77.treedevN_of_step
+  TreeTheorem77.treedevN_of_steps
+  TreeTheorem77.omegaSelf_treedev_spineLen_ge3
+  TreeTheorem77.treeSteps_spineLen_le2
+  TreeTheorem77.treeSteps_to_treedevN_right
+  TreeTheorem77.omegaSelf_steps_spineLen_ge3
+  TreeTheorem77.omegaSelf_not_WN
+  TreeTheorem77.divNorm_app_not_WN
+  TreeTheorem77.treedev_steps
+  TreeTheorem77.treedevN_steps
+  TreeTheorem77.treedev_not_norm_app3
+  TreeTheorem77.treedevN_delta_app3_inv
+  TreeTheorem77.treedevN_app_delta_app3_inv
+  TreeTheorem77.tagChain
+  TreeTheorem77.tagChain_norm
+  TreeTheorem77.tagChain_steps
+  TreeTheorem77.tagChain_leaf
+  TreeTheorem77.tagChain_stem
+  TreeTheorem77.tagChain_fork
+  TreeTheorem77.unStemNorm
+  TreeTheorem77.unStemNorm_norm
+  TreeTheorem77.unStemNorm_steps
+  TreeTheorem77.unStemNorm_stem
+  TreeTheorem77.bNormRightΔ
+  TreeTheorem77.bNormRightΔ_norm
+  TreeTheorem77.bNormRightΔ_steps
+  TreeTheorem77.fcWrapB
+  TreeTheorem77.fcWrapB_norm
+  TreeTheorem77.fcWrapB_steps
+  TreeTheorem77.fcLeafNorm
+  TreeTheorem77.fcLeafNorm_norm
+  TreeTheorem77.fcMkC
+  TreeTheorem77.fcMkC_norm
+  TreeTheorem77.fcMkC_steps
+  TreeTheorem77.fcMkB
+  TreeTheorem77.fcMkB_norm
+  TreeTheorem77.fcMkB_steps
+  TreeTheorem77.fcStemHandler
+  TreeTheorem77.fcStemHandler_norm
+  TreeTheorem77.fcStemHandler_steps
+  TreeTheorem77.fcDispatchX
+  TreeTheorem77.fcStepClean
+  TreeTheorem77.fcStepClean_norm
+  TreeTheorem77.fcStepClean_steps
+  TreeTheorem77.forceChain
+  TreeTheorem77.forceChain_norm
+  TreeTheorem77.forceChain_unfold
+  TreeTheorem77.forceChain_spec
+  TreeTheorem77.treedevN_app2_delta_app3_inv
+  TreeTheorem77.tagChain_to_head_inv
+  TreeTheorem77.forceChain_treedevN_inv
+  TreeTheorem77.forceChain_conv_norm_inv
+  TreeTheorem77.zeroStrict
+  TreeTheorem77.zeroStrict_norm
+  TreeTheorem77.succStrict
+  TreeTheorem77.succStrict_norm
+  TreeTheorem77.succStrict_nil
+  TreeTheorem77.succStrict_cons
+  TreeTheorem77.headNorm
+  TreeTheorem77.tailNorm
+  TreeTheorem77.headNorm_norm
+  TreeTheorem77.tailNorm_norm
+  TreeTheorem77.headNorm_nil
+  TreeTheorem77.headNorm_cons
+  TreeTheorem77.tailNorm_nil
+  TreeTheorem77.tailNorm_cons
+  TreeTheorem77.projStrict
+  TreeTheorem77.projStrict_norm
+  TreeTheorem77.projStrict_spec
+  TreeTheorem77.fcWrapBComb
+  TreeTheorem77.fcWrapBComb_norm
+  TreeTheorem77.fcWrapBComb_steps
+  TreeTheorem77.compMkCont
+  TreeTheorem77.compMkCont_norm
+  TreeTheorem77.compMkCont_steps
+  TreeTheorem77.mkBnorm
+  TreeTheorem77.mkBnorm_norm
+  TreeTheorem77.mkBnorm_steps
+  TreeTheorem77.compConsNorm
+  TreeTheorem77.compConsNorm_norm
+  TreeTheorem77.compConsNorm_steps
+  TreeTheorem77.prSuccBodyN
+  TreeTheorem77.prSuccBodyN_steps
+  TreeTheorem77.prRightAbsM
+  TreeTheorem77.prRightAbsM_norm
+  TreeTheorem77.prRightAbsM_steps
+  TreeTheorem77.prLeftAbsM
+  TreeTheorem77.prLeftAbsM_steps
+  TreeTheorem77.prSuccAbsM
+  TreeTheorem77.prSuccAbsM_steps
+  TreeTheorem77.prLeftAbsR
+  TreeTheorem77.prLeftAbsR_norm
+  TreeTheorem77.prLeftAbsR_steps
+  TreeTheorem77.prSuccAbsMR
+  TreeTheorem77.prSuccAbsMR_norm
+  TreeTheorem77.prSuccAbsMR_steps
+  TreeTheorem77.prStepClean
+  TreeTheorem77.prStepClean_norm
+  TreeTheorem77.primRecStrict
+  TreeTheorem77.primRecStrict_norm
+  TreeTheorem77.prStepClean_steps
+  TreeTheorem77.primRecStrict_nil
+  TreeTheorem77.primRecStrict_zero
+  TreeTheorem77.primRecStrict_succ
+  TreeTheorem77.muBranch
+  TreeTheorem77.muBranch_steps
+  TreeTheorem77.muBranch_zero
+  TreeTheorem77.muBranch_succ
+  TreeTheorem77.muCore
+  TreeTheorem77.muCoreAbsR
+  TreeTheorem77.muCoreAbsR_norm
+  TreeTheorem77.muCoreAbsR_steps
+  TreeTheorem77.fcMkCComb
+  TreeTheorem77.fcMkCComb_norm
+  TreeTheorem77.fcMkCComb_steps
+  TreeTheorem77.muAofK
+  TreeTheorem77.muAofK_norm
+  TreeTheorem77.muAofK_steps
+  TreeTheorem77.muStepClean
+  TreeTheorem77.muStepClean_norm
+  TreeTheorem77.muStepClean_steps
+  TreeTheorem77.muStrictLoop
+  TreeTheorem77.muStrictLoop_norm
+  TreeTheorem77.muStrictLoop_unfold
+  TreeTheorem77.muStrict
+  TreeTheorem77.muStrict_norm
+  TreeTheorem77.muStrict_steps
+  TreeTheorem77.compileMuStrict
+  TreeTheorem77.compileMuStrictList
+  TreeTheorem77.compileMuStrict_norm
+  TreeTheorem77.compileMuStrictList_norm
+  TreeTheorem77.muStrictLoop_sound
+  TreeTheorem77.muBranch_norm
+  TreeTheorem77.listT_scottT_norm
+  TreeTheorem77.muStrictLoop_treedevN_inv
+  TreeTheorem77.compileMuStrict_sound
+  TreeTheorem77.compileMuStrictList_sound
+  TreeTheorem77.compileMuStrict_complete
+  TreeTheorem77.compileMuStrictList_complete
+  TreeTheorem77.compileMuStrict_iff
+
+/-- info: 'TreeTheorem77.muEval_det' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.muEval_det
+
+/-- info: 'TreeTheorem77.encTree_decTree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.encTree_decTree
+
+/-- info: 'TreeTheorem77.decTree_encTree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.decTree_encTree
+
+/-- info: 'TreeTheorem77.natToAstT_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.natToAstT_spec
+
+/-- info: 'TreeTheorem77.natToAstT_astToNatT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.natToAstT_astToNatT
+
+/-- info: 'TreeTheorem77.astToNatT_natToAstT' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.astToNatT_natToAstT
+
+/-- info: 'TreeTheorem77.evalNatT_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.evalNatT_spec
+
+/-- info: 'TreeTheorem77.compileMuStrict_norm' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeTheorem77.compileMuStrict_norm
+
+/-- info: 'TreeTheorem77.compileMuStrict_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeTheorem77.compileMuStrict_iff

@@ -1,43 +1,53 @@
 import Ski.IntensionalCodeDiagonal
 
 /-!
-# Representability of All μ-Recursive Functions in Tree Calculus (`Δ`) & Classical Scott–Curry / Halting Undecidability
+# μ-Recursive Soundness, Injective Numbering, & Scott–Curry / Halting Undecidability in Tree Calculus (`Δ`)
 
 Building on Barry Jay's Tree Calculus (`Ski/TreeCalc.lean`, `Ski/TreeIntensional.lean`,
 `Ski/TreeDynamics.lean`, `Ski/TreeComputability.lean`, and `Ski/IntensionalCodeDiagonal.lean`;
-see B. Jay, *Reflective Programs in Tree Calculus* (2020–2021), p. 124, and Coq
-`https://github.com/barry-jay-personal/tree-calculus`), Kleene's μ-recursive functions (1936),
-and Barendregt (1984), this module mechanizes the bridge from internal code-level diagonalization
-(`IntensionalCodeDiagonal.tree_no_internal_decider_on_codes`) to **genuine classical
-computability and undecidability** for Tree Calculus (`Δ`), all strictly constructive
-(`∅` / `{propext}` / `{propext, Quot.sound}` only, zero `Classical.choice`, zero `Classical.em`,
-zero `native_decide`):
+see B. Jay, *Reflective Programs in Tree Calculus* (2020–2021), pp. 27, 37, 48, 86, 124–125, and
+Coq `https://github.com/barry-jay-personal/tree-calculus`, `Extensional_Programs.v` l. 309–774
+for μ-recursive representability), Kleene (1936), and Barendregt (1984), this module mechanizes
+the bridge from internal code-level diagonalization
+(`IntensionalCodeDiagonal.tree_no_internal_decider_on_codes`) to Scott–Curry and halting /
+convertibility undecidability relative to `MuRec` (with Church–Turing relating `MuRec` to
+algorithms), all strictly constructive (`∅` / `{propext}` / `{propext, Quot.sound}` only, zero
+`Classical.choice`, zero `Classical.em`, zero `native_decide`):
 
-## Part 1 — Standard μ-Recursive Functions (`MuRec`, `MuEval`) & Tree Calculus Representability
-- **`MuRec`** & **`MuEval : MuRec → List Nat → Nat → Prop`**: standard inductive syntax and
-  big-step semantics of Kleene's partial recursive functions (`zero`, `succ`, `proj`, `comp`,
-  `primRec`, `mu`).
-- **Scott numerals (`scottT n`) & fork-encoded argument lists (`listT xs`)**:
-  `scottT 0 := Δ`, `scottT (n + 1) := Δ ▲ scottT n` (normal, injective, with O(1) `triageTree`
-  branching); `listT [] := Δ`, `listT (h :: t) := Δ ▲ h ▲ listT t` (O(1) `headT`/`tailT`/`cons`).
+## Part 1 — Inductive μ-Recursive Functions (`MuRec`, `MuEval`) & One-Directional Soundness
+- **`MuRec`** & **`MuEval : MuRec → List Nat → Nat → Prop`**: inductive syntax and big-step
+  semantics of the six μ-recursive constructors (`zero`, `succ`, `proj`, `comp`, `primRec`, `mu`)
+  on `List Nat` (Jay defines `recfun` with the same six constructors in `Extensional_Programs.v`
+  l. 309–774).
+- **Jay's chain numerals (`scottT n`) & fork-encoded argument lists (`listT xs`)**:
+  `scottT 0 := Δ`, `scottT (n + 1) := Δ ▲ scottT n` (Barry Jay's **chains**, book p. 27 &
+  Ex. 6 p. 37 — retained under the identifier `scottT` for audit compatibility; not Scott
+  numerals); `listT [] := Δ`, `listT (h :: t) := Δ ▲ h ▲ listT t` (book p. 48).
 - **`compileMu : MuRec → TreeTerm`** & **`compileMu_sound`** (`{propext, Quot.sound}` only):
-  for every `f : MuRec`, inputs `xs : List Nat`, and output `v : Nat`:
-  `MuEval f xs v → TreeSteps (compileMu f ▲ listT (xs.map scottT)) (scottT v)`.
+  one-directional soundness (computes every defined value of `f`:
+  `MuEval f xs v → TreeSteps (compileMu f ▲ listT (xs.map scottT)) (scottT v)`). Note that the
+  converse is **false** for this non-strict compiler (e.g., `comp zero [mu succ]` on `[0]` and
+  `succ` on `[]` have no `MuEval` value yet reduce to chains) and compiled trees are not in
+  normal form (see `Ski/TreeTheorem77.lean` for strict normal-program adequacy). That
+  μ-recursive functions are definable in tree calculus is Jay's (book p. 48; Coq
+  `rf_to_tree_preserves_eval`).
 
-## Part 2 — Injective Gödel Encoding (`encTree`) & Internal Encoder (`astToNatT`)
+## Part 2 — Injective Numbering (`encTree`) & Internal Encoder (`astToNatT`)
 - **`encTree : TreeTerm → Nat`** (`encTree Δ = 0`, `encTree (f ▲ a) = 2 ^ encTree f * (2 * encTree a + 1)`),
-  proved injective (`encTree_inj`).
+  proved injective (`encTree_inj`; bijectivity is proved in `Ski/TreeTheorem77.lean`).
 - **`astToNatT : TreeTerm`** & **`astToNatT_spec`** (`{propext, Quot.sound}` only):
-  `∀ t : TreeTerm, TreeSteps (astToNatT ▲ astTree t) (scottT (encTree t))`.
+  `∀ t : TreeTerm, TreeSteps (astToNatT ▲ astTree t) (scottT (encTree t))` (existence of a
+  program-numbering function is asserted by Jay on p. 125; `astToNatT` operates on quotations
+  `astTree t` of arbitrary closed trees).
 
-## Part 3 — Genuine Classical Scott–Curry & Halting/Convertibility Undecidability
+## Part 3 — Scott–Curry & Normalizability / Convertibility Undecidability Relative to `MuRec`
 - **`tree_scott_curry_murec`** (`{propext, Quot.sound}` only): for any non-trivial `TreeConv`-invariant
-  predicate `P : TreeTerm → Prop`, NO μ-recursive function `f : MuRec` decides `P` on Gödel
-  codes `encTree t` (`∀ t, (P t → MuEval f [encTree t] 1) ∧ (¬ P t → MuEval f [encTree t] 0)`).
-- **`tree_wn_murec_undecidable`**: NO μ-recursive function decides `TreeWN` (halting / weak
-  normalization) on Gödel codes `encTree t`.
-- **`tree_conv_murec_undecidable`**: for every `t₀ : TreeTerm`, NO μ-recursive function decides
-  `TreeConv t t₀` on Gödel codes `encTree t`.
+  predicate `P : TreeTerm → Prop`, no `MuRec` function `f` decides `P` from the number
+  `encTree t` (`∀ t, (P t → MuEval f [encTree t] 1) ∧ (¬ P t → MuEval f [encTree t] 0)`).
+- **`tree_wn_murec_undecidable`**: no `MuRec` function decides `TreeWN` (having a normal form)
+  from `encTree t`.
+- **`tree_conv_murec_undecidable`**: for every `t₀ : TreeTerm`, no `MuRec` function decides
+  `TreeConv t t₀` from `encTree t`.
 -/
 
 set_option autoImplicit false
@@ -46,11 +56,12 @@ namespace TreeRepresentability
 
 open TreeCalc TreeIntensional TreeDynamics TreeComputability IntensionalCodeDiagonal
 
-/-! ## Part 1: Standard μ-Recursive Functions (`MuRec`, `MuEval`) & `{Δ}` Representability -/
+/-! ## Part 1: Inductive μ-Recursive Functions (`MuRec`, `MuEval`) & One-Directional `{Δ}` Soundness -/
 
 section MuRecSyntax
 
-/-- Standard inductive syntax of Kleene's partial recursive (μ-recursive) functions on `List Nat`. -/
+/-- Inductive syntax of μ-recursive functions on `List Nat` (cf. Jay's `recfun`,
+`Extensional_Programs.v` l. 309–774). -/
 inductive MuRec : Type
   | zero : MuRec
   | succ : MuRec
@@ -89,7 +100,8 @@ end MuRecSyntax
 
 section TreeDataAndCombinators
 
-/-- Scott numerals in Tree Calculus (`Δ`): `0 ↦ Δ`, `n + 1 ↦ Δ ▲ scottT n`. -/
+/-- Barry Jay's chain numerals (`Δ^n Δ`, book p. 27, Ex. 6 p. 37): `0 ↦ Δ`, `n + 1 ↦ Δ ▲ scottT n`
+(identifier `scottT` retained for audit compatibility; not Scott numerals). -/
 def scottT : Nat → TreeTerm
   | 0 => Δ
   | n + 1 => Δ ▲ scottT n
@@ -369,7 +381,7 @@ def muT (f : TreeTerm) : TreeTerm := muLoopT f ▲ scottT 0
 /-! ### Compiler `compileMu : MuRec → TreeTerm` & Constructive Soundness (`compileMu_sound`, `{propext, Quot.sound}`) -/
 
 mutual
-  /-- Compile any `MuRec` function to a closed `TreeTerm` acting on fork-encoded Scott-numeral lists. -/
+  /-- Compile a `MuRec` function to a closed `TreeTerm` acting on fork-encoded chain-numeral lists. -/
   def compileMu : MuRec → TreeTerm
     | .zero => K_t ▲ Δ
     | .succ => B_t ▲ Δ ▲ headT
@@ -412,9 +424,9 @@ theorem muLoopT_sound {fT : TreeTerm} {xsT : TreeTerm} :
     refine hstep1.trans (ih (k + 1) (fun j hj1 hj2 => hpos j (by omega) (by omega)) hzero)
 
 mutual
-  /-- **Sound Representability of All μ-Recursive Functions in Tree Calculus (`compileMu_sound`)**:
-  every `MuRec` function is faithfully represented by a closed `TreeTerm` on Scott numerals
-  (strictly constructive, `{propext, Quot.sound}` only). -/
+  /-- **One-Directional Soundness of `compileMu` (`compileMu_sound`)**:
+  computes every defined value of `f` on chain numerals (strictly constructive,
+  `{propext, Quot.sound}` only; the converse is false for this non-strict compiler). -/
   theorem compileMu_sound {f : MuRec} {xs : List Nat} {v : Nat} :
       MuEval f xs v → TreeSteps (compileMu f ▲ listT (xs.map scottT)) (scottT v)
     | .zero xs =>
@@ -442,7 +454,7 @@ mutual
         (by simpa [Nat.zero_add, listT] using compileMu_sound hzero)
       simpa [compileMu, muT, Nat.zero_add] using hloop
 
-  /-- Pointwise soundness of `compileMuList` on fork-encoded Scott-numeral lists. -/
+  /-- Pointwise soundness of `compileMuList` on fork-encoded chain-numeral lists. -/
   theorem compileMuList_sound {gs : List MuRec} {xs vs : List Nat} :
       MuEvalList gs xs vs →
       TreeSteps (compileMuList gs ▲ listT (xs.map scottT)) (listT (vs.map scottT))
@@ -462,7 +474,7 @@ end TreeDataAndCombinators
 
 section GodelEncoding
 
-/-- Canonical injective Gödel numbering `encTree : TreeTerm → Nat`:
+/-- Injective numbering `encTree : TreeTerm → Nat`:
 `encTree Δ = 0`, `encTree (f ▲ a) = 2 ^ encTree f * (2 * encTree a + 1)`. -/
 def encTree : TreeTerm → Nat
   | .node => 0
@@ -526,9 +538,9 @@ theorem encTree_inj : ∀ {t u : TreeTerm}, encTree t = encTree u → t = u := b
       obtain ⟨hf, ha⟩ := pairPow2_inj h
       rw [ihf hf, iha ha]
 
-/-! ### Arithmetic Combinators on Scott Numerals (`addT`, `doubleT`, `pow2T`, `mulT`) -/
+/-! ### Arithmetic Combinators on Chain Numerals (`addT`, `doubleT`, `pow2T`, `mulT`) -/
 
-/-- Addition on Scott numerals: `addT := Theta_t ▲ addStepC` where
+/-- Addition on chain numerals: `addT := Theta_t ▲ addStepC` where
 `addStepC ▲ r ▲ m →* mkNatCase ▲ I_t ▲ (B_t ▲ (B_t ▲ Δ) ▲ r) ▲ m`. -/
 def addStepC : TreeTerm :=
   B_t ▲ (mkNatCase ▲ I_t) ▲ (B_t ▲ (B_t ▲ Δ))
@@ -556,7 +568,7 @@ theorem addT_spec (m n : Nat) : TreeSteps (addT ▲ scottT m ▲ scottT n) (scot
     rw [heq]
     exact h1.trans (h2.trans (h3.trans (h4.trans (h5.trans (h6.trans h7)))))
 
-/-- Doubling on Scott numerals: `doubleT ▲ scottT n →* scottT (2 * n)`. -/
+/-- Doubling on chain numerals: `doubleT ▲ scottT n →* scottT (2 * n)`. -/
 def doubleT : TreeTerm := W_t ▲ addT
 
 theorem doubleT_spec (n : Nat) : TreeSteps (doubleT ▲ scottT n) (scottT (2 * n)) := by
@@ -564,7 +576,7 @@ theorem doubleT_spec (n : Nat) : TreeSteps (doubleT ▲ scottT n) (scottT (2 * n
   rw [heq]
   exact (W_t_steps addT (scottT n)).trans (addT_spec n n)
 
-/-- Power of 2 on Scott numerals: `pow2T ▲ scottT n →* scottT (2 ^ n)`. -/
+/-- Power of 2 on chain numerals: `pow2T ▲ scottT n →* scottT (2 ^ n)`. -/
 def pow2Step : TreeTerm :=
   B_t ▲ (mkNatCase ▲ (Δ ▲ Δ)) ▲ (B_t ▲ doubleT)
 
@@ -587,7 +599,7 @@ theorem pow2T_spec (n : Nat) : TreeSteps (pow2T ▲ scottT n) (scottT (2 ^ n)) :
             ((B_t_steps doubleT pow2T (scottT n)).trans
               ((TreeSteps.appR doubleT ih).trans (doubleT_spec (2 ^ n)))))))
 
-/-- Multiplication on Scott numerals: `mulT ▲ scottT m ▲ scottT n →* scottT (m * n)`. -/
+/-- Multiplication on chain numerals: `mulT ▲ scottT m ▲ scottT n →* scottT (m * n)`. -/
 def mulStep : TreeTerm :=
   B_t ▲ (mkNatCase ▲ (K_t ▲ Δ)) ▲ (B_t ▲ (S_t ▲ addT))
 
@@ -614,7 +626,7 @@ theorem mulT_spec (m n : Nat) : TreeSteps (mulT ▲ scottT m ▲ scottT n) (scot
     rw [heq]
     exact h1.trans (h2.trans (h3.trans (h4.trans (h5.trans (h6.trans h7)))))
 
-/-- Pairing on Scott numerals: `pairEncT ▲ scottT a ▲ scottT b →* scottT (2 ^ a * (2 * b + 1))`. -/
+/-- Pairing on chain numerals: `pairEncT ▲ scottT a ▲ scottT b →* scottT (2 ^ a * (2 * b + 1))`. -/
 def pairEncT : TreeTerm :=
   B_t ▲ (C_t ▲ B_t ▲ (B_t ▲ Δ ▲ doubleT)) ▲ (B_t ▲ mulT ▲ pow2T)
 
@@ -675,11 +687,11 @@ theorem astToNatT_spec (t : TreeTerm) :
 
 end GodelEncoding
 
-/-! ## Part 3: Genuine Classical Scott–Curry & Halting/Convertibility Undecidability -/
+/-! ## Part 3: Scott–Curry & Normalizability / Convertibility Undecidability Relative to `MuRec` -/
 
 section ClassicalUndecidability
 
-/-- Convert Scott numeral to Tree Calculus boolean: `0 ↦ falseT`, `n + 1 ↦ trueT`. -/
+/-- Convert chain numeral to Tree Calculus boolean: `0 ↦ falseT`, `n + 1 ↦ trueT`. -/
 def scottToBoolT : TreeTerm := natCaseT falseT (K_t ▲ trueT)
 
 theorem scottToBoolT_zero : TreeSteps (scottToBoolT ▲ scottT 0) falseT :=
@@ -694,10 +706,10 @@ def singletonT : TreeTerm := C_t ▲ Δ ▲ Δ
 theorem singletonT_steps (x : TreeTerm) : TreeSteps (singletonT ▲ x) (listT [x]) :=
   C_t_steps Δ Δ x
 
-/-- **Genuine Classical Scott–Curry Theorem for Tree Calculus (`tree_scott_curry_murec`)**:
-for any non-trivial `TreeConv`-invariant predicate `P : TreeTerm → Prop`, NO μ-recursive
-function `f : MuRec` decides `P` on Gödel codes `encTree t` (`{propext, Quot.sound}` only,
-zero `Classical.choice`, zero `Classical.em`). -/
+/-- **Scott–Curry Theorem for Tree Calculus Relative to `MuRec` (`tree_scott_curry_murec`)**:
+for any non-trivial `TreeConv`-invariant predicate `P : TreeTerm → Prop`, no `MuRec` function
+`f` decides `P` from the number `encTree t` (`{propext, Quot.sound}` only, zero
+`Classical.choice`, zero `Classical.em`). -/
 theorem tree_scott_curry_murec {P : TreeTerm → Prop}
     (hinv : ∀ x y : TreeTerm, TreeConv x y → (P x ↔ P y))
     (hpos : ∃ a : TreeTerm, P a) (hneg : ∃ b : TreeTerm, ¬ P b) :
@@ -723,16 +735,16 @@ theorem tree_scott_curry_murec {P : TreeTerm → Prop}
     have hev := compileMu_sound ((hf t).2 hnPt)
     exact treeConv_of_steps ((hD_step t).trans ((TreeSteps.appR scottToBoolT hev).trans scottToBoolT_zero))
 
-/-- **Genuine Classical Halting / Normalization Undecidability for Tree Calculus (`tree_wn_murec_undecidable`)**:
-no μ-recursive function decides `TreeWN` on Gödel codes `encTree t`. -/
+/-- **Normalizability Undecidability for Tree Calculus Relative to `MuRec` (`tree_wn_murec_undecidable`)**:
+no `MuRec` function decides `TreeWN` (having a normal form) from `encTree t`. -/
 theorem tree_wn_murec_undecidable :
     ¬ ∃ f : MuRec, ∀ t : TreeTerm,
       (TreeWN t → MuEval f [encTree t] 1) ∧ (¬ TreeWN t → MuEval f [encTree t] 0) :=
   tree_scott_curry_murec (fun _ _ h => treeWN_conv_invariant h)
     ⟨Δ, ⟨Δ, .refl Δ, .leaf⟩⟩ ⟨omega11_a, omega11_a_not_WN⟩
 
-/-- **Genuine Classical Convertibility Undecidability for Tree Calculus (`tree_conv_murec_undecidable`)**:
-for every `t₀ : TreeTerm`, no μ-recursive function decides `TreeConv t t₀` on Gödel codes `encTree t`. -/
+/-- **Convertibility Undecidability for Tree Calculus Relative to `MuRec` (`tree_conv_murec_undecidable`)**:
+for every `t₀ : TreeTerm`, no `MuRec` function decides `TreeConv t t₀` from `encTree t`. -/
 theorem tree_conv_murec_undecidable (t₀ : TreeTerm) :
     ¬ ∃ f : MuRec, ∀ t : TreeTerm,
       (TreeConv t t₀ → MuEval f [encTree t] 1) ∧ (¬ TreeConv t t₀ → MuEval f [encTree t] 0) := by
