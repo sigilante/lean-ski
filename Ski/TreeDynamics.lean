@@ -1,14 +1,18 @@
 import Ski.TreeIntensional
 
 /-!
-# Novel Tree Calculus (`Δ`) Dynamics & 3-Rule Subcalculus Phase Diagram
+# Tree Calculus (`Δ`) Minimal Divergence Threshold & 3-Rule Subcalculus Phase Diagram
 
 Building on Barry Jay's Tree Calculus (`Ski/TreeCalc.lean`, `Ski/TreeIntensional.lean`; see
 Barry Jay's Coq formalizations at `https://github.com/barry-jay-personal/tree-calculus` for
-B. Jay, *Reflective Programs in Tree Calculus* (2020–2021), as well as
-`https://github.com/Barry-Jay/Tree-calculus` (2019) and `https://github.com/Barry-Jay/SF` (2015)),
-this module establishes two new structural results for Tree Calculus (`Δ`), all strictly
-constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`):
+B. Jay, *Reflective Programs in Tree Calculus* (2020–2021) — in particular confluence (Thm 33),
+the `SK` translation (Thm 51), `isLeaf` (p. 36), and the existence of a tree without a normal
+form via `ω ω` (pp. 44, 86; Coq `omega_omega_has_no_value`) — as well as
+`https://github.com/Barry-Jay/Tree-calculus` (2019) and `https://github.com/Barry-Jay/SF`
+(2015)), this module formalizes the minimal 11-node divergence threshold and the 3-rule
+subcalculus phase diagram for Tree Calculus (`Δ`), all strictly constructive
+(`{propext, Quot.sound}` only, zero `Classical.choice`, zero `native_decide`). Throughout,
+`treeSize` counts **nodes** (not leaves in Jay's book p. 27 sense).
 
 ## Part 1 — Exact Minimal Divergence Threshold (`N₀ = 11`) & Minimal Dynamical Witnesses
 - **`TreeWN`** (`∃ M, TreeSteps t M ∧ TreeNorm M`) and **`TreeSN`** (`Acc (fun u t => TreeStep t u) t`),
@@ -16,35 +20,36 @@ constructive (`{propext, Quot.sound}` only, zero `Classical.choice`, zero `nativ
 - **General `treedev` non-normalization engine (`treedev_head_cycle_not_WN`)**: any closed
   `TreeTerm` whose Takahashi complete-development orbit `treedev^[n] t` enters a self-contained
   head cycle (`treedev^[P] h = appList h extra`, `spineLen (treedev^[i] h) ≥ 3` for all `i < P`)
-  has NO normal form (`¬ TreeWN t`, hence `¬ TreeSN t`).
+  has no normal form (`¬ TreeWN t`, hence `¬ TreeSN t`).
 - **Complete `≤ 10` Weak Normalization (`tree_le_10_WN`) & `≤ 9` Strong Normalization (`tree_le_9_SN`)**:
-  kernel-verified across all **6,918** closed `TreeTerm`s of `treeSize t ≤ 10` (every term of
-  size `≤ 10` normalizes in `≤ 46` leftmost-outermost steps) and all **2,056** closed `TreeTerm`s
-  of `treeSize t ≤ 9` (every reduction path terminates in `≤ 9` steps).
-- **Minimal Non-Normalizing Witness `omega11_a`** (11 leaves, `Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ) ▲ Δ) ▲
+  kernel-verified across all closed `TreeTerm`s of `treeSize t ≤ 10` (evaluated Catalan count:
+  6,918 trees; certified with `wnFuel 46`) and all closed `TreeTerm`s of `treeSize t ≤ 9`
+  (evaluated Catalan count: 2,056 trees; certified with `snFuel 9`).
+- **Minimal Non-Normalizing Witness `omega11_a`** (11 nodes, `Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ) ▲ Δ) ▲
   (Δ ▲ (Δ ▲ (Δ ▲ Δ)))`): enters a self-contained `treedev` head cycle at step 5 of period 35
-  emitting `+3` spine arguments per cycle → **`omega11_a_not_WN`** and **`omega11_a_not_SN`**.
+  (evaluated `+3` spine arguments per cycle) → **`omega11_a_not_WN`** and **`omega11_a_not_SN`**
+  (tightening the size of a non-normalizing tree below Jay's 24-node `ω ω`, book pp. 44, 86).
 - **`tree_divergence_threshold_11`**: `(∀ t, treeSize t ≤ 10 → TreeWN t) ∧ (∃ t, treeSize t = 11 ∧ ¬ TreeWN t)`
-  — proving **11 leaves** is the exact minimal divergence threshold of Tree Calculus (contrasting
-  with pure `S`'s sharp threshold at 8 leaves!).
+  — proving **11 nodes** is the exact minimal divergence threshold of Tree Calculus.
 
 ## Part 2 — The 3-Rule Subcalculus Phase Diagram of Tree Calculus (`{leaf, stem, fork}`)
 Dropping any single rule of `TreeStep` breaks an orthogonal structural capability:
 1. **`{leaf, fork}` (`StepLF`, dropping `stem`) — Unconditional Strong Normalization**:
    - **`stepLF_size_lt`**: `StepLF t u → treeSize u < treeSize t`.
-   - **`stepLF_SN`**: every `TreeTerm` is strongly normalizing under `StepLF` (`stem` is the exact
-     switch for non-termination and Turing universality).
-2. **`{leaf, stem}` (`StepLS`, dropping `fork`) — Full `SKI` Universality + Extensionality on `SKS_t` vs `SKK_t`**:
-   - **`trSKI_tree_stepsLS`** & **`Theta_t_stepsLS`**: all of `SKI` and Turing's `Θ` run strictly
-     inside `{leaf, stem}` with ZERO `fork` rules.
+   - **`stepLF_SN`**: every `TreeTerm` is strongly normalizing under `StepLF` (without `stem`,
+     no term diverges).
+2. **`{leaf, stem}` (`StepLS`, dropping `fork`) — Full `SKI` Simulation + Indistinguishability of `SKS_t` vs `SKK_t`**:
+   - **`trSKI_tree_stepsLS`** & **`Theta_t_stepsLS`**: Jay's `SK` translation (Thm 51) and
+     `Theta_t` run strictly inside `{leaf, stem}` with zero `fork` rules.
    - **`no_disc_SKS_SKK_in_LS`**: via a direct simulation congruence `LSExtEq` identifying `SKS_nf`
-     and `SKK_nf`, NO closed `TreeTerm` `D` can separate `SKS_t` from `SKK_t` into `trueT` vs
-     `falseT` under `StepsLS` (`fork` is the exact switch for intensionality!).
+     and `SKK_nf`, no closed `TreeTerm` `D` can separate the pair `SKS_t` vs `SKK_t` into `trueT`
+     vs `falseT` under `StepsLS` (contrasting with `TreeCalc.discSKS_tree_sep`, which uses `fork`
+     / Jay's `isLeaf` p. 36).
 3. **`{stem, fork}` (`StepSF`, dropping `leaf`) — Conservation of `isApp` (No `I`, No `K`)**:
    - **`stepSF_preserves_isApp`** & **`stepsSF_preserves_isApp`**: no application `f ▲ a` can ever
      reduce to `Δ` without `leaf`.
    - **`no_I_in_SF`** (`¬ ∃ I_t, StepsSF (I_t ▲ Δ) Δ`) and **`no_K_in_SF`**
-     (`¬ ∃ K_t, ∀ y, StepsSF (K_t ▲ Δ ▲ y) Δ`) (`leaf` is the exact switch for identity / projection!).
+     (`¬ ∃ K_t, ∀ y, StepsSF (K_t ▲ Δ ▲ y) Δ`).
 -/
 
 set_option autoImplicit false
@@ -539,7 +544,7 @@ theorem tree_sz10_all_WN {t : TreeTerm} (hsz : treeSize t = 10) : TreeWN t := by
     · exact wnFuel_sound (allPairs_sound tree_sz10_8_2_WN (mem_enumTrees 8 f hf) (mem_enumTrees 2 a (by omega)))
     · exact wnFuel_sound (allPairs_sound tree_sz10_9_1_WN (mem_enumTrees 9 f hf) (mem_enumTrees 1 a (by omega)))
 
-/-- **All 6,918 closed `TreeTerm`s of size `≤ 10` weakly normalize (`tree_le_10_WN`)**! -/
+/-- Every closed `TreeTerm` of `treeSize t ≤ 10` (evaluated count: 6,918) weakly normalizes. -/
 theorem tree_le_10_WN {t : TreeTerm} (hsz : treeSize t ≤ 10) : TreeWN t := by
   have hpos := treeSize_pos t
   have hcases : treeSize t = 1 ∨ treeSize t = 2 ∨ treeSize t = 3 ∨ treeSize t = 4 ∨
@@ -612,7 +617,7 @@ theorem tree_sz7_SN : (enumTrees 7).all (snFuel 3) = true := by decide +kernel
 theorem tree_sz8_SN : (enumTrees 8).all (snFuel 5) = true := by decide +kernel
 theorem tree_sz9_SN : (enumTrees 9).all (snFuel 9) = true := by decide +kernel
 
-/-- **All 2,056 closed `TreeTerm`s of size `≤ 9` are Strongly Normalizing (`tree_le_9_SN`)**! -/
+/-- Every closed `TreeTerm` of `treeSize t ≤ 9` (evaluated count: 2,056) is Strongly Normalizing. -/
 theorem tree_le_9_SN {t : TreeTerm} (hsz : treeSize t ≤ 9) : TreeSN t := by
   have hpos := treeSize_pos t
   have hcases : treeSize t = 1 ∨ treeSize t = 2 ∨ treeSize t = 3 ∨ treeSize t = 4 ∨
@@ -658,12 +663,12 @@ theorem allSpineGe3_sound {P : Nat} {h : TreeTerm} (hall : allSpineGe3 P h = tru
     | zero => exact of_decide_eq_true hall.1
     | succ i => exact ih hall.2 i (Nat.lt_of_succ_lt_succ hi)
 
-/-- **Minimal non-normalizing closed `TreeTerm` (11 leaves)**:
+/-- **Minimal non-normalizing closed `TreeTerm` (11 nodes)**:
 `omega11_a := Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ) ▲ Δ) ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))`. -/
 def omega11_a : TreeTerm :=
   Δ ▲ (Δ ▲ Δ) ▲ (Δ ▲ (Δ ▲ Δ) ▲ Δ) ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ)))
 
-/-- Second minimal non-normalizing closed `TreeTerm` (11 leaves):
+/-- Second minimal non-normalizing closed `TreeTerm` (11 nodes):
 `omega11_b := Δ ▲ (Δ ▲ Δ) ▲ Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))) ▲ (Δ ▲ (Δ ▲ Δ))`. -/
 def omega11_b : TreeTerm :=
   Δ ▲ (Δ ▲ Δ) ▲ Δ ▲ (Δ ▲ (Δ ▲ (Δ ▲ Δ))) ▲ (Δ ▲ (Δ ▲ Δ))
@@ -679,12 +684,12 @@ theorem omega11_a_init_eq : treedevN 5 omega11_a = appList headA initArgsA := by
 theorem omega11_a_cycle_eq : treedevN 35 headA = appList headA extraA := by decide +kernel
 theorem omega11_a_cycle_ge3 : allSpineGe3 35 headA = true := by decide +kernel
 
-/-- **`omega11_a_not_WN`**: `omega11_a` (11 leaves) has NO normal form at all! -/
+/-- **`omega11_a_not_WN`**: `omega11_a` (11 nodes) has no normal form. -/
 theorem omega11_a_not_WN : ¬ TreeWN omega11_a :=
   treedev_head_cycle_not_WN (by omega) omega11_a_init_eq omega11_a_cycle_eq
     (allSpineGe3_sound omega11_a_cycle_ge3)
 
-/-- **`omega11_a_not_SN`**: `omega11_a` (11 leaves) is not strongly normalizing! -/
+/-- **`omega11_a_not_SN`**: `omega11_a` (11 nodes) is not strongly normalizing. -/
 theorem omega11_a_not_SN : ¬ TreeSN omega11_a :=
   fun h => omega11_a_not_WN (treeSN_imp_WN h)
 
@@ -1106,13 +1111,13 @@ theorem no_K_in_SF : ¬ ∃ K_t : TreeTerm, ∀ y, StepsSF (K_t ▲ Δ ▲ y) Δ
   exact stepsSF_preserves_isApp (h Δ) trivial
 
 /-- Combined summary theorem of `Ski.TreeDynamics`:
-1. Exact minimal divergence threshold of Tree Calculus is 11 leaves (`≤ 10` all WN, `≤ 9` all SN,
+1. Exact minimal divergence threshold of Tree Calculus is 11 nodes (`≤ 10` all WN, `≤ 9` all SN,
    `omega11_a` of size 11 is neither WN nor SN).
-2. All 3 rules of Tree Calculus (`leaf`, `stem`, `fork`) are strictly indispensable along
-   orthogonal axes: `{leaf, fork}` is unconditionally SN, `{leaf, stem}` simulates all of `SKI`
-   yet cannot separate `SKS_t` from `SKK_t`, and `{stem, fork}` conserves `isApp` (no `I`, no `K`). -/
+2. The 3-rule subcalculus phase diagram: `{leaf, fork}` is unconditionally SN, `{leaf, stem}`
+   simulates `SKI` (cf. Jay Thm 51) yet cannot separate `SKS_t` from `SKK_t`, and `{stem, fork}`
+   conserves `isApp` (no `I`, no `K`). -/
 theorem treeDynamics_summary :
-    -- 1. Exact minimal divergence threshold at 11 leaves
+    -- 1. Exact minimal divergence threshold at 11 nodes
     ((∀ t, treeSize t ≤ 10 → TreeWN t) ∧
      (∀ t, treeSize t ≤ 9 → TreeSN t) ∧
      (treeSize omega11_a = 11 ∧ ¬ TreeWN omega11_a ∧ ¬ TreeSN omega11_a)) ∧
