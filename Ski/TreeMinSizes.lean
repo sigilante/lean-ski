@@ -37,11 +37,11 @@ program rather than a duplicator; we state each law explicitly):
 - **`K`** (`∀ x y, TreeConv (t ▲ x ▲ y) x`): **2 nodes**, **unique** (Jay's `K_t = Δ ▲ Δ`,
   p. 29; `min_K_size_2_unique`).
 - **`K I`** (`∀ x y, TreeConv (t ▲ x ▲ y) y`): **7 nodes**, **unique** (Jay's `K I`, whose tree,
-  law, and size 7 are in Jay pp. 32, 40, 42; leastness and uniqueness are new here:
+  law, and size 7 are in Jay pp. 32, 40, 42; leastness and uniqueness were not found in his book or Coq files:
   `min_KI_size_7_unique`, 0 in sizes `≤ 6`, 1 of evaluated 132 at size 7).
 - **Duplicator `x y y`** (`∀ x y, TreeConv (t ▲ x ▲ y) (x ▲ y ▲ y)`): **7 nodes**, **unique**
   (Jay's `d{I} = Δ ▲ (Δ ▲ I_t)`, pp. 29, 42, 45, 46, whose law is his `d`-equation at `x = I`;
-  leastness and uniqueness are new here: `min_W_size_7_unique`, 0 in sizes `≤ 6`, 1 of evaluated
+  leastness and uniqueness were not found in his book or Coq files: `min_W_size_7_unique`, 0 in sizes `≤ 6`, 1 of evaluated
   132 at size 7).
 - **9-Node Lower Bounds (`no_B_le_9`, `no_C_le_9`, `no_S_le_9`, `no_M_le_9`)**: across all closed
   `TreeTerm`s of `treeSize ≤ 9` (evaluated Catalan count: 2,056 trees), **zero** closed
