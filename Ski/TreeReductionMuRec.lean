@@ -1,16 +1,19 @@
 import Ski.TreeTheorem77
 
 /-!
-# Tree Calculus Reduction as a `MuRec` Function & Bidirectional Model Equivalence (Tree-Calculus Analogue of Jay's Theorem 77)
+# Tree Calculus Reduction in `MuRec`, `wn_iff_defined`, Normal-Program Numbering (`p125`), & Bidirectional Model Equivalence (Tree-Calculus Analogue of Jay & Vergara's Theorem 77)
 
 Building on `Ski/TreeCalc.lean`, `Ski/TreeIntensional.lean`, `Ski/TreeDynamics.lean`,
 `Ski/TreeRepresentability.lean`, and `Ski/TreeTheorem77.lean` (citing B. Jay, *Reflective
-Programs in Tree Calculus* (2020–2021), pp. 27, 37, 48, 124–125, 141–148 — where Theorem 77 is
-stated in prose for SF-calculus on p. 148 without a mechanized tree-calculus proof — and Coq
-`https://github.com/barry-jay-personal/tree-calculus`, `Extensional_Programs.v` l. 309–774;
-Kleene 1936; Barendregt 1984), this module formalizes the remaining reverse direction of the
-tree-calculus analogue of Theorem 77, all strictly constructive (`{propext, Quot.sound}` / `∅`
-only, zero `Classical.choice`, zero `Classical.em`, zero `native_decide`):
+Programs in Tree Calculus* (2020–2021), pp. 27, 37, 45–48, 66–67, 124–125, and Appendix A with
+Vergara, pp. 141–148 — where Theorem 77 is stated in prose for the SF-calculus on p. 148 with no
+tree-calculus version stated there — and Coq `https://github.com/barry-jay-personal/tree-calculus`,
+`Extensional_Programs.v` l. 309–774; Kleene 1936; Barendregt 1984), this module formalizes the
+reverse direction (trees → numbers) together with the sharper forward completeness theorem
+(`wn_iff_defined`) and normal-program wrappers (`prog`, `quot_num`, `p125`), completing all four
+ingredients of the tree-calculus analogue of Jay & Vergara's Theorem 77 — all strictly constructive
+(`{propext, Quot.sound}` / `∅` only, zero `Classical.choice`, zero `Classical.em`, zero
+`native_decide`):
 
 ## Part 1 — Total Primitive-Recursive `MuRec` Arithmetic & Pairing Library
 - Total `MuRec` combinators for constants, addition, multiplication, predecessor, truncated
@@ -1265,8 +1268,8 @@ theorem decompileTree_iff (p : TreeTerm) (k : Nat) (xs : List Nat) (v : Nat)
       (decChainMu_iff (encTree (scottT v)) v).mpr rfl
     exact muEval_comp1 heval hdec
 
-/-- **Bidirectional Model Equivalence (`tree_murec_model_equiv`, Tree-Calculus Analogue of Jay's
-Theorem 77)**:
+/-- **Bidirectional Model Equivalence (`tree_murec_model_equiv`, Tree-Calculus Analogue of Jay &
+Vergara's Theorem 77)**:
 1. Every `MuRec` function `f` is realized with two-way adequacy by a **normal Tree Calculus
    program** `p` (`TreeNorm p`).
 2. Conversely, for every arity `k` and every normal Tree Calculus program `p` (`TreeNorm p`),
@@ -1281,6 +1284,230 @@ theorem tree_murec_model_equiv :
   ⟨fun f => ⟨compileMuStrict f, compileMuStrict_norm f, fun xs v => compileMuStrict_iff f xs v⟩,
    fun p k _ => ⟨decompileTree p k, fun xs v hlen => decompileTree_iff p k xs v hlen⟩⟩
 
+/-- Explicit numeric recoding formula (Ingredient 2 of Jay & Vergara's Theorem 77):
+`encTree (scottT n) = 2 ^ n - 1` (computed by `encChainMu`, inverted by `decChainMu`). -/
+theorem encTree_scottT_eq : ∀ n : Nat, encTree (scottT n) = 2 ^ n - 1
+  | 0 => rfl
+  | n + 1 => by
+    have ih := encTree_scottT_eq n
+    have hpos : 1 ≤ 2 ^ n := Nat.pow_pos (by omega)
+    simp only [scottT, encTree, Nat.pow_zero, Nat.one_mul, ih, Nat.pow_succ]
+    omega
+
 end ModelEquivalence
+
+/-! ## Part 5: Stronger Completeness (`wn_iff_defined`), Normal-Program Wrappers (`prog`, `p125`), & Unary Programs -/
+
+section StrongerCompletenessAndPrograms
+
+/-- General normal-form inversion for `muStrictLoop`: if `treedevN N (muStrictLoop fT ▲ scottT k ▲ xsT)`
+reaches ANY normal form `M`, then `M` must be a chain `scottT v`. -/
+theorem muLoop_norm_inv {fT : TreeTerm} (hfT : TreeNorm fT) :
+    ∀ (B N k : Nat) (xsT M : TreeTerm), TreeNorm xsT → TreeNorm M → N ≤ B →
+      treedevN N (muStrictLoop fT ▲ scottT k ▲ xsT) = M →
+      ∃ v : Nat, M = scottT v := by
+  intro B
+  induction B with
+  | zero =>
+    intro N k xsT M _ hM hle hdev
+    have h0 : N = 0 := by omega
+    subst h0
+    simp only [treedevN] at hdev
+    have hnot : ¬ TreeNorm (muStrictLoop fT ▲ scottT k ▲ xsT) := by intro h; cases h
+    exact False.elim (hnot (hdev ▸ hM))
+  | succ B ih =>
+    intro N k xsT M hxs hM hle hdev
+    have hunf := treedevN_of_steps (muStrictLoop_unfold fT (scottT k) xsT) hM hdev
+    obtain ⟨w, _, N', hlt, b', hb', hM'⟩ :=
+      forceChain_treedevN_inv N N (fT ▲ (Δ ▲ scottT k ▲ xsT))
+        (muBranch (muStrictLoop fT) (scottT k) xsT) M hM (Nat.le_refl N) hunf
+    have hb_eq : b' = muBranch (muStrictLoop fT) (scottT k) xsT :=
+      treeSteps_norm_eq (muBranch_norm (muStrictLoop_norm hfT) (scottT_norm k) hxs) hb'
+    subst hb_eq
+    cases w with
+    | zero =>
+      have hconv : TreeConv (scottT k) M :=
+        (treeConv_of_steps (muBranch_zero (muStrictLoop fT) (scottT k) xsT)).symm.trans
+          (hM' ▸ treeConv_of_steps (treedevN_steps N' (muBranch (muStrictLoop fT) (scottT k) xsT ▲ scottT 0)))
+      exact ⟨k, (treeConv_normal_eq (scottT_norm k) hM hconv).symm⟩
+    | succ w' =>
+      have hM'' : treedevN N' (muStrictLoop fT ▲ scottT (k + 1) ▲ xsT) = M :=
+        treedevN_of_steps (muBranch_succ (muStrictLoop fT) (scottT k) xsT w') hM hM'
+      exact ih N' (k + 1) xsT M hxs hM (by omega) hM''
+
+/-- Every normal form reached by `compileMuStrict f ▲ listT (xs.map scottT)` is a chain `scottT v`. -/
+theorem compileMuStrict_norm_is_chain : ∀ (f : MuRec) (xs : List Nat) (M : TreeTerm),
+    TreeNorm M →
+    TreeConv (compileMuStrict f ▲ listT (xs.map scottT)) M →
+    ∃ v : Nat, M = scottT v
+  | .zero, xs, M, hM, hc => by
+    have h := (treeConv_of_steps (TreeSteps.single (.leaf Δ (listT (xs.map scottT))))).symm.trans hc
+    exact ⟨0, (treeConv_normal_eq (scottT_norm 0) hM h).symm⟩
+  | .succ, xs, M, hM, hc => by
+    cases xs with
+    | nil =>
+      have hwn : TreeWN (divNorm ▲ Δ) :=
+        (treeWN_conv_invariant ((treeConv_of_steps succStrict_nil).symm.trans hc)).mpr ⟨M, .refl M, hM⟩
+      exact False.elim (divNorm_app_not_WN Δ hwn)
+    | cons n rest =>
+      have h := (treeConv_of_steps (succStrict_cons (scottT n) (rest.map scottT))).symm.trans hc
+      exact ⟨n + 1, (treeConv_normal_eq (scottT_norm (n + 1)) hM h).symm⟩
+  | .proj i, xs, M, hM, hc => by
+    have h := (treeConv_of_steps (projStrict_spec i xs)).symm.trans hc
+    exact ⟨xs.getD i 0, (treeConv_normal_eq (scottT_norm (xs.getD i 0)) hM h).symm⟩
+  | .comp f gs, xs, M, hM, hc => by
+    have hc' : TreeConv (compileMuStrictList gs ▲ listT (xs.map scottT) ▲ compileMuStrict f) M :=
+      (treeConv_of_steps (cNorm_steps (compileMuStrictList gs) (compileMuStrict f) (listT (xs.map scottT)))).symm.trans hc
+    obtain ⟨vs, _, hf⟩ := compileMuStrictList_complete gs xs (compileMuStrict f) M hM hc'
+    exact compileMuStrict_norm_is_chain f vs M hM hf
+  | .primRec base step, xs, M, hM, hc => by
+    cases xs with
+    | nil =>
+      have hwn : TreeWN (divNorm ▲ Δ) :=
+        (treeWN_conv_invariant ((treeConv_of_steps (primRecStrict_nil (compileMuStrict base) (compileMuStrict step))).symm.trans hc)).mpr
+          ⟨M, .refl M, hM⟩
+      exact False.elim (divNorm_app_not_WN Δ hwn)
+    | cons n rest =>
+      cases n with
+      | zero =>
+        have hb : TreeConv (compileMuStrict base ▲ listT (rest.map scottT)) M :=
+          (treeConv_of_steps (primRecStrict_zero (compileMuStrict base) (compileMuStrict step) (listT (rest.map scottT)))).symm.trans hc
+        exact compileMuStrict_norm_is_chain base rest M hM hb
+      | succ n =>
+        have hstep : TreeConv
+            (forceChain ▲ (primRecStrict (compileMuStrict base) (compileMuStrict step) ▲ (Δ ▲ scottT n ▲ listT (rest.map scottT))) ▲
+              (bNorm (compileMuStrict step) (bNorm (Δ ▲ scottT n) (cNorm Δ (listT (rest.map scottT)))))) M :=
+          (treeConv_of_steps (primRecStrict_succ (compileMuStrict base) (compileMuStrict step) (listT (rest.map scottT)) n)).symm.trans hc
+        obtain ⟨r, _, hs⟩ := forceChain_conv_norm_inv hM hstep
+        have hs' : TreeConv (compileMuStrict step ▲ listT ((n :: r :: rest).map scottT)) M :=
+          (treeConv_of_steps ((bNorm_steps (compileMuStrict step) _ (scottT r)).trans
+            (TreeSteps.appR (compileMuStrict step)
+              ((bNorm_steps (Δ ▲ scottT n) (cNorm Δ (listT (rest.map scottT))) (scottT r)).trans
+                (TreeSteps.appR (Δ ▲ scottT n) (cNorm_steps Δ (listT (rest.map scottT)) (scottT r))))))).symm.trans hs
+        exact compileMuStrict_norm_is_chain step (n :: r :: rest) M hM hs'
+  | .mu f, xs, M, hM, hc => by
+    have hc' : TreeConv (muStrictLoop (compileMuStrict f) ▲ scottT 0 ▲ listT (xs.map scottT)) M :=
+      (treeConv_of_steps (muStrict_steps (compileMuStrict f) (listT (xs.map scottT)))).symm.trans hc
+    obtain ⟨N, hN⟩ := treeConv_to_treedevN hc' hM
+    exact muLoop_norm_inv (compileMuStrict_norm f) N N 0 (listT (xs.map scottT)) M
+      (listT_scottT_norm xs) hM (Nat.le_refl N) hN
+
+/-- **Exact Normal-Form Completeness (`wn_iff_defined`)**:
+`compileMuStrict f ▲ listT (xs.map scottT)` has a normal form (`TreeWN`) **if and only if**
+`f` has a value on `xs` (`∃ v, MuEval f xs v`). Where `f` is undefined, the compiled program has
+no normal form at all. -/
+theorem wn_iff_defined (f : MuRec) (xs : List Nat) :
+    TreeWN (compileMuStrict f ▲ listT (xs.map scottT)) ↔ ∃ v : Nat, MuEval f xs v := by
+  constructor
+  · rintro ⟨M, hsteps, hM⟩
+    have hc := treeConv_of_steps hsteps
+    obtain ⟨v, rfl⟩ := compileMuStrict_norm_is_chain f xs M hM hc
+    exact ⟨v, (compileMuStrict_iff f xs v).mp hc⟩
+  · rintro ⟨v, hv⟩
+    exact ⟨scottT v, compileMuStrict_sound hv, scottT_norm v⟩
+
+/-- Constant-returning normal thunk (`thunk t ▲ z →* t`, always `TreeNorm`, zero axioms). -/
+def thunk : TreeTerm → TreeTerm
+  | Δ => K_t ▲ Δ
+  | .app f a => sNorm (thunk f) (thunk a)
+
+theorem thunk_norm : ∀ t : TreeTerm, TreeNorm (thunk t)
+  | Δ => .fork .leaf .leaf
+  | .app f a => sNorm_norm (thunk_norm f) (thunk_norm a)
+
+theorem thunk_steps : ∀ (t z : TreeTerm), TreeSteps (thunk t ▲ z) t
+  | Δ, z => TreeSteps.single (.leaf Δ z)
+  | .app f a, z =>
+    (sNorm_steps (thunk f) (thunk a) z).trans (TreeSteps.app (thunk_steps f z) (thunk_steps a z))
+
+/-- Normal-form wrapper `prog t := sNorm (thunk t) I_t` (implementing Jay's bracket `[z](t z)`,
+book p. 45): `prog t` is ALWAYS a normal program (`TreeNorm`) and satisfies `prog t ▲ z →* t ▲ z`. -/
+def prog (t : TreeTerm) : TreeTerm := sNorm (thunk t) I_t
+
+theorem prog_norm (t : TreeTerm) : TreeNorm (prog t) :=
+  sNorm_norm (thunk_norm t) I_t_norm
+
+theorem prog_steps (t z : TreeTerm) : TreeSteps (prog t ▲ z) (t ▲ z) :=
+  (sNorm_steps (thunk t) I_t z).trans (TreeSteps.app (thunk_steps t z) (I_t_steps z))
+
+/-- Normal-program quotation-to-number encoder (`TreeNorm`). -/
+def astToNatP : TreeTerm := prog astToNatT
+
+/-- Normal-program number-to-quotation decoder (`TreeNorm`). -/
+def natToAstP : TreeTerm := prog natToAstT
+
+/-- **`quot_num`**: two normal programs convert bijectively between quotations `astTree t` and
+chains `scottT (encTree t)` for all trees `t` and all `n : Nat`. -/
+theorem quot_num :
+    TreeNorm astToNatP ∧ TreeNorm natToAstP ∧
+    (∀ t : TreeTerm, TreeSteps (astToNatP ▲ astTree t) (scottT (encTree t))) ∧
+    (∀ n : Nat, TreeSteps (natToAstP ▲ scottT n) (astTree (decTree n))) :=
+  ⟨prog_norm astToNatT, prog_norm natToAstT,
+   fun t => (prog_steps astToNatT (astTree t)).trans (astToNatT_spec t),
+   fun n => (prog_steps natToAstT (scottT n)).trans (natToAstT_spec n)⟩
+
+/-- Normal-program encoder from normal programs `p` to chains `scottT (encTree p)`. -/
+def progToNatP : TreeTerm := prog (bNorm astToNatT quoteTree)
+
+/-- Normal-program decoder from chains `scottT (encTree t)` back to `t`. -/
+def natToProgP : TreeTerm := prog evalNatT
+
+/-- **`p125`** (mechanizing Jay's p. 125 assertion for normal programs):
+`progToNatP` and `natToProgP` are both **normal programs** (`TreeNorm`); `progToNatP` maps every
+normal program `p` to `scottT (encTree p)`, and `natToProgP` maps `scottT (encTree p)` back to `p`. -/
+theorem p125 :
+    TreeNorm progToNatP ∧ TreeNorm natToProgP ∧
+    (∀ p : TreeTerm, TreeNorm p → TreeSteps (progToNatP ▲ p) (scottT (encTree p))) ∧
+    (∀ p : TreeTerm, TreeNorm p → TreeSteps (natToProgP ▲ scottT (encTree p)) p) ∧
+    (∀ p : TreeTerm, TreeNorm p → TreeSteps (natToProgP ▲ (progToNatP ▲ p)) p) :=
+  ⟨prog_norm _, prog_norm _,
+   fun p hp =>
+     (prog_steps (bNorm astToNatT quoteTree) p).trans
+       ((bNorm_steps astToNatT quoteTree p).trans
+         ((TreeSteps.appR astToNatT (quoteTree_spec hp)).trans (astToNatT_spec p))),
+   fun p _ => (prog_steps evalNatT (scottT (encTree p))).trans (evalNatT_spec p),
+   fun p hp =>
+     (TreeSteps.appR natToProgP
+       ((prog_steps (bNorm astToNatT quoteTree) p).trans
+         ((bNorm_steps astToNatT quoteTree p).trans
+           ((TreeSteps.appR astToNatT (quoteTree_spec hp)).trans (astToNatT_spec p))))).trans
+       ((prog_steps evalNatT (scottT (encTree p))).trans (evalNatT_spec p))⟩
+
+/-- `encTree` is a bijection on *all* trees, not on normal programs alone: `4 = encTree (Δ ▲ Δ ▲ Δ ▲ Δ)`
+and `Δ ▲ Δ ▲ Δ ▲ Δ` is not a normal program. -/
+theorem encTree_four_not_program :
+    encTree (Δ ▲ Δ ▲ Δ ▲ Δ) = 4 ∧ ¬ TreeNorm (Δ ▲ Δ ▲ Δ ▲ Δ) :=
+  ⟨rfl, fun h => by cases h⟩
+
+/-- Unary normal-program compiler: wraps `compileMuStrict f` to take a single chain `scottT n`
+directly instead of a 1-element list. -/
+def compileUnary (f : MuRec) : TreeTerm := bNorm (compileMuStrict f) (cNorm Δ Δ)
+
+theorem compileUnary_norm (f : MuRec) : TreeNorm (compileUnary f) :=
+  bNorm_norm (compileMuStrict_norm f) (cNorm_norm .leaf .leaf)
+
+theorem compileUnary_steps (f : MuRec) (x : TreeTerm) :
+    TreeSteps (compileUnary f ▲ x) (compileMuStrict f ▲ (Δ ▲ x ▲ Δ)) :=
+  (bNorm_steps (compileMuStrict f) (cNorm Δ Δ) x).trans
+    (TreeSteps.appR (compileMuStrict f) (cNorm_steps Δ Δ x))
+
+/-- **`unary_murec_tree`**: for every `f : MuRec`, `compileUnary f` is a normal program taking
+`scottT n` directly to `scottT v` iff `MuEval f [n] v`, and having a normal form iff `∃ v, MuEval f [n] v`. -/
+theorem unary_murec_tree (f : MuRec) :
+    TreeNorm (compileUnary f) ∧
+    (∀ n v : Nat, TreeSteps (compileUnary f ▲ scottT n) (scottT v) ↔ MuEval f [n] v) ∧
+    (∀ n : Nat, TreeWN (compileUnary f ▲ scottT n) ↔ ∃ v : Nat, MuEval f [n] v) := by
+  refine ⟨compileUnary_norm f, fun n v => ?_, fun n => ?_⟩
+  · constructor
+    · intro hs
+      have hc : TreeConv (compileMuStrict f ▲ listT ([n].map scottT)) (scottT v) :=
+        (treeConv_of_steps (compileUnary_steps f (scottT n))).symm.trans (treeConv_of_steps hs)
+      exact (compileMuStrict_iff f [n] v).mp hc
+    · intro hv
+      exact (compileUnary_steps f (scottT n)).trans (compileMuStrict_sound hv)
+  · rw [treeWN_conv_invariant (treeConv_of_steps (compileUnary_steps f (scottT n)))]
+    exact wn_iff_defined f [n]
+
+end StrongerCompletenessAndPrograms
 
 end TreeReductionMuRec

@@ -28337,3 +28337,45 @@ open Ski.Audit
 
 /-- info: 'TreeReductionMuRec.tree_murec_model_equiv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeReductionMuRec.tree_murec_model_equiv
+
+-- #5680 upgrades: wn_iff_defined, normal-program wrappers prog / quot_num / p125, unary_murec_tree, encTree_scottT_eq
+#audit_clean
+  TreeReductionMuRec.encTree_scottT_eq
+  TreeReductionMuRec.muLoop_norm_inv
+  TreeReductionMuRec.compileMuStrict_norm_is_chain
+  TreeReductionMuRec.wn_iff_defined
+  TreeReductionMuRec.thunk
+  TreeReductionMuRec.thunk_norm
+  TreeReductionMuRec.thunk_steps
+  TreeReductionMuRec.prog
+  TreeReductionMuRec.prog_norm
+  TreeReductionMuRec.prog_steps
+  TreeReductionMuRec.astToNatP
+  TreeReductionMuRec.natToAstP
+  TreeReductionMuRec.quot_num
+  TreeReductionMuRec.progToNatP
+  TreeReductionMuRec.natToProgP
+  TreeReductionMuRec.p125
+  TreeReductionMuRec.encTree_four_not_program
+  TreeReductionMuRec.compileUnary
+  TreeReductionMuRec.compileUnary_norm
+  TreeReductionMuRec.compileUnary_steps
+  TreeReductionMuRec.unary_murec_tree
+
+/-- info: 'TreeReductionMuRec.prog_norm' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeReductionMuRec.prog_norm
+
+/-- info: 'TreeReductionMuRec.prog_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms TreeReductionMuRec.prog_steps
+
+/-- info: 'TreeReductionMuRec.wn_iff_defined' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.wn_iff_defined
+
+/-- info: 'TreeReductionMuRec.quot_num' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.quot_num
+
+/-- info: 'TreeReductionMuRec.p125' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.p125
+
+/-- info: 'TreeReductionMuRec.unary_murec_tree' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.unary_murec_tree

@@ -27,8 +27,9 @@ algorithms), all strictly constructive (`∅` / `{propext}` / `{propext, Quot.so
   one-directional soundness (computes every defined value of `f`:
   `MuEval f xs v → TreeSteps (compileMu f ▲ listT (xs.map scottT)) (scottT v)`). Note that the
   converse is **false** for this non-strict compiler (e.g., `comp zero [mu succ]` on `[0]` and
-  `succ` on `[]` have no `MuEval` value yet reduce to chains) and compiled trees are not in
-  normal form (see `Ski/TreeTheorem77.lean` for strict normal-program adequacy). That
+  `succ` on `[]` have no `MuEval` value yet reduce to chains) and compiled trees need not be in
+  normal form (see `Ski/TreeTheorem77.lean` and `Ski/TreeReductionMuRec.lean` for strict
+  normal-program adequacy and `wn_iff_defined`). That
   μ-recursive functions are definable in tree calculus is Jay's (book p. 48; Coq
   `rf_to_tree_preserves_eval`).
 

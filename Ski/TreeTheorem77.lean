@@ -5,12 +5,16 @@ import Ski.TreeRepresentability
 
 Building on Barry Jay's Tree Calculus (`Ski/TreeCalc.lean`, `Ski/TreeIntensional.lean`,
 `Ski/TreeDynamics.lean`, `Ski/IntensionalCodeDiagonal.lean`, and `Ski/TreeRepresentability.lean`;
-see B. Jay, *Reflective Programs in Tree Calculus* (2020–2021), pp. 27, 37, 43–48, 86, 124–125,
-and Coq `https://github.com/barry-jay-personal/tree-calculus`, `Extensional_Programs.v`
-l. 309–774), Kleene (1936), and Barendregt (1984), this module formalizes the three foundational
-components for the tree-calculus analogue of Jay's Theorem 77 — all strictly constructive
-(`{propext, Quot.sound}` / `∅` only, zero `Classical.choice`, zero `Classical.em`, zero
-`native_decide`):
+see B. Jay, *Reflective Programs in Tree Calculus* (2020–2021), pp. 27, 37, 45–48, 66–67, 86,
+124–125, Appendix A with Vergara pp. 141–148, and Coq
+`https://github.com/barry-jay-personal/tree-calculus`, `Extensional_Programs.v` l. 309–774),
+Kleene (1936), and Barendregt (1984), this module formalizes the forward-direction components
+(numbers → trees, bijective tree numbering, and strict normal-program compilation) — all strictly
+constructive (`{propext, Quot.sound}` / `∅` only, zero `Classical.choice`, zero `Classical.em`,
+zero `native_decide`). The converse direction (tree reduction as a `MuRec` function), `wn_iff_defined`,
+and normal-program wrappers `prog`/`p125` are formalized in `Ski/TreeReductionMuRec.lean`; note
+that Jay and Vergara state Theorem 77 in prose for the SF-calculus only (p. 148) and do not state
+a tree-calculus version there.
 
 ## Part 1 — Determinism of `MuEval` & Explicit Bijection `encTree ↔ decTree`
 - **`muEval_det`** & **`muEvalList_det`**: determinism of the inductive big-step evaluation
@@ -18,6 +22,8 @@ components for the tree-calculus analogue of Jay's Theorem 77 — all strictly c
 - **`decTree : Nat → TreeTerm`**: explicit inverse to `TreeRepresentability.encTree`, defined via
   fuel-bounded 2-adic valuation / odd-part extraction `splitPow2`, with **`encTree_decTree`**
   (`∀ n, encTree (decTree n) = n`) and **`decTree_encTree`** (`∀ t, decTree (encTree t) = t`).
+  Note: `encTree` is a bijection from **all** trees to `Nat`, not from normal programs alone
+  (for example, `encTree (Δ ▲ Δ ▲ Δ ▲ Δ) = 4`, which is not a normal program).
 
 ## Part 2 — Internal Tree Decoder `natToAstT` & Round-Trip Bijection Inside `{Δ}`
 Using Jay's **chains** `scottT n = Δ^n Δ` (book p. 27, Ex. 6 p. 37; identifier `scottT` from
@@ -26,19 +32,25 @@ Using Jay's **chains** `scottT n = Δ^n Δ` (book p. 27, Ex. 6 p. 37; identifier
 - **`splitPow2T`** (`n ≥ 1 → splitPow2T ▲ scottT n →* Δ ▲ scottT (splitPow2 n).1 ▲ scottT (splitPow2 n).2`),
 - **`natToAstT`** & **`natToAstT_spec`**:
   `∀ n : Nat, TreeSteps (natToAstT ▲ scottT n) (astTree (decTree n))`.
-- **Internal round-trip theorems** (mechanizing Jay's p. 125 assertion on quotations and programs):
+- **Internal round-trip theorems on quotations** (note: `natToAstT`, `astToNatT`, `evalNatT` use
+  `Theta_t` and are not themselves normal programs; see `Ski/TreeReductionMuRec.lean` for their
+  normal-program versions via Jay's bracket `[z](t z)` and the p. 125 theorem for programs):
   - **`natToAstT_astToNatT`**: `∀ t, TreeSteps (natToAstT ▲ (astToNatT ▲ astTree t)) (astTree t)`
   - **`astToNatT_natToAstT`**: `∀ n, TreeSteps (astToNatT ▲ (natToAstT ▲ scottT n)) (scottT n)`
   - **`evalNatT_spec`**: `∀ t, TreeSteps (evalNatT ▲ scottT (encTree t)) t` and
     **`evalNatT_dec`**: `∀ n, TreeSteps (evalNatT ▲ scottT n) (decTree n)`.
 
 ## Part 3 — Strict Normal-Program Compiler `compileMuStrict` & Two-Way Adequacy (`compileMuStrict_iff`)
-- Normal-form combinator toolkit (`bNorm`, `sNorm`, `cNorm`, `wait2`, `Y2_norm`, `divNorm`,
-  `forceChain`) keeping every compiled `MuRec` function in **normal form** (`TreeNorm`).
+- Normal-form combinator toolkit (`bNorm`, `sNorm`, `cNorm`, `wait2` [Jay's `wait`, p. 45],
+  `Y2_norm` [satisfying the law of Jay's `Z`, pp. 46–47], `divNorm`, `forceChain`) keeping every
+  compiled `MuRec` function in **normal form** (`TreeNorm`).
 - **`compileMuStrict : MuRec → TreeTerm`** & **`compileMuStrict_norm`**:
   `∀ f : MuRec, TreeNorm (compileMuStrict f)` — every compiled μ-recursive function is a normal
-  program (following Jay's insistence on normal-form programs via `Y2`, book pp. 8, 43–48).
-- **`compileMuStrict_iff`** (two-way adequacy, fixing non-strict composition and empty `succ`):
+  program (Jay's Coq `Extensional_Programs.v` has `rf_to_tree_preserves_eval`, `minrec_red`,
+  `mu_succ_program`, without a general normal-program theorem or strictness/converse; strictness
+  via `forceChain` and `forceChain_conv_norm_inv` is new here as far as we found in Jay's sources).
+- **`compileMuStrict_iff`** (two-way adequacy on chain outputs; upgraded to full `TreeWN`
+  characterization `wn_iff_defined` in `Ski/TreeReductionMuRec.lean`):
   `∀ (f : MuRec) (xs : List Nat) (v : Nat), TreeConv (compileMuStrict f ▲ listT (xs.map scottT)) (scottT v) ↔ MuEval f xs v`.
 -/
 
@@ -546,8 +558,9 @@ theorem cNorm_norm {f y : TreeTerm} (hf : TreeNorm f) (hy : TreeNorm y) : TreeNo
 theorem cNorm_steps (f y z : TreeTerm) : TreeSteps (cNorm f y ▲ z) ((f ▲ z) ▲ y) :=
   .step (.stem (K_t ▲ y) f z) (.single (.appR (f ▲ z) (.leaf y z)))
 
-/-- Normal-form 2-argument waiting application (Jay's `wait`, book p. 43):
-`wait2 f g ▲ z →* f ▲ g ▲ z` and `TreeNorm (wait2 f g)` whenever `TreeNorm f ∧ TreeNorm g`. -/
+/-- Normal-form waiting application (Jay's `wait`, book p. 45; his `wait2` on p. 46 waits for two
+further arguments): `wait2 f g ▲ z →* f ▲ g ▲ z` and `TreeNorm (wait2 f g)` whenever
+`TreeNorm f ∧ TreeNorm g`. -/
 def wait2 (f g : TreeTerm) : TreeTerm :=
   Δ ▲ (Δ ▲ I_t) ▲ (Δ ▲ (Δ ▲ (K_t ▲ g)) ▲ (K_t ▲ f))
 
@@ -576,7 +589,8 @@ theorem mkWait2Self_steps (u : TreeTerm) : TreeSteps (mkWait2Self ▲ u) (wait2 
         (TreeSteps.appL (K_t ▲ u)
           ((bNorm_steps Δ (bNorm Δ K_t) u).trans (TreeSteps.appR Δ (bNorm_steps Δ K_t u))))))
 
-/-- Normal-form fixed-point combinator `Y2_norm` (Jay's `Y2` style, book p. 44):
+/-- Normal-form fixed-point combinator `Y2_norm` (satisfies the reduction law of Jay's `Z`,
+book pp. 46–47, `Z{f} x = f Z{f} x`, rather than his `Y2`):
 `TreeNorm step → TreeNorm (Y2_norm step)` and `Y2_norm step ▲ z →* step ▲ (Y2_norm step) ▲ z`. -/
 def Y2_norm (step : TreeTerm) : TreeTerm :=
   wait2 (bNorm step mkWait2Self) (bNorm step mkWait2Self)
@@ -603,7 +617,8 @@ theorem listCaseNorm_steps (fL fF xs : TreeTerm) :
     TreeSteps (listCaseNorm fL fF ▲ xs) (Δ ▲ xs ▲ fL ▲ fF) :=
   (cNorm_steps (cNorm Δ fL) fF xs).trans (TreeSteps.appL fF (cNorm_steps Δ fL xs))
 
-/-- Normal-form diverging thunk built from Jay's `ω = d{I} I` (`omegaSelf`):
+/-- Normal-form diverging thunk built from Jay's `self_apply` / `DII` (`d{I} I`, book pp. 44, 46,
+86; `omegaSelf ▲ omegaSelf` is `TreeAtlas2.omega24`):
 `TreeNorm divNorm` and `divNorm ▲ z →* omegaSelf ▲ omegaSelf` (`¬ TreeWN`). -/
 def omegaSelf : TreeTerm := Δ ▲ (Δ ▲ I_t) ▲ I_t
 
@@ -1340,9 +1355,9 @@ theorem forceChain_treedevN_inv : ∀ (B N : Nat) (x k M : TreeTerm),
         obtain ⟨_, _, hcontra⟩ := hfork h1 w a rfl
         cases hcontra
 
-/-- **Master Strict Chain Inversion (`forceChain_conv_norm_inv`)**:
-if `TreeConv (forceChain ▲ x ▲ k) M` with `TreeNorm M`, then `x` MUST convert to a chain numeral
-`scottT n` AND `k ▲ scottT n` converts to `M` (strictly constructive, zero `Classical.em`!). -/
+/-- Strict chain inversion (`forceChain_conv_norm_inv`):
+if `TreeConv (forceChain ▲ x ▲ k) M` with `TreeNorm M`, then `x` converts to a chain
+`scottT n` and `k ▲ scottT n` converts to `M` (strictly constructive, zero `Classical.em`). -/
 theorem forceChain_conv_norm_inv {x k M : TreeTerm} (hM : TreeNorm M)
     (hc : TreeConv (forceChain ▲ x ▲ k) M) :
     ∃ n : Nat, TreeConv x (scottT n) ∧ TreeConv (k ▲ scottT n) M := by
@@ -1867,7 +1882,7 @@ theorem muStrict_steps (fT xsT : TreeTerm) :
 
 mutual
   /-- Strict, normal-program compiler `compileMuStrict : MuRec → TreeTerm` (every compiled tree
-  is `TreeNorm` and reflects undefinedness / divergence!). -/
+  is `TreeNorm` by `compileMuStrict_norm` and reaches a chain iff `MuEval` holds). -/
   def compileMuStrict : MuRec → TreeTerm
     | .zero => zeroStrict
     | .succ => succStrict
@@ -2123,12 +2138,11 @@ mutual
       exact (treeConv_of_steps (bNorm_steps k (Δ ▲ scottT v) (listT (vs.map scottT)))).symm.trans hfin
 end
 
-/-- **Two-Way Strict Normal-Program Adequacy (`compileMuStrict_iff`)**:
-for EVERY `MuRec` function `f`, input list `xs`, and output `v`:
-`compileMuStrict f` is a **normal program** (`TreeNorm`), and
+/-- **Two-Way Strict Chain Adequacy (`compileMuStrict_iff`)**:
+for every `MuRec` function `f`, input list `xs`, and output `v`:
 `TreeConv (compileMuStrict f ▲ listT (xs.map scottT)) (scottT v) ↔ MuEval f xs v`
-(computing every defined value AND reflecting undefinedness / divergence — zero `Classical.choice`,
-zero `Classical.em`!). -/
+(normality of `compileMuStrict f` is proved separately in `compileMuStrict_norm`; full
+`TreeWN` characterization `wn_iff_defined` is proved in `Ski/TreeReductionMuRec.lean`). -/
 theorem compileMuStrict_iff (f : MuRec) (xs : List Nat) (v : Nat) :
     TreeConv (compileMuStrict f ▲ listT (xs.map scottT)) (scottT v) ↔ MuEval f xs v :=
   ⟨compileMuStrict_complete f xs v, fun h => treeConv_of_steps (compileMuStrict_sound h)⟩
