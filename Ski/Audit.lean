@@ -744,6 +744,7 @@ import Ski.SFAtlas7
 import Ski.SFExactPhase
 import Ski.TreeComputability
 import Ski.TreeMinSizes
+import Ski.IntensionalCodeDiagonal
 
 /-!
 # The audit manifest — build-enforced
@@ -27633,3 +27634,73 @@ open Ski.Audit
 
 /-- info: 'TreeMinSizes.treeMinSizes_summary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeMinSizes.treeMinSizes_summary
+
+-- Ski.IntensionalCodeDiagonal: Code-level diagonal fixed points & internal Scott-Curry on quotations in {Δ} and {S, F}
+#audit_clean
+  IntensionalCodeDiagonal.treeCodeDiag
+  IntensionalCodeDiagonal.treeCodeDiag_steps
+  IntensionalCodeDiagonal.tree_code_fp_steps
+  IntensionalCodeDiagonal.tree_code_fp
+  IntensionalCodeDiagonal.tree_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.tree_live_to_code_decider
+  IntensionalCodeDiagonal.tree_wn_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.tree_conv_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.tree_binary_conv_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.treeNorm_to_SN
+  IntensionalCodeDiagonal.tree_no_internal_sn_vs_not_wn_separator
+  IntensionalCodeDiagonal.reQ_inner
+  IntensionalCodeDiagonal.reQ_inner_steps
+  IntensionalCodeDiagonal.reQ_outer
+  IntensionalCodeDiagonal.reQ_outer_steps
+  IntensionalCodeDiagonal.reQ_combine
+  IntensionalCodeDiagonal.reQ_combine_steps
+  IntensionalCodeDiagonal.reQ_appComb
+  IntensionalCodeDiagonal.reQ_appComb_steps
+  IntensionalCodeDiagonal.reQ_step
+  IntensionalCodeDiagonal.reQ_step_steps
+  IntensionalCodeDiagonal.reQuoteSF
+  IntensionalCodeDiagonal.reQuoteSF_spec
+  IntensionalCodeDiagonal.sfCodeDiag
+  IntensionalCodeDiagonal.sfCodeDiag_steps
+  IntensionalCodeDiagonal.sf_code_fp_steps
+  IntensionalCodeDiagonal.sf_code_fp
+  IntensionalCodeDiagonal.sf_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.sf_live_to_code_decider
+  IntensionalCodeDiagonal.sf_wn_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.sf_conv_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.sf_binary_conv_no_internal_decider_on_codes
+  IntensionalCodeDiagonal.sfNorm_to_SFSN
+  IntensionalCodeDiagonal.sf_no_internal_sn_vs_not_wn_separator
+
+/-- info: 'IntensionalCodeDiagonal.tree_code_fp_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.tree_code_fp_steps
+
+/-- info: 'IntensionalCodeDiagonal.tree_no_internal_decider_on_codes' does not depend on any axioms -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.tree_no_internal_decider_on_codes
+
+/-- info: 'IntensionalCodeDiagonal.tree_wn_no_internal_decider_on_codes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.tree_wn_no_internal_decider_on_codes
+
+/-- info: 'IntensionalCodeDiagonal.tree_conv_no_internal_decider_on_codes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.tree_conv_no_internal_decider_on_codes
+
+/-- info: 'IntensionalCodeDiagonal.tree_no_internal_sn_vs_not_wn_separator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.tree_no_internal_sn_vs_not_wn_separator
+
+/-- info: 'IntensionalCodeDiagonal.reQuoteSF_spec' does not depend on any axioms -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.reQuoteSF_spec
+
+/-- info: 'IntensionalCodeDiagonal.sf_code_fp_steps' does not depend on any axioms -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.sf_code_fp_steps
+
+/-- info: 'IntensionalCodeDiagonal.sf_no_internal_decider_on_codes' does not depend on any axioms -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.sf_no_internal_decider_on_codes
+
+/-- info: 'IntensionalCodeDiagonal.sf_wn_no_internal_decider_on_codes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.sf_wn_no_internal_decider_on_codes
+
+/-- info: 'IntensionalCodeDiagonal.sf_conv_no_internal_decider_on_codes' depends on axioms: [propext] -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.sf_conv_no_internal_decider_on_codes
+
+/-- info: 'IntensionalCodeDiagonal.sf_no_internal_sn_vs_not_wn_separator' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms IntensionalCodeDiagonal.sf_no_internal_sn_vs_not_wn_separator
