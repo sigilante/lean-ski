@@ -3,10 +3,10 @@ import Ski.TreeReductionMuRec
 /-!
 # Programs and Numbers in Tree Calculus: Curried Simulations in Both Directions
 
-Building on `Ski/TreeReductionMuRec.lean`, which has the strict compiler `compileMuStrict`
-(`MuRec` → programs, arguments passed as one list), the evaluator `evalTreeMu` on the numbers
-`encTree t`, the extraction `decompileTree`, and the two recoding programs of `p125`, this module
-adds:
+Building on `Ski/TreeTheorem77.lean`, which has the strict compiler `compileMuStrict`
+(`MuRec` → programs, arguments passed as one list), and on `Ski/TreeReductionMuRec.lean`, which
+has the evaluator `evalTreeMu` on the numbers `encTree t`, the extraction `decompileTree`, and the
+two recoding programs of `p125`, this module adds:
 
 ## Part 1 — Occurrences of `mu`
 - `mus` counts the constructor `MuRec.mu` in a term. `isNormMu`, `treedevMu`, `treedevIterMu`,
@@ -24,7 +24,8 @@ adds:
 - `back_fn`, `back_tree`: compiling after extracting, and extracting after compiling.
 
 ## Part 4 — A Universal `MuRec` Term at Each Arity
-- `universal`.
+- `universal` (the existence of such a term is Kleene's enumeration theorem; here `u` runs the
+  tree evaluator).
 
 ## Part 5 — Arguments One at a Time, and the Two Simulations
 - `sim_numbers`: every `MuRec` term, at every arity `k + 1`, is given by a program applied to
@@ -32,21 +33,30 @@ adds:
 - `sim_trees`: for every tree `p` and arity `k`, a `MuRec` term that, on the numbers of `k` trees,
   has the value `w` exactly when `p` applied to those trees reduces to a normal form numbered `w`.
 - `programs_numbers_equivalence`: the two simulations, injectivity of the two encodings, and the
-  two recodings with their inverses, in one statement.
+  two recodings, each with a left inverse, in one statement.
+- `arity0_value`, `arity0_nn`: what `arity0` leaves possible at arity `0`.
 
 ## Part 6 — Why the Arity Is Fixed When a Program Is Given
 - `no_length`: no `MuRec` term gives the length of every list.
 - `arity_needed`: one program gives the length of every list of numerals, so no single `MuRec`
   term agrees with it at all lengths.
 
+## Part 7 — Jay and Vergara's Definitions, Written Out
+- `JVModel`, `jvRecModel`, `jvNormModel`, `JVSimAt`, `JVCompInv`: their model of computability,
+  the recursive and normal models, the simulation condition and computable recodings (pp. 141–143).
+- `jay_vergara_equivalence_trees`: derived from `programs_numbers_equivalence`; numbers into
+  programs at arities `k + 1`.
+
 ## Credits
-Tree calculus, its programs (normal forms), the bracket abstraction that makes `prog` (p. 45), the
+Tree calculus, its programs (normal forms), bracket abstraction (p. 41) and the remark that
+`[z](M N z)` is always a program (p. 45), which is what `prog` uses, the
 assertion that tree calculus supports an invertible function from programs to numbers (p. 125), and
 the definability of the μ-recursive functions in tree calculus (p. 48; Coq
 `Extensional_Programs.v`, `rf_to_tree`) are Barry Jay's: *Reflective Programs in Tree Calculus*
 (2021) and `https://github.com/barry-jay-personal/tree-calculus`. Theorem 77 of Appendix A of that
 book (p. 148) is Barry Jay and Jose Vergara's, and is stated there for the SF-calculus; the notions
-of simulation and recoding used in Part 5 are theirs (pp. 142–143). That iterated complete
+of simulation and recoding used in Parts 5 and 7 are taken from there (pp. 142–143; their
+definition of model, p. 141, is credited there to Boker and Dershowitz). That iterated complete
 development reaches every normal form is standard.
 
 Everything here is constructive and uses no axiom beyond `propext` and `Quot.sound`.
@@ -337,7 +347,7 @@ numbers:
    the numeral of `v` exactly when `f` has the value `v` at `xs`;
 2. that application has a normal form exactly when `f` has a value at `xs`.
 
-Arity `0` is not covered; `arity0` shows that it cannot be, in this form. -/
+Arity `0` is not covered; `arity0` shows that part 2 fails there. -/
 theorem sim_numbers (f : MuRec) (k : Nat) :
     TreeNorm (curProg (k+1) f) ∧ ∀ xs : List Nat, xs.length = k + 1 →
       (∀ v, TreeSteps (apps (curProg (k+1) f) (xs.map scottT)) (scottT v) ↔ MuEval f xs v) ∧
@@ -423,8 +433,8 @@ follows. The statement is for this repository's own inductive definition `MuRec`
 μ-recursive functions (with its evaluation relation `MuEval`) and for the numbering `encTree`,
 which numbers all trees, not only programs (normal forms).
 
-1. The chain numerals `scottT : Nat → TreeTerm` are injective, and `encTree : TreeTerm → Nat` is
-   injective.
+1. The chain numerals `scottT n` are normal forms, `scottT : Nat → TreeTerm` is injective, and
+   `encTree : TreeTerm → Nat` is injective.
 2. For every `MuRec` term `f` and every `k` there is a normal form `p` such that for every list
    `xs` of `k + 1` numbers: for every `v`, `p` applied to the numerals of `xs` one at a time
    reduces to the numeral of `v` exactly when `f` has the value `v` at `xs`; and that application
@@ -438,9 +448,16 @@ which numbers all trees, not only programs (normal forms).
    `scottT (encTree p)`, and `b ▲ scottT (encTree p)` reduces to `p`.
 
 "Model", "simulation" and "recoding" are not defined in Lean; that clauses 1–5 unfold Jay and
-Vergara's definitions (pp. 141–143) is a reading made by hand. -/
+Vergara's definitions (pp. 141–143) is a reading made by hand. Differences from their text: their
+simulations are required to agree only where the simulated function is defined, while clauses 2
+and 3 are equivalences; clause 3 is for all trees, not only normal forms; clause 2 is for arities
+`k + 1` only (see `arity0`); and the inverses in clauses 4 and 5 are specified only at the values
+of the recodings. Their informal requirement that encodings be effectively calculable is not
+stated. `jay_vergara_equivalence_trees` derives from this theorem a statement in which their
+definitions are written out in Lean. -/
 theorem programs_numbers_equivalence :
-    -- 1. the two encodings are injective
+    -- 1. the numerals are normal forms, and the two encodings are injective
+    (∀ n, TreeNorm (scottT n)) ∧
     (∀ m n, scottT m = scottT n → m = n) ∧ (∀ t u, encTree t = encTree u → t = u) ∧
     -- 2. numbers into programs, at every arity `k + 1`
     (∀ (f : MuRec) (k : Nat), ∃ p, TreeNorm p ∧ ∀ xs : List Nat, xs.length = k + 1 →
@@ -450,28 +467,53 @@ theorem programs_numbers_equivalence :
     (∀ (p : TreeTerm) (k : Nat), ∃ f, ∀ ts : List TreeTerm, ts.length = k → ∀ w,
       (MuEval f (ts.map encTree) w ↔
         ∃ M, TreeSteps (apps p ts) M ∧ TreeNorm M ∧ encTree M = w)) ∧
-    -- 4. the recoding of numbers and its inverse, as `MuRec` terms
+    -- 4. the recoding of numbers and a left inverse, as `MuRec` terms
     (∃ r s : MuRec, (∀ n, MuEval r [n] (encTree (scottT n))) ∧
       ∀ n, MuEval s [encTree (scottT n)] n) ∧
-    -- 5. the recoding of normal forms and its inverse, as normal forms
+    -- 5. the recoding of normal forms and a left inverse, as normal forms
     (∃ a b, TreeNorm a ∧ TreeNorm b ∧
       (∀ p, TreeNorm p → TreeSteps (a ▲ p) (scottT (encTree p))) ∧
       ∀ p, TreeNorm p → TreeSteps (b ▲ scottT (encTree p)) p) :=
-  ⟨fun _ _ h => scottT_conv_inj (h ▸ .refl _), fun _ _ h => encTree_inj h,
+  ⟨scottT_norm, fun _ _ h => scottT_conv_inj (h ▸ .refl _), fun _ _ h => encTree_inj h,
    fun f k => ⟨_, sim_numbers f k⟩, fun p k => ⟨simTree p k, fun ts h w => sim_trees p k ts h w⟩,
    ⟨encChainMu, decChainMu, fun n => encChainMu_spec n [], fun n => (decChainMu_iff _ n).mpr rfl⟩,
    ⟨progToNatP, natToProgP, p125.1, p125.2.1, p125.2.2.1, p125.2.2.2.1⟩⟩
 
 /-- There is a `MuRec` term `f` for which no normal form `p` satisfies: `p` (applied to no
 arguments) has a normal form exactly when `f` has a value at `[]`. A normal form has a normal
-form, and `f` (in the proof, `succ`) has no value at `[]`; so clause 2 of
-`programs_numbers_equivalence` cannot include arity `0`. -/
+form, and `f` (in the proof, `succ`) has no value at `[]`; so the second half of clause 2 of
+`programs_numbers_equivalence` (normal form exactly when defined) fails at arity `0`. This says
+nothing against the first half at arity `0` (see `arity0_value`). -/
 theorem arity0 :
     ∃ f : MuRec, ¬ ∃ p, TreeNorm p ∧ (TreeWN (apps p []) ↔ ∃ v, MuEval f [] v) := by
   refine ⟨.succ, ?_⟩
   rintro ⟨p, hp, h⟩
   obtain ⟨v, hv⟩ := h.mp ⟨p, .refl _, hp⟩
   cases hv
+
+/-- At arity `0` the value half of clause 2 can be met, given a decision of whether `f` has a
+value at `[]`: for every `MuRec` term `f` such that `f` has a value at `[]` or has none, there is
+a normal form `p` such that for every `v`, `p` (applied to no arguments) reduces to the numeral of
+`v` exactly when `f` has the value `v` at `[]`. (In the proof, `p` is that numeral in the one case
+and `Δ ▲ Δ ▲ Δ` in the other.) -/
+theorem arity0_value (f : MuRec) (hd : (∃ v, MuEval f [] v) ∨ ¬ ∃ v, MuEval f [] v) :
+    ∃ p, TreeNorm p ∧ ∀ v, (TreeSteps (apps p []) (scottT v) ↔ MuEval f [] v) := by
+  rcases hd with ⟨v, hv⟩ | h
+  · refine ⟨scottT v, scottT_norm v, fun w => ⟨fun h => ?_, fun h => ?_⟩⟩
+    · exact scottT_conv_inj (treeConv_of_steps h) ▸ hv
+    · exact muEval_det hv h ▸ .refl _
+  · refine ⟨Δ ▲ Δ ▲ Δ, .fork .leaf .leaf, fun w => ⟨fun hs => ?_, fun hw => absurd ⟨w, hw⟩ h⟩⟩
+    have he := treeConv_normal_eq (.fork .leaf .leaf) (scottT_norm w) (treeConv_of_steps hs)
+    cases w with
+    | zero => cases he
+    | succ w => simp [scottT] at he
+
+/-- For every `MuRec` term `f`, it is not refutable that some normal form `p` has: for every `v`,
+`p` (applied to no arguments) reduces to the numeral of `v` exactly when `f` has the value `v` at
+`[]`. -/
+theorem arity0_nn (f : MuRec) :
+    ¬¬ ∃ p, TreeNorm p ∧ ∀ v, (TreeSteps (apps p []) (scottT v) ↔ MuEval f [] v) := fun h =>
+  h (arity0_value f (.inr fun hv => h (arity0_value f (.inl hv))))
 
 end Simulations
 
@@ -588,7 +630,7 @@ def lenP : TreeTerm :=
 
 /-- For every list `ts` of trees, `lenP ▲ listT ts` is convertible to the numeral of
 `ts.length`. -/
-theorem lenP_steps (ts : List TreeTerm) : TreeConv (lenP ▲ listT ts) (scottT ts.length) := by
+theorem lenP_conv (ts : List TreeTerm) : TreeConv (lenP ▲ listT ts) (scottT ts.length) := by
   refine (treeConv_of_steps (prog_steps _ _)).trans ?_
   let F := B_t ▲ (C_t ▲ (C_t ▲ Δ ▲ Δ)) ▲ (B_t ▲ K_t ▲ (B_t ▲ Δ))
   have hF : ∀ r z, TreeSteps (F ▲ r ▲ z) (Δ ▲ z ▲ Δ ▲ (K_t ▲ (B_t ▲ Δ ▲ r))) := by
@@ -618,8 +660,124 @@ theorem arity_needed : TreeNorm lenP ∧ ¬ ∃ f : MuRec, ∀ xs v,
     (MuEval f xs v ↔ TreeConv (lenP ▲ listT (xs.map scottT)) (scottT v)) := by
   refine ⟨prog_norm _, ?_⟩
   rintro ⟨f, hf⟩
-  exact no_length f (fun xs => (hf xs _).mpr (by simpa using lenP_steps (xs.map scottT)))
+  exact no_length f (fun xs => (hf xs _).mpr (by simpa using lenP_conv (xs.map scottT)))
 
 end Arity
+
+/-! ## Part 7: Jay and Vergara's Definitions (pp. 141–143), Written Out -/
+
+section JayVergara
+
+/-- A model of computability on a domain `D` (p. 141): a collection of partial functions from
+powers of `D` to `D`. Here a partial function of `n` arguments is given as a relation between
+lists and values, and the collection as a predicate on the arity and the relation. -/
+abbrev JVModel (D : Type) := Nat → (List D → D → Prop) → Prop
+
+/-- The domain of the normal model of tree calculus: the normal forms. -/
+abbrev JVProg := {t : TreeTerm // TreeNorm t}
+
+/-- The recursive model, for this repository's `MuRec`: at arity `n`, the relations that agree on
+all lists of length `n` with `MuEval f` for some `MuRec` term `f`. -/
+def jvRecModel : JVModel Nat := fun n R =>
+  ∃ f : MuRec, ∀ xs, xs.length = n → ∀ v, (R xs v ↔ MuEval f xs v)
+
+/-- The normal model of tree calculus (p. 141): at arity `n`, the relations on normal forms that
+agree on all lists of length `n` with "`p` applied to the arguments one at a time reduces to the
+value", for some normal form `p`. -/
+def jvNormModel : JVModel JVProg := fun n R =>
+  ∃ p : JVProg, ∀ ts : List JVProg, ts.length = n → ∀ m : JVProg,
+    (R ts m ↔ TreeSteps (apps p.1 (ts.map Subtype.val)) m.1)
+
+/-- The simulation condition of p. 142 for an encoding `r`, at arity `n`: every `R` of the model
+`F` at arity `n` has an `R'` of the model `G` at arity `n` such that, for all `xs` of length `n`,
+if `R` has the value `v` at `xs` then `R'` has the value `r v` at the encodings of `xs`.
+Injectivity of `r` is stated separately. -/
+def JVSimAt {A B : Type} (F : JVModel A) (G : JVModel B) (r : A → B) (n : Nat) : Prop :=
+  ∀ R, F n R → ∃ R', G n R' ∧ ∀ xs, xs.length = n → ∀ v, R xs v → R' (xs.map r) (r v)
+
+/-- The recoding `r : A → A` is computable in the model `F` (its graph is in `F` at arity `1`),
+and some `R` in `F` at arity `1` has the value `x` at `r x` for every `x` (a left inverse; `R`
+is not constrained elsewhere). -/
+def JVCompInv {A : Type} (F : JVModel A) (r : A → A) : Prop :=
+  F 1 (fun xs v => ∃ x, xs = [x] ∧ v = r x) ∧ ∃ R, F 1 R ∧ ∀ x, R [r x] x
+
+/-- The encoding of numbers as normal forms: the chain numerals. -/
+def jvNum (n : Nat) : JVProg := ⟨scottT n, programs_numbers_equivalence.1 n⟩
+
+/-- The encoding of normal forms as numbers: `encTree`. -/
+def jvCode (p : JVProg) : Nat := encTree p.1
+
+/-- The recoding of normal forms, `p ↦ jvNum (jvCode p)`, is computable in the normal model and
+has a left inverse there. -/
+theorem jv_recoding_trees : JVCompInv jvNormModel (fun p => jvNum (jvCode p)) := by
+  obtain ⟨_, _, _, _, _, _, a, b, ha, hb, h1, h2⟩ := programs_numbers_equivalence
+  refine ⟨⟨⟨a, ha⟩, fun ts hl m => ?_⟩,
+    _, ⟨⟨b, hb⟩, fun _ _ _ => Iff.rfl⟩, fun p => h2 p.1 p.2⟩
+  match ts, hl with
+  | [p], _ =>
+    constructor
+    · rintro ⟨x, hx, rfl⟩; cases hx; exact h1 p.1 p.2
+    · intro h
+      exact ⟨p, rfl, Subtype.ext (treeConv_normal_eq m.2 (scottT_norm _)
+        ((treeConv_of_steps h).symm.trans (treeConv_of_steps (h1 p.1 p.2))))⟩
+
+/-- The recoding of numbers, `n ↦ jvCode (jvNum n)`, is computable in the recursive model and has
+a left inverse there. -/
+theorem jv_recoding_numbers : JVCompInv jvRecModel (fun n => jvCode (jvNum n)) := by
+  obtain ⟨_, _, _, _, _, ⟨r, s, h1, h2⟩, _⟩ := programs_numbers_equivalence
+  refine ⟨⟨r, fun xs hl v => ?_⟩, _, ⟨s, fun _ _ _ => Iff.rfl⟩, h2⟩
+  match xs, hl with
+  | [n], _ =>
+    constructor
+    · rintro ⟨x, hx, rfl⟩; cases hx; exact h1 n
+    · intro h; exact ⟨n, rfl, muEval_det h (h1 n)⟩
+
+/-- `jvNum` satisfies the simulation condition from the recursive model to the normal model at
+every arity `k + 1`. -/
+theorem jv_sim_num (k : Nat) : JVSimAt jvRecModel jvNormModel jvNum (k+1) := by
+  rintro R ⟨f, hf⟩
+  obtain ⟨p, hp, h⟩ := programs_numbers_equivalence.2.2.2.1 f k
+  refine ⟨_, ⟨⟨p, hp⟩, fun _ _ _ => Iff.rfl⟩, fun xs hl v hR => ?_⟩
+  have := ((h xs hl).1 v).mpr ((hf xs hl v).mp hR)
+  simpa [List.map_map, jvNum, Function.comp_def] using this
+
+/-- `jvCode` satisfies the simulation condition from the normal model to the recursive model at
+every arity `k`. -/
+theorem jv_sim_prog (k : Nat) : JVSimAt jvNormModel jvRecModel jvCode k := by
+  rintro R ⟨p, hp⟩
+  obtain ⟨f, h⟩ := programs_numbers_equivalence.2.2.2.2.1 p.1 k
+  refine ⟨_, ⟨f, fun _ _ _ => Iff.rfl⟩, fun ts hl m hR => ?_⟩
+  have := (h (ts.map Subtype.val) (by simpa using hl) (jvCode m)).mpr
+    ⟨m.1, (hp ts hl m).mp hR, m.2, rfl⟩
+  simpa [List.map_map, jvCode, Function.comp_def] using this
+
+/-- **`jay_vergara_equivalence_trees`**: derived from `programs_numbers_equivalence`, with Jay and
+Vergara's definitions (pp. 141–143) written out as `JVModel`, `jvRecModel`, `jvNormModel`,
+`JVSimAt` and `JVCompInv`:
+1. `jvNum` (numbers to normal forms) and `jvCode` (normal forms to numbers) are injective;
+2. `jvNum` satisfies the simulation condition from the recursive model to the normal model at
+   every arity `k + 1`;
+3. `jvCode` satisfies the simulation condition from the normal model to the recursive model at
+   every arity `k`;
+4. the recoding of numbers is computable in the recursive model, and the recoding of normal forms
+   is computable in the normal model, each with a left inverse in its model.
+
+What is formalized: models as collections of partial functions at each arity, the recursive model
+for this repository's `MuRec`, the normal model, injectivity, the simulation condition, and
+computability of the two recodings with "computable inverse" read as a left inverse. What is not:
+arity `0` in clause 2 (see `arity0`, `arity0_value`), and their requirement that the encodings be
+effectively calculable, which their text says can only be verified informally (p. 142). That the
+Lean definitions render their prose is a reading made by hand. -/
+theorem jay_vergara_equivalence_trees :
+    (∀ m n, jvNum m = jvNum n → m = n) ∧ (∀ p q, jvCode p = jvCode q → p = q) ∧
+    (∀ k, JVSimAt jvRecModel jvNormModel jvNum (k+1)) ∧
+    (∀ k, JVSimAt jvNormModel jvRecModel jvCode k) ∧
+    JVCompInv jvRecModel (fun n => jvCode (jvNum n)) ∧
+    JVCompInv jvNormModel (fun p => jvNum (jvCode p)) :=
+  ⟨fun _ _ h => programs_numbers_equivalence.2.1 _ _ (congrArg Subtype.val h),
+   fun _ _ h => Subtype.ext (programs_numbers_equivalence.2.2.1 _ _ h),
+   jv_sim_num, jv_sim_prog, jv_recoding_numbers, jv_recoding_trees⟩
+
+end JayVergara
 
 end TreeProgramsNumbers
