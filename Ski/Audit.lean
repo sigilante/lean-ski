@@ -748,6 +748,7 @@ import Ski.IntensionalCodeDiagonal
 import Ski.TreeRepresentability
 import Ski.TreeMinSizes2
 import Ski.TreeTheorem77
+import Ski.TreeReductionMuRec
 
 /-!
 # The audit manifest — build-enforced
@@ -28214,3 +28215,125 @@ open Ski.Audit
 
 /-- info: 'TreeTheorem77.compileMuStrict_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TreeTheorem77.compileMuStrict_iff
+
+-- Tree Calculus reduction as a `MuRec` function (`evalTreeMu_iff`, `decompileTree_iff`, `tree_murec_model_equiv`)
+#audit_clean
+  TreeReductionMuRec.comp1
+  TreeReductionMuRec.comp2
+  TreeReductionMuRec.comp3
+  TreeReductionMuRec.muEval_comp1
+  TreeReductionMuRec.muEval_comp2
+  TreeReductionMuRec.muEval_comp3
+  TreeReductionMuRec.constMu
+  TreeReductionMuRec.constMu_spec
+  TreeReductionMuRec.addMu
+  TreeReductionMuRec.addMu_spec
+  TreeReductionMuRec.mulMu
+  TreeReductionMuRec.mulMu_spec
+  TreeReductionMuRec.predMu
+  TreeReductionMuRec.predMu_eval
+  TreeReductionMuRec.subRevMu
+  TreeReductionMuRec.subRevMu_spec
+  TreeReductionMuRec.subMu
+  TreeReductionMuRec.subMu_spec
+  TreeReductionMuRec.ifZeroMu
+  TreeReductionMuRec.ifZeroMu_spec
+  TreeReductionMuRec.notZeroMu
+  TreeReductionMuRec.notZeroMu_spec
+  TreeReductionMuRec.isZeroMu
+  TreeReductionMuRec.isZeroMu_spec
+  TreeReductionMuRec.distMu
+  TreeReductionMuRec.distMu_spec
+  TreeReductionMuRec.pow2Mu
+  TreeReductionMuRec.pow2Mu_spec
+  TreeReductionMuRec.pairMu
+  TreeReductionMuRec.pairMu_spec
+  TreeReductionMuRec.mod2Mu
+  TreeReductionMuRec.mod2Mu_spec
+  TreeReductionMuRec.div2Mu
+  TreeReductionMuRec.div2Mu_spec
+  TreeReductionMuRec.div2IterMu
+  TreeReductionMuRec.div2IterMu_spec
+  TreeReductionMuRec.divByPow2Mu
+  TreeReductionMuRec.divByPow2Mu_spec
+  TreeReductionMuRec.mul_div_pow2_eq_iff
+  TreeReductionMuRec.fstAuxMu
+  TreeReductionMuRec.fstAuxMu_spec_of_pos
+  TreeReductionMuRec.fstMu
+  TreeReductionMuRec.fstMu_pair
+  TreeReductionMuRec.fstMu_spec
+  TreeReductionMuRec.sndMu
+  TreeReductionMuRec.sndMu_pair
+  TreeReductionMuRec.sndMu_spec
+  TreeReductionMuRec.fstMu_zero_aux
+  TreeReductionMuRec.fstMu_zero
+  TreeReductionMuRec.sndMu_zero
+  TreeReductionMuRec.fstNat
+  TreeReductionMuRec.sndNat
+  TreeReductionMuRec.fstMu_total
+  TreeReductionMuRec.sndMu_total
+  TreeReductionMuRec.encNatList
+  TreeReductionMuRec.dropMu
+  TreeReductionMuRec.dropMu_spec
+  TreeReductionMuRec.nthMu
+  TreeReductionMuRec.nthMu_spec
+  TreeReductionMuRec.covList
+  TreeReductionMuRec.covList_getD
+  TreeReductionMuRec.lookupPrevMu
+  TreeReductionMuRec.lookupPrevMu_spec
+  TreeReductionMuRec.covTableMu
+  TreeReductionMuRec.covTableMu_spec
+  TreeReductionMuRec.covMu
+  TreeReductionMuRec.covMu_spec
+  TreeReductionMuRec.isNormB
+  TreeReductionMuRec.isNormB_iff
+  TreeReductionMuRec.isNormNat
+  TreeReductionMuRec.isNormStepMu
+  TreeReductionMuRec.isNormStepMu_spec
+  TreeReductionMuRec.isNormMu
+  TreeReductionMuRec.isNormMu_eval
+  TreeReductionMuRec.isNormMu_spec
+  TreeReductionMuRec.treedevNat
+  TreeReductionMuRec.lookupPrevMu_total
+  TreeReductionMuRec.treedevStepMu
+  TreeReductionMuRec.treedevStepMu_spec
+  TreeReductionMuRec.treedevMu
+  TreeReductionMuRec.treedevMu_eval
+  TreeReductionMuRec.treedevMu_spec
+  TreeReductionMuRec.treedevIterMu
+  TreeReductionMuRec.treedevIterMu_spec
+  TreeReductionMuRec.exists_least_bool_clean
+  TreeReductionMuRec.stepsToNormMu
+  TreeReductionMuRec.evalTreeMu
+  TreeReductionMuRec.evalTreeMu_iff_exists
+  TreeReductionMuRec.evalTreeMu_iff
+  TreeReductionMuRec.encChainMu
+  TreeReductionMuRec.encChainMu_spec
+  TreeReductionMuRec.decChainMu
+  TreeReductionMuRec.decChainMu_iff
+  TreeReductionMuRec.encListFromMu
+  TreeReductionMuRec.encListFromMu_spec
+  TreeReductionMuRec.decompileTree
+  TreeReductionMuRec.decompileTree_iff
+  TreeReductionMuRec.tree_murec_model_equiv
+
+/-- info: 'TreeReductionMuRec.isNormMu_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.isNormMu_spec
+
+/-- info: 'TreeReductionMuRec.treedevMu_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.treedevMu_spec
+
+/-- info: 'TreeReductionMuRec.treedevIterMu_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.treedevIterMu_spec
+
+/-- info: 'TreeReductionMuRec.evalTreeMu_iff_exists' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.evalTreeMu_iff_exists
+
+/-- info: 'TreeReductionMuRec.evalTreeMu_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.evalTreeMu_iff
+
+/-- info: 'TreeReductionMuRec.decompileTree_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.decompileTree_iff
+
+/-- info: 'TreeReductionMuRec.tree_murec_model_equiv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms TreeReductionMuRec.tree_murec_model_equiv
